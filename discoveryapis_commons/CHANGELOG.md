@@ -7,6 +7,8 @@
 - Package renamed from `_discoveryapis_commons` to `discoveryapis_commons_compat`; internal `package:` imports and
   dependencies point to the renamed packages (`discoveryapis_commons_compat`,
   `googleapis_auth_compat`, `googleapis_compat`).
+- The library `lib/_discoveryapis_commons.dart` was renamed to
+  `lib/discoveryapis_commons_compat.dart` (same exports).
 - Source changes: no source change was needed in this package (it only declared `sdk: ^3.9.0`).
 - See <https://github.com/insinfo/googleapis.dart/tree/dart-3.6> (`tool/dart36/`) for the script used for the rewrite.
 

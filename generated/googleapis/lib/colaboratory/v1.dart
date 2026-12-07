@@ -33,13 +33,13 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/discoveryapis_commons_compat.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/discoveryapis_commons_compat.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Colab API lets you programmatically manage Colab runtimes.
