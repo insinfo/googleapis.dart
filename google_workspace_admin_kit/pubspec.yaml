@@ -1,0 +1,25 @@
+name: google_workspace_admin_kit
+version: 1.0.0
+description: >-
+  Unofficial Google Workspace Admin SDK helpers for Dart 3.6+: Directory API
+  password sync via a service account with domain-wide delegation, SHA-512
+  crypt over UTF-8 and a local fake Google for tests. Not affiliated with Google.
+repository: https://github.com/insinfo/googleapis.dart/tree/dart-3.6/google_workspace_admin_kit
+topics:
+  - google-workspace
+  - admin-sdk
+  - password
+  - crypt
+
+resolution: workspace
+environment:
+  sdk: '>=3.6.0 <4.0.0'
+
+dependencies:
+  crypto: ^3.0.0
+  googleapis_auth_compat: ^2.4.0
+  googleapis_compat: ^19.0.0
+  http: ^1.2.2
+
+dev_dependencies:
+  test: ^1.25.9

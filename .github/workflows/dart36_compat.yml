@@ -43,12 +43,16 @@ jobs:
         run: >-
           dart run tool/dart36/downgrade_null_aware_elements.dart --check
           discoveryapis_commons googleapis_auth generated/googleapis
+          google_workspace_admin_kit
 
       - name: Analyze discoveryapis_commons_compat
         working-directory: discoveryapis_commons
         run: dart analyze .
       - name: Analyze googleapis_auth_compat
         working-directory: googleapis_auth
+        run: dart analyze .
+      - name: Analyze google_workspace_admin_kit
+        working-directory: google_workspace_admin_kit
         run: dart analyze .
       - name: Analyze googleapis_compat (lib, example, test)
         working-directory: generated/googleapis
@@ -66,3 +70,15 @@ jobs:
       - name: Test googleapis_compat (full generated suite)
         working-directory: generated/googleapis
         run: dart test -p vm
+      # Uses the local fake Google (no network); openssl is on the runner, so
+      # the hashes are also compared with `openssl passwd -6`.
+      - name: Test google_workspace_admin_kit
+        working-directory: google_workspace_admin_kit
+        run: dart test -p vm
+      - name: Compile the kit example to a native executable
+        working-directory: google_workspace_admin_kit
+        run: |
+          start=$(date +%s)
+          dart compile exe example/main.dart -o "$RUNNER_TEMP/kit_example"
+          echo "dart compile exe took $(( $(date +%s) - start )) s"
+          ls -l "$RUNNER_TEMP/kit_example"

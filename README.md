@@ -20,7 +20,13 @@
 >   `build_runner`/`build_test`/`build_web_compilers` dev dependencies (only
 >   used to debug browser tests) were dropped.
 >
-> The Pub workspace of this branch only contains those three packages; the
+> The branch also adds
+> [`google_workspace_admin_kit`](google_workspace_admin_kit) (unofficial):
+> a Directory API client for password synchronization through a service
+> account with domain-wide delegation, SHA-512 crypt over UTF-8 and a local
+> fake Google for tests.
+>
+> The Pub workspace of this branch only contains those packages; the
 > generator and the other upstream packages still require Dart 3.9. CI:
 > `.github/workflows/dart36_compat.yml` (Dart 3.6.2 and stable).
 > The official project is <https://github.com/google/googleapis.dart>.

@@ -12,3 +12,4 @@ workspace:
 - discoveryapis_commons
 - generated/googleapis
 - googleapis_auth
+- google_workspace_admin_kit
