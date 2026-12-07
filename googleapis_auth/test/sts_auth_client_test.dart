@@ -6,8 +6,8 @@
 
 import 'dart:convert';
 
-import 'package:googleapis_auth/src/exceptions.dart';
-import 'package:googleapis_auth/src/sts_auth_client.dart';
+import 'package:googleapis_auth_compat/src/exceptions.dart';
+import 'package:googleapis_auth_compat/src/sts_auth_client.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;

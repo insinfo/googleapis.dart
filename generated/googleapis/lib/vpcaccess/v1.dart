@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// API for managing VPC access connectors.
@@ -138,11 +138,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -195,8 +195,8 @@ class ProjectsLocationsConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'connectorId': ?connectorId == null ? null : [connectorId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (connectorId != null) 'connectorId': [connectorId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectors';
@@ -235,7 +235,7 @@ class ProjectsLocationsConnectorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -270,7 +270,7 @@ class ProjectsLocationsConnectorsResource {
   /// this method will complete with the same error.
   async.Future<Connector> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -312,9 +312,9 @@ class ProjectsLocationsConnectorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectors';
@@ -361,8 +361,8 @@ class ProjectsLocationsConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -406,7 +406,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -461,13 +461,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -608,17 +606,17 @@ class Connector {
     final state = this.state;
     final subnet = this.subnet;
     return {
-      'connectedProjects': ?connectedProjects,
-      'ipCidrRange': ?ipCidrRange,
-      'machineType': ?machineType,
-      'maxInstances': ?maxInstances,
-      'maxThroughput': ?maxThroughput,
-      'minInstances': ?minInstances,
-      'minThroughput': ?minThroughput,
-      'name': ?name,
-      'network': ?network,
-      'state': ?state,
-      'subnet': ?subnet,
+      if (connectedProjects != null) 'connectedProjects': connectedProjects,
+      if (ipCidrRange != null) 'ipCidrRange': ipCidrRange,
+      if (machineType != null) 'machineType': machineType,
+      if (maxInstances != null) 'maxInstances': maxInstances,
+      if (maxThroughput != null) 'maxThroughput': maxThroughput,
+      if (minInstances != null) 'minInstances': minInstances,
+      if (minThroughput != null) 'minThroughput': minThroughput,
+      if (name != null) 'name': name,
+      if (network != null) 'network': network,
+      if (state != null) 'state': state,
+      if (subnet != null) 'subnet': subnet,
     };
   }
 }
@@ -648,7 +646,7 @@ class ListConnectorsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final connectors = this.connectors;
     final nextPageToken = this.nextPageToken;
-    return {'connectors': ?connectors, 'nextPageToken': ?nextPageToken};
+    return {if (connectors != null) 'connectors': connectors, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -677,7 +675,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -723,9 +721,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -802,11 +800,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -850,6 +848,6 @@ class Subnet {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final projectId = this.projectId;
-    return {'name': ?name, 'projectId': ?projectId};
+    return {if (name != null) 'name': name, if (projectId != null) 'projectId': projectId};
   }
 }

@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Scans your Compute and App Engine apps for common web vulnerabilities.
@@ -117,7 +117,7 @@ class ProjectsScanConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/scanConfigs';
@@ -154,7 +154,7 @@ class ProjectsScanConfigsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -188,7 +188,7 @@ class ProjectsScanConfigsResource {
   /// this method will complete with the same error.
   async.Future<ScanConfig> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -236,9 +236,9 @@ class ProjectsScanConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/scanConfigs';
@@ -291,8 +291,8 @@ class ProjectsScanConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -336,7 +336,7 @@ class ProjectsScanConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':start';
@@ -386,7 +386,7 @@ class ProjectsScanConfigsScanRunsResource {
   /// this method will complete with the same error.
   async.Future<ScanRun> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -434,9 +434,9 @@ class ProjectsScanConfigsScanRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/scanRuns';
@@ -482,7 +482,7 @@ class ProjectsScanConfigsScanRunsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':stop';
@@ -538,9 +538,9 @@ class ProjectsScanConfigsScanRunsCrawledUrlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/crawledUrls';
@@ -588,7 +588,7 @@ class ProjectsScanConfigsScanRunsFindingTypeStatsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/findingTypeStats';
@@ -632,7 +632,7 @@ class ProjectsScanConfigsScanRunsFindingsResource {
   /// this method will complete with the same error.
   async.Future<Finding> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -684,10 +684,10 @@ class ProjectsScanConfigsScanRunsFindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/findings';
@@ -743,9 +743,9 @@ class Authentication {
     final googleAccount = this.googleAccount;
     final iapCredential = this.iapCredential;
     return {
-      'customAccount': ?customAccount,
-      'googleAccount': ?googleAccount,
-      'iapCredential': ?iapCredential,
+      if (customAccount != null) 'customAccount': customAccount,
+      if (googleAccount != null) 'googleAccount': googleAccount,
+      if (iapCredential != null) 'iapCredential': iapCredential,
     };
   }
 }
@@ -784,7 +784,7 @@ class CrawledUrl {
     final body = this.body;
     final httpMethod = this.httpMethod;
     final url = this.url;
-    return {'body': ?body, 'httpMethod': ?httpMethod, 'url': ?url};
+    return {if (body != null) 'body': body, if (httpMethod != null) 'httpMethod': httpMethod, if (url != null) 'url': url};
   }
 }
 
@@ -822,9 +822,9 @@ class CustomAccount {
     final password = this.password;
     final username = this.username;
     return {
-      'loginUrl': ?loginUrl,
-      'password': ?password,
-      'username': ?username,
+      if (loginUrl != null) 'loginUrl': loginUrl,
+      if (password != null) 'password': password,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -1041,24 +1041,24 @@ class Finding {
     final xss = this.xss;
     final xxe = this.xxe;
     return {
-      'body': ?body,
-      'description': ?description,
-      'finalUrl': ?finalUrl,
-      'findingType': ?findingType,
-      'form': ?form,
-      'frameUrl': ?frameUrl,
-      'fuzzedUrl': ?fuzzedUrl,
-      'httpMethod': ?httpMethod,
-      'name': ?name,
-      'outdatedLibrary': ?outdatedLibrary,
-      'reproductionUrl': ?reproductionUrl,
-      'severity': ?severity,
-      'trackingId': ?trackingId,
-      'violatingResource': ?violatingResource,
-      'vulnerableHeaders': ?vulnerableHeaders,
-      'vulnerableParameters': ?vulnerableParameters,
-      'xss': ?xss,
-      'xxe': ?xxe,
+      if (body != null) 'body': body,
+      if (description != null) 'description': description,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (findingType != null) 'findingType': findingType,
+      if (form != null) 'form': form,
+      if (frameUrl != null) 'frameUrl': frameUrl,
+      if (fuzzedUrl != null) 'fuzzedUrl': fuzzedUrl,
+      if (httpMethod != null) 'httpMethod': httpMethod,
+      if (name != null) 'name': name,
+      if (outdatedLibrary != null) 'outdatedLibrary': outdatedLibrary,
+      if (reproductionUrl != null) 'reproductionUrl': reproductionUrl,
+      if (severity != null) 'severity': severity,
+      if (trackingId != null) 'trackingId': trackingId,
+      if (violatingResource != null) 'violatingResource': violatingResource,
+      if (vulnerableHeaders != null) 'vulnerableHeaders': vulnerableHeaders,
+      if (vulnerableParameters != null) 'vulnerableParameters': vulnerableParameters,
+      if (xss != null) 'xss': xss,
+      if (xxe != null) 'xxe': xxe,
     };
   }
 }
@@ -1087,7 +1087,7 @@ class FindingTypeStats {
   core.Map<core.String, core.dynamic> toJson() {
     final findingCount = this.findingCount;
     final findingType = this.findingType;
-    return {'findingCount': ?findingCount, 'findingType': ?findingType};
+    return {if (findingCount != null) 'findingCount': findingCount, if (findingType != null) 'findingType': findingType};
   }
 }
 
@@ -1112,7 +1112,7 @@ class Form {
   core.Map<core.String, core.dynamic> toJson() {
     final actionUri = this.actionUri;
     final fields = this.fields;
-    return {'actionUri': ?actionUri, 'fields': ?fields};
+    return {if (actionUri != null) 'actionUri': actionUri, if (fields != null) 'fields': fields};
   }
 }
 
@@ -1142,7 +1142,7 @@ class GoogleAccount {
   core.Map<core.String, core.dynamic> toJson() {
     final password = this.password;
     final username = this.username;
-    return {'password': ?password, 'username': ?username};
+    return {if (password != null) 'password': password, if (username != null) 'username': username};
   }
 }
 
@@ -1170,7 +1170,7 @@ class IapCredential {
 
   core.Map<core.String, core.dynamic> toJson() {
     final iapTestServiceAccountInfo = this.iapTestServiceAccountInfo;
-    return {'iapTestServiceAccountInfo': ?iapTestServiceAccountInfo};
+    return {if (iapTestServiceAccountInfo != null) 'iapTestServiceAccountInfo': iapTestServiceAccountInfo};
   }
 }
 
@@ -1192,7 +1192,7 @@ class IapTestServiceAccountInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetAudienceClientId = this.targetAudienceClientId;
-    return {'targetAudienceClientId': ?targetAudienceClientId};
+    return {if (targetAudienceClientId != null) 'targetAudienceClientId': targetAudienceClientId};
   }
 }
 
@@ -1222,7 +1222,7 @@ class ListCrawledUrlsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final crawledUrls = this.crawledUrls;
     final nextPageToken = this.nextPageToken;
-    return {'crawledUrls': ?crawledUrls, 'nextPageToken': ?nextPageToken};
+    return {if (crawledUrls != null) 'crawledUrls': crawledUrls, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1246,7 +1246,7 @@ class ListFindingTypeStatsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final findingTypeStats = this.findingTypeStats;
-    return {'findingTypeStats': ?findingTypeStats};
+    return {if (findingTypeStats != null) 'findingTypeStats': findingTypeStats};
   }
 }
 
@@ -1276,7 +1276,7 @@ class ListFindingsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final findings = this.findings;
     final nextPageToken = this.nextPageToken;
-    return {'findings': ?findings, 'nextPageToken': ?nextPageToken};
+    return {if (findings != null) 'findings': findings, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1306,7 +1306,7 @@ class ListScanConfigsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final scanConfigs = this.scanConfigs;
-    return {'nextPageToken': ?nextPageToken, 'scanConfigs': ?scanConfigs};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (scanConfigs != null) 'scanConfigs': scanConfigs};
   }
 }
 
@@ -1336,7 +1336,7 @@ class ListScanRunsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final scanRuns = this.scanRuns;
-    return {'nextPageToken': ?nextPageToken, 'scanRuns': ?scanRuns};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (scanRuns != null) 'scanRuns': scanRuns};
   }
 }
 
@@ -1367,9 +1367,9 @@ class OutdatedLibrary {
     final libraryName = this.libraryName;
     final version = this.version;
     return {
-      'learnMoreUrls': ?learnMoreUrls,
-      'libraryName': ?libraryName,
-      'version': ?version,
+      if (learnMoreUrls != null) 'learnMoreUrls': learnMoreUrls,
+      if (libraryName != null) 'libraryName': libraryName,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1530,21 +1530,21 @@ class ScanConfig {
     final targetPlatforms = this.targetPlatforms;
     final userAgent = this.userAgent;
     return {
-      'authentication': ?authentication,
-      'blacklistPatterns': ?blacklistPatterns,
-      'displayName': ?displayName,
-      'exportToSecurityCommandCenter': ?exportToSecurityCommandCenter,
-      'ignoreHttpStatusErrors': ?ignoreHttpStatusErrors,
-      'latestRun': ?latestRun,
-      'managedScan': ?managedScan,
-      'maxQps': ?maxQps,
-      'name': ?name,
-      'riskLevel': ?riskLevel,
-      'schedule': ?schedule,
-      'startingUrls': ?startingUrls,
-      'staticIpScan': ?staticIpScan,
-      'targetPlatforms': ?targetPlatforms,
-      'userAgent': ?userAgent,
+      if (authentication != null) 'authentication': authentication,
+      if (blacklistPatterns != null) 'blacklistPatterns': blacklistPatterns,
+      if (displayName != null) 'displayName': displayName,
+      if (exportToSecurityCommandCenter != null) 'exportToSecurityCommandCenter': exportToSecurityCommandCenter,
+      if (ignoreHttpStatusErrors != null) 'ignoreHttpStatusErrors': ignoreHttpStatusErrors,
+      if (latestRun != null) 'latestRun': latestRun,
+      if (managedScan != null) 'managedScan': managedScan,
+      if (maxQps != null) 'maxQps': maxQps,
+      if (name != null) 'name': name,
+      if (riskLevel != null) 'riskLevel': riskLevel,
+      if (schedule != null) 'schedule': schedule,
+      if (startingUrls != null) 'startingUrls': startingUrls,
+      if (staticIpScan != null) 'staticIpScan': staticIpScan,
+      if (targetPlatforms != null) 'targetPlatforms': targetPlatforms,
+      if (userAgent != null) 'userAgent': userAgent,
     };
   }
 }
@@ -1662,7 +1662,7 @@ class ScanConfigError {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final fieldName = this.fieldName;
-    return {'code': ?code, 'fieldName': ?fieldName};
+    return {if (code != null) 'code': code, if (fieldName != null) 'fieldName': fieldName};
   }
 }
 
@@ -1808,17 +1808,17 @@ class ScanRun {
     final urlsTestedCount = this.urlsTestedCount;
     final warningTraces = this.warningTraces;
     return {
-      'endTime': ?endTime,
-      'errorTrace': ?errorTrace,
-      'executionState': ?executionState,
-      'hasVulnerabilities': ?hasVulnerabilities,
-      'name': ?name,
-      'progressPercent': ?progressPercent,
-      'resultState': ?resultState,
-      'startTime': ?startTime,
-      'urlsCrawledCount': ?urlsCrawledCount,
-      'urlsTestedCount': ?urlsTestedCount,
-      'warningTraces': ?warningTraces,
+      if (endTime != null) 'endTime': endTime,
+      if (errorTrace != null) 'errorTrace': errorTrace,
+      if (executionState != null) 'executionState': executionState,
+      if (hasVulnerabilities != null) 'hasVulnerabilities': hasVulnerabilities,
+      if (name != null) 'name': name,
+      if (progressPercent != null) 'progressPercent': progressPercent,
+      if (resultState != null) 'resultState': resultState,
+      if (startTime != null) 'startTime': startTime,
+      if (urlsCrawledCount != null) 'urlsCrawledCount': urlsCrawledCount,
+      if (urlsTestedCount != null) 'urlsTestedCount': urlsTestedCount,
+      if (warningTraces != null) 'warningTraces': warningTraces,
     };
   }
 }
@@ -1890,9 +1890,9 @@ class ScanRunErrorTrace {
     final mostCommonHttpErrorCode = this.mostCommonHttpErrorCode;
     final scanConfigError = this.scanConfigError;
     return {
-      'code': ?code,
-      'mostCommonHttpErrorCode': ?mostCommonHttpErrorCode,
-      'scanConfigError': ?scanConfigError,
+      if (code != null) 'code': code,
+      if (mostCommonHttpErrorCode != null) 'mostCommonHttpErrorCode': mostCommonHttpErrorCode,
+      if (scanConfigError != null) 'scanConfigError': scanConfigError,
     };
   }
 }
@@ -1930,7 +1930,7 @@ class ScanRunWarningTrace {
 
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
-    return {'code': ?code};
+    return {if (code != null) 'code': code};
   }
 }
 
@@ -1960,8 +1960,8 @@ class Schedule {
     final intervalDurationDays = this.intervalDurationDays;
     final scheduleTime = this.scheduleTime;
     return {
-      'intervalDurationDays': ?intervalDurationDays,
-      'scheduleTime': ?scheduleTime,
+      if (intervalDurationDays != null) 'intervalDurationDays': intervalDurationDays,
+      if (scheduleTime != null) 'scheduleTime': scheduleTime,
     };
   }
 }
@@ -1992,7 +1992,7 @@ class ViolatingResource {
   core.Map<core.String, core.dynamic> toJson() {
     final contentType = this.contentType;
     final resourceUrl = this.resourceUrl;
-    return {'contentType': ?contentType, 'resourceUrl': ?resourceUrl};
+    return {if (contentType != null) 'contentType': contentType, if (resourceUrl != null) 'resourceUrl': resourceUrl};
   }
 }
 
@@ -2025,7 +2025,7 @@ class VulnerableHeaders {
   core.Map<core.String, core.dynamic> toJson() {
     final headers = this.headers;
     final missingHeaders = this.missingHeaders;
-    return {'headers': ?headers, 'missingHeaders': ?missingHeaders};
+    return {if (headers != null) 'headers': headers, if (missingHeaders != null) 'missingHeaders': missingHeaders};
   }
 }
 
@@ -2045,7 +2045,7 @@ class VulnerableParameters {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameterNames = this.parameterNames;
-    return {'parameterNames': ?parameterNames};
+    return {if (parameterNames != null) 'parameterNames': parameterNames};
   }
 }
 
@@ -2109,10 +2109,10 @@ class Xss {
     final stackTraces = this.stackTraces;
     final storedXssSeedingUrl = this.storedXssSeedingUrl;
     return {
-      'attackVector': ?attackVector,
-      'errorMessage': ?errorMessage,
-      'stackTraces': ?stackTraces,
-      'storedXssSeedingUrl': ?storedXssSeedingUrl,
+      if (attackVector != null) 'attackVector': attackVector,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (stackTraces != null) 'stackTraces': stackTraces,
+      if (storedXssSeedingUrl != null) 'storedXssSeedingUrl': storedXssSeedingUrl,
     };
   }
 }
@@ -2142,6 +2142,6 @@ class Xxe {
   core.Map<core.String, core.dynamic> toJson() {
     final payloadLocation = this.payloadLocation;
     final payloadValue = this.payloadValue;
-    return {'payloadLocation': ?payloadLocation, 'payloadValue': ?payloadValue};
+    return {if (payloadLocation != null) 'payloadLocation': payloadLocation, if (payloadValue != null) 'payloadValue': payloadValue};
   }
 }

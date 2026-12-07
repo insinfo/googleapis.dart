@@ -31,13 +31,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class PolicyTroubleshooterApi {
@@ -95,7 +95,7 @@ class IamResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v3/iam:troubleshoot';
@@ -190,11 +190,11 @@ class GoogleCloudPolicytroubleshooterIamV3AccessTuple {
     final permissionFqdn = this.permissionFqdn;
     final principal = this.principal;
     return {
-      'conditionContext': ?conditionContext,
-      'fullResourceName': ?fullResourceName,
-      'permission': ?permission,
-      'permissionFqdn': ?permissionFqdn,
-      'principal': ?principal,
+      if (conditionContext != null) 'conditionContext': conditionContext,
+      if (fullResourceName != null) 'fullResourceName': fullResourceName,
+      if (permission != null) 'permission': permission,
+      if (permissionFqdn != null) 'permissionFqdn': permissionFqdn,
+      if (principal != null) 'principal': principal,
     };
   }
 }
@@ -366,15 +366,15 @@ class GoogleCloudPolicytroubleshooterIamV3AllowBindingExplanation {
     final rolePermission = this.rolePermission;
     final rolePermissionRelevance = this.rolePermissionRelevance;
     return {
-      'allowAccessState': ?allowAccessState,
-      'combinedMembership': ?combinedMembership,
-      'condition': ?condition,
-      'conditionExplanation': ?conditionExplanation,
-      'memberships': ?memberships,
-      'relevance': ?relevance,
-      'role': ?role,
-      'rolePermission': ?rolePermission,
-      'rolePermissionRelevance': ?rolePermissionRelevance,
+      if (allowAccessState != null) 'allowAccessState': allowAccessState,
+      if (combinedMembership != null) 'combinedMembership': combinedMembership,
+      if (condition != null) 'condition': condition,
+      if (conditionExplanation != null) 'conditionExplanation': conditionExplanation,
+      if (memberships != null) 'memberships': memberships,
+      if (relevance != null) 'relevance': relevance,
+      if (role != null) 'role': role,
+      if (rolePermission != null) 'rolePermission': rolePermission,
+      if (rolePermissionRelevance != null) 'rolePermissionRelevance': rolePermissionRelevance,
     };
   }
 }
@@ -425,7 +425,7 @@ class GoogleCloudPolicytroubleshooterIamV3AllowBindingExplanationAnnotatedAllowM
   core.Map<core.String, core.dynamic> toJson() {
     final membership = this.membership;
     final relevance = this.relevance;
-    return {'membership': ?membership, 'relevance': ?relevance};
+    return {if (membership != null) 'membership': membership, if (relevance != null) 'relevance': relevance};
   }
 }
 
@@ -498,9 +498,9 @@ class GoogleCloudPolicytroubleshooterIamV3AllowPolicyExplanation {
     final explainedPolicies = this.explainedPolicies;
     final relevance = this.relevance;
     return {
-      'allowAccessState': ?allowAccessState,
-      'explainedPolicies': ?explainedPolicies,
-      'relevance': ?relevance,
+      if (allowAccessState != null) 'allowAccessState': allowAccessState,
+      if (explainedPolicies != null) 'explainedPolicies': explainedPolicies,
+      if (relevance != null) 'relevance': relevance,
     };
   }
 }
@@ -571,10 +571,10 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionContext {
     final request = this.request;
     final resource = this.resource;
     return {
-      'destination': ?destination,
-      'effectiveTags': ?effectiveTags,
-      'request': ?request,
-      'resource': ?resource,
+      if (destination != null) 'destination': destination,
+      if (effectiveTags != null) 'effectiveTags': effectiveTags,
+      if (request != null) 'request': request,
+      if (resource != null) 'resource': resource,
     };
   }
 }
@@ -660,12 +660,12 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionContextEffectiveTag {
     final tagKeyParentName = this.tagKeyParentName;
     final tagValue = this.tagValue;
     return {
-      'inherited': ?inherited,
-      'namespacedTagKey': ?namespacedTagKey,
-      'namespacedTagValue': ?namespacedTagValue,
-      'tagKey': ?tagKey,
-      'tagKeyParentName': ?tagKeyParentName,
-      'tagValue': ?tagValue,
+      if (inherited != null) 'inherited': inherited,
+      if (namespacedTagKey != null) 'namespacedTagKey': namespacedTagKey,
+      if (namespacedTagValue != null) 'namespacedTagValue': namespacedTagValue,
+      if (tagKey != null) 'tagKey': tagKey,
+      if (tagKeyParentName != null) 'tagKeyParentName': tagKeyParentName,
+      if (tagValue != null) 'tagValue': tagValue,
     };
   }
 }
@@ -697,7 +697,7 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionContextPeer {
   core.Map<core.String, core.dynamic> toJson() {
     final ip = this.ip;
     final port = this.port;
-    return {'ip': ?ip, 'port': ?port};
+    return {if (ip != null) 'ip': ip, if (port != null) 'port': port};
   }
 }
 
@@ -722,7 +722,7 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionContextRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final receiveTime = this.receiveTime;
-    return {'receiveTime': ?receiveTime};
+    return {if (receiveTime != null) 'receiveTime': receiveTime};
   }
 }
 
@@ -772,7 +772,7 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionContextResource {
     final name = this.name;
     final service = this.service;
     final type = this.type;
-    return {'name': ?name, 'service': ?service, 'type': ?type};
+    return {if (name != null) 'name': name, if (service != null) 'service': service, if (type != null) 'type': type};
   }
 }
 
@@ -828,9 +828,9 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionExplanation {
     final evaluationStates = this.evaluationStates;
     final value = this.value;
     return {
-      'errors': ?errors,
-      'evaluationStates': ?evaluationStates,
-      'value': ?value,
+      if (errors != null) 'errors': errors,
+      if (evaluationStates != null) 'evaluationStates': evaluationStates,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -881,7 +881,7 @@ class GoogleCloudPolicytroubleshooterIamV3ConditionExplanationEvaluationState {
     final errors = this.errors;
     final start = this.start;
     final value = this.value;
-    return {'end': ?end, 'errors': ?errors, 'start': ?start, 'value': ?value};
+    return {if (end != null) 'end': end, if (errors != null) 'errors': errors, if (start != null) 'start': start, if (value != null) 'value': value};
   }
 }
 
@@ -962,10 +962,10 @@ class GoogleCloudPolicytroubleshooterIamV3DenyPolicyExplanation {
     final permissionDeniable = this.permissionDeniable;
     final relevance = this.relevance;
     return {
-      'denyAccessState': ?denyAccessState,
-      'explainedResources': ?explainedResources,
-      'permissionDeniable': ?permissionDeniable,
-      'relevance': ?relevance,
+      if (denyAccessState != null) 'denyAccessState': denyAccessState,
+      if (explainedResources != null) 'explainedResources': explainedResources,
+      if (permissionDeniable != null) 'permissionDeniable': permissionDeniable,
+      if (relevance != null) 'relevance': relevance,
     };
   }
 }
@@ -1206,18 +1206,18 @@ class GoogleCloudPolicytroubleshooterIamV3DenyRuleExplanation {
     final exceptionPrincipals = this.exceptionPrincipals;
     final relevance = this.relevance;
     return {
-      'combinedDeniedPermission': ?combinedDeniedPermission,
-      'combinedDeniedPrincipal': ?combinedDeniedPrincipal,
-      'combinedExceptionPermission': ?combinedExceptionPermission,
-      'combinedExceptionPrincipal': ?combinedExceptionPrincipal,
-      'condition': ?condition,
-      'conditionExplanation': ?conditionExplanation,
-      'deniedPermissions': ?deniedPermissions,
-      'deniedPrincipals': ?deniedPrincipals,
-      'denyAccessState': ?denyAccessState,
-      'exceptionPermissions': ?exceptionPermissions,
-      'exceptionPrincipals': ?exceptionPrincipals,
-      'relevance': ?relevance,
+      if (combinedDeniedPermission != null) 'combinedDeniedPermission': combinedDeniedPermission,
+      if (combinedDeniedPrincipal != null) 'combinedDeniedPrincipal': combinedDeniedPrincipal,
+      if (combinedExceptionPermission != null) 'combinedExceptionPermission': combinedExceptionPermission,
+      if (combinedExceptionPrincipal != null) 'combinedExceptionPrincipal': combinedExceptionPrincipal,
+      if (condition != null) 'condition': condition,
+      if (conditionExplanation != null) 'conditionExplanation': conditionExplanation,
+      if (deniedPermissions != null) 'deniedPermissions': deniedPermissions,
+      if (deniedPrincipals != null) 'deniedPrincipals': deniedPrincipals,
+      if (denyAccessState != null) 'denyAccessState': denyAccessState,
+      if (exceptionPermissions != null) 'exceptionPermissions': exceptionPermissions,
+      if (exceptionPrincipals != null) 'exceptionPrincipals': exceptionPrincipals,
+      if (relevance != null) 'relevance': relevance,
     };
   }
 }
@@ -1271,7 +1271,7 @@ class GoogleCloudPolicytroubleshooterIamV3DenyRuleExplanationAnnotatedDenyPrinci
   core.Map<core.String, core.dynamic> toJson() {
     final membership = this.membership;
     final relevance = this.relevance;
-    return {'membership': ?membership, 'relevance': ?relevance};
+    return {if (membership != null) 'membership': membership, if (relevance != null) 'relevance': relevance};
   }
 }
 
@@ -1317,8 +1317,8 @@ class GoogleCloudPolicytroubleshooterIamV3DenyRuleExplanationAnnotatedPermission
     final permissionMatchingState = this.permissionMatchingState;
     final relevance = this.relevance;
     return {
-      'permissionMatchingState': ?permissionMatchingState,
-      'relevance': ?relevance,
+      if (permissionMatchingState != null) 'permissionMatchingState': permissionMatchingState,
+      if (relevance != null) 'relevance': relevance,
     };
   }
 }
@@ -1427,11 +1427,11 @@ class GoogleCloudPolicytroubleshooterIamV3ExplainedAllowPolicy {
     final policy = this.policy;
     final relevance = this.relevance;
     return {
-      'allowAccessState': ?allowAccessState,
-      'bindingExplanations': ?bindingExplanations,
-      'fullResourceName': ?fullResourceName,
-      'policy': ?policy,
-      'relevance': ?relevance,
+      if (allowAccessState != null) 'allowAccessState': allowAccessState,
+      if (bindingExplanations != null) 'bindingExplanations': bindingExplanations,
+      if (fullResourceName != null) 'fullResourceName': fullResourceName,
+      if (policy != null) 'policy': policy,
+      if (relevance != null) 'relevance': relevance,
     };
   }
 }
@@ -1527,10 +1527,10 @@ class GoogleCloudPolicytroubleshooterIamV3ExplainedDenyPolicy {
     final relevance = this.relevance;
     final ruleExplanations = this.ruleExplanations;
     return {
-      'denyAccessState': ?denyAccessState,
-      'policy': ?policy,
-      'relevance': ?relevance,
-      'ruleExplanations': ?ruleExplanations,
+      if (denyAccessState != null) 'denyAccessState': denyAccessState,
+      if (policy != null) 'policy': policy,
+      if (relevance != null) 'relevance': relevance,
+      if (ruleExplanations != null) 'ruleExplanations': ruleExplanations,
     };
   }
 }
@@ -1623,10 +1623,10 @@ class GoogleCloudPolicytroubleshooterIamV3ExplainedDenyResource {
     final fullResourceName = this.fullResourceName;
     final relevance = this.relevance;
     return {
-      'denyAccessState': ?denyAccessState,
-      'explainedPolicies': ?explainedPolicies,
-      'fullResourceName': ?fullResourceName,
-      'relevance': ?relevance,
+      if (denyAccessState != null) 'denyAccessState': denyAccessState,
+      if (explainedPolicies != null) 'explainedPolicies': explainedPolicies,
+      if (fullResourceName != null) 'fullResourceName': fullResourceName,
+      if (relevance != null) 'relevance': relevance,
     };
   }
 }
@@ -1653,7 +1653,7 @@ class GoogleCloudPolicytroubleshooterIamV3TroubleshootIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accessTuple = this.accessTuple;
-    return {'accessTuple': ?accessTuple};
+    return {if (accessTuple != null) 'accessTuple': accessTuple};
   }
 }
 
@@ -1724,10 +1724,10 @@ class GoogleCloudPolicytroubleshooterIamV3TroubleshootIamPolicyResponse {
     final denyPolicyExplanation = this.denyPolicyExplanation;
     final overallAccessState = this.overallAccessState;
     return {
-      'accessTuple': ?accessTuple,
-      'allowPolicyExplanation': ?allowPolicyExplanation,
-      'denyPolicyExplanation': ?denyPolicyExplanation,
-      'overallAccessState': ?overallAccessState,
+      if (accessTuple != null) 'accessTuple': accessTuple,
+      if (allowPolicyExplanation != null) 'allowPolicyExplanation': allowPolicyExplanation,
+      if (denyPolicyExplanation != null) 'denyPolicyExplanation': denyPolicyExplanation,
+      if (overallAccessState != null) 'overallAccessState': overallAccessState,
     };
   }
 }
@@ -1776,7 +1776,7 @@ class GoogleIamV1AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -1887,7 +1887,7 @@ class GoogleIamV1Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -2012,10 +2012,10 @@ class GoogleIamV1Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2155,11 +2155,11 @@ class GoogleIamV2DenyRule {
     final exceptionPermissions = this.exceptionPermissions;
     final exceptionPrincipals = this.exceptionPrincipals;
     return {
-      'denialCondition': ?denialCondition,
-      'deniedPermissions': ?deniedPermissions,
-      'deniedPrincipals': ?deniedPrincipals,
-      'exceptionPermissions': ?exceptionPermissions,
-      'exceptionPrincipals': ?exceptionPrincipals,
+      if (denialCondition != null) 'denialCondition': denialCondition,
+      if (deniedPermissions != null) 'deniedPermissions': deniedPermissions,
+      if (deniedPrincipals != null) 'deniedPrincipals': deniedPrincipals,
+      if (exceptionPermissions != null) 'exceptionPermissions': exceptionPermissions,
+      if (exceptionPrincipals != null) 'exceptionPrincipals': exceptionPrincipals,
     };
   }
 }
@@ -2281,16 +2281,16 @@ class GoogleIamV2Policy {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'annotations': ?annotations,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'kind': ?kind,
-      'name': ?name,
-      'rules': ?rules,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (annotations != null) 'annotations': annotations,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (rules != null) 'rules': rules,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2320,7 +2320,7 @@ class GoogleIamV2PolicyRule {
   core.Map<core.String, core.dynamic> toJson() {
     final denyRule = this.denyRule;
     final description = this.description;
-    return {'denyRule': ?denyRule, 'description': ?description};
+    return {if (denyRule != null) 'denyRule': denyRule, if (description != null) 'description': description};
   }
 }
 

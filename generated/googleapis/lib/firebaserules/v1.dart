@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Creates and manages rules that determine when a Firebase Rules-enabled
@@ -127,7 +127,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':test';
@@ -191,7 +191,7 @@ class ProjectsReleasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/releases';
@@ -225,7 +225,7 @@ class ProjectsReleasesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -258,7 +258,7 @@ class ProjectsReleasesResource {
   /// this method will complete with the same error.
   async.Future<Release> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -305,10 +305,8 @@ class ProjectsReleasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'executableVersion': ?executableVersion == null
-          ? null
-          : [executableVersion],
-      'fields': ?$fields == null ? null : [$fields],
+      if (executableVersion != null) 'executableVersion': [executableVersion],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':getExecutable';
@@ -376,10 +374,10 @@ class ProjectsReleasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/releases';
@@ -424,7 +422,7 @@ class ProjectsReleasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -476,7 +474,7 @@ class ProjectsRulesetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/rulesets';
@@ -512,7 +510,7 @@ class ProjectsRulesetsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -545,7 +543,7 @@ class ProjectsRulesetsResource {
   /// this method will complete with the same error.
   async.Future<Ruleset> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -602,10 +600,10 @@ class ProjectsRulesetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/rulesets';
@@ -647,7 +645,7 @@ class Arg {
   core.Map<core.String, core.dynamic> toJson() {
     final anyValue = this.anyValue;
     final exactValue = this.exactValue;
-    return {'anyValue': ?anyValue, 'exactValue': ?exactValue};
+    return {if (anyValue != null) 'anyValue': anyValue, if (exactValue != null) 'exactValue': exactValue};
   }
 }
 
@@ -701,9 +699,9 @@ class ExpressionReport {
     final sourcePosition = this.sourcePosition;
     final values = this.values;
     return {
-      'children': ?children,
-      'sourcePosition': ?sourcePosition,
-      'values': ?values,
+      if (children != null) 'children': children,
+      if (sourcePosition != null) 'sourcePosition': sourcePosition,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -745,7 +743,7 @@ class File {
     final content = this.content;
     final fingerprint = this.fingerprint;
     final name = this.name;
-    return {'content': ?content, 'fingerprint': ?fingerprint, 'name': ?name};
+    return {if (content != null) 'content': content, if (fingerprint != null) 'fingerprint': fingerprint, if (name != null) 'name': name};
   }
 }
 
@@ -772,7 +770,7 @@ class FunctionCall {
   core.Map<core.String, core.dynamic> toJson() {
     final args = this.args;
     final function = this.function;
-    return {'args': ?args, 'function': ?function};
+    return {if (args != null) 'args': args, if (function != null) 'function': function};
   }
 }
 
@@ -822,7 +820,7 @@ class FunctionMock {
     final args = this.args;
     final function = this.function;
     final result = this.result;
-    return {'args': ?args, 'function': ?function, 'result': ?result};
+    return {if (args != null) 'args': args, if (function != null) 'function': function, if (result != null) 'result': result};
   }
 }
 
@@ -897,12 +895,12 @@ class GetReleaseExecutableResponse {
     final syncTime = this.syncTime;
     final updateTime = this.updateTime;
     return {
-      'executable': ?executable,
-      'executableVersion': ?executableVersion,
-      'language': ?language,
-      'rulesetName': ?rulesetName,
-      'syncTime': ?syncTime,
-      'updateTime': ?updateTime,
+      if (executable != null) 'executable': executable,
+      if (executableVersion != null) 'executableVersion': executableVersion,
+      if (language != null) 'language': language,
+      if (rulesetName != null) 'rulesetName': rulesetName,
+      if (syncTime != null) 'syncTime': syncTime,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -943,9 +941,9 @@ class Issue {
     final severity = this.severity;
     final sourcePosition = this.sourcePosition;
     return {
-      'description': ?description,
-      'severity': ?severity,
-      'sourcePosition': ?sourcePosition,
+      if (description != null) 'description': description,
+      if (severity != null) 'severity': severity,
+      if (sourcePosition != null) 'sourcePosition': sourcePosition,
     };
   }
 }
@@ -977,7 +975,7 @@ class ListReleasesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final releases = this.releases;
-    return {'nextPageToken': ?nextPageToken, 'releases': ?releases};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (releases != null) 'releases': releases};
   }
 }
 
@@ -1008,7 +1006,7 @@ class ListRulesetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final rulesets = this.rulesets;
-    return {'nextPageToken': ?nextPageToken, 'rulesets': ?rulesets};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (rulesets != null) 'rulesets': rulesets};
   }
 }
 
@@ -1030,7 +1028,7 @@ class Metadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final services = this.services;
-    return {'services': ?services};
+    return {if (services != null) 'services': services};
   }
 }
 
@@ -1077,10 +1075,10 @@ class Release {
     final rulesetName = this.rulesetName;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'name': ?name,
-      'rulesetName': ?rulesetName,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (rulesetName != null) 'rulesetName': rulesetName,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -1113,7 +1111,7 @@ class Result {
   core.Map<core.String, core.dynamic> toJson() {
     final undefined = this.undefined;
     final value = this.value;
-    return {'undefined': ?undefined, 'value': ?value};
+    return {if (undefined != null) 'undefined': undefined, if (value != null) 'value': value};
   }
 }
 
@@ -1183,11 +1181,11 @@ class Ruleset {
     final name = this.name;
     final source = this.source;
     return {
-      'attachmentPoint': ?attachmentPoint,
-      'createTime': ?createTime,
-      'metadata': ?metadata,
-      'name': ?name,
-      'source': ?source,
+      if (attachmentPoint != null) 'attachmentPoint': attachmentPoint,
+      if (createTime != null) 'createTime': createTime,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -1213,7 +1211,7 @@ class Source {
 
   core.Map<core.String, core.dynamic> toJson() {
     final files = this.files;
-    return {'files': ?files};
+    return {if (files != null) 'files': files};
   }
 }
 
@@ -1263,11 +1261,11 @@ class SourcePosition {
     final fileName = this.fileName;
     final line = this.line;
     return {
-      'column': ?column,
-      'currentOffset': ?currentOffset,
-      'endOffset': ?endOffset,
-      'fileName': ?fileName,
-      'line': ?line,
+      if (column != null) 'column': column,
+      if (currentOffset != null) 'currentOffset': currentOffset,
+      if (endOffset != null) 'endOffset': endOffset,
+      if (fileName != null) 'fileName': fileName,
+      if (line != null) 'line': line,
     };
   }
 }
@@ -1370,12 +1368,12 @@ class TestCase {
     final request = this.request;
     final resource = this.resource;
     return {
-      'expectation': ?expectation,
-      'expressionReportLevel': ?expressionReportLevel,
-      'functionMocks': ?functionMocks,
-      'pathEncoding': ?pathEncoding,
-      'request': ?request,
-      'resource': ?resource,
+      if (expectation != null) 'expectation': expectation,
+      if (expressionReportLevel != null) 'expressionReportLevel': expressionReportLevel,
+      if (functionMocks != null) 'functionMocks': functionMocks,
+      if (pathEncoding != null) 'pathEncoding': pathEncoding,
+      if (request != null) 'request': request,
+      if (resource != null) 'resource': resource,
     };
   }
 }
@@ -1481,12 +1479,12 @@ class TestResult {
     final state = this.state;
     final visitedExpressions = this.visitedExpressions;
     return {
-      'debugMessages': ?debugMessages,
-      'errorPosition': ?errorPosition,
-      'expressionReports': ?expressionReports,
-      'functionCalls': ?functionCalls,
-      'state': ?state,
-      'visitedExpressions': ?visitedExpressions,
+      if (debugMessages != null) 'debugMessages': debugMessages,
+      if (errorPosition != null) 'errorPosition': errorPosition,
+      if (expressionReports != null) 'expressionReports': expressionReports,
+      if (functionCalls != null) 'functionCalls': functionCalls,
+      if (state != null) 'state': state,
+      if (visitedExpressions != null) 'visitedExpressions': visitedExpressions,
     };
   }
 }
@@ -1528,7 +1526,7 @@ class TestRulesetRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final testSuite = this.testSuite;
-    return {'source': ?source, 'testSuite': ?testSuite};
+    return {if (source != null) 'source': source, if (testSuite != null) 'testSuite': testSuite};
   }
 }
 
@@ -1567,7 +1565,7 @@ class TestRulesetResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final issues = this.issues;
     final testResults = this.testResults;
-    return {'issues': ?issues, 'testResults': ?testResults};
+    return {if (issues != null) 'issues': issues, if (testResults != null) 'testResults': testResults};
   }
 }
 
@@ -1595,7 +1593,7 @@ class TestSuite {
 
   core.Map<core.String, core.dynamic> toJson() {
     final testCases = this.testCases;
-    return {'testCases': ?testCases};
+    return {if (testCases != null) 'testCases': testCases};
   }
 }
 
@@ -1626,7 +1624,7 @@ class UpdateReleaseRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final release = this.release;
     final updateMask = this.updateMask;
-    return {'release': ?release, 'updateMask': ?updateMask};
+    return {if (release != null) 'release': release, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -1650,7 +1648,7 @@ class ValueCount {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final value = this.value;
-    return {'count': ?count, 'value': ?value};
+    return {if (count != null) 'count': count, if (value != null) 'value': value};
   }
 }
 
@@ -1680,6 +1678,6 @@ class VisitedExpression {
   core.Map<core.String, core.dynamic> toJson() {
     final sourcePosition = this.sourcePosition;
     final value = this.value;
-    return {'sourcePosition': ?sourcePosition, 'value': ?value};
+    return {if (sourcePosition != null) 'sourcePosition': sourcePosition, if (value != null) 'value': value};
   }
 }

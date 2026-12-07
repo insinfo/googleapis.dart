@@ -56,13 +56,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Chrome Management API is a suite of services that allows Chrome
@@ -211,11 +211,11 @@ class CustomersAppsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -275,11 +275,11 @@ class CustomersAppsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extensionId': ?extensionId == null ? null : [extensionId],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extensionId != null) 'extensionId': [extensionId],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -339,11 +339,11 @@ class CustomersAppsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extensionId': ?extensionId == null ? null : [extensionId],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extensionId != null) 'extensionId': [extensionId],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -394,7 +394,7 @@ class CustomersAppsAndroidResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -442,7 +442,7 @@ class CustomersAppsChromeResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -489,7 +489,7 @@ class CustomersAppsWebResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -554,7 +554,7 @@ class CustomersCertificateProvisioningProcessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':claim';
@@ -597,7 +597,7 @@ class CustomersCertificateProvisioningProcessesResource {
   async.Future<GoogleChromeManagementVersionsV1CertificateProvisioningProcess>
   get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -644,7 +644,7 @@ class CustomersCertificateProvisioningProcessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setFailure';
@@ -696,7 +696,7 @@ class CustomersCertificateProvisioningProcessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':signData';
@@ -747,7 +747,7 @@ class CustomersCertificateProvisioningProcessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':uploadCertificate';
@@ -797,7 +797,7 @@ class CustomersCertificateProvisioningProcessesOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -842,7 +842,7 @@ class CustomersChromeBrowsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -881,7 +881,7 @@ class CustomersChromeBrowsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -966,11 +966,11 @@ class CustomersChromeBrowsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/chromeBrowsers';
@@ -1015,7 +1015,7 @@ class CustomersChromeBrowsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1063,8 +1063,8 @@ class CustomersChromeBrowsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1121,10 +1121,8 @@ class CustomersConnectorConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'connectorConfigId': ?connectorConfigId == null
-          ? null
-          : [connectorConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (connectorConfigId != null) 'connectorConfigId': [connectorConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectorConfigs';
@@ -1163,7 +1161,7 @@ class CustomersConnectorConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1201,7 +1199,7 @@ class CustomersConnectorConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1251,9 +1249,9 @@ class CustomersConnectorConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectorConfigs';
@@ -1299,8 +1297,8 @@ class CustomersConnectorConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1360,10 +1358,8 @@ class CustomersEnrollmentTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'enrollmentTokenId': ?enrollmentTokenId == null
-          ? null
-          : [enrollmentTokenId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enrollmentTokenId != null) 'enrollmentTokenId': [enrollmentTokenId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/enrollmentTokens';
@@ -1402,7 +1398,7 @@ class CustomersEnrollmentTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1457,10 +1453,10 @@ class CustomersEnrollmentTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/enrollmentTokens';
@@ -1502,7 +1498,7 @@ class CustomersEnrollmentTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':revoke';
@@ -1557,7 +1553,7 @@ class CustomersEnterpriseSecurityInsightsResource {
   async.Future<GoogleChromeManagementVersionsV1CheckEnablementStatusResponse>
   checkEnablementStatus(core.String customer, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1603,7 +1599,7 @@ class CustomersEnterpriseSecurityInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1649,7 +1645,7 @@ class CustomersEnterpriseSecurityInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1703,8 +1699,8 @@ class CustomersEnterpriseSecurityInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1823,13 +1819,13 @@ class CustomersEnterpriseSecurityInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'breakdown': ?breakdown == null ? null : [breakdown],
-      'filter': ?filter == null ? null : [filter],
-      'fixedTimeRange': ?fixedTimeRange == null ? null : [fixedTimeRange],
-      'metric': ?metric == null ? null : [metric],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (breakdown != null) 'breakdown': [breakdown],
+      if (filter != null) 'filter': [filter],
+      if (fixedTimeRange != null) 'fixedTimeRange': [fixedTimeRange],
+      if (metric != null) 'metric': [metric],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1884,8 +1880,8 @@ class CustomersEnterpriseSecurityInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1994,13 +1990,13 @@ class CustomersEnterpriseSecurityInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'breakdown': ?breakdown == null ? null : [breakdown],
-      'filter': ?filter == null ? null : [filter],
-      'fixedTimeRange': ?fixedTimeRange == null ? null : [fixedTimeRange],
-      'metric': ?metric == null ? null : [metric],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (breakdown != null) 'breakdown': [breakdown],
+      if (filter != null) 'filter': [filter],
+      if (fixedTimeRange != null) 'fixedTimeRange': [fixedTimeRange],
+      if (metric != null) 'metric': [metric],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2050,7 +2046,7 @@ class CustomersProfilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2088,7 +2084,7 @@ class CustomersProfilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2170,11 +2166,11 @@ class CustomersProfilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/profiles';
@@ -2225,7 +2221,7 @@ class CustomersProfilesCommandsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/commands';
@@ -2266,7 +2262,7 @@ class CustomersProfilesCommandsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2317,9 +2313,9 @@ class CustomersProfilesCommandsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/commands';
@@ -2377,10 +2373,10 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'date.day': ?date_day == null ? null : ['${date_day}'],
-      'date.month': ?date_month == null ? null : ['${date_month}'],
-      'date.year': ?date_year == null ? null : ['${date_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (date_day != null) 'date.day': ['${date_day}'],
+      if (date_month != null) 'date.month': ['${date_month}'],
+      if (date_year != null) 'date.year': ['${date_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2430,8 +2426,8 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2487,10 +2483,10 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2556,10 +2552,10 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxAueDate': ?maxAueDate == null ? null : [maxAueDate],
-      'minAueDate': ?minAueDate == null ? null : [minAueDate],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxAueDate != null) 'maxAueDate': [maxAueDate],
+      if (minAueDate != null) 'minAueDate': [minAueDate],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2616,9 +2612,9 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2672,9 +2668,9 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2734,11 +2730,11 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2795,11 +2791,11 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2855,10 +2851,10 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'date.day': ?date_day == null ? null : ['${date_day}'],
-      'date.month': ?date_month == null ? null : ['${date_month}'],
-      'date.year': ?date_year == null ? null : ['${date_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (date_day != null) 'date.day': ['${date_day}'],
+      if (date_month != null) 'date.month': ['${date_month}'],
+      if (date_year != null) 'date.year': ['${date_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2914,10 +2910,10 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'date.day': ?date_day == null ? null : ['${date_day}'],
-      'date.month': ?date_month == null ? null : ['${date_month}'],
-      'date.year': ?date_year == null ? null : ['${date_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (date_day != null) 'date.day': ['${date_day}'],
+      if (date_month != null) 'date.month': ['${date_month}'],
+      if (date_year != null) 'date.year': ['${date_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2981,12 +2977,12 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3054,12 +3050,12 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'printerOrgUnitId': ?printerOrgUnitId == null ? null : [printerOrgUnitId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (printerOrgUnitId != null) 'printerOrgUnitId': [printerOrgUnitId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3126,12 +3122,12 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'printerOrgUnitId': ?printerOrgUnitId == null ? null : [printerOrgUnitId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (printerOrgUnitId != null) 'printerOrgUnitId': [printerOrgUnitId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3203,12 +3199,12 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'printerOrgUnitId': ?printerOrgUnitId == null ? null : [printerOrgUnitId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (printerOrgUnitId != null) 'printerOrgUnitId': [printerOrgUnitId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3287,14 +3283,14 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'appId': ?appId == null ? null : [appId],
-      'appType': ?appType == null ? null : [appType],
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (appId != null) 'appId': [appId],
+      if (appType != null) 'appType': [appType],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3374,14 +3370,14 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'appId': ?appId == null ? null : [appId],
-      'appType': ?appType == null ? null : [appType],
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'orgUnitId': ?orgUnitId == null ? null : [orgUnitId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (appId != null) 'appId': [appId],
+      if (appType != null) 'appType': [appType],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (orgUnitId != null) 'orgUnitId': [orgUnitId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3455,11 +3451,11 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3528,12 +3524,12 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'app': ?app == null ? null : [app],
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (app != null) 'app': [app],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3604,12 +3600,12 @@ class CustomersReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'app': ?app == null ? null : [app],
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (app != null) 'app': [app],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3683,8 +3679,8 @@ class CustomersTelemetryDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3752,11 +3748,11 @@ class CustomersTelemetryDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/telemetry/devices';
@@ -3830,11 +3826,11 @@ class CustomersTelemetryEventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/telemetry/events';
@@ -3883,7 +3879,7 @@ class CustomersTelemetryNotificationConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3926,7 +3922,7 @@ class CustomersTelemetryNotificationConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3978,9 +3974,9 @@ class CustomersTelemetryNotificationConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4034,8 +4030,8 @@ class CustomersTelemetryUsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4091,11 +4087,11 @@ class CustomersTelemetryUsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/telemetry/users';
@@ -4151,7 +4147,7 @@ class CustomersThirdPartyProfileUsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':move';
@@ -4208,7 +4204,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -4250,7 +4246,7 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4307,13 +4303,11 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4351,7 +4345,7 @@ class GoogleChromeManagementV1AndroidAppInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -4369,7 +4363,7 @@ class GoogleChromeManagementV1AndroidAppPermission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -4584,26 +4578,26 @@ class GoogleChromeManagementV1AppDetails {
     final serviceError = this.serviceError;
     final type = this.type;
     return {
-      'androidAppInfo': ?androidAppInfo,
-      'appId': ?appId,
-      'categoryIds': ?categoryIds,
-      'chromeAppInfo': ?chromeAppInfo,
-      'description': ?description,
-      'detailUri': ?detailUri,
-      'displayName': ?displayName,
-      'firstPublishTime': ?firstPublishTime,
-      'homepageUri': ?homepageUri,
-      'iconUri': ?iconUri,
-      'isPaidApp': ?isPaidApp,
-      'latestPublishTime': ?latestPublishTime,
-      'name': ?name,
-      'privacyPolicyUri': ?privacyPolicyUri,
-      'publisher': ?publisher,
-      'reviewNumber': ?reviewNumber,
-      'reviewRating': ?reviewRating,
-      'revisionId': ?revisionId,
-      'serviceError': ?serviceError,
-      'type': ?type,
+      if (androidAppInfo != null) 'androidAppInfo': androidAppInfo,
+      if (appId != null) 'appId': appId,
+      if (categoryIds != null) 'categoryIds': categoryIds,
+      if (chromeAppInfo != null) 'chromeAppInfo': chromeAppInfo,
+      if (description != null) 'description': description,
+      if (detailUri != null) 'detailUri': detailUri,
+      if (displayName != null) 'displayName': displayName,
+      if (firstPublishTime != null) 'firstPublishTime': firstPublishTime,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (iconUri != null) 'iconUri': iconUri,
+      if (isPaidApp != null) 'isPaidApp': isPaidApp,
+      if (latestPublishTime != null) 'latestPublishTime': latestPublishTime,
+      if (name != null) 'name': name,
+      if (privacyPolicyUri != null) 'privacyPolicyUri': privacyPolicyUri,
+      if (publisher != null) 'publisher': publisher,
+      if (reviewNumber != null) 'reviewNumber': reviewNumber,
+      if (reviewRating != null) 'reviewRating': reviewRating,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (serviceError != null) 'serviceError': serviceError,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4633,7 +4627,7 @@ class GoogleChromeManagementV1AppReport {
   core.Map<core.String, core.dynamic> toJson() {
     final reportTime = this.reportTime;
     final usageData = this.usageData;
-    return {'reportTime': ?reportTime, 'usageData': ?usageData};
+    return {if (reportTime != null) 'reportTime': reportTime, if (usageData != null) 'usageData': usageData};
   }
 }
 
@@ -4695,10 +4689,10 @@ class GoogleChromeManagementV1AppUsageData {
     final appType = this.appType;
     final runningDuration = this.runningDuration;
     return {
-      'appId': ?appId,
-      'appInstanceId': ?appInstanceId,
-      'appType': ?appType,
-      'runningDuration': ?runningDuration,
+      if (appId != null) 'appId': appId,
+      if (appInstanceId != null) 'appInstanceId': appInstanceId,
+      if (appType != null) 'appType': appType,
+      if (runningDuration != null) 'runningDuration': runningDuration,
     };
   }
 }
@@ -4779,13 +4773,13 @@ class GoogleChromeManagementV1AudioStatusReport {
     final outputVolume = this.outputVolume;
     final reportTime = this.reportTime;
     return {
-      'inputDevice': ?inputDevice,
-      'inputGain': ?inputGain,
-      'inputMute': ?inputMute,
-      'outputDevice': ?outputDevice,
-      'outputMute': ?outputMute,
-      'outputVolume': ?outputVolume,
-      'reportTime': ?reportTime,
+      if (inputDevice != null) 'inputDevice': inputDevice,
+      if (inputGain != null) 'inputGain': inputGain,
+      if (inputMute != null) 'inputMute': inputMute,
+      if (outputDevice != null) 'outputDevice': outputDevice,
+      if (outputMute != null) 'outputMute': outputMute,
+      if (outputVolume != null) 'outputVolume': outputVolume,
+      if (reportTime != null) 'reportTime': reportTime,
     };
   }
 }
@@ -4864,12 +4858,12 @@ class GoogleChromeManagementV1BatteryInfo {
     final serialNumber = this.serialNumber;
     final technology = this.technology;
     return {
-      'designCapacity': ?designCapacity,
-      'designMinVoltage': ?designMinVoltage,
-      'manufactureDate': ?manufactureDate,
-      'manufacturer': ?manufacturer,
-      'serialNumber': ?serialNumber,
-      'technology': ?technology,
+      if (designCapacity != null) 'designCapacity': designCapacity,
+      if (designMinVoltage != null) 'designMinVoltage': designMinVoltage,
+      if (manufactureDate != null) 'manufactureDate': manufactureDate,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (serialNumber != null) 'serialNumber': serialNumber,
+      if (technology != null) 'technology': technology,
     };
   }
 }
@@ -4962,14 +4956,14 @@ class GoogleChromeManagementV1BatterySampleReport {
     final temperature = this.temperature;
     final voltage = this.voltage;
     return {
-      'chargeRate': ?chargeRate,
-      'current': ?current,
-      'dischargeRate': ?dischargeRate,
-      'remainingCapacity': ?remainingCapacity,
-      'reportTime': ?reportTime,
-      'status': ?status,
-      'temperature': ?temperature,
-      'voltage': ?voltage,
+      if (chargeRate != null) 'chargeRate': chargeRate,
+      if (current != null) 'current': current,
+      if (dischargeRate != null) 'dischargeRate': dischargeRate,
+      if (remainingCapacity != null) 'remainingCapacity': remainingCapacity,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (status != null) 'status': status,
+      if (temperature != null) 'temperature': temperature,
+      if (voltage != null) 'voltage': voltage,
     };
   }
 }
@@ -5056,12 +5050,12 @@ class GoogleChromeManagementV1BatteryStatusReport {
     final sample = this.sample;
     final serialNumber = this.serialNumber;
     return {
-      'batteryHealth': ?batteryHealth,
-      'cycleCount': ?cycleCount,
-      'fullChargeCapacity': ?fullChargeCapacity,
-      'reportTime': ?reportTime,
-      'sample': ?sample,
-      'serialNumber': ?serialNumber,
+      if (batteryHealth != null) 'batteryHealth': batteryHealth,
+      if (cycleCount != null) 'cycleCount': cycleCount,
+      if (fullChargeCapacity != null) 'fullChargeCapacity': fullChargeCapacity,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (sample != null) 'sample': sample,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -5128,12 +5122,12 @@ class GoogleChromeManagementV1BootPerformanceReport {
     final shutdownReason = this.shutdownReason;
     final shutdownTime = this.shutdownTime;
     return {
-      'bootUpDuration': ?bootUpDuration,
-      'bootUpTime': ?bootUpTime,
-      'reportTime': ?reportTime,
-      'shutdownDuration': ?shutdownDuration,
-      'shutdownReason': ?shutdownReason,
-      'shutdownTime': ?shutdownTime,
+      if (bootUpDuration != null) 'bootUpDuration': bootUpDuration,
+      if (bootUpTime != null) 'bootUpTime': bootUpTime,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (shutdownDuration != null) 'shutdownDuration': shutdownDuration,
+      if (shutdownReason != null) 'shutdownReason': shutdownReason,
+      if (shutdownTime != null) 'shutdownTime': shutdownTime,
     };
   }
 }
@@ -5204,11 +5198,11 @@ class GoogleChromeManagementV1BrowserVersion {
     final system = this.system;
     final version = this.version;
     return {
-      'channel': ?channel,
-      'count': ?count,
-      'deviceOsVersion': ?deviceOsVersion,
-      'system': ?system,
-      'version': ?version,
+      if (channel != null) 'channel': channel,
+      if (count != null) 'count': count,
+      if (deviceOsVersion != null) 'deviceOsVersion': deviceOsVersion,
+      if (system != null) 'system': system,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -5363,19 +5357,19 @@ class GoogleChromeManagementV1ChromeAppInfo {
     final supportEnabled = this.supportEnabled;
     final type = this.type;
     return {
-      'googleOwned': ?googleOwned,
-      'isCwsHosted': ?isCwsHosted,
-      'isExtensionPolicySupported': ?isExtensionPolicySupported,
-      'isKioskOnly': ?isKioskOnly,
-      'isTheme': ?isTheme,
-      'kioskEnabled': ?kioskEnabled,
-      'manifestVersion': ?manifestVersion,
-      'minUserCount': ?minUserCount,
-      'permissions': ?permissions,
-      'riskAssessment': ?riskAssessment,
-      'siteAccess': ?siteAccess,
-      'supportEnabled': ?supportEnabled,
-      'type': ?type,
+      if (googleOwned != null) 'googleOwned': googleOwned,
+      if (isCwsHosted != null) 'isCwsHosted': isCwsHosted,
+      if (isExtensionPolicySupported != null) 'isExtensionPolicySupported': isExtensionPolicySupported,
+      if (isKioskOnly != null) 'isKioskOnly': isKioskOnly,
+      if (isTheme != null) 'isTheme': isTheme,
+      if (kioskEnabled != null) 'kioskEnabled': kioskEnabled,
+      if (manifestVersion != null) 'manifestVersion': manifestVersion,
+      if (minUserCount != null) 'minUserCount': minUserCount,
+      if (permissions != null) 'permissions': permissions,
+      if (riskAssessment != null) 'riskAssessment': riskAssessment,
+      if (siteAccess != null) 'siteAccess': siteAccess,
+      if (supportEnabled != null) 'supportEnabled': supportEnabled,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5417,9 +5411,9 @@ class GoogleChromeManagementV1ChromeAppPermission {
     final documentationUri = this.documentationUri;
     final type = this.type;
     return {
-      'accessUserData': ?accessUserData,
-      'documentationUri': ?documentationUri,
-      'type': ?type,
+      if (accessUserData != null) 'accessUserData': accessUserData,
+      if (documentationUri != null) 'documentationUri': documentationUri,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5494,13 +5488,13 @@ class GoogleChromeManagementV1ChromeAppRequest {
     final latestRequestTime = this.latestRequestTime;
     final requestCount = this.requestCount;
     return {
-      'appDetails': ?appDetails,
-      'appId': ?appId,
-      'detailUri': ?detailUri,
-      'displayName': ?displayName,
-      'iconUri': ?iconUri,
-      'latestRequestTime': ?latestRequestTime,
-      'requestCount': ?requestCount,
+      if (appDetails != null) 'appDetails': appDetails,
+      if (appId != null) 'appId': appId,
+      if (detailUri != null) 'detailUri': detailUri,
+      if (displayName != null) 'displayName': displayName,
+      if (iconUri != null) 'iconUri': iconUri,
+      if (latestRequestTime != null) 'latestRequestTime': latestRequestTime,
+      if (requestCount != null) 'requestCount': requestCount,
     };
   }
 }
@@ -5520,7 +5514,7 @@ class GoogleChromeManagementV1ChromeAppSiteAccess {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hostMatch = this.hostMatch;
-    return {'hostMatch': ?hostMatch};
+    return {if (hostMatch != null) 'hostMatch': hostMatch};
   }
 }
 
@@ -5549,8 +5543,8 @@ class GoogleChromeManagementV1CountActiveDevicesResponse {
     final sevenDaysCount = this.sevenDaysCount;
     final thirtyDaysCount = this.thirtyDaysCount;
     return {
-      'sevenDaysCount': ?sevenDaysCount,
-      'thirtyDaysCount': ?thirtyDaysCount,
+      if (sevenDaysCount != null) 'sevenDaysCount': sevenDaysCount,
+      if (thirtyDaysCount != null) 'thirtyDaysCount': thirtyDaysCount,
     };
   }
 }
@@ -5591,9 +5585,9 @@ class GoogleChromeManagementV1CountChromeAppRequestsResponse {
     final requestedApps = this.requestedApps;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'requestedApps': ?requestedApps,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (requestedApps != null) 'requestedApps': requestedApps,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -5629,9 +5623,9 @@ class GoogleChromeManagementV1CountChromeBrowsersNeedingAttentionResponse {
     final pendingBrowserUpdateCount = this.pendingBrowserUpdateCount;
     final recentlyEnrolledCount = this.recentlyEnrolledCount;
     return {
-      'noRecentActivityCount': ?noRecentActivityCount,
-      'pendingBrowserUpdateCount': ?pendingBrowserUpdateCount,
-      'recentlyEnrolledCount': ?recentlyEnrolledCount,
+      if (noRecentActivityCount != null) 'noRecentActivityCount': noRecentActivityCount,
+      if (pendingBrowserUpdateCount != null) 'pendingBrowserUpdateCount': pendingBrowserUpdateCount,
+      if (recentlyEnrolledCount != null) 'recentlyEnrolledCount': recentlyEnrolledCount,
     };
   }
 }
@@ -5664,7 +5658,7 @@ class GoogleChromeManagementV1CountChromeCrashEventsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final crashEventCounts = this.crashEventCounts;
-    return {'crashEventCounts': ?crashEventCounts};
+    return {if (crashEventCounts != null) 'crashEventCounts': crashEventCounts};
   }
 }
 
@@ -5701,7 +5695,7 @@ class GoogleChromeManagementV1CountChromeCrashEventsResponseCrashEventCount {
     final browserVersion = this.browserVersion;
     final count = this.count;
     final date = this.date;
-    return {'browserVersion': ?browserVersion, 'count': ?count, 'date': ?date};
+    return {if (browserVersion != null) 'browserVersion': browserVersion, if (count != null) 'count': count, if (date != null) 'date': date};
   }
 }
 
@@ -5733,7 +5727,7 @@ class GoogleChromeManagementV1CountChromeDevicesReachingAutoExpirationDateRespon
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceAueCountReports = this.deviceAueCountReports;
-    return {'deviceAueCountReports': ?deviceAueCountReports};
+    return {if (deviceAueCountReports != null) 'deviceAueCountReports': deviceAueCountReports};
   }
 }
 
@@ -5784,11 +5778,11 @@ class GoogleChromeManagementV1CountChromeDevicesThatNeedAttentionResponse {
     final pendingUpdate = this.pendingUpdate;
     final unsupportedPolicyCount = this.unsupportedPolicyCount;
     return {
-      'noRecentPolicySyncCount': ?noRecentPolicySyncCount,
-      'noRecentUserActivityCount': ?noRecentUserActivityCount,
-      'osVersionNotCompliantCount': ?osVersionNotCompliantCount,
-      'pendingUpdate': ?pendingUpdate,
-      'unsupportedPolicyCount': ?unsupportedPolicyCount,
+      if (noRecentPolicySyncCount != null) 'noRecentPolicySyncCount': noRecentPolicySyncCount,
+      if (noRecentUserActivityCount != null) 'noRecentUserActivityCount': noRecentUserActivityCount,
+      if (osVersionNotCompliantCount != null) 'osVersionNotCompliantCount': osVersionNotCompliantCount,
+      if (pendingUpdate != null) 'pendingUpdate': pendingUpdate,
+      if (unsupportedPolicyCount != null) 'unsupportedPolicyCount': unsupportedPolicyCount,
     };
   }
 }
@@ -5862,10 +5856,10 @@ class GoogleChromeManagementV1CountChromeHardwareFleetDevicesResponse {
     final modelReports = this.modelReports;
     final storageReports = this.storageReports;
     return {
-      'cpuReports': ?cpuReports,
-      'memoryReports': ?memoryReports,
-      'modelReports': ?modelReports,
-      'storageReports': ?storageReports,
+      if (cpuReports != null) 'cpuReports': cpuReports,
+      if (memoryReports != null) 'memoryReports': memoryReports,
+      if (modelReports != null) 'modelReports': modelReports,
+      if (storageReports != null) 'storageReports': storageReports,
     };
   }
 }
@@ -5907,9 +5901,9 @@ class GoogleChromeManagementV1CountChromeProfileVersionsResponse {
     final profileBrowserVersions = this.profileBrowserVersions;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'profileBrowserVersions': ?profileBrowserVersions,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (profileBrowserVersions != null) 'profileBrowserVersions': profileBrowserVersions,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -5949,9 +5943,9 @@ class GoogleChromeManagementV1CountChromeVersionsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'browserVersions': ?browserVersions,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (browserVersions != null) 'browserVersions': browserVersions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -5987,9 +5981,9 @@ class GoogleChromeManagementV1CountDevicesPerBootTypeResponse {
     final unreportedBootTypeCount = this.unreportedBootTypeCount;
     final verifiedBootTypeCount = this.verifiedBootTypeCount;
     return {
-      'devBootTypeCount': ?devBootTypeCount,
-      'unreportedBootTypeCount': ?unreportedBootTypeCount,
-      'verifiedBootTypeCount': ?verifiedBootTypeCount,
+      if (devBootTypeCount != null) 'devBootTypeCount': devBootTypeCount,
+      if (unreportedBootTypeCount != null) 'unreportedBootTypeCount': unreportedBootTypeCount,
+      if (verifiedBootTypeCount != null) 'verifiedBootTypeCount': verifiedBootTypeCount,
     };
   }
 }
@@ -6055,14 +6049,14 @@ class GoogleChromeManagementV1CountDevicesPerReleaseChannelResponse {
     final unreportedChannelCount = this.unreportedChannelCount;
     final unsupportedChannelCount = this.unsupportedChannelCount;
     return {
-      'betaChannelCount': ?betaChannelCount,
-      'canaryChannelCount': ?canaryChannelCount,
-      'devChannelCount': ?devChannelCount,
-      'ltcChannelCount': ?ltcChannelCount,
-      'ltsChannelCount': ?ltsChannelCount,
-      'stableChannelCount': ?stableChannelCount,
-      'unreportedChannelCount': ?unreportedChannelCount,
-      'unsupportedChannelCount': ?unsupportedChannelCount,
+      if (betaChannelCount != null) 'betaChannelCount': betaChannelCount,
+      if (canaryChannelCount != null) 'canaryChannelCount': canaryChannelCount,
+      if (devChannelCount != null) 'devChannelCount': devChannelCount,
+      if (ltcChannelCount != null) 'ltcChannelCount': ltcChannelCount,
+      if (ltsChannelCount != null) 'ltsChannelCount': ltsChannelCount,
+      if (stableChannelCount != null) 'stableChannelCount': stableChannelCount,
+      if (unreportedChannelCount != null) 'unreportedChannelCount': unreportedChannelCount,
+      if (unsupportedChannelCount != null) 'unsupportedChannelCount': unsupportedChannelCount,
     };
   }
 }
@@ -6102,9 +6096,9 @@ class GoogleChromeManagementV1CountInstalledAppsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'installedApps': ?installedApps,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (installedApps != null) 'installedApps': installedApps,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -6146,9 +6140,9 @@ class GoogleChromeManagementV1CountPrintJobsByPrinterResponse {
     final printerReports = this.printerReports;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'printerReports': ?printerReports,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (printerReports != null) 'printerReports': printerReports,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -6190,9 +6184,9 @@ class GoogleChromeManagementV1CountPrintJobsByUserResponse {
     final totalSize = this.totalSize;
     final userPrintReports = this.userPrintReports;
     return {
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
-      'userPrintReports': ?userPrintReports,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
+      if (userPrintReports != null) 'userPrintReports': userPrintReports,
     };
   }
 }
@@ -6272,11 +6266,11 @@ class GoogleChromeManagementV1CpuInfo {
     final maxClockSpeed = this.maxClockSpeed;
     final model = this.model;
     return {
-      'architecture': ?architecture,
-      'keylockerConfigured': ?keylockerConfigured,
-      'keylockerSupported': ?keylockerSupported,
-      'maxClockSpeed': ?maxClockSpeed,
-      'model': ?model,
+      if (architecture != null) 'architecture': architecture,
+      if (keylockerConfigured != null) 'keylockerConfigured': keylockerConfigured,
+      if (keylockerSupported != null) 'keylockerSupported': keylockerSupported,
+      if (maxClockSpeed != null) 'maxClockSpeed': maxClockSpeed,
+      if (model != null) 'model': model,
     };
   }
 }
@@ -6340,10 +6334,10 @@ class GoogleChromeManagementV1CpuStatusReport {
     final reportTime = this.reportTime;
     final sampleFrequency = this.sampleFrequency;
     return {
-      'cpuTemperatureInfo': ?cpuTemperatureInfo,
-      'cpuUtilizationPct': ?cpuUtilizationPct,
-      'reportTime': ?reportTime,
-      'sampleFrequency': ?sampleFrequency,
+      if (cpuTemperatureInfo != null) 'cpuTemperatureInfo': cpuTemperatureInfo,
+      if (cpuUtilizationPct != null) 'cpuUtilizationPct': cpuUtilizationPct,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (sampleFrequency != null) 'sampleFrequency': sampleFrequency,
     };
   }
 }
@@ -6385,7 +6379,7 @@ class GoogleChromeManagementV1CpuTemperatureInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final label = this.label;
     final temperatureCelsius = this.temperatureCelsius;
-    return {'label': ?label, 'temperatureCelsius': ?temperatureCelsius};
+    return {if (label != null) 'label': label, if (temperatureCelsius != null) 'temperatureCelsius': temperatureCelsius};
   }
 }
 
@@ -6412,7 +6406,7 @@ class GoogleChromeManagementV1Device {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceId = this.deviceId;
     final machine = this.machine;
-    return {'deviceId': ?deviceId, 'machine': ?machine};
+    return {if (deviceId != null) 'deviceId': deviceId, if (machine != null) 'machine': machine};
   }
 }
 
@@ -6451,8 +6445,8 @@ class GoogleChromeManagementV1DeviceActivityReport {
     final deviceActivityState = this.deviceActivityState;
     final reportTime = this.reportTime;
     return {
-      'deviceActivityState': ?deviceActivityState,
-      'reportTime': ?reportTime,
+      if (deviceActivityState != null) 'deviceActivityState': deviceActivityState,
+      if (reportTime != null) 'reportTime': reportTime,
     };
   }
 }
@@ -6519,11 +6513,11 @@ class GoogleChromeManagementV1DeviceAueCountReport {
     final expired = this.expired;
     final model = this.model;
     return {
-      'aueMonth': ?aueMonth,
-      'aueYear': ?aueYear,
-      'count': ?count,
-      'expired': ?expired,
-      'model': ?model,
+      if (aueMonth != null) 'aueMonth': aueMonth,
+      if (aueYear != null) 'aueYear': aueYear,
+      if (count != null) 'count': count,
+      if (expired != null) 'expired': expired,
+      if (model != null) 'model': model,
     };
   }
 }
@@ -6548,7 +6542,7 @@ class GoogleChromeManagementV1DeviceHardwareCountReport {
   core.Map<core.String, core.dynamic> toJson() {
     final bucket = this.bucket;
     final count = this.count;
-    return {'bucket': ?bucket, 'count': ?count};
+    return {if (bucket != null) 'bucket': bucket, if (count != null) 'count': count};
   }
 }
 
@@ -6576,7 +6570,7 @@ class GoogleChromeManagementV1DeviceRequestingExtensionDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceName = this.deviceName;
     final justification = this.justification;
-    return {'deviceName': ?deviceName, 'justification': ?justification};
+    return {if (deviceName != null) 'deviceName': deviceName, if (justification != null) 'justification': justification};
   }
 }
 
@@ -6702,19 +6696,19 @@ class GoogleChromeManagementV1DiskInfo {
     final volumeIds = this.volumeIds;
     final writeTimeThisSession = this.writeTimeThisSession;
     return {
-      'bytesReadThisSession': ?bytesReadThisSession,
-      'bytesWrittenThisSession': ?bytesWrittenThisSession,
-      'discardTimeThisSession': ?discardTimeThisSession,
-      'health': ?health,
-      'ioTimeThisSession': ?ioTimeThisSession,
-      'manufacturer': ?manufacturer,
-      'model': ?model,
-      'readTimeThisSession': ?readTimeThisSession,
-      'serialNumber': ?serialNumber,
-      'sizeBytes': ?sizeBytes,
-      'type': ?type,
-      'volumeIds': ?volumeIds,
-      'writeTimeThisSession': ?writeTimeThisSession,
+      if (bytesReadThisSession != null) 'bytesReadThisSession': bytesReadThisSession,
+      if (bytesWrittenThisSession != null) 'bytesWrittenThisSession': bytesWrittenThisSession,
+      if (discardTimeThisSession != null) 'discardTimeThisSession': discardTimeThisSession,
+      if (health != null) 'health': health,
+      if (ioTimeThisSession != null) 'ioTimeThisSession': ioTimeThisSession,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (model != null) 'model': model,
+      if (readTimeThisSession != null) 'readTimeThisSession': readTimeThisSession,
+      if (serialNumber != null) 'serialNumber': serialNumber,
+      if (sizeBytes != null) 'sizeBytes': sizeBytes,
+      if (type != null) 'type': type,
+      if (volumeIds != null) 'volumeIds': volumeIds,
+      if (writeTimeThisSession != null) 'writeTimeThisSession': writeTimeThisSession,
     };
   }
 }
@@ -6802,15 +6796,15 @@ class GoogleChromeManagementV1DisplayDevice {
     final modelId = this.modelId;
     final serialNumber = this.serialNumber;
     return {
-      'displayHeightMm': ?displayHeightMm,
-      'displayName': ?displayName,
-      'displayWidthMm': ?displayWidthMm,
-      'edidVersion': ?edidVersion,
-      'internal': ?internal,
-      'manufactureYear': ?manufactureYear,
-      'manufacturerId': ?manufacturerId,
-      'modelId': ?modelId,
-      'serialNumber': ?serialNumber,
+      if (displayHeightMm != null) 'displayHeightMm': displayHeightMm,
+      if (displayName != null) 'displayName': displayName,
+      if (displayWidthMm != null) 'displayWidthMm': displayWidthMm,
+      if (edidVersion != null) 'edidVersion': edidVersion,
+      if (internal != null) 'internal': internal,
+      if (manufactureYear != null) 'manufactureYear': manufactureYear,
+      if (manufacturerId != null) 'manufacturerId': manufacturerId,
+      if (modelId != null) 'modelId': modelId,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -6890,14 +6884,14 @@ class GoogleChromeManagementV1DisplayInfo {
     final resolutionWidth = this.resolutionWidth;
     final serialNumber = this.serialNumber;
     return {
-      'deviceId': ?deviceId,
-      'displayName': ?displayName,
-      'edidVersion': ?edidVersion,
-      'isInternal': ?isInternal,
-      'refreshRate': ?refreshRate,
-      'resolutionHeight': ?resolutionHeight,
-      'resolutionWidth': ?resolutionWidth,
-      'serialNumber': ?serialNumber,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (displayName != null) 'displayName': displayName,
+      if (edidVersion != null) 'edidVersion': edidVersion,
+      if (isInternal != null) 'isInternal': isInternal,
+      if (refreshRate != null) 'refreshRate': refreshRate,
+      if (resolutionHeight != null) 'resolutionHeight': resolutionHeight,
+      if (resolutionWidth != null) 'resolutionWidth': resolutionWidth,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -6940,9 +6934,9 @@ class GoogleChromeManagementV1EnumeratePrintJobsResponse {
     final printJobs = this.printJobs;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'printJobs': ?printJobs,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (printJobs != null) 'printJobs': printJobs,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -6992,9 +6986,9 @@ class GoogleChromeManagementV1FetchDevicesRequestingExtensionResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'deviceDetails': ?deviceDetails,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (deviceDetails != null) 'deviceDetails': deviceDetails,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7038,9 +7032,9 @@ class GoogleChromeManagementV1FetchUsersRequestingExtensionResponse {
     final totalSize = this.totalSize;
     final userDetails = this.userDetails;
     return {
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
-      'userDetails': ?userDetails,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
+      if (userDetails != null) 'userDetails': userDetails,
     };
   }
 }
@@ -7083,9 +7077,9 @@ class GoogleChromeManagementV1FindInstalledAppDevicesResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'devices': ?devices,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (devices != null) 'devices': devices,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7129,9 +7123,9 @@ class GoogleChromeManagementV1FindInstalledAppProfilesResponse {
     final profiles = this.profiles;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'profiles': ?profiles,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (profiles != null) 'profiles': profiles,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7171,9 +7165,9 @@ class GoogleChromeManagementV1FindSaasUsageBrowsersResponse {
     final saasUsageBrowsers = this.saasUsageBrowsers;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'saasUsageBrowsers': ?saasUsageBrowsers,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (saasUsageBrowsers != null) 'saasUsageBrowsers': saasUsageBrowsers,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7216,9 +7210,9 @@ class GoogleChromeManagementV1FindSaasUsageProfilesResponse {
     final profileReports = this.profileReports;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'profileReports': ?profileReports,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (profileReports != null) 'profileReports': profileReports,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7260,9 +7254,9 @@ class GoogleChromeManagementV1FindSaasUsageReportsResponse {
     final saasReports = this.saasReports;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'saasReports': ?saasReports,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (saasReports != null) 'saasReports': saasReports,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7304,9 +7298,9 @@ class GoogleChromeManagementV1GraphicsAdapterInfo {
     final deviceId = this.deviceId;
     final driverVersion = this.driverVersion;
     return {
-      'adapter': ?adapter,
-      'deviceId': ?deviceId,
-      'driverVersion': ?driverVersion,
+      if (adapter != null) 'adapter': adapter,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (driverVersion != null) 'driverVersion': driverVersion,
     };
   }
 }
@@ -7377,10 +7371,10 @@ class GoogleChromeManagementV1GraphicsInfo {
     final eprivacySupported = this.eprivacySupported;
     final touchScreenInfo = this.touchScreenInfo;
     return {
-      'adapterInfo': ?adapterInfo,
-      'displayDevices': ?displayDevices,
-      'eprivacySupported': ?eprivacySupported,
-      'touchScreenInfo': ?touchScreenInfo,
+      if (adapterInfo != null) 'adapterInfo': adapterInfo,
+      if (displayDevices != null) 'displayDevices': displayDevices,
+      if (eprivacySupported != null) 'eprivacySupported': eprivacySupported,
+      if (touchScreenInfo != null) 'touchScreenInfo': touchScreenInfo,
     };
   }
 }
@@ -7426,7 +7420,7 @@ class GoogleChromeManagementV1GraphicsStatusReport {
   core.Map<core.String, core.dynamic> toJson() {
     final displays = this.displays;
     final reportTime = this.reportTime;
-    return {'displays': ?displays, 'reportTime': ?reportTime};
+    return {if (displays != null) 'displays': displays, if (reportTime != null) 'reportTime': reportTime};
   }
 }
 
@@ -7466,7 +7460,7 @@ class GoogleChromeManagementV1HeartbeatStatusReport {
   core.Map<core.String, core.dynamic> toJson() {
     final reportTime = this.reportTime;
     final state = this.state;
-    return {'reportTime': ?reportTime, 'state': ?state};
+    return {if (reportTime != null) 'reportTime': reportTime, if (state != null) 'state': state};
   }
 }
 
@@ -7506,7 +7500,7 @@ class GoogleChromeManagementV1HttpsLatencyRoutineData {
   core.Map<core.String, core.dynamic> toJson() {
     final latency = this.latency;
     final problem = this.problem;
-    return {'latency': ?latency, 'problem': ?problem};
+    return {if (latency != null) 'latency': latency, if (problem != null) 'problem': problem};
   }
 }
 
@@ -7654,19 +7648,19 @@ class GoogleChromeManagementV1InstalledApp {
     final profileCount = this.profileCount;
     final riskAssessment = this.riskAssessment;
     return {
-      'appId': ?appId,
-      'appInstallType': ?appInstallType,
-      'appSource': ?appSource,
-      'appType': ?appType,
-      'browserDeviceCount': ?browserDeviceCount,
-      'description': ?description,
-      'disabled': ?disabled,
-      'displayName': ?displayName,
-      'homepageUri': ?homepageUri,
-      'osUserCount': ?osUserCount,
-      'permissions': ?permissions,
-      'profileCount': ?profileCount,
-      'riskAssessment': ?riskAssessment,
+      if (appId != null) 'appId': appId,
+      if (appInstallType != null) 'appInstallType': appInstallType,
+      if (appSource != null) 'appSource': appSource,
+      if (appType != null) 'appType': appType,
+      if (browserDeviceCount != null) 'browserDeviceCount': browserDeviceCount,
+      if (description != null) 'description': description,
+      if (disabled != null) 'disabled': disabled,
+      if (displayName != null) 'displayName': displayName,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (osUserCount != null) 'osUserCount': osUserCount,
+      if (permissions != null) 'permissions': permissions,
+      if (profileCount != null) 'profileCount': profileCount,
+      if (riskAssessment != null) 'riskAssessment': riskAssessment,
     };
   }
 }
@@ -7710,9 +7704,9 @@ class GoogleChromeManagementV1KioskAppStatusReport {
     final appVersion = this.appVersion;
     final reportTime = this.reportTime;
     return {
-      'appId': ?appId,
-      'appVersion': ?appVersion,
-      'reportTime': ?reportTime,
+      if (appId != null) 'appId': appId,
+      if (appVersion != null) 'appVersion': appVersion,
+      if (reportTime != null) 'reportTime': reportTime,
     };
   }
 }
@@ -7744,7 +7738,7 @@ class GoogleChromeManagementV1ListTelemetryDevicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
     final nextPageToken = this.nextPageToken;
-    return {'devices': ?devices, 'nextPageToken': ?nextPageToken};
+    return {if (devices != null) 'devices': devices, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7777,8 +7771,8 @@ class GoogleChromeManagementV1ListTelemetryEventsResponse {
     final nextPageToken = this.nextPageToken;
     final telemetryEvents = this.telemetryEvents;
     return {
-      'nextPageToken': ?nextPageToken,
-      'telemetryEvents': ?telemetryEvents,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (telemetryEvents != null) 'telemetryEvents': telemetryEvents,
     };
   }
 }
@@ -7818,8 +7812,8 @@ class GoogleChromeManagementV1ListTelemetryNotificationConfigsResponse {
     final nextPageToken = this.nextPageToken;
     final telemetryNotificationConfigs = this.telemetryNotificationConfigs;
     return {
-      'nextPageToken': ?nextPageToken,
-      'telemetryNotificationConfigs': ?telemetryNotificationConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (telemetryNotificationConfigs != null) 'telemetryNotificationConfigs': telemetryNotificationConfigs,
     };
   }
 }
@@ -7852,7 +7846,7 @@ class GoogleChromeManagementV1ListTelemetryUsersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final telemetryUsers = this.telemetryUsers;
-    return {'nextPageToken': ?nextPageToken, 'telemetryUsers': ?telemetryUsers};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (telemetryUsers != null) 'telemetryUsers': telemetryUsers};
   }
 }
 
@@ -7910,9 +7904,9 @@ class GoogleChromeManagementV1MemoryInfo {
     final totalMemoryEncryption = this.totalMemoryEncryption;
     final totalRamBytes = this.totalRamBytes;
     return {
-      'availableRamBytes': ?availableRamBytes,
-      'totalMemoryEncryption': ?totalMemoryEncryption,
-      'totalRamBytes': ?totalRamBytes,
+      if (availableRamBytes != null) 'availableRamBytes': availableRamBytes,
+      if (totalMemoryEncryption != null) 'totalMemoryEncryption': totalMemoryEncryption,
+      if (totalRamBytes != null) 'totalRamBytes': totalRamBytes,
     };
   }
 }
@@ -7971,10 +7965,10 @@ class GoogleChromeManagementV1MemoryStatusReport {
     final sampleFrequency = this.sampleFrequency;
     final systemRamFreeBytes = this.systemRamFreeBytes;
     return {
-      'pageFaults': ?pageFaults,
-      'reportTime': ?reportTime,
-      'sampleFrequency': ?sampleFrequency,
-      'systemRamFreeBytes': ?systemRamFreeBytes,
+      if (pageFaults != null) 'pageFaults': pageFaults,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (sampleFrequency != null) 'sampleFrequency': sampleFrequency,
+      if (systemRamFreeBytes != null) 'systemRamFreeBytes': systemRamFreeBytes,
     };
   }
 }
@@ -8007,7 +8001,7 @@ class GoogleChromeManagementV1NetworkBandwidthReport {
   core.Map<core.String, core.dynamic> toJson() {
     final downloadSpeedKbps = this.downloadSpeedKbps;
     final reportTime = this.reportTime;
-    return {'downloadSpeedKbps': ?downloadSpeedKbps, 'reportTime': ?reportTime};
+    return {if (downloadSpeedKbps != null) 'downloadSpeedKbps': downloadSpeedKbps, if (reportTime != null) 'reportTime': reportTime};
   }
 }
 
@@ -8083,12 +8077,12 @@ class GoogleChromeManagementV1NetworkDevice {
     final meid = this.meid;
     final type = this.type;
     return {
-      'iccid': ?iccid,
-      'imei': ?imei,
-      'macAddress': ?macAddress,
-      'mdn': ?mdn,
-      'meid': ?meid,
-      'type': ?type,
+      if (iccid != null) 'iccid': iccid,
+      if (imei != null) 'imei': imei,
+      if (macAddress != null) 'macAddress': macAddress,
+      if (mdn != null) 'mdn': mdn,
+      if (meid != null) 'meid': meid,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -8127,7 +8121,7 @@ class GoogleChromeManagementV1NetworkDiagnosticsReport {
   core.Map<core.String, core.dynamic> toJson() {
     final httpsLatencyData = this.httpsLatencyData;
     final reportTime = this.reportTime;
-    return {'httpsLatencyData': ?httpsLatencyData, 'reportTime': ?reportTime};
+    return {if (httpsLatencyData != null) 'httpsLatencyData': httpsLatencyData, if (reportTime != null) 'reportTime': reportTime};
   }
 }
 
@@ -8162,7 +8156,7 @@ class GoogleChromeManagementV1NetworkInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final networkDevices = this.networkDevices;
-    return {'networkDevices': ?networkDevices};
+    return {if (networkDevices != null) 'networkDevices': networkDevices};
   }
 }
 
@@ -8359,24 +8353,24 @@ class GoogleChromeManagementV1NetworkStatusReport {
     final wifiLinkQuality = this.wifiLinkQuality;
     final wifiPowerManagementEnabled = this.wifiPowerManagementEnabled;
     return {
-      'connectionState': ?connectionState,
-      'connectionType': ?connectionType,
-      'encryptionOn': ?encryptionOn,
-      'gatewayIpAddress': ?gatewayIpAddress,
-      'gatewayIpv6Address': ?gatewayIpv6Address,
-      'guid': ?guid,
-      'ipv6Address': ?ipv6Address,
-      'lanIpAddress': ?lanIpAddress,
-      'linkDownSpeedKbps': ?linkDownSpeedKbps,
-      'metered': ?metered,
-      'receivingBitRateMbps': ?receivingBitRateMbps,
-      'reportTime': ?reportTime,
-      'sampleFrequency': ?sampleFrequency,
-      'signalStrengthDbm': ?signalStrengthDbm,
-      'transmissionBitRateMbps': ?transmissionBitRateMbps,
-      'transmissionPowerDbm': ?transmissionPowerDbm,
-      'wifiLinkQuality': ?wifiLinkQuality,
-      'wifiPowerManagementEnabled': ?wifiPowerManagementEnabled,
+      if (connectionState != null) 'connectionState': connectionState,
+      if (connectionType != null) 'connectionType': connectionType,
+      if (encryptionOn != null) 'encryptionOn': encryptionOn,
+      if (gatewayIpAddress != null) 'gatewayIpAddress': gatewayIpAddress,
+      if (gatewayIpv6Address != null) 'gatewayIpv6Address': gatewayIpv6Address,
+      if (guid != null) 'guid': guid,
+      if (ipv6Address != null) 'ipv6Address': ipv6Address,
+      if (lanIpAddress != null) 'lanIpAddress': lanIpAddress,
+      if (linkDownSpeedKbps != null) 'linkDownSpeedKbps': linkDownSpeedKbps,
+      if (metered != null) 'metered': metered,
+      if (receivingBitRateMbps != null) 'receivingBitRateMbps': receivingBitRateMbps,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (sampleFrequency != null) 'sampleFrequency': sampleFrequency,
+      if (signalStrengthDbm != null) 'signalStrengthDbm': signalStrengthDbm,
+      if (transmissionBitRateMbps != null) 'transmissionBitRateMbps': transmissionBitRateMbps,
+      if (transmissionPowerDbm != null) 'transmissionPowerDbm': transmissionPowerDbm,
+      if (wifiLinkQuality != null) 'wifiLinkQuality': wifiLinkQuality,
+      if (wifiPowerManagementEnabled != null) 'wifiPowerManagementEnabled': wifiPowerManagementEnabled,
     };
   }
 }
@@ -8460,12 +8454,12 @@ class GoogleChromeManagementV1OsUpdateStatus {
     final newRequestedPlatformVersion = this.newRequestedPlatformVersion;
     final updateState = this.updateState;
     return {
-      'lastRebootTime': ?lastRebootTime,
-      'lastUpdateCheckTime': ?lastUpdateCheckTime,
-      'lastUpdateTime': ?lastUpdateTime,
-      'newPlatformVersion': ?newPlatformVersion,
-      'newRequestedPlatformVersion': ?newRequestedPlatformVersion,
-      'updateState': ?updateState,
+      if (lastRebootTime != null) 'lastRebootTime': lastRebootTime,
+      if (lastUpdateCheckTime != null) 'lastUpdateCheckTime': lastUpdateCheckTime,
+      if (lastUpdateTime != null) 'lastUpdateTime': lastUpdateTime,
+      if (newPlatformVersion != null) 'newPlatformVersion': newPlatformVersion,
+      if (newRequestedPlatformVersion != null) 'newRequestedPlatformVersion': newRequestedPlatformVersion,
+      if (updateState != null) 'updateState': updateState,
     };
   }
 }
@@ -8503,8 +8497,8 @@ class GoogleChromeManagementV1PeripheralsReport {
     final reportTime = this.reportTime;
     final usbPeripheralReport = this.usbPeripheralReport;
     return {
-      'reportTime': ?reportTime,
-      'usbPeripheralReport': ?usbPeripheralReport,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (usbPeripheralReport != null) 'usbPeripheralReport': usbPeripheralReport,
     };
   }
 }
@@ -8613,19 +8607,19 @@ class GoogleChromeManagementV1PrintJob {
     final userEmail = this.userEmail;
     final userId = this.userId;
     return {
-      'colorMode': ?colorMode,
-      'completeTime': ?completeTime,
-      'copyCount': ?copyCount,
-      'createTime': ?createTime,
-      'documentPageCount': ?documentPageCount,
-      'duplexMode': ?duplexMode,
-      'id': ?id,
-      'printer': ?printer,
-      'printerId': ?printerId,
-      'state': ?state,
-      'title': ?title,
-      'userEmail': ?userEmail,
-      'userId': ?userId,
+      if (colorMode != null) 'colorMode': colorMode,
+      if (completeTime != null) 'completeTime': completeTime,
+      if (copyCount != null) 'copyCount': copyCount,
+      if (createTime != null) 'createTime': createTime,
+      if (documentPageCount != null) 'documentPageCount': documentPageCount,
+      if (duplexMode != null) 'duplexMode': duplexMode,
+      if (id != null) 'id': id,
+      if (printer != null) 'printer': printer,
+      if (printerId != null) 'printerId': printerId,
+      if (state != null) 'state': state,
+      if (title != null) 'title': title,
+      if (userEmail != null) 'userEmail': userEmail,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -8682,12 +8676,12 @@ class GoogleChromeManagementV1PrinterReport {
     final printerModel = this.printerModel;
     final userCount = this.userCount;
     return {
-      'deviceCount': ?deviceCount,
-      'jobCount': ?jobCount,
-      'printer': ?printer,
-      'printerId': ?printerId,
-      'printerModel': ?printerModel,
-      'userCount': ?userCount,
+      if (deviceCount != null) 'deviceCount': deviceCount,
+      if (jobCount != null) 'jobCount': jobCount,
+      if (printer != null) 'printer': printer,
+      if (printerId != null) 'printerId': printerId,
+      if (printerModel != null) 'printerModel': printerModel,
+      if (userCount != null) 'userCount': userCount,
     };
   }
 }
@@ -8736,10 +8730,10 @@ class GoogleChromeManagementV1ProfileAppInstallInstance {
     final profileOrgUnitId = this.profileOrgUnitId;
     final profilePermanentId = this.profilePermanentId;
     return {
-      'email': ?email,
-      'profileId': ?profileId,
-      'profileOrgUnitId': ?profileOrgUnitId,
-      'profilePermanentId': ?profilePermanentId,
+      if (email != null) 'email': email,
+      if (profileId != null) 'profileId': profileId,
+      if (profileOrgUnitId != null) 'profileOrgUnitId': profileOrgUnitId,
+      if (profilePermanentId != null) 'profilePermanentId': profilePermanentId,
     };
   }
 }
@@ -8777,9 +8771,9 @@ class GoogleChromeManagementV1RiskAssessment {
     final detailsUrl = this.detailsUrl;
     final version = this.version;
     return {
-      'assessment': ?assessment,
-      'detailsUrl': ?detailsUrl,
-      'version': ?version,
+      if (assessment != null) 'assessment': assessment,
+      if (detailsUrl != null) 'detailsUrl': detailsUrl,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -8819,7 +8813,7 @@ class GoogleChromeManagementV1RiskAssessmentData {
   core.Map<core.String, core.dynamic> toJson() {
     final entries = this.entries;
     final overallRiskLevel = this.overallRiskLevel;
-    return {'entries': ?entries, 'overallRiskLevel': ?overallRiskLevel};
+    return {if (entries != null) 'entries': entries, if (overallRiskLevel != null) 'overallRiskLevel': overallRiskLevel};
   }
 }
 
@@ -8876,9 +8870,9 @@ class GoogleChromeManagementV1RiskAssessmentEntry {
     final riskAssessment = this.riskAssessment;
     final riskLevel = this.riskLevel;
     return {
-      'provider': ?provider,
-      'riskAssessment': ?riskAssessment,
-      'riskLevel': ?riskLevel,
+      if (provider != null) 'provider': provider,
+      if (riskAssessment != null) 'riskAssessment': riskAssessment,
+      if (riskLevel != null) 'riskLevel': riskLevel,
     };
   }
 }
@@ -8935,11 +8929,11 @@ class GoogleChromeManagementV1RuntimeCountersReport {
     final reportTime = this.reportTime;
     final uptimeRuntimeDuration = this.uptimeRuntimeDuration;
     return {
-      'enterHibernationCount': ?enterHibernationCount,
-      'enterPoweroffCount': ?enterPoweroffCount,
-      'enterSleepCount': ?enterSleepCount,
-      'reportTime': ?reportTime,
-      'uptimeRuntimeDuration': ?uptimeRuntimeDuration,
+      if (enterHibernationCount != null) 'enterHibernationCount': enterHibernationCount,
+      if (enterPoweroffCount != null) 'enterPoweroffCount': enterPoweroffCount,
+      if (enterSleepCount != null) 'enterSleepCount': enterSleepCount,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (uptimeRuntimeDuration != null) 'uptimeRuntimeDuration': uptimeRuntimeDuration,
     };
   }
 }
@@ -9020,13 +9014,13 @@ class GoogleChromeManagementV1SaasUsageBrowser {
     final osPlatform = this.osPlatform;
     final osVersion = this.osVersion;
     return {
-      'devicePermanentId': ?devicePermanentId,
-      'firstNavigationTime': ?firstNavigationTime,
-      'lastNavigationTime': ?lastNavigationTime,
-      'machine': ?machine,
-      'orgUnitId': ?orgUnitId,
-      'osPlatform': ?osPlatform,
-      'osVersion': ?osVersion,
+      if (devicePermanentId != null) 'devicePermanentId': devicePermanentId,
+      if (firstNavigationTime != null) 'firstNavigationTime': firstNavigationTime,
+      if (lastNavigationTime != null) 'lastNavigationTime': lastNavigationTime,
+      if (machine != null) 'machine': machine,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (osPlatform != null) 'osPlatform': osPlatform,
+      if (osVersion != null) 'osVersion': osVersion,
     };
   }
 }
@@ -9107,13 +9101,13 @@ class GoogleChromeManagementV1SaasUsageProfileReport {
     final osVersion = this.osVersion;
     final profilePermanentId = this.profilePermanentId;
     return {
-      'email': ?email,
-      'firstNavigationTime': ?firstNavigationTime,
-      'lastNavigationTime': ?lastNavigationTime,
-      'orgUnitId': ?orgUnitId,
-      'osPlatform': ?osPlatform,
-      'osVersion': ?osVersion,
-      'profilePermanentId': ?profilePermanentId,
+      if (email != null) 'email': email,
+      if (firstNavigationTime != null) 'firstNavigationTime': firstNavigationTime,
+      if (lastNavigationTime != null) 'lastNavigationTime': lastNavigationTime,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (osPlatform != null) 'osPlatform': osPlatform,
+      if (osVersion != null) 'osVersion': osVersion,
+      if (profilePermanentId != null) 'profilePermanentId': profilePermanentId,
     };
   }
 }
@@ -9259,21 +9253,21 @@ class GoogleChromeManagementV1SaasUsageReport {
     final primaryDomain = this.primaryDomain;
     final visitsCount = this.visitsCount;
     return {
-      'app': ?app,
-      'category': ?category,
-      'contentTransferDetails': ?contentTransferDetails,
-      'distinctBrowsersCount': ?distinctBrowsersCount,
-      'distinctUsersCount': ?distinctUsersCount,
-      'domains': ?domains,
-      'encryptionProtocols': ?encryptionProtocols,
-      'firstNavigationTime': ?firstNavigationTime,
-      'foundedYear': ?foundedYear,
-      'headquarters': ?headquarters,
-      'lastNavigationTime': ?lastNavigationTime,
-      'orgUnitId': ?orgUnitId,
-      'organization': ?organization,
-      'primaryDomain': ?primaryDomain,
-      'visitsCount': ?visitsCount,
+      if (app != null) 'app': app,
+      if (category != null) 'category': category,
+      if (contentTransferDetails != null) 'contentTransferDetails': contentTransferDetails,
+      if (distinctBrowsersCount != null) 'distinctBrowsersCount': distinctBrowsersCount,
+      if (distinctUsersCount != null) 'distinctUsersCount': distinctUsersCount,
+      if (domains != null) 'domains': domains,
+      if (encryptionProtocols != null) 'encryptionProtocols': encryptionProtocols,
+      if (firstNavigationTime != null) 'firstNavigationTime': firstNavigationTime,
+      if (foundedYear != null) 'foundedYear': foundedYear,
+      if (headquarters != null) 'headquarters': headquarters,
+      if (lastNavigationTime != null) 'lastNavigationTime': lastNavigationTime,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (organization != null) 'organization': organization,
+      if (primaryDomain != null) 'primaryDomain': primaryDomain,
+      if (visitsCount != null) 'visitsCount': visitsCount,
     };
   }
 }
@@ -9295,7 +9289,7 @@ class GoogleChromeManagementV1SaasUsageReportContentTransferDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final contentTransferCount = this.contentTransferCount;
-    return {'contentTransferCount': ?contentTransferCount};
+    return {if (contentTransferCount != null) 'contentTransferCount': contentTransferCount};
   }
 }
 
@@ -9343,9 +9337,9 @@ class GoogleChromeManagementV1StorageInfo {
     final totalDiskBytes = this.totalDiskBytes;
     final volume = this.volume;
     return {
-      'availableDiskBytes': ?availableDiskBytes,
-      'totalDiskBytes': ?totalDiskBytes,
-      'volume': ?volume,
+      if (availableDiskBytes != null) 'availableDiskBytes': availableDiskBytes,
+      if (totalDiskBytes != null) 'totalDiskBytes': totalDiskBytes,
+      if (volume != null) 'volume': volume,
     };
   }
 }
@@ -9379,9 +9373,9 @@ class GoogleChromeManagementV1StorageInfoDiskVolume {
     final storageTotalBytes = this.storageTotalBytes;
     final volumeId = this.volumeId;
     return {
-      'storageFreeBytes': ?storageFreeBytes,
-      'storageTotalBytes': ?storageTotalBytes,
-      'volumeId': ?volumeId,
+      if (storageFreeBytes != null) 'storageFreeBytes': storageFreeBytes,
+      if (storageTotalBytes != null) 'storageTotalBytes': storageTotalBytes,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -9424,7 +9418,7 @@ class GoogleChromeManagementV1StorageStatusReport {
   core.Map<core.String, core.dynamic> toJson() {
     final disk = this.disk;
     final reportTime = this.reportTime;
-    return {'disk': ?disk, 'reportTime': ?reportTime};
+    return {if (disk != null) 'disk': disk, if (reportTime != null) 'reportTime': reportTime};
   }
 }
 
@@ -9531,11 +9525,11 @@ class GoogleChromeManagementV1TelemetryAppInstallEvent {
     final appInstallTime = this.appInstallTime;
     final appType = this.appType;
     return {
-      'appId': ?appId,
-      'appInstallReason': ?appInstallReason,
-      'appInstallSource': ?appInstallSource,
-      'appInstallTime': ?appInstallTime,
-      'appType': ?appType,
+      if (appId != null) 'appId': appId,
+      if (appInstallReason != null) 'appInstallReason': appInstallReason,
+      if (appInstallSource != null) 'appInstallSource': appInstallSource,
+      if (appInstallTime != null) 'appInstallTime': appInstallTime,
+      if (appType != null) 'appType': appType,
     };
   }
 }
@@ -9678,9 +9672,9 @@ class GoogleChromeManagementV1TelemetryAppLaunchEvent {
     final appLaunchSource = this.appLaunchSource;
     final appType = this.appType;
     return {
-      'appId': ?appId,
-      'appLaunchSource': ?appLaunchSource,
-      'appType': ?appType,
+      if (appId != null) 'appId': appId,
+      if (appLaunchSource != null) 'appLaunchSource': appLaunchSource,
+      if (appType != null) 'appType': appType,
     };
   }
 }
@@ -9749,9 +9743,9 @@ class GoogleChromeManagementV1TelemetryAppUninstallEvent {
     final appType = this.appType;
     final appUninstallSource = this.appUninstallSource;
     return {
-      'appId': ?appId,
-      'appType': ?appType,
-      'appUninstallSource': ?appUninstallSource,
+      if (appId != null) 'appId': appId,
+      if (appType != null) 'appType': appType,
+      if (appUninstallSource != null) 'appUninstallSource': appUninstallSource,
     };
   }
 }
@@ -10152,34 +10146,34 @@ class GoogleChromeManagementV1TelemetryDevice {
     final storageStatusReport = this.storageStatusReport;
     final thunderboltInfo = this.thunderboltInfo;
     return {
-      'appReport': ?appReport,
-      'audioStatusReport': ?audioStatusReport,
-      'batteryInfo': ?batteryInfo,
-      'batteryStatusReport': ?batteryStatusReport,
-      'bootPerformanceReport': ?bootPerformanceReport,
-      'cpuInfo': ?cpuInfo,
-      'cpuStatusReport': ?cpuStatusReport,
-      'customer': ?customer,
-      'deviceId': ?deviceId,
-      'graphicsInfo': ?graphicsInfo,
-      'graphicsStatusReport': ?graphicsStatusReport,
-      'heartbeatStatusReport': ?heartbeatStatusReport,
-      'kioskAppStatusReport': ?kioskAppStatusReport,
-      'memoryInfo': ?memoryInfo,
-      'memoryStatusReport': ?memoryStatusReport,
-      'name': ?name,
-      'networkBandwidthReport': ?networkBandwidthReport,
-      'networkDiagnosticsReport': ?networkDiagnosticsReport,
-      'networkInfo': ?networkInfo,
-      'networkStatusReport': ?networkStatusReport,
-      'orgUnitId': ?orgUnitId,
-      'osUpdateStatus': ?osUpdateStatus,
-      'peripheralsReport': ?peripheralsReport,
-      'runtimeCountersReport': ?runtimeCountersReport,
-      'serialNumber': ?serialNumber,
-      'storageInfo': ?storageInfo,
-      'storageStatusReport': ?storageStatusReport,
-      'thunderboltInfo': ?thunderboltInfo,
+      if (appReport != null) 'appReport': appReport,
+      if (audioStatusReport != null) 'audioStatusReport': audioStatusReport,
+      if (batteryInfo != null) 'batteryInfo': batteryInfo,
+      if (batteryStatusReport != null) 'batteryStatusReport': batteryStatusReport,
+      if (bootPerformanceReport != null) 'bootPerformanceReport': bootPerformanceReport,
+      if (cpuInfo != null) 'cpuInfo': cpuInfo,
+      if (cpuStatusReport != null) 'cpuStatusReport': cpuStatusReport,
+      if (customer != null) 'customer': customer,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (graphicsInfo != null) 'graphicsInfo': graphicsInfo,
+      if (graphicsStatusReport != null) 'graphicsStatusReport': graphicsStatusReport,
+      if (heartbeatStatusReport != null) 'heartbeatStatusReport': heartbeatStatusReport,
+      if (kioskAppStatusReport != null) 'kioskAppStatusReport': kioskAppStatusReport,
+      if (memoryInfo != null) 'memoryInfo': memoryInfo,
+      if (memoryStatusReport != null) 'memoryStatusReport': memoryStatusReport,
+      if (name != null) 'name': name,
+      if (networkBandwidthReport != null) 'networkBandwidthReport': networkBandwidthReport,
+      if (networkDiagnosticsReport != null) 'networkDiagnosticsReport': networkDiagnosticsReport,
+      if (networkInfo != null) 'networkInfo': networkInfo,
+      if (networkStatusReport != null) 'networkStatusReport': networkStatusReport,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (osUpdateStatus != null) 'osUpdateStatus': osUpdateStatus,
+      if (peripheralsReport != null) 'peripheralsReport': peripheralsReport,
+      if (runtimeCountersReport != null) 'runtimeCountersReport': runtimeCountersReport,
+      if (serialNumber != null) 'serialNumber': serialNumber,
+      if (storageInfo != null) 'storageInfo': storageInfo,
+      if (storageStatusReport != null) 'storageStatusReport': storageStatusReport,
+      if (thunderboltInfo != null) 'thunderboltInfo': thunderboltInfo,
     };
   }
 }
@@ -10212,7 +10206,7 @@ class GoogleChromeManagementV1TelemetryDeviceInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceId = this.deviceId;
     final orgUnitId = this.orgUnitId;
-    return {'deviceId': ?deviceId, 'orgUnitId': ?orgUnitId};
+    return {if (deviceId != null) 'deviceId': deviceId, if (orgUnitId != null) 'orgUnitId': orgUnitId};
   }
 }
 
@@ -10465,22 +10459,22 @@ class GoogleChromeManagementV1TelemetryEvent {
     final vpnConnectionStateChangeEvent = this.vpnConnectionStateChangeEvent;
     final wifiSignalStrengthEvent = this.wifiSignalStrengthEvent;
     return {
-      'appInstallEvent': ?appInstallEvent,
-      'appLaunchEvent': ?appLaunchEvent,
-      'appUninstallEvent': ?appUninstallEvent,
-      'audioSevereUnderrunEvent': ?audioSevereUnderrunEvent,
-      'device': ?device,
-      'eventType': ?eventType,
-      'externalDisplaysEvent': ?externalDisplaysEvent,
-      'httpsLatencyChangeEvent': ?httpsLatencyChangeEvent,
-      'name': ?name,
-      'networkStateChangeEvent': ?networkStateChangeEvent,
-      'osCrashEvent': ?osCrashEvent,
-      'reportTime': ?reportTime,
-      'usbPeripheralsEvent': ?usbPeripheralsEvent,
-      'user': ?user,
-      'vpnConnectionStateChangeEvent': ?vpnConnectionStateChangeEvent,
-      'wifiSignalStrengthEvent': ?wifiSignalStrengthEvent,
+      if (appInstallEvent != null) 'appInstallEvent': appInstallEvent,
+      if (appLaunchEvent != null) 'appLaunchEvent': appLaunchEvent,
+      if (appUninstallEvent != null) 'appUninstallEvent': appUninstallEvent,
+      if (audioSevereUnderrunEvent != null) 'audioSevereUnderrunEvent': audioSevereUnderrunEvent,
+      if (device != null) 'device': device,
+      if (eventType != null) 'eventType': eventType,
+      if (externalDisplaysEvent != null) 'externalDisplaysEvent': externalDisplaysEvent,
+      if (httpsLatencyChangeEvent != null) 'httpsLatencyChangeEvent': httpsLatencyChangeEvent,
+      if (name != null) 'name': name,
+      if (networkStateChangeEvent != null) 'networkStateChangeEvent': networkStateChangeEvent,
+      if (osCrashEvent != null) 'osCrashEvent': osCrashEvent,
+      if (reportTime != null) 'reportTime': reportTime,
+      if (usbPeripheralsEvent != null) 'usbPeripheralsEvent': usbPeripheralsEvent,
+      if (user != null) 'user': user,
+      if (vpnConnectionStateChangeEvent != null) 'vpnConnectionStateChangeEvent': vpnConnectionStateChangeEvent,
+      if (wifiSignalStrengthEvent != null) 'wifiSignalStrengthEvent': wifiSignalStrengthEvent,
     };
   }
 }
@@ -10504,7 +10498,7 @@ class GoogleChromeManagementV1TelemetryEventNotificationFilter {
 
   core.Map<core.String, core.dynamic> toJson() {
     final eventTypes = this.eventTypes;
-    return {'eventTypes': ?eventTypes};
+    return {if (eventTypes != null) 'eventTypes': eventTypes};
   }
 }
 
@@ -10555,12 +10549,12 @@ class GoogleChromeManagementV1TelemetryExternalDisplayData {
     final resolutionVertical = this.resolutionVertical;
     final serialNumber = this.serialNumber;
     return {
-      'displayName': ?displayName,
-      'edidVersion': ?edidVersion,
-      'refreshRate': ?refreshRate,
-      'resolutionHorizontal': ?resolutionHorizontal,
-      'resolutionVertical': ?resolutionVertical,
-      'serialNumber': ?serialNumber,
+      if (displayName != null) 'displayName': displayName,
+      if (edidVersion != null) 'edidVersion': edidVersion,
+      if (refreshRate != null) 'refreshRate': refreshRate,
+      if (resolutionHorizontal != null) 'resolutionHorizontal': resolutionHorizontal,
+      if (resolutionVertical != null) 'resolutionVertical': resolutionVertical,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -10589,7 +10583,7 @@ class GoogleChromeManagementV1TelemetryExternalDisplayEvent {
 
   core.Map<core.String, core.dynamic> toJson() {
     final externalDisplayData = this.externalDisplayData;
-    return {'externalDisplayData': ?externalDisplayData};
+    return {if (externalDisplayData != null) 'externalDisplayData': externalDisplayData};
   }
 }
 
@@ -10630,8 +10624,8 @@ class GoogleChromeManagementV1TelemetryHttpsLatencyChangeEvent {
     final httpsLatencyRoutineData = this.httpsLatencyRoutineData;
     final httpsLatencyState = this.httpsLatencyState;
     return {
-      'httpsLatencyRoutineData': ?httpsLatencyRoutineData,
-      'httpsLatencyState': ?httpsLatencyState,
+      if (httpsLatencyRoutineData != null) 'httpsLatencyRoutineData': httpsLatencyRoutineData,
+      if (httpsLatencyState != null) 'httpsLatencyState': httpsLatencyState,
     };
   }
 }
@@ -10673,7 +10667,7 @@ class GoogleChromeManagementV1TelemetryNetworkConnectionStateChangeEvent {
   core.Map<core.String, core.dynamic> toJson() {
     final connectionState = this.connectionState;
     final guid = this.guid;
-    return {'connectionState': ?connectionState, 'guid': ?guid};
+    return {if (connectionState != null) 'connectionState': connectionState, if (guid != null) 'guid': guid};
   }
 }
 
@@ -10703,7 +10697,7 @@ class GoogleChromeManagementV1TelemetryNetworkSignalStrengthEvent {
   core.Map<core.String, core.dynamic> toJson() {
     final guid = this.guid;
     final signalStrengthDbm = this.signalStrengthDbm;
-    return {'guid': ?guid, 'signalStrengthDbm': ?signalStrengthDbm};
+    return {if (guid != null) 'guid': guid, if (signalStrengthDbm != null) 'signalStrengthDbm': signalStrengthDbm};
   }
 }
 
@@ -10750,10 +10744,10 @@ class GoogleChromeManagementV1TelemetryNotificationConfig {
     final googleCloudPubsubTopic = this.googleCloudPubsubTopic;
     final name = this.name;
     return {
-      'customer': ?customer,
-      'filter': ?filter,
-      'googleCloudPubsubTopic': ?googleCloudPubsubTopic,
-      'name': ?name,
+      if (customer != null) 'customer': customer,
+      if (filter != null) 'filter': filter,
+      if (googleCloudPubsubTopic != null) 'googleCloudPubsubTopic': googleCloudPubsubTopic,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -10811,11 +10805,11 @@ class GoogleChromeManagementV1TelemetryNotificationFilter {
     final userEmail = this.userEmail;
     final userOrgUnitId = this.userOrgUnitId;
     return {
-      'deviceId': ?deviceId,
-      'deviceOrgUnitId': ?deviceOrgUnitId,
-      'telemetryEventNotificationFilter': ?telemetryEventNotificationFilter,
-      'userEmail': ?userEmail,
-      'userOrgUnitId': ?userOrgUnitId,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (deviceOrgUnitId != null) 'deviceOrgUnitId': deviceOrgUnitId,
+      if (telemetryEventNotificationFilter != null) 'telemetryEventNotificationFilter': telemetryEventNotificationFilter,
+      if (userEmail != null) 'userEmail': userEmail,
+      if (userOrgUnitId != null) 'userOrgUnitId': userOrgUnitId,
     };
   }
 }
@@ -10859,9 +10853,9 @@ class GoogleChromeManagementV1TelemetryOsCrashEvent {
     final crashType = this.crashType;
     final sessionType = this.sessionType;
     return {
-      'crashId': ?crashId,
-      'crashType': ?crashType,
-      'sessionType': ?sessionType,
+      if (crashId != null) 'crashId': crashId,
+      if (crashType != null) 'crashType': crashType,
+      if (sessionType != null) 'sessionType': sessionType,
     };
   }
 }
@@ -10891,7 +10885,7 @@ class GoogleChromeManagementV1TelemetryUsbPeripheralsEvent {
 
   core.Map<core.String, core.dynamic> toJson() {
     final usbPeripheralReport = this.usbPeripheralReport;
-    return {'usbPeripheralReport': ?usbPeripheralReport};
+    return {if (usbPeripheralReport != null) 'usbPeripheralReport': usbPeripheralReport};
   }
 }
 
@@ -10950,12 +10944,12 @@ class GoogleChromeManagementV1TelemetryUser {
     final userEmail = this.userEmail;
     final userId = this.userId;
     return {
-      'customer': ?customer,
-      'name': ?name,
-      'orgUnitId': ?orgUnitId,
-      'userDevice': ?userDevice,
-      'userEmail': ?userEmail,
-      'userId': ?userId,
+      if (customer != null) 'customer': customer,
+      if (name != null) 'name': name,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (userDevice != null) 'userDevice': userDevice,
+      if (userEmail != null) 'userEmail': userEmail,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -11059,12 +11053,12 @@ class GoogleChromeManagementV1TelemetryUserDevice {
     final networkBandwidthReport = this.networkBandwidthReport;
     final peripheralsReport = this.peripheralsReport;
     return {
-      'appReport': ?appReport,
-      'audioStatusReport': ?audioStatusReport,
-      'deviceActivityReport': ?deviceActivityReport,
-      'deviceId': ?deviceId,
-      'networkBandwidthReport': ?networkBandwidthReport,
-      'peripheralsReport': ?peripheralsReport,
+      if (appReport != null) 'appReport': appReport,
+      if (audioStatusReport != null) 'audioStatusReport': audioStatusReport,
+      if (deviceActivityReport != null) 'deviceActivityReport': deviceActivityReport,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (networkBandwidthReport != null) 'networkBandwidthReport': networkBandwidthReport,
+      if (peripheralsReport != null) 'peripheralsReport': peripheralsReport,
     };
   }
 }
@@ -11094,7 +11088,7 @@ class GoogleChromeManagementV1TelemetryUserInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
     final orgUnitId = this.orgUnitId;
-    return {'email': ?email, 'orgUnitId': ?orgUnitId};
+    return {if (email != null) 'email': email, if (orgUnitId != null) 'orgUnitId': orgUnitId};
   }
 }
 
@@ -11136,7 +11130,7 @@ class GoogleChromeManagementV1ThunderboltInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final securityLevel = this.securityLevel;
-    return {'securityLevel': ?securityLevel};
+    return {if (securityLevel != null) 'securityLevel': securityLevel};
   }
 }
 
@@ -11205,10 +11199,10 @@ class GoogleChromeManagementV1TotalMemoryEncryptionInfo {
     final keyLength = this.keyLength;
     final maxKeys = this.maxKeys;
     return {
-      'encryptionAlgorithm': ?encryptionAlgorithm,
-      'encryptionState': ?encryptionState,
-      'keyLength': ?keyLength,
-      'maxKeys': ?maxKeys,
+      if (encryptionAlgorithm != null) 'encryptionAlgorithm': encryptionAlgorithm,
+      if (encryptionState != null) 'encryptionState': encryptionState,
+      if (keyLength != null) 'keyLength': keyLength,
+      if (maxKeys != null) 'maxKeys': maxKeys,
     };
   }
 }
@@ -11248,9 +11242,9 @@ class GoogleChromeManagementV1TouchScreenDevice {
     final stylusCapable = this.stylusCapable;
     final touchPointCount = this.touchPointCount;
     return {
-      'displayName': ?displayName,
-      'stylusCapable': ?stylusCapable,
-      'touchPointCount': ?touchPointCount,
+      if (displayName != null) 'displayName': displayName,
+      if (stylusCapable != null) 'stylusCapable': stylusCapable,
+      if (touchPointCount != null) 'touchPointCount': touchPointCount,
     };
   }
 }
@@ -11284,7 +11278,7 @@ class GoogleChromeManagementV1TouchScreenInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
     final touchpadLibrary = this.touchpadLibrary;
-    return {'devices': ?devices, 'touchpadLibrary': ?touchpadLibrary};
+    return {if (devices != null) 'devices': devices, if (touchpadLibrary != null) 'touchpadLibrary': touchpadLibrary};
   }
 }
 
@@ -11365,14 +11359,14 @@ class GoogleChromeManagementV1UsbPeripheralReport {
     final vendor = this.vendor;
     final vid = this.vid;
     return {
-      'categories': ?categories,
-      'classId': ?classId,
-      'firmwareVersion': ?firmwareVersion,
-      'name': ?name,
-      'pid': ?pid,
-      'subclassId': ?subclassId,
-      'vendor': ?vendor,
-      'vid': ?vid,
+      if (categories != null) 'categories': categories,
+      if (classId != null) 'classId': classId,
+      if (firmwareVersion != null) 'firmwareVersion': firmwareVersion,
+      if (name != null) 'name': name,
+      if (pid != null) 'pid': pid,
+      if (subclassId != null) 'subclassId': subclassId,
+      if (vendor != null) 'vendor': vendor,
+      if (vid != null) 'vid': vid,
     };
   }
 }
@@ -11422,11 +11416,11 @@ class GoogleChromeManagementV1UserPrintReport {
     final userEmail = this.userEmail;
     final userId = this.userId;
     return {
-      'deviceCount': ?deviceCount,
-      'jobCount': ?jobCount,
-      'printerCount': ?printerCount,
-      'userEmail': ?userEmail,
-      'userId': ?userId,
+      if (deviceCount != null) 'deviceCount': deviceCount,
+      if (jobCount != null) 'jobCount': jobCount,
+      if (printerCount != null) 'printerCount': printerCount,
+      if (userEmail != null) 'userEmail': userEmail,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -11455,7 +11449,7 @@ class GoogleChromeManagementV1UserRequestingExtensionDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
     final justification = this.justification;
-    return {'email': ?email, 'justification': ?justification};
+    return {if (email != null) 'email': email, if (justification != null) 'justification': justification};
   }
 }
 
@@ -11519,10 +11513,10 @@ class GoogleChromeManagementVersionsV1AttestationCredential {
     final keyType = this.keyType;
     final publicKey = this.publicKey;
     return {
-      'keyRotationTime': ?keyRotationTime,
-      'keyTrustLevel': ?keyTrustLevel,
-      'keyType': ?keyType,
-      'publicKey': ?publicKey,
+      if (keyRotationTime != null) 'keyRotationTime': keyRotationTime,
+      if (keyTrustLevel != null) 'keyTrustLevel': keyTrustLevel,
+      if (keyType != null) 'keyType': keyType,
+      if (publicKey != null) 'publicKey': publicKey,
     };
   }
 }
@@ -11624,14 +11618,14 @@ class GoogleChromeManagementVersionsV1Browser {
     final plugins = this.plugins;
     final profiles = this.profiles;
     return {
-      'browserVersion': ?browserVersion,
-      'channel': ?channel,
-      'executablePath': ?executablePath,
-      'lastPolicyFetchTime': ?lastPolicyFetchTime,
-      'lastStatusReportTime': ?lastStatusReportTime,
-      'pendingInstallVersion': ?pendingInstallVersion,
-      'plugins': ?plugins,
-      'profiles': ?profiles,
+      if (browserVersion != null) 'browserVersion': browserVersion,
+      if (channel != null) 'channel': channel,
+      if (executablePath != null) 'executablePath': executablePath,
+      if (lastPolicyFetchTime != null) 'lastPolicyFetchTime': lastPolicyFetchTime,
+      if (lastStatusReportTime != null) 'lastStatusReportTime': lastStatusReportTime,
+      if (pendingInstallVersion != null) 'pendingInstallVersion': pendingInstallVersion,
+      if (plugins != null) 'plugins': plugins,
+      if (profiles != null) 'profiles': profiles,
     };
   }
 }
@@ -11663,8 +11657,8 @@ class GoogleChromeManagementVersionsV1BrowserUser {
     final lastStatusReportTime = this.lastStatusReportTime;
     final userName = this.userName;
     return {
-      'lastStatusReportTime': ?lastStatusReportTime,
-      'userName': ?userName,
+      if (lastStatusReportTime != null) 'lastStatusReportTime': lastStatusReportTime,
+      if (userName != null) 'userName': userName,
     };
   }
 }
@@ -11888,21 +11882,21 @@ class GoogleChromeManagementVersionsV1CertificateProvisioningProcess {
     final startTime = this.startTime;
     final subjectPublicKeyInfo = this.subjectPublicKeyInfo;
     return {
-      'chromeOsDevice': ?chromeOsDevice,
-      'chromeOsUserSession': ?chromeOsUserSession,
-      'failureMessage': ?failureMessage,
-      'genericCaConnection': ?genericCaConnection,
-      'genericProfile': ?genericProfile,
-      'issuedCertificate': ?issuedCertificate,
-      'name': ?name,
-      'provisioningProfileId': ?provisioningProfileId,
-      'scepCaConnection': ?scepCaConnection,
-      'scepProfile': ?scepProfile,
-      'signData': ?signData,
-      'signature': ?signature,
-      'signatureAlgorithm': ?signatureAlgorithm,
-      'startTime': ?startTime,
-      'subjectPublicKeyInfo': ?subjectPublicKeyInfo,
+      if (chromeOsDevice != null) 'chromeOsDevice': chromeOsDevice,
+      if (chromeOsUserSession != null) 'chromeOsUserSession': chromeOsUserSession,
+      if (failureMessage != null) 'failureMessage': failureMessage,
+      if (genericCaConnection != null) 'genericCaConnection': genericCaConnection,
+      if (genericProfile != null) 'genericProfile': genericProfile,
+      if (issuedCertificate != null) 'issuedCertificate': issuedCertificate,
+      if (name != null) 'name': name,
+      if (provisioningProfileId != null) 'provisioningProfileId': provisioningProfileId,
+      if (scepCaConnection != null) 'scepCaConnection': scepCaConnection,
+      if (scepProfile != null) 'scepProfile': scepProfile,
+      if (signData != null) 'signData': signData,
+      if (signature != null) 'signature': signature,
+      if (signatureAlgorithm != null) 'signatureAlgorithm': signatureAlgorithm,
+      if (startTime != null) 'startTime': startTime,
+      if (subjectPublicKeyInfo != null) 'subjectPublicKeyInfo': subjectPublicKeyInfo,
     };
   }
 }
@@ -12203,35 +12197,35 @@ class GoogleChromeManagementVersionsV1ChromeBrowser {
     final serialNumber = this.serialNumber;
     final virtualDeviceId = this.virtualDeviceId;
     return {
-      'annotatedAssetId': ?annotatedAssetId,
-      'annotatedLocation': ?annotatedLocation,
-      'annotatedNotes': ?annotatedNotes,
-      'annotatedUser': ?annotatedUser,
-      'attestationCredential': ?attestationCredential,
-      'browserPermanentId': ?browserPermanentId,
-      'browserVersions': ?browserVersions,
-      'browsers': ?browsers,
-      'deviceIdentifiersHistory': ?deviceIdentifiersHistory,
-      'extensionCount': ?extensionCount,
-      'lastActivityTime': ?lastActivityTime,
-      'lastDeviceUser': ?lastDeviceUser,
-      'lastDeviceUsers': ?lastDeviceUsers,
-      'lastPolicyFetchTime': ?lastPolicyFetchTime,
-      'lastRegistrationTime': ?lastRegistrationTime,
-      'lastStatusReportTime': ?lastStatusReportTime,
-      'machineExtensionPolicies': ?machineExtensionPolicies,
-      'machineName': ?machineName,
-      'machinePolicies': ?machinePolicies,
-      'name': ?name,
-      'omahaRecentFetchTime': ?omahaRecentFetchTime,
-      'orgUnitId': ?orgUnitId,
-      'osArchitecture': ?osArchitecture,
-      'osPlatform': ?osPlatform,
-      'osPlatformVersion': ?osPlatformVersion,
-      'osVersion': ?osVersion,
-      'policyCount': ?policyCount,
-      'serialNumber': ?serialNumber,
-      'virtualDeviceId': ?virtualDeviceId,
+      if (annotatedAssetId != null) 'annotatedAssetId': annotatedAssetId,
+      if (annotatedLocation != null) 'annotatedLocation': annotatedLocation,
+      if (annotatedNotes != null) 'annotatedNotes': annotatedNotes,
+      if (annotatedUser != null) 'annotatedUser': annotatedUser,
+      if (attestationCredential != null) 'attestationCredential': attestationCredential,
+      if (browserPermanentId != null) 'browserPermanentId': browserPermanentId,
+      if (browserVersions != null) 'browserVersions': browserVersions,
+      if (browsers != null) 'browsers': browsers,
+      if (deviceIdentifiersHistory != null) 'deviceIdentifiersHistory': deviceIdentifiersHistory,
+      if (extensionCount != null) 'extensionCount': extensionCount,
+      if (lastActivityTime != null) 'lastActivityTime': lastActivityTime,
+      if (lastDeviceUser != null) 'lastDeviceUser': lastDeviceUser,
+      if (lastDeviceUsers != null) 'lastDeviceUsers': lastDeviceUsers,
+      if (lastPolicyFetchTime != null) 'lastPolicyFetchTime': lastPolicyFetchTime,
+      if (lastRegistrationTime != null) 'lastRegistrationTime': lastRegistrationTime,
+      if (lastStatusReportTime != null) 'lastStatusReportTime': lastStatusReportTime,
+      if (machineExtensionPolicies != null) 'machineExtensionPolicies': machineExtensionPolicies,
+      if (machineName != null) 'machineName': machineName,
+      if (machinePolicies != null) 'machinePolicies': machinePolicies,
+      if (name != null) 'name': name,
+      if (omahaRecentFetchTime != null) 'omahaRecentFetchTime': omahaRecentFetchTime,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (osArchitecture != null) 'osArchitecture': osArchitecture,
+      if (osPlatform != null) 'osPlatform': osPlatform,
+      if (osPlatformVersion != null) 'osPlatformVersion': osPlatformVersion,
+      if (osVersion != null) 'osVersion': osVersion,
+      if (policyCount != null) 'policyCount': policyCount,
+      if (serialNumber != null) 'serialNumber': serialNumber,
+      if (virtualDeviceId != null) 'virtualDeviceId': virtualDeviceId,
     };
   }
 }
@@ -12506,33 +12500,33 @@ class GoogleChromeManagementVersionsV1ChromeBrowserProfile {
     final userEmail = this.userEmail;
     final userId = this.userId;
     return {
-      'affiliationState': ?affiliationState,
-      'annotatedLocation': ?annotatedLocation,
-      'annotatedUser': ?annotatedUser,
-      'attestationCredential': ?attestationCredential,
-      'browserChannel': ?browserChannel,
-      'browserVersion': ?browserVersion,
-      'deviceInfo': ?deviceInfo,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'extensionCount': ?extensionCount,
-      'firstEnrollmentTime': ?firstEnrollmentTime,
-      'identityProvider': ?identityProvider,
-      'lastActivityTime': ?lastActivityTime,
-      'lastPolicyFetchTime': ?lastPolicyFetchTime,
-      'lastPolicySyncTime': ?lastPolicySyncTime,
-      'lastStatusReportTime': ?lastStatusReportTime,
-      'name': ?name,
-      'osPlatformType': ?osPlatformType,
-      'osPlatformVersion': ?osPlatformVersion,
-      'osVersion': ?osVersion,
-      'policyCount': ?policyCount,
-      'profileId': ?profileId,
-      'profilePermanentId': ?profilePermanentId,
-      'reportingData': ?reportingData,
-      'supportsFcmNotifications': ?supportsFcmNotifications,
-      'userEmail': ?userEmail,
-      'userId': ?userId,
+      if (affiliationState != null) 'affiliationState': affiliationState,
+      if (annotatedLocation != null) 'annotatedLocation': annotatedLocation,
+      if (annotatedUser != null) 'annotatedUser': annotatedUser,
+      if (attestationCredential != null) 'attestationCredential': attestationCredential,
+      if (browserChannel != null) 'browserChannel': browserChannel,
+      if (browserVersion != null) 'browserVersion': browserVersion,
+      if (deviceInfo != null) 'deviceInfo': deviceInfo,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (extensionCount != null) 'extensionCount': extensionCount,
+      if (firstEnrollmentTime != null) 'firstEnrollmentTime': firstEnrollmentTime,
+      if (identityProvider != null) 'identityProvider': identityProvider,
+      if (lastActivityTime != null) 'lastActivityTime': lastActivityTime,
+      if (lastPolicyFetchTime != null) 'lastPolicyFetchTime': lastPolicyFetchTime,
+      if (lastPolicySyncTime != null) 'lastPolicySyncTime': lastPolicySyncTime,
+      if (lastStatusReportTime != null) 'lastStatusReportTime': lastStatusReportTime,
+      if (name != null) 'name': name,
+      if (osPlatformType != null) 'osPlatformType': osPlatformType,
+      if (osPlatformVersion != null) 'osPlatformVersion': osPlatformVersion,
+      if (osVersion != null) 'osVersion': osVersion,
+      if (policyCount != null) 'policyCount': policyCount,
+      if (profileId != null) 'profileId': profileId,
+      if (profilePermanentId != null) 'profilePermanentId': profilePermanentId,
+      if (reportingData != null) 'reportingData': reportingData,
+      if (supportsFcmNotifications != null) 'supportsFcmNotifications': supportsFcmNotifications,
+      if (userEmail != null) 'userEmail': userEmail,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -12628,13 +12622,13 @@ class GoogleChromeManagementVersionsV1ChromeBrowserProfileCommand {
     final payload = this.payload;
     final validDuration = this.validDuration;
     return {
-      'commandResult': ?commandResult,
-      'commandState': ?commandState,
-      'commandType': ?commandType,
-      'issueTime': ?issueTime,
-      'name': ?name,
-      'payload': ?payload,
-      'validDuration': ?validDuration,
+      if (commandResult != null) 'commandResult': commandResult,
+      if (commandState != null) 'commandState': commandState,
+      if (commandType != null) 'commandType': commandType,
+      if (issueTime != null) 'issueTime': issueTime,
+      if (name != null) 'name': name,
+      if (payload != null) 'payload': payload,
+      if (validDuration != null) 'validDuration': validDuration,
     };
   }
 }
@@ -12681,9 +12675,9 @@ class GoogleChromeManagementVersionsV1ChromeBrowserProfileCommandCommandResult {
     final resultCode = this.resultCode;
     final resultType = this.resultType;
     return {
-      'clientExecutionTime': ?clientExecutionTime,
-      'resultCode': ?resultCode,
-      'resultType': ?resultType,
+      if (clientExecutionTime != null) 'clientExecutionTime': clientExecutionTime,
+      if (resultCode != null) 'resultCode': resultCode,
+      if (resultType != null) 'resultType': resultType,
     };
   }
 }
@@ -12722,8 +12716,8 @@ class GoogleChromeManagementVersionsV1ChromeOsDevice {
     final deviceDirectoryApiId = this.deviceDirectoryApiId;
     final serialNumber = this.serialNumber;
     return {
-      'deviceDirectoryApiId': ?deviceDirectoryApiId,
-      'serialNumber': ?serialNumber,
+      if (deviceDirectoryApiId != null) 'deviceDirectoryApiId': deviceDirectoryApiId,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -12772,9 +12766,9 @@ class GoogleChromeManagementVersionsV1ChromeOsUserSession {
     final userDirectoryApiId = this.userDirectoryApiId;
     final userPrimaryEmail = this.userPrimaryEmail;
     return {
-      'chromeOsDevice': ?chromeOsDevice,
-      'userDirectoryApiId': ?userDirectoryApiId,
-      'userPrimaryEmail': ?userPrimaryEmail,
+      if (chromeOsDevice != null) 'chromeOsDevice': chromeOsDevice,
+      if (userDirectoryApiId != null) 'userDirectoryApiId': userDirectoryApiId,
+      if (userPrimaryEmail != null) 'userPrimaryEmail': userPrimaryEmail,
     };
   }
 }
@@ -12796,7 +12790,7 @@ class GoogleChromeManagementVersionsV1ClaimCertificateProvisioningProcessRequest
 
   core.Map<core.String, core.dynamic> toJson() {
     final callerInstanceId = this.callerInstanceId;
-    return {'callerInstanceId': ?callerInstanceId};
+    return {if (callerInstanceId != null) 'callerInstanceId': callerInstanceId};
   }
 }
 
@@ -12876,11 +12870,11 @@ class GoogleChromeManagementVersionsV1ConnectorConfig {
     final status = this.status;
     final type = this.type;
     return {
-      'details': ?details,
-      'displayName': ?displayName,
-      'name': ?name,
-      'status': ?status,
-      'type': ?type,
+      if (details != null) 'details': details,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -13017,17 +13011,17 @@ class GoogleChromeManagementVersionsV1ConnectorConfigDetails {
     final secureGatewayConfig = this.secureGatewayConfig;
     final splunkConfig = this.splunkConfig;
     return {
-      'crowdStrikeConfig': ?crowdStrikeConfig,
-      'crowdStrikeFalconNextGenConfig': ?crowdStrikeFalconNextGenConfig,
-      'crowdStrikeXdrConfig': ?crowdStrikeXdrConfig,
-      'deviceTrustConfig': ?deviceTrustConfig,
-      'googleSecOpsConfig': ?googleSecOpsConfig,
-      'mipLabelConfig': ?mipLabelConfig,
-      'paloAltoNetworksConfig': ?paloAltoNetworksConfig,
-      'pubSubConfig': ?pubSubConfig,
-      'pubSubXdrConfig': ?pubSubXdrConfig,
-      'secureGatewayConfig': ?secureGatewayConfig,
-      'splunkConfig': ?splunkConfig,
+      if (crowdStrikeConfig != null) 'crowdStrikeConfig': crowdStrikeConfig,
+      if (crowdStrikeFalconNextGenConfig != null) 'crowdStrikeFalconNextGenConfig': crowdStrikeFalconNextGenConfig,
+      if (crowdStrikeXdrConfig != null) 'crowdStrikeXdrConfig': crowdStrikeXdrConfig,
+      if (deviceTrustConfig != null) 'deviceTrustConfig': deviceTrustConfig,
+      if (googleSecOpsConfig != null) 'googleSecOpsConfig': googleSecOpsConfig,
+      if (mipLabelConfig != null) 'mipLabelConfig': mipLabelConfig,
+      if (paloAltoNetworksConfig != null) 'paloAltoNetworksConfig': paloAltoNetworksConfig,
+      if (pubSubConfig != null) 'pubSubConfig': pubSubConfig,
+      if (pubSubXdrConfig != null) 'pubSubXdrConfig': pubSubXdrConfig,
+      if (secureGatewayConfig != null) 'secureGatewayConfig': secureGatewayConfig,
+      if (splunkConfig != null) 'splunkConfig': splunkConfig,
     };
   }
 }
@@ -13081,9 +13075,9 @@ class GoogleChromeManagementVersionsV1ConnectorConfigStatus {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'failureStartTime': ?failureStartTime,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (failureStartTime != null) 'failureStartTime': failureStartTime,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -13128,10 +13122,10 @@ class GoogleChromeManagementVersionsV1ContentTransfersBreakdown {
     final summary = this.summary;
     final user = this.user;
     return {
-      'contentCategory': ?contentCategory,
-      'eventDomain': ?eventDomain,
-      'summary': ?summary,
-      'user': ?user,
+      if (contentCategory != null) 'contentCategory': contentCategory,
+      if (eventDomain != null) 'eventDomain': eventDomain,
+      if (summary != null) 'summary': summary,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -13180,7 +13174,7 @@ class GoogleChromeManagementVersionsV1ContentTransfersSummary {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final metric = this.metric;
-    return {'count': ?count, 'metric': ?metric};
+    return {if (count != null) 'count': count, if (metric != null) 'metric': metric};
   }
 }
 
@@ -13228,9 +13222,9 @@ class GoogleChromeManagementVersionsV1CrowdStrikeConfig {
     final host = this.host;
     final reportingSettings = this.reportingSettings;
     return {
-      'apiKey': ?apiKey,
-      'host': ?host,
-      'reportingSettings': ?reportingSettings,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (host != null) 'host': host,
+      if (reportingSettings != null) 'reportingSettings': reportingSettings,
     };
   }
 }
@@ -13280,9 +13274,9 @@ class GoogleChromeManagementVersionsV1CrowdStrikeFalconNextGenConfig {
     final host = this.host;
     final reportingSettings = this.reportingSettings;
     return {
-      'apiKey': ?apiKey,
-      'host': ?host,
-      'reportingSettings': ?reportingSettings,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (host != null) 'host': host,
+      if (reportingSettings != null) 'reportingSettings': reportingSettings,
     };
   }
 }
@@ -13329,7 +13323,7 @@ class GoogleChromeManagementVersionsV1CrowdStrikeXdrConfig {
     final apiKey = this.apiKey;
     final host = this.host;
     final xdrSettings = this.xdrSettings;
-    return {'apiKey': ?apiKey, 'host': ?host, 'xdrSettings': ?xdrSettings};
+    return {if (apiKey != null) 'apiKey': apiKey, if (host != null) 'host': host, if (xdrSettings != null) 'xdrSettings': xdrSettings};
   }
 }
 
@@ -13368,9 +13362,9 @@ class GoogleChromeManagementVersionsV1DeviceIdentifiers {
     final machineName = this.machineName;
     final serialNumber = this.serialNumber;
     return {
-      'hostName': ?hostName,
-      'machineName': ?machineName,
-      'serialNumber': ?serialNumber,
+      if (hostName != null) 'hostName': hostName,
+      if (machineName != null) 'machineName': machineName,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -13422,9 +13416,9 @@ class GoogleChromeManagementVersionsV1DeviceIdentifiersHistory {
         this.lastDeviceIdCollisionDetectionTime;
     final records = this.records;
     return {
-      'deviceIdCollision': ?deviceIdCollision,
-      'lastDeviceIdCollisionDetectionTime': ?lastDeviceIdCollisionDetectionTime,
-      'records': ?records,
+      if (deviceIdCollision != null) 'deviceIdCollision': deviceIdCollision,
+      if (lastDeviceIdCollisionDetectionTime != null) 'lastDeviceIdCollisionDetectionTime': lastDeviceIdCollisionDetectionTime,
+      if (records != null) 'records': records,
     };
   }
 }
@@ -13470,9 +13464,9 @@ class GoogleChromeManagementVersionsV1DeviceIdentifiersRecord {
     final identifiers = this.identifiers;
     final lastActivityTime = this.lastActivityTime;
     return {
-      'firstRecordTime': ?firstRecordTime,
-      'identifiers': ?identifiers,
-      'lastActivityTime': ?lastActivityTime,
+      if (firstRecordTime != null) 'firstRecordTime': firstRecordTime,
+      if (identifiers != null) 'identifiers': identifiers,
+      if (lastActivityTime != null) 'lastActivityTime': lastActivityTime,
     };
   }
 }
@@ -13531,10 +13525,10 @@ class GoogleChromeManagementVersionsV1DeviceInfo {
     final hostname = this.hostname;
     final machine = this.machine;
     return {
-      'affiliatedDeviceId': ?affiliatedDeviceId,
-      'deviceType': ?deviceType,
-      'hostname': ?hostname,
-      'machine': ?machine,
+      if (affiliatedDeviceId != null) 'affiliatedDeviceId': affiliatedDeviceId,
+      if (deviceType != null) 'deviceType': deviceType,
+      if (hostname != null) 'hostname': hostname,
+      if (machine != null) 'machine': machine,
     };
   }
 }
@@ -13611,10 +13605,10 @@ class GoogleChromeManagementVersionsV1DeviceTrustConfig {
     final serviceProvider = this.serviceProvider;
     final urlMatchers = this.urlMatchers;
     return {
-      'scope': ?scope,
-      'serviceAccounts': ?serviceAccounts,
-      'serviceProvider': ?serviceProvider,
-      'urlMatchers': ?urlMatchers,
+      if (scope != null) 'scope': scope,
+      if (serviceAccounts != null) 'serviceAccounts': serviceAccounts,
+      if (serviceProvider != null) 'serviceProvider': serviceProvider,
+      if (urlMatchers != null) 'urlMatchers': urlMatchers,
     };
   }
 }
@@ -13647,7 +13641,7 @@ class GoogleChromeManagementVersionsV1EnableInsightsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetOus = this.targetOus;
-    return {'targetOus': ?targetOus};
+    return {if (targetOus != null) 'targetOus': targetOus};
   }
 }
 
@@ -13770,17 +13764,17 @@ class GoogleChromeManagementVersionsV1EnrollmentToken {
     final tokenPermanentId = this.tokenPermanentId;
     final tokenType = this.tokenType;
     return {
-      'createTime': ?createTime,
-      'creatorId': ?creatorId,
-      'customerId': ?customerId,
-      'name': ?name,
-      'orgUnitId': ?orgUnitId,
-      'revokeTime': ?revokeTime,
-      'revokerId': ?revokerId,
-      'state': ?state,
-      'token': ?token,
-      'tokenPermanentId': ?tokenPermanentId,
-      'tokenType': ?tokenType,
+      if (createTime != null) 'createTime': createTime,
+      if (creatorId != null) 'creatorId': creatorId,
+      if (customerId != null) 'customerId': customerId,
+      if (name != null) 'name': name,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (revokeTime != null) 'revokeTime': revokeTime,
+      if (revokerId != null) 'revokerId': revokerId,
+      if (state != null) 'state': state,
+      if (token != null) 'token': token,
+      if (tokenPermanentId != null) 'tokenPermanentId': tokenPermanentId,
+      if (tokenType != null) 'tokenType': tokenType,
     };
   }
 }
@@ -13926,18 +13920,18 @@ class GoogleChromeManagementVersionsV1Extension {
     final permissions = this.permissions;
     final version = this.version;
     return {
-      'appType': ?appType,
-      'configuredAppPolicy': ?configuredAppPolicy,
-      'description': ?description,
-      'disabled': ?disabled,
-      'extensionId': ?extensionId,
-      'extensionName': ?extensionName,
-      'homepageUri': ?homepageUri,
-      'icons': ?icons,
-      'installType': ?installType,
-      'manifestVersion': ?manifestVersion,
-      'permissions': ?permissions,
-      'version': ?version,
+      if (appType != null) 'appType': appType,
+      if (configuredAppPolicy != null) 'configuredAppPolicy': configuredAppPolicy,
+      if (description != null) 'description': description,
+      if (disabled != null) 'disabled': disabled,
+      if (extensionId != null) 'extensionId': extensionId,
+      if (extensionName != null) 'extensionName': extensionName,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (icons != null) 'icons': icons,
+      if (installType != null) 'installType': installType,
+      if (manifestVersion != null) 'manifestVersion': manifestVersion,
+      if (permissions != null) 'permissions': permissions,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -13962,7 +13956,7 @@ class GoogleChromeManagementVersionsV1ExtensionIcon {
   core.Map<core.String, core.dynamic> toJson() {
     final size = this.size;
     final uri = this.uri;
-    return {'size': ?size, 'uri': ?uri};
+    return {if (size != null) 'size': size, if (uri != null) 'uri': uri};
   }
 }
 
@@ -14007,9 +14001,9 @@ class GoogleChromeManagementVersionsV1ExtensionPolicy {
     final extensionName = this.extensionName;
     final policies = this.policies;
     return {
-      'extensionId': ?extensionId,
-      'extensionName': ?extensionName,
-      'policies': ?policies,
+      if (extensionId != null) 'extensionId': extensionId,
+      if (extensionName != null) 'extensionName': extensionName,
+      if (policies != null) 'policies': policies,
     };
   }
 }
@@ -14037,7 +14031,7 @@ class GoogleChromeManagementVersionsV1GenericProfile {
 
   core.Map<core.String, core.dynamic> toJson() {
     final profileAdapterConfigReference = this.profileAdapterConfigReference;
-    return {'profileAdapterConfigReference': ?profileAdapterConfigReference};
+    return {if (profileAdapterConfigReference != null) 'profileAdapterConfigReference': profileAdapterConfigReference};
   }
 }
 
@@ -14087,9 +14081,9 @@ class GoogleChromeManagementVersionsV1GoogleSecOpsConfig {
     final host = this.host;
     final reportingSettings = this.reportingSettings;
     return {
-      'apiKey': ?apiKey,
-      'host': ?host,
-      'reportingSettings': ?reportingSettings,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (host != null) 'host': host,
+      if (reportingSettings != null) 'reportingSettings': reportingSettings,
     };
   }
 }
@@ -14133,9 +14127,9 @@ class GoogleChromeManagementVersionsV1ListChromeBrowserProfileCommandsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'chromeBrowserProfileCommands': ?chromeBrowserProfileCommands,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (chromeBrowserProfileCommands != null) 'chromeBrowserProfileCommands': chromeBrowserProfileCommands,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -14180,9 +14174,9 @@ class GoogleChromeManagementVersionsV1ListChromeBrowserProfilesResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'chromeBrowserProfiles': ?chromeBrowserProfiles,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (chromeBrowserProfiles != null) 'chromeBrowserProfiles': chromeBrowserProfiles,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -14216,7 +14210,7 @@ class GoogleChromeManagementVersionsV1ListChromeBrowsersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final chromeBrowsers = this.chromeBrowsers;
     final nextPageToken = this.nextPageToken;
-    return {'chromeBrowsers': ?chromeBrowsers, 'nextPageToken': ?nextPageToken};
+    return {if (chromeBrowsers != null) 'chromeBrowsers': chromeBrowsers, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -14253,8 +14247,8 @@ class GoogleChromeManagementVersionsV1ListConnectorConfigsResponse {
     final connectorConfigs = this.connectorConfigs;
     final nextPageToken = this.nextPageToken;
     return {
-      'connectorConfigs': ?connectorConfigs,
-      'nextPageToken': ?nextPageToken,
+      if (connectorConfigs != null) 'connectorConfigs': connectorConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -14291,8 +14285,8 @@ class GoogleChromeManagementVersionsV1ListEnrollmentTokensResponse {
     final enrollmentTokens = this.enrollmentTokens;
     final nextPageToken = this.nextPageToken;
     return {
-      'enrollmentTokens': ?enrollmentTokens,
-      'nextPageToken': ?nextPageToken,
+      if (enrollmentTokens != null) 'enrollmentTokens': enrollmentTokens,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -14328,7 +14322,7 @@ class GoogleChromeManagementVersionsV1MipLabelConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final domains = this.domains;
     final microsoftTenantId = this.microsoftTenantId;
-    return {'domains': ?domains, 'microsoftTenantId': ?microsoftTenantId};
+    return {if (domains != null) 'domains': domains, if (microsoftTenantId != null) 'microsoftTenantId': microsoftTenantId};
   }
 }
 
@@ -14364,8 +14358,8 @@ class GoogleChromeManagementVersionsV1MoveChromeBrowsersRequest {
     final destinationOrgUnitId = this.destinationOrgUnitId;
     final resourceIds = this.resourceIds;
     return {
-      'destinationOrgUnitId': ?destinationOrgUnitId,
-      'resourceIds': ?resourceIds,
+      if (destinationOrgUnitId != null) 'destinationOrgUnitId': destinationOrgUnitId,
+      if (resourceIds != null) 'resourceIds': resourceIds,
     };
   }
 }
@@ -14391,7 +14385,7 @@ class GoogleChromeManagementVersionsV1MoveThirdPartyProfileUserRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final destinationOrgUnit = this.destinationOrgUnit;
-    return {'destinationOrgUnit': ?destinationOrgUnit};
+    return {if (destinationOrgUnit != null) 'destinationOrgUnit': destinationOrgUnit};
   }
 }
 
@@ -14419,7 +14413,7 @@ class GoogleChromeManagementVersionsV1MoveThirdPartyProfileUserResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final thirdPartyProfileUser = this.thirdPartyProfileUser;
-    return {'thirdPartyProfileUser': ?thirdPartyProfileUser};
+    return {if (thirdPartyProfileUser != null) 'thirdPartyProfileUser': thirdPartyProfileUser};
   }
 }
 
@@ -14468,9 +14462,9 @@ class GoogleChromeManagementVersionsV1PaloAltoNetworksConfig {
     final host = this.host;
     final reportingSettings = this.reportingSettings;
     return {
-      'apiKey': ?apiKey,
-      'host': ?host,
-      'reportingSettings': ?reportingSettings,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (host != null) 'host': host,
+      if (reportingSettings != null) 'reportingSettings': reportingSettings,
     };
   }
 }
@@ -14511,9 +14505,9 @@ class GoogleChromeManagementVersionsV1Plugin {
     final filename = this.filename;
     final pluginName = this.pluginName;
     return {
-      'description': ?description,
-      'filename': ?filename,
-      'pluginName': ?pluginName,
+      if (description != null) 'description': description,
+      if (filename != null) 'filename': filename,
+      if (pluginName != null) 'pluginName': pluginName,
     };
   }
 }
@@ -14572,10 +14566,10 @@ class GoogleChromeManagementVersionsV1Policy {
     final source = this.source;
     final value = this.value;
     return {
-      'error': ?error,
-      'policyName': ?policyName,
-      'source': ?source,
-      'value': ?value,
+      if (error != null) 'error': error,
+      if (policyName != null) 'policyName': policyName,
+      if (source != null) 'source': source,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -14705,17 +14699,17 @@ class GoogleChromeManagementVersionsV1Profile {
     final safeBrowsingWarningsResetTime = this.safeBrowsingWarningsResetTime;
     final userPolicies = this.userPolicies;
     return {
-      'chromeSignedInUserEmail': ?chromeSignedInUserEmail,
-      'extensionPolicies': ?extensionPolicies,
-      'extensions': ?extensions,
-      'id': ?id,
-      'lastPolicyFetchTime': ?lastPolicyFetchTime,
-      'lastStatusReportTime': ?lastStatusReportTime,
-      'profileName': ?profileName,
-      'safeBrowsingWarnings': ?safeBrowsingWarnings,
-      'safeBrowsingWarningsClickThroughs': ?safeBrowsingWarningsClickThroughs,
-      'safeBrowsingWarningsResetTime': ?safeBrowsingWarningsResetTime,
-      'userPolicies': ?userPolicies,
+      if (chromeSignedInUserEmail != null) 'chromeSignedInUserEmail': chromeSignedInUserEmail,
+      if (extensionPolicies != null) 'extensionPolicies': extensionPolicies,
+      if (extensions != null) 'extensions': extensions,
+      if (id != null) 'id': id,
+      if (lastPolicyFetchTime != null) 'lastPolicyFetchTime': lastPolicyFetchTime,
+      if (lastStatusReportTime != null) 'lastStatusReportTime': lastStatusReportTime,
+      if (profileName != null) 'profileName': profileName,
+      if (safeBrowsingWarnings != null) 'safeBrowsingWarnings': safeBrowsingWarnings,
+      if (safeBrowsingWarningsClickThroughs != null) 'safeBrowsingWarningsClickThroughs': safeBrowsingWarningsClickThroughs,
+      if (safeBrowsingWarningsResetTime != null) 'safeBrowsingWarningsResetTime': safeBrowsingWarningsResetTime,
+      if (userPolicies != null) 'userPolicies': userPolicies,
     };
   }
 }
@@ -14754,8 +14748,8 @@ class GoogleChromeManagementVersionsV1PubSubConfig {
     final reportingSettings = this.reportingSettings;
     final topicFullPath = this.topicFullPath;
     return {
-      'reportingSettings': ?reportingSettings,
-      'topicFullPath': ?topicFullPath,
+      if (reportingSettings != null) 'reportingSettings': reportingSettings,
+      if (topicFullPath != null) 'topicFullPath': topicFullPath,
     };
   }
 }
@@ -14792,7 +14786,7 @@ class GoogleChromeManagementVersionsV1PubSubXdrConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final topicFullPath = this.topicFullPath;
     final xdrSettings = this.xdrSettings;
-    return {'topicFullPath': ?topicFullPath, 'xdrSettings': ?xdrSettings};
+    return {if (topicFullPath != null) 'topicFullPath': topicFullPath, if (xdrSettings != null) 'xdrSettings': xdrSettings};
   }
 }
 
@@ -14831,8 +14825,8 @@ class GoogleChromeManagementVersionsV1QueryContentTransfersBreakdownsResponse {
     final contentTransfersBreakdowns = this.contentTransfersBreakdowns;
     final nextPageToken = this.nextPageToken;
     return {
-      'contentTransfersBreakdowns': ?contentTransfersBreakdowns,
-      'nextPageToken': ?nextPageToken,
+      if (contentTransfersBreakdowns != null) 'contentTransfersBreakdowns': contentTransfersBreakdowns,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -14861,7 +14855,7 @@ class GoogleChromeManagementVersionsV1QueryContentTransfersResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final summaries = this.summaries;
-    return {'summaries': ?summaries};
+    return {if (summaries != null) 'summaries': summaries};
   }
 }
 
@@ -14899,8 +14893,8 @@ class GoogleChromeManagementVersionsV1QueryUrlVisitsBreakdownsResponse {
     final nextPageToken = this.nextPageToken;
     final urlVisitsBreakdowns = this.urlVisitsBreakdowns;
     return {
-      'nextPageToken': ?nextPageToken,
-      'urlVisitsBreakdowns': ?urlVisitsBreakdowns,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (urlVisitsBreakdowns != null) 'urlVisitsBreakdowns': urlVisitsBreakdowns,
     };
   }
 }
@@ -14927,7 +14921,7 @@ class GoogleChromeManagementVersionsV1QueryUrlVisitsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final summaries = this.summaries;
-    return {'summaries': ?summaries};
+    return {if (summaries != null) 'summaries': summaries};
   }
 }
 
@@ -15020,12 +15014,12 @@ class GoogleChromeManagementVersionsV1ReportingData {
     final policyData = this.policyData;
     final profilePath = this.profilePath;
     return {
-      'browserExecutablePath': ?browserExecutablePath,
-      'extensionData': ?extensionData,
-      'extensionPolicyData': ?extensionPolicyData,
-      'installedBrowserVersion': ?installedBrowserVersion,
-      'policyData': ?policyData,
-      'profilePath': ?profilePath,
+      if (browserExecutablePath != null) 'browserExecutablePath': browserExecutablePath,
+      if (extensionData != null) 'extensionData': extensionData,
+      if (extensionPolicyData != null) 'extensionPolicyData': extensionPolicyData,
+      if (installedBrowserVersion != null) 'installedBrowserVersion': installedBrowserVersion,
+      if (policyData != null) 'policyData': policyData,
+      if (profilePath != null) 'profilePath': profilePath,
     };
   }
 }
@@ -15055,7 +15049,7 @@ class GoogleChromeManagementVersionsV1ReportingDataConflictingPolicyData {
 
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
-    return {'source': ?source};
+    return {if (source != null) 'source': source};
   }
 }
 
@@ -15178,17 +15172,17 @@ class GoogleChromeManagementVersionsV1ReportingDataExtensionData {
     final permissions = this.permissions;
     final version = this.version;
     return {
-      'description': ?description,
-      'extensionId': ?extensionId,
-      'extensionType': ?extensionType,
-      'homepageUri': ?homepageUri,
-      'installationType': ?installationType,
-      'isDisabled': ?isDisabled,
-      'isWebstoreExtension': ?isWebstoreExtension,
-      'manifestVersion': ?manifestVersion,
-      'name': ?name,
-      'permissions': ?permissions,
-      'version': ?version,
+      if (description != null) 'description': description,
+      if (extensionId != null) 'extensionId': extensionId,
+      if (extensionType != null) 'extensionType': extensionType,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (installationType != null) 'installationType': installationType,
+      if (isDisabled != null) 'isDisabled': isDisabled,
+      if (isWebstoreExtension != null) 'isWebstoreExtension': isWebstoreExtension,
+      if (manifestVersion != null) 'manifestVersion': manifestVersion,
+      if (name != null) 'name': name,
+      if (permissions != null) 'permissions': permissions,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -15237,9 +15231,9 @@ class GoogleChromeManagementVersionsV1ReportingDataExtensionPolicyData {
     final extensionName = this.extensionName;
     final policyData = this.policyData;
     return {
-      'extensionId': ?extensionId,
-      'extensionName': ?extensionName,
-      'policyData': ?policyData,
+      if (extensionId != null) 'extensionId': extensionId,
+      if (extensionName != null) 'extensionName': extensionName,
+      if (policyData != null) 'policyData': policyData,
     };
   }
 }
@@ -15312,11 +15306,11 @@ class GoogleChromeManagementVersionsV1ReportingDataPolicyData {
     final source = this.source;
     final value = this.value;
     return {
-      'conflicts': ?conflicts,
-      'error': ?error,
-      'name': ?name,
-      'source': ?source,
-      'value': ?value,
+      if (conflicts != null) 'conflicts': conflicts,
+      if (error != null) 'error': error,
+      if (name != null) 'name': name,
+      if (source != null) 'source': source,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -15371,9 +15365,9 @@ class GoogleChromeManagementVersionsV1ReportingSettings {
     final enabledDeviceEvents = this.enabledDeviceEvents;
     final enabledOptInEvents = this.enabledOptInEvents;
     return {
-      'enabledDefaultEvents': ?enabledDefaultEvents,
-      'enabledDeviceEvents': ?enabledDeviceEvents,
-      'enabledOptInEvents': ?enabledOptInEvents,
+      if (enabledDefaultEvents != null) 'enabledDefaultEvents': enabledDefaultEvents,
+      if (enabledDeviceEvents != null) 'enabledDeviceEvents': enabledDeviceEvents,
+      if (enabledOptInEvents != null) 'enabledOptInEvents': enabledOptInEvents,
     };
   }
 }
@@ -15483,15 +15477,15 @@ class GoogleChromeManagementVersionsV1ScepProfile {
     final subjectAltNames = this.subjectAltNames;
     final subjectCommonName = this.subjectCommonName;
     return {
-      'certificateTemplateName': ?certificateTemplateName,
-      'country': ?country,
-      'keyUsages': ?keyUsages,
-      'locality': ?locality,
-      'organization': ?organization,
-      'organizationalUnits': ?organizationalUnits,
-      'state': ?state,
-      'subjectAltNames': ?subjectAltNames,
-      'subjectCommonName': ?subjectCommonName,
+      if (certificateTemplateName != null) 'certificateTemplateName': certificateTemplateName,
+      if (country != null) 'country': country,
+      if (keyUsages != null) 'keyUsages': keyUsages,
+      if (locality != null) 'locality': locality,
+      if (organization != null) 'organization': organization,
+      if (organizationalUnits != null) 'organizationalUnits': organizationalUnits,
+      if (state != null) 'state': state,
+      if (subjectAltNames != null) 'subjectAltNames': subjectAltNames,
+      if (subjectCommonName != null) 'subjectCommonName': subjectCommonName,
     };
   }
 }
@@ -15526,7 +15520,7 @@ class GoogleChromeManagementVersionsV1SecureGatewayConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final enabledPlatforms = this.enabledPlatforms;
     final resourceId = this.resourceId;
-    return {'enabledPlatforms': ?enabledPlatforms, 'resourceId': ?resourceId};
+    return {if (enabledPlatforms != null) 'enabledPlatforms': enabledPlatforms, if (resourceId != null) 'resourceId': resourceId};
   }
 }
 
@@ -15546,7 +15540,7 @@ class GoogleChromeManagementVersionsV1SetFailureRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final errorMessage = this.errorMessage;
-    return {'errorMessage': ?errorMessage};
+    return {if (errorMessage != null) 'errorMessage': errorMessage};
   }
 }
 
@@ -15598,7 +15592,7 @@ class GoogleChromeManagementVersionsV1SignDataRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final signData = this.signData;
     final signatureAlgorithm = this.signatureAlgorithm;
-    return {'signData': ?signData, 'signatureAlgorithm': ?signatureAlgorithm};
+    return {if (signData != null) 'signData': signData, if (signatureAlgorithm != null) 'signatureAlgorithm': signatureAlgorithm};
   }
 }
 
@@ -15678,12 +15672,12 @@ class GoogleChromeManagementVersionsV1SplunkConfig {
     final source = this.source;
     final unsecureScheme = this.unsecureScheme;
     return {
-      'hecToken': ?hecToken,
-      'host': ?host,
-      'portNumber': ?portNumber,
-      'reportingSettings': ?reportingSettings,
-      'source': ?source,
-      'unsecureScheme': ?unsecureScheme,
+      if (hecToken != null) 'hecToken': hecToken,
+      if (host != null) 'host': host,
+      if (portNumber != null) 'portNumber': portNumber,
+      if (reportingSettings != null) 'reportingSettings': reportingSettings,
+      if (source != null) 'source': source,
+      if (unsecureScheme != null) 'unsecureScheme': unsecureScheme,
     };
   }
 }
@@ -15722,7 +15716,7 @@ class GoogleChromeManagementVersionsV1SubjectAltName {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final value = this.value;
-    return {'type': ?type, 'value': ?value};
+    return {if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -15754,7 +15748,7 @@ class GoogleChromeManagementVersionsV1ThirdPartyProfileUser {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final orgUnitId = this.orgUnitId;
-    return {'name': ?name, 'orgUnitId': ?orgUnitId};
+    return {if (name != null) 'name': name, if (orgUnitId != null) 'orgUnitId': orgUnitId};
   }
 }
 
@@ -15776,7 +15770,7 @@ class GoogleChromeManagementVersionsV1UploadCertificateRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final certificatePem = this.certificatePem;
-    return {'certificatePem': ?certificatePem};
+    return {if (certificatePem != null) 'certificatePem': certificatePem};
   }
 }
 
@@ -15816,7 +15810,7 @@ class GoogleChromeManagementVersionsV1UrlVisitsBreakdown {
     final eventDomain = this.eventDomain;
     final summary = this.summary;
     final user = this.user;
-    return {'eventDomain': ?eventDomain, 'summary': ?summary, 'user': ?user};
+    return {if (eventDomain != null) 'eventDomain': eventDomain, if (summary != null) 'summary': summary, if (user != null) 'user': user};
   }
 }
 
@@ -15851,7 +15845,7 @@ class GoogleChromeManagementVersionsV1UrlVisitsSummary {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final metric = this.metric;
-    return {'count': ?count, 'metric': ?metric};
+    return {if (count != null) 'count': count, if (metric != null) 'metric': metric};
   }
 }
 
@@ -15869,7 +15863,7 @@ class GoogleChromeManagementVersionsV1XdrSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableAllXdrEvents = this.enableAllXdrEvents;
-    return {'enableAllXdrEvents': ?enableAllXdrEvents};
+    return {if (enableAllXdrEvents != null) 'enableAllXdrEvents': enableAllXdrEvents};
   }
 }
 
@@ -15918,9 +15912,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -16000,11 +15994,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }

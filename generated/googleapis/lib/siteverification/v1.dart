@@ -33,12 +33,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Verifies ownership of websites or domains with Google.
@@ -88,7 +88,7 @@ class WebResourceResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webResource/' + commons.escapeVariable('$id');
@@ -122,7 +122,7 @@ class WebResourceResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webResource/' + commons.escapeVariable('$id');
@@ -159,7 +159,7 @@ class WebResourceResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'token';
@@ -201,7 +201,7 @@ class WebResourceResource {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
       'verificationMethod': [verificationMethod],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'webResource';
@@ -235,7 +235,7 @@ class WebResourceResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'webResource';
@@ -277,7 +277,7 @@ class WebResourceResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webResource/' + commons.escapeVariable('$id');
@@ -318,7 +318,7 @@ class WebResourceResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webResource/' + commons.escapeVariable('$id');
@@ -359,7 +359,7 @@ class SiteVerificationWebResourceGettokenRequestSite {
   core.Map<core.String, core.dynamic> toJson() {
     final identifier = this.identifier;
     final type = this.type;
-    return {'identifier': ?identifier, 'type': ?type};
+    return {if (identifier != null) 'identifier': identifier, if (type != null) 'type': type};
   }
 }
 
@@ -391,7 +391,7 @@ class SiteVerificationWebResourceGettokenRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final site = this.site;
     final verificationMethod = this.verificationMethod;
-    return {'site': ?site, 'verificationMethod': ?verificationMethod};
+    return {if (site != null) 'site': site, if (verificationMethod != null) 'verificationMethod': verificationMethod};
   }
 }
 
@@ -421,7 +421,7 @@ class SiteVerificationWebResourceGettokenResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final method = this.method;
     final token = this.token;
-    return {'method': ?method, 'token': ?token};
+    return {if (method != null) 'method': method, if (token != null) 'token': token};
   }
 }
 
@@ -444,7 +444,7 @@ class SiteVerificationWebResourceListResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
-    return {'items': ?items};
+    return {if (items != null) 'items': items};
   }
 }
 
@@ -472,7 +472,7 @@ class SiteVerificationWebResourceResourceSite {
   core.Map<core.String, core.dynamic> toJson() {
     final identifier = this.identifier;
     final type = this.type;
-    return {'identifier': ?identifier, 'type': ?type};
+    return {if (identifier != null) 'identifier': identifier, if (type != null) 'type': type};
   }
 }
 
@@ -508,6 +508,6 @@ class SiteVerificationWebResourceResource {
     final id = this.id;
     final owners = this.owners;
     final site = this.site;
-    return {'id': ?id, 'owners': ?owners, 'site': ?site};
+    return {if (id != null) 'id': id, if (owners != null) 'owners': owners, if (site != null) 'site': site};
   }
 }

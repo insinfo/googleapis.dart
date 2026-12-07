@@ -9,9 +9,9 @@ library;
 
 import 'dart:convert';
 
-import 'package:googleapis_auth/googleapis_auth.dart'
+import 'package:googleapis_auth_compat/googleapis_auth.dart'
     show defaultUniverseDomain;
-import 'package:googleapis_auth/src/utils.dart' hide defaultUniverseDomain;
+import 'package:googleapis_auth_compat/src/utils.dart' hide defaultUniverseDomain;
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 

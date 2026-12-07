@@ -8,7 +8,7 @@
 library;
 
 import 'dart:convert';
-import 'package:googleapis_auth/src/iam_signer.dart';
+import 'package:googleapis_auth_compat/src/iam_signer.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
 import 'package:test/test.dart';

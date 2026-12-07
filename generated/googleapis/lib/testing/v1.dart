@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Allows developers to run automated tests for their mobile applications on
@@ -113,10 +113,8 @@ class ApplicationDetailServiceResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'bundleLocation.gcsPath': ?bundleLocation_gcsPath == null
-          ? null
-          : [bundleLocation_gcsPath],
-      'fields': ?$fields == null ? null : [$fields],
+      if (bundleLocation_gcsPath != null) 'bundleLocation.gcsPath': [bundleLocation_gcsPath],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/applicationDetailService/getApkDetails';
@@ -182,7 +180,7 @@ class ProjectsDeviceSessionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -223,7 +221,7 @@ class ProjectsDeviceSessionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/deviceSessions';
@@ -266,7 +264,7 @@ class ProjectsDeviceSessionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -315,10 +313,10 @@ class ProjectsDeviceSessionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/deviceSessions';
@@ -366,8 +364,8 @@ class ProjectsDeviceSessionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -420,7 +418,7 @@ class ProjectsTestMatricesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -479,8 +477,8 @@ class ProjectsTestMatricesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -529,7 +527,7 @@ class ProjectsTestMatricesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -599,11 +597,9 @@ class TestEnvironmentCatalogResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeViewableModels': ?includeViewableModels == null
-          ? null
-          : ['${includeViewableModels}'],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeViewableModels != null) 'includeViewableModels': ['${includeViewableModels}'],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -639,7 +635,7 @@ class Account {
 
   core.Map<core.String, core.dynamic> toJson() {
     final googleAuto = this.googleAuto;
-    return {'googleAuto': ?googleAuto};
+    return {if (googleAuto != null) 'googleAuto': googleAuto};
   }
 }
 
@@ -694,10 +690,10 @@ class AndroidDevice {
     final locale = this.locale;
     final orientation = this.orientation;
     return {
-      'androidModelId': ?androidModelId,
-      'androidVersionId': ?androidVersionId,
-      'locale': ?locale,
-      'orientation': ?orientation,
+      if (androidModelId != null) 'androidModelId': androidModelId,
+      if (androidVersionId != null) 'androidVersionId': androidVersionId,
+      if (locale != null) 'locale': locale,
+      if (orientation != null) 'orientation': orientation,
     };
   }
 }
@@ -744,9 +740,9 @@ class AndroidDeviceCatalog {
     final runtimeConfiguration = this.runtimeConfiguration;
     final versions = this.versions;
     return {
-      'models': ?models,
-      'runtimeConfiguration': ?runtimeConfiguration,
-      'versions': ?versions,
+      if (models != null) 'models': models,
+      if (runtimeConfiguration != null) 'runtimeConfiguration': runtimeConfiguration,
+      if (versions != null) 'versions': versions,
     };
   }
 }
@@ -773,7 +769,7 @@ class AndroidDeviceList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final androidDevices = this.androidDevices;
-    return {'androidDevices': ?androidDevices};
+    return {if (androidDevices != null) 'androidDevices': androidDevices};
   }
 }
 
@@ -894,15 +890,15 @@ class AndroidInstrumentationTest {
     final testRunnerClass = this.testRunnerClass;
     final testTargets = this.testTargets;
     return {
-      'appApk': ?appApk,
-      'appBundle': ?appBundle,
-      'appPackageId': ?appPackageId,
-      'orchestratorOption': ?orchestratorOption,
-      'shardingOption': ?shardingOption,
-      'testApk': ?testApk,
-      'testPackageId': ?testPackageId,
-      'testRunnerClass': ?testRunnerClass,
-      'testTargets': ?testTargets,
+      if (appApk != null) 'appApk': appApk,
+      if (appBundle != null) 'appBundle': appBundle,
+      if (appPackageId != null) 'appPackageId': appPackageId,
+      if (orchestratorOption != null) 'orchestratorOption': orchestratorOption,
+      if (shardingOption != null) 'shardingOption': shardingOption,
+      if (testApk != null) 'testApk': testApk,
+      if (testPackageId != null) 'testPackageId': testPackageId,
+      if (testRunnerClass != null) 'testRunnerClass': testRunnerClass,
+      if (testTargets != null) 'testTargets': testTargets,
     };
   }
 }
@@ -971,10 +967,10 @@ class AndroidMatrix {
     final locales = this.locales;
     final orientations = this.orientations;
     return {
-      'androidModelIds': ?androidModelIds,
-      'androidVersionIds': ?androidVersionIds,
-      'locales': ?locales,
-      'orientations': ?orientations,
+      if (androidModelIds != null) 'androidModelIds': androidModelIds,
+      if (androidVersionIds != null) 'androidVersionIds': androidVersionIds,
+      if (locales != null) 'locales': locales,
+      if (orientations != null) 'orientations': orientations,
     };
   }
 }
@@ -1159,24 +1155,24 @@ class AndroidModel {
     final tags = this.tags;
     final thumbnailUrl = this.thumbnailUrl;
     return {
-      'accessDeniedReasons': ?accessDeniedReasons,
-      'brand': ?brand,
-      'codename': ?codename,
-      'form': ?form,
-      'formFactor': ?formFactor,
-      'id': ?id,
-      'labInfo': ?labInfo,
-      'lowFpsVideoRecording': ?lowFpsVideoRecording,
-      'manufacturer': ?manufacturer,
-      'name': ?name,
-      'perVersionInfo': ?perVersionInfo,
-      'screenDensity': ?screenDensity,
-      'screenX': ?screenX,
-      'screenY': ?screenY,
-      'supportedAbis': ?supportedAbis,
-      'supportedVersionIds': ?supportedVersionIds,
-      'tags': ?tags,
-      'thumbnailUrl': ?thumbnailUrl,
+      if (accessDeniedReasons != null) 'accessDeniedReasons': accessDeniedReasons,
+      if (brand != null) 'brand': brand,
+      if (codename != null) 'codename': codename,
+      if (form != null) 'form': form,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (id != null) 'id': id,
+      if (labInfo != null) 'labInfo': labInfo,
+      if (lowFpsVideoRecording != null) 'lowFpsVideoRecording': lowFpsVideoRecording,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (name != null) 'name': name,
+      if (perVersionInfo != null) 'perVersionInfo': perVersionInfo,
+      if (screenDensity != null) 'screenDensity': screenDensity,
+      if (screenX != null) 'screenX': screenX,
+      if (screenY != null) 'screenY': screenY,
+      if (supportedAbis != null) 'supportedAbis': supportedAbis,
+      if (supportedVersionIds != null) 'supportedVersionIds': supportedVersionIds,
+      if (tags != null) 'tags': tags,
+      if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
     };
   }
 }
@@ -1307,16 +1303,16 @@ class AndroidRoboTest {
     final roboScript = this.roboScript;
     final startingIntents = this.startingIntents;
     return {
-      'appApk': ?appApk,
-      'appBundle': ?appBundle,
-      'appInitialActivity': ?appInitialActivity,
-      'appPackageId': ?appPackageId,
-      'maxDepth': ?maxDepth,
-      'maxSteps': ?maxSteps,
-      'roboDirectives': ?roboDirectives,
-      'roboMode': ?roboMode,
-      'roboScript': ?roboScript,
-      'startingIntents': ?startingIntents,
+      if (appApk != null) 'appApk': appApk,
+      if (appBundle != null) 'appBundle': appBundle,
+      if (appInitialActivity != null) 'appInitialActivity': appInitialActivity,
+      if (appPackageId != null) 'appPackageId': appPackageId,
+      if (maxDepth != null) 'maxDepth': maxDepth,
+      if (maxSteps != null) 'maxSteps': maxSteps,
+      if (roboDirectives != null) 'roboDirectives': roboDirectives,
+      if (roboMode != null) 'roboMode': roboMode,
+      if (roboScript != null) 'roboScript': roboScript,
+      if (startingIntents != null) 'startingIntents': startingIntents,
     };
   }
 }
@@ -1351,7 +1347,7 @@ class AndroidRuntimeConfiguration {
   core.Map<core.String, core.dynamic> toJson() {
     final locales = this.locales;
     final orientations = this.orientations;
-    return {'locales': ?locales, 'orientations': ?orientations};
+    return {if (locales != null) 'locales': locales, if (orientations != null) 'orientations': orientations};
   }
 }
 
@@ -1421,11 +1417,11 @@ class AndroidTestLoop {
     final scenarioLabels = this.scenarioLabels;
     final scenarios = this.scenarios;
     return {
-      'appApk': ?appApk,
-      'appBundle': ?appBundle,
-      'appPackageId': ?appPackageId,
-      'scenarioLabels': ?scenarioLabels,
-      'scenarios': ?scenarios,
+      if (appApk != null) 'appApk': appApk,
+      if (appBundle != null) 'appBundle': appBundle,
+      if (appPackageId != null) 'appPackageId': appPackageId,
+      if (scenarioLabels != null) 'scenarioLabels': scenarioLabels,
+      if (scenarios != null) 'scenarios': scenarios,
     };
   }
 }
@@ -1503,13 +1499,13 @@ class AndroidVersion {
     final tags = this.tags;
     final versionString = this.versionString;
     return {
-      'apiLevel': ?apiLevel,
-      'codeName': ?codeName,
-      'distribution': ?distribution,
-      'id': ?id,
-      'releaseDate': ?releaseDate,
-      'tags': ?tags,
-      'versionString': ?versionString,
+      if (apiLevel != null) 'apiLevel': apiLevel,
+      if (codeName != null) 'codeName': codeName,
+      if (distribution != null) 'distribution': distribution,
+      if (id != null) 'id': id,
+      if (releaseDate != null) 'releaseDate': releaseDate,
+      if (tags != null) 'tags': tags,
+      if (versionString != null) 'versionString': versionString,
     };
   }
 }
@@ -1539,7 +1535,7 @@ class Apk {
   core.Map<core.String, core.dynamic> toJson() {
     final location = this.location;
     final packageName = this.packageName;
-    return {'location': ?location, 'packageName': ?packageName};
+    return {if (location != null) 'location': location, if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -1561,7 +1557,7 @@ class ApkDetail {
 
   core.Map<core.String, core.dynamic> toJson() {
     final apkManifest = this.apkManifest;
-    return {'apkManifest': ?apkManifest};
+    return {if (apkManifest != null) 'apkManifest': apkManifest};
   }
 }
 
@@ -1684,19 +1680,19 @@ class ApkManifest {
     final versionCode = this.versionCode;
     final versionName = this.versionName;
     return {
-      'applicationLabel': ?applicationLabel,
-      'intentFilters': ?intentFilters,
-      'maxSdkVersion': ?maxSdkVersion,
-      'metadata': ?metadata,
-      'minSdkVersion': ?minSdkVersion,
-      'packageName': ?packageName,
-      'services': ?services,
-      'targetSdkVersion': ?targetSdkVersion,
-      'usesFeature': ?usesFeature,
-      'usesPermission': ?usesPermission,
-      'usesPermissionTags': ?usesPermissionTags,
-      'versionCode': ?versionCode,
-      'versionName': ?versionName,
+      if (applicationLabel != null) 'applicationLabel': applicationLabel,
+      if (intentFilters != null) 'intentFilters': intentFilters,
+      if (maxSdkVersion != null) 'maxSdkVersion': maxSdkVersion,
+      if (metadata != null) 'metadata': metadata,
+      if (minSdkVersion != null) 'minSdkVersion': minSdkVersion,
+      if (packageName != null) 'packageName': packageName,
+      if (services != null) 'services': services,
+      if (targetSdkVersion != null) 'targetSdkVersion': targetSdkVersion,
+      if (usesFeature != null) 'usesFeature': usesFeature,
+      if (usesPermission != null) 'usesPermission': usesPermission,
+      if (usesPermissionTags != null) 'usesPermissionTags': usesPermissionTags,
+      if (versionCode != null) 'versionCode': versionCode,
+      if (versionName != null) 'versionName': versionName,
     };
   }
 }
@@ -1726,7 +1722,7 @@ class ApkSplits {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bundleSplits = this.bundleSplits;
-    return {'bundleSplits': ?bundleSplits};
+    return {if (bundleSplits != null) 'bundleSplits': bundleSplits};
   }
 }
 
@@ -1761,7 +1757,7 @@ class AppBundle {
   core.Map<core.String, core.dynamic> toJson() {
     final apks = this.apks;
     final bundleLocation = this.bundleLocation;
-    return {'apks': ?apks, 'bundleLocation': ?bundleLocation};
+    return {if (apks != null) 'apks': apks, if (bundleLocation != null) 'bundleLocation': bundleLocation};
   }
 }
 
@@ -1810,7 +1806,7 @@ class CancelTestMatrixResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final testState = this.testState;
-    return {'testState': ?testState};
+    return {if (testState != null) 'testState': testState};
   }
 }
 
@@ -1841,7 +1837,7 @@ class ClientInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final clientInfoDetails = this.clientInfoDetails;
     final name = this.name;
-    return {'clientInfoDetails': ?clientInfoDetails, 'name': ?name};
+    return {if (clientInfoDetails != null) 'clientInfoDetails': clientInfoDetails, if (name != null) 'name': name};
   }
 }
 
@@ -1871,7 +1867,7 @@ class ClientInfoDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -1914,7 +1910,7 @@ class DeviceFile {
   core.Map<core.String, core.dynamic> toJson() {
     final obbFile = this.obbFile;
     final regularFile = this.regularFile;
-    return {'obbFile': ?obbFile, 'regularFile': ?regularFile};
+    return {if (obbFile != null) 'obbFile': obbFile, if (regularFile != null) 'regularFile': regularFile};
   }
 }
 
@@ -1953,7 +1949,7 @@ class DeviceIpBlock {
     final addedDate = this.addedDate;
     final block = this.block;
     final form = this.form;
-    return {'addedDate': ?addedDate, 'block': ?block, 'form': ?form};
+    return {if (addedDate != null) 'addedDate': addedDate, if (block != null) 'block': block, if (form != null) 'form': form};
   }
 }
 
@@ -1977,7 +1973,7 @@ class DeviceIpBlockCatalog {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ipBlocks = this.ipBlocks;
-    return {'ipBlocks': ?ipBlocks};
+    return {if (ipBlocks != null) 'ipBlocks': ipBlocks};
   }
 }
 
@@ -2108,16 +2104,16 @@ class DeviceSession {
     final stateHistories = this.stateHistories;
     final ttl = this.ttl;
     return {
-      'activeStartTime': ?activeStartTime,
-      'androidDevice': ?androidDevice,
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'expireTime': ?expireTime,
-      'inactivityTimeout': ?inactivityTimeout,
-      'name': ?name,
-      'state': ?state,
-      'stateHistories': ?stateHistories,
-      'ttl': ?ttl,
+      if (activeStartTime != null) 'activeStartTime': activeStartTime,
+      if (androidDevice != null) 'androidDevice': androidDevice,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (inactivityTimeout != null) 'inactivityTimeout': inactivityTimeout,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (stateHistories != null) 'stateHistories': stateHistories,
+      if (ttl != null) 'ttl': ttl,
     };
   }
 }
@@ -2158,8 +2154,8 @@ class DirectAccessVersionInfo {
     final directAccessSupported = this.directAccessSupported;
     final minimumAndroidStudioVersion = this.minimumAndroidStudioVersion;
     return {
-      'directAccessSupported': ?directAccessSupported,
-      'minimumAndroidStudioVersion': ?minimumAndroidStudioVersion,
+      if (directAccessSupported != null) 'directAccessSupported': directAccessSupported,
+      if (minimumAndroidStudioVersion != null) 'minimumAndroidStudioVersion': minimumAndroidStudioVersion,
     };
   }
 }
@@ -2188,7 +2184,7 @@ class Distribution {
   core.Map<core.String, core.dynamic> toJson() {
     final marketShare = this.marketShare;
     final measurementTime = this.measurementTime;
-    return {'marketShare': ?marketShare, 'measurementTime': ?measurementTime};
+    return {if (marketShare != null) 'marketShare': marketShare, if (measurementTime != null) 'measurementTime': measurementTime};
   }
 }
 
@@ -2227,7 +2223,7 @@ class Environment {
   core.Map<core.String, core.dynamic> toJson() {
     final androidDevice = this.androidDevice;
     final iosDevice = this.iosDevice;
-    return {'androidDevice': ?androidDevice, 'iosDevice': ?iosDevice};
+    return {if (androidDevice != null) 'androidDevice': androidDevice, if (iosDevice != null) 'iosDevice': iosDevice};
   }
 }
 
@@ -2274,9 +2270,9 @@ class EnvironmentMatrix {
     final androidMatrix = this.androidMatrix;
     final iosDeviceList = this.iosDeviceList;
     return {
-      'androidDeviceList': ?androidDeviceList,
-      'androidMatrix': ?androidMatrix,
-      'iosDeviceList': ?iosDeviceList,
+      if (androidDeviceList != null) 'androidDeviceList': androidDeviceList,
+      if (androidMatrix != null) 'androidMatrix': androidMatrix,
+      if (iosDeviceList != null) 'iosDeviceList': iosDeviceList,
     };
   }
 }
@@ -2300,7 +2296,7 @@ class EnvironmentVariable {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -2319,7 +2315,7 @@ class FileReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsPath = this.gcsPath;
-    return {'gcsPath': ?gcsPath};
+    return {if (gcsPath != null) 'gcsPath': gcsPath};
   }
 }
 
@@ -2341,7 +2337,7 @@ class GetApkDetailsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final apkDetail = this.apkDetail;
-    return {'apkDetail': ?apkDetail};
+    return {if (apkDetail != null) 'apkDetail': apkDetail};
   }
 }
 
@@ -2372,7 +2368,7 @@ class GoogleCloudStorage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsPath = this.gcsPath;
-    return {'gcsPath': ?gcsPath};
+    return {if (gcsPath != null) 'gcsPath': gcsPath};
   }
 }
 
@@ -2407,9 +2403,9 @@ class IntentFilter {
     final categoryNames = this.categoryNames;
     final mimeType = this.mimeType;
     return {
-      'actionNames': ?actionNames,
-      'categoryNames': ?categoryNames,
-      'mimeType': ?mimeType,
+      if (actionNames != null) 'actionNames': actionNames,
+      if (categoryNames != null) 'categoryNames': categoryNames,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -2465,10 +2461,10 @@ class IosDevice {
     final locale = this.locale;
     final orientation = this.orientation;
     return {
-      'iosModelId': ?iosModelId,
-      'iosVersionId': ?iosVersionId,
-      'locale': ?locale,
-      'orientation': ?orientation,
+      if (iosModelId != null) 'iosModelId': iosModelId,
+      if (iosVersionId != null) 'iosVersionId': iosVersionId,
+      if (locale != null) 'locale': locale,
+      if (orientation != null) 'orientation': orientation,
     };
   }
 }
@@ -2531,10 +2527,10 @@ class IosDeviceCatalog {
     final versions = this.versions;
     final xcodeVersions = this.xcodeVersions;
     return {
-      'models': ?models,
-      'runtimeConfiguration': ?runtimeConfiguration,
-      'versions': ?versions,
-      'xcodeVersions': ?xcodeVersions,
+      if (models != null) 'models': models,
+      if (runtimeConfiguration != null) 'runtimeConfiguration': runtimeConfiguration,
+      if (versions != null) 'versions': versions,
+      if (xcodeVersions != null) 'xcodeVersions': xcodeVersions,
     };
   }
 }
@@ -2571,9 +2567,9 @@ class IosDeviceFile {
     final content = this.content;
     final devicePath = this.devicePath;
     return {
-      'bundleId': ?bundleId,
-      'content': ?content,
-      'devicePath': ?devicePath,
+      if (bundleId != null) 'bundleId': bundleId,
+      if (content != null) 'content': content,
+      if (devicePath != null) 'devicePath': devicePath,
     };
   }
 }
@@ -2600,7 +2596,7 @@ class IosDeviceList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final iosDevices = this.iosDevices;
-    return {'iosDevices': ?iosDevices};
+    return {if (iosDevices != null) 'iosDevices': iosDevices};
   }
 }
 
@@ -2706,16 +2702,16 @@ class IosModel {
     final supportedVersionIds = this.supportedVersionIds;
     final tags = this.tags;
     return {
-      'deviceCapabilities': ?deviceCapabilities,
-      'formFactor': ?formFactor,
-      'id': ?id,
-      'name': ?name,
-      'perVersionInfo': ?perVersionInfo,
-      'screenDensity': ?screenDensity,
-      'screenX': ?screenX,
-      'screenY': ?screenY,
-      'supportedVersionIds': ?supportedVersionIds,
-      'tags': ?tags,
+      if (deviceCapabilities != null) 'deviceCapabilities': deviceCapabilities,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (perVersionInfo != null) 'perVersionInfo': perVersionInfo,
+      if (screenDensity != null) 'screenDensity': screenDensity,
+      if (screenX != null) 'screenX': screenX,
+      if (screenY != null) 'screenY': screenY,
+      if (supportedVersionIds != null) 'supportedVersionIds': supportedVersionIds,
+      if (tags != null) 'tags': tags,
     };
   }
 }
@@ -2762,9 +2758,9 @@ class IosRoboTest {
     final appIpa = this.appIpa;
     final roboScript = this.roboScript;
     return {
-      'appBundleId': ?appBundleId,
-      'appIpa': ?appIpa,
-      'roboScript': ?roboScript,
+      if (appBundleId != null) 'appBundleId': appBundleId,
+      if (appIpa != null) 'appIpa': appIpa,
+      if (roboScript != null) 'roboScript': roboScript,
     };
   }
 }
@@ -2799,7 +2795,7 @@ class IosRuntimeConfiguration {
   core.Map<core.String, core.dynamic> toJson() {
     final locales = this.locales;
     final orientations = this.orientations;
-    return {'locales': ?locales, 'orientations': ?orientations};
+    return {if (locales != null) 'locales': locales, if (orientations != null) 'orientations': orientations};
   }
 }
 
@@ -2844,9 +2840,9 @@ class IosTestLoop {
     final appIpa = this.appIpa;
     final scenarios = this.scenarios;
     return {
-      'appBundleId': ?appBundleId,
-      'appIpa': ?appIpa,
-      'scenarios': ?scenarios,
+      if (appBundleId != null) 'appBundleId': appBundleId,
+      if (appIpa != null) 'appIpa': appIpa,
+      if (scenarios != null) 'scenarios': scenarios,
     };
   }
 }
@@ -2913,10 +2909,10 @@ class IosTestSetup {
     final pullDirectories = this.pullDirectories;
     final pushFiles = this.pushFiles;
     return {
-      'additionalIpas': ?additionalIpas,
-      'networkProfile': ?networkProfile,
-      'pullDirectories': ?pullDirectories,
-      'pushFiles': ?pushFiles,
+      if (additionalIpas != null) 'additionalIpas': additionalIpas,
+      if (networkProfile != null) 'networkProfile': networkProfile,
+      if (pullDirectories != null) 'pullDirectories': pullDirectories,
+      if (pushFiles != null) 'pushFiles': pushFiles,
     };
   }
 }
@@ -2975,11 +2971,11 @@ class IosVersion {
     final supportedXcodeVersionIds = this.supportedXcodeVersionIds;
     final tags = this.tags;
     return {
-      'id': ?id,
-      'majorVersion': ?majorVersion,
-      'minorVersion': ?minorVersion,
-      'supportedXcodeVersionIds': ?supportedXcodeVersionIds,
-      'tags': ?tags,
+      if (id != null) 'id': id,
+      if (majorVersion != null) 'majorVersion': majorVersion,
+      if (minorVersion != null) 'minorVersion': minorVersion,
+      if (supportedXcodeVersionIds != null) 'supportedXcodeVersionIds': supportedXcodeVersionIds,
+      if (tags != null) 'tags': tags,
     };
   }
 }
@@ -3059,11 +3055,11 @@ class IosXcTest {
     final xcodeVersion = this.xcodeVersion;
     final xctestrun = this.xctestrun;
     return {
-      'appBundleId': ?appBundleId,
-      'testSpecialEntitlements': ?testSpecialEntitlements,
-      'testsZip': ?testsZip,
-      'xcodeVersion': ?xcodeVersion,
-      'xctestrun': ?xctestrun,
+      if (appBundleId != null) 'appBundleId': appBundleId,
+      if (testSpecialEntitlements != null) 'testSpecialEntitlements': testSpecialEntitlements,
+      if (testsZip != null) 'testsZip': testsZip,
+      if (xcodeVersion != null) 'xcodeVersion': xcodeVersion,
+      if (xctestrun != null) 'xctestrun': xctestrun,
     };
   }
 }
@@ -3092,7 +3088,7 @@ class LabInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final regionCode = this.regionCode;
-    return {'name': ?name, 'regionCode': ?regionCode};
+    return {if (name != null) 'name': name, if (regionCode != null) 'regionCode': regionCode};
   }
 }
 
@@ -3126,7 +3122,7 @@ class ListDeviceSessionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceSessions = this.deviceSessions;
     final nextPageToken = this.nextPageToken;
-    return {'deviceSessions': ?deviceSessions, 'nextPageToken': ?nextPageToken};
+    return {if (deviceSessions != null) 'deviceSessions': deviceSessions, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3169,7 +3165,7 @@ class Locale {
     final name = this.name;
     final region = this.region;
     final tags = this.tags;
-    return {'id': ?id, 'name': ?name, 'region': ?region, 'tags': ?tags};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (region != null) 'region': region, if (tags != null) 'tags': tags};
   }
 }
 
@@ -3206,7 +3202,7 @@ class ManualSharding {
 
   core.Map<core.String, core.dynamic> toJson() {
     final testTargetsForShard = this.testTargetsForShard;
-    return {'testTargetsForShard': ?testTargetsForShard};
+    return {if (testTargetsForShard != null) 'testTargetsForShard': testTargetsForShard};
   }
 }
 
@@ -3239,7 +3235,7 @@ class MatrixErrorDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
     final reason = this.reason;
-    return {'message': ?message, 'reason': ?reason};
+    return {if (message != null) 'message': message, if (reason != null) 'reason': reason};
   }
 }
 
@@ -3264,7 +3260,7 @@ class Metadata {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -3299,7 +3295,7 @@ class NetworkConfiguration {
     final downRule = this.downRule;
     final id = this.id;
     final upRule = this.upRule;
-    return {'downRule': ?downRule, 'id': ?id, 'upRule': ?upRule};
+    return {if (downRule != null) 'downRule': downRule, if (id != null) 'id': id, if (upRule != null) 'upRule': upRule};
   }
 }
 
@@ -3321,7 +3317,7 @@ class NetworkConfigurationCatalog {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configurations = this.configurations;
-    return {'configurations': ?configurations};
+    return {if (configurations != null) 'configurations': configurations};
   }
 }
 
@@ -3357,7 +3353,7 @@ class ObbFile {
   core.Map<core.String, core.dynamic> toJson() {
     final obb = this.obb;
     final obbFileName = this.obbFileName;
-    return {'obb': ?obb, 'obbFileName': ?obbFileName};
+    return {if (obb != null) 'obb': obb, if (obbFileName != null) 'obbFileName': obbFileName};
   }
 }
 
@@ -3393,7 +3389,7 @@ class Orientation {
     final id = this.id;
     final name = this.name;
     final tags = this.tags;
-    return {'id': ?id, 'name': ?name, 'tags': ?tags};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (tags != null) 'tags': tags};
   }
 }
 
@@ -3469,11 +3465,10 @@ class PerAndroidVersionInfo {
         this.interactiveDeviceAvailabilityEstimate;
     final versionId = this.versionId;
     return {
-      'deviceCapacity': ?deviceCapacity,
-      'directAccessVersionInfo': ?directAccessVersionInfo,
-      'interactiveDeviceAvailabilityEstimate':
-          ?interactiveDeviceAvailabilityEstimate,
-      'versionId': ?versionId,
+      if (deviceCapacity != null) 'deviceCapacity': deviceCapacity,
+      if (directAccessVersionInfo != null) 'directAccessVersionInfo': directAccessVersionInfo,
+      if (interactiveDeviceAvailabilityEstimate != null) 'interactiveDeviceAvailabilityEstimate': interactiveDeviceAvailabilityEstimate,
+      if (versionId != null) 'versionId': versionId,
     };
   }
 }
@@ -3522,7 +3517,7 @@ class PerIosVersionInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceCapacity = this.deviceCapacity;
     final versionId = this.versionId;
-    return {'deviceCapacity': ?deviceCapacity, 'versionId': ?versionId};
+    return {if (deviceCapacity != null) 'deviceCapacity': deviceCapacity, if (versionId != null) 'versionId': versionId};
   }
 }
 
@@ -3561,8 +3556,8 @@ class ProvidedSoftwareCatalog {
     final androidxOrchestratorVersion = this.androidxOrchestratorVersion;
     final orchestratorVersion = this.orchestratorVersion;
     return {
-      'androidxOrchestratorVersion': ?androidxOrchestratorVersion,
-      'orchestratorVersion': ?orchestratorVersion,
+      if (androidxOrchestratorVersion != null) 'androidxOrchestratorVersion': androidxOrchestratorVersion,
+      if (orchestratorVersion != null) 'orchestratorVersion': orchestratorVersion,
     };
   }
 }
@@ -3605,7 +3600,7 @@ class RegularFile {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final devicePath = this.devicePath;
-    return {'content': ?content, 'devicePath': ?devicePath};
+    return {if (content != null) 'content': content, if (devicePath != null) 'devicePath': devicePath};
   }
 }
 
@@ -3666,10 +3661,10 @@ class ResultStorage {
     final toolResultsExecution = this.toolResultsExecution;
     final toolResultsHistory = this.toolResultsHistory;
     return {
-      'googleCloudStorage': ?googleCloudStorage,
-      'resultsUrl': ?resultsUrl,
-      'toolResultsExecution': ?toolResultsExecution,
-      'toolResultsHistory': ?toolResultsHistory,
+      if (googleCloudStorage != null) 'googleCloudStorage': googleCloudStorage,
+      if (resultsUrl != null) 'resultsUrl': resultsUrl,
+      if (toolResultsExecution != null) 'toolResultsExecution': toolResultsExecution,
+      if (toolResultsHistory != null) 'toolResultsHistory': toolResultsHistory,
     };
   }
 }
@@ -3720,9 +3715,9 @@ class RoboDirective {
     final inputText = this.inputText;
     final resourceName = this.resourceName;
     return {
-      'actionType': ?actionType,
-      'inputText': ?inputText,
-      'resourceName': ?resourceName,
+      if (actionType != null) 'actionType': actionType,
+      if (inputText != null) 'inputText': inputText,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -3775,10 +3770,10 @@ class RoboStartingIntent {
     final startActivity = this.startActivity;
     final timeout = this.timeout;
     return {
-      'launcherActivity': ?launcherActivity,
-      'noActivity': ?noActivity,
-      'startActivity': ?startActivity,
-      'timeout': ?timeout,
+      if (launcherActivity != null) 'launcherActivity': launcherActivity,
+      if (noActivity != null) 'noActivity': noActivity,
+      if (startActivity != null) 'startActivity': startActivity,
+      if (timeout != null) 'timeout': timeout,
     };
   }
 }
@@ -3810,7 +3805,7 @@ class Service {
   core.Map<core.String, core.dynamic> toJson() {
     final intentFilter = this.intentFilter;
     final name = this.name;
-    return {'intentFilter': ?intentFilter, 'name': ?name};
+    return {if (intentFilter != null) 'intentFilter': intentFilter, if (name != null) 'name': name};
   }
 }
 
@@ -3865,9 +3860,9 @@ class SessionStateEvent {
     final sessionState = this.sessionState;
     final stateMessage = this.stateMessage;
     return {
-      'eventTime': ?eventTime,
-      'sessionState': ?sessionState,
-      'stateMessage': ?stateMessage,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (sessionState != null) 'sessionState': sessionState,
+      if (stateMessage != null) 'stateMessage': stateMessage,
     };
   }
 }
@@ -3925,10 +3920,10 @@ class Shard {
     final shardIndex = this.shardIndex;
     final testTargetsForShard = this.testTargetsForShard;
     return {
-      'estimatedShardDuration': ?estimatedShardDuration,
-      'numShards': ?numShards,
-      'shardIndex': ?shardIndex,
-      'testTargetsForShard': ?testTargetsForShard,
+      if (estimatedShardDuration != null) 'estimatedShardDuration': estimatedShardDuration,
+      if (numShards != null) 'numShards': numShards,
+      if (shardIndex != null) 'shardIndex': shardIndex,
+      if (testTargetsForShard != null) 'testTargetsForShard': testTargetsForShard,
     };
   }
 }
@@ -3975,9 +3970,9 @@ class ShardingOption {
     final smartSharding = this.smartSharding;
     final uniformSharding = this.uniformSharding;
     return {
-      'manualSharding': ?manualSharding,
-      'smartSharding': ?smartSharding,
-      'uniformSharding': ?uniformSharding,
+      if (manualSharding != null) 'manualSharding': manualSharding,
+      if (smartSharding != null) 'smartSharding': smartSharding,
+      if (uniformSharding != null) 'uniformSharding': uniformSharding,
     };
   }
 }
@@ -4023,7 +4018,7 @@ class SmartSharding {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetedShardDuration = this.targetedShardDuration;
-    return {'targetedShardDuration': ?targetedShardDuration};
+    return {if (targetedShardDuration != null) 'targetedShardDuration': targetedShardDuration};
   }
 }
 
@@ -4055,7 +4050,7 @@ class StartActivityIntent {
     final action = this.action;
     final categories = this.categories;
     final uri = this.uri;
-    return {'action': ?action, 'categories': ?categories, 'uri': ?uri};
+    return {if (action != null) 'action': action, if (categories != null) 'categories': categories, if (uri != null) 'uri': uri};
   }
 }
 
@@ -4075,7 +4070,7 @@ class SystraceSetup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final durationSeconds = this.durationSeconds;
-    return {'durationSeconds': ?durationSeconds};
+    return {if (durationSeconds != null) 'durationSeconds': durationSeconds};
   }
 }
 
@@ -4109,8 +4104,8 @@ class TestDetails {
     final errorMessage = this.errorMessage;
     final progressMessages = this.progressMessages;
     return {
-      'errorMessage': ?errorMessage,
-      'progressMessages': ?progressMessages,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (progressMessages != null) 'progressMessages': progressMessages,
     };
   }
 }
@@ -4181,11 +4176,11 @@ class TestEnvironmentCatalog {
     final networkConfigurationCatalog = this.networkConfigurationCatalog;
     final softwareCatalog = this.softwareCatalog;
     return {
-      'androidDeviceCatalog': ?androidDeviceCatalog,
-      'deviceIpBlockCatalog': ?deviceIpBlockCatalog,
-      'iosDeviceCatalog': ?iosDeviceCatalog,
-      'networkConfigurationCatalog': ?networkConfigurationCatalog,
-      'softwareCatalog': ?softwareCatalog,
+      if (androidDeviceCatalog != null) 'androidDeviceCatalog': androidDeviceCatalog,
+      if (deviceIpBlockCatalog != null) 'deviceIpBlockCatalog': deviceIpBlockCatalog,
+      if (iosDeviceCatalog != null) 'iosDeviceCatalog': iosDeviceCatalog,
+      if (networkConfigurationCatalog != null) 'networkConfigurationCatalog': networkConfigurationCatalog,
+      if (softwareCatalog != null) 'softwareCatalog': softwareCatalog,
     };
   }
 }
@@ -4329,16 +4324,16 @@ class TestExecution {
     final timestamp = this.timestamp;
     final toolResultsStep = this.toolResultsStep;
     return {
-      'environment': ?environment,
-      'id': ?id,
-      'matrixId': ?matrixId,
-      'projectId': ?projectId,
-      'shard': ?shard,
-      'state': ?state,
-      'testDetails': ?testDetails,
-      'testSpecification': ?testSpecification,
-      'timestamp': ?timestamp,
-      'toolResultsStep': ?toolResultsStep,
+      if (environment != null) 'environment': environment,
+      if (id != null) 'id': id,
+      if (matrixId != null) 'matrixId': matrixId,
+      if (projectId != null) 'projectId': projectId,
+      if (shard != null) 'shard': shard,
+      if (state != null) 'state': state,
+      if (testDetails != null) 'testDetails': testDetails,
+      if (testSpecification != null) 'testSpecification': testSpecification,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (toolResultsStep != null) 'toolResultsStep': toolResultsStep,
     };
   }
 }
@@ -4629,20 +4624,20 @@ class TestMatrix {
     final testSpecification = this.testSpecification;
     final timestamp = this.timestamp;
     return {
-      'clientInfo': ?clientInfo,
-      'environmentMatrix': ?environmentMatrix,
-      'extendedInvalidMatrixDetails': ?extendedInvalidMatrixDetails,
-      'failFast': ?failFast,
-      'flakyTestAttempts': ?flakyTestAttempts,
-      'invalidMatrixDetails': ?invalidMatrixDetails,
-      'outcomeSummary': ?outcomeSummary,
-      'projectId': ?projectId,
-      'resultStorage': ?resultStorage,
-      'state': ?state,
-      'testExecutions': ?testExecutions,
-      'testMatrixId': ?testMatrixId,
-      'testSpecification': ?testSpecification,
-      'timestamp': ?timestamp,
+      if (clientInfo != null) 'clientInfo': clientInfo,
+      if (environmentMatrix != null) 'environmentMatrix': environmentMatrix,
+      if (extendedInvalidMatrixDetails != null) 'extendedInvalidMatrixDetails': extendedInvalidMatrixDetails,
+      if (failFast != null) 'failFast': failFast,
+      if (flakyTestAttempts != null) 'flakyTestAttempts': flakyTestAttempts,
+      if (invalidMatrixDetails != null) 'invalidMatrixDetails': invalidMatrixDetails,
+      if (outcomeSummary != null) 'outcomeSummary': outcomeSummary,
+      if (projectId != null) 'projectId': projectId,
+      if (resultStorage != null) 'resultStorage': resultStorage,
+      if (state != null) 'state': state,
+      if (testExecutions != null) 'testExecutions': testExecutions,
+      if (testMatrixId != null) 'testMatrixId': testMatrixId,
+      if (testSpecification != null) 'testSpecification': testSpecification,
+      if (timestamp != null) 'timestamp': timestamp,
     };
   }
 }
@@ -4771,15 +4766,15 @@ class TestSetup {
     final networkProfile = this.networkProfile;
     final systrace = this.systrace;
     return {
-      'account': ?account,
-      'additionalApks': ?additionalApks,
-      'directoriesToPull': ?directoriesToPull,
-      'dontAutograntPermissions': ?dontAutograntPermissions,
-      'environmentVariables': ?environmentVariables,
-      'filesToPush': ?filesToPush,
-      'initialSetupApks': ?initialSetupApks,
-      'networkProfile': ?networkProfile,
-      'systrace': ?systrace,
+      if (account != null) 'account': account,
+      if (additionalApks != null) 'additionalApks': additionalApks,
+      if (directoriesToPull != null) 'directoriesToPull': directoriesToPull,
+      if (dontAutograntPermissions != null) 'dontAutograntPermissions': dontAutograntPermissions,
+      if (environmentVariables != null) 'environmentVariables': environmentVariables,
+      if (filesToPush != null) 'filesToPush': filesToPush,
+      if (initialSetupApks != null) 'initialSetupApks': initialSetupApks,
+      if (networkProfile != null) 'networkProfile': networkProfile,
+      if (systrace != null) 'systrace': systrace,
     };
   }
 }
@@ -4904,17 +4899,17 @@ class TestSpecification {
     final testSetup = this.testSetup;
     final testTimeout = this.testTimeout;
     return {
-      'androidInstrumentationTest': ?androidInstrumentationTest,
-      'androidRoboTest': ?androidRoboTest,
-      'androidTestLoop': ?androidTestLoop,
-      'disablePerformanceMetrics': ?disablePerformanceMetrics,
-      'disableVideoRecording': ?disableVideoRecording,
-      'iosRoboTest': ?iosRoboTest,
-      'iosTestLoop': ?iosTestLoop,
-      'iosTestSetup': ?iosTestSetup,
-      'iosXcTest': ?iosXcTest,
-      'testSetup': ?testSetup,
-      'testTimeout': ?testTimeout,
+      if (androidInstrumentationTest != null) 'androidInstrumentationTest': androidInstrumentationTest,
+      if (androidRoboTest != null) 'androidRoboTest': androidRoboTest,
+      if (androidTestLoop != null) 'androidTestLoop': androidTestLoop,
+      if (disablePerformanceMetrics != null) 'disablePerformanceMetrics': disablePerformanceMetrics,
+      if (disableVideoRecording != null) 'disableVideoRecording': disableVideoRecording,
+      if (iosRoboTest != null) 'iosRoboTest': iosRoboTest,
+      if (iosTestLoop != null) 'iosTestLoop': iosTestLoop,
+      if (iosTestSetup != null) 'iosTestSetup': iosTestSetup,
+      if (iosXcTest != null) 'iosXcTest': iosXcTest,
+      if (testSetup != null) 'testSetup': testSetup,
+      if (testTimeout != null) 'testTimeout': testTimeout,
     };
   }
 }
@@ -4939,7 +4934,7 @@ class TestTargetsForShard {
 
   core.Map<core.String, core.dynamic> toJson() {
     final testTargets = this.testTargets;
-    return {'testTargets': ?testTargets};
+    return {if (testTargets != null) 'testTargets': testTargets};
   }
 }
 
@@ -4976,9 +4971,9 @@ class ToolResultsExecution {
     final historyId = this.historyId;
     final projectId = this.projectId;
     return {
-      'executionId': ?executionId,
-      'historyId': ?historyId,
-      'projectId': ?projectId,
+      if (executionId != null) 'executionId': executionId,
+      if (historyId != null) 'historyId': historyId,
+      if (projectId != null) 'projectId': projectId,
     };
   }
 }
@@ -5006,7 +5001,7 @@ class ToolResultsHistory {
   core.Map<core.String, core.dynamic> toJson() {
     final historyId = this.historyId;
     final projectId = this.projectId;
-    return {'historyId': ?historyId, 'projectId': ?projectId};
+    return {if (historyId != null) 'historyId': historyId, if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -5055,10 +5050,10 @@ class ToolResultsStep {
     final projectId = this.projectId;
     final stepId = this.stepId;
     return {
-      'executionId': ?executionId,
-      'historyId': ?historyId,
-      'projectId': ?projectId,
-      'stepId': ?stepId,
+      if (executionId != null) 'executionId': executionId,
+      if (historyId != null) 'historyId': historyId,
+      if (projectId != null) 'projectId': projectId,
+      if (stepId != null) 'stepId': stepId,
     };
   }
 }
@@ -5105,11 +5100,11 @@ class TrafficRule {
     final packetDuplicationRatio = this.packetDuplicationRatio;
     final packetLossRatio = this.packetLossRatio;
     return {
-      'bandwidth': ?bandwidth,
-      'burst': ?burst,
-      'delay': ?delay,
-      'packetDuplicationRatio': ?packetDuplicationRatio,
-      'packetLossRatio': ?packetLossRatio,
+      if (bandwidth != null) 'bandwidth': bandwidth,
+      if (burst != null) 'burst': burst,
+      if (delay != null) 'delay': delay,
+      if (packetDuplicationRatio != null) 'packetDuplicationRatio': packetDuplicationRatio,
+      if (packetLossRatio != null) 'packetLossRatio': packetLossRatio,
     };
   }
 }
@@ -5141,7 +5136,7 @@ class UniformSharding {
 
   core.Map<core.String, core.dynamic> toJson() {
     final numShards = this.numShards;
-    return {'numShards': ?numShards};
+    return {if (numShards != null) 'numShards': numShards};
   }
 }
 
@@ -5166,7 +5161,7 @@ class UsesFeature {
   core.Map<core.String, core.dynamic> toJson() {
     final isRequired = this.isRequired;
     final name = this.name;
-    return {'isRequired': ?isRequired, 'name': ?name};
+    return {if (isRequired != null) 'isRequired': isRequired, if (name != null) 'name': name};
   }
 }
 
@@ -5191,7 +5186,7 @@ class UsesPermissionTag {
   core.Map<core.String, core.dynamic> toJson() {
     final maxSdkVersion = this.maxSdkVersion;
     final name = this.name;
-    return {'maxSdkVersion': ?maxSdkVersion, 'name': ?name};
+    return {if (maxSdkVersion != null) 'maxSdkVersion': maxSdkVersion, if (name != null) 'name': name};
   }
 }
 
@@ -5220,6 +5215,6 @@ class XcodeVersion {
   core.Map<core.String, core.dynamic> toJson() {
     final tags = this.tags;
     final version = this.version;
-    return {'tags': ?tags, 'version': ?version};
+    return {if (tags != null) 'tags': tags, if (version != null) 'version': version};
   }
 }

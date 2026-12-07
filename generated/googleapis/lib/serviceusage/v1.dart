@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Enables services that service consumers want to use on Google Cloud
@@ -120,7 +120,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -157,7 +157,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -192,7 +192,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -246,14 +246,12 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'name': ?name == null ? null : [name],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (name != null) 'name': [name],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/operations';
@@ -306,7 +304,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -353,8 +351,8 @@ class ServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/services:batchGet';
@@ -404,7 +402,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':disable';
@@ -449,7 +447,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':enable';
@@ -488,7 +486,7 @@ class ServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -548,10 +546,10 @@ class ServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/services';
@@ -680,14 +678,14 @@ class Api {
     final syntax = this.syntax;
     final version = this.version;
     return {
-      'edition': ?edition,
-      'methods': ?methods,
-      'mixins': ?mixins,
-      'name': ?name,
-      'options': ?options,
-      'sourceContext': ?sourceContext,
-      'syntax': ?syntax,
-      'version': ?version,
+      if (edition != null) 'edition': edition,
+      if (methods != null) 'methods': methods,
+      if (mixins != null) 'mixins': mixins,
+      if (name != null) 'name': name,
+      if (options != null) 'options': options,
+      if (sourceContext != null) 'sourceContext': sourceContext,
+      if (syntax != null) 'syntax': syntax,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -788,12 +786,12 @@ class AuthProvider {
     final jwksUri = this.jwksUri;
     final jwtLocations = this.jwtLocations;
     return {
-      'audiences': ?audiences,
-      'authorizationUrl': ?authorizationUrl,
-      'id': ?id,
-      'issuer': ?issuer,
-      'jwksUri': ?jwksUri,
-      'jwtLocations': ?jwtLocations,
+      if (audiences != null) 'audiences': audiences,
+      if (authorizationUrl != null) 'authorizationUrl': authorizationUrl,
+      if (id != null) 'id': id,
+      if (issuer != null) 'issuer': issuer,
+      if (jwksUri != null) 'jwksUri': jwksUri,
+      if (jwtLocations != null) 'jwtLocations': jwtLocations,
     };
   }
 }
@@ -843,7 +841,7 @@ class Authentication {
   core.Map<core.String, core.dynamic> toJson() {
     final providers = this.providers;
     final rules = this.rules;
-    return {'providers': ?providers, 'rules': ?rules};
+    return {if (providers != null) 'providers': providers, if (rules != null) 'rules': rules};
   }
 }
 
@@ -902,10 +900,10 @@ class AuthenticationRule {
     final requirements = this.requirements;
     final selector = this.selector;
     return {
-      'allowWithoutCredential': ?allowWithoutCredential,
-      'oauth': ?oauth,
-      'requirements': ?requirements,
-      'selector': ?selector,
+      if (allowWithoutCredential != null) 'allowWithoutCredential': allowWithoutCredential,
+      if (oauth != null) 'oauth': oauth,
+      if (requirements != null) 'requirements': requirements,
+      if (selector != null) 'selector': selector,
     };
   }
 }
@@ -932,7 +930,7 @@ class BatchEnableServicesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serviceIds = this.serviceIds;
-    return {'serviceIds': ?serviceIds};
+    return {if (serviceIds != null) 'serviceIds': serviceIds};
   }
 }
 
@@ -956,7 +954,7 @@ class BatchGetServicesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final services = this.services;
-    return {'services': ?services};
+    return {if (services != null) 'services': services};
   }
 }
 
@@ -999,8 +997,8 @@ class DisableServiceRequest {
     final checkIfServiceHasUsage = this.checkIfServiceHasUsage;
     final disableDependentServices = this.disableDependentServices;
     return {
-      'checkIfServiceHasUsage': ?checkIfServiceHasUsage,
-      'disableDependentServices': ?disableDependentServices,
+      if (checkIfServiceHasUsage != null) 'checkIfServiceHasUsage': checkIfServiceHasUsage,
+      if (disableDependentServices != null) 'disableDependentServices': disableDependentServices,
     };
   }
 }
@@ -1129,14 +1127,14 @@ class Documentation {
     final serviceRootUrl = this.serviceRootUrl;
     final summary = this.summary;
     return {
-      'additionalIamInfo': ?additionalIamInfo,
-      'documentationRootUrl': ?documentationRootUrl,
-      'overview': ?overview,
-      'pages': ?pages,
-      'rules': ?rules,
-      'sectionOverrides': ?sectionOverrides,
-      'serviceRootUrl': ?serviceRootUrl,
-      'summary': ?summary,
+      if (additionalIamInfo != null) 'additionalIamInfo': additionalIamInfo,
+      if (documentationRootUrl != null) 'documentationRootUrl': documentationRootUrl,
+      if (overview != null) 'overview': overview,
+      if (pages != null) 'pages': pages,
+      if (rules != null) 'rules': rules,
+      if (sectionOverrides != null) 'sectionOverrides': sectionOverrides,
+      if (serviceRootUrl != null) 'serviceRootUrl': serviceRootUrl,
+      if (summary != null) 'summary': summary,
     };
   }
 }
@@ -1227,10 +1225,10 @@ class GoogleApiServiceusageV1Service {
     final parent = this.parent;
     final state = this.state;
     return {
-      'config': ?config,
-      'name': ?name,
-      'parent': ?parent,
-      'state': ?state,
+      if (config != null) 'config': config,
+      if (name != null) 'name': name,
+      if (parent != null) 'parent': parent,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -1358,16 +1356,16 @@ class GoogleApiServiceusageV1ServiceConfig {
     final title = this.title;
     final usage = this.usage;
     return {
-      'apis': ?apis,
-      'authentication': ?authentication,
-      'documentation': ?documentation,
-      'endpoints': ?endpoints,
-      'monitoredResources': ?monitoredResources,
-      'monitoring': ?monitoring,
-      'name': ?name,
-      'quota': ?quota,
-      'title': ?title,
-      'usage': ?usage,
+      if (apis != null) 'apis': apis,
+      if (authentication != null) 'authentication': authentication,
+      if (documentation != null) 'documentation': documentation,
+      if (endpoints != null) 'endpoints': endpoints,
+      if (monitoredResources != null) 'monitoredResources': monitoredResources,
+      if (monitoring != null) 'monitoring': monitoring,
+      if (name != null) 'name': name,
+      if (quota != null) 'quota': quota,
+      if (title != null) 'title': title,
+      if (usage != null) 'usage': usage,
     };
   }
 }
@@ -1420,9 +1418,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1452,7 +1450,7 @@ class ListServicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final services = this.services;
-    return {'nextPageToken': ?nextPageToken, 'services': ?services};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (services != null) 'services': services};
   }
 }
 
@@ -1541,14 +1539,14 @@ class Method {
     final responseTypeUrl = this.responseTypeUrl;
     final syntax = this.syntax;
     return {
-      'edition': ?edition,
-      'name': ?name,
-      'options': ?options,
-      'requestStreaming': ?requestStreaming,
-      'requestTypeUrl': ?requestTypeUrl,
-      'responseStreaming': ?responseStreaming,
-      'responseTypeUrl': ?responseTypeUrl,
-      'syntax': ?syntax,
+      if (edition != null) 'edition': edition,
+      if (name != null) 'name': name,
+      if (options != null) 'options': options,
+      if (requestStreaming != null) 'requestStreaming': requestStreaming,
+      if (requestTypeUrl != null) 'requestTypeUrl': requestTypeUrl,
+      if (responseStreaming != null) 'responseStreaming': responseStreaming,
+      if (responseTypeUrl != null) 'responseTypeUrl': responseTypeUrl,
+      if (syntax != null) 'syntax': syntax,
     };
   }
 }
@@ -1719,12 +1717,12 @@ class MonitoredResourceDescriptor {
     final name = this.name;
     final type = this.type;
     return {
-      'description': ?description,
-      'displayName': ?displayName,
-      'labels': ?labels,
-      'launchStage': ?launchStage,
-      'name': ?name,
-      'type': ?type,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (labels != null) 'labels': labels,
+      if (launchStage != null) 'launchStage': launchStage,
+      if (name != null) 'name': name,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1797,8 +1795,8 @@ class Monitoring {
     final consumerDestinations = this.consumerDestinations;
     final producerDestinations = this.producerDestinations;
     return {
-      'consumerDestinations': ?consumerDestinations,
-      'producerDestinations': ?producerDestinations,
+      if (consumerDestinations != null) 'consumerDestinations': consumerDestinations,
+      if (producerDestinations != null) 'producerDestinations': producerDestinations,
     };
   }
 }
@@ -1893,11 +1891,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1956,7 +1954,7 @@ class Page {
     final content = this.content;
     final name = this.name;
     final subpages = this.subpages;
-    return {'content': ?content, 'name': ?name, 'subpages': ?subpages};
+    return {if (content != null) 'content': content, if (name != null) 'name': name, if (subpages != null) 'subpages': subpages};
   }
 }
 
@@ -2014,7 +2012,7 @@ class Quota {
   core.Map<core.String, core.dynamic> toJson() {
     final limits = this.limits;
     final metricRules = this.metricRules;
-    return {'limits': ?limits, 'metricRules': ?metricRules};
+    return {if (limits != null) 'limits': limits, if (metricRules != null) 'metricRules': metricRules};
   }
 }
 
@@ -2089,9 +2087,9 @@ class Usage {
     final requirements = this.requirements;
     final rules = this.rules;
     return {
-      'producerNotificationChannel': ?producerNotificationChannel,
-      'requirements': ?requirements,
-      'rules': ?rules,
+      if (producerNotificationChannel != null) 'producerNotificationChannel': producerNotificationChannel,
+      if (requirements != null) 'requirements': requirements,
+      if (rules != null) 'rules': rules,
     };
   }
 }

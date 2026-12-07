@@ -44,13 +44,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Automates Android zero-touch enrollment for device resellers, customers, and
@@ -110,9 +110,9 @@ class CustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/customers';
@@ -164,7 +164,7 @@ class CustomersConfigurationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/configurations';
@@ -204,7 +204,7 @@ class CustomersConfigurationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -240,7 +240,7 @@ class CustomersConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -278,7 +278,7 @@ class CustomersConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/configurations';
@@ -328,8 +328,8 @@ class CustomersConfigurationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -382,7 +382,7 @@ class CustomersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -417,7 +417,7 @@ class CustomersDevicesResource {
   /// this method will complete with the same error.
   async.Future<Device> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -461,9 +461,9 @@ class CustomersDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : [pageSize],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': [pageSize],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/devices';
@@ -505,7 +505,7 @@ class CustomersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -551,7 +551,7 @@ class CustomersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/devices:unclaim';
@@ -595,7 +595,7 @@ class CustomersDpcsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dpcs';
@@ -638,7 +638,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -700,7 +700,7 @@ class PartnersCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers';
@@ -748,9 +748,9 @@ class PartnersCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -801,7 +801,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -848,7 +848,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -891,7 +891,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -940,7 +940,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -979,7 +979,7 @@ class PartnersDevicesResource {
   /// this method will complete with the same error.
   async.Future<Device> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1018,7 +1018,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1070,7 +1070,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1118,7 +1118,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1163,7 +1163,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1211,7 +1211,7 @@ class PartnersDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1267,9 +1267,9 @@ class PartnersVendorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/vendors';
@@ -1321,9 +1321,9 @@ class PartnersVendorsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers';
@@ -1427,14 +1427,14 @@ class ClaimDeviceRequest {
     final sectionType = this.sectionType;
     final simlockProfileId = this.simlockProfileId;
     return {
-      'configurationId': ?configurationId,
-      'customerId': ?customerId,
-      'deviceIdentifier': ?deviceIdentifier,
-      'deviceMetadata': ?deviceMetadata,
-      'googleWorkspaceCustomerId': ?googleWorkspaceCustomerId,
-      'preProvisioningToken': ?preProvisioningToken,
-      'sectionType': ?sectionType,
-      'simlockProfileId': ?simlockProfileId,
+      if (configurationId != null) 'configurationId': configurationId,
+      if (customerId != null) 'customerId': customerId,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (deviceMetadata != null) 'deviceMetadata': deviceMetadata,
+      if (googleWorkspaceCustomerId != null) 'googleWorkspaceCustomerId': googleWorkspaceCustomerId,
+      if (preProvisioningToken != null) 'preProvisioningToken': preProvisioningToken,
+      if (sectionType != null) 'sectionType': sectionType,
+      if (simlockProfileId != null) 'simlockProfileId': simlockProfileId,
     };
   }
 }
@@ -1459,7 +1459,7 @@ class ClaimDeviceResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceId = this.deviceId;
     final deviceName = this.deviceName;
-    return {'deviceId': ?deviceId, 'deviceName': ?deviceName};
+    return {if (deviceId != null) 'deviceId': deviceId, if (deviceName != null) 'deviceName': deviceName};
   }
 }
 
@@ -1488,7 +1488,7 @@ class ClaimDevicesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final claims = this.claims;
-    return {'claims': ?claims};
+    return {if (claims != null) 'claims': claims};
   }
 }
 
@@ -1630,15 +1630,15 @@ class Company {
     final skipWelcomeEmail = this.skipWelcomeEmail;
     final termsStatus = this.termsStatus;
     return {
-      'adminEmails': ?adminEmails,
-      'companyId': ?companyId,
-      'companyName': ?companyName,
-      'googleWorkspaceAccount': ?googleWorkspaceAccount,
-      'languageCode': ?languageCode,
-      'name': ?name,
-      'ownerEmails': ?ownerEmails,
-      'skipWelcomeEmail': ?skipWelcomeEmail,
-      'termsStatus': ?termsStatus,
+      if (adminEmails != null) 'adminEmails': adminEmails,
+      if (companyId != null) 'companyId': companyId,
+      if (companyName != null) 'companyName': companyName,
+      if (googleWorkspaceAccount != null) 'googleWorkspaceAccount': googleWorkspaceAccount,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (name != null) 'name': name,
+      if (ownerEmails != null) 'ownerEmails': ownerEmails,
+      if (skipWelcomeEmail != null) 'skipWelcomeEmail': skipWelcomeEmail,
+      if (termsStatus != null) 'termsStatus': termsStatus,
     };
   }
 }
@@ -1779,17 +1779,17 @@ class Configuration {
     final isDefault = this.isDefault;
     final name = this.name;
     return {
-      'companyName': ?companyName,
-      'configurationId': ?configurationId,
-      'configurationName': ?configurationName,
-      'contactEmail': ?contactEmail,
-      'contactPhone': ?contactPhone,
-      'customMessage': ?customMessage,
-      'dpcExtras': ?dpcExtras,
-      'dpcResourcePath': ?dpcResourcePath,
-      'forcedResetTime': ?forcedResetTime,
-      'isDefault': ?isDefault,
-      'name': ?name,
+      if (companyName != null) 'companyName': companyName,
+      if (configurationId != null) 'configurationId': configurationId,
+      if (configurationName != null) 'configurationName': configurationName,
+      if (contactEmail != null) 'contactEmail': contactEmail,
+      if (contactPhone != null) 'contactPhone': contactPhone,
+      if (customMessage != null) 'customMessage': customMessage,
+      if (dpcExtras != null) 'dpcExtras': dpcExtras,
+      if (dpcResourcePath != null) 'dpcResourcePath': dpcResourcePath,
+      if (forcedResetTime != null) 'forcedResetTime': forcedResetTime,
+      if (isDefault != null) 'isDefault': isDefault,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -1818,7 +1818,7 @@ class CreateCustomerRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customer = this.customer;
-    return {'customer': ?customer};
+    return {if (customer != null) 'customer': customer};
   }
 }
 
@@ -1852,7 +1852,7 @@ class CustomerApplyConfigurationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final configuration = this.configuration;
     final device = this.device;
-    return {'configuration': ?configuration, 'device': ?device};
+    return {if (configuration != null) 'configuration': configuration, if (device != null) 'device': device};
   }
 }
 
@@ -1876,7 +1876,7 @@ class CustomerListConfigurationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configurations = this.configurations;
-    return {'configurations': ?configurations};
+    return {if (configurations != null) 'configurations': configurations};
   }
 }
 
@@ -1907,7 +1907,7 @@ class CustomerListCustomersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final customers = this.customers;
     final nextPageToken = this.nextPageToken;
-    return {'customers': ?customers, 'nextPageToken': ?nextPageToken};
+    return {if (customers != null) 'customers': customers, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1937,7 +1937,7 @@ class CustomerListDevicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
     final nextPageToken = this.nextPageToken;
-    return {'devices': ?devices, 'nextPageToken': ?nextPageToken};
+    return {if (devices != null) 'devices': devices, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1961,7 +1961,7 @@ class CustomerListDpcsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dpcs = this.dpcs;
-    return {'dpcs': ?dpcs};
+    return {if (dpcs != null) 'dpcs': dpcs};
   }
 }
 
@@ -1987,7 +1987,7 @@ class CustomerRemoveConfigurationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final device = this.device;
-    return {'device': ?device};
+    return {if (device != null) 'device': device};
   }
 }
 
@@ -2013,7 +2013,7 @@ class CustomerUnclaimDeviceRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final device = this.device;
-    return {'device': ?device};
+    return {if (device != null) 'device': device};
   }
 }
 
@@ -2101,12 +2101,12 @@ class Device {
     final deviceMetadata = this.deviceMetadata;
     final name = this.name;
     return {
-      'claims': ?claims,
-      'configuration': ?configuration,
-      'deviceId': ?deviceId,
-      'deviceIdentifier': ?deviceIdentifier,
-      'deviceMetadata': ?deviceMetadata,
-      'name': ?name,
+      if (claims != null) 'claims': claims,
+      if (configuration != null) 'configuration': configuration,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (deviceMetadata != null) 'deviceMetadata': deviceMetadata,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -2184,13 +2184,13 @@ class DeviceClaim {
     final vacationModeExpireTime = this.vacationModeExpireTime;
     final vacationModeStartTime = this.vacationModeStartTime;
     return {
-      'additionalService': ?additionalService,
-      'googleWorkspaceCustomerId': ?googleWorkspaceCustomerId,
-      'ownerCompanyId': ?ownerCompanyId,
-      'resellerId': ?resellerId,
-      'sectionType': ?sectionType,
-      'vacationModeExpireTime': ?vacationModeExpireTime,
-      'vacationModeStartTime': ?vacationModeStartTime,
+      if (additionalService != null) 'additionalService': additionalService,
+      if (googleWorkspaceCustomerId != null) 'googleWorkspaceCustomerId': googleWorkspaceCustomerId,
+      if (ownerCompanyId != null) 'ownerCompanyId': ownerCompanyId,
+      if (resellerId != null) 'resellerId': resellerId,
+      if (sectionType != null) 'sectionType': sectionType,
+      if (vacationModeExpireTime != null) 'vacationModeExpireTime': vacationModeExpireTime,
+      if (vacationModeStartTime != null) 'vacationModeStartTime': vacationModeStartTime,
     };
   }
 }
@@ -2284,15 +2284,15 @@ class DeviceIdentifier {
     final model = this.model;
     final serialNumber = this.serialNumber;
     return {
-      'chromeOsAttestedDeviceId': ?chromeOsAttestedDeviceId,
-      'deviceType': ?deviceType,
-      'imei': ?imei,
-      'imei2': ?imei2,
-      'manufacturer': ?manufacturer,
-      'meid': ?meid,
-      'meid2': ?meid2,
-      'model': ?model,
-      'serialNumber': ?serialNumber,
+      if (chromeOsAttestedDeviceId != null) 'chromeOsAttestedDeviceId': chromeOsAttestedDeviceId,
+      if (deviceType != null) 'deviceType': deviceType,
+      if (imei != null) 'imei': imei,
+      if (imei2 != null) 'imei2': imei2,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (meid != null) 'meid': meid,
+      if (meid2 != null) 'meid2': meid2,
+      if (model != null) 'model': model,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -2315,7 +2315,7 @@ class DeviceMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entries = this.entries;
-    return {'entries': ?entries};
+    return {if (entries != null) 'entries': entries};
   }
 }
 
@@ -2351,7 +2351,7 @@ class DeviceReference {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceId = this.deviceId;
     final deviceIdentifier = this.deviceIdentifier;
-    return {'deviceId': ?deviceId, 'deviceIdentifier': ?deviceIdentifier};
+    return {if (deviceId != null) 'deviceId': deviceId, if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier};
   }
 }
 
@@ -2400,7 +2400,7 @@ class Dpc {
     final dpcName = this.dpcName;
     final name = this.name;
     final packageName = this.packageName;
-    return {'dpcName': ?dpcName, 'name': ?name, 'packageName': ?packageName};
+    return {if (dpcName != null) 'dpcName': dpcName, if (name != null) 'name': name, if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -2455,9 +2455,9 @@ class FindDevicesByDeviceIdentifierRequest {
     final limit = this.limit;
     final pageToken = this.pageToken;
     return {
-      'deviceIdentifier': ?deviceIdentifier,
-      'limit': ?limit,
-      'pageToken': ?pageToken,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (limit != null) 'limit': limit,
+      if (pageToken != null) 'pageToken': pageToken,
     };
   }
 }
@@ -2498,9 +2498,9 @@ class FindDevicesByDeviceIdentifierResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'devices': ?devices,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (devices != null) 'devices': devices,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -2561,11 +2561,11 @@ class FindDevicesByOwnerRequest {
     final pageToken = this.pageToken;
     final sectionType = this.sectionType;
     return {
-      'customerId': ?customerId,
-      'googleWorkspaceCustomerId': ?googleWorkspaceCustomerId,
-      'limit': ?limit,
-      'pageToken': ?pageToken,
-      'sectionType': ?sectionType,
+      if (customerId != null) 'customerId': customerId,
+      if (googleWorkspaceCustomerId != null) 'googleWorkspaceCustomerId': googleWorkspaceCustomerId,
+      if (limit != null) 'limit': limit,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (sectionType != null) 'sectionType': sectionType,
     };
   }
 }
@@ -2606,9 +2606,9 @@ class FindDevicesByOwnerResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'devices': ?devices,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (devices != null) 'devices': devices,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -2634,7 +2634,7 @@ class GetDeviceSimLockStateRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceIdentifier = this.deviceIdentifier;
-    return {'deviceIdentifier': ?deviceIdentifier};
+    return {if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier};
   }
 }
 
@@ -2656,7 +2656,7 @@ class GetDeviceSimLockStateResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final simLockState = this.simLockState;
-    return {'simLockState': ?simLockState};
+    return {if (simLockState != null) 'simLockState': simLockState};
   }
 }
 
@@ -2686,8 +2686,8 @@ class GoogleWorkspaceAccount {
     final customerId = this.customerId;
     final preProvisioningTokens = this.preProvisioningTokens;
     return {
-      'customerId': ?customerId,
-      'preProvisioningTokens': ?preProvisioningTokens,
+      if (customerId != null) 'customerId': customerId,
+      if (preProvisioningTokens != null) 'preProvisioningTokens': preProvisioningTokens,
     };
   }
 }
@@ -2725,9 +2725,9 @@ class ListCustomersResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'customers': ?customers,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (customers != null) 'customers': customers,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -2769,9 +2769,9 @@ class ListVendorCustomersResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'customers': ?customers,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (customers != null) 'customers': customers,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -2812,9 +2812,9 @@ class ListVendorsResponse {
     final totalSize = this.totalSize;
     final vendors = this.vendors;
     return {
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
-      'vendors': ?vendors,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
+      if (vendors != null) 'vendors': vendors,
     };
   }
 }
@@ -2884,11 +2884,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -2981,14 +2981,14 @@ class PartnerClaim {
     final sectionType = this.sectionType;
     final simlockProfileId = this.simlockProfileId;
     return {
-      'configurationId': ?configurationId,
-      'customerId': ?customerId,
-      'deviceIdentifier': ?deviceIdentifier,
-      'deviceMetadata': ?deviceMetadata,
-      'googleWorkspaceCustomerId': ?googleWorkspaceCustomerId,
-      'preProvisioningToken': ?preProvisioningToken,
-      'sectionType': ?sectionType,
-      'simlockProfileId': ?simlockProfileId,
+      if (configurationId != null) 'configurationId': configurationId,
+      if (customerId != null) 'customerId': customerId,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (deviceMetadata != null) 'deviceMetadata': deviceMetadata,
+      if (googleWorkspaceCustomerId != null) 'googleWorkspaceCustomerId': googleWorkspaceCustomerId,
+      if (preProvisioningToken != null) 'preProvisioningToken': preProvisioningToken,
+      if (sectionType != null) 'sectionType': sectionType,
+      if (simlockProfileId != null) 'simlockProfileId': simlockProfileId,
     };
   }
 }
@@ -3056,11 +3056,11 @@ class PartnerUnclaim {
     final vacationModeDays = this.vacationModeDays;
     final vacationModeExpireTime = this.vacationModeExpireTime;
     return {
-      'deviceId': ?deviceId,
-      'deviceIdentifier': ?deviceIdentifier,
-      'sectionType': ?sectionType,
-      'vacationModeDays': ?vacationModeDays,
-      'vacationModeExpireTime': ?vacationModeExpireTime,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (sectionType != null) 'sectionType': sectionType,
+      if (vacationModeDays != null) 'vacationModeDays': vacationModeDays,
+      if (vacationModeExpireTime != null) 'vacationModeExpireTime': vacationModeExpireTime,
     };
   }
 }
@@ -3133,11 +3133,11 @@ class UnclaimDeviceRequest {
     final vacationModeDays = this.vacationModeDays;
     final vacationModeExpireTime = this.vacationModeExpireTime;
     return {
-      'deviceId': ?deviceId,
-      'deviceIdentifier': ?deviceIdentifier,
-      'sectionType': ?sectionType,
-      'vacationModeDays': ?vacationModeDays,
-      'vacationModeExpireTime': ?vacationModeExpireTime,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (sectionType != null) 'sectionType': sectionType,
+      if (vacationModeDays != null) 'vacationModeDays': vacationModeDays,
+      if (vacationModeExpireTime != null) 'vacationModeExpireTime': vacationModeExpireTime,
     };
   }
 }
@@ -3164,7 +3164,7 @@ class UnclaimDevicesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final unclaims = this.unclaims;
-    return {'unclaims': ?unclaims};
+    return {if (unclaims != null) 'unclaims': unclaims};
   }
 }
 
@@ -3190,7 +3190,7 @@ class UpdateDeviceMetadataInBatchRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final updates = this.updates;
-    return {'updates': ?updates};
+    return {if (updates != null) 'updates': updates};
   }
 }
 
@@ -3214,7 +3214,7 @@ class UpdateDeviceMetadataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceMetadata = this.deviceMetadata;
-    return {'deviceMetadata': ?deviceMetadata};
+    return {if (deviceMetadata != null) 'deviceMetadata': deviceMetadata};
   }
 }
 
@@ -3262,9 +3262,9 @@ class UpdateMetadataArguments {
     final deviceIdentifier = this.deviceIdentifier;
     final deviceMetadata = this.deviceMetadata;
     return {
-      'deviceId': ?deviceId,
-      'deviceIdentifier': ?deviceIdentifier,
-      'deviceMetadata': ?deviceMetadata,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (deviceIdentifier != null) 'deviceIdentifier': deviceIdentifier,
+      if (deviceMetadata != null) 'deviceMetadata': deviceMetadata,
     };
   }
 }

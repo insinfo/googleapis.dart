@@ -57,13 +57,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages classes, rosters, and invitations in Google Classroom.
@@ -237,7 +237,7 @@ class CoursesResource {
   async.Future<Course> create(Course request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/courses';
@@ -274,7 +274,7 @@ class CoursesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/courses/' + commons.escapeVariable('$id');
@@ -310,7 +310,7 @@ class CoursesResource {
   /// this method will complete with the same error.
   async.Future<Course> get(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/courses/' + commons.escapeVariable('$id');
@@ -349,7 +349,7 @@ class CoursesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -421,12 +421,12 @@ class CoursesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'courseStates': ?courseStates,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'studentId': ?studentId == null ? null : [studentId],
-      'teacherId': ?teacherId == null ? null : [teacherId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (courseStates != null) 'courseStates': courseStates,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (studentId != null) 'studentId': [studentId],
+      if (teacherId != null) 'teacherId': [teacherId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/courses';
@@ -486,8 +486,8 @@ class CoursesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/courses/' + commons.escapeVariable('$id');
@@ -537,7 +537,7 @@ class CoursesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/courses/' + commons.escapeVariable('$id');
@@ -600,8 +600,8 @@ class CoursesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -659,7 +659,7 @@ class CoursesAliasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -709,7 +709,7 @@ class CoursesAliasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -763,9 +763,9 @@ class CoursesAliasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -825,7 +825,7 @@ class CoursesAnnouncementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -877,7 +877,7 @@ class CoursesAnnouncementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -925,7 +925,7 @@ class CoursesAnnouncementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -994,10 +994,10 @@ class CoursesAnnouncementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'attachmentId': ?attachmentId == null ? null : [attachmentId],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (attachmentId != null) 'attachmentId': [attachmentId],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1069,11 +1069,11 @@ class CoursesAnnouncementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'announcementStates': ?announcementStates,
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (announcementStates != null) 'announcementStates': announcementStates,
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1126,7 +1126,7 @@ class CoursesAnnouncementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1193,8 +1193,8 @@ class CoursesAnnouncementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1268,9 +1268,9 @@ class CoursesAnnouncementsAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1328,8 +1328,8 @@ class CoursesAnnouncementsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1386,8 +1386,8 @@ class CoursesAnnouncementsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1456,10 +1456,10 @@ class CoursesAnnouncementsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1530,9 +1530,9 @@ class CoursesAnnouncementsAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1606,7 +1606,7 @@ class CoursesCourseWorkResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1658,7 +1658,7 @@ class CoursesCourseWorkResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1706,7 +1706,7 @@ class CoursesCourseWorkResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1775,10 +1775,10 @@ class CoursesCourseWorkResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'attachmentId': ?attachmentId == null ? null : [attachmentId],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (attachmentId != null) 'attachmentId': [attachmentId],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1850,11 +1850,11 @@ class CoursesCourseWorkResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'courseWorkStates': ?courseWorkStates,
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (courseWorkStates != null) 'courseWorkStates': courseWorkStates,
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1907,7 +1907,7 @@ class CoursesCourseWorkResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1983,8 +1983,8 @@ class CoursesCourseWorkResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2066,9 +2066,9 @@ class CoursesCourseWorkResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2145,9 +2145,9 @@ class CoursesCourseWorkAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2205,8 +2205,8 @@ class CoursesCourseWorkAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2263,8 +2263,8 @@ class CoursesCourseWorkAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2333,10 +2333,10 @@ class CoursesCourseWorkAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2407,9 +2407,9 @@ class CoursesCourseWorkAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2478,8 +2478,8 @@ class CoursesCourseWorkAddOnAttachmentsStudentSubmissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2547,9 +2547,9 @@ class CoursesCourseWorkAddOnAttachmentsStudentSubmissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2623,9 +2623,9 @@ class CoursesCourseWorkAddOnAttachmentsStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2701,7 +2701,7 @@ class CoursesCourseWorkRubricsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2760,7 +2760,7 @@ class CoursesCourseWorkRubricsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2811,7 +2811,7 @@ class CoursesCourseWorkRubricsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2870,9 +2870,9 @@ class CoursesCourseWorkRubricsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2954,8 +2954,8 @@ class CoursesCourseWorkRubricsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3015,7 +3015,7 @@ class CoursesCourseWorkStudentSubmissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3105,12 +3105,12 @@ class CoursesCourseWorkStudentSubmissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'late': ?late == null ? null : [late],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'states': ?states,
-      'userId': ?userId == null ? null : [userId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (late != null) 'late': [late],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (states != null) 'states': states,
+      if (userId != null) 'userId': [userId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3174,7 +3174,7 @@ class CoursesCourseWorkStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3249,8 +3249,8 @@ class CoursesCourseWorkStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3319,7 +3319,7 @@ class CoursesCourseWorkStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3387,7 +3387,7 @@ class CoursesCourseWorkStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3453,7 +3453,7 @@ class CoursesCourseWorkStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3518,7 +3518,7 @@ class CoursesCourseWorkMaterialsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3573,7 +3573,7 @@ class CoursesCourseWorkMaterialsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3621,7 +3621,7 @@ class CoursesCourseWorkMaterialsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3690,10 +3690,10 @@ class CoursesCourseWorkMaterialsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'attachmentId': ?attachmentId == null ? null : [attachmentId],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (attachmentId != null) 'attachmentId': [attachmentId],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3776,13 +3776,13 @@ class CoursesCourseWorkMaterialsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'courseWorkMaterialStates': ?courseWorkMaterialStates,
-      'materialDriveId': ?materialDriveId == null ? null : [materialDriveId],
-      'materialLink': ?materialLink == null ? null : [materialLink],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (courseWorkMaterialStates != null) 'courseWorkMaterialStates': courseWorkMaterialStates,
+      if (materialDriveId != null) 'materialDriveId': [materialDriveId],
+      if (materialLink != null) 'materialLink': [materialLink],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3846,8 +3846,8 @@ class CoursesCourseWorkMaterialsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3922,9 +3922,9 @@ class CoursesCourseWorkMaterialsAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3982,8 +3982,8 @@ class CoursesCourseWorkMaterialsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4040,8 +4040,8 @@ class CoursesCourseWorkMaterialsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4110,10 +4110,10 @@ class CoursesCourseWorkMaterialsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'postId': ?postId == null ? null : [postId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (postId != null) 'postId': [postId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4184,9 +4184,9 @@ class CoursesCourseWorkMaterialsAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'postId': ?postId == null ? null : [postId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (postId != null) 'postId': [postId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4267,10 +4267,10 @@ class CoursesPostsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'attachmentId': ?attachmentId == null ? null : [attachmentId],
-      'itemId': ?itemId == null ? null : [itemId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (attachmentId != null) 'attachmentId': [attachmentId],
+      if (itemId != null) 'itemId': [itemId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4348,9 +4348,9 @@ class CoursesPostsAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addOnToken': ?addOnToken == null ? null : [addOnToken],
-      'itemId': ?itemId == null ? null : [itemId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addOnToken != null) 'addOnToken': [addOnToken],
+      if (itemId != null) 'itemId': [itemId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4408,8 +4408,8 @@ class CoursesPostsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'itemId': ?itemId == null ? null : [itemId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (itemId != null) 'itemId': [itemId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4466,8 +4466,8 @@ class CoursesPostsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'itemId': ?itemId == null ? null : [itemId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (itemId != null) 'itemId': [itemId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4536,10 +4536,10 @@ class CoursesPostsAddOnAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'itemId': ?itemId == null ? null : [itemId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (itemId != null) 'itemId': [itemId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4610,9 +4610,9 @@ class CoursesPostsAddOnAttachmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'itemId': ?itemId == null ? null : [itemId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (itemId != null) 'itemId': [itemId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4681,8 +4681,8 @@ class CoursesPostsAddOnAttachmentsStudentSubmissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'itemId': ?itemId == null ? null : [itemId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (itemId != null) 'itemId': [itemId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4757,9 +4757,9 @@ class CoursesPostsAddOnAttachmentsStudentSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'itemId': ?itemId == null ? null : [itemId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (itemId != null) 'itemId': [itemId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4825,7 +4825,7 @@ class CoursesStudentGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4872,7 +4872,7 @@ class CoursesStudentGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4925,9 +4925,9 @@ class CoursesStudentGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4984,8 +4984,8 @@ class CoursesStudentGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5048,7 +5048,7 @@ class CoursesStudentGroupsStudentGroupMembersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5103,7 +5103,7 @@ class CoursesStudentGroupsStudentGroupMembersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5160,9 +5160,9 @@ class CoursesStudentGroupsStudentGroupMembersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5233,8 +5233,8 @@ class CoursesStudentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'enrollmentCode': ?enrollmentCode == null ? null : [enrollmentCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enrollmentCode != null) 'enrollmentCode': [enrollmentCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5282,7 +5282,7 @@ class CoursesStudentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5332,7 +5332,7 @@ class CoursesStudentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5386,9 +5386,9 @@ class CoursesStudentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5449,7 +5449,7 @@ class CoursesTeachersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5501,7 +5501,7 @@ class CoursesTeachersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5551,7 +5551,7 @@ class CoursesTeachersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5605,9 +5605,9 @@ class CoursesTeachersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5664,7 +5664,7 @@ class CoursesTopicsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5710,7 +5710,7 @@ class CoursesTopicsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5756,7 +5756,7 @@ class CoursesTopicsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5811,9 +5811,9 @@ class CoursesTopicsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5873,8 +5873,8 @@ class CoursesTopicsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5925,7 +5925,7 @@ class InvitationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> accept(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/invitations/' + commons.escapeVariable('$id') + ':accept';
@@ -5970,7 +5970,7 @@ class InvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/invitations';
@@ -6009,7 +6009,7 @@ class InvitationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/invitations/' + commons.escapeVariable('$id');
@@ -6045,7 +6045,7 @@ class InvitationsResource {
   /// this method will complete with the same error.
   async.Future<Invitation> get(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/invitations/' + commons.escapeVariable('$id');
@@ -6104,11 +6104,11 @@ class InvitationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'courseId': ?courseId == null ? null : [courseId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'userId': ?userId == null ? null : [userId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (courseId != null) 'courseId': [courseId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (userId != null) 'userId': [userId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/invitations';
@@ -6174,7 +6174,7 @@ class RegistrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/registrations';
@@ -6213,7 +6213,7 @@ class RegistrationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6266,7 +6266,7 @@ class UserProfilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/userProfiles/' + commons.escapeVariable('$userId');
@@ -6337,7 +6337,7 @@ class UserProfilesGuardianInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6392,7 +6392,7 @@ class UserProfilesGuardianInvitationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6469,13 +6469,11 @@ class UserProfilesGuardianInvitationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'invitedEmailAddress': ?invitedEmailAddress == null
-          ? null
-          : [invitedEmailAddress],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'states': ?states,
-      'fields': ?$fields == null ? null : [$fields],
+      if (invitedEmailAddress != null) 'invitedEmailAddress': [invitedEmailAddress],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (states != null) 'states': states,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6543,8 +6541,8 @@ class UserProfilesGuardianInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6610,7 +6608,7 @@ class UserProfilesGuardiansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6665,7 +6663,7 @@ class UserProfilesGuardiansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6740,12 +6738,10 @@ class UserProfilesGuardiansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'invitedEmailAddress': ?invitedEmailAddress == null
-          ? null
-          : [invitedEmailAddress],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (invitedEmailAddress != null) 'invitedEmailAddress': [invitedEmailAddress],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6937,19 +6933,19 @@ class AddOnAttachment {
     final teacherViewUri = this.teacherViewUri;
     final title = this.title;
     return {
-      'copyHistory': ?copyHistory,
-      'courseId': ?courseId,
-      'dueDate': ?dueDate,
-      'dueTime': ?dueTime,
-      'gradeSyncEnabled': ?gradeSyncEnabled,
-      'id': ?id,
-      'itemId': ?itemId,
-      'maxPoints': ?maxPoints,
-      'postId': ?postId,
-      'studentViewUri': ?studentViewUri,
-      'studentWorkReviewUri': ?studentWorkReviewUri,
-      'teacherViewUri': ?teacherViewUri,
-      'title': ?title,
+      if (copyHistory != null) 'copyHistory': copyHistory,
+      if (courseId != null) 'courseId': courseId,
+      if (dueDate != null) 'dueDate': dueDate,
+      if (dueTime != null) 'dueTime': dueTime,
+      if (gradeSyncEnabled != null) 'gradeSyncEnabled': gradeSyncEnabled,
+      if (id != null) 'id': id,
+      if (itemId != null) 'itemId': itemId,
+      if (maxPoints != null) 'maxPoints': maxPoints,
+      if (postId != null) 'postId': postId,
+      if (studentViewUri != null) 'studentViewUri': studentViewUri,
+      if (studentWorkReviewUri != null) 'studentWorkReviewUri': studentWorkReviewUri,
+      if (teacherViewUri != null) 'teacherViewUri': teacherViewUri,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -7019,11 +7015,11 @@ class AddOnAttachmentStudentSubmission {
     final postSubmissionState = this.postSubmissionState;
     final userId = this.userId;
     return {
-      'courseWorkSubmissionId': ?courseWorkSubmissionId,
-      'id': ?id,
-      'pointsEarned': ?pointsEarned,
-      'postSubmissionState': ?postSubmissionState,
-      'userId': ?userId,
+      if (courseWorkSubmissionId != null) 'courseWorkSubmissionId': courseWorkSubmissionId,
+      if (id != null) 'id': id,
+      if (pointsEarned != null) 'pointsEarned': pointsEarned,
+      if (postSubmissionState != null) 'postSubmissionState': postSubmissionState,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -7101,12 +7097,12 @@ class AddOnContext {
     final supportsStudentWork = this.supportsStudentWork;
     final teacherContext = this.teacherContext;
     return {
-      'courseId': ?courseId,
-      'itemId': ?itemId,
-      'postId': ?postId,
-      'studentContext': ?studentContext,
-      'supportsStudentWork': ?supportsStudentWork,
-      'teacherContext': ?teacherContext,
+      if (courseId != null) 'courseId': courseId,
+      if (itemId != null) 'itemId': itemId,
+      if (postId != null) 'postId': postId,
+      if (studentContext != null) 'studentContext': studentContext,
+      if (supportsStudentWork != null) 'supportsStudentWork': supportsStudentWork,
+      if (teacherContext != null) 'teacherContext': teacherContext,
     };
   }
 }
@@ -7248,18 +7244,18 @@ class Announcement {
     final text = this.text;
     final updateTime = this.updateTime;
     return {
-      'alternateLink': ?alternateLink,
-      'assigneeMode': ?assigneeMode,
-      'courseId': ?courseId,
-      'creationTime': ?creationTime,
-      'creatorUserId': ?creatorUserId,
-      'id': ?id,
-      'individualStudentsOptions': ?individualStudentsOptions,
-      'materials': ?materials,
-      'scheduledTime': ?scheduledTime,
-      'state': ?state,
-      'text': ?text,
-      'updateTime': ?updateTime,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (assigneeMode != null) 'assigneeMode': assigneeMode,
+      if (courseId != null) 'courseId': courseId,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (creatorUserId != null) 'creatorUserId': creatorUserId,
+      if (id != null) 'id': id,
+      if (individualStudentsOptions != null) 'individualStudentsOptions': individualStudentsOptions,
+      if (materials != null) 'materials': materials,
+      if (scheduledTime != null) 'scheduledTime': scheduledTime,
+      if (state != null) 'state': state,
+      if (text != null) 'text': text,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7285,7 +7281,7 @@ class Assignment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final studentWorkFolder = this.studentWorkFolder;
-    return {'studentWorkFolder': ?studentWorkFolder};
+    return {if (studentWorkFolder != null) 'studentWorkFolder': studentWorkFolder};
   }
 }
 
@@ -7315,7 +7311,7 @@ class AssignmentSubmission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final attachments = this.attachments;
-    return {'attachments': ?attachments};
+    return {if (attachments != null) 'attachments': attachments};
   }
 }
 
@@ -7367,10 +7363,10 @@ class Attachment {
     final link = this.link;
     final youTubeVideo = this.youTubeVideo;
     return {
-      'driveFile': ?driveFile,
-      'form': ?form,
-      'link': ?link,
-      'youTubeVideo': ?youTubeVideo,
+      if (driveFile != null) 'driveFile': driveFile,
+      if (form != null) 'form': form,
+      if (link != null) 'link': link,
+      if (youTubeVideo != null) 'youTubeVideo': youTubeVideo,
     };
   }
 }
@@ -7392,7 +7388,7 @@ class CloudPubsubTopic {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topicName = this.topicName;
-    return {'topicName': ?topicName};
+    return {if (topicName != null) 'topicName': topicName};
   }
 }
 
@@ -7438,10 +7434,10 @@ class CopyHistory {
     final itemId = this.itemId;
     final postId = this.postId;
     return {
-      'attachmentId': ?attachmentId,
-      'courseId': ?courseId,
-      'itemId': ?itemId,
-      'postId': ?postId,
+      if (attachmentId != null) 'attachmentId': attachmentId,
+      if (courseId != null) 'courseId': courseId,
+      if (itemId != null) 'itemId': itemId,
+      if (postId != null) 'postId': postId,
     };
   }
 }
@@ -7693,27 +7689,27 @@ class Course {
     final teacherGroupEmail = this.teacherGroupEmail;
     final updateTime = this.updateTime;
     return {
-      'alternateLink': ?alternateLink,
-      'calendarId': ?calendarId,
-      'courseGroupEmail': ?courseGroupEmail,
-      'courseMaterialSets': ?courseMaterialSets,
-      'courseState': ?courseState,
-      'creationTime': ?creationTime,
-      'description': ?description,
-      'descriptionHeading': ?descriptionHeading,
-      'enrollmentCode': ?enrollmentCode,
-      'gradebookSettings': ?gradebookSettings,
-      'guardiansEnabled': ?guardiansEnabled,
-      'id': ?id,
-      'levels': ?levels,
-      'name': ?name,
-      'ownerId': ?ownerId,
-      'room': ?room,
-      'section': ?section,
-      'subject': ?subject,
-      'teacherFolder': ?teacherFolder,
-      'teacherGroupEmail': ?teacherGroupEmail,
-      'updateTime': ?updateTime,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (calendarId != null) 'calendarId': calendarId,
+      if (courseGroupEmail != null) 'courseGroupEmail': courseGroupEmail,
+      if (courseMaterialSets != null) 'courseMaterialSets': courseMaterialSets,
+      if (courseState != null) 'courseState': courseState,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (description != null) 'description': description,
+      if (descriptionHeading != null) 'descriptionHeading': descriptionHeading,
+      if (enrollmentCode != null) 'enrollmentCode': enrollmentCode,
+      if (gradebookSettings != null) 'gradebookSettings': gradebookSettings,
+      if (guardiansEnabled != null) 'guardiansEnabled': guardiansEnabled,
+      if (id != null) 'id': id,
+      if (levels != null) 'levels': levels,
+      if (name != null) 'name': name,
+      if (ownerId != null) 'ownerId': ownerId,
+      if (room != null) 'room': room,
+      if (section != null) 'section': section,
+      if (subject != null) 'subject': subject,
+      if (teacherFolder != null) 'teacherFolder': teacherFolder,
+      if (teacherGroupEmail != null) 'teacherGroupEmail': teacherGroupEmail,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7747,7 +7743,7 @@ class CourseAlias {
 
   core.Map<core.String, core.dynamic> toJson() {
     final alias = this.alias;
-    return {'alias': ?alias};
+    return {if (alias != null) 'alias': alias};
   }
 }
 
@@ -7797,10 +7793,10 @@ class CourseMaterial {
     final link = this.link;
     final youTubeVideo = this.youTubeVideo;
     return {
-      'driveFile': ?driveFile,
-      'form': ?form,
-      'link': ?link,
-      'youTubeVideo': ?youTubeVideo,
+      if (driveFile != null) 'driveFile': driveFile,
+      if (form != null) 'form': form,
+      if (link != null) 'link': link,
+      if (youTubeVideo != null) 'youTubeVideo': youTubeVideo,
     };
   }
 }
@@ -7833,7 +7829,7 @@ class CourseMaterialSet {
   core.Map<core.String, core.dynamic> toJson() {
     final materials = this.materials;
     final title = this.title;
-    return {'materials': ?materials, 'title': ?title};
+    return {if (materials != null) 'materials': materials, if (title != null) 'title': title};
   }
 }
 
@@ -7849,7 +7845,7 @@ class CourseRosterChangesInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final courseId = this.courseId;
-    return {'courseId': ?courseId};
+    return {if (courseId != null) 'courseId': courseId};
   }
 }
 
@@ -8130,30 +8126,30 @@ class CourseWork {
     final updateTime = this.updateTime;
     final workType = this.workType;
     return {
-      'alternateLink': ?alternateLink,
-      'assigneeMode': ?assigneeMode,
-      'assignment': ?assignment,
-      'associatedWithDeveloper': ?associatedWithDeveloper,
-      'courseId': ?courseId,
-      'creationTime': ?creationTime,
-      'creatorUserId': ?creatorUserId,
-      'description': ?description,
-      'dueDate': ?dueDate,
-      'dueTime': ?dueTime,
-      'gradeCategory': ?gradeCategory,
-      'gradingPeriodId': ?gradingPeriodId,
-      'id': ?id,
-      'individualStudentsOptions': ?individualStudentsOptions,
-      'materials': ?materials,
-      'maxPoints': ?maxPoints,
-      'multipleChoiceQuestion': ?multipleChoiceQuestion,
-      'scheduledTime': ?scheduledTime,
-      'state': ?state,
-      'submissionModificationMode': ?submissionModificationMode,
-      'title': ?title,
-      'topicId': ?topicId,
-      'updateTime': ?updateTime,
-      'workType': ?workType,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (assigneeMode != null) 'assigneeMode': assigneeMode,
+      if (assignment != null) 'assignment': assignment,
+      if (associatedWithDeveloper != null) 'associatedWithDeveloper': associatedWithDeveloper,
+      if (courseId != null) 'courseId': courseId,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (creatorUserId != null) 'creatorUserId': creatorUserId,
+      if (description != null) 'description': description,
+      if (dueDate != null) 'dueDate': dueDate,
+      if (dueTime != null) 'dueTime': dueTime,
+      if (gradeCategory != null) 'gradeCategory': gradeCategory,
+      if (gradingPeriodId != null) 'gradingPeriodId': gradingPeriodId,
+      if (id != null) 'id': id,
+      if (individualStudentsOptions != null) 'individualStudentsOptions': individualStudentsOptions,
+      if (materials != null) 'materials': materials,
+      if (maxPoints != null) 'maxPoints': maxPoints,
+      if (multipleChoiceQuestion != null) 'multipleChoiceQuestion': multipleChoiceQuestion,
+      if (scheduledTime != null) 'scheduledTime': scheduledTime,
+      if (state != null) 'state': state,
+      if (submissionModificationMode != null) 'submissionModificationMode': submissionModificationMode,
+      if (title != null) 'title': title,
+      if (topicId != null) 'topicId': topicId,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (workType != null) 'workType': workType,
     };
   }
 }
@@ -8170,7 +8166,7 @@ class CourseWorkChangesInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final courseId = this.courseId;
-    return {'courseId': ?courseId};
+    return {if (courseId != null) 'courseId': courseId};
   }
 }
 
@@ -8331,20 +8327,20 @@ class CourseWorkMaterial {
     final topicId = this.topicId;
     final updateTime = this.updateTime;
     return {
-      'alternateLink': ?alternateLink,
-      'assigneeMode': ?assigneeMode,
-      'courseId': ?courseId,
-      'creationTime': ?creationTime,
-      'creatorUserId': ?creatorUserId,
-      'description': ?description,
-      'id': ?id,
-      'individualStudentsOptions': ?individualStudentsOptions,
-      'materials': ?materials,
-      'scheduledTime': ?scheduledTime,
-      'state': ?state,
-      'title': ?title,
-      'topicId': ?topicId,
-      'updateTime': ?updateTime,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (assigneeMode != null) 'assigneeMode': assigneeMode,
+      if (courseId != null) 'courseId': courseId,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (creatorUserId != null) 'creatorUserId': creatorUserId,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (individualStudentsOptions != null) 'individualStudentsOptions': individualStudentsOptions,
+      if (materials != null) 'materials': materials,
+      if (scheduledTime != null) 'scheduledTime': scheduledTime,
+      if (state != null) 'state': state,
+      if (title != null) 'title': title,
+      if (topicId != null) 'topicId': topicId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -8388,10 +8384,10 @@ class Criterion {
     final levels = this.levels;
     final title = this.title;
     return {
-      'description': ?description,
-      'id': ?id,
-      'levels': ?levels,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (levels != null) 'levels': levels,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8444,10 +8440,10 @@ class DriveFile {
     final thumbnailUrl = this.thumbnailUrl;
     final title = this.title;
     return {
-      'alternateLink': ?alternateLink,
-      'id': ?id,
-      'thumbnailUrl': ?thumbnailUrl,
-      'title': ?title,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (id != null) 'id': id,
+      if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8480,7 +8476,7 @@ class DriveFolder {
     final alternateLink = this.alternateLink;
     final id = this.id;
     final title = this.title;
-    return {'alternateLink': ?alternateLink, 'id': ?id, 'title': ?title};
+    return {if (alternateLink != null) 'alternateLink': alternateLink, if (id != null) 'id': id, if (title != null) 'title': title};
   }
 }
 
@@ -8500,7 +8496,7 @@ class EmbedUri {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uri = this.uri;
-    return {'uri': ?uri};
+    return {if (uri != null) 'uri': uri};
   }
 }
 
@@ -8576,9 +8572,9 @@ class Feed {
     final courseWorkChangesInfo = this.courseWorkChangesInfo;
     final feedType = this.feedType;
     return {
-      'courseRosterChangesInfo': ?courseRosterChangesInfo,
-      'courseWorkChangesInfo': ?courseWorkChangesInfo,
-      'feedType': ?feedType,
+      if (courseRosterChangesInfo != null) 'courseRosterChangesInfo': courseRosterChangesInfo,
+      if (courseWorkChangesInfo != null) 'courseWorkChangesInfo': courseWorkChangesInfo,
+      if (feedType != null) 'feedType': feedType,
     };
   }
 }
@@ -8620,10 +8616,10 @@ class Form {
     final thumbnailUrl = this.thumbnailUrl;
     final title = this.title;
     return {
-      'formUrl': ?formUrl,
-      'responseUrl': ?responseUrl,
-      'thumbnailUrl': ?thumbnailUrl,
-      'title': ?title,
+      if (formUrl != null) 'formUrl': formUrl,
+      if (responseUrl != null) 'responseUrl': responseUrl,
+      if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8652,7 +8648,7 @@ class GeminiGem {
     final id = this.id;
     final title = this.title;
     final url = this.url;
-    return {'id': ?id, 'title': ?title, 'url': ?url};
+    return {if (id != null) 'id': id, if (title != null) 'title': title, if (url != null) 'url': url};
   }
 }
 
@@ -8672,7 +8668,7 @@ class GlobalPermission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permission = this.permission;
-    return {'permission': ?permission};
+    return {if (permission != null) 'permission': permission};
   }
 }
 
@@ -8722,10 +8718,10 @@ class GradeCategory {
     final name = this.name;
     final weight = this.weight;
     return {
-      'defaultGradeDenominator': ?defaultGradeDenominator,
-      'id': ?id,
-      'name': ?name,
-      'weight': ?weight,
+      if (defaultGradeDenominator != null) 'defaultGradeDenominator': defaultGradeDenominator,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -8779,11 +8775,11 @@ class GradeHistory {
     final maxPoints = this.maxPoints;
     final pointsEarned = this.pointsEarned;
     return {
-      'actorUserId': ?actorUserId,
-      'gradeChangeType': ?gradeChangeType,
-      'gradeTimestamp': ?gradeTimestamp,
-      'maxPoints': ?maxPoints,
-      'pointsEarned': ?pointsEarned,
+      if (actorUserId != null) 'actorUserId': actorUserId,
+      if (gradeChangeType != null) 'gradeChangeType': gradeChangeType,
+      if (gradeTimestamp != null) 'gradeTimestamp': gradeTimestamp,
+      if (maxPoints != null) 'maxPoints': maxPoints,
+      if (pointsEarned != null) 'pointsEarned': pointsEarned,
     };
   }
 }
@@ -8844,9 +8840,9 @@ class GradebookSettings {
     final displaySetting = this.displaySetting;
     final gradeCategories = this.gradeCategories;
     return {
-      'calculationType': ?calculationType,
-      'displaySetting': ?displaySetting,
-      'gradeCategories': ?gradeCategories,
+      if (calculationType != null) 'calculationType': calculationType,
+      if (displaySetting != null) 'displaySetting': displaySetting,
+      if (gradeCategories != null) 'gradeCategories': gradeCategories,
     };
   }
 }
@@ -8911,10 +8907,10 @@ class GradingPeriod {
     final startDate = this.startDate;
     final title = this.title;
     return {
-      'endDate': ?endDate,
-      'id': ?id,
-      'startDate': ?startDate,
-      'title': ?title,
+      if (endDate != null) 'endDate': endDate,
+      if (id != null) 'id': id,
+      if (startDate != null) 'startDate': startDate,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8956,8 +8952,8 @@ class GradingPeriodSettings {
     final applyToExistingCoursework = this.applyToExistingCoursework;
     final gradingPeriods = this.gradingPeriods;
     return {
-      'applyToExistingCoursework': ?applyToExistingCoursework,
-      'gradingPeriods': ?gradingPeriods,
+      if (applyToExistingCoursework != null) 'applyToExistingCoursework': applyToExistingCoursework,
+      if (gradingPeriods != null) 'gradingPeriods': gradingPeriods,
     };
   }
 }
@@ -9005,10 +9001,10 @@ class Guardian {
     final invitedEmailAddress = this.invitedEmailAddress;
     final studentId = this.studentId;
     return {
-      'guardianId': ?guardianId,
-      'guardianProfile': ?guardianProfile,
-      'invitedEmailAddress': ?invitedEmailAddress,
-      'studentId': ?studentId,
+      if (guardianId != null) 'guardianId': guardianId,
+      if (guardianProfile != null) 'guardianProfile': guardianProfile,
+      if (invitedEmailAddress != null) 'invitedEmailAddress': invitedEmailAddress,
+      if (studentId != null) 'studentId': studentId,
     };
   }
 }
@@ -9066,11 +9062,11 @@ class GuardianInvitation {
     final state = this.state;
     final studentId = this.studentId;
     return {
-      'creationTime': ?creationTime,
-      'invitationId': ?invitationId,
-      'invitedEmailAddress': ?invitedEmailAddress,
-      'state': ?state,
-      'studentId': ?studentId,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (invitationId != null) 'invitationId': invitationId,
+      if (invitedEmailAddress != null) 'invitedEmailAddress': invitedEmailAddress,
+      if (state != null) 'state': state,
+      if (studentId != null) 'studentId': studentId,
     };
   }
 }
@@ -9094,7 +9090,7 @@ class IndividualStudentsOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final studentIds = this.studentIds;
-    return {'studentIds': ?studentIds};
+    return {if (studentIds != null) 'studentIds': studentIds};
   }
 }
 
@@ -9141,7 +9137,7 @@ class Invitation {
     final id = this.id;
     final role = this.role;
     final userId = this.userId;
-    return {'courseId': ?courseId, 'id': ?id, 'role': ?role, 'userId': ?userId};
+    return {if (courseId != null) 'courseId': courseId, if (id != null) 'id': id, if (role != null) 'role': role, if (userId != null) 'userId': userId};
   }
 }
 
@@ -9183,10 +9179,10 @@ class Level {
     final points = this.points;
     final title = this.title;
     return {
-      'description': ?description,
-      'id': ?id,
-      'points': ?points,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (points != null) 'points': points,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -9222,7 +9218,7 @@ class Link {
     final thumbnailUrl = this.thumbnailUrl;
     final title = this.title;
     final url = this.url;
-    return {'thumbnailUrl': ?thumbnailUrl, 'title': ?title, 'url': ?url};
+    return {if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl, if (title != null) 'title': title, if (url != null) 'url': url};
   }
 }
 
@@ -9260,8 +9256,8 @@ class ListAddOnAttachmentStudentSubmissionsResponse {
         this.addOnAttachmentStudentSubmissions;
     final nextPageToken = this.nextPageToken;
     return {
-      'addOnAttachmentStudentSubmissions': ?addOnAttachmentStudentSubmissions,
-      'nextPageToken': ?nextPageToken,
+      if (addOnAttachmentStudentSubmissions != null) 'addOnAttachmentStudentSubmissions': addOnAttachmentStudentSubmissions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -9294,8 +9290,8 @@ class ListAddOnAttachmentsResponse {
     final addOnAttachments = this.addOnAttachments;
     final nextPageToken = this.nextPageToken;
     return {
-      'addOnAttachments': ?addOnAttachments,
-      'nextPageToken': ?nextPageToken,
+      if (addOnAttachments != null) 'addOnAttachments': addOnAttachments,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -9327,7 +9323,7 @@ class ListAnnouncementsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final announcements = this.announcements;
     final nextPageToken = this.nextPageToken;
-    return {'announcements': ?announcements, 'nextPageToken': ?nextPageToken};
+    return {if (announcements != null) 'announcements': announcements, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9358,7 +9354,7 @@ class ListCourseAliasesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final aliases = this.aliases;
     final nextPageToken = this.nextPageToken;
-    return {'aliases': ?aliases, 'nextPageToken': ?nextPageToken};
+    return {if (aliases != null) 'aliases': aliases, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9390,8 +9386,8 @@ class ListCourseWorkMaterialResponse {
     final courseWorkMaterial = this.courseWorkMaterial;
     final nextPageToken = this.nextPageToken;
     return {
-      'courseWorkMaterial': ?courseWorkMaterial,
-      'nextPageToken': ?nextPageToken,
+      if (courseWorkMaterial != null) 'courseWorkMaterial': courseWorkMaterial,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -9423,7 +9419,7 @@ class ListCourseWorkResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final courseWork = this.courseWork;
     final nextPageToken = this.nextPageToken;
-    return {'courseWork': ?courseWork, 'nextPageToken': ?nextPageToken};
+    return {if (courseWork != null) 'courseWork': courseWork, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9453,7 +9449,7 @@ class ListCoursesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final courses = this.courses;
     final nextPageToken = this.nextPageToken;
-    return {'courses': ?courses, 'nextPageToken': ?nextPageToken};
+    return {if (courses != null) 'courses': courses, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9488,8 +9484,8 @@ class ListGuardianInvitationsResponse {
     final guardianInvitations = this.guardianInvitations;
     final nextPageToken = this.nextPageToken;
     return {
-      'guardianInvitations': ?guardianInvitations,
-      'nextPageToken': ?nextPageToken,
+      if (guardianInvitations != null) 'guardianInvitations': guardianInvitations,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -9522,7 +9518,7 @@ class ListGuardiansResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final guardians = this.guardians;
     final nextPageToken = this.nextPageToken;
-    return {'guardians': ?guardians, 'nextPageToken': ?nextPageToken};
+    return {if (guardians != null) 'guardians': guardians, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9553,7 +9549,7 @@ class ListInvitationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final invitations = this.invitations;
     final nextPageToken = this.nextPageToken;
-    return {'invitations': ?invitations, 'nextPageToken': ?nextPageToken};
+    return {if (invitations != null) 'invitations': invitations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9583,7 +9579,7 @@ class ListRubricsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final rubrics = this.rubrics;
-    return {'nextPageToken': ?nextPageToken, 'rubrics': ?rubrics};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (rubrics != null) 'rubrics': rubrics};
   }
 }
 
@@ -9618,8 +9614,8 @@ class ListStudentGroupMembersResponse {
     final nextPageToken = this.nextPageToken;
     final studentGroupMembers = this.studentGroupMembers;
     return {
-      'nextPageToken': ?nextPageToken,
-      'studentGroupMembers': ?studentGroupMembers,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (studentGroupMembers != null) 'studentGroupMembers': studentGroupMembers,
     };
   }
 }
@@ -9651,7 +9647,7 @@ class ListStudentGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final studentGroups = this.studentGroups;
-    return {'nextPageToken': ?nextPageToken, 'studentGroups': ?studentGroups};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (studentGroups != null) 'studentGroups': studentGroups};
   }
 }
 
@@ -9683,8 +9679,8 @@ class ListStudentSubmissionsResponse {
     final nextPageToken = this.nextPageToken;
     final studentSubmissions = this.studentSubmissions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'studentSubmissions': ?studentSubmissions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (studentSubmissions != null) 'studentSubmissions': studentSubmissions,
     };
   }
 }
@@ -9716,7 +9712,7 @@ class ListStudentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final students = this.students;
-    return {'nextPageToken': ?nextPageToken, 'students': ?students};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (students != null) 'students': students};
   }
 }
 
@@ -9747,7 +9743,7 @@ class ListTeachersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final teachers = this.teachers;
-    return {'nextPageToken': ?nextPageToken, 'teachers': ?teachers};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (teachers != null) 'teachers': teachers};
   }
 }
 
@@ -9777,7 +9773,7 @@ class ListTopicResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final topic = this.topic;
-    return {'nextPageToken': ?nextPageToken, 'topic': ?topic};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (topic != null) 'topic': topic};
   }
 }
 
@@ -9864,12 +9860,12 @@ class Material {
     final notebook = this.notebook;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'driveFile': ?driveFile,
-      'form': ?form,
-      'gem': ?gem,
-      'link': ?link,
-      'notebook': ?notebook,
-      'youtubeVideo': ?youtubeVideo,
+      if (driveFile != null) 'driveFile': driveFile,
+      if (form != null) 'form': form,
+      if (gem != null) 'gem': gem,
+      if (link != null) 'link': link,
+      if (notebook != null) 'notebook': notebook,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -9912,8 +9908,8 @@ class ModifyAnnouncementAssigneesRequest {
     final modifyIndividualStudentsOptions =
         this.modifyIndividualStudentsOptions;
     return {
-      'assigneeMode': ?assigneeMode,
-      'modifyIndividualStudentsOptions': ?modifyIndividualStudentsOptions,
+      if (assigneeMode != null) 'assigneeMode': assigneeMode,
+      if (modifyIndividualStudentsOptions != null) 'modifyIndividualStudentsOptions': modifyIndividualStudentsOptions,
     };
   }
 }
@@ -9941,7 +9937,7 @@ class ModifyAttachmentsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final addAttachments = this.addAttachments;
-    return {'addAttachments': ?addAttachments};
+    return {if (addAttachments != null) 'addAttachments': addAttachments};
   }
 }
 
@@ -9983,8 +9979,8 @@ class ModifyCourseWorkAssigneesRequest {
     final modifyIndividualStudentsOptions =
         this.modifyIndividualStudentsOptions;
     return {
-      'assigneeMode': ?assigneeMode,
-      'modifyIndividualStudentsOptions': ?modifyIndividualStudentsOptions,
+      if (assigneeMode != null) 'assigneeMode': assigneeMode,
+      if (modifyIndividualStudentsOptions != null) 'modifyIndividualStudentsOptions': modifyIndividualStudentsOptions,
     };
   }
 }
@@ -10016,8 +10012,8 @@ class ModifyIndividualStudentsOptions {
     final addStudentIds = this.addStudentIds;
     final removeStudentIds = this.removeStudentIds;
     return {
-      'addStudentIds': ?addStudentIds,
-      'removeStudentIds': ?removeStudentIds,
+      if (addStudentIds != null) 'addStudentIds': addStudentIds,
+      if (removeStudentIds != null) 'removeStudentIds': removeStudentIds,
     };
   }
 }
@@ -10038,7 +10034,7 @@ class MultipleChoiceQuestion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final choices = this.choices;
-    return {'choices': ?choices};
+    return {if (choices != null) 'choices': choices};
   }
 }
 
@@ -10054,7 +10050,7 @@ class MultipleChoiceSubmission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answer = this.answer;
-    return {'answer': ?answer};
+    return {if (answer != null) 'answer': answer};
   }
 }
 
@@ -10090,9 +10086,9 @@ class Name {
     final fullName = this.fullName;
     final givenName = this.givenName;
     return {
-      'familyName': ?familyName,
-      'fullName': ?fullName,
-      'givenName': ?givenName,
+      if (familyName != null) 'familyName': familyName,
+      if (fullName != null) 'fullName': fullName,
+      if (givenName != null) 'givenName': givenName,
     };
   }
 }
@@ -10121,7 +10117,7 @@ class NotebookLmNotebook {
     final id = this.id;
     final title = this.title;
     final url = this.url;
-    return {'id': ?id, 'title': ?title, 'url': ?url};
+    return {if (id != null) 'id': id, if (title != null) 'title': title, if (url != null) 'url': url};
   }
 }
 
@@ -10178,10 +10174,10 @@ class Registration {
     final feed = this.feed;
     final registrationId = this.registrationId;
     return {
-      'cloudPubsubTopic': ?cloudPubsubTopic,
-      'expiryTime': ?expiryTime,
-      'feed': ?feed,
-      'registrationId': ?registrationId,
+      if (cloudPubsubTopic != null) 'cloudPubsubTopic': cloudPubsubTopic,
+      if (expiryTime != null) 'expiryTime': expiryTime,
+      if (feed != null) 'feed': feed,
+      if (registrationId != null) 'registrationId': registrationId,
     };
   }
 }
@@ -10275,13 +10271,13 @@ class Rubric {
     final sourceSpreadsheetId = this.sourceSpreadsheetId;
     final updateTime = this.updateTime;
     return {
-      'courseId': ?courseId,
-      'courseWorkId': ?courseWorkId,
-      'creationTime': ?creationTime,
-      'criteria': ?criteria,
-      'id': ?id,
-      'sourceSpreadsheetId': ?sourceSpreadsheetId,
-      'updateTime': ?updateTime,
+      if (courseId != null) 'courseId': courseId,
+      if (courseWorkId != null) 'courseWorkId': courseWorkId,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (criteria != null) 'criteria': criteria,
+      if (id != null) 'id': id,
+      if (sourceSpreadsheetId != null) 'sourceSpreadsheetId': sourceSpreadsheetId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -10324,9 +10320,9 @@ class RubricGrade {
     final levelId = this.levelId;
     final points = this.points;
     return {
-      'criterionId': ?criterionId,
-      'levelId': ?levelId,
-      'points': ?points,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (levelId != null) 'levelId': levelId,
+      if (points != null) 'points': points,
     };
   }
 }
@@ -10360,7 +10356,7 @@ class SharedDriveFile {
   core.Map<core.String, core.dynamic> toJson() {
     final driveFile = this.driveFile;
     final shareMode = this.shareMode;
-    return {'driveFile': ?driveFile, 'shareMode': ?shareMode};
+    return {if (driveFile != null) 'driveFile': driveFile, if (shareMode != null) 'shareMode': shareMode};
   }
 }
 
@@ -10376,7 +10372,7 @@ class ShortAnswerSubmission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answer = this.answer;
-    return {'answer': ?answer};
+    return {if (answer != null) 'answer': answer};
   }
 }
 
@@ -10418,9 +10414,9 @@ class StateHistory {
     final state = this.state;
     final stateTimestamp = this.stateTimestamp;
     return {
-      'actorUserId': ?actorUserId,
-      'state': ?state,
-      'stateTimestamp': ?stateTimestamp,
+      if (actorUserId != null) 'actorUserId': actorUserId,
+      if (state != null) 'state': state,
+      if (stateTimestamp != null) 'stateTimestamp': stateTimestamp,
     };
   }
 }
@@ -10474,10 +10470,10 @@ class Student {
     final studentWorkFolder = this.studentWorkFolder;
     final userId = this.userId;
     return {
-      'courseId': ?courseId,
-      'profile': ?profile,
-      'studentWorkFolder': ?studentWorkFolder,
-      'userId': ?userId,
+      if (courseId != null) 'courseId': courseId,
+      if (profile != null) 'profile': profile,
+      if (studentWorkFolder != null) 'studentWorkFolder': studentWorkFolder,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -10497,7 +10493,7 @@ class StudentContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final submissionId = this.submissionId;
-    return {'submissionId': ?submissionId};
+    return {if (submissionId != null) 'submissionId': submissionId};
   }
 }
 
@@ -10525,7 +10521,7 @@ class StudentGroup {
     final courseId = this.courseId;
     final id = this.id;
     final title = this.title;
-    return {'courseId': ?courseId, 'id': ?id, 'title': ?title};
+    return {if (courseId != null) 'courseId': courseId, if (id != null) 'id': id, if (title != null) 'title': title};
   }
 }
 
@@ -10554,9 +10550,9 @@ class StudentGroupMember {
     final studentGroupId = this.studentGroupId;
     final userId = this.userId;
     return {
-      'courseId': ?courseId,
-      'studentGroupId': ?studentGroupId,
-      'userId': ?userId,
+      if (courseId != null) 'courseId': courseId,
+      if (studentGroupId != null) 'studentGroupId': studentGroupId,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -10790,25 +10786,25 @@ class StudentSubmission {
     final updateTime = this.updateTime;
     final userId = this.userId;
     return {
-      'alternateLink': ?alternateLink,
-      'assignedGrade': ?assignedGrade,
-      'assignedRubricGrades': ?assignedRubricGrades,
-      'assignmentSubmission': ?assignmentSubmission,
-      'associatedWithDeveloper': ?associatedWithDeveloper,
-      'courseId': ?courseId,
-      'courseWorkId': ?courseWorkId,
-      'courseWorkType': ?courseWorkType,
-      'creationTime': ?creationTime,
-      'draftGrade': ?draftGrade,
-      'draftRubricGrades': ?draftRubricGrades,
-      'id': ?id,
-      'late': ?late,
-      'multipleChoiceSubmission': ?multipleChoiceSubmission,
-      'shortAnswerSubmission': ?shortAnswerSubmission,
-      'state': ?state,
-      'submissionHistory': ?submissionHistory,
-      'updateTime': ?updateTime,
-      'userId': ?userId,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (assignedGrade != null) 'assignedGrade': assignedGrade,
+      if (assignedRubricGrades != null) 'assignedRubricGrades': assignedRubricGrades,
+      if (assignmentSubmission != null) 'assignmentSubmission': assignmentSubmission,
+      if (associatedWithDeveloper != null) 'associatedWithDeveloper': associatedWithDeveloper,
+      if (courseId != null) 'courseId': courseId,
+      if (courseWorkId != null) 'courseWorkId': courseWorkId,
+      if (courseWorkType != null) 'courseWorkType': courseWorkType,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (draftGrade != null) 'draftGrade': draftGrade,
+      if (draftRubricGrades != null) 'draftRubricGrades': draftRubricGrades,
+      if (id != null) 'id': id,
+      if (late != null) 'late': late,
+      if (multipleChoiceSubmission != null) 'multipleChoiceSubmission': multipleChoiceSubmission,
+      if (shortAnswerSubmission != null) 'shortAnswerSubmission': shortAnswerSubmission,
+      if (state != null) 'state': state,
+      if (submissionHistory != null) 'submissionHistory': submissionHistory,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -10842,7 +10838,7 @@ class SubmissionHistory {
   core.Map<core.String, core.dynamic> toJson() {
     final gradeHistory = this.gradeHistory;
     final stateHistory = this.stateHistory;
-    return {'gradeHistory': ?gradeHistory, 'stateHistory': ?stateHistory};
+    return {if (gradeHistory != null) 'gradeHistory': gradeHistory, if (stateHistory != null) 'stateHistory': stateHistory};
   }
 }
 
@@ -10882,7 +10878,7 @@ class Teacher {
     final courseId = this.courseId;
     final profile = this.profile;
     final userId = this.userId;
-    return {'courseId': ?courseId, 'profile': ?profile, 'userId': ?userId};
+    return {if (courseId != null) 'courseId': courseId, if (profile != null) 'profile': profile, if (userId != null) 'userId': userId};
   }
 }
 
@@ -10937,10 +10933,10 @@ class Topic {
     final topicId = this.topicId;
     final updateTime = this.updateTime;
     return {
-      'courseId': ?courseId,
-      'name': ?name,
-      'topicId': ?topicId,
-      'updateTime': ?updateTime,
+      if (courseId != null) 'courseId': courseId,
+      if (name != null) 'name': name,
+      if (topicId != null) 'topicId': topicId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -11021,12 +11017,12 @@ class UserProfile {
     final photoUrl = this.photoUrl;
     final verifiedTeacher = this.verifiedTeacher;
     return {
-      'emailAddress': ?emailAddress,
-      'id': ?id,
-      'name': ?name,
-      'permissions': ?permissions,
-      'photoUrl': ?photoUrl,
-      'verifiedTeacher': ?verifiedTeacher,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (permissions != null) 'permissions': permissions,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (verifiedTeacher != null) 'verifiedTeacher': verifiedTeacher,
     };
   }
 }
@@ -11067,10 +11063,10 @@ class YouTubeVideo {
     final thumbnailUrl = this.thumbnailUrl;
     final title = this.title;
     return {
-      'alternateLink': ?alternateLink,
-      'id': ?id,
-      'thumbnailUrl': ?thumbnailUrl,
-      'title': ?title,
+      if (alternateLink != null) 'alternateLink': alternateLink,
+      if (id != null) 'id': id,
+      if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
+      if (title != null) 'title': title,
     };
   }
 }

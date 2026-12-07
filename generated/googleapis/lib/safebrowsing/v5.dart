@@ -40,12 +40,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Enables client applications to check web resources (most commonly URLs)
@@ -126,16 +126,10 @@ class HashListResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'sizeConstraints.maxDatabaseEntries':
-          ?sizeConstraints_maxDatabaseEntries == null
-          ? null
-          : ['${sizeConstraints_maxDatabaseEntries}'],
-      'sizeConstraints.maxUpdateEntries':
-          ?sizeConstraints_maxUpdateEntries == null
-          ? null
-          : ['${sizeConstraints_maxUpdateEntries}'],
-      'version': ?version == null ? null : [version],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sizeConstraints_maxDatabaseEntries != null) 'sizeConstraints.maxDatabaseEntries': ['${sizeConstraints_maxDatabaseEntries}'],
+      if (sizeConstraints_maxUpdateEntries != null) 'sizeConstraints.maxUpdateEntries': ['${sizeConstraints_maxUpdateEntries}'],
+      if (version != null) 'version': [version],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v5/hashList/' + commons.escapeVariable('$name');
@@ -209,17 +203,11 @@ class HashListsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'sizeConstraints.maxDatabaseEntries':
-          ?sizeConstraints_maxDatabaseEntries == null
-          ? null
-          : ['${sizeConstraints_maxDatabaseEntries}'],
-      'sizeConstraints.maxUpdateEntries':
-          ?sizeConstraints_maxUpdateEntries == null
-          ? null
-          : ['${sizeConstraints_maxUpdateEntries}'],
-      'version': ?version,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if (sizeConstraints_maxDatabaseEntries != null) 'sizeConstraints.maxDatabaseEntries': ['${sizeConstraints_maxDatabaseEntries}'],
+      if (sizeConstraints_maxUpdateEntries != null) 'sizeConstraints.maxUpdateEntries': ['${sizeConstraints_maxUpdateEntries}'],
+      if (version != null) 'version': version,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v5/hashLists:batchGet';
@@ -268,9 +256,9 @@ class HashListsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v5/hashLists';
@@ -321,8 +309,8 @@ class HashesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'hashPrefixes': ?hashPrefixes,
-      'fields': ?$fields == null ? null : [$fields],
+      if (hashPrefixes != null) 'hashPrefixes': hashPrefixes,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v5/hashes:search';
@@ -370,8 +358,8 @@ class UrlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'urls': ?urls,
-      'fields': ?$fields == null ? null : [$fields],
+      if (urls != null) 'urls': urls,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v5/urls:search';
@@ -407,7 +395,7 @@ class GoogleSecuritySafebrowsingV5BatchGetHashListsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hashLists = this.hashLists;
-    return {'hashLists': ?hashLists};
+    return {if (hashLists != null) 'hashLists': hashLists};
   }
 }
 
@@ -450,7 +438,7 @@ class GoogleSecuritySafebrowsingV5FullHash {
   core.Map<core.String, core.dynamic> toJson() {
     final fullHash = this.fullHash;
     final fullHashDetails = this.fullHashDetails;
-    return {'fullHash': ?fullHash, 'fullHashDetails': ?fullHashDetails};
+    return {if (fullHash != null) 'fullHash': fullHash, if (fullHashDetails != null) 'fullHashDetails': fullHashDetails};
   }
 }
 
@@ -519,7 +507,7 @@ class GoogleSecuritySafebrowsingV5FullHashFullHashDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
     final threatType = this.threatType;
-    return {'attributes': ?attributes, 'threatType': ?threatType};
+    return {if (attributes != null) 'attributes': attributes, if (threatType != null) 'threatType': threatType};
   }
 }
 
@@ -674,17 +662,17 @@ class GoogleSecuritySafebrowsingV5HashList {
     final sha256Checksum = this.sha256Checksum;
     final version = this.version;
     return {
-      'additionsEightBytes': ?additionsEightBytes,
-      'additionsFourBytes': ?additionsFourBytes,
-      'additionsSixteenBytes': ?additionsSixteenBytes,
-      'additionsThirtyTwoBytes': ?additionsThirtyTwoBytes,
-      'compressedRemovals': ?compressedRemovals,
-      'metadata': ?metadata,
-      'minimumWaitDuration': ?minimumWaitDuration,
-      'name': ?name,
-      'partialUpdate': ?partialUpdate,
-      'sha256Checksum': ?sha256Checksum,
-      'version': ?version,
+      if (additionsEightBytes != null) 'additionsEightBytes': additionsEightBytes,
+      if (additionsFourBytes != null) 'additionsFourBytes': additionsFourBytes,
+      if (additionsSixteenBytes != null) 'additionsSixteenBytes': additionsSixteenBytes,
+      if (additionsThirtyTwoBytes != null) 'additionsThirtyTwoBytes': additionsThirtyTwoBytes,
+      if (compressedRemovals != null) 'compressedRemovals': compressedRemovals,
+      if (metadata != null) 'metadata': metadata,
+      if (minimumWaitDuration != null) 'minimumWaitDuration': minimumWaitDuration,
+      if (name != null) 'name': name,
+      if (partialUpdate != null) 'partialUpdate': partialUpdate,
+      if (sha256Checksum != null) 'sha256Checksum': sha256Checksum,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -750,10 +738,10 @@ class GoogleSecuritySafebrowsingV5HashListMetadata {
     final likelySafeTypes = this.likelySafeTypes;
     final threatTypes = this.threatTypes;
     return {
-      'description': ?description,
-      'hashLength': ?hashLength,
-      'likelySafeTypes': ?likelySafeTypes,
-      'threatTypes': ?threatTypes,
+      if (description != null) 'description': description,
+      if (hashLength != null) 'hashLength': hashLength,
+      if (likelySafeTypes != null) 'likelySafeTypes': likelySafeTypes,
+      if (threatTypes != null) 'threatTypes': threatTypes,
     };
   }
 }
@@ -790,7 +778,7 @@ class GoogleSecuritySafebrowsingV5ListHashListsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final hashLists = this.hashLists;
     final nextPageToken = this.nextPageToken;
-    return {'hashLists': ?hashLists, 'nextPageToken': ?nextPageToken};
+    return {if (hashLists != null) 'hashLists': hashLists, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -853,11 +841,11 @@ class GoogleSecuritySafebrowsingV5RiceDeltaEncoded128Bit {
     final firstValueLo = this.firstValueLo;
     final riceParameter = this.riceParameter;
     return {
-      'encodedData': ?encodedData,
-      'entriesCount': ?entriesCount,
-      'firstValueHi': ?firstValueHi,
-      'firstValueLo': ?firstValueLo,
-      'riceParameter': ?riceParameter,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (entriesCount != null) 'entriesCount': entriesCount,
+      if (firstValueHi != null) 'firstValueHi': firstValueHi,
+      if (firstValueLo != null) 'firstValueLo': firstValueLo,
+      if (riceParameter != null) 'riceParameter': riceParameter,
     };
   }
 }
@@ -938,13 +926,13 @@ class GoogleSecuritySafebrowsingV5RiceDeltaEncoded256Bit {
     final firstValueThirdPart = this.firstValueThirdPart;
     final riceParameter = this.riceParameter;
     return {
-      'encodedData': ?encodedData,
-      'entriesCount': ?entriesCount,
-      'firstValueFirstPart': ?firstValueFirstPart,
-      'firstValueFourthPart': ?firstValueFourthPart,
-      'firstValueSecondPart': ?firstValueSecondPart,
-      'firstValueThirdPart': ?firstValueThirdPart,
-      'riceParameter': ?riceParameter,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (entriesCount != null) 'entriesCount': entriesCount,
+      if (firstValueFirstPart != null) 'firstValueFirstPart': firstValueFirstPart,
+      if (firstValueFourthPart != null) 'firstValueFourthPart': firstValueFourthPart,
+      if (firstValueSecondPart != null) 'firstValueSecondPart': firstValueSecondPart,
+      if (firstValueThirdPart != null) 'firstValueThirdPart': firstValueThirdPart,
+      if (riceParameter != null) 'riceParameter': riceParameter,
     };
   }
 }
@@ -1015,10 +1003,10 @@ class GoogleSecuritySafebrowsingV5RiceDeltaEncoded32Bit {
     final firstValue = this.firstValue;
     final riceParameter = this.riceParameter;
     return {
-      'encodedData': ?encodedData,
-      'entriesCount': ?entriesCount,
-      'firstValue': ?firstValue,
-      'riceParameter': ?riceParameter,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (entriesCount != null) 'entriesCount': entriesCount,
+      if (firstValue != null) 'firstValue': firstValue,
+      if (riceParameter != null) 'riceParameter': riceParameter,
     };
   }
 }
@@ -1075,10 +1063,10 @@ class GoogleSecuritySafebrowsingV5RiceDeltaEncoded64Bit {
     final firstValue = this.firstValue;
     final riceParameter = this.riceParameter;
     return {
-      'encodedData': ?encodedData,
-      'entriesCount': ?entriesCount,
-      'firstValue': ?firstValue,
-      'riceParameter': ?riceParameter,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (entriesCount != null) 'entriesCount': entriesCount,
+      if (firstValue != null) 'firstValue': firstValue,
+      if (riceParameter != null) 'riceParameter': riceParameter,
     };
   }
 }
@@ -1134,7 +1122,7 @@ class GoogleSecuritySafebrowsingV5SearchHashesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cacheDuration = this.cacheDuration;
     final fullHashes = this.fullHashes;
-    return {'cacheDuration': ?cacheDuration, 'fullHashes': ?fullHashes};
+    return {if (cacheDuration != null) 'cacheDuration': cacheDuration, if (fullHashes != null) 'fullHashes': fullHashes};
   }
 }
 
@@ -1187,7 +1175,7 @@ class GoogleSecuritySafebrowsingV5SearchUrlsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cacheDuration = this.cacheDuration;
     final threats = this.threats;
-    return {'cacheDuration': ?cacheDuration, 'threats': ?threats};
+    return {if (cacheDuration != null) 'cacheDuration': cacheDuration, if (threats != null) 'threats': threats};
   }
 }
 
@@ -1214,6 +1202,6 @@ class GoogleSecuritySafebrowsingV5ThreatUrl {
   core.Map<core.String, core.dynamic> toJson() {
     final threatTypes = this.threatTypes;
     final url = this.url;
-    return {'threatTypes': ?threatTypes, 'url': ?url};
+    return {if (threatTypes != null) 'threatTypes': threatTypes, if (url != null) 'url': url};
   }
 }

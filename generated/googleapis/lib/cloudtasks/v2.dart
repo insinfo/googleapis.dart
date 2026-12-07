@@ -43,13 +43,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages the execution of large numbers of distributed requests.
@@ -116,7 +116,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -155,7 +155,7 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -220,11 +220,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/locations';
@@ -275,8 +275,8 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -322,7 +322,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -382,7 +382,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/queues';
@@ -432,7 +432,7 @@ class ProjectsLocationsQueuesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -466,7 +466,7 @@ class ProjectsLocationsQueuesResource {
   /// this method will complete with the same error.
   async.Future<Queue> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -514,7 +514,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -575,10 +575,10 @@ class ProjectsLocationsQueuesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/queues';
@@ -644,8 +644,8 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -691,7 +691,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':pause';
@@ -737,7 +737,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':purge';
@@ -786,7 +786,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':resume';
@@ -836,7 +836,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -885,7 +885,7 @@ class ProjectsLocationsQueuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -941,7 +941,7 @@ class ProjectsLocationsQueuesTasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/tasks:batchCreate';
@@ -988,7 +988,7 @@ class ProjectsLocationsQueuesTasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/tasks:batchDelete';
@@ -1043,7 +1043,7 @@ class ProjectsLocationsQueuesTasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1096,7 +1096,7 @@ class ProjectsLocationsQueuesTasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/tasks';
@@ -1134,7 +1134,7 @@ class ProjectsLocationsQueuesTasksResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1195,8 +1195,8 @@ class ProjectsLocationsQueuesTasksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'responseView': ?responseView == null ? null : [responseView],
-      'fields': ?$fields == null ? null : [$fields],
+      if (responseView != null) 'responseView': [responseView],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1271,10 +1271,10 @@ class ProjectsLocationsQueuesTasksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'responseView': ?responseView == null ? null : [responseView],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (responseView != null) 'responseView': [responseView],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/tasks';
@@ -1328,7 +1328,7 @@ class ProjectsLocationsQueuesTasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':run';
@@ -1486,11 +1486,11 @@ class AppEngineHttpRequest {
     final httpMethod = this.httpMethod;
     final relativeUri = this.relativeUri;
     return {
-      'appEngineRouting': ?appEngineRouting,
-      'body': ?body,
-      'headers': ?headers,
-      'httpMethod': ?httpMethod,
-      'relativeUri': ?relativeUri,
+      if (appEngineRouting != null) 'appEngineRouting': appEngineRouting,
+      if (body != null) 'body': body,
+      if (headers != null) 'headers': headers,
+      if (httpMethod != null) 'httpMethod': httpMethod,
+      if (relativeUri != null) 'relativeUri': relativeUri,
     };
   }
 }
@@ -1570,10 +1570,10 @@ class AppEngineRouting {
     final service = this.service;
     final version = this.version;
     return {
-      'host': ?host,
-      'instance': ?instance,
-      'service': ?service,
-      'version': ?version,
+      if (host != null) 'host': host,
+      if (instance != null) 'instance': instance,
+      if (service != null) 'service': service,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1634,10 +1634,10 @@ class Attempt {
     final responseTime = this.responseTime;
     final scheduleTime = this.scheduleTime;
     return {
-      'dispatchTime': ?dispatchTime,
-      'responseStatus': ?responseStatus,
-      'responseTime': ?responseTime,
-      'scheduleTime': ?scheduleTime,
+      if (dispatchTime != null) 'dispatchTime': dispatchTime,
+      if (responseStatus != null) 'responseStatus': responseStatus,
+      if (responseTime != null) 'responseTime': responseTime,
+      if (scheduleTime != null) 'scheduleTime': scheduleTime,
     };
   }
 }
@@ -1680,7 +1680,7 @@ class BatchCreateTasksRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
     final requests = this.requests;
-    return {'requestId': ?requestId, 'requests': ?requests};
+    return {if (requestId != null) 'requestId': requestId, if (requests != null) 'requests': requests};
   }
 }
 
@@ -1715,7 +1715,7 @@ class BatchDeleteTasksRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
     final requestId = this.requestId;
-    return {'names': ?names, 'requestId': ?requestId};
+    return {if (names != null) 'names': names, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -1818,7 +1818,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -1845,7 +1845,7 @@ class BufferTaskRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final body = this.body;
-    return {'body': ?body};
+    return {if (body != null) 'body': body};
   }
 }
 
@@ -1867,7 +1867,7 @@ class BufferTaskResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final task = this.task;
-    return {'task': ?task};
+    return {if (task != null) 'task': task};
   }
 }
 
@@ -1899,7 +1899,7 @@ class CmekConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final kmsKey = this.kmsKey;
     final name = this.name;
-    return {'kmsKey': ?kmsKey, 'name': ?name};
+    return {if (kmsKey != null) 'kmsKey': kmsKey, if (name != null) 'name': name};
   }
 }
 
@@ -1976,7 +1976,7 @@ class CreateTaskRequest {
     final parent = this.parent;
     final responseView = this.responseView;
     final task = this.task;
-    return {'parent': ?parent, 'responseView': ?responseView, 'task': ?task};
+    return {if (parent != null) 'parent': parent, if (responseView != null) 'responseView': responseView, if (task != null) 'task': task};
   }
 }
 
@@ -2027,7 +2027,7 @@ class GetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -2055,7 +2055,7 @@ class Header {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -2082,7 +2082,7 @@ class HeaderOverride {
 
   core.Map<core.String, core.dynamic> toJson() {
     final header = this.header;
-    return {'header': ?header};
+    return {if (header != null) 'header': header};
   }
 }
 
@@ -2240,12 +2240,12 @@ class HttpRequest {
     final oidcToken = this.oidcToken;
     final url = this.url;
     return {
-      'body': ?body,
-      'headers': ?headers,
-      'httpMethod': ?httpMethod,
-      'oauthToken': ?oauthToken,
-      'oidcToken': ?oidcToken,
-      'url': ?url,
+      if (body != null) 'body': body,
+      if (headers != null) 'headers': headers,
+      if (httpMethod != null) 'httpMethod': httpMethod,
+      if (oauthToken != null) 'oauthToken': oauthToken,
+      if (oidcToken != null) 'oidcToken': oidcToken,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2364,11 +2364,11 @@ class HttpTarget {
     final oidcToken = this.oidcToken;
     final uriOverride = this.uriOverride;
     return {
-      'headerOverrides': ?headerOverrides,
-      'httpMethod': ?httpMethod,
-      'oauthToken': ?oauthToken,
-      'oidcToken': ?oidcToken,
-      'uriOverride': ?uriOverride,
+      if (headerOverrides != null) 'headerOverrides': headerOverrides,
+      if (httpMethod != null) 'httpMethod': httpMethod,
+      if (oauthToken != null) 'oauthToken': oauthToken,
+      if (oidcToken != null) 'oidcToken': oidcToken,
+      if (uriOverride != null) 'uriOverride': uriOverride,
     };
   }
 }
@@ -2398,7 +2398,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2430,7 +2430,7 @@ class ListQueuesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final queues = this.queues;
-    return {'nextPageToken': ?nextPageToken, 'queues': ?queues};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (queues != null) 'queues': queues};
   }
 }
 
@@ -2461,7 +2461,7 @@ class ListTasksResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final tasks = this.tasks;
-    return {'nextPageToken': ?nextPageToken, 'tasks': ?tasks};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (tasks != null) 'tasks': tasks};
   }
 }
 
@@ -2499,7 +2499,7 @@ class OAuthToken {
   core.Map<core.String, core.dynamic> toJson() {
     final scope = this.scope;
     final serviceAccountEmail = this.serviceAccountEmail;
-    return {'scope': ?scope, 'serviceAccountEmail': ?serviceAccountEmail};
+    return {if (scope != null) 'scope': scope, if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail};
   }
 }
 
@@ -2533,7 +2533,7 @@ class OidcToken {
   core.Map<core.String, core.dynamic> toJson() {
     final audience = this.audience;
     final serviceAccountEmail = this.serviceAccountEmail;
-    return {'audience': ?audience, 'serviceAccountEmail': ?serviceAccountEmail};
+    return {if (audience != null) 'audience': audience, if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail};
   }
 }
 
@@ -2606,11 +2606,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -2631,7 +2631,7 @@ class PathOverride {
 
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
-    return {'path': ?path};
+    return {if (path != null) 'path': path};
   }
 }
 
@@ -2742,7 +2742,7 @@ class Policy {
     final bindings = this.bindings;
     final etag = this.etag;
     final version = this.version;
-    return {'bindings': ?bindings, 'etag': ?etag, 'version': ?version};
+    return {if (bindings != null) 'bindings': bindings, if (etag != null) 'etag': etag, if (version != null) 'version': version};
   }
 }
 
@@ -2765,7 +2765,7 @@ class QueryOverride {
 
   core.Map<core.String, core.dynamic> toJson() {
     final queryParams = this.queryParams;
-    return {'queryParams': ?queryParams};
+    return {if (queryParams != null) 'queryParams': queryParams};
   }
 }
 
@@ -2927,14 +2927,14 @@ class Queue {
     final stackdriverLoggingConfig = this.stackdriverLoggingConfig;
     final state = this.state;
     return {
-      'appEngineRoutingOverride': ?appEngineRoutingOverride,
-      'httpTarget': ?httpTarget,
-      'name': ?name,
-      'purgeTime': ?purgeTime,
-      'rateLimits': ?rateLimits,
-      'retryConfig': ?retryConfig,
-      'stackdriverLoggingConfig': ?stackdriverLoggingConfig,
-      'state': ?state,
+      if (appEngineRoutingOverride != null) 'appEngineRoutingOverride': appEngineRoutingOverride,
+      if (httpTarget != null) 'httpTarget': httpTarget,
+      if (name != null) 'name': name,
+      if (purgeTime != null) 'purgeTime': purgeTime,
+      if (rateLimits != null) 'rateLimits': rateLimits,
+      if (retryConfig != null) 'retryConfig': retryConfig,
+      if (stackdriverLoggingConfig != null) 'stackdriverLoggingConfig': stackdriverLoggingConfig,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -3011,9 +3011,9 @@ class RateLimits {
     final maxConcurrentDispatches = this.maxConcurrentDispatches;
     final maxDispatchesPerSecond = this.maxDispatchesPerSecond;
     return {
-      'maxBurstSize': ?maxBurstSize,
-      'maxConcurrentDispatches': ?maxConcurrentDispatches,
-      'maxDispatchesPerSecond': ?maxDispatchesPerSecond,
+      if (maxBurstSize != null) 'maxBurstSize': maxBurstSize,
+      if (maxConcurrentDispatches != null) 'maxConcurrentDispatches': maxConcurrentDispatches,
+      if (maxDispatchesPerSecond != null) 'maxDispatchesPerSecond': maxDispatchesPerSecond,
     };
   }
 }
@@ -3125,11 +3125,11 @@ class RetryConfig {
     final maxRetryDuration = this.maxRetryDuration;
     final minBackoff = this.minBackoff;
     return {
-      'maxAttempts': ?maxAttempts,
-      'maxBackoff': ?maxBackoff,
-      'maxDoublings': ?maxDoublings,
-      'maxRetryDuration': ?maxRetryDuration,
-      'minBackoff': ?minBackoff,
+      if (maxAttempts != null) 'maxAttempts': maxAttempts,
+      if (maxBackoff != null) 'maxBackoff': maxBackoff,
+      if (maxDoublings != null) 'maxDoublings': maxDoublings,
+      if (maxRetryDuration != null) 'maxRetryDuration': maxRetryDuration,
+      if (minBackoff != null) 'minBackoff': minBackoff,
     };
   }
 }
@@ -3163,7 +3163,7 @@ class RunTaskRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final responseView = this.responseView;
-    return {'responseView': ?responseView};
+    return {if (responseView != null) 'responseView': responseView};
   }
 }
 
@@ -3189,7 +3189,7 @@ class SetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 
@@ -3210,7 +3210,7 @@ class StackdriverLoggingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final samplingRatio = this.samplingRatio;
-    return {'samplingRatio': ?samplingRatio};
+    return {if (samplingRatio != null) 'samplingRatio': samplingRatio};
   }
 }
 
@@ -3408,18 +3408,18 @@ class Task {
     final scheduleTime = this.scheduleTime;
     final view = this.view;
     return {
-      'appEngineHttpRequest': ?appEngineHttpRequest,
-      'createTime': ?createTime,
-      'dispatchCount': ?dispatchCount,
-      'dispatchDeadline': ?dispatchDeadline,
-      'firstAttempt': ?firstAttempt,
-      'httpRequest': ?httpRequest,
-      'lastAttempt': ?lastAttempt,
-      'name': ?name,
-      'responseCount': ?responseCount,
-      'retryConfig': ?retryConfig,
-      'scheduleTime': ?scheduleTime,
-      'view': ?view,
+      if (appEngineHttpRequest != null) 'appEngineHttpRequest': appEngineHttpRequest,
+      if (createTime != null) 'createTime': createTime,
+      if (dispatchCount != null) 'dispatchCount': dispatchCount,
+      if (dispatchDeadline != null) 'dispatchDeadline': dispatchDeadline,
+      if (firstAttempt != null) 'firstAttempt': firstAttempt,
+      if (httpRequest != null) 'httpRequest': httpRequest,
+      if (lastAttempt != null) 'lastAttempt': lastAttempt,
+      if (name != null) 'name': name,
+      if (responseCount != null) 'responseCount': responseCount,
+      if (retryConfig != null) 'retryConfig': retryConfig,
+      if (scheduleTime != null) 'scheduleTime': scheduleTime,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -3525,12 +3525,12 @@ class UriOverride {
     final scheme = this.scheme;
     final uriOverrideEnforceMode = this.uriOverrideEnforceMode;
     return {
-      'host': ?host,
-      'pathOverride': ?pathOverride,
-      'port': ?port,
-      'queryOverride': ?queryOverride,
-      'scheme': ?scheme,
-      'uriOverrideEnforceMode': ?uriOverrideEnforceMode,
+      if (host != null) 'host': host,
+      if (pathOverride != null) 'pathOverride': pathOverride,
+      if (port != null) 'port': port,
+      if (queryOverride != null) 'queryOverride': queryOverride,
+      if (scheme != null) 'scheme': scheme,
+      if (uriOverrideEnforceMode != null) 'uriOverrideEnforceMode': uriOverrideEnforceMode,
     };
   }
 }

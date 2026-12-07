@@ -34,12 +34,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Tasks API lets you manage your tasks and task lists.
@@ -97,7 +97,7 @@ class TasklistsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -133,7 +133,7 @@ class TasklistsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -172,7 +172,7 @@ class TasklistsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'tasks/v1/users/@me/lists';
@@ -213,9 +213,9 @@ class TasklistsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'tasks/v1/users/@me/lists';
@@ -255,7 +255,7 @@ class TasklistsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -295,7 +295,7 @@ class TasklistsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -335,7 +335,7 @@ class TasksResource {
   /// this method will complete with the same error.
   async.Future<void> clear(core.String tasklist, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -375,7 +375,7 @@ class TasksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -416,7 +416,7 @@ class TasksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -474,9 +474,9 @@ class TasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'previous': ?previous == null ? null : [previous],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if (previous != null) 'previous': [previous],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -564,18 +564,18 @@ class TasksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'completedMax': ?completedMax == null ? null : [completedMax],
-      'completedMin': ?completedMin == null ? null : [completedMin],
-      'dueMax': ?dueMax == null ? null : [dueMax],
-      'dueMin': ?dueMin == null ? null : [dueMin],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showAssigned': ?showAssigned == null ? null : ['${showAssigned}'],
-      'showCompleted': ?showCompleted == null ? null : ['${showCompleted}'],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'showHidden': ?showHidden == null ? null : ['${showHidden}'],
-      'updatedMin': ?updatedMin == null ? null : [updatedMin],
-      'fields': ?$fields == null ? null : [$fields],
+      if (completedMax != null) 'completedMax': [completedMax],
+      if (completedMin != null) 'completedMin': [completedMin],
+      if (dueMax != null) 'dueMax': [dueMax],
+      if (dueMin != null) 'dueMin': [dueMin],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showAssigned != null) 'showAssigned': ['${showAssigned}'],
+      if (showCompleted != null) 'showCompleted': ['${showCompleted}'],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (showHidden != null) 'showHidden': ['${showHidden}'],
+      if (updatedMin != null) 'updatedMin': [updatedMin],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -639,12 +639,10 @@ class TasksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'destinationTasklist': ?destinationTasklist == null
-          ? null
-          : [destinationTasklist],
-      'parent': ?parent == null ? null : [parent],
-      'previous': ?previous == null ? null : [previous],
-      'fields': ?$fields == null ? null : [$fields],
+      if (destinationTasklist != null) 'destinationTasklist': [destinationTasklist],
+      if (parent != null) 'parent': [parent],
+      if (previous != null) 'previous': [previous],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -692,7 +690,7 @@ class TasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -738,7 +736,7 @@ class TasksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -821,10 +819,10 @@ class AssignmentInfo {
     final spaceInfo = this.spaceInfo;
     final surfaceType = this.surfaceType;
     return {
-      'driveResourceInfo': ?driveResourceInfo,
-      'linkToTask': ?linkToTask,
-      'spaceInfo': ?spaceInfo,
-      'surfaceType': ?surfaceType,
+      if (driveResourceInfo != null) 'driveResourceInfo': driveResourceInfo,
+      if (linkToTask != null) 'linkToTask': linkToTask,
+      if (spaceInfo != null) 'spaceInfo': spaceInfo,
+      if (surfaceType != null) 'surfaceType': surfaceType,
     };
   }
 }
@@ -856,7 +854,7 @@ class DriveResourceInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final driveFileId = this.driveFileId;
     final resourceKey = this.resourceKey;
-    return {'driveFileId': ?driveFileId, 'resourceKey': ?resourceKey};
+    return {if (driveFileId != null) 'driveFileId': driveFileId, if (resourceKey != null) 'resourceKey': resourceKey};
   }
 }
 
@@ -876,7 +874,7 @@ class SpaceInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final space = this.space;
-    return {'space': ?space};
+    return {if (space != null) 'space': space};
   }
 }
 
@@ -903,7 +901,7 @@ class TaskLinks {
     final description = this.description;
     final link = this.link;
     final type = this.type;
-    return {'description': ?description, 'link': ?link, 'type': ?type};
+    return {if (description != null) 'description': description, if (link != null) 'link': link, if (type != null) 'type': type};
   }
 }
 
@@ -1091,23 +1089,23 @@ class Task {
     final updated = this.updated;
     final webViewLink = this.webViewLink;
     return {
-      'assignmentInfo': ?assignmentInfo,
-      'completed': ?completed,
-      'deleted': ?deleted,
-      'due': ?due,
-      'etag': ?etag,
-      'hidden': ?hidden,
-      'id': ?id,
-      'kind': ?kind,
-      'links': ?links,
-      'notes': ?notes,
-      'parent': ?parent,
-      'position': ?position,
-      'selfLink': ?selfLink,
-      'status': ?status,
-      'title': ?title,
-      'updated': ?updated,
-      'webViewLink': ?webViewLink,
+      if (assignmentInfo != null) 'assignmentInfo': assignmentInfo,
+      if (completed != null) 'completed': completed,
+      if (deleted != null) 'deleted': deleted,
+      if (due != null) 'due': due,
+      if (etag != null) 'etag': etag,
+      if (hidden != null) 'hidden': hidden,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (links != null) 'links': links,
+      if (notes != null) 'notes': notes,
+      if (parent != null) 'parent': parent,
+      if (position != null) 'position': position,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (status != null) 'status': status,
+      if (title != null) 'title': title,
+      if (updated != null) 'updated': updated,
+      if (webViewLink != null) 'webViewLink': webViewLink,
     };
   }
 }
@@ -1173,12 +1171,12 @@ class TaskList {
     final title = this.title;
     final updated = this.updated;
     return {
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'selfLink': ?selfLink,
-      'title': ?title,
-      'updated': ?updated,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (title != null) 'title': title,
+      if (updated != null) 'updated': updated,
     };
   }
 }
@@ -1220,10 +1218,10 @@ class TaskLists {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1264,10 +1262,10 @@ class Tasks {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }

@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Data Portability API lets you build applications that request
@@ -403,7 +403,7 @@ class AccessTypeResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accessType:check';
@@ -454,7 +454,7 @@ class ArchiveJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -495,7 +495,7 @@ class ArchiveJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -538,7 +538,7 @@ class ArchiveJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':retry';
@@ -587,7 +587,7 @@ class AuthorizationResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/authorization:reset';
@@ -629,7 +629,7 @@ class PortabilityArchiveResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/portabilityArchive:initiate';
@@ -683,8 +683,8 @@ class CheckAccessTypeResponse {
     final oneTimeResources = this.oneTimeResources;
     final timeBasedResources = this.timeBasedResources;
     return {
-      'oneTimeResources': ?oneTimeResources,
-      'timeBasedResources': ?timeBasedResources,
+      if (oneTimeResources != null) 'oneTimeResources': oneTimeResources,
+      if (timeBasedResources != null) 'timeBasedResources': timeBasedResources,
     };
   }
 }
@@ -743,9 +743,9 @@ class InitiatePortabilityArchiveRequest {
     final resources = this.resources;
     final startTime = this.startTime;
     return {
-      'endTime': ?endTime,
-      'resources': ?resources,
-      'startTime': ?startTime,
+      if (endTime != null) 'endTime': endTime,
+      if (resources != null) 'resources': resources,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -776,7 +776,7 @@ class InitiatePortabilityArchiveResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accessType = this.accessType;
     final archiveJobId = this.archiveJobId;
-    return {'accessType': ?accessType, 'archiveJobId': ?archiveJobId};
+    return {if (accessType != null) 'accessType': accessType, if (archiveJobId != null) 'archiveJobId': archiveJobId};
   }
 }
 
@@ -842,11 +842,11 @@ class PortabilityArchiveState {
     final state = this.state;
     final urls = this.urls;
     return {
-      'exportTime': ?exportTime,
-      'name': ?name,
-      'startTime': ?startTime,
-      'state': ?state,
-      'urls': ?urls,
+      if (exportTime != null) 'exportTime': exportTime,
+      if (name != null) 'name': name,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
+      if (urls != null) 'urls': urls,
     };
   }
 }
@@ -871,6 +871,6 @@ class RetryPortabilityArchiveResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final archiveJobId = this.archiveJobId;
-    return {'archiveJobId': ?archiveJobId};
+    return {if (archiveJobId != null) 'archiveJobId': archiveJobId};
   }
 }

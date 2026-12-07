@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Service Directory is a platform for discovering, publishing, and connecting
@@ -107,7 +107,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -170,11 +170,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -234,8 +234,8 @@ class ProjectsLocationsNamespacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'namespaceId': ?namespaceId == null ? null : [namespaceId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (namespaceId != null) 'namespaceId': [namespaceId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/namespaces';
@@ -271,7 +271,7 @@ class ProjectsLocationsNamespacesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -304,7 +304,7 @@ class ProjectsLocationsNamespacesResource {
   /// this method will complete with the same error.
   async.Future<Namespace> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -347,7 +347,7 @@ class ProjectsLocationsNamespacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -417,11 +417,11 @@ class ProjectsLocationsNamespacesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/namespaces';
@@ -467,8 +467,8 @@ class ProjectsLocationsNamespacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -512,7 +512,7 @@ class ProjectsLocationsNamespacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -556,7 +556,7 @@ class ProjectsLocationsNamespacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -619,8 +619,8 @@ class ProjectsLocationsNamespacesServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'serviceId': ?serviceId == null ? null : [serviceId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (serviceId != null) 'serviceId': [serviceId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/services';
@@ -656,7 +656,7 @@ class ProjectsLocationsNamespacesServicesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -689,7 +689,7 @@ class ProjectsLocationsNamespacesServicesResource {
   /// this method will complete with the same error.
   async.Future<Service> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -732,7 +732,7 @@ class ProjectsLocationsNamespacesServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -804,11 +804,11 @@ class ProjectsLocationsNamespacesServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/services';
@@ -854,8 +854,8 @@ class ProjectsLocationsNamespacesServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -898,7 +898,7 @@ class ProjectsLocationsNamespacesServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':resolve';
@@ -944,7 +944,7 @@ class ProjectsLocationsNamespacesServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -988,7 +988,7 @@ class ProjectsLocationsNamespacesServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1049,8 +1049,8 @@ class ProjectsLocationsNamespacesServicesEndpointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endpointId': ?endpointId == null ? null : [endpointId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endpointId != null) 'endpointId': [endpointId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/endpoints';
@@ -1084,7 +1084,7 @@ class ProjectsLocationsNamespacesServicesEndpointsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1117,7 +1117,7 @@ class ProjectsLocationsNamespacesServicesEndpointsResource {
   /// this method will complete with the same error.
   async.Future<Endpoint> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1190,11 +1190,11 @@ class ProjectsLocationsNamespacesServicesEndpointsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/endpoints';
@@ -1241,8 +1241,8 @@ class ProjectsLocationsNamespacesServicesEndpointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1356,7 +1356,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -1456,12 +1456,12 @@ class Endpoint {
     final port = this.port;
     final uid = this.uid;
     return {
-      'address': ?address,
-      'annotations': ?annotations,
-      'name': ?name,
-      'network': ?network,
-      'port': ?port,
-      'uid': ?uid,
+      if (address != null) 'address': address,
+      if (annotations != null) 'annotations': annotations,
+      if (name != null) 'name': name,
+      if (network != null) 'network': network,
+      if (port != null) 'port': port,
+      if (uid != null) 'uid': uid,
     };
   }
 }
@@ -1505,7 +1505,7 @@ class GetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -1538,7 +1538,7 @@ class ListEndpointsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final endpoints = this.endpoints;
     final nextPageToken = this.nextPageToken;
-    return {'endpoints': ?endpoints, 'nextPageToken': ?nextPageToken};
+    return {if (endpoints != null) 'endpoints': endpoints, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1567,7 +1567,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1597,7 +1597,7 @@ class ListNamespacesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final namespaces = this.namespaces;
     final nextPageToken = this.nextPageToken;
-    return {'namespaces': ?namespaces, 'nextPageToken': ?nextPageToken};
+    return {if (namespaces != null) 'namespaces': namespaces, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1627,7 +1627,7 @@ class ListServicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final services = this.services;
-    return {'nextPageToken': ?nextPageToken, 'services': ?services};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (services != null) 'services': services};
   }
 }
 
@@ -1673,7 +1673,7 @@ class Namespace {
     final labels = this.labels;
     final name = this.name;
     final uid = this.uid;
-    return {'labels': ?labels, 'name': ?name, 'uid': ?uid};
+    return {if (labels != null) 'labels': labels, if (name != null) 'name': name, if (uid != null) 'uid': uid};
   }
 }
 
@@ -1781,7 +1781,7 @@ class Policy {
     final bindings = this.bindings;
     final etag = this.etag;
     final version = this.version;
-    return {'bindings': ?bindings, 'etag': ?etag, 'version': ?version};
+    return {if (bindings != null) 'bindings': bindings, if (etag != null) 'etag': etag, if (version != null) 'version': version};
   }
 }
 
@@ -1836,7 +1836,7 @@ class ResolveServiceRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final endpointFilter = this.endpointFilter;
     final maxEndpoints = this.maxEndpoints;
-    return {'endpointFilter': ?endpointFilter, 'maxEndpoints': ?maxEndpoints};
+    return {if (endpointFilter != null) 'endpointFilter': endpointFilter, if (maxEndpoints != null) 'maxEndpoints': maxEndpoints};
   }
 }
 
@@ -1857,7 +1857,7 @@ class ResolveServiceResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final service = this.service;
-    return {'service': ?service};
+    return {if (service != null) 'service': service};
   }
 }
 
@@ -1929,10 +1929,10 @@ class Service {
     final name = this.name;
     final uid = this.uid;
     return {
-      'annotations': ?annotations,
-      'endpoints': ?endpoints,
-      'name': ?name,
-      'uid': ?uid,
+      if (annotations != null) 'annotations': annotations,
+      if (endpoints != null) 'endpoints': endpoints,
+      if (name != null) 'name': name,
+      if (uid != null) 'uid': uid,
     };
   }
 }
@@ -1959,7 +1959,7 @@ class SetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 

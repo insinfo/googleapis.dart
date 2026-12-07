@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The My Business Verifications API provides an interface for taking
@@ -102,7 +102,7 @@ class LocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -141,7 +141,7 @@ class LocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/VoiceOfMerchantState';
@@ -182,7 +182,7 @@ class LocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':verify';
@@ -234,7 +234,7 @@ class LocationsVerificationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':complete';
@@ -280,9 +280,9 @@ class LocationsVerificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/verifications';
@@ -325,7 +325,7 @@ class VerificationTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/verificationTokens:generate';
@@ -377,9 +377,9 @@ class AddressVerificationData {
     final business = this.business;
     final expectedDeliveryDaysRegion = this.expectedDeliveryDaysRegion;
     return {
-      'address': ?address,
-      'business': ?business,
-      'expectedDeliveryDaysRegion': ?expectedDeliveryDaysRegion,
+      if (address != null) 'address': address,
+      if (business != null) 'business': business,
+      if (expectedDeliveryDaysRegion != null) 'expectedDeliveryDaysRegion': expectedDeliveryDaysRegion,
     };
   }
 }
@@ -398,7 +398,7 @@ class CompleteVerificationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pin = this.pin;
-    return {'pin': ?pin};
+    return {if (pin != null) 'pin': pin};
   }
 }
 
@@ -420,7 +420,7 @@ class CompleteVerificationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final verification = this.verification;
-    return {'verification': ?verification};
+    return {if (verification != null) 'verification': verification};
   }
 }
 
@@ -446,7 +446,7 @@ class ComplyWithGuidelines {
 
   core.Map<core.String, core.dynamic> toJson() {
     final recommendationReason = this.recommendationReason;
-    return {'recommendationReason': ?recommendationReason};
+    return {if (recommendationReason != null) 'recommendationReason': recommendationReason};
   }
 }
 
@@ -479,9 +479,9 @@ class EmailVerificationData {
     final isUserNameEditable = this.isUserNameEditable;
     final user = this.user;
     return {
-      'domain': ?domain,
-      'isUserNameEditable': ?isUserNameEditable,
-      'user': ?user,
+      if (domain != null) 'domain': domain,
+      if (isUserNameEditable != null) 'isUserNameEditable': isUserNameEditable,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -521,7 +521,7 @@ class FetchVerificationOptionsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final context = this.context;
     final languageCode = this.languageCode;
-    return {'context': ?context, 'languageCode': ?languageCode};
+    return {if (context != null) 'context': context, if (languageCode != null) 'languageCode': languageCode};
   }
 }
 
@@ -545,7 +545,7 @@ class FetchVerificationOptionsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -569,7 +569,7 @@ class GenerateInstantVerificationTokenRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final locationId = this.locationId;
-    return {'locationId': ?locationId};
+    return {if (locationId != null) 'locationId': locationId};
   }
 }
 
@@ -603,8 +603,8 @@ class GenerateInstantVerificationTokenResponse {
     final instantVerificationToken = this.instantVerificationToken;
     final result = this.result;
     return {
-      'instantVerificationToken': ?instantVerificationToken,
-      'result': ?result,
+      if (instantVerificationToken != null) 'instantVerificationToken': instantVerificationToken,
+      if (result != null) 'result': result,
     };
   }
 }
@@ -639,7 +639,7 @@ class ListVerificationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final verifications = this.verifications;
-    return {'nextPageToken': ?nextPageToken, 'verifications': ?verifications};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (verifications != null) 'verifications': verifications};
   }
 }
 
@@ -682,7 +682,7 @@ class ServiceBusinessContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final address = this.address;
-    return {'address': ?address};
+    return {if (address != null) 'address': address};
   }
 }
 
@@ -748,11 +748,11 @@ class Verification {
     final name = this.name;
     final state = this.state;
     return {
-      'announcement': ?announcement,
-      'createTime': ?createTime,
-      'method': ?method,
-      'name': ?name,
-      'state': ?state,
+      if (announcement != null) 'announcement': announcement,
+      if (createTime != null) 'createTime': createTime,
+      if (method != null) 'method': method,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -824,11 +824,11 @@ class VerificationOption {
     final phoneNumber = this.phoneNumber;
     final verificationMethod = this.verificationMethod;
     return {
-      'addressData': ?addressData,
-      'announcement': ?announcement,
-      'emailData': ?emailData,
-      'phoneNumber': ?phoneNumber,
-      'verificationMethod': ?verificationMethod,
+      if (addressData != null) 'addressData': addressData,
+      if (announcement != null) 'announcement': announcement,
+      if (emailData != null) 'emailData': emailData,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (verificationMethod != null) 'verificationMethod': verificationMethod,
     };
   }
 }
@@ -846,7 +846,7 @@ class VerificationToken {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tokenString = this.tokenString;
-    return {'tokenString': ?tokenString};
+    return {if (tokenString != null) 'tokenString': tokenString};
   }
 }
 
@@ -868,7 +868,7 @@ class Verify {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hasPendingVerification = this.hasPendingVerification;
-    return {'hasPendingVerification': ?hasPendingVerification};
+    return {if (hasPendingVerification != null) 'hasPendingVerification': hasPendingVerification};
   }
 }
 
@@ -991,14 +991,14 @@ class VerifyLocationRequest {
     final token = this.token;
     final trustedPartnerToken = this.trustedPartnerToken;
     return {
-      'context': ?context,
-      'emailAddress': ?emailAddress,
-      'languageCode': ?languageCode,
-      'mailerContact': ?mailerContact,
-      'method': ?method,
-      'phoneNumber': ?phoneNumber,
-      'token': ?token,
-      'trustedPartnerToken': ?trustedPartnerToken,
+      if (context != null) 'context': context,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (mailerContact != null) 'mailerContact': mailerContact,
+      if (method != null) 'method': method,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (token != null) 'token': token,
+      if (trustedPartnerToken != null) 'trustedPartnerToken': trustedPartnerToken,
     };
   }
 }
@@ -1021,7 +1021,7 @@ class VerifyLocationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final verification = this.verification;
-    return {'verification': ?verification};
+    return {if (verification != null) 'verification': verification};
   }
 }
 
@@ -1111,12 +1111,12 @@ class VoiceOfMerchantState {
     final verify = this.verify;
     final waitForVoiceOfMerchant = this.waitForVoiceOfMerchant;
     return {
-      'complyWithGuidelines': ?complyWithGuidelines,
-      'hasBusinessAuthority': ?hasBusinessAuthority,
-      'hasVoiceOfMerchant': ?hasVoiceOfMerchant,
-      'resolveOwnershipConflict': ?resolveOwnershipConflict,
-      'verify': ?verify,
-      'waitForVoiceOfMerchant': ?waitForVoiceOfMerchant,
+      if (complyWithGuidelines != null) 'complyWithGuidelines': complyWithGuidelines,
+      if (hasBusinessAuthority != null) 'hasBusinessAuthority': hasBusinessAuthority,
+      if (hasVoiceOfMerchant != null) 'hasVoiceOfMerchant': hasVoiceOfMerchant,
+      if (resolveOwnershipConflict != null) 'resolveOwnershipConflict': resolveOwnershipConflict,
+      if (verify != null) 'verify': verify,
+      if (waitForVoiceOfMerchant != null) 'waitForVoiceOfMerchant': waitForVoiceOfMerchant,
     };
   }
 }

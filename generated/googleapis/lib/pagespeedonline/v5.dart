@@ -36,12 +36,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The PageSpeed Insights API lets you analyze the performance of your website
@@ -125,13 +125,13 @@ class PagespeedapiResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'url': [url],
-      'captchaToken': ?captchaToken == null ? null : [captchaToken],
-      'category': ?category,
-      'locale': ?locale == null ? null : [locale],
-      'strategy': ?strategy == null ? null : [strategy],
-      'utm_campaign': ?utmCampaign == null ? null : [utmCampaign],
-      'utm_source': ?utmSource == null ? null : [utmSource],
-      'fields': ?$fields == null ? null : [$fields],
+      if (captchaToken != null) 'captchaToken': [captchaToken],
+      if (category != null) 'category': category,
+      if (locale != null) 'locale': [locale],
+      if (strategy != null) 'strategy': [strategy],
+      if (utmCampaign != null) 'utm_campaign': [utmCampaign],
+      if (utmSource != null) 'utm_source': [utmSource],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'pagespeedonline/v5/runPagespeed';
@@ -191,11 +191,11 @@ class AuditRefs {
     final relevantAudits = this.relevantAudits;
     final weight = this.weight;
     return {
-      'acronym': ?acronym,
-      'group': ?group,
-      'id': ?id,
-      'relevantAudits': ?relevantAudits,
-      'weight': ?weight,
+      if (acronym != null) 'acronym': acronym,
+      if (group != null) 'group': group,
+      if (id != null) 'id': id,
+      if (relevantAudits != null) 'relevantAudits': relevantAudits,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -227,7 +227,7 @@ class Bucket {
     final max = this.max;
     final min = this.min;
     final proportion = this.proportion;
-    return {'max': ?max, 'min': ?min, 'proportion': ?proportion};
+    return {if (max != null) 'max': max, if (min != null) 'min': min, if (proportion != null) 'proportion': proportion};
   }
 }
 
@@ -310,12 +310,12 @@ class Categories {
     final pwa = this.pwa;
     final seo = this.seo;
     return {
-      'accessibility': ?accessibility,
-      'agentic-browsing': ?agenticBrowsing,
-      'best-practices': ?bestPractices,
-      'performance': ?performance,
-      'pwa': ?pwa,
-      'seo': ?seo,
+      if (accessibility != null) 'accessibility': accessibility,
+      if (agenticBrowsing != null) 'agentic-browsing': agenticBrowsing,
+      if (bestPractices != null) 'best-practices': bestPractices,
+      if (performance != null) 'performance': performance,
+      if (pwa != null) 'pwa': pwa,
+      if (seo != null) 'seo': seo,
     };
   }
 }
@@ -339,7 +339,7 @@ class CategoryGroupV5 {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final title = this.title;
-    return {'description': ?description, 'title': ?title};
+    return {if (description != null) 'description': description, if (title != null) 'title': title};
   }
 }
 
@@ -394,11 +394,11 @@ class ConfigSettings {
     final locale = this.locale;
     final onlyCategories = this.onlyCategories;
     return {
-      'channel': ?channel,
-      'emulatedFormFactor': ?emulatedFormFactor,
-      'formFactor': ?formFactor,
-      'locale': ?locale,
-      'onlyCategories': ?onlyCategories,
+      if (channel != null) 'channel': channel,
+      if (emulatedFormFactor != null) 'emulatedFormFactor': emulatedFormFactor,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (locale != null) 'locale': locale,
+      if (onlyCategories != null) 'onlyCategories': onlyCategories,
     };
   }
 }
@@ -441,10 +441,10 @@ class Environment {
     final hostUserAgent = this.hostUserAgent;
     final networkUserAgent = this.networkUserAgent;
     return {
-      'benchmarkIndex': ?benchmarkIndex,
-      'credits': ?credits,
-      'hostUserAgent': ?hostUserAgent,
-      'networkUserAgent': ?networkUserAgent,
+      if (benchmarkIndex != null) 'benchmarkIndex': benchmarkIndex,
+      if (credits != null) 'credits': credits,
+      if (hostUserAgent != null) 'hostUserAgent': hostUserAgent,
+      if (networkUserAgent != null) 'networkUserAgent': networkUserAgent,
     };
   }
 }
@@ -469,7 +469,7 @@ class I18n {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rendererFormattedStrings = this.rendererFormattedStrings;
-    return {'rendererFormattedStrings': ?rendererFormattedStrings};
+    return {if (rendererFormattedStrings != null) 'rendererFormattedStrings': rendererFormattedStrings};
   }
 }
 
@@ -534,12 +534,12 @@ class LhrEntity {
     final name = this.name;
     final origins = this.origins;
     return {
-      'category': ?category,
-      'homepage': ?homepage,
-      'isFirstParty': ?isFirstParty,
-      'isUnrecognized': ?isUnrecognized,
-      'name': ?name,
-      'origins': ?origins,
+      if (category != null) 'category': category,
+      if (homepage != null) 'homepage': homepage,
+      if (isFirstParty != null) 'isFirstParty': isFirstParty,
+      if (isUnrecognized != null) 'isUnrecognized': isUnrecognized,
+      if (name != null) 'name': name,
+      if (origins != null) 'origins': origins,
     };
   }
 }
@@ -653,19 +653,19 @@ class LighthouseAuditResultV5 {
     final title = this.title;
     final warnings = this.warnings;
     return {
-      'description': ?description,
-      'details': ?details,
-      'displayValue': ?displayValue,
-      'errorMessage': ?errorMessage,
-      'explanation': ?explanation,
-      'id': ?id,
-      'metricSavings': ?metricSavings,
-      'numericUnit': ?numericUnit,
-      'numericValue': ?numericValue,
-      'score': ?score,
-      'scoreDisplayMode': ?scoreDisplayMode,
-      'title': ?title,
-      'warnings': ?warnings,
+      if (description != null) 'description': description,
+      if (details != null) 'details': details,
+      if (displayValue != null) 'displayValue': displayValue,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (explanation != null) 'explanation': explanation,
+      if (id != null) 'id': id,
+      if (metricSavings != null) 'metricSavings': metricSavings,
+      if (numericUnit != null) 'numericUnit': numericUnit,
+      if (numericValue != null) 'numericValue': numericValue,
+      if (score != null) 'score': score,
+      if (scoreDisplayMode != null) 'scoreDisplayMode': scoreDisplayMode,
+      if (title != null) 'title': title,
+      if (warnings != null) 'warnings': warnings,
     };
   }
 }
@@ -741,13 +741,13 @@ class LighthouseCategoryV5 {
     final score = this.score;
     final title = this.title;
     return {
-      'auditRefs': ?auditRefs,
-      'categoryScoreDisplayMode': ?categoryScoreDisplayMode,
-      'description': ?description,
-      'id': ?id,
-      'manualDescription': ?manualDescription,
-      'score': ?score,
-      'title': ?title,
+      if (auditRefs != null) 'auditRefs': auditRefs,
+      if (categoryScoreDisplayMode != null) 'categoryScoreDisplayMode': categoryScoreDisplayMode,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (manualDescription != null) 'manualDescription': manualDescription,
+      if (score != null) 'score': score,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -941,25 +941,25 @@ class LighthouseResultV5 {
     final timing = this.timing;
     final userAgent = this.userAgent;
     return {
-      'audits': ?audits,
-      'categories': ?categories,
-      'categoryGroups': ?categoryGroups,
-      'configSettings': ?configSettings,
-      'entities': ?entities,
-      'environment': ?environment,
-      'fetchTime': ?fetchTime,
-      'finalDisplayedUrl': ?finalDisplayedUrl,
-      'finalUrl': ?finalUrl,
-      'fullPageScreenshot': ?fullPageScreenshot,
-      'i18n': ?i18n,
-      'lighthouseVersion': ?lighthouseVersion,
-      'mainDocumentUrl': ?mainDocumentUrl,
-      'requestedUrl': ?requestedUrl,
-      'runWarnings': ?runWarnings,
-      'runtimeError': ?runtimeError,
-      'stackPacks': ?stackPacks,
-      'timing': ?timing,
-      'userAgent': ?userAgent,
+      if (audits != null) 'audits': audits,
+      if (categories != null) 'categories': categories,
+      if (categoryGroups != null) 'categoryGroups': categoryGroups,
+      if (configSettings != null) 'configSettings': configSettings,
+      if (entities != null) 'entities': entities,
+      if (environment != null) 'environment': environment,
+      if (fetchTime != null) 'fetchTime': fetchTime,
+      if (finalDisplayedUrl != null) 'finalDisplayedUrl': finalDisplayedUrl,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (fullPageScreenshot != null) 'fullPageScreenshot': fullPageScreenshot,
+      if (i18n != null) 'i18n': i18n,
+      if (lighthouseVersion != null) 'lighthouseVersion': lighthouseVersion,
+      if (mainDocumentUrl != null) 'mainDocumentUrl': mainDocumentUrl,
+      if (requestedUrl != null) 'requestedUrl': requestedUrl,
+      if (runWarnings != null) 'runWarnings': runWarnings,
+      if (runtimeError != null) 'runtimeError': runtimeError,
+      if (stackPacks != null) 'stackPacks': stackPacks,
+      if (timing != null) 'timing': timing,
+      if (userAgent != null) 'userAgent': userAgent,
     };
   }
 }
@@ -1013,7 +1013,7 @@ class MetricSavings {
     final INP = this.INP;
     final LCP = this.LCP;
     final TBT = this.TBT;
-    return {'CLS': ?CLS, 'FCP': ?FCP, 'INP': ?INP, 'LCP': ?LCP, 'TBT': ?TBT};
+    return {if (CLS != null) 'CLS': CLS, if (FCP != null) 'FCP': FCP, if (INP != null) 'INP': INP, if (LCP != null) 'LCP': LCP, if (TBT != null) 'TBT': TBT};
   }
 }
 
@@ -1066,11 +1066,11 @@ class PagespeedApiLoadingExperienceV5 {
     final originFallback = this.originFallback;
     final overallCategory = this.overallCategory;
     return {
-      'id': ?id,
-      'initial_url': ?initialUrl,
-      'metrics': ?metrics,
-      'origin_fallback': ?originFallback,
-      'overall_category': ?overallCategory,
+      if (id != null) 'id': id,
+      if (initialUrl != null) 'initial_url': initialUrl,
+      if (metrics != null) 'metrics': metrics,
+      if (originFallback != null) 'origin_fallback': originFallback,
+      if (overallCategory != null) 'overall_category': overallCategory,
     };
   }
 }
@@ -1154,14 +1154,14 @@ class PagespeedApiPagespeedResponseV5 {
     final originLoadingExperience = this.originLoadingExperience;
     final version = this.version;
     return {
-      'analysisUTCTimestamp': ?analysisUTCTimestamp,
-      'captchaResult': ?captchaResult,
-      'id': ?id,
-      'kind': ?kind,
-      'lighthouseResult': ?lighthouseResult,
-      'loadingExperience': ?loadingExperience,
-      'originLoadingExperience': ?originLoadingExperience,
-      'version': ?version,
+      if (analysisUTCTimestamp != null) 'analysisUTCTimestamp': analysisUTCTimestamp,
+      if (captchaResult != null) 'captchaResult': captchaResult,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (lighthouseResult != null) 'lighthouseResult': lighthouseResult,
+      if (loadingExperience != null) 'loadingExperience': loadingExperience,
+      if (originLoadingExperience != null) 'originLoadingExperience': originLoadingExperience,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1185,7 +1185,7 @@ class PagespeedVersion {
   core.Map<core.String, core.dynamic> toJson() {
     final major = this.major;
     final minor = this.minor;
-    return {'major': ?major, 'minor': ?minor};
+    return {if (major != null) 'major': major, if (minor != null) 'minor': minor};
   }
 }
 
@@ -1547,54 +1547,54 @@ class RendererFormattedStrings {
     final warningAuditsGroupTitle = this.warningAuditsGroupTitle;
     final warningHeader = this.warningHeader;
     return {
-      'auditGroupExpandTooltip': ?auditGroupExpandTooltip,
-      'calculatorLink': ?calculatorLink,
-      'crcInitialNavigation': ?crcInitialNavigation,
-      'crcLongestDurationLabel': ?crcLongestDurationLabel,
-      'dropdownCopyJSON': ?dropdownCopyJSON,
-      'dropdownDarkTheme': ?dropdownDarkTheme,
-      'dropdownPrintExpanded': ?dropdownPrintExpanded,
-      'dropdownPrintSummary': ?dropdownPrintSummary,
-      'dropdownSaveGist': ?dropdownSaveGist,
-      'dropdownSaveHTML': ?dropdownSaveHTML,
-      'dropdownSaveJSON': ?dropdownSaveJSON,
-      'dropdownViewer': ?dropdownViewer,
-      'errorLabel': ?errorLabel,
-      'errorMissingAuditInfo': ?errorMissingAuditInfo,
-      'footerIssue': ?footerIssue,
-      'labDataTitle': ?labDataTitle,
-      'lsPerformanceCategoryDescription': ?lsPerformanceCategoryDescription,
-      'manualAuditsGroupTitle': ?manualAuditsGroupTitle,
-      'notApplicableAuditsGroupTitle': ?notApplicableAuditsGroupTitle,
-      'opportunityResourceColumnLabel': ?opportunityResourceColumnLabel,
-      'opportunitySavingsColumnLabel': ?opportunitySavingsColumnLabel,
-      'passedAuditsGroupTitle': ?passedAuditsGroupTitle,
-      'runtimeDesktopEmulation': ?runtimeDesktopEmulation,
-      'runtimeMobileEmulation': ?runtimeMobileEmulation,
-      'runtimeNoEmulation': ?runtimeNoEmulation,
-      'runtimeSettingsAxeVersion': ?runtimeSettingsAxeVersion,
-      'runtimeSettingsBenchmark': ?runtimeSettingsBenchmark,
-      'runtimeSettingsCPUThrottling': ?runtimeSettingsCPUThrottling,
-      'runtimeSettingsChannel': ?runtimeSettingsChannel,
-      'runtimeSettingsDevice': ?runtimeSettingsDevice,
-      'runtimeSettingsFetchTime': ?runtimeSettingsFetchTime,
-      'runtimeSettingsNetworkThrottling': ?runtimeSettingsNetworkThrottling,
-      'runtimeSettingsTitle': ?runtimeSettingsTitle,
-      'runtimeSettingsUA': ?runtimeSettingsUA,
-      'runtimeSettingsUANetwork': ?runtimeSettingsUANetwork,
-      'runtimeSettingsUrl': ?runtimeSettingsUrl,
-      'runtimeUnknown': ?runtimeUnknown,
-      'scorescaleLabel': ?scorescaleLabel,
-      'showRelevantAudits': ?showRelevantAudits,
-      'snippetCollapseButtonLabel': ?snippetCollapseButtonLabel,
-      'snippetExpandButtonLabel': ?snippetExpandButtonLabel,
-      'thirdPartyResourcesLabel': ?thirdPartyResourcesLabel,
-      'throttlingProvided': ?throttlingProvided,
-      'toplevelWarningsMessage': ?toplevelWarningsMessage,
-      'varianceDisclaimer': ?varianceDisclaimer,
-      'viewTreemapLabel': ?viewTreemapLabel,
-      'warningAuditsGroupTitle': ?warningAuditsGroupTitle,
-      'warningHeader': ?warningHeader,
+      if (auditGroupExpandTooltip != null) 'auditGroupExpandTooltip': auditGroupExpandTooltip,
+      if (calculatorLink != null) 'calculatorLink': calculatorLink,
+      if (crcInitialNavigation != null) 'crcInitialNavigation': crcInitialNavigation,
+      if (crcLongestDurationLabel != null) 'crcLongestDurationLabel': crcLongestDurationLabel,
+      if (dropdownCopyJSON != null) 'dropdownCopyJSON': dropdownCopyJSON,
+      if (dropdownDarkTheme != null) 'dropdownDarkTheme': dropdownDarkTheme,
+      if (dropdownPrintExpanded != null) 'dropdownPrintExpanded': dropdownPrintExpanded,
+      if (dropdownPrintSummary != null) 'dropdownPrintSummary': dropdownPrintSummary,
+      if (dropdownSaveGist != null) 'dropdownSaveGist': dropdownSaveGist,
+      if (dropdownSaveHTML != null) 'dropdownSaveHTML': dropdownSaveHTML,
+      if (dropdownSaveJSON != null) 'dropdownSaveJSON': dropdownSaveJSON,
+      if (dropdownViewer != null) 'dropdownViewer': dropdownViewer,
+      if (errorLabel != null) 'errorLabel': errorLabel,
+      if (errorMissingAuditInfo != null) 'errorMissingAuditInfo': errorMissingAuditInfo,
+      if (footerIssue != null) 'footerIssue': footerIssue,
+      if (labDataTitle != null) 'labDataTitle': labDataTitle,
+      if (lsPerformanceCategoryDescription != null) 'lsPerformanceCategoryDescription': lsPerformanceCategoryDescription,
+      if (manualAuditsGroupTitle != null) 'manualAuditsGroupTitle': manualAuditsGroupTitle,
+      if (notApplicableAuditsGroupTitle != null) 'notApplicableAuditsGroupTitle': notApplicableAuditsGroupTitle,
+      if (opportunityResourceColumnLabel != null) 'opportunityResourceColumnLabel': opportunityResourceColumnLabel,
+      if (opportunitySavingsColumnLabel != null) 'opportunitySavingsColumnLabel': opportunitySavingsColumnLabel,
+      if (passedAuditsGroupTitle != null) 'passedAuditsGroupTitle': passedAuditsGroupTitle,
+      if (runtimeDesktopEmulation != null) 'runtimeDesktopEmulation': runtimeDesktopEmulation,
+      if (runtimeMobileEmulation != null) 'runtimeMobileEmulation': runtimeMobileEmulation,
+      if (runtimeNoEmulation != null) 'runtimeNoEmulation': runtimeNoEmulation,
+      if (runtimeSettingsAxeVersion != null) 'runtimeSettingsAxeVersion': runtimeSettingsAxeVersion,
+      if (runtimeSettingsBenchmark != null) 'runtimeSettingsBenchmark': runtimeSettingsBenchmark,
+      if (runtimeSettingsCPUThrottling != null) 'runtimeSettingsCPUThrottling': runtimeSettingsCPUThrottling,
+      if (runtimeSettingsChannel != null) 'runtimeSettingsChannel': runtimeSettingsChannel,
+      if (runtimeSettingsDevice != null) 'runtimeSettingsDevice': runtimeSettingsDevice,
+      if (runtimeSettingsFetchTime != null) 'runtimeSettingsFetchTime': runtimeSettingsFetchTime,
+      if (runtimeSettingsNetworkThrottling != null) 'runtimeSettingsNetworkThrottling': runtimeSettingsNetworkThrottling,
+      if (runtimeSettingsTitle != null) 'runtimeSettingsTitle': runtimeSettingsTitle,
+      if (runtimeSettingsUA != null) 'runtimeSettingsUA': runtimeSettingsUA,
+      if (runtimeSettingsUANetwork != null) 'runtimeSettingsUANetwork': runtimeSettingsUANetwork,
+      if (runtimeSettingsUrl != null) 'runtimeSettingsUrl': runtimeSettingsUrl,
+      if (runtimeUnknown != null) 'runtimeUnknown': runtimeUnknown,
+      if (scorescaleLabel != null) 'scorescaleLabel': scorescaleLabel,
+      if (showRelevantAudits != null) 'showRelevantAudits': showRelevantAudits,
+      if (snippetCollapseButtonLabel != null) 'snippetCollapseButtonLabel': snippetCollapseButtonLabel,
+      if (snippetExpandButtonLabel != null) 'snippetExpandButtonLabel': snippetExpandButtonLabel,
+      if (thirdPartyResourcesLabel != null) 'thirdPartyResourcesLabel': thirdPartyResourcesLabel,
+      if (throttlingProvided != null) 'throttlingProvided': throttlingProvided,
+      if (toplevelWarningsMessage != null) 'toplevelWarningsMessage': toplevelWarningsMessage,
+      if (varianceDisclaimer != null) 'varianceDisclaimer': varianceDisclaimer,
+      if (viewTreemapLabel != null) 'viewTreemapLabel': viewTreemapLabel,
+      if (warningAuditsGroupTitle != null) 'warningAuditsGroupTitle': warningAuditsGroupTitle,
+      if (warningHeader != null) 'warningHeader': warningHeader,
     };
   }
 }
@@ -1618,7 +1618,7 @@ class RuntimeError {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final message = this.message;
-    return {'code': ?code, 'message': ?message};
+    return {if (code != null) 'code': code, if (message != null) 'message': message};
   }
 }
 
@@ -1654,10 +1654,10 @@ class StackPack {
     final id = this.id;
     final title = this.title;
     return {
-      'descriptions': ?descriptions,
-      'iconDataURL': ?iconDataURL,
-      'id': ?id,
-      'title': ?title,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (iconDataURL != null) 'iconDataURL': iconDataURL,
+      if (id != null) 'id': id,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1674,7 +1674,7 @@ class Timing {
 
   core.Map<core.String, core.dynamic> toJson() {
     final total = this.total;
-    return {'total': ?total};
+    return {if (total != null) 'total': total};
   }
 }
 
@@ -1734,12 +1734,12 @@ class UserPageLoadMetricV5 {
     final metricId = this.metricId;
     final percentile = this.percentile;
     return {
-      'category': ?category,
-      'distributions': ?distributions,
-      'formFactor': ?formFactor,
-      'median': ?median,
-      'metricId': ?metricId,
-      'percentile': ?percentile,
+      if (category != null) 'category': category,
+      if (distributions != null) 'distributions': distributions,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (median != null) 'median': median,
+      if (metricId != null) 'metricId': metricId,
+      if (percentile != null) 'percentile': percentile,
     };
   }
 }

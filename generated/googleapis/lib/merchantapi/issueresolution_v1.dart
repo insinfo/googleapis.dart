@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -134,10 +134,10 @@ class AccountsAggregateProductStatusesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -204,9 +204,9 @@ class IssueresolutionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'timeZone': ?timeZone == null ? null : [timeZone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (timeZone != null) 'timeZone': [timeZone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -291,9 +291,9 @@ class IssueresolutionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'timeZone': ?timeZone == null ? null : [timeZone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (timeZone != null) 'timeZone': [timeZone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -357,8 +357,8 @@ class IssueresolutionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -464,12 +464,12 @@ class Action {
     final isAvailable = this.isAvailable;
     final reasons = this.reasons;
     return {
-      'builtinSimpleAction': ?builtinSimpleAction,
-      'builtinUserInputAction': ?builtinUserInputAction,
-      'buttonLabel': ?buttonLabel,
-      'externalAction': ?externalAction,
-      'isAvailable': ?isAvailable,
-      'reasons': ?reasons,
+      if (builtinSimpleAction != null) 'builtinSimpleAction': builtinSimpleAction,
+      if (builtinUserInputAction != null) 'builtinUserInputAction': builtinUserInputAction,
+      if (buttonLabel != null) 'buttonLabel': buttonLabel,
+      if (externalAction != null) 'externalAction': externalAction,
+      if (isAvailable != null) 'isAvailable': isAvailable,
+      if (reasons != null) 'reasons': reasons,
     };
   }
 }
@@ -559,13 +559,13 @@ class ActionFlow {
     final inputs = this.inputs;
     final label = this.label;
     return {
-      'dialogButtonLabel': ?dialogButtonLabel,
-      'dialogCallout': ?dialogCallout,
-      'dialogMessage': ?dialogMessage,
-      'dialogTitle': ?dialogTitle,
-      'id': ?id,
-      'inputs': ?inputs,
-      'label': ?label,
+      if (dialogButtonLabel != null) 'dialogButtonLabel': dialogButtonLabel,
+      if (dialogCallout != null) 'dialogCallout': dialogCallout,
+      if (dialogMessage != null) 'dialogMessage': dialogMessage,
+      if (dialogTitle != null) 'dialogTitle': dialogTitle,
+      if (id != null) 'id': id,
+      if (inputs != null) 'inputs': inputs,
+      if (label != null) 'label': label,
     };
   }
 }
@@ -599,7 +599,7 @@ class ActionInput {
   core.Map<core.String, core.dynamic> toJson() {
     final actionFlowId = this.actionFlowId;
     final inputValues = this.inputValues;
-    return {'actionFlowId': ?actionFlowId, 'inputValues': ?inputValues};
+    return {if (actionFlowId != null) 'actionFlowId': actionFlowId, if (inputValues != null) 'inputValues': inputValues};
   }
 }
 
@@ -624,7 +624,7 @@ class AdditionalContent {
   core.Map<core.String, core.dynamic> toJson() {
     final paragraphs = this.paragraphs;
     final title = this.title;
-    return {'paragraphs': ?paragraphs, 'title': ?title};
+    return {if (paragraphs != null) 'paragraphs': paragraphs, if (title != null) 'title': title};
   }
 }
 
@@ -725,11 +725,11 @@ class AggregateProductStatus {
     final reportingContext = this.reportingContext;
     final stats = this.stats;
     return {
-      'country': ?country,
-      'itemLevelIssues': ?itemLevelIssues,
-      'name': ?name,
-      'reportingContext': ?reportingContext,
-      'stats': ?stats,
+      if (country != null) 'country': country,
+      if (itemLevelIssues != null) 'itemLevelIssues': itemLevelIssues,
+      if (name != null) 'name': name,
+      if (reportingContext != null) 'reportingContext': reportingContext,
+      if (stats != null) 'stats': stats,
     };
   }
 }
@@ -769,7 +769,7 @@ class Breakdown {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final regions = this.regions;
-    return {'details': ?details, 'regions': ?regions};
+    return {if (details != null) 'details': details, if (regions != null) 'regions': regions};
   }
 }
 
@@ -845,9 +845,9 @@ class BuiltInSimpleAction {
     final attributeCode = this.attributeCode;
     final type = this.type;
     return {
-      'additionalContent': ?additionalContent,
-      'attributeCode': ?attributeCode,
-      'type': ?type,
+      if (additionalContent != null) 'additionalContent': additionalContent,
+      if (attributeCode != null) 'attributeCode': attributeCode,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -891,7 +891,7 @@ class BuiltInUserInputAction {
   core.Map<core.String, core.dynamic> toJson() {
     final actionContext = this.actionContext;
     final flows = this.flows;
-    return {'actionContext': ?actionContext, 'flows': ?flows};
+    return {if (actionContext != null) 'actionContext': actionContext, if (flows != null) 'flows': flows};
   }
 }
 
@@ -933,7 +933,7 @@ class Callout {
   core.Map<core.String, core.dynamic> toJson() {
     final fullMessage = this.fullMessage;
     final styleHint = this.styleHint;
-    return {'fullMessage': ?fullMessage, 'styleHint': ?styleHint};
+    return {if (fullMessage != null) 'fullMessage': fullMessage, if (styleHint != null) 'styleHint': styleHint};
   }
 }
 
@@ -965,7 +965,7 @@ class CheckboxInputValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -997,7 +997,7 @@ class ChoiceInput {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -1037,7 +1037,7 @@ class ChoiceInputOption {
     final additionalInput = this.additionalInput;
     final id = this.id;
     final label = this.label;
-    return {'additionalInput': ?additionalInput, 'id': ?id, 'label': ?label};
+    return {if (additionalInput != null) 'additionalInput': additionalInput, if (id != null) 'id': id, if (label != null) 'label': label};
   }
 }
 
@@ -1055,7 +1055,7 @@ class ChoiceInputValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final choiceInputOptionId = this.choiceInputOptionId;
-    return {'choiceInputOptionId': ?choiceInputOptionId};
+    return {if (choiceInputOptionId != null) 'choiceInputOptionId': choiceInputOptionId};
   }
 }
 
@@ -1099,7 +1099,7 @@ class ExternalAction {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final uri = this.uri;
-    return {'type': ?type, 'uri': ?uri};
+    return {if (type != null) 'type': type, if (uri != null) 'uri': uri};
   }
 }
 
@@ -1155,9 +1155,9 @@ class Impact {
     final message = this.message;
     final severity = this.severity;
     return {
-      'breakdowns': ?breakdowns,
-      'message': ?message,
-      'severity': ?severity,
+      if (breakdowns != null) 'breakdowns': breakdowns,
+      if (message != null) 'message': message,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -1244,12 +1244,12 @@ class InputField {
     final required = this.required;
     final textInput = this.textInput;
     return {
-      'checkboxInput': ?checkboxInput,
-      'choiceInput': ?choiceInput,
-      'id': ?id,
-      'label': ?label,
-      'required': ?required,
-      'textInput': ?textInput,
+      if (checkboxInput != null) 'checkboxInput': checkboxInput,
+      if (choiceInput != null) 'choiceInput': choiceInput,
+      if (id != null) 'id': id,
+      if (label != null) 'label': label,
+      if (required != null) 'required': required,
+      if (textInput != null) 'textInput': textInput,
     };
   }
 }
@@ -1305,10 +1305,10 @@ class InputValue {
     final inputFieldId = this.inputFieldId;
     final textInputValue = this.textInputValue;
     return {
-      'checkboxInputValue': ?checkboxInputValue,
-      'choiceInputValue': ?choiceInputValue,
-      'inputFieldId': ?inputFieldId,
-      'textInputValue': ?textInputValue,
+      if (checkboxInputValue != null) 'checkboxInputValue': checkboxInputValue,
+      if (choiceInputValue != null) 'choiceInputValue': choiceInputValue,
+      if (inputFieldId != null) 'inputFieldId': inputFieldId,
+      if (textInputValue != null) 'textInputValue': textInputValue,
     };
   }
 }
@@ -1383,14 +1383,14 @@ class ItemLevelIssue {
     final resolution = this.resolution;
     final severity = this.severity;
     return {
-      'attribute': ?attribute,
-      'code': ?code,
-      'description': ?description,
-      'detail': ?detail,
-      'documentationUri': ?documentationUri,
-      'productCount': ?productCount,
-      'resolution': ?resolution,
-      'severity': ?severity,
+      if (attribute != null) 'attribute': attribute,
+      if (code != null) 'code': code,
+      if (description != null) 'description': description,
+      if (detail != null) 'detail': detail,
+      if (documentationUri != null) 'documentationUri': documentationUri,
+      if (productCount != null) 'productCount': productCount,
+      if (resolution != null) 'resolution': resolution,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -1427,8 +1427,8 @@ class ListAggregateProductStatusesResponse {
     final aggregateProductStatuses = this.aggregateProductStatuses;
     final nextPageToken = this.nextPageToken;
     return {
-      'aggregateProductStatuses': ?aggregateProductStatuses,
-      'nextPageToken': ?nextPageToken,
+      if (aggregateProductStatuses != null) 'aggregateProductStatuses': aggregateProductStatuses,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1475,7 +1475,7 @@ class Reason {
     final action = this.action;
     final detail = this.detail;
     final message = this.message;
-    return {'action': ?action, 'detail': ?detail, 'message': ?message};
+    return {if (action != null) 'action': action, if (detail != null) 'detail': detail, if (message != null) 'message': message};
   }
 }
 
@@ -1502,7 +1502,7 @@ class Region {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final name = this.name;
-    return {'code': ?code, 'name': ?name};
+    return {if (code != null) 'code': code, if (name != null) 'name': name};
   }
 }
 
@@ -1532,7 +1532,7 @@ class RenderAccountIssuesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final renderedIssues = this.renderedIssues;
-    return {'renderedIssues': ?renderedIssues};
+    return {if (renderedIssues != null) 'renderedIssues': renderedIssues};
   }
 }
 
@@ -1582,8 +1582,8 @@ class RenderIssuesRequestPayload {
     final contentOption = this.contentOption;
     final userInputActionOption = this.userInputActionOption;
     return {
-      'contentOption': ?contentOption,
-      'userInputActionOption': ?userInputActionOption,
+      if (contentOption != null) 'contentOption': contentOption,
+      if (userInputActionOption != null) 'userInputActionOption': userInputActionOption,
     };
   }
 }
@@ -1614,7 +1614,7 @@ class RenderProductIssuesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final renderedIssues = this.renderedIssues;
-    return {'renderedIssues': ?renderedIssues};
+    return {if (renderedIssues != null) 'renderedIssues': renderedIssues};
   }
 }
 
@@ -1762,12 +1762,11 @@ class RenderedIssue {
         this.prerenderedOutOfCourtDisputeSettlement;
     final title = this.title;
     return {
-      'actions': ?actions,
-      'impact': ?impact,
-      'prerenderedContent': ?prerenderedContent,
-      'prerenderedOutOfCourtDisputeSettlement':
-          ?prerenderedOutOfCourtDisputeSettlement,
-      'title': ?title,
+      if (actions != null) 'actions': actions,
+      if (impact != null) 'impact': impact,
+      if (prerenderedContent != null) 'prerenderedContent': prerenderedContent,
+      if (prerenderedOutOfCourtDisputeSettlement != null) 'prerenderedOutOfCourtDisputeSettlement': prerenderedOutOfCourtDisputeSettlement,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1807,10 +1806,10 @@ class Stats {
     final expiringCount = this.expiringCount;
     final pendingCount = this.pendingCount;
     return {
-      'activeCount': ?activeCount,
-      'disapprovedCount': ?disapprovedCount,
-      'expiringCount': ?expiringCount,
-      'pendingCount': ?pendingCount,
+      if (activeCount != null) 'activeCount': activeCount,
+      if (disapprovedCount != null) 'disapprovedCount': disapprovedCount,
+      if (expiringCount != null) 'expiringCount': expiringCount,
+      if (pendingCount != null) 'pendingCount': pendingCount,
     };
   }
 }
@@ -1867,10 +1866,10 @@ class TextInput {
     final formatInfo = this.formatInfo;
     final type = this.type;
     return {
-      'additionalInfo': ?additionalInfo,
-      'ariaLabel': ?ariaLabel,
-      'formatInfo': ?formatInfo,
-      'type': ?type,
+      if (additionalInfo != null) 'additionalInfo': additionalInfo,
+      if (ariaLabel != null) 'ariaLabel': ariaLabel,
+      if (formatInfo != null) 'formatInfo': formatInfo,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1889,7 +1888,7 @@ class TextInputValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -1929,9 +1928,9 @@ class TextWithTooltip {
     final simpleValue = this.simpleValue;
     final tooltipIconStyle = this.tooltipIconStyle;
     return {
-      'simpleTooltipValue': ?simpleTooltipValue,
-      'simpleValue': ?simpleValue,
-      'tooltipIconStyle': ?tooltipIconStyle,
+      if (simpleTooltipValue != null) 'simpleTooltipValue': simpleTooltipValue,
+      if (simpleValue != null) 'simpleValue': simpleValue,
+      if (tooltipIconStyle != null) 'tooltipIconStyle': tooltipIconStyle,
     };
   }
 }
@@ -1966,7 +1965,7 @@ class TriggerActionPayload {
   core.Map<core.String, core.dynamic> toJson() {
     final actionContext = this.actionContext;
     final actionInput = this.actionInput;
-    return {'actionContext': ?actionContext, 'actionInput': ?actionInput};
+    return {if (actionContext != null) 'actionContext': actionContext, if (actionInput != null) 'actionInput': actionInput};
   }
 }
 
@@ -1982,6 +1981,6 @@ class TriggerActionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
-    return {'message': ?message};
+    return {if (message != null) 'message': message};
   }
 }

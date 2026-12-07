@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The My Business Place Actions API provides an interface for managing place
@@ -119,7 +119,7 @@ class LocationsPlaceActionLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/placeActionLinks';
@@ -155,7 +155,7 @@ class LocationsPlaceActionLinksResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -190,7 +190,7 @@ class LocationsPlaceActionLinksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -242,10 +242,10 @@ class LocationsPlaceActionLinksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/placeActionLinks';
@@ -298,8 +298,8 @@ class LocationsPlaceActionLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -365,11 +365,11 @@ class PlaceActionTypeMetadataResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/placeActionTypeMetadata';
@@ -420,8 +420,8 @@ class ListPlaceActionLinksResponse {
     final nextPageToken = this.nextPageToken;
     final placeActionLinks = this.placeActionLinks;
     return {
-      'nextPageToken': ?nextPageToken,
-      'placeActionLinks': ?placeActionLinks,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (placeActionLinks != null) 'placeActionLinks': placeActionLinks,
     };
   }
 }
@@ -461,8 +461,8 @@ class ListPlaceActionTypeMetadataResponse {
     final nextPageToken = this.nextPageToken;
     final placeActionTypeMetadata = this.placeActionTypeMetadata;
     return {
-      'nextPageToken': ?nextPageToken,
-      'placeActionTypeMetadata': ?placeActionTypeMetadata,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (placeActionTypeMetadata != null) 'placeActionTypeMetadata': placeActionTypeMetadata,
     };
   }
 }
@@ -577,14 +577,14 @@ class PlaceActionLink {
     final updateTime = this.updateTime;
     final uri = this.uri;
     return {
-      'createTime': ?createTime,
-      'isEditable': ?isEditable,
-      'isPreferred': ?isPreferred,
-      'name': ?name,
-      'placeActionType': ?placeActionType,
-      'providerType': ?providerType,
-      'updateTime': ?updateTime,
-      'uri': ?uri,
+      if (createTime != null) 'createTime': createTime,
+      if (isEditable != null) 'isEditable': isEditable,
+      if (isPreferred != null) 'isPreferred': isPreferred,
+      if (name != null) 'name': name,
+      if (placeActionType != null) 'placeActionType': placeActionType,
+      if (providerType != null) 'providerType': providerType,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -622,6 +622,6 @@ class PlaceActionTypeMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final placeActionType = this.placeActionType;
-    return {'displayName': ?displayName, 'placeActionType': ?placeActionType};
+    return {if (displayName != null) 'displayName': displayName, if (placeActionType != null) 'placeActionType': placeActionType};
   }
 }

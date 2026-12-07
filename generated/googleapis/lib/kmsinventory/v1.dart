@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class KmsinventoryApi {
@@ -144,11 +144,11 @@ class OrganizationsProtectedResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'cryptoKey': ?cryptoKey == null ? null : [cryptoKey],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'resourceTypes': ?resourceTypes,
-      'fields': ?$fields == null ? null : [$fields],
+      if (cryptoKey != null) 'cryptoKey': [cryptoKey],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (resourceTypes != null) 'resourceTypes': resourceTypes,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -219,9 +219,9 @@ class ProjectsCryptoKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cryptoKeys';
@@ -305,8 +305,8 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fallbackScope': ?fallbackScope == null ? null : [fallbackScope],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fallbackScope != null) 'fallbackScope': [fallbackScope],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -388,11 +388,11 @@ class ProjectsProtectedResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'cryptoKey': ?cryptoKey == null ? null : [cryptoKey],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'resourceTypes': ?resourceTypes,
-      'fields': ?$fields == null ? null : [$fields],
+      if (cryptoKey != null) 'cryptoKey': [cryptoKey],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (resourceTypes != null) 'resourceTypes': resourceTypes,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -438,7 +438,7 @@ class GoogleCloudKmsInventoryV1ListCryptoKeysResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cryptoKeys = this.cryptoKeys;
     final nextPageToken = this.nextPageToken;
-    return {'cryptoKeys': ?cryptoKeys, 'nextPageToken': ?nextPageToken};
+    return {if (cryptoKeys != null) 'cryptoKeys': cryptoKeys, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -540,16 +540,16 @@ class GoogleCloudKmsInventoryV1ProtectedResource {
     final projectId = this.projectId;
     final resourceType = this.resourceType;
     return {
-      'cloudProduct': ?cloudProduct,
-      'createTime': ?createTime,
-      'cryptoKeyVersion': ?cryptoKeyVersion,
-      'cryptoKeyVersions': ?cryptoKeyVersions,
-      'labels': ?labels,
-      'location': ?location,
-      'name': ?name,
-      'project': ?project,
-      'projectId': ?projectId,
-      'resourceType': ?resourceType,
+      if (cloudProduct != null) 'cloudProduct': cloudProduct,
+      if (createTime != null) 'createTime': createTime,
+      if (cryptoKeyVersion != null) 'cryptoKeyVersion': cryptoKeyVersion,
+      if (cryptoKeyVersions != null) 'cryptoKeyVersions': cryptoKeyVersions,
+      if (labels != null) 'labels': labels,
+      if (location != null) 'location': location,
+      if (name != null) 'name': name,
+      if (project != null) 'project': project,
+      if (projectId != null) 'projectId': projectId,
+      if (resourceType != null) 'resourceType': resourceType,
     };
   }
 }
@@ -626,13 +626,13 @@ class GoogleCloudKmsInventoryV1ProtectedResourcesSummary {
     final resourceTypes = this.resourceTypes;
     final warnings = this.warnings;
     return {
-      'cloudProducts': ?cloudProducts,
-      'locations': ?locations,
-      'name': ?name,
-      'projectCount': ?projectCount,
-      'resourceCount': ?resourceCount,
-      'resourceTypes': ?resourceTypes,
-      'warnings': ?warnings,
+      if (cloudProducts != null) 'cloudProducts': cloudProducts,
+      if (locations != null) 'locations': locations,
+      if (name != null) 'name': name,
+      if (projectCount != null) 'projectCount': projectCount,
+      if (resourceCount != null) 'resourceCount': resourceCount,
+      if (resourceTypes != null) 'resourceTypes': resourceTypes,
+      if (warnings != null) 'warnings': warnings,
     };
   }
 }
@@ -669,8 +669,8 @@ class GoogleCloudKmsInventoryV1SearchProtectedResourcesResponse {
     final nextPageToken = this.nextPageToken;
     final protectedResources = this.protectedResources;
     return {
-      'nextPageToken': ?nextPageToken,
-      'protectedResources': ?protectedResources,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (protectedResources != null) 'protectedResources': protectedResources,
     };
   }
 }
@@ -708,7 +708,7 @@ class GoogleCloudKmsInventoryV1Warning {
   core.Map<core.String, core.dynamic> toJson() {
     final displayMessage = this.displayMessage;
     final warningCode = this.warningCode;
-    return {'displayMessage': ?displayMessage, 'warningCode': ?warningCode};
+    return {if (displayMessage != null) 'displayMessage': displayMessage, if (warningCode != null) 'warningCode': warningCode};
   }
 }
 
@@ -896,18 +896,18 @@ class GoogleCloudKmsV1CryptoKey {
     final rotationPeriod = this.rotationPeriod;
     final versionTemplate = this.versionTemplate;
     return {
-      'createTime': ?createTime,
-      'cryptoKeyBackend': ?cryptoKeyBackend,
-      'destroyScheduledDuration': ?destroyScheduledDuration,
-      'importOnly': ?importOnly,
-      'keyAccessJustificationsPolicy': ?keyAccessJustificationsPolicy,
-      'labels': ?labels,
-      'name': ?name,
-      'nextRotationTime': ?nextRotationTime,
-      'primary': ?primary,
-      'purpose': ?purpose,
-      'rotationPeriod': ?rotationPeriod,
-      'versionTemplate': ?versionTemplate,
+      if (createTime != null) 'createTime': createTime,
+      if (cryptoKeyBackend != null) 'cryptoKeyBackend': cryptoKeyBackend,
+      if (destroyScheduledDuration != null) 'destroyScheduledDuration': destroyScheduledDuration,
+      if (importOnly != null) 'importOnly': importOnly,
+      if (keyAccessJustificationsPolicy != null) 'keyAccessJustificationsPolicy': keyAccessJustificationsPolicy,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (nextRotationTime != null) 'nextRotationTime': nextRotationTime,
+      if (primary != null) 'primary': primary,
+      if (purpose != null) 'purpose': purpose,
+      if (rotationPeriod != null) 'rotationPeriod': rotationPeriod,
+      if (versionTemplate != null) 'versionTemplate': versionTemplate,
     };
   }
 }
@@ -1252,24 +1252,24 @@ class GoogleCloudKmsV1CryptoKeyVersion {
     final state = this.state;
     final trustedWrappingEnabled = this.trustedWrappingEnabled;
     return {
-      'algorithm': ?algorithm,
-      'attestation': ?attestation,
-      'createTime': ?createTime,
-      'destroyEventTime': ?destroyEventTime,
-      'destroyTime': ?destroyTime,
-      'externalDestructionFailureReason': ?externalDestructionFailureReason,
-      'externalProtectionLevelOptions': ?externalProtectionLevelOptions,
-      'generateTime': ?generateTime,
-      'generationFailureReason': ?generationFailureReason,
-      'hsmTrusted': ?hsmTrusted,
-      'importFailureReason': ?importFailureReason,
-      'importJob': ?importJob,
-      'importTime': ?importTime,
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'reimportEligible': ?reimportEligible,
-      'state': ?state,
-      'trustedWrappingEnabled': ?trustedWrappingEnabled,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (attestation != null) 'attestation': attestation,
+      if (createTime != null) 'createTime': createTime,
+      if (destroyEventTime != null) 'destroyEventTime': destroyEventTime,
+      if (destroyTime != null) 'destroyTime': destroyTime,
+      if (externalDestructionFailureReason != null) 'externalDestructionFailureReason': externalDestructionFailureReason,
+      if (externalProtectionLevelOptions != null) 'externalProtectionLevelOptions': externalProtectionLevelOptions,
+      if (generateTime != null) 'generateTime': generateTime,
+      if (generationFailureReason != null) 'generationFailureReason': generationFailureReason,
+      if (hsmTrusted != null) 'hsmTrusted': hsmTrusted,
+      if (importFailureReason != null) 'importFailureReason': importFailureReason,
+      if (importJob != null) 'importJob': importJob,
+      if (importTime != null) 'importTime': importTime,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (reimportEligible != null) 'reimportEligible': reimportEligible,
+      if (state != null) 'state': state,
+      if (trustedWrappingEnabled != null) 'trustedWrappingEnabled': trustedWrappingEnabled,
     };
   }
 }
@@ -1352,7 +1352,7 @@ class GoogleCloudKmsV1KeyOperationAttestation {
     final certChains = this.certChains;
     final content = this.content;
     final format = this.format;
-    return {'certChains': ?certChains, 'content': ?content, 'format': ?format};
+    return {if (certChains != null) 'certChains': certChains, if (content != null) 'content': content, if (format != null) 'format': format};
   }
 }
 

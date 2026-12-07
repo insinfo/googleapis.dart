@@ -41,13 +41,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -140,7 +140,7 @@ class CustomersPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$customer') + '/policies:resolve';
@@ -196,7 +196,7 @@ class CustomersPoliciesGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -248,7 +248,7 @@ class CustomersPoliciesGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -300,7 +300,7 @@ class CustomersPoliciesGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -350,7 +350,7 @@ class CustomersPoliciesGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -403,7 +403,7 @@ class CustomersPoliciesNetworksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -448,7 +448,7 @@ class CustomersPoliciesNetworksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -494,7 +494,7 @@ class CustomersPoliciesNetworksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -539,7 +539,7 @@ class CustomersPoliciesNetworksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -599,7 +599,7 @@ class CustomersPoliciesOrgunitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -651,7 +651,7 @@ class CustomersPoliciesOrgunitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -699,7 +699,7 @@ class CustomersPolicySchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -750,10 +750,10 @@ class CustomersPolicySchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/policySchemas';
@@ -805,7 +805,7 @@ class MediaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -858,7 +858,7 @@ class GoogleChromePolicyVersionsV1AdditionalTargetKeyName {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final keyDescription = this.keyDescription;
-    return {'key': ?key, 'keyDescription': ?keyDescription};
+    return {if (key != null) 'key': key, if (keyDescription != null) 'keyDescription': keyDescription};
   }
 }
 
@@ -891,7 +891,7 @@ class GoogleChromePolicyVersionsV1BatchDeleteGroupPoliciesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -930,7 +930,7 @@ class GoogleChromePolicyVersionsV1BatchInheritOrgUnitPoliciesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -964,7 +964,7 @@ class GoogleChromePolicyVersionsV1BatchModifyGroupPoliciesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -1001,7 +1001,7 @@ class GoogleChromePolicyVersionsV1BatchModifyOrgUnitPoliciesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -1059,10 +1059,10 @@ class GoogleChromePolicyVersionsV1DefineCertificateRequest {
     final settings = this.settings;
     final targetResource = this.targetResource;
     return {
-      'ceritificateName': ?ceritificateName,
-      'certificate': ?certificate,
-      'settings': ?settings,
-      'targetResource': ?targetResource,
+      if (ceritificateName != null) 'ceritificateName': ceritificateName,
+      if (certificate != null) 'certificate': certificate,
+      if (settings != null) 'settings': settings,
+      if (targetResource != null) 'targetResource': targetResource,
     };
   }
 }
@@ -1102,9 +1102,9 @@ class GoogleChromePolicyVersionsV1DefineCertificateResponse {
     final settings = this.settings;
     final targetResource = this.targetResource;
     return {
-      'networkId': ?networkId,
-      'settings': ?settings,
-      'targetResource': ?targetResource,
+      if (networkId != null) 'networkId': networkId,
+      if (settings != null) 'settings': settings,
+      if (targetResource != null) 'targetResource': targetResource,
     };
   }
 }
@@ -1153,9 +1153,9 @@ class GoogleChromePolicyVersionsV1DefineNetworkRequest {
     final settings = this.settings;
     final targetResource = this.targetResource;
     return {
-      'name': ?name,
-      'settings': ?settings,
-      'targetResource': ?targetResource,
+      if (name != null) 'name': name,
+      if (settings != null) 'settings': settings,
+      if (targetResource != null) 'targetResource': targetResource,
     };
   }
 }
@@ -1198,9 +1198,9 @@ class GoogleChromePolicyVersionsV1DefineNetworkResponse {
     final settings = this.settings;
     final targetResource = this.targetResource;
     return {
-      'networkId': ?networkId,
-      'settings': ?settings,
-      'targetResource': ?targetResource,
+      if (networkId != null) 'networkId': networkId,
+      if (settings != null) 'settings': settings,
+      if (targetResource != null) 'targetResource': targetResource,
     };
   }
 }
@@ -1235,7 +1235,7 @@ class GoogleChromePolicyVersionsV1DeleteGroupPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policySchema = this.policySchema;
     final policyTargetKey = this.policyTargetKey;
-    return {'policySchema': ?policySchema, 'policyTargetKey': ?policyTargetKey};
+    return {if (policySchema != null) 'policySchema': policySchema, if (policyTargetKey != null) 'policyTargetKey': policyTargetKey};
   }
 }
 
@@ -1275,8 +1275,8 @@ class GoogleChromePolicyVersionsV1FieldConstraints {
     final numericRangeConstraint = this.numericRangeConstraint;
     final uploadedFileConstraints = this.uploadedFileConstraints;
     return {
-      'numericRangeConstraint': ?numericRangeConstraint,
-      'uploadedFileConstraints': ?uploadedFileConstraints,
+      if (numericRangeConstraint != null) 'numericRangeConstraint': numericRangeConstraint,
+      if (uploadedFileConstraints != null) 'uploadedFileConstraints': uploadedFileConstraints,
     };
   }
 }
@@ -1313,7 +1313,7 @@ class GoogleChromePolicyVersionsV1InheritOrgUnitPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policySchema = this.policySchema;
     final policyTargetKey = this.policyTargetKey;
-    return {'policySchema': ?policySchema, 'policyTargetKey': ?policyTargetKey};
+    return {if (policySchema != null) 'policySchema': policySchema, if (policyTargetKey != null) 'policyTargetKey': policyTargetKey};
   }
 }
 
@@ -1356,9 +1356,9 @@ class GoogleChromePolicyVersionsV1ListGroupPriorityOrderingRequest {
     final policySchema = this.policySchema;
     final policyTargetKey = this.policyTargetKey;
     return {
-      'policyNamespace': ?policyNamespace,
-      'policySchema': ?policySchema,
-      'policyTargetKey': ?policyTargetKey,
+      if (policyNamespace != null) 'policyNamespace': policyNamespace,
+      if (policySchema != null) 'policySchema': policySchema,
+      if (policyTargetKey != null) 'policyTargetKey': policyTargetKey,
     };
   }
 }
@@ -1414,10 +1414,10 @@ class GoogleChromePolicyVersionsV1ListGroupPriorityOrderingResponse {
     final policySchema = this.policySchema;
     final policyTargetKey = this.policyTargetKey;
     return {
-      'groupIds': ?groupIds,
-      'policyNamespace': ?policyNamespace,
-      'policySchema': ?policySchema,
-      'policyTargetKey': ?policyTargetKey,
+      if (groupIds != null) 'groupIds': groupIds,
+      if (policyNamespace != null) 'policyNamespace': policyNamespace,
+      if (policySchema != null) 'policySchema': policySchema,
+      if (policyTargetKey != null) 'policyTargetKey': policyTargetKey,
     };
   }
 }
@@ -1450,7 +1450,7 @@ class GoogleChromePolicyVersionsV1ListPolicySchemasResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final policySchemas = this.policySchemas;
-    return {'nextPageToken': ?nextPageToken, 'policySchemas': ?policySchemas};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (policySchemas != null) 'policySchemas': policySchemas};
   }
 }
 
@@ -1501,9 +1501,9 @@ class GoogleChromePolicyVersionsV1ModifyGroupPolicyRequest {
     final policyValue = this.policyValue;
     final updateMask = this.updateMask;
     return {
-      'policyTargetKey': ?policyTargetKey,
-      'policyValue': ?policyValue,
-      'updateMask': ?updateMask,
+      if (policyTargetKey != null) 'policyTargetKey': policyTargetKey,
+      if (policyValue != null) 'policyValue': policyValue,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -1557,9 +1557,9 @@ class GoogleChromePolicyVersionsV1ModifyOrgUnitPolicyRequest {
     final policyValue = this.policyValue;
     final updateMask = this.updateMask;
     return {
-      'policyTargetKey': ?policyTargetKey,
-      'policyValue': ?policyValue,
-      'updateMask': ?updateMask,
+      if (policyTargetKey != null) 'policyTargetKey': policyTargetKey,
+      if (policyValue != null) 'policyValue': policyValue,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -1591,7 +1591,7 @@ class GoogleChromePolicyVersionsV1NetworkSetting {
   core.Map<core.String, core.dynamic> toJson() {
     final policySchema = this.policySchema;
     final value = this.value;
-    return {'policySchema': ?policySchema, 'value': ?value};
+    return {if (policySchema != null) 'policySchema': policySchema, if (value != null) 'value': value};
   }
 }
 
@@ -1617,7 +1617,7 @@ class GoogleChromePolicyVersionsV1NumericRangeConstraint {
   core.Map<core.String, core.dynamic> toJson() {
     final maximum = this.maximum;
     final minimum = this.minimum;
-    return {'maximum': ?maximum, 'minimum': ?minimum};
+    return {if (maximum != null) 'maximum': maximum, if (minimum != null) 'minimum': minimum};
   }
 }
 
@@ -1697,11 +1697,11 @@ class GoogleChromePolicyVersionsV1PolicyApiLifecycle {
     final policyApiLifecycleStage = this.policyApiLifecycleStage;
     final scheduledToDeprecatePolicies = this.scheduledToDeprecatePolicies;
     return {
-      'deprecatedInFavorOf': ?deprecatedInFavorOf,
-      'description': ?description,
-      'endSupport': ?endSupport,
-      'policyApiLifecycleStage': ?policyApiLifecycleStage,
-      'scheduledToDeprecatePolicies': ?scheduledToDeprecatePolicies,
+      if (deprecatedInFavorOf != null) 'deprecatedInFavorOf': deprecatedInFavorOf,
+      if (description != null) 'description': description,
+      if (endSupport != null) 'endSupport': endSupport,
+      if (policyApiLifecycleStage != null) 'policyApiLifecycleStage': policyApiLifecycleStage,
+      if (scheduledToDeprecatePolicies != null) 'scheduledToDeprecatePolicies': scheduledToDeprecatePolicies,
     };
   }
 }
@@ -1866,19 +1866,19 @@ class GoogleChromePolicyVersionsV1PolicySchema {
     final supportedPlatforms = this.supportedPlatforms;
     final validTargetResources = this.validTargetResources;
     return {
-      'accessRestrictions': ?accessRestrictions,
-      'additionalTargetKeyNames': ?additionalTargetKeyNames,
-      'categoryTitle': ?categoryTitle,
-      'definition': ?definition,
-      'fieldDescriptions': ?fieldDescriptions,
-      'name': ?name,
-      'notices': ?notices,
-      'policyApiLifecycle': ?policyApiLifecycle,
-      'policyDescription': ?policyDescription,
-      'schemaName': ?schemaName,
-      'supportUri': ?supportUri,
-      'supportedPlatforms': ?supportedPlatforms,
-      'validTargetResources': ?validTargetResources,
+      if (accessRestrictions != null) 'accessRestrictions': accessRestrictions,
+      if (additionalTargetKeyNames != null) 'additionalTargetKeyNames': additionalTargetKeyNames,
+      if (categoryTitle != null) 'categoryTitle': categoryTitle,
+      if (definition != null) 'definition': definition,
+      if (fieldDescriptions != null) 'fieldDescriptions': fieldDescriptions,
+      if (name != null) 'name': name,
+      if (notices != null) 'notices': notices,
+      if (policyApiLifecycle != null) 'policyApiLifecycle': policyApiLifecycle,
+      if (policyDescription != null) 'policyDescription': policyDescription,
+      if (schemaName != null) 'schemaName': schemaName,
+      if (supportUri != null) 'supportUri': supportUri,
+      if (supportedPlatforms != null) 'supportedPlatforms': supportedPlatforms,
+      if (validTargetResources != null) 'validTargetResources': validTargetResources,
     };
   }
 }
@@ -1908,7 +1908,7 @@ class GoogleChromePolicyVersionsV1PolicySchemaFieldDependencies {
   core.Map<core.String, core.dynamic> toJson() {
     final sourceField = this.sourceField;
     final sourceFieldValue = this.sourceFieldValue;
-    return {'sourceField': ?sourceField, 'sourceFieldValue': ?sourceFieldValue};
+    return {if (sourceField != null) 'sourceField': sourceField, if (sourceFieldValue != null) 'sourceFieldValue': sourceFieldValue};
   }
 }
 
@@ -2068,17 +2068,17 @@ class GoogleChromePolicyVersionsV1PolicySchemaFieldDescription {
     final nestedFieldDescriptions = this.nestedFieldDescriptions;
     final requiredItems = this.requiredItems;
     return {
-      'defaultValue': ?defaultValue,
-      'description': ?description,
-      'field': ?field,
-      'fieldConstraints': ?fieldConstraints,
-      'fieldDependencies': ?fieldDependencies,
-      'fieldDescription': ?fieldDescription,
-      'inputConstraint': ?inputConstraint,
-      'knownValueDescriptions': ?knownValueDescriptions,
-      'name': ?name,
-      'nestedFieldDescriptions': ?nestedFieldDescriptions,
-      'requiredItems': ?requiredItems,
+      if (defaultValue != null) 'defaultValue': defaultValue,
+      if (description != null) 'description': description,
+      if (field != null) 'field': field,
+      if (fieldConstraints != null) 'fieldConstraints': fieldConstraints,
+      if (fieldDependencies != null) 'fieldDependencies': fieldDependencies,
+      if (fieldDescription != null) 'fieldDescription': fieldDescription,
+      if (inputConstraint != null) 'inputConstraint': inputConstraint,
+      if (knownValueDescriptions != null) 'knownValueDescriptions': knownValueDescriptions,
+      if (name != null) 'name': name,
+      if (nestedFieldDescriptions != null) 'nestedFieldDescriptions': nestedFieldDescriptions,
+      if (requiredItems != null) 'requiredItems': requiredItems,
     };
   }
 }
@@ -2128,9 +2128,9 @@ class GoogleChromePolicyVersionsV1PolicySchemaFieldKnownValueDescription {
     final fieldDependencies = this.fieldDependencies;
     final value = this.value;
     return {
-      'description': ?description,
-      'fieldDependencies': ?fieldDependencies,
-      'value': ?value,
+      if (description != null) 'description': description,
+      if (fieldDependencies != null) 'fieldDependencies': fieldDependencies,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2184,10 +2184,10 @@ class GoogleChromePolicyVersionsV1PolicySchemaNoticeDescription {
     final noticeMessage = this.noticeMessage;
     final noticeValue = this.noticeValue;
     return {
-      'acknowledgementRequired': ?acknowledgementRequired,
-      'field': ?field,
-      'noticeMessage': ?noticeMessage,
-      'noticeValue': ?noticeValue,
+      if (acknowledgementRequired != null) 'acknowledgementRequired': acknowledgementRequired,
+      if (field != null) 'field': field,
+      if (noticeMessage != null) 'noticeMessage': noticeMessage,
+      if (noticeValue != null) 'noticeValue': noticeValue,
     };
   }
 }
@@ -2222,8 +2222,8 @@ class GoogleChromePolicyVersionsV1PolicySchemaRequiredItems {
     final fieldConditions = this.fieldConditions;
     final requiredFields = this.requiredFields;
     return {
-      'fieldConditions': ?fieldConditions,
-      'requiredFields': ?requiredFields,
+      if (fieldConditions != null) 'fieldConditions': fieldConditions,
+      if (requiredFields != null) 'requiredFields': requiredFields,
     };
   }
 }
@@ -2258,8 +2258,8 @@ class GoogleChromePolicyVersionsV1PolicyTargetKey {
     final additionalTargetKeys = this.additionalTargetKeys;
     final targetResource = this.targetResource;
     return {
-      'additionalTargetKeys': ?additionalTargetKeys,
-      'targetResource': ?targetResource,
+      if (additionalTargetKeys != null) 'additionalTargetKeys': additionalTargetKeys,
+      if (targetResource != null) 'targetResource': targetResource,
     };
   }
 }
@@ -2289,7 +2289,7 @@ class GoogleChromePolicyVersionsV1PolicyValue {
   core.Map<core.String, core.dynamic> toJson() {
     final policySchema = this.policySchema;
     final value = this.value;
-    return {'policySchema': ?policySchema, 'value': ?value};
+    return {if (policySchema != null) 'policySchema': policySchema, if (value != null) 'value': value};
   }
 }
 
@@ -2322,7 +2322,7 @@ class GoogleChromePolicyVersionsV1RemoveCertificateRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final networkId = this.networkId;
     final targetResource = this.targetResource;
-    return {'networkId': ?networkId, 'targetResource': ?targetResource};
+    return {if (networkId != null) 'networkId': networkId, if (targetResource != null) 'targetResource': targetResource};
   }
 }
 
@@ -2358,7 +2358,7 @@ class GoogleChromePolicyVersionsV1RemoveNetworkRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final networkId = this.networkId;
     final targetResource = this.targetResource;
-    return {'networkId': ?networkId, 'targetResource': ?targetResource};
+    return {if (networkId != null) 'networkId': networkId, if (targetResource != null) 'targetResource': targetResource};
   }
 }
 
@@ -2418,10 +2418,10 @@ class GoogleChromePolicyVersionsV1ResolveRequest {
     final policySchemaFilter = this.policySchemaFilter;
     final policyTargetKey = this.policyTargetKey;
     return {
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'policySchemaFilter': ?policySchemaFilter,
-      'policyTargetKey': ?policyTargetKey,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (policySchemaFilter != null) 'policySchemaFilter': policySchemaFilter,
+      if (policyTargetKey != null) 'policyTargetKey': policyTargetKey,
     };
   }
 }
@@ -2457,8 +2457,8 @@ class GoogleChromePolicyVersionsV1ResolveResponse {
     final nextPageToken = this.nextPageToken;
     final resolvedPolicies = this.resolvedPolicies;
     return {
-      'nextPageToken': ?nextPageToken,
-      'resolvedPolicies': ?resolvedPolicies,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (resolvedPolicies != null) 'resolvedPolicies': resolvedPolicies,
     };
   }
 }
@@ -2535,10 +2535,10 @@ class GoogleChromePolicyVersionsV1ResolvedPolicy {
     final targetKey = this.targetKey;
     final value = this.value;
     return {
-      'addedSourceKey': ?addedSourceKey,
-      'sourceKey': ?sourceKey,
-      'targetKey': ?targetKey,
-      'value': ?value,
+      if (addedSourceKey != null) 'addedSourceKey': addedSourceKey,
+      if (sourceKey != null) 'sourceKey': sourceKey,
+      if (targetKey != null) 'targetKey': targetKey,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2592,10 +2592,10 @@ class GoogleChromePolicyVersionsV1UpdateGroupPriorityOrderingRequest {
     final policySchema = this.policySchema;
     final policyTargetKey = this.policyTargetKey;
     return {
-      'groupIds': ?groupIds,
-      'policyNamespace': ?policyNamespace,
-      'policySchema': ?policySchema,
-      'policyTargetKey': ?policyTargetKey,
+      if (groupIds != null) 'groupIds': groupIds,
+      if (policyNamespace != null) 'policyNamespace': policyNamespace,
+      if (policySchema != null) 'policySchema': policySchema,
+      if (policyTargetKey != null) 'policyTargetKey': policyTargetKey,
     };
   }
 }
@@ -2617,7 +2617,7 @@ class GoogleChromePolicyVersionsV1UploadPolicyFileRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policyField = this.policyField;
-    return {'policyField': ?policyField};
+    return {if (policyField != null) 'policyField': policyField};
   }
 }
 
@@ -2633,7 +2633,7 @@ class GoogleChromePolicyVersionsV1UploadPolicyFileResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final downloadUri = this.downloadUri;
-    return {'downloadUri': ?downloadUri};
+    return {if (downloadUri != null) 'downloadUri': downloadUri};
   }
 }
 
@@ -2662,8 +2662,8 @@ class GoogleChromePolicyVersionsV1UploadedFileConstraints {
     final sizeLimitBytes = this.sizeLimitBytes;
     final supportedContentTypes = this.supportedContentTypes;
     return {
-      'sizeLimitBytes': ?sizeLimitBytes,
-      'supportedContentTypes': ?supportedContentTypes,
+      if (sizeLimitBytes != null) 'sizeLimitBytes': sizeLimitBytes,
+      if (supportedContentTypes != null) 'supportedContentTypes': supportedContentTypes,
     };
   }
 }
@@ -2754,12 +2754,12 @@ class Proto2DescriptorProto {
     final oneofDecl = this.oneofDecl;
     final visibility = this.visibility;
     return {
-      'enumType': ?enumType,
-      'field': ?field,
-      'name': ?name,
-      'nestedType': ?nestedType,
-      'oneofDecl': ?oneofDecl,
-      'visibility': ?visibility,
+      if (enumType != null) 'enumType': enumType,
+      if (field != null) 'field': field,
+      if (name != null) 'name': name,
+      if (nestedType != null) 'nestedType': nestedType,
+      if (oneofDecl != null) 'oneofDecl': oneofDecl,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -2795,7 +2795,7 @@ class Proto2EnumDescriptorProto {
     final name = this.name;
     final value = this.value;
     final visibility = this.visibility;
-    return {'name': ?name, 'value': ?value, 'visibility': ?visibility};
+    return {if (name != null) 'name': name, if (value != null) 'value': value, if (visibility != null) 'visibility': visibility};
   }
 }
 
@@ -2815,7 +2815,7 @@ class Proto2EnumValueDescriptorProto {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final number = this.number;
-    return {'name': ?name, 'number': ?number};
+    return {if (name != null) 'name': name, if (number != null) 'number': number};
   }
 }
 
@@ -2948,15 +2948,15 @@ class Proto2FieldDescriptorProto {
     final type = this.type;
     final typeName = this.typeName;
     return {
-      'defaultValue': ?defaultValue,
-      'jsonName': ?jsonName,
-      'label': ?label,
-      'name': ?name,
-      'number': ?number,
-      'oneofIndex': ?oneofIndex,
-      'proto3Optional': ?proto3Optional,
-      'type': ?type,
-      'typeName': ?typeName,
+      if (defaultValue != null) 'defaultValue': defaultValue,
+      if (jsonName != null) 'jsonName': jsonName,
+      if (label != null) 'label': label,
+      if (name != null) 'name': name,
+      if (number != null) 'number': number,
+      if (oneofIndex != null) 'oneofIndex': oneofIndex,
+      if (proto3Optional != null) 'proto3Optional': proto3Optional,
+      if (type != null) 'type': type,
+      if (typeName != null) 'typeName': typeName,
     };
   }
 }
@@ -3041,13 +3041,13 @@ class Proto2FileDescriptorProto {
     final package = this.package;
     final syntax = this.syntax;
     return {
-      'editionDeprecated': ?editionDeprecated,
-      'enumType': ?enumType,
-      'messageType': ?messageType,
-      'name': ?name,
-      'optionDependency': ?optionDependency,
-      'package': ?package,
-      'syntax': ?syntax,
+      if (editionDeprecated != null) 'editionDeprecated': editionDeprecated,
+      if (enumType != null) 'enumType': enumType,
+      if (messageType != null) 'messageType': messageType,
+      if (name != null) 'name': name,
+      if (optionDependency != null) 'optionDependency': optionDependency,
+      if (package != null) 'package': package,
+      if (syntax != null) 'syntax': syntax,
     };
   }
 }

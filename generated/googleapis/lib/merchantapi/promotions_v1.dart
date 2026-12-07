@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -101,7 +101,7 @@ class AccountsPromotionsResource {
   /// this method will complete with the same error.
   async.Future<Promotion> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'promotions/v1/' + core.Uri.encodeFull('$name');
@@ -143,7 +143,7 @@ class AccountsPromotionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -200,9 +200,9 @@ class AccountsPromotionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -876,47 +876,47 @@ class Attributes {
     final storeCodesExclusion = this.storeCodesExclusion;
     final storeCodesInclusion = this.storeCodesInclusion;
     return {
-      'audience': ?audience,
-      'brandExclusion': ?brandExclusion,
-      'brandInclusion': ?brandInclusion,
-      'couponValueType': ?couponValueType,
-      'customRedemptionRestriction': ?customRedemptionRestriction,
-      'eventApplicability': ?eventApplicability,
-      'freeGiftDescription': ?freeGiftDescription,
-      'freeGiftItemId': ?freeGiftItemId,
-      'freeGiftValue': ?freeGiftValue,
-      'genericRedemptionCode': ?genericRedemptionCode,
-      'getThisQuantityDiscounted': ?getThisQuantityDiscounted,
-      'googleProductCategories': ?googleProductCategories,
-      'itemGroupIdExclusion': ?itemGroupIdExclusion,
-      'itemGroupIdInclusion': ?itemGroupIdInclusion,
-      'itemIdExclusion': ?itemIdExclusion,
-      'itemIdInclusion': ?itemIdInclusion,
-      'limitQuantity': ?limitQuantity,
-      'limitValue': ?limitValue,
-      'longTitle': ?longTitle,
-      'maxDiscountAmount': ?maxDiscountAmount,
-      'maxMoneyOffAmount': ?maxMoneyOffAmount,
-      'maxPercentOff': ?maxPercentOff,
-      'minMoneyOffAmount': ?minMoneyOffAmount,
-      'minPercentOff': ?minPercentOff,
-      'minimumPurchaseAmount': ?minimumPurchaseAmount,
-      'minimumPurchaseQuantity': ?minimumPurchaseQuantity,
-      'moneyOffAmount': ?moneyOffAmount,
-      'offerType': ?offerType,
-      'percentOff': ?percentOff,
-      'productApplicability': ?productApplicability,
-      'productTypeExclusion': ?productTypeExclusion,
-      'productTypeInclusion': ?productTypeInclusion,
-      'promotionDestinations': ?promotionDestinations,
-      'promotionDisplayTimePeriod': ?promotionDisplayTimePeriod,
-      'promotionEffectiveTimePeriod': ?promotionEffectiveTimePeriod,
-      'promotionUrl': ?promotionUrl,
-      'redemptionRestriction': ?redemptionRestriction,
-      'regionIdInclusion': ?regionIdInclusion,
-      'storeApplicability': ?storeApplicability,
-      'storeCodesExclusion': ?storeCodesExclusion,
-      'storeCodesInclusion': ?storeCodesInclusion,
+      if (audience != null) 'audience': audience,
+      if (brandExclusion != null) 'brandExclusion': brandExclusion,
+      if (brandInclusion != null) 'brandInclusion': brandInclusion,
+      if (couponValueType != null) 'couponValueType': couponValueType,
+      if (customRedemptionRestriction != null) 'customRedemptionRestriction': customRedemptionRestriction,
+      if (eventApplicability != null) 'eventApplicability': eventApplicability,
+      if (freeGiftDescription != null) 'freeGiftDescription': freeGiftDescription,
+      if (freeGiftItemId != null) 'freeGiftItemId': freeGiftItemId,
+      if (freeGiftValue != null) 'freeGiftValue': freeGiftValue,
+      if (genericRedemptionCode != null) 'genericRedemptionCode': genericRedemptionCode,
+      if (getThisQuantityDiscounted != null) 'getThisQuantityDiscounted': getThisQuantityDiscounted,
+      if (googleProductCategories != null) 'googleProductCategories': googleProductCategories,
+      if (itemGroupIdExclusion != null) 'itemGroupIdExclusion': itemGroupIdExclusion,
+      if (itemGroupIdInclusion != null) 'itemGroupIdInclusion': itemGroupIdInclusion,
+      if (itemIdExclusion != null) 'itemIdExclusion': itemIdExclusion,
+      if (itemIdInclusion != null) 'itemIdInclusion': itemIdInclusion,
+      if (limitQuantity != null) 'limitQuantity': limitQuantity,
+      if (limitValue != null) 'limitValue': limitValue,
+      if (longTitle != null) 'longTitle': longTitle,
+      if (maxDiscountAmount != null) 'maxDiscountAmount': maxDiscountAmount,
+      if (maxMoneyOffAmount != null) 'maxMoneyOffAmount': maxMoneyOffAmount,
+      if (maxPercentOff != null) 'maxPercentOff': maxPercentOff,
+      if (minMoneyOffAmount != null) 'minMoneyOffAmount': minMoneyOffAmount,
+      if (minPercentOff != null) 'minPercentOff': minPercentOff,
+      if (minimumPurchaseAmount != null) 'minimumPurchaseAmount': minimumPurchaseAmount,
+      if (minimumPurchaseQuantity != null) 'minimumPurchaseQuantity': minimumPurchaseQuantity,
+      if (moneyOffAmount != null) 'moneyOffAmount': moneyOffAmount,
+      if (offerType != null) 'offerType': offerType,
+      if (percentOff != null) 'percentOff': percentOff,
+      if (productApplicability != null) 'productApplicability': productApplicability,
+      if (productTypeExclusion != null) 'productTypeExclusion': productTypeExclusion,
+      if (productTypeInclusion != null) 'productTypeInclusion': productTypeInclusion,
+      if (promotionDestinations != null) 'promotionDestinations': promotionDestinations,
+      if (promotionDisplayTimePeriod != null) 'promotionDisplayTimePeriod': promotionDisplayTimePeriod,
+      if (promotionEffectiveTimePeriod != null) 'promotionEffectiveTimePeriod': promotionEffectiveTimePeriod,
+      if (promotionUrl != null) 'promotionUrl': promotionUrl,
+      if (redemptionRestriction != null) 'redemptionRestriction': redemptionRestriction,
+      if (regionIdInclusion != null) 'regionIdInclusion': regionIdInclusion,
+      if (storeApplicability != null) 'storeApplicability': storeApplicability,
+      if (storeCodesExclusion != null) 'storeCodesExclusion': storeCodesExclusion,
+      if (storeCodesInclusion != null) 'storeCodesInclusion': storeCodesInclusion,
     };
   }
 }
@@ -957,7 +957,7 @@ class CustomAttribute {
     final groupValues = this.groupValues;
     final name = this.name;
     final value = this.value;
-    return {'groupValues': ?groupValues, 'name': ?name, 'value': ?value};
+    return {if (groupValues != null) 'groupValues': groupValues, if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -1033,7 +1033,7 @@ class DestinationStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final reportingContext = this.reportingContext;
     final status = this.status;
-    return {'reportingContext': ?reportingContext, 'status': ?status};
+    return {if (reportingContext != null) 'reportingContext': reportingContext, if (status != null) 'status': status};
   }
 }
 
@@ -1066,7 +1066,7 @@ class InsertPromotionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dataSource = this.dataSource;
     final promotion = this.promotion;
-    return {'dataSource': ?dataSource, 'promotion': ?promotion};
+    return {if (dataSource != null) 'dataSource': dataSource, if (promotion != null) 'promotion': promotion};
   }
 }
 
@@ -1211,15 +1211,15 @@ class ItemLevelIssue {
     final resolution = this.resolution;
     final severity = this.severity;
     return {
-      'applicableCountries': ?applicableCountries,
-      'attribute': ?attribute,
-      'code': ?code,
-      'description': ?description,
-      'detail': ?detail,
-      'documentation': ?documentation,
-      'reportingContext': ?reportingContext,
-      'resolution': ?resolution,
-      'severity': ?severity,
+      if (applicableCountries != null) 'applicableCountries': applicableCountries,
+      if (attribute != null) 'attribute': attribute,
+      if (code != null) 'code': code,
+      if (description != null) 'description': description,
+      if (detail != null) 'detail': detail,
+      if (documentation != null) 'documentation': documentation,
+      if (reportingContext != null) 'reportingContext': reportingContext,
+      if (resolution != null) 'resolution': resolution,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -1251,7 +1251,7 @@ class ListPromotionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final promotions = this.promotions;
-    return {'nextPageToken': ?nextPageToken, 'promotions': ?promotions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (promotions != null) 'promotions': promotions};
   }
 }
 
@@ -1407,16 +1407,16 @@ class Promotion {
     final targetCountry = this.targetCountry;
     final versionNumber = this.versionNumber;
     return {
-      'attributes': ?attributes,
-      'contentLanguage': ?contentLanguage,
-      'customAttributes': ?customAttributes,
-      'dataSource': ?dataSource,
-      'name': ?name,
-      'promotionId': ?promotionId,
-      'promotionStatus': ?promotionStatus,
-      'redemptionChannel': ?redemptionChannel,
-      'targetCountry': ?targetCountry,
-      'versionNumber': ?versionNumber,
+      if (attributes != null) 'attributes': attributes,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (dataSource != null) 'dataSource': dataSource,
+      if (name != null) 'name': name,
+      if (promotionId != null) 'promotionId': promotionId,
+      if (promotionStatus != null) 'promotionStatus': promotionStatus,
+      if (redemptionChannel != null) 'redemptionChannel': redemptionChannel,
+      if (targetCountry != null) 'targetCountry': targetCountry,
+      if (versionNumber != null) 'versionNumber': versionNumber,
     };
   }
 }
@@ -1480,10 +1480,10 @@ class PromotionStatus {
     final itemLevelIssues = this.itemLevelIssues;
     final lastUpdateDate = this.lastUpdateDate;
     return {
-      'creationDate': ?creationDate,
-      'destinationStatuses': ?destinationStatuses,
-      'itemLevelIssues': ?itemLevelIssues,
-      'lastUpdateDate': ?lastUpdateDate,
+      if (creationDate != null) 'creationDate': creationDate,
+      if (destinationStatuses != null) 'destinationStatuses': destinationStatuses,
+      if (itemLevelIssues != null) 'itemLevelIssues': itemLevelIssues,
+      if (lastUpdateDate != null) 'lastUpdateDate': lastUpdateDate,
     };
   }
 }

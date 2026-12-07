@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides a historical view of activity in Google Drive.
@@ -96,7 +96,7 @@ class ActivityResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/activity:query';
@@ -174,11 +174,11 @@ class Action {
     final timeRange = this.timeRange;
     final timestamp = this.timestamp;
     return {
-      'actor': ?actor,
-      'detail': ?detail,
-      'target': ?target,
-      'timeRange': ?timeRange,
-      'timestamp': ?timestamp,
+      if (actor != null) 'actor': actor,
+      if (detail != null) 'detail': detail,
+      if (target != null) 'target': target,
+      if (timeRange != null) 'timeRange': timeRange,
+      if (timestamp != null) 'timestamp': timestamp,
     };
   }
 }
@@ -316,18 +316,18 @@ class ActionDetail {
     final restore = this.restore;
     final settingsChange = this.settingsChange;
     return {
-      'appliedLabelChange': ?appliedLabelChange,
-      'comment': ?comment,
-      'create': ?create,
-      'delete': ?delete,
-      'dlpChange': ?dlpChange,
-      'edit': ?edit,
-      'move': ?move,
-      'permissionChange': ?permissionChange,
-      'reference': ?reference,
-      'rename': ?rename,
-      'restore': ?restore,
-      'settingsChange': ?settingsChange,
+      if (appliedLabelChange != null) 'appliedLabelChange': appliedLabelChange,
+      if (comment != null) 'comment': comment,
+      if (create != null) 'create': create,
+      if (delete != null) 'delete': delete,
+      if (dlpChange != null) 'dlpChange': dlpChange,
+      if (edit != null) 'edit': edit,
+      if (move != null) 'move': move,
+      if (permissionChange != null) 'permissionChange': permissionChange,
+      if (reference != null) 'reference': reference,
+      if (rename != null) 'rename': rename,
+      if (restore != null) 'restore': restore,
+      if (settingsChange != null) 'settingsChange': settingsChange,
     };
   }
 }
@@ -393,11 +393,11 @@ class Actor {
     final system = this.system;
     final user = this.user;
     return {
-      'administrator': ?administrator,
-      'anonymous': ?anonymous,
-      'impersonation': ?impersonation,
-      'system': ?system,
-      'user': ?user,
+      if (administrator != null) 'administrator': administrator,
+      if (anonymous != null) 'anonymous': anonymous,
+      if (impersonation != null) 'impersonation': impersonation,
+      if (system != null) 'system': system,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -428,7 +428,7 @@ class ApplicationReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -452,7 +452,7 @@ class AppliedLabelChange {
 
   core.Map<core.String, core.dynamic> toJson() {
     final changes = this.changes;
-    return {'changes': ?changes};
+    return {if (changes != null) 'changes': changes};
   }
 }
 
@@ -504,10 +504,10 @@ class AppliedLabelChangeDetail {
     final title = this.title;
     final types = this.types;
     return {
-      'fieldChanges': ?fieldChanges,
-      'label': ?label,
-      'title': ?title,
-      'types': ?types,
+      if (fieldChanges != null) 'fieldChanges': fieldChanges,
+      if (label != null) 'label': label,
+      if (title != null) 'title': title,
+      if (types != null) 'types': types,
     };
   }
 }
@@ -544,7 +544,7 @@ class Assignment {
   core.Map<core.String, core.dynamic> toJson() {
     final assignedUser = this.assignedUser;
     final subtype = this.subtype;
-    return {'assignedUser': ?assignedUser, 'subtype': ?subtype};
+    return {if (assignedUser != null) 'assignedUser': assignedUser, if (subtype != null) 'subtype': subtype};
   }
 }
 
@@ -595,10 +595,10 @@ class Comment {
     final post = this.post;
     final suggestion = this.suggestion;
     return {
-      'assignment': ?assignment,
-      'mentionedUsers': ?mentionedUsers,
-      'post': ?post,
-      'suggestion': ?suggestion,
+      if (assignment != null) 'assignment': assignment,
+      if (mentionedUsers != null) 'mentionedUsers': mentionedUsers,
+      if (post != null) 'post': post,
+      if (suggestion != null) 'suggestion': suggestion,
     };
   }
 }
@@ -635,7 +635,7 @@ class ConsolidationStrategy {
   core.Map<core.String, core.dynamic> toJson() {
     final legacy = this.legacy;
     final none = this.none;
-    return {'legacy': ?legacy, 'none': ?none};
+    return {if (legacy != null) 'legacy': legacy, if (none != null) 'none': none};
   }
 }
 
@@ -657,7 +657,7 @@ class Copy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final originalObject = this.originalObject;
-    return {'originalObject': ?originalObject};
+    return {if (originalObject != null) 'originalObject': originalObject};
   }
 }
 
@@ -698,7 +698,7 @@ class Create {
     final copy = this.copy;
     final new_ = this.new_;
     final upload = this.upload;
-    return {'copy': ?copy, 'new': ?new_, 'upload': ?upload};
+    return {if (copy != null) 'copy': copy, if (new_ != null) 'new': new_, if (upload != null) 'upload': upload};
   }
 }
 
@@ -720,7 +720,7 @@ class DataLeakPreventionChange {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -735,7 +735,7 @@ class Date {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -754,7 +754,7 @@ class Delete {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -780,7 +780,7 @@ class Domain {
   core.Map<core.String, core.dynamic> toJson() {
     final legacyId = this.legacyId;
     final name = this.name;
-    return {'legacyId': ?legacyId, 'name': ?name};
+    return {if (legacyId != null) 'legacyId': legacyId, if (name != null) 'name': name};
   }
 }
 
@@ -815,7 +815,7 @@ class Drive {
     final name = this.name;
     final root = this.root;
     final title = this.title;
-    return {'name': ?name, 'root': ?root, 'title': ?title};
+    return {if (name != null) 'name': name, if (root != null) 'root': root, if (title != null) 'title': title};
   }
 }
 
@@ -904,12 +904,12 @@ class DriveActivity {
     final timeRange = this.timeRange;
     final timestamp = this.timestamp;
     return {
-      'actions': ?actions,
-      'actors': ?actors,
-      'primaryActionDetail': ?primaryActionDetail,
-      'targets': ?targets,
-      'timeRange': ?timeRange,
-      'timestamp': ?timestamp,
+      if (actions != null) 'actions': actions,
+      if (actors != null) 'actors': actors,
+      if (primaryActionDetail != null) 'primaryActionDetail': primaryActionDetail,
+      if (targets != null) 'targets': targets,
+      if (timeRange != null) 'timeRange': timeRange,
+      if (timestamp != null) 'timestamp': timestamp,
     };
   }
 }
@@ -934,7 +934,7 @@ class DriveFolder {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -1029,14 +1029,14 @@ class DriveItem {
     final owner = this.owner;
     final title = this.title;
     return {
-      'driveFile': ?driveFile,
-      'driveFolder': ?driveFolder,
-      'file': ?file,
-      'folder': ?folder,
-      'mimeType': ?mimeType,
-      'name': ?name,
-      'owner': ?owner,
-      'title': ?title,
+      if (driveFile != null) 'driveFile': driveFile,
+      if (driveFolder != null) 'driveFolder': driveFolder,
+      if (file != null) 'file': file,
+      if (folder != null) 'folder': folder,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (name != null) 'name': name,
+      if (owner != null) 'owner': owner,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1114,12 +1114,12 @@ class DriveItemReference {
     final name = this.name;
     final title = this.title;
     return {
-      'driveFile': ?driveFile,
-      'driveFolder': ?driveFolder,
-      'file': ?file,
-      'folder': ?folder,
-      'name': ?name,
-      'title': ?title,
+      if (driveFile != null) 'driveFile': driveFile,
+      if (driveFolder != null) 'driveFolder': driveFolder,
+      if (file != null) 'file': file,
+      if (folder != null) 'folder': folder,
+      if (name != null) 'name': name,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1146,7 +1146,7 @@ class DriveReference {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final title = this.title;
-    return {'name': ?name, 'title': ?title};
+    return {if (name != null) 'name': name, if (title != null) 'title': title};
   }
 }
 
@@ -1244,14 +1244,14 @@ class FieldValue {
     final user = this.user;
     final userList = this.userList;
     return {
-      'date': ?date,
-      'integer': ?integer,
-      'selection': ?selection,
-      'selectionList': ?selectionList,
-      'text': ?text,
-      'textList': ?textList,
-      'user': ?user,
-      'userList': ?userList,
+      if (date != null) 'date': date,
+      if (integer != null) 'integer': integer,
+      if (selection != null) 'selection': selection,
+      if (selectionList != null) 'selectionList': selectionList,
+      if (text != null) 'text': text,
+      if (textList != null) 'textList': textList,
+      if (user != null) 'user': user,
+      if (userList != null) 'userList': userList,
     };
   }
 }
@@ -1307,10 +1307,10 @@ class FieldValueChange {
     final newValue = this.newValue;
     final oldValue = this.oldValue;
     return {
-      'displayName': ?displayName,
-      'fieldId': ?fieldId,
-      'newValue': ?newValue,
-      'oldValue': ?oldValue,
+      if (displayName != null) 'displayName': displayName,
+      if (fieldId != null) 'fieldId': fieldId,
+      if (newValue != null) 'newValue': newValue,
+      if (oldValue != null) 'oldValue': oldValue,
     };
   }
 }
@@ -1365,10 +1365,10 @@ class FileComment {
     final linkToDiscussion = this.linkToDiscussion;
     final parent = this.parent;
     return {
-      'legacyCommentId': ?legacyCommentId,
-      'legacyDiscussionId': ?legacyDiscussionId,
-      'linkToDiscussion': ?linkToDiscussion,
-      'parent': ?parent,
+      if (legacyCommentId != null) 'legacyCommentId': legacyCommentId,
+      if (legacyDiscussionId != null) 'legacyDiscussionId': legacyDiscussionId,
+      if (linkToDiscussion != null) 'linkToDiscussion': linkToDiscussion,
+      if (parent != null) 'parent': parent,
     };
   }
 }
@@ -1393,7 +1393,7 @@ class Folder {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -1416,7 +1416,7 @@ class Group {
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
     final title = this.title;
-    return {'email': ?email, 'title': ?title};
+    return {if (email != null) 'email': email, if (title != null) 'title': title};
   }
 }
 
@@ -1442,7 +1442,7 @@ class Impersonation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final impersonatedUser = this.impersonatedUser;
-    return {'impersonatedUser': ?impersonatedUser};
+    return {if (impersonatedUser != null) 'impersonatedUser': impersonatedUser};
   }
 }
 
@@ -1458,7 +1458,7 @@ class Integer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -1485,7 +1485,7 @@ class KnownUser {
   core.Map<core.String, core.dynamic> toJson() {
     final isCurrentUser = this.isCurrentUser;
     final personName = this.personName;
-    return {'isCurrentUser': ?isCurrentUser, 'personName': ?personName};
+    return {if (isCurrentUser != null) 'isCurrentUser': isCurrentUser, if (personName != null) 'personName': personName};
   }
 }
 
@@ -1529,7 +1529,7 @@ class Move {
   core.Map<core.String, core.dynamic> toJson() {
     final addedParents = this.addedParents;
     final removedParents = this.removedParents;
-    return {'addedParents': ?addedParents, 'removedParents': ?removedParents};
+    return {if (addedParents != null) 'addedParents': addedParents, if (removedParents != null) 'removedParents': removedParents};
   }
 }
 
@@ -1588,10 +1588,10 @@ class Owner {
     final teamDrive = this.teamDrive;
     final user = this.user;
     return {
-      'domain': ?domain,
-      'drive': ?drive,
-      'teamDrive': ?teamDrive,
-      'user': ?user,
+      if (domain != null) 'domain': domain,
+      if (drive != null) 'drive': drive,
+      if (teamDrive != null) 'teamDrive': teamDrive,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -1679,12 +1679,12 @@ class Permission {
     final role = this.role;
     final user = this.user;
     return {
-      'allowDiscovery': ?allowDiscovery,
-      'anyone': ?anyone,
-      'domain': ?domain,
-      'group': ?group,
-      'role': ?role,
-      'user': ?user,
+      if (allowDiscovery != null) 'allowDiscovery': allowDiscovery,
+      if (anyone != null) 'anyone': anyone,
+      if (domain != null) 'domain': domain,
+      if (group != null) 'group': group,
+      if (role != null) 'role': role,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -1721,8 +1721,8 @@ class PermissionChange {
     final addedPermissions = this.addedPermissions;
     final removedPermissions = this.removedPermissions;
     return {
-      'addedPermissions': ?addedPermissions,
-      'removedPermissions': ?removedPermissions,
+      if (addedPermissions != null) 'addedPermissions': addedPermissions,
+      if (removedPermissions != null) 'removedPermissions': removedPermissions,
     };
   }
 }
@@ -1747,7 +1747,7 @@ class Post {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subtype = this.subtype;
-    return {'subtype': ?subtype};
+    return {if (subtype != null) 'subtype': subtype};
   }
 }
 
@@ -1831,12 +1831,12 @@ class QueryDriveActivityRequest {
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
     return {
-      'ancestorName': ?ancestorName,
-      'consolidationStrategy': ?consolidationStrategy,
-      'filter': ?filter,
-      'itemName': ?itemName,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
+      if (ancestorName != null) 'ancestorName': ancestorName,
+      if (consolidationStrategy != null) 'consolidationStrategy': consolidationStrategy,
+      if (filter != null) 'filter': filter,
+      if (itemName != null) 'itemName': itemName,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
     };
   }
 }
@@ -1867,7 +1867,7 @@ class QueryDriveActivityResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final activities = this.activities;
     final nextPageToken = this.nextPageToken;
-    return {'activities': ?activities, 'nextPageToken': ?nextPageToken};
+    return {if (activities != null) 'activities': activities, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1890,7 +1890,7 @@ class Rename {
   core.Map<core.String, core.dynamic> toJson() {
     final newTitle = this.newTitle;
     final oldTitle = this.oldTitle;
-    return {'newTitle': ?newTitle, 'oldTitle': ?oldTitle};
+    return {if (newTitle != null) 'newTitle': newTitle, if (oldTitle != null) 'oldTitle': oldTitle};
   }
 }
 
@@ -1908,7 +1908,7 @@ class Restore {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -1951,7 +1951,7 @@ class RestrictionChange {
   core.Map<core.String, core.dynamic> toJson() {
     final feature = this.feature;
     final newRestriction = this.newRestriction;
-    return {'feature': ?feature, 'newRestriction': ?newRestriction};
+    return {if (feature != null) 'feature': feature, if (newRestriction != null) 'newRestriction': newRestriction};
   }
 }
 
@@ -1975,7 +1975,7 @@ class Selection {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final value = this.value;
-    return {'displayName': ?displayName, 'value': ?value};
+    return {if (displayName != null) 'displayName': displayName, if (value != null) 'value': value};
   }
 }
 
@@ -1999,7 +1999,7 @@ class SelectionList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -2023,7 +2023,7 @@ class SettingsChange {
 
   core.Map<core.String, core.dynamic> toJson() {
     final restrictionChanges = this.restrictionChanges;
-    return {'restrictionChanges': ?restrictionChanges};
+    return {if (restrictionChanges != null) 'restrictionChanges': restrictionChanges};
   }
 }
 
@@ -2039,7 +2039,7 @@ class SingleUser {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -2065,7 +2065,7 @@ class Suggestion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subtype = this.subtype;
-    return {'subtype': ?subtype};
+    return {if (subtype != null) 'subtype': subtype};
   }
 }
 
@@ -2087,7 +2087,7 @@ class SystemEvent {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -2143,10 +2143,10 @@ class Target {
     final fileComment = this.fileComment;
     final teamDrive = this.teamDrive;
     return {
-      'drive': ?drive,
-      'driveItem': ?driveItem,
-      'fileComment': ?fileComment,
-      'teamDrive': ?teamDrive,
+      if (drive != null) 'drive': drive,
+      if (driveItem != null) 'driveItem': driveItem,
+      if (fileComment != null) 'fileComment': fileComment,
+      if (teamDrive != null) 'teamDrive': teamDrive,
     };
   }
 }
@@ -2190,7 +2190,7 @@ class TargetReference {
     final drive = this.drive;
     final driveItem = this.driveItem;
     final teamDrive = this.teamDrive;
-    return {'drive': ?drive, 'driveItem': ?driveItem, 'teamDrive': ?teamDrive};
+    return {if (drive != null) 'drive': drive, if (driveItem != null) 'driveItem': driveItem, if (teamDrive != null) 'teamDrive': teamDrive};
   }
 }
 
@@ -2222,7 +2222,7 @@ class TeamDrive {
     final name = this.name;
     final root = this.root;
     final title = this.title;
-    return {'name': ?name, 'root': ?root, 'title': ?title};
+    return {if (name != null) 'name': name, if (root != null) 'root': root, if (title != null) 'title': title};
   }
 }
 
@@ -2245,7 +2245,7 @@ class TeamDriveReference {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final title = this.title;
-    return {'name': ?name, 'title': ?title};
+    return {if (name != null) 'name': name, if (title != null) 'title': title};
   }
 }
 
@@ -2260,7 +2260,7 @@ class Text {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -2283,7 +2283,7 @@ class TextList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -2306,7 +2306,7 @@ class TimeRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -2353,9 +2353,9 @@ class User {
     final knownUser = this.knownUser;
     final unknownUser = this.unknownUser;
     return {
-      'deletedUser': ?deletedUser,
-      'knownUser': ?knownUser,
-      'unknownUser': ?unknownUser,
+      if (deletedUser != null) 'deletedUser': deletedUser,
+      if (knownUser != null) 'knownUser': knownUser,
+      if (unknownUser != null) 'unknownUser': unknownUser,
     };
   }
 }
@@ -2380,6 +2380,6 @@ class UserList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }

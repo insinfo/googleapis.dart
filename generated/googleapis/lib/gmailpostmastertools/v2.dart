@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Postmaster Tools API is a RESTful API that provides programmatic access
@@ -117,7 +117,7 @@ class DomainStatsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/domainStats:batchQuery';
@@ -169,7 +169,7 @@ class DomainsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/domains';
@@ -205,7 +205,7 @@ class DomainsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -243,7 +243,7 @@ class DomainsResource {
   /// this method will complete with the same error.
   async.Future<Domain> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -282,7 +282,7 @@ class DomainsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -329,10 +329,8 @@ class DomainsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'verificationMethod': ?verificationMethod == null
-          ? null
-          : [verificationMethod],
-      'fields': ?$fields == null ? null : [$fields],
+      if (verificationMethod != null) 'verificationMethod': [verificationMethod],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -379,9 +377,9 @@ class DomainsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/domains';
@@ -426,7 +424,7 @@ class DomainsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':verify';
@@ -479,7 +477,7 @@ class DomainsDomainStatsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/domainStats:query';
@@ -531,7 +529,7 @@ class DomainsUsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/users';
@@ -568,7 +566,7 @@ class DomainsUsersResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -604,7 +602,7 @@ class DomainsUsersResource {
   /// this method will complete with the same error.
   async.Future<User> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -650,9 +648,9 @@ class DomainsUsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/users';
@@ -703,8 +701,8 @@ class DomainsUsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -783,7 +781,7 @@ class BaseMetric {
 
   core.Map<core.String, core.dynamic> toJson() {
     final standardMetric = this.standardMetric;
-    return {'standardMetric': ?standardMetric};
+    return {if (standardMetric != null) 'standardMetric': standardMetric};
   }
 }
 
@@ -812,7 +810,7 @@ class BatchQueryDomainStatsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -839,7 +837,7 @@ class BatchQueryDomainStatsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -870,7 +868,7 @@ class BatchQueryDomainStatsResult {
   core.Map<core.String, core.dynamic> toJson() {
     final error = this.error;
     final response = this.response;
-    return {'error': ?error, 'response': ?response};
+    return {if (error != null) 'error': error, if (response != null) 'response': response};
   }
 }
 
@@ -917,7 +915,7 @@ class ComplianceRowData {
   core.Map<core.String, core.dynamic> toJson() {
     final requirement = this.requirement;
     final status = this.status;
-    return {'requirement': ?requirement, 'status': ?status};
+    return {if (requirement != null) 'requirement': requirement, if (status != null) 'status': status};
   }
 }
 
@@ -941,7 +939,7 @@ class ComplianceStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
-    return {'status': ?status};
+    return {if (status != null) 'status': status};
   }
 }
 
@@ -962,7 +960,7 @@ class CreateDomainRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final domainId = this.domainId;
-    return {'domainId': ?domainId};
+    return {if (domainId != null) 'domainId': domainId};
   }
 }
 
@@ -998,7 +996,7 @@ class CreateUserRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final permission = this.permission;
     final userId = this.userId;
-    return {'permission': ?permission, 'userId': ?userId};
+    return {if (permission != null) 'permission': permission, if (userId != null) 'userId': userId};
   }
 }
 
@@ -1035,7 +1033,7 @@ class DateList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dates = this.dates;
-    return {'dates': ?dates};
+    return {if (dates != null) 'dates': dates};
   }
 }
 
@@ -1068,7 +1066,7 @@ class DateRange {
   core.Map<core.String, core.dynamic> toJson() {
     final end = this.end;
     final start = this.start;
-    return {'end': ?end, 'start': ?start};
+    return {if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -1094,7 +1092,7 @@ class DateRanges {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dateRanges = this.dateRanges;
-    return {'dateRanges': ?dateRanges};
+    return {if (dateRanges != null) 'dateRanges': dateRanges};
   }
 }
 
@@ -1138,7 +1136,7 @@ class DeliverabilityStatusVerdict {
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
     final state = this.state;
-    return {'reason': ?reason, 'state': ?state};
+    return {if (reason != null) 'reason': reason, if (state != null) 'state': state};
   }
 }
 
@@ -1204,11 +1202,11 @@ class Domain {
     final permission = this.permission;
     final verificationState = this.verificationState;
     return {
-      'createTime': ?createTime,
-      'lastVerifyTime': ?lastVerifyTime,
-      'name': ?name,
-      'permission': ?permission,
-      'verificationState': ?verificationState,
+      if (createTime != null) 'createTime': createTime,
+      if (lastVerifyTime != null) 'lastVerifyTime': lastVerifyTime,
+      if (name != null) 'name': name,
+      if (permission != null) 'permission': permission,
+      if (verificationState != null) 'verificationState': verificationState,
     };
   }
 }
@@ -1281,11 +1279,11 @@ class DomainComplianceData {
     final oneClickUnsubscribeVerdict = this.oneClickUnsubscribeVerdict;
     final rowData = this.rowData;
     return {
-      'deliverabilityStatusVerdict': ?deliverabilityStatusVerdict,
-      'domainId': ?domainId,
-      'honorUnsubscribeVerdict': ?honorUnsubscribeVerdict,
-      'oneClickUnsubscribeVerdict': ?oneClickUnsubscribeVerdict,
-      'rowData': ?rowData,
+      if (deliverabilityStatusVerdict != null) 'deliverabilityStatusVerdict': deliverabilityStatusVerdict,
+      if (domainId != null) 'domainId': domainId,
+      if (honorUnsubscribeVerdict != null) 'honorUnsubscribeVerdict': honorUnsubscribeVerdict,
+      if (oneClickUnsubscribeVerdict != null) 'oneClickUnsubscribeVerdict': oneClickUnsubscribeVerdict,
+      if (rowData != null) 'rowData': rowData,
     };
   }
 }
@@ -1338,9 +1336,9 @@ class DomainComplianceStatus {
     final name = this.name;
     final subdomainComplianceData = this.subdomainComplianceData;
     return {
-      'complianceData': ?complianceData,
-      'name': ?name,
-      'subdomainComplianceData': ?subdomainComplianceData,
+      if (complianceData != null) 'complianceData': complianceData,
+      if (name != null) 'name': name,
+      if (subdomainComplianceData != null) 'subdomainComplianceData': subdomainComplianceData,
     };
   }
 }
@@ -1394,7 +1392,7 @@ class DomainStat {
     final metric = this.metric;
     final name = this.name;
     final value = this.value;
-    return {'date': ?date, 'metric': ?metric, 'name': ?name, 'value': ?value};
+    return {if (date != null) 'date': date, if (metric != null) 'metric': metric, if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -1431,9 +1429,9 @@ class DomainVerificationToken {
     final token = this.token;
     final verificationMethod = this.verificationMethod;
     return {
-      'name': ?name,
-      'token': ?token,
-      'verificationMethod': ?verificationMethod,
+      if (name != null) 'name': name,
+      if (token != null) 'token': token,
+      if (verificationMethod != null) 'verificationMethod': verificationMethod,
     };
   }
 }
@@ -1480,7 +1478,7 @@ class HonorUnsubscribeVerdict {
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
     final status = this.status;
-    return {'reason': ?reason, 'status': ?status};
+    return {if (reason != null) 'reason': reason, if (status != null) 'status': status};
   }
 }
 
@@ -1509,7 +1507,7 @@ class ListDomainsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final domains = this.domains;
     final nextPageToken = this.nextPageToken;
-    return {'domains': ?domains, 'nextPageToken': ?nextPageToken};
+    return {if (domains != null) 'domains': domains, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1539,7 +1537,7 @@ class ListUsersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final users = this.users;
-    return {'nextPageToken': ?nextPageToken, 'users': ?users};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (users != null) 'users': users};
   }
 }
 
@@ -1580,7 +1578,7 @@ class MetricDefinition {
     final baseMetric = this.baseMetric;
     final filter = this.filter;
     final name = this.name;
-    return {'baseMetric': ?baseMetric, 'filter': ?filter, 'name': ?name};
+    return {if (baseMetric != null) 'baseMetric': baseMetric, if (filter != null) 'filter': filter, if (name != null) 'name': name};
   }
 }
 
@@ -1620,7 +1618,7 @@ class OneClickUnsubscribeVerdict {
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
     final status = this.status;
-    return {'reason': ?reason, 'status': ?status};
+    return {if (reason != null) 'reason': reason, if (status != null) 'status': status};
   }
 }
 
@@ -1715,12 +1713,12 @@ class QueryDomainStatsRequest {
     final parent = this.parent;
     final timeQuery = this.timeQuery;
     return {
-      'aggregationGranularity': ?aggregationGranularity,
-      'metricDefinitions': ?metricDefinitions,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'parent': ?parent,
-      'timeQuery': ?timeQuery,
+      if (aggregationGranularity != null) 'aggregationGranularity': aggregationGranularity,
+      if (metricDefinitions != null) 'metricDefinitions': metricDefinitions,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (parent != null) 'parent': parent,
+      if (timeQuery != null) 'timeQuery': timeQuery,
     };
   }
 }
@@ -1754,7 +1752,7 @@ class QueryDomainStatsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final domainStats = this.domainStats;
     final nextPageToken = this.nextPageToken;
-    return {'domainStats': ?domainStats, 'nextPageToken': ?nextPageToken};
+    return {if (domainStats != null) 'domainStats': domainStats, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1803,11 +1801,11 @@ class StatisticValue {
     final stringList = this.stringList;
     final stringValue = this.stringValue;
     return {
-      'doubleValue': ?doubleValue,
-      'floatValue': ?floatValue,
-      'intValue': ?intValue,
-      'stringList': ?stringList,
-      'stringValue': ?stringValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (floatValue != null) 'floatValue': floatValue,
+      if (intValue != null) 'intValue': intValue,
+      if (stringList != null) 'stringList': stringList,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -1851,7 +1849,7 @@ class TimeQuery {
   core.Map<core.String, core.dynamic> toJson() {
     final dateList = this.dateList;
     final dateRanges = this.dateRanges;
-    return {'dateList': ?dateList, 'dateRanges': ?dateRanges};
+    return {if (dateList != null) 'dateList': dateList, if (dateRanges != null) 'dateRanges': dateRanges};
   }
 }
 
@@ -1910,11 +1908,11 @@ class User {
     final permission = this.permission;
     final user = this.user;
     return {
-      'accessGranter': ?accessGranter,
-      'createTime': ?createTime,
-      'name': ?name,
-      'permission': ?permission,
-      'user': ?user,
+      if (accessGranter != null) 'accessGranter': accessGranter,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (permission != null) 'permission': permission,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -1940,7 +1938,7 @@ class VerifyDomainRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final verificationMethod = this.verificationMethod;
-    return {'verificationMethod': ?verificationMethod};
+    return {if (verificationMethod != null) 'verificationMethod': verificationMethod};
   }
 }
 

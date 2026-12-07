@@ -43,13 +43,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class DatalineageApi {
@@ -136,7 +136,7 @@ class FoldersLocationsConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -181,7 +181,7 @@ class FoldersLocationsConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -250,7 +250,7 @@ class OrganizationsLocationsConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -296,7 +296,7 @@ class OrganizationsLocationsConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -372,7 +372,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -429,8 +429,8 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -494,7 +494,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -543,7 +543,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':searchLinks';
@@ -592,7 +592,7 @@ class ProjectsLocationsConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -637,7 +637,7 @@ class ProjectsLocationsConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -696,7 +696,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -739,7 +739,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -780,7 +780,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -837,13 +837,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -900,8 +898,8 @@ class ProjectsLocationsProcessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/processes';
@@ -944,8 +942,8 @@ class ProjectsLocationsProcessesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -983,7 +981,7 @@ class ProjectsLocationsProcessesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1035,9 +1033,9 @@ class ProjectsLocationsProcessesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/processes';
@@ -1095,10 +1093,10 @@ class ProjectsLocationsProcessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1156,8 +1154,8 @@ class ProjectsLocationsProcessesRunsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/runs';
@@ -1200,8 +1198,8 @@ class ProjectsLocationsProcessesRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1239,7 +1237,7 @@ class ProjectsLocationsProcessesRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1292,9 +1290,9 @@ class ProjectsLocationsProcessesRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/runs';
@@ -1347,9 +1345,9 @@ class ProjectsLocationsProcessesRunsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1406,8 +1404,8 @@ class ProjectsLocationsProcessesRunsLineageEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/lineageEvents';
@@ -1450,8 +1448,8 @@ class ProjectsLocationsProcessesRunsLineageEventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1489,7 +1487,7 @@ class ProjectsLocationsProcessesRunsLineageEventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1543,9 +1541,9 @@ class ProjectsLocationsProcessesRunsLineageEventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/lineageEvents';
@@ -1615,7 +1613,7 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1Config {
     final etag = this.etag;
     final ingestion = this.ingestion;
     final name = this.name;
-    return {'etag': ?etag, 'ingestion': ?ingestion, 'name': ?name};
+    return {if (etag != null) 'etag': etag, if (ingestion != null) 'ingestion': ingestion, if (name != null) 'name': name};
   }
 }
 
@@ -1646,7 +1644,7 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rules = this.rules;
-    return {'rules': ?rules};
+    return {if (rules != null) 'rules': rules};
   }
 }
 
@@ -1696,8 +1694,8 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRul
     final integrationSelector = this.integrationSelector;
     final lineageEnablement = this.lineageEnablement;
     return {
-      'integrationSelector': ?integrationSelector,
-      'lineageEnablement': ?lineageEnablement,
+      if (integrationSelector != null) 'integrationSelector': integrationSelector,
+      if (lineageEnablement != null) 'lineageEnablement': lineageEnablement,
     };
   }
 }
@@ -1731,7 +1729,7 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRul
 
   core.Map<core.String, core.dynamic> toJson() {
     final integration = this.integration;
-    return {'integration': ?integration};
+    return {if (integration != null) 'integration': integration};
   }
 }
 
@@ -1758,7 +1756,7 @@ class GoogleCloudDatacatalogLineageConfigmanagementV1ConfigIngestionIngestionRul
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -1810,7 +1808,7 @@ class GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesRequest {
     final links = this.links;
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
-    return {'links': ?links, 'pageSize': ?pageSize, 'pageToken': ?pageToken};
+    return {if (links != null) 'links': links, if (pageSize != null) 'pageSize': pageSize, if (pageToken != null) 'pageToken': pageToken};
   }
 }
 
@@ -1846,7 +1844,7 @@ class GoogleCloudDatacatalogLineageV1BatchSearchLinkProcessesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final processLinks = this.processLinks;
-    return {'nextPageToken': ?nextPageToken, 'processLinks': ?processLinks};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (processLinks != null) 'processLinks': processLinks};
   }
 }
 
@@ -1868,7 +1866,7 @@ class GoogleCloudDatacatalogLineageV1DependencyInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dependencyType = this.dependencyType;
-    return {'dependencyType': ?dependencyType};
+    return {if (dependencyType != null) 'dependencyType': dependencyType};
   }
 }
 
@@ -1909,7 +1907,7 @@ class GoogleCloudDatacatalogLineageV1EntityReference {
   core.Map<core.String, core.dynamic> toJson() {
     final field = this.field;
     final fullyQualifiedName = this.fullyQualifiedName;
-    return {'field': ?field, 'fullyQualifiedName': ?fullyQualifiedName};
+    return {if (field != null) 'field': field, if (fullyQualifiedName != null) 'fullyQualifiedName': fullyQualifiedName};
   }
 }
 
@@ -1960,9 +1958,9 @@ class GoogleCloudDatacatalogLineageV1EventLink {
     final source = this.source;
     final target = this.target;
     return {
-      'dependencyInfo': ?dependencyInfo,
-      'source': ?source,
-      'target': ?target,
+      if (dependencyInfo != null) 'dependencyInfo': dependencyInfo,
+      if (source != null) 'source': source,
+      if (target != null) 'target': target,
     };
   }
 }
@@ -2032,10 +2030,10 @@ class GoogleCloudDatacatalogLineageV1LineageEvent {
     final name = this.name;
     final startTime = this.startTime;
     return {
-      'endTime': ?endTime,
-      'links': ?links,
-      'name': ?name,
-      'startTime': ?startTime,
+      if (endTime != null) 'endTime': endTime,
+      if (links != null) 'links': links,
+      if (name != null) 'name': name,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -2111,12 +2109,12 @@ class GoogleCloudDatacatalogLineageV1LineageLink {
     final source = this.source;
     final target = this.target;
     return {
-      'dependencyInfo': ?dependencyInfo,
-      'depth': ?depth,
-      'location': ?location,
-      'processes': ?processes,
-      'source': ?source,
-      'target': ?target,
+      if (dependencyInfo != null) 'dependencyInfo': dependencyInfo,
+      if (depth != null) 'depth': depth,
+      if (location != null) 'location': location,
+      if (processes != null) 'processes': processes,
+      if (source != null) 'source': source,
+      if (target != null) 'target': target,
     };
   }
 }
@@ -2144,7 +2142,7 @@ class GoogleCloudDatacatalogLineageV1LineageLinkLineageProcess {
 
   core.Map<core.String, core.dynamic> toJson() {
     final process = this.process;
-    return {'process': ?process};
+    return {if (process != null) 'process': process};
   }
 }
 
@@ -2220,12 +2218,12 @@ class GoogleCloudDatacatalogLineageV1Link {
     final startTime = this.startTime;
     final target = this.target;
     return {
-      'dependencyInfo': ?dependencyInfo,
-      'endTime': ?endTime,
-      'name': ?name,
-      'source': ?source,
-      'startTime': ?startTime,
-      'target': ?target,
+      if (dependencyInfo != null) 'dependencyInfo': dependencyInfo,
+      if (endTime != null) 'endTime': endTime,
+      if (name != null) 'name': name,
+      if (source != null) 'source': source,
+      if (startTime != null) 'startTime': startTime,
+      if (target != null) 'target': target,
     };
   }
 }
@@ -2265,7 +2263,7 @@ class GoogleCloudDatacatalogLineageV1ListLineageEventsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final lineageEvents = this.lineageEvents;
     final nextPageToken = this.nextPageToken;
-    return {'lineageEvents': ?lineageEvents, 'nextPageToken': ?nextPageToken};
+    return {if (lineageEvents != null) 'lineageEvents': lineageEvents, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2300,7 +2298,7 @@ class GoogleCloudDatacatalogLineageV1ListProcessesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final processes = this.processes;
-    return {'nextPageToken': ?nextPageToken, 'processes': ?processes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (processes != null) 'processes': processes};
   }
 }
 
@@ -2335,7 +2333,7 @@ class GoogleCloudDatacatalogLineageV1ListRunsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final runs = this.runs;
-    return {'nextPageToken': ?nextPageToken, 'runs': ?runs};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (runs != null) 'runs': runs};
   }
 }
 
@@ -2365,7 +2363,7 @@ class GoogleCloudDatacatalogLineageV1MultipleEntityReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entities = this.entities;
-    return {'entities': ?entities};
+    return {if (entities != null) 'entities': entities};
   }
 }
 
@@ -2412,7 +2410,7 @@ class GoogleCloudDatacatalogLineageV1Origin {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final sourceType = this.sourceType;
-    return {'name': ?name, 'sourceType': ?sourceType};
+    return {if (name != null) 'name': name, if (sourceType != null) 'sourceType': sourceType};
   }
 }
 
@@ -2479,10 +2477,10 @@ class GoogleCloudDatacatalogLineageV1Process {
     final name = this.name;
     final origin = this.origin;
     return {
-      'attributes': ?attributes,
-      'displayName': ?displayName,
-      'name': ?name,
-      'origin': ?origin,
+      if (attributes != null) 'attributes': attributes,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (origin != null) 'origin': origin,
     };
   }
 }
@@ -2516,7 +2514,7 @@ class GoogleCloudDatacatalogLineageV1ProcessLinkInfo {
     final endTime = this.endTime;
     final link = this.link;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'link': ?link, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (link != null) 'link': link, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -2552,7 +2550,7 @@ class GoogleCloudDatacatalogLineageV1ProcessLinks {
   core.Map<core.String, core.dynamic> toJson() {
     final links = this.links;
     final process = this.process;
-    return {'links': ?links, 'process': ?process};
+    return {if (links != null) 'links': links, if (process != null) 'process': process};
   }
 }
 
@@ -2595,7 +2593,7 @@ class GoogleCloudDatacatalogLineageV1ProcessOpenLineageRunEventResponse {
     final lineageEvents = this.lineageEvents;
     final process = this.process;
     final run = this.run;
-    return {'lineageEvents': ?lineageEvents, 'process': ?process, 'run': ?run};
+    return {if (lineageEvents != null) 'lineageEvents': lineageEvents, if (process != null) 'process': process, if (run != null) 'run': run};
   }
 }
 
@@ -2683,12 +2681,12 @@ class GoogleCloudDatacatalogLineageV1Run {
     final startTime = this.startTime;
     final state = this.state;
     return {
-      'attributes': ?attributes,
-      'displayName': ?displayName,
-      'endTime': ?endTime,
-      'name': ?name,
-      'startTime': ?startTime,
-      'state': ?state,
+      if (attributes != null) 'attributes': attributes,
+      if (displayName != null) 'displayName': displayName,
+      if (endTime != null) 'endTime': endTime,
+      if (name != null) 'name': name,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2770,11 +2768,11 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequest {
     final locations = this.locations;
     final rootCriteria = this.rootCriteria;
     return {
-      'direction': ?direction,
-      'filters': ?filters,
-      'limits': ?limits,
-      'locations': ?locations,
-      'rootCriteria': ?rootCriteria,
+      if (direction != null) 'direction': direction,
+      if (filters != null) 'filters': filters,
+      if (limits != null) 'limits': limits,
+      if (locations != null) 'locations': locations,
+      if (rootCriteria != null) 'rootCriteria': rootCriteria,
     };
   }
 }
@@ -2806,7 +2804,7 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestRootCriteria {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entities = this.entities;
-    return {'entities': ?entities};
+    return {if (entities != null) 'entities': entities};
   }
 }
 
@@ -2878,10 +2876,10 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchFilters 
     final projects = this.projects;
     final timeRange = this.timeRange;
     return {
-      'dependencyTypes': ?dependencyTypes,
-      'entitySet': ?entitySet,
-      'projects': ?projects,
-      'timeRange': ?timeRange,
+      if (dependencyTypes != null) 'dependencyTypes': dependencyTypes,
+      if (entitySet != null) 'entitySet': entitySet,
+      if (projects != null) 'projects': projects,
+      if (timeRange != null) 'timeRange': timeRange,
     };
   }
 }
@@ -2932,9 +2930,9 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingRequestSearchLimits {
     final maxProcessPerLink = this.maxProcessPerLink;
     final maxResults = this.maxResults;
     return {
-      'maxDepth': ?maxDepth,
-      'maxProcessPerLink': ?maxProcessPerLink,
-      'maxResults': ?maxResults,
+      if (maxDepth != null) 'maxDepth': maxDepth,
+      if (maxProcessPerLink != null) 'maxProcessPerLink': maxProcessPerLink,
+      if (maxResults != null) 'maxResults': maxResults,
     };
   }
 }
@@ -2979,7 +2977,7 @@ class GoogleCloudDatacatalogLineageV1SearchLineageStreamingResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final links = this.links;
     final unreachable = this.unreachable;
-    return {'links': ?links, 'unreachable': ?unreachable};
+    return {if (links != null) 'links': links, if (unreachable != null) 'unreachable': unreachable};
   }
 }
 
@@ -3078,12 +3076,12 @@ class GoogleCloudDatacatalogLineageV1SearchLinksRequest {
     final target = this.target;
     final targets = this.targets;
     return {
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'source': ?source,
-      'sources': ?sources,
-      'target': ?target,
-      'targets': ?targets,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (source != null) 'source': source,
+      if (sources != null) 'sources': sources,
+      if (target != null) 'target': target,
+      if (targets != null) 'targets': targets,
     };
   }
 }
@@ -3122,7 +3120,7 @@ class GoogleCloudDatacatalogLineageV1SearchLinksResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final links = this.links;
     final nextPageToken = this.nextPageToken;
-    return {'links': ?links, 'nextPageToken': ?nextPageToken};
+    return {if (links != null) 'links': links, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3171,9 +3169,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -3253,11 +3251,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }

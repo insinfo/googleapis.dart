@@ -36,12 +36,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Discovers relationships between online assets such as websites or mobile
@@ -96,7 +96,7 @@ class AssetlinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/assetlinks:bulkCheck';
@@ -247,27 +247,15 @@ class AssetlinksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'relation': ?relation == null ? null : [relation],
-      'returnRelationExtensions': ?returnRelationExtensions == null
-          ? null
-          : ['${returnRelationExtensions}'],
-      'source.androidApp.certificate.sha256Fingerprint':
-          ?source_androidApp_certificate_sha256Fingerprint == null
-          ? null
-          : [source_androidApp_certificate_sha256Fingerprint],
-      'source.androidApp.packageName': ?source_androidApp_packageName == null
-          ? null
-          : [source_androidApp_packageName],
-      'source.web.site': ?source_web_site == null ? null : [source_web_site],
-      'target.androidApp.certificate.sha256Fingerprint':
-          ?target_androidApp_certificate_sha256Fingerprint == null
-          ? null
-          : [target_androidApp_certificate_sha256Fingerprint],
-      'target.androidApp.packageName': ?target_androidApp_packageName == null
-          ? null
-          : [target_androidApp_packageName],
-      'target.web.site': ?target_web_site == null ? null : [target_web_site],
-      'fields': ?$fields == null ? null : [$fields],
+      if (relation != null) 'relation': [relation],
+      if (returnRelationExtensions != null) 'returnRelationExtensions': ['${returnRelationExtensions}'],
+      if (source_androidApp_certificate_sha256Fingerprint != null) 'source.androidApp.certificate.sha256Fingerprint': [source_androidApp_certificate_sha256Fingerprint],
+      if (source_androidApp_packageName != null) 'source.androidApp.packageName': [source_androidApp_packageName],
+      if (source_web_site != null) 'source.web.site': [source_web_site],
+      if (target_androidApp_certificate_sha256Fingerprint != null) 'target.androidApp.certificate.sha256Fingerprint': [target_androidApp_certificate_sha256Fingerprint],
+      if (target_androidApp_packageName != null) 'target.androidApp.packageName': [target_androidApp_packageName],
+      if (target_web_site != null) 'target.web.site': [target_web_site],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/assetlinks:check';
@@ -377,19 +365,12 @@ class StatementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'relation': ?relation == null ? null : [relation],
-      'returnRelationExtensions': ?returnRelationExtensions == null
-          ? null
-          : ['${returnRelationExtensions}'],
-      'source.androidApp.certificate.sha256Fingerprint':
-          ?source_androidApp_certificate_sha256Fingerprint == null
-          ? null
-          : [source_androidApp_certificate_sha256Fingerprint],
-      'source.androidApp.packageName': ?source_androidApp_packageName == null
-          ? null
-          : [source_androidApp_packageName],
-      'source.web.site': ?source_web_site == null ? null : [source_web_site],
-      'fields': ?$fields == null ? null : [$fields],
+      if (relation != null) 'relation': [relation],
+      if (returnRelationExtensions != null) 'returnRelationExtensions': ['${returnRelationExtensions}'],
+      if (source_androidApp_certificate_sha256Fingerprint != null) 'source.androidApp.certificate.sha256Fingerprint': [source_androidApp_certificate_sha256Fingerprint],
+      if (source_androidApp_packageName != null) 'source.androidApp.packageName': [source_androidApp_packageName],
+      if (source_web_site != null) 'source.web.site': [source_web_site],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/statements:list';
@@ -442,7 +423,7 @@ class AndroidAppAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final certificate = this.certificate;
     final packageName = this.packageName;
-    return {'certificate': ?certificate, 'packageName': ?packageName};
+    return {if (certificate != null) 'certificate': certificate, if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -477,7 +458,7 @@ class Asset {
   core.Map<core.String, core.dynamic> toJson() {
     final androidApp = this.androidApp;
     final web = this.web;
-    return {'androidApp': ?androidApp, 'web': ?web};
+    return {if (androidApp != null) 'androidApp': androidApp, if (web != null) 'web': web};
   }
 }
 
@@ -546,11 +527,11 @@ class BulkCheckRequest {
     final returnRelationExtensions = this.returnRelationExtensions;
     final statements = this.statements;
     return {
-      'defaultRelation': ?defaultRelation,
-      'defaultSource': ?defaultSource,
-      'defaultTarget': ?defaultTarget,
-      'returnRelationExtensions': ?returnRelationExtensions,
-      'statements': ?statements,
+      if (defaultRelation != null) 'defaultRelation': defaultRelation,
+      if (defaultSource != null) 'defaultSource': defaultSource,
+      if (defaultTarget != null) 'defaultTarget': defaultTarget,
+      if (returnRelationExtensions != null) 'returnRelationExtensions': returnRelationExtensions,
+      if (statements != null) 'statements': statements,
     };
   }
 }
@@ -605,7 +586,7 @@ class BulkCheckResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final bulkErrorCode = this.bulkErrorCode;
     final checkResults = this.checkResults;
-    return {'bulkErrorCode': ?bulkErrorCode, 'checkResults': ?checkResults};
+    return {if (bulkErrorCode != null) 'bulkErrorCode': bulkErrorCode, if (checkResults != null) 'checkResults': checkResults};
   }
 }
 
@@ -635,7 +616,7 @@ class CertificateInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sha256Fingerprint = this.sha256Fingerprint;
-    return {'sha256Fingerprint': ?sha256Fingerprint};
+    return {if (sha256Fingerprint != null) 'sha256Fingerprint': sha256Fingerprint};
   }
 }
 
@@ -710,11 +691,11 @@ class CheckResponse {
     final maxAge = this.maxAge;
     final relationExtensions = this.relationExtensions;
     return {
-      'debugString': ?debugString,
-      'errorCode': ?errorCode,
-      'linked': ?linked,
-      'maxAge': ?maxAge,
-      'relationExtensions': ?relationExtensions,
+      if (debugString != null) 'debugString': debugString,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (linked != null) 'linked': linked,
+      if (maxAge != null) 'maxAge': maxAge,
+      if (relationExtensions != null) 'relationExtensions': relationExtensions,
     };
   }
 }
@@ -772,10 +753,10 @@ class ListResponse {
     final maxAge = this.maxAge;
     final statements = this.statements;
     return {
-      'debugString': ?debugString,
-      'errorCode': ?errorCode,
-      'maxAge': ?maxAge,
-      'statements': ?statements,
+      if (debugString != null) 'debugString': debugString,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (maxAge != null) 'maxAge': maxAge,
+      if (statements != null) 'statements': statements,
     };
   }
 }
@@ -855,10 +836,10 @@ class Statement {
     final source = this.source;
     final target = this.target;
     return {
-      'relation': ?relation,
-      'relationExtensions': ?relationExtensions,
-      'source': ?source,
-      'target': ?target,
+      if (relation != null) 'relation': relation,
+      if (relationExtensions != null) 'relationExtensions': relationExtensions,
+      if (source != null) 'source': source,
+      if (target != null) 'target': target,
     };
   }
 }
@@ -906,7 +887,7 @@ class StatementTemplate {
     final relation = this.relation;
     final source = this.source;
     final target = this.target;
-    return {'relation': ?relation, 'source': ?source, 'target': ?target};
+    return {if (relation != null) 'relation': relation, if (source != null) 'source': source, if (target != null) 'target': target};
   }
 }
 
@@ -937,6 +918,6 @@ class WebAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final site = this.site;
-    return {'site': ?site};
+    return {if (site != null) 'site': site};
   }
 }

@@ -45,12 +45,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Security Token Service exchanges Google or third-party credentials for a
@@ -153,7 +153,7 @@ class OrganizationsLocationsWorkloadIdentityPoolsOpenidResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/openid/jwks';
@@ -215,7 +215,7 @@ class OrganizationsLocationsWorkloadIdentityPoolsWellKnownResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -310,7 +310,7 @@ class ProjectsLocationsWorkloadIdentityPoolsOpenidResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/openid/jwks';
@@ -372,7 +372,7 @@ class ProjectsLocationsWorkloadIdentityPoolsWellKnownResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -425,7 +425,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/token';
@@ -649,15 +649,15 @@ class GoogleIdentityStsV1ExchangeTokenRequest {
     final subjectToken = this.subjectToken;
     final subjectTokenType = this.subjectTokenType;
     return {
-      'actorToken': ?actorToken,
-      'actorTokenType': ?actorTokenType,
-      'audience': ?audience,
-      'grantType': ?grantType,
-      'options': ?options,
-      'requestedTokenType': ?requestedTokenType,
-      'scope': ?scope,
-      'subjectToken': ?subjectToken,
-      'subjectTokenType': ?subjectTokenType,
+      if (actorToken != null) 'actorToken': actorToken,
+      if (actorTokenType != null) 'actorTokenType': actorTokenType,
+      if (audience != null) 'audience': audience,
+      if (grantType != null) 'grantType': grantType,
+      if (options != null) 'options': options,
+      if (requestedTokenType != null) 'requestedTokenType': requestedTokenType,
+      if (scope != null) 'scope': scope,
+      if (subjectToken != null) 'subjectToken': subjectToken,
+      if (subjectTokenType != null) 'subjectTokenType': subjectTokenType,
     };
   }
 }
@@ -733,11 +733,11 @@ class GoogleIdentityStsV1ExchangeTokenResponse {
     final issuedTokenType = this.issuedTokenType;
     final tokenType = this.tokenType;
     return {
-      'access_boundary_session_key': ?accessBoundarySessionKey,
-      'access_token': ?accessToken,
-      'expires_in': ?expiresIn,
-      'issued_token_type': ?issuedTokenType,
-      'token_type': ?tokenType,
+      if (accessBoundarySessionKey != null) 'access_boundary_session_key': accessBoundarySessionKey,
+      if (accessToken != null) 'access_token': accessToken,
+      if (expiresIn != null) 'expires_in': expiresIn,
+      if (issuedTokenType != null) 'issued_token_type': issuedTokenType,
+      if (tokenType != null) 'token_type': tokenType,
     };
   }
 }
@@ -797,12 +797,12 @@ class GoogleIdentityStsV1Jwk {
     final n = this.n;
     final use = this.use;
     return {
-      'alg': ?alg,
-      'e': ?e,
-      'kid': ?kid,
-      'kty': ?kty,
-      'n': ?n,
-      'use': ?use,
+      if (alg != null) 'alg': alg,
+      if (e != null) 'e': e,
+      if (kid != null) 'kid': kid,
+      if (kty != null) 'kty': kty,
+      if (n != null) 'n': n,
+      if (use != null) 'use': use,
     };
   }
 }
@@ -827,7 +827,7 @@ class GoogleIdentityStsV1Jwks {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keys = this.keys;
-    return {'keys': ?keys};
+    return {if (keys != null) 'keys': keys};
   }
 }
 
@@ -910,14 +910,13 @@ class GoogleIdentityStsV1OpenIdProviderConfig {
     final subjectTypesSupported = this.subjectTypesSupported;
     final tokenEndpoint = this.tokenEndpoint;
     return {
-      'authorization_endpoint': ?authorizationEndpoint,
-      'id_token_signing_alg_values_supported':
-          ?idTokenSigningAlgValuesSupported,
-      'issuer': ?issuer,
-      'jwks_uri': ?jwksUri,
-      'response_types_supported': ?responseTypesSupported,
-      'subject_types_supported': ?subjectTypesSupported,
-      'token_endpoint': ?tokenEndpoint,
+      if (authorizationEndpoint != null) 'authorization_endpoint': authorizationEndpoint,
+      if (idTokenSigningAlgValuesSupported != null) 'id_token_signing_alg_values_supported': idTokenSigningAlgValuesSupported,
+      if (issuer != null) 'issuer': issuer,
+      if (jwksUri != null) 'jwks_uri': jwksUri,
+      if (responseTypesSupported != null) 'response_types_supported': responseTypesSupported,
+      if (subjectTypesSupported != null) 'subject_types_supported': subjectTypesSupported,
+      if (tokenEndpoint != null) 'token_endpoint': tokenEndpoint,
     };
   }
 }

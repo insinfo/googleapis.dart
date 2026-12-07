@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class PaymentsResellerSubscriptionApi {
@@ -137,10 +137,10 @@ class PartnersProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/products';
@@ -192,7 +192,7 @@ class PartnersPromotionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -260,10 +260,10 @@ class PartnersPromotionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/promotions';
@@ -319,7 +319,7 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -372,8 +372,8 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subscriptionId': ?subscriptionId == null ? null : [subscriptionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subscriptionId != null) 'subscriptionId': [subscriptionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/subscriptions';
@@ -420,7 +420,7 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':entitle';
@@ -468,7 +468,7 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':extend';
@@ -510,7 +510,7 @@ class PartnersSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -576,16 +576,10 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'cycleOptions.initialCycleDuration.count':
-          ?cycleOptions_initialCycleDuration_count == null
-          ? null
-          : ['${cycleOptions_initialCycleDuration_count}'],
-      'cycleOptions.initialCycleDuration.unit':
-          ?cycleOptions_initialCycleDuration_unit == null
-          ? null
-          : [cycleOptions_initialCycleDuration_unit],
-      'subscriptionId': ?subscriptionId == null ? null : [subscriptionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (cycleOptions_initialCycleDuration_count != null) 'cycleOptions.initialCycleDuration.count': ['${cycleOptions_initialCycleDuration_count}'],
+      if (cycleOptions_initialCycleDuration_unit != null) 'cycleOptions.initialCycleDuration.unit': [cycleOptions_initialCycleDuration_unit],
+      if (subscriptionId != null) 'subscriptionId': [subscriptionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -633,7 +627,7 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':resume';
@@ -681,7 +675,7 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':suspend';
@@ -730,7 +724,7 @@ class PartnersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':undoCancel';
@@ -792,9 +786,9 @@ class PartnersSubscriptionsLineItemsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -851,7 +845,7 @@ class PartnersUserSessionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -895,7 +889,7 @@ class Amount {
   core.Map<core.String, core.dynamic> toJson() {
     final amountMicros = this.amountMicros;
     final currencyCode = this.currencyCode;
-    return {'amountMicros': ?amountMicros, 'currencyCode': ?currencyCode};
+    return {if (amountMicros != null) 'amountMicros': amountMicros, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -949,8 +943,8 @@ class CancelSubscriptionRequest {
     final cancelImmediately = this.cancelImmediately;
     final cancellationReason = this.cancellationReason;
     return {
-      'cancelImmediately': ?cancelImmediately,
-      'cancellationReason': ?cancellationReason,
+      if (cancelImmediately != null) 'cancelImmediately': cancelImmediately,
+      if (cancellationReason != null) 'cancellationReason': cancellationReason,
     };
   }
 }
@@ -973,7 +967,7 @@ class CancelSubscriptionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subscription = this.subscription;
-    return {'subscription': ?subscription};
+    return {if (subscription != null) 'subscription': subscription};
   }
 }
 
@@ -1038,10 +1032,10 @@ class CreateSubscriptionIntent {
     final subscription = this.subscription;
     final subscriptionId = this.subscriptionId;
     return {
-      'cycleOptions': ?cycleOptions,
-      'parent': ?parent,
-      'subscription': ?subscription,
-      'subscriptionId': ?subscriptionId,
+      if (cycleOptions != null) 'cycleOptions': cycleOptions,
+      if (parent != null) 'parent': parent,
+      if (subscription != null) 'subscription': subscription,
+      if (subscriptionId != null) 'subscriptionId': subscriptionId,
     };
   }
 }
@@ -1073,7 +1067,7 @@ class CycleOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final initialCycleDuration = this.initialCycleDuration;
-    return {'initialCycleDuration': ?initialCycleDuration};
+    return {if (initialCycleDuration != null) 'initialCycleDuration': initialCycleDuration};
   }
 }
 
@@ -1102,7 +1096,7 @@ class Duration {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final unit = this.unit;
-    return {'count': ?count, 'unit': ?unit};
+    return {if (count != null) 'count': count, if (unit != null) 'unit': unit};
   }
 }
 
@@ -1124,7 +1118,7 @@ class EntitleSubscriptionIntent {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -1162,7 +1156,7 @@ class EntitleSubscriptionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lineItemEntitlementDetails = this.lineItemEntitlementDetails;
-    return {'lineItemEntitlementDetails': ?lineItemEntitlementDetails};
+    return {if (lineItemEntitlementDetails != null) 'lineItemEntitlementDetails': lineItemEntitlementDetails};
   }
 }
 
@@ -1198,7 +1192,7 @@ class EntitleSubscriptionRequestLineItemEntitlementDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final lineItemIndex = this.lineItemIndex;
     final products = this.products;
-    return {'lineItemIndex': ?lineItemIndex, 'products': ?products};
+    return {if (lineItemIndex != null) 'lineItemIndex': lineItemIndex, if (products != null) 'products': products};
   }
 }
 
@@ -1220,7 +1214,7 @@ class EntitleSubscriptionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subscription = this.subscription;
-    return {'subscription': ?subscription};
+    return {if (subscription != null) 'subscription': subscription};
   }
 }
 
@@ -1262,7 +1256,7 @@ class ExtendSubscriptionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final extension = this.extension;
     final requestId = this.requestId;
-    return {'extension': ?extension, 'requestId': ?requestId};
+    return {if (extension != null) 'extension': extension, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -1309,9 +1303,9 @@ class ExtendSubscriptionResponse {
     final freeTrialEndTime = this.freeTrialEndTime;
     final renewalTime = this.renewalTime;
     return {
-      'cycleEndTime': ?cycleEndTime,
-      'freeTrialEndTime': ?freeTrialEndTime,
-      'renewalTime': ?renewalTime,
+      if (cycleEndTime != null) 'cycleEndTime': cycleEndTime,
+      if (freeTrialEndTime != null) 'freeTrialEndTime': freeTrialEndTime,
+      if (renewalTime != null) 'renewalTime': renewalTime,
     };
   }
 }
@@ -1343,7 +1337,7 @@ class Extension {
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
     final partnerUserToken = this.partnerUserToken;
-    return {'duration': ?duration, 'partnerUserToken': ?partnerUserToken};
+    return {if (duration != null) 'duration': duration, if (partnerUserToken != null) 'partnerUserToken': partnerUserToken};
   }
 }
 
@@ -1396,7 +1390,7 @@ class FindEligiblePromotionsRequest {
     final filter = this.filter;
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
-    return {'filter': ?filter, 'pageSize': ?pageSize, 'pageToken': ?pageToken};
+    return {if (filter != null) 'filter': filter, if (pageSize != null) 'pageSize': pageSize, if (pageToken != null) 'pageToken': pageToken};
   }
 }
 
@@ -1427,7 +1421,7 @@ class FindEligiblePromotionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final promotions = this.promotions;
-    return {'nextPageToken': ?nextPageToken, 'promotions': ?promotions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (promotions != null) 'promotions': promotions};
   }
 }
 
@@ -1446,7 +1440,7 @@ class FiniteBillingCycleDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final billingCycleCountLimit = this.billingCycleCountLimit;
-    return {'billingCycleCountLimit': ?billingCycleCountLimit};
+    return {if (billingCycleCountLimit != null) 'billingCycleCountLimit': billingCycleCountLimit};
   }
 }
 
@@ -1468,7 +1462,7 @@ class GenerateUserSessionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final intentPayload = this.intentPayload;
-    return {'intentPayload': ?intentPayload};
+    return {if (intentPayload != null) 'intentPayload': intentPayload};
   }
 }
 
@@ -1492,7 +1486,7 @@ class GenerateUserSessionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userSession = this.userSession;
-    return {'userSession': ?userSession};
+    return {if (userSession != null) 'userSession': userSession};
   }
 }
 
@@ -1536,9 +1530,9 @@ class GoogleHomePayload {
     final googleStructureId = this.googleStructureId;
     final partnerStructureId = this.partnerStructureId;
     return {
-      'attachedToGoogleStructure': ?attachedToGoogleStructure,
-      'googleStructureId': ?googleStructureId,
-      'partnerStructureId': ?partnerStructureId,
+      if (attachedToGoogleStructure != null) 'attachedToGoogleStructure': attachedToGoogleStructure,
+      if (googleStructureId != null) 'googleStructureId': googleStructureId,
+      if (partnerStructureId != null) 'partnerStructureId': partnerStructureId,
     };
   }
 }
@@ -1601,10 +1595,10 @@ class GoogleOnePayload {
     final salesChannel = this.salesChannel;
     final storeId = this.storeId;
     return {
-      'campaigns': ?campaigns,
-      'offering': ?offering,
-      'salesChannel': ?salesChannel,
-      'storeId': ?storeId,
+      if (campaigns != null) 'campaigns': campaigns,
+      if (offering != null) 'offering': offering,
+      if (salesChannel != null) 'salesChannel': salesChannel,
+      if (storeId != null) 'storeId': storeId,
     };
   }
 }
@@ -1651,9 +1645,9 @@ class IntentPayload {
     final entitleIntent = this.entitleIntent;
     final intentOptions = this.intentOptions;
     return {
-      'createIntent': ?createIntent,
-      'entitleIntent': ?entitleIntent,
-      'intentOptions': ?intentOptions,
+      if (createIntent != null) 'createIntent': createIntent,
+      if (entitleIntent != null) 'entitleIntent': entitleIntent,
+      if (intentOptions != null) 'intentOptions': intentOptions,
     };
   }
 }
@@ -1675,7 +1669,7 @@ class IntentPayloadIntentOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableOfferOverride = this.enableOfferOverride;
-    return {'enableOfferOverride': ?enableOfferOverride};
+    return {if (enableOfferOverride != null) 'enableOfferOverride': enableOfferOverride};
   }
 }
 
@@ -1706,7 +1700,7 @@ class ListProductsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final products = this.products;
-    return {'nextPageToken': ?nextPageToken, 'products': ?products};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (products != null) 'products': products};
   }
 }
 
@@ -1737,7 +1731,7 @@ class ListPromotionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final promotions = this.promotions;
-    return {'nextPageToken': ?nextPageToken, 'promotions': ?promotions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (promotions != null) 'promotions': promotions};
   }
 }
 
@@ -1764,7 +1758,7 @@ class Location {
   core.Map<core.String, core.dynamic> toJson() {
     final postalCode = this.postalCode;
     final regionCode = this.regionCode;
-    return {'postalCode': ?postalCode, 'regionCode': ?regionCode};
+    return {if (postalCode != null) 'postalCode': postalCode, if (regionCode != null) 'regionCode': regionCode};
   }
 }
 
@@ -1885,14 +1879,14 @@ class Product {
         this.subscriptionBillingCycleDuration;
     final titles = this.titles;
     return {
-      'bundleDetails': ?bundleDetails,
-      'finiteBillingCycleDetails': ?finiteBillingCycleDetails,
-      'name': ?name,
-      'priceConfigs': ?priceConfigs,
-      'productType': ?productType,
-      'regionCodes': ?regionCodes,
-      'subscriptionBillingCycleDuration': ?subscriptionBillingCycleDuration,
-      'titles': ?titles,
+      if (bundleDetails != null) 'bundleDetails': bundleDetails,
+      if (finiteBillingCycleDetails != null) 'finiteBillingCycleDetails': finiteBillingCycleDetails,
+      if (name != null) 'name': name,
+      if (priceConfigs != null) 'priceConfigs': priceConfigs,
+      if (productType != null) 'productType': productType,
+      if (regionCodes != null) 'regionCodes': regionCodes,
+      if (subscriptionBillingCycleDuration != null) 'subscriptionBillingCycleDuration': subscriptionBillingCycleDuration,
+      if (titles != null) 'titles': titles,
     };
   }
 }
@@ -1930,8 +1924,8 @@ class ProductBundleDetails {
     final bundleElements = this.bundleElements;
     final entitlementMode = this.entitlementMode;
     return {
-      'bundleElements': ?bundleElements,
-      'entitlementMode': ?entitlementMode,
+      if (bundleElements != null) 'bundleElements': bundleElements,
+      if (entitlementMode != null) 'entitlementMode': entitlementMode,
     };
   }
 }
@@ -1952,7 +1946,7 @@ class ProductBundleDetailsBundleElement {
 
   core.Map<core.String, core.dynamic> toJson() {
     final product = this.product;
-    return {'product': ?product};
+    return {if (product != null) 'product': product};
   }
 }
 
@@ -2001,9 +1995,9 @@ class ProductPayload {
     final googleOnePayload = this.googleOnePayload;
     final youtubePayload = this.youtubePayload;
     return {
-      'googleHomePayload': ?googleHomePayload,
-      'googleOnePayload': ?googleOnePayload,
-      'youtubePayload': ?youtubePayload,
+      if (googleHomePayload != null) 'googleHomePayload': googleHomePayload,
+      if (googleOnePayload != null) 'googleOnePayload': googleOnePayload,
+      if (youtubePayload != null) 'youtubePayload': youtubePayload,
     };
   }
 }
@@ -2037,7 +2031,7 @@ class ProductPriceConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final amount = this.amount;
     final regionCode = this.regionCode;
-    return {'amount': ?amount, 'regionCode': ?regionCode};
+    return {if (amount != null) 'amount': amount, if (regionCode != null) 'regionCode': regionCode};
   }
 }
 
@@ -2160,15 +2154,15 @@ class Promotion {
     final startTime = this.startTime;
     final titles = this.titles;
     return {
-      'applicableProducts': ?applicableProducts,
-      'endTime': ?endTime,
-      'freeTrialDuration': ?freeTrialDuration,
-      'introductoryPricingDetails': ?introductoryPricingDetails,
-      'name': ?name,
-      'promotionType': ?promotionType,
-      'regionCodes': ?regionCodes,
-      'startTime': ?startTime,
-      'titles': ?titles,
+      if (applicableProducts != null) 'applicableProducts': applicableProducts,
+      if (endTime != null) 'endTime': endTime,
+      if (freeTrialDuration != null) 'freeTrialDuration': freeTrialDuration,
+      if (introductoryPricingDetails != null) 'introductoryPricingDetails': introductoryPricingDetails,
+      if (name != null) 'name': name,
+      if (promotionType != null) 'promotionType': promotionType,
+      if (regionCodes != null) 'regionCodes': regionCodes,
+      if (startTime != null) 'startTime': startTime,
+      if (titles != null) 'titles': titles,
     };
   }
 }
@@ -2197,7 +2191,7 @@ class PromotionIntroductoryPricingDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final introductoryPricingSpecs = this.introductoryPricingSpecs;
-    return {'introductoryPricingSpecs': ?introductoryPricingSpecs};
+    return {if (introductoryPricingSpecs != null) 'introductoryPricingSpecs': introductoryPricingSpecs};
   }
 }
 
@@ -2255,10 +2249,10 @@ class PromotionIntroductoryPricingDetailsIntroductoryPricingSpec {
     final recurrenceCount = this.recurrenceCount;
     final regionCode = this.regionCode;
     return {
-      'discountAmount': ?discountAmount,
-      'discountRatioMicros': ?discountRatioMicros,
-      'recurrenceCount': ?recurrenceCount,
-      'regionCode': ?regionCode,
+      if (discountAmount != null) 'discountAmount': discountAmount,
+      if (discountRatioMicros != null) 'discountRatioMicros': discountRatioMicros,
+      if (recurrenceCount != null) 'recurrenceCount': recurrenceCount,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -2300,7 +2294,7 @@ class ResumeSubscriptionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final cycleOptions = this.cycleOptions;
     final resumeMode = this.resumeMode;
-    return {'cycleOptions': ?cycleOptions, 'resumeMode': ?resumeMode};
+    return {if (cycleOptions != null) 'cycleOptions': cycleOptions, if (resumeMode != null) 'resumeMode': resumeMode};
   }
 }
 
@@ -2322,7 +2316,7 @@ class ResumeSubscriptionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subscription = this.subscription;
-    return {'subscription': ?subscription};
+    return {if (subscription != null) 'subscription': subscription};
   }
 }
 
@@ -2354,7 +2348,7 @@ class ServicePeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -2643,26 +2637,26 @@ class Subscription {
     final updateTime = this.updateTime;
     final upgradeDowngradeDetails = this.upgradeDowngradeDetails;
     return {
-      'cancellationDetails': ?cancellationDetails,
-      'createTime': ?createTime,
-      'cycleEndTime': ?cycleEndTime,
-      'endUserEntitled': ?endUserEntitled,
-      'freeTrialEndTime': ?freeTrialEndTime,
-      'lineItems': ?lineItems,
-      'migrationDetails': ?migrationDetails,
-      'name': ?name,
-      'partnerUserToken': ?partnerUserToken,
-      'processingState': ?processingState,
-      'products': ?products,
-      'promotionSpecs': ?promotionSpecs,
-      'promotions': ?promotions,
-      'purchaseTime': ?purchaseTime,
-      'redirectUri': ?redirectUri,
-      'renewalTime': ?renewalTime,
-      'serviceLocation': ?serviceLocation,
-      'state': ?state,
-      'updateTime': ?updateTime,
-      'upgradeDowngradeDetails': ?upgradeDowngradeDetails,
+      if (cancellationDetails != null) 'cancellationDetails': cancellationDetails,
+      if (createTime != null) 'createTime': createTime,
+      if (cycleEndTime != null) 'cycleEndTime': cycleEndTime,
+      if (endUserEntitled != null) 'endUserEntitled': endUserEntitled,
+      if (freeTrialEndTime != null) 'freeTrialEndTime': freeTrialEndTime,
+      if (lineItems != null) 'lineItems': lineItems,
+      if (migrationDetails != null) 'migrationDetails': migrationDetails,
+      if (name != null) 'name': name,
+      if (partnerUserToken != null) 'partnerUserToken': partnerUserToken,
+      if (processingState != null) 'processingState': processingState,
+      if (products != null) 'products': products,
+      if (promotionSpecs != null) 'promotionSpecs': promotionSpecs,
+      if (promotions != null) 'promotions': promotions,
+      if (purchaseTime != null) 'purchaseTime': purchaseTime,
+      if (redirectUri != null) 'redirectUri': redirectUri,
+      if (renewalTime != null) 'renewalTime': renewalTime,
+      if (serviceLocation != null) 'serviceLocation': serviceLocation,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (upgradeDowngradeDetails != null) 'upgradeDowngradeDetails': upgradeDowngradeDetails,
     };
   }
 }
@@ -2702,7 +2696,7 @@ class SubscriptionCancellationDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
-    return {'reason': ?reason};
+    return {if (reason != null) 'reason': reason};
   }
 }
 
@@ -2912,20 +2906,20 @@ class SubscriptionLineItem {
     final recurrenceType = this.recurrenceType;
     final state = this.state;
     return {
-      'amount': ?amount,
-      'bundleDetails': ?bundleDetails,
-      'description': ?description,
-      'finiteBillingCycleDetails': ?finiteBillingCycleDetails,
-      'lineItemFreeTrialEndTime': ?lineItemFreeTrialEndTime,
-      'lineItemIndex': ?lineItemIndex,
-      'lineItemPromotionSpecs': ?lineItemPromotionSpecs,
-      'name': ?name,
-      'oneTimeRecurrenceDetails': ?oneTimeRecurrenceDetails,
-      'planType': ?planType,
-      'product': ?product,
-      'productPayload': ?productPayload,
-      'recurrenceType': ?recurrenceType,
-      'state': ?state,
+      if (amount != null) 'amount': amount,
+      if (bundleDetails != null) 'bundleDetails': bundleDetails,
+      if (description != null) 'description': description,
+      if (finiteBillingCycleDetails != null) 'finiteBillingCycleDetails': finiteBillingCycleDetails,
+      if (lineItemFreeTrialEndTime != null) 'lineItemFreeTrialEndTime': lineItemFreeTrialEndTime,
+      if (lineItemIndex != null) 'lineItemIndex': lineItemIndex,
+      if (lineItemPromotionSpecs != null) 'lineItemPromotionSpecs': lineItemPromotionSpecs,
+      if (name != null) 'name': name,
+      if (oneTimeRecurrenceDetails != null) 'oneTimeRecurrenceDetails': oneTimeRecurrenceDetails,
+      if (planType != null) 'planType': planType,
+      if (product != null) 'product': product,
+      if (productPayload != null) 'productPayload': productPayload,
+      if (recurrenceType != null) 'recurrenceType': recurrenceType,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2954,7 +2948,7 @@ class SubscriptionLineItemBundleDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bundleElementDetails = this.bundleElementDetails;
-    return {'bundleElementDetails': ?bundleElementDetails};
+    return {if (bundleElementDetails != null) 'bundleElementDetails': bundleElementDetails};
   }
 }
 
@@ -2987,8 +2981,8 @@ class SubscriptionLineItemBundleDetailsBundleElementDetails {
     final product = this.product;
     final userAccountLinkedTime = this.userAccountLinkedTime;
     return {
-      'product': ?product,
-      'userAccountLinkedTime': ?userAccountLinkedTime,
+      if (product != null) 'product': product,
+      if (userAccountLinkedTime != null) 'userAccountLinkedTime': userAccountLinkedTime,
     };
   }
 }
@@ -3013,7 +3007,7 @@ class SubscriptionLineItemOneTimeRecurrenceDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final servicePeriod = this.servicePeriod;
-    return {'servicePeriod': ?servicePeriod};
+    return {if (servicePeriod != null) 'servicePeriod': servicePeriod};
   }
 }
 
@@ -3044,8 +3038,8 @@ class SubscriptionMigrationDetails {
     final legacyCreationTime = this.legacyCreationTime;
     final migratedSubscriptionId = this.migratedSubscriptionId;
     return {
-      'legacyCreationTime': ?legacyCreationTime,
-      'migratedSubscriptionId': ?migratedSubscriptionId,
+      if (legacyCreationTime != null) 'legacyCreationTime': legacyCreationTime,
+      if (migratedSubscriptionId != null) 'migratedSubscriptionId': migratedSubscriptionId,
     };
   }
 }
@@ -3112,10 +3106,10 @@ class SubscriptionPromotionSpec {
     final promotion = this.promotion;
     final type = this.type;
     return {
-      'freeTrialDuration': ?freeTrialDuration,
-      'introductoryPricingDetails': ?introductoryPricingDetails,
-      'promotion': ?promotion,
-      'type': ?type,
+      if (freeTrialDuration != null) 'freeTrialDuration': freeTrialDuration,
+      if (introductoryPricingDetails != null) 'introductoryPricingDetails': introductoryPricingDetails,
+      if (promotion != null) 'promotion': promotion,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -3165,8 +3159,8 @@ class SubscriptionUpgradeDowngradeDetails {
     final billingCycleSpec = this.billingCycleSpec;
     final previousSubscriptionId = this.previousSubscriptionId;
     return {
-      'billingCycleSpec': ?billingCycleSpec,
-      'previousSubscriptionId': ?previousSubscriptionId,
+      if (billingCycleSpec != null) 'billingCycleSpec': billingCycleSpec,
+      if (previousSubscriptionId != null) 'previousSubscriptionId': previousSubscriptionId,
     };
   }
 }
@@ -3198,7 +3192,7 @@ class SuspendSubscriptionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final suspendMode = this.suspendMode;
-    return {'suspendMode': ?suspendMode};
+    return {if (suspendMode != null) 'suspendMode': suspendMode};
   }
 }
 
@@ -3220,7 +3214,7 @@ class SuspendSubscriptionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subscription = this.subscription;
-    return {'subscription': ?subscription};
+    return {if (subscription != null) 'subscription': subscription};
   }
 }
 
@@ -3245,7 +3239,7 @@ class UndoCancelSubscriptionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subscription = this.subscription;
-    return {'subscription': ?subscription};
+    return {if (subscription != null) 'subscription': subscription};
   }
 }
 
@@ -3286,7 +3280,7 @@ class UserSession {
   core.Map<core.String, core.dynamic> toJson() {
     final expireTime = this.expireTime;
     final token = this.token;
-    return {'expireTime': ?expireTime, 'token': ?token};
+    return {if (expireTime != null) 'expireTime': expireTime, if (token != null) 'token': token};
   }
 }
 
@@ -3335,9 +3329,9 @@ class YoutubePayload {
     final partnerEligibilityIds = this.partnerEligibilityIds;
     final partnerPlanType = this.partnerPlanType;
     return {
-      'accessEndTime': ?accessEndTime,
-      'partnerEligibilityIds': ?partnerEligibilityIds,
-      'partnerPlanType': ?partnerPlanType,
+      if (accessEndTime != null) 'accessEndTime': accessEndTime,
+      if (partnerEligibilityIds != null) 'partnerEligibilityIds': partnerEligibilityIds,
+      if (partnerPlanType != null) 'partnerPlanType': partnerPlanType,
     };
   }
 }

@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class AdSensePlatformApi {
@@ -113,7 +113,7 @@ class PlatformsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':close';
@@ -156,7 +156,7 @@ class PlatformsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/accounts';
@@ -190,7 +190,7 @@ class PlatformsAccountsResource {
   /// this method will complete with the same error.
   async.Future<Account> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -236,9 +236,9 @@ class PlatformsAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/accounts';
@@ -283,10 +283,8 @@ class PlatformsAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'creationRequestId': ?creationRequestId == null
-          ? null
-          : [creationRequestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (creationRequestId != null) 'creationRequestId': [creationRequestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/accounts:lookup';
@@ -335,7 +333,7 @@ class PlatformsAccountsEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/events';
@@ -383,7 +381,7 @@ class PlatformsAccountsSitesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/sites';
@@ -418,7 +416,7 @@ class PlatformsAccountsSitesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -452,7 +450,7 @@ class PlatformsAccountsSitesResource {
   /// this method will complete with the same error.
   async.Future<Site> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -499,9 +497,9 @@ class PlatformsAccountsSitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/sites';
@@ -545,7 +543,7 @@ class PlatformsAccountsSitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':requestReview';
@@ -656,13 +654,13 @@ class Account {
     final state = this.state;
     final timeZone = this.timeZone;
     return {
-      'createTime': ?createTime,
-      'creationRequestId': ?creationRequestId,
-      'displayName': ?displayName,
-      'name': ?name,
-      'regionCode': ?regionCode,
-      'state': ?state,
-      'timeZone': ?timeZone,
+      if (createTime != null) 'createTime': createTime,
+      if (creationRequestId != null) 'creationRequestId': creationRequestId,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (state != null) 'state': state,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -754,16 +752,16 @@ class Address {
     final state = this.state;
     final zip = this.zip;
     return {
-      'address1': ?address1,
-      'address2': ?address2,
-      'city': ?city,
-      'company': ?company,
-      'contact': ?contact,
-      'fax': ?fax,
-      'phone': ?phone,
-      'regionCode': ?regionCode,
-      'state': ?state,
-      'zip': ?zip,
+      if (address1 != null) 'address1': address1,
+      if (address2 != null) 'address2': address2,
+      if (city != null) 'city': city,
+      if (company != null) 'company': company,
+      if (contact != null) 'contact': contact,
+      if (fax != null) 'fax': fax,
+      if (phone != null) 'phone': phone,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (state != null) 'state': state,
+      if (zip != null) 'zip': zip,
     };
   }
 }
@@ -822,9 +820,9 @@ class Event {
     final eventTime = this.eventTime;
     final eventType = this.eventType;
     return {
-      'eventInfo': ?eventInfo,
-      'eventTime': ?eventTime,
-      'eventType': ?eventType,
+      if (eventInfo != null) 'eventInfo': eventInfo,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (eventType != null) 'eventType': eventType,
     };
   }
 }
@@ -856,7 +854,7 @@ class EventInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final billingAddress = this.billingAddress;
     final email = this.email;
-    return {'billingAddress': ?billingAddress, 'email': ?email};
+    return {if (billingAddress != null) 'billingAddress': billingAddress, if (email != null) 'email': email};
   }
 }
 
@@ -891,7 +889,7 @@ class ListAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
     final nextPageToken = this.nextPageToken;
-    return {'accounts': ?accounts, 'nextPageToken': ?nextPageToken};
+    return {if (accounts != null) 'accounts': accounts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -922,7 +920,7 @@ class ListSitesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final sites = this.sites;
-    return {'nextPageToken': ?nextPageToken, 'sites': ?sites};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (sites != null) 'sites': sites};
   }
 }
 
@@ -938,7 +936,7 @@ class LookupAccountResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -993,7 +991,7 @@ class Site {
     final domain = this.domain;
     final name = this.name;
     final state = this.state;
-    return {'domain': ?domain, 'name': ?name, 'state': ?state};
+    return {if (domain != null) 'domain': domain, if (name != null) 'name': name, if (state != null) 'state': state};
   }
 }
 

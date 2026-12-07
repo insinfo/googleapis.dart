@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The AdMob API allows publishers to programmatically get information about
@@ -109,7 +109,7 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -155,9 +155,9 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts';
@@ -211,9 +211,9 @@ class AccountsAdUnitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/adUnits';
@@ -267,9 +267,9 @@ class AccountsAppsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/apps';
@@ -322,7 +322,7 @@ class AccountsMediationReportResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -381,7 +381,7 @@ class AccountsNetworkReportResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -478,12 +478,12 @@ class AdUnit {
     final displayName = this.displayName;
     final name = this.name;
     return {
-      'adFormat': ?adFormat,
-      'adTypes': ?adTypes,
-      'adUnitId': ?adUnitId,
-      'appId': ?appId,
-      'displayName': ?displayName,
-      'name': ?name,
+      if (adFormat != null) 'adFormat': adFormat,
+      if (adTypes != null) 'adTypes': adTypes,
+      if (adUnitId != null) 'adUnitId': adUnitId,
+      if (appId != null) 'appId': appId,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -572,12 +572,12 @@ class App {
     final name = this.name;
     final platform = this.platform;
     return {
-      'appApprovalState': ?appApprovalState,
-      'appId': ?appId,
-      'linkedAppInfo': ?linkedAppInfo,
-      'manualAppInfo': ?manualAppInfo,
-      'name': ?name,
-      'platform': ?platform,
+      if (appApprovalState != null) 'appApprovalState': appApprovalState,
+      if (appId != null) 'appId': appId,
+      if (linkedAppInfo != null) 'linkedAppInfo': linkedAppInfo,
+      if (manualAppInfo != null) 'manualAppInfo': manualAppInfo,
+      if (name != null) 'name': name,
+      if (platform != null) 'platform': platform,
     };
   }
 }
@@ -614,7 +614,7 @@ class AppLinkedAppInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final appStoreId = this.appStoreId;
     final displayName = this.displayName;
-    return {'appStoreId': ?appStoreId, 'displayName': ?displayName};
+    return {if (appStoreId != null) 'appStoreId': appStoreId, if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -634,7 +634,7 @@ class AppManualAppInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -683,7 +683,7 @@ class DateRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endDate = this.endDate;
     final startDate = this.startDate;
-    return {'endDate': ?endDate, 'startDate': ?startDate};
+    return {if (endDate != null) 'endDate': endDate, if (startDate != null) 'startDate': startDate};
   }
 }
 
@@ -705,7 +705,7 @@ class GenerateMediationReportRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reportSpec = this.reportSpec;
-    return {'reportSpec': ?reportSpec};
+    return {if (reportSpec != null) 'reportSpec': reportSpec};
   }
 }
 
@@ -746,7 +746,7 @@ class GenerateMediationReportResponseElement {
     final footer = this.footer;
     final header = this.header;
     final row = this.row;
-    return {'footer': ?footer, 'header': ?header, 'row': ?row};
+    return {if (footer != null) 'footer': footer, if (header != null) 'header': header, if (row != null) 'row': row};
   }
 }
 
@@ -783,7 +783,7 @@ class GenerateNetworkReportRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reportSpec = this.reportSpec;
-    return {'reportSpec': ?reportSpec};
+    return {if (reportSpec != null) 'reportSpec': reportSpec};
   }
 }
 
@@ -824,7 +824,7 @@ class GenerateNetworkReportResponseElement {
     final footer = this.footer;
     final header = this.header;
     final row = this.row;
-    return {'footer': ?footer, 'header': ?header, 'row': ?row};
+    return {if (footer != null) 'footer': footer, if (header != null) 'header': header, if (row != null) 'row': row};
   }
 }
 
@@ -867,7 +867,7 @@ class ListAdUnitsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final adUnits = this.adUnits;
     final nextPageToken = this.nextPageToken;
-    return {'adUnits': ?adUnits, 'nextPageToken': ?nextPageToken};
+    return {if (adUnits != null) 'adUnits': adUnits, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -896,7 +896,7 @@ class ListAppsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final apps = this.apps;
     final nextPageToken = this.nextPageToken;
-    return {'apps': ?apps, 'nextPageToken': ?nextPageToken};
+    return {if (apps != null) 'apps': apps, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -926,7 +926,7 @@ class ListPublisherAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final account = this.account;
     final nextPageToken = this.nextPageToken;
-    return {'account': ?account, 'nextPageToken': ?nextPageToken};
+    return {if (account != null) 'account': account, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -959,7 +959,7 @@ class LocalizationSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final currencyCode = this.currencyCode;
     final languageCode = this.languageCode;
-    return {'currencyCode': ?currencyCode, 'languageCode': ?languageCode};
+    return {if (currencyCode != null) 'currencyCode': currencyCode, if (languageCode != null) 'languageCode': languageCode};
   }
 }
 
@@ -1080,14 +1080,14 @@ class MediationReportSpec {
     final sortConditions = this.sortConditions;
     final timeZone = this.timeZone;
     return {
-      'dateRange': ?dateRange,
-      'dimensionFilters': ?dimensionFilters,
-      'dimensions': ?dimensions,
-      'localizationSettings': ?localizationSettings,
-      'maxReportRows': ?maxReportRows,
-      'metrics': ?metrics,
-      'sortConditions': ?sortConditions,
-      'timeZone': ?timeZone,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (dimensionFilters != null) 'dimensionFilters': dimensionFilters,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (localizationSettings != null) 'localizationSettings': localizationSettings,
+      if (maxReportRows != null) 'maxReportRows': maxReportRows,
+      if (metrics != null) 'metrics': metrics,
+      if (sortConditions != null) 'sortConditions': sortConditions,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -1150,7 +1150,7 @@ class MediationReportSpecDimensionFilter {
   core.Map<core.String, core.dynamic> toJson() {
     final dimension = this.dimension;
     final matchesAny = this.matchesAny;
-    return {'dimension': ?dimension, 'matchesAny': ?matchesAny};
+    return {if (dimension != null) 'dimension': dimension, if (matchesAny != null) 'matchesAny': matchesAny};
   }
 }
 
@@ -1248,7 +1248,7 @@ class MediationReportSpecSortCondition {
     final dimension = this.dimension;
     final metric = this.metric;
     final order = this.order;
-    return {'dimension': ?dimension, 'metric': ?metric, 'order': ?order};
+    return {if (dimension != null) 'dimension': dimension, if (metric != null) 'metric': metric, if (order != null) 'order': order};
   }
 }
 
@@ -1370,14 +1370,14 @@ class NetworkReportSpec {
     final sortConditions = this.sortConditions;
     final timeZone = this.timeZone;
     return {
-      'dateRange': ?dateRange,
-      'dimensionFilters': ?dimensionFilters,
-      'dimensions': ?dimensions,
-      'localizationSettings': ?localizationSettings,
-      'maxReportRows': ?maxReportRows,
-      'metrics': ?metrics,
-      'sortConditions': ?sortConditions,
-      'timeZone': ?timeZone,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (dimensionFilters != null) 'dimensionFilters': dimensionFilters,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (localizationSettings != null) 'localizationSettings': localizationSettings,
+      if (maxReportRows != null) 'maxReportRows': maxReportRows,
+      if (metrics != null) 'metrics': metrics,
+      if (sortConditions != null) 'sortConditions': sortConditions,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -1438,7 +1438,7 @@ class NetworkReportSpecDimensionFilter {
   core.Map<core.String, core.dynamic> toJson() {
     final dimension = this.dimension;
     final matchesAny = this.matchesAny;
-    return {'dimension': ?dimension, 'matchesAny': ?matchesAny};
+    return {if (dimension != null) 'dimension': dimension, if (matchesAny != null) 'matchesAny': matchesAny};
   }
 }
 
@@ -1530,7 +1530,7 @@ class NetworkReportSpecSortCondition {
     final dimension = this.dimension;
     final metric = this.metric;
     final order = this.order;
-    return {'dimension': ?dimension, 'metric': ?metric, 'order': ?order};
+    return {if (dimension != null) 'dimension': dimension, if (metric != null) 'metric': metric, if (order != null) 'order': order};
   }
 }
 
@@ -1579,10 +1579,10 @@ class PublisherAccount {
     final publisherId = this.publisherId;
     final reportingTimeZone = this.reportingTimeZone;
     return {
-      'currencyCode': ?currencyCode,
-      'name': ?name,
-      'publisherId': ?publisherId,
-      'reportingTimeZone': ?reportingTimeZone,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (name != null) 'name': name,
+      if (publisherId != null) 'publisherId': publisherId,
+      if (reportingTimeZone != null) 'reportingTimeZone': reportingTimeZone,
     };
   }
 }
@@ -1618,7 +1618,7 @@ class ReportFooter {
   core.Map<core.String, core.dynamic> toJson() {
     final matchingRowCount = this.matchingRowCount;
     final warnings = this.warnings;
-    return {'matchingRowCount': ?matchingRowCount, 'warnings': ?warnings};
+    return {if (matchingRowCount != null) 'matchingRowCount': matchingRowCount, if (warnings != null) 'warnings': warnings};
   }
 }
 
@@ -1669,9 +1669,9 @@ class ReportHeader {
     final localizationSettings = this.localizationSettings;
     final reportingTimeZone = this.reportingTimeZone;
     return {
-      'dateRange': ?dateRange,
-      'localizationSettings': ?localizationSettings,
-      'reportingTimeZone': ?reportingTimeZone,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (localizationSettings != null) 'localizationSettings': localizationSettings,
+      if (reportingTimeZone != null) 'reportingTimeZone': reportingTimeZone,
     };
   }
 }
@@ -1717,7 +1717,7 @@ class ReportRow {
   core.Map<core.String, core.dynamic> toJson() {
     final dimensionValues = this.dimensionValues;
     final metricValues = this.metricValues;
-    return {'dimensionValues': ?dimensionValues, 'metricValues': ?metricValues};
+    return {if (dimensionValues != null) 'dimensionValues': dimensionValues, if (metricValues != null) 'metricValues': metricValues};
   }
 }
 
@@ -1743,7 +1743,7 @@ class ReportRowDimensionValue {
   core.Map<core.String, core.dynamic> toJson() {
     final displayLabel = this.displayLabel;
     final value = this.value;
-    return {'displayLabel': ?displayLabel, 'value': ?value};
+    return {if (displayLabel != null) 'displayLabel': displayLabel, if (value != null) 'value': value};
   }
 }
 
@@ -1778,9 +1778,9 @@ class ReportRowMetricValue {
     final integerValue = this.integerValue;
     final microsValue = this.microsValue;
     return {
-      'doubleValue': ?doubleValue,
-      'integerValue': ?integerValue,
-      'microsValue': ?microsValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (integerValue != null) 'integerValue': integerValue,
+      if (microsValue != null) 'microsValue': microsValue,
     };
   }
 }
@@ -1821,7 +1821,7 @@ class ReportWarning {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final type = this.type;
-    return {'description': ?description, 'type': ?type};
+    return {if (description != null) 'description': description, if (type != null) 'type': type};
   }
 }
 

@@ -68,13 +68,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -214,7 +214,7 @@ class AbuseReportsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/abuseReports';
@@ -296,15 +296,15 @@ class ActivitiesResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'channelId': ?channelId == null ? null : [channelId],
-      'home': ?home == null ? null : ['${home}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'publishedAfter': ?publishedAfter == null ? null : [publishedAfter],
-      'publishedBefore': ?publishedBefore == null ? null : [publishedBefore],
-      'regionCode': ?regionCode == null ? null : [regionCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (channelId != null) 'channelId': [channelId],
+      if (home != null) 'home': ['${home}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mine != null) 'mine': ['${mine}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (publishedAfter != null) 'publishedAfter': [publishedAfter],
+      if (publishedBefore != null) 'publishedBefore': [publishedBefore],
+      if (regionCode != null) 'regionCode': [regionCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/activities';
@@ -361,11 +361,9 @@ class CaptionsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOf': ?onBehalfOf == null ? null : [onBehalfOf],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOf != null) 'onBehalfOf': [onBehalfOf],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/captions';
@@ -426,13 +424,11 @@ class CaptionsResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOf': ?onBehalfOf == null ? null : [onBehalfOf],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'tfmt': ?tfmt == null ? null : [tfmt],
-      'tlang': ?tlang == null ? null : [tlang],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOf != null) 'onBehalfOf': [onBehalfOf],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (tfmt != null) 'tfmt': [tfmt],
+      if (tlang != null) 'tlang': [tlang],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'youtube/v3/captions/' + commons.escapeVariable('$id');
@@ -508,12 +504,10 @@ class CaptionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOf': ?onBehalfOf == null ? null : [onBehalfOf],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'sync': ?sync == null ? null : ['${sync}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOf != null) 'onBehalfOf': [onBehalfOf],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (sync != null) 'sync': ['${sync}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -586,12 +580,10 @@ class CaptionsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
       'videoId': [videoId],
-      'id': ?id,
-      'onBehalfOf': ?onBehalfOf == null ? null : [onBehalfOf],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': id,
+      if (onBehalfOf != null) 'onBehalfOf': [onBehalfOf],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/captions';
@@ -665,12 +657,10 @@ class CaptionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOf': ?onBehalfOf == null ? null : [onBehalfOf],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'sync': ?sync == null ? null : ['${sync}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOf != null) 'onBehalfOf': [onBehalfOf],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (sync != null) 'sync': ['${sync}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -765,14 +755,10 @@ class ChannelBannersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'channelId': ?channelId == null ? null : [channelId],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (channelId != null) 'channelId': [channelId],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -835,10 +821,8 @@ class ChannelSectionsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/channelSections';
@@ -915,13 +899,9 @@ class ChannelSectionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/channelSections';
@@ -995,14 +975,12 @@ class ChannelSectionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'channelId': ?channelId == null ? null : [channelId],
-      'hl': ?hl == null ? null : [hl],
-      'id': ?id,
-      'mine': ?mine == null ? null : ['${mine}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (channelId != null) 'channelId': [channelId],
+      if (hl != null) 'hl': [hl],
+      if (id != null) 'id': id,
+      if (mine != null) 'mine': ['${mine}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/channelSections';
@@ -1061,10 +1039,8 @@ class ChannelSectionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/channelSections';
@@ -1167,20 +1143,18 @@ class ChannelsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'categoryId': ?categoryId == null ? null : [categoryId],
-      'forHandle': ?forHandle == null ? null : [forHandle],
-      'forUsername': ?forUsername == null ? null : [forUsername],
-      'hl': ?hl == null ? null : [hl],
-      'id': ?id,
-      'managedByMe': ?managedByMe == null ? null : ['${managedByMe}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'mySubscribers': ?mySubscribers == null ? null : ['${mySubscribers}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (categoryId != null) 'categoryId': [categoryId],
+      if (forHandle != null) 'forHandle': [forHandle],
+      if (forUsername != null) 'forUsername': [forUsername],
+      if (hl != null) 'hl': [hl],
+      if (id != null) 'id': id,
+      if (managedByMe != null) 'managedByMe': ['${managedByMe}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mine != null) 'mine': ['${mine}'],
+      if (mySubscribers != null) 'mySubscribers': ['${mySubscribers}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/channels';
@@ -1245,10 +1219,8 @@ class ChannelsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/channels';
@@ -1299,7 +1271,7 @@ class CommentThreadsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/commentThreads';
@@ -1394,19 +1366,17 @@ class CommentThreadsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'allThreadsRelatedToChannelId': ?allThreadsRelatedToChannelId == null
-          ? null
-          : [allThreadsRelatedToChannelId],
-      'channelId': ?channelId == null ? null : [channelId],
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'moderationStatus': ?moderationStatus == null ? null : [moderationStatus],
-      'order': ?order == null ? null : [order],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'searchTerms': ?searchTerms == null ? null : [searchTerms],
-      'textFormat': ?textFormat == null ? null : [textFormat],
-      'videoId': ?videoId == null ? null : [videoId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allThreadsRelatedToChannelId != null) 'allThreadsRelatedToChannelId': [allThreadsRelatedToChannelId],
+      if (channelId != null) 'channelId': [channelId],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (moderationStatus != null) 'moderationStatus': [moderationStatus],
+      if (order != null) 'order': [order],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (searchTerms != null) 'searchTerms': [searchTerms],
+      if (textFormat != null) 'textFormat': [textFormat],
+      if (videoId != null) 'videoId': [videoId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/commentThreads';
@@ -1444,7 +1414,7 @@ class CommentsResource {
   async.Future<void> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/comments';
@@ -1488,7 +1458,7 @@ class CommentsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/comments';
@@ -1553,12 +1523,12 @@ class CommentsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parentId': ?parentId == null ? null : [parentId],
-      'textFormat': ?textFormat == null ? null : [textFormat],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parentId != null) 'parentId': [parentId],
+      if (textFormat != null) 'textFormat': [textFormat],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/comments';
@@ -1598,7 +1568,7 @@ class CommentsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': id,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/comments/markAsSpam';
@@ -1651,8 +1621,8 @@ class CommentsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': id,
       'moderationStatus': [moderationStatus],
-      'banAuthor': ?banAuthor == null ? null : ['${banAuthor}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (banAuthor != null) 'banAuthor': ['${banAuthor}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/comments/setModerationStatus';
@@ -1697,7 +1667,7 @@ class CommentsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/comments';
@@ -1747,8 +1717,8 @@ class I18nLanguagesResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'hl': ?hl == null ? null : [hl],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/i18nLanguages';
@@ -1798,8 +1768,8 @@ class I18nRegionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'hl': ?hl == null ? null : [hl],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/i18nRegions';
@@ -1887,14 +1857,10 @@ class LiveBroadcastsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'streamId': ?streamId == null ? null : [streamId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (streamId != null) 'streamId': [streamId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts/bind';
@@ -1961,13 +1927,9 @@ class LiveBroadcastsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts';
@@ -2045,13 +2007,9 @@ class LiveBroadcastsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts';
@@ -2131,15 +2089,11 @@ class LiveBroadcastsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'part': ?part,
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (part != null) 'part': part,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts/cuepoint';
@@ -2247,19 +2201,15 @@ class LiveBroadcastsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'broadcastStatus': ?broadcastStatus == null ? null : [broadcastStatus],
-      'broadcastType': ?broadcastType == null ? null : [broadcastType],
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (broadcastStatus != null) 'broadcastStatus': [broadcastStatus],
+      if (broadcastType != null) 'broadcastType': [broadcastType],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mine != null) 'mine': ['${mine}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts';
@@ -2352,13 +2302,9 @@ class LiveBroadcastsResource {
       'broadcastStatus': [broadcastStatus],
       'id': [id],
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts/transition';
@@ -2446,13 +2392,9 @@ class LiveBroadcastsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveBroadcasts';
@@ -2491,7 +2433,7 @@ class LiveChatBansResource {
   async.Future<void> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/bans';
@@ -2536,7 +2478,7 @@ class LiveChatBansResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/bans';
@@ -2577,7 +2519,7 @@ class LiveChatMessagesResource {
   async.Future<void> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/messages';
@@ -2623,7 +2565,7 @@ class LiveChatMessagesResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/messages';
@@ -2693,13 +2635,11 @@ class LiveChatMessagesResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'liveChatId': [liveChatId],
       'part': part,
-      'hl': ?hl == null ? null : [hl],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'profileImageSize': ?profileImageSize == null
-          ? null
-          : ['${profileImageSize}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (profileImageSize != null) 'profileImageSize': ['${profileImageSize}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/messages';
@@ -2744,9 +2684,9 @@ class LiveChatMessagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'status': ?status == null ? null : [status],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (status != null) 'status': [status],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/messages/transition';
@@ -2784,7 +2724,7 @@ class LiveChatModeratorsResource {
   async.Future<void> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/moderators';
@@ -2829,7 +2769,7 @@ class LiveChatModeratorsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/moderators';
@@ -2887,9 +2827,9 @@ class LiveChatModeratorsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'liveChatId': [liveChatId],
       'part': part,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/moderators';
@@ -2962,13 +2902,9 @@ class LiveStreamsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveStreams';
@@ -3046,13 +2982,9 @@ class LiveStreamsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveStreams';
@@ -3146,17 +3078,13 @@ class LiveStreamsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mine != null) 'mine': ['${mine}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveStreams';
@@ -3239,13 +3167,9 @@ class LiveStreamsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveStreams';
@@ -3319,14 +3243,12 @@ class MembersResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'filterByMemberChannelId': ?filterByMemberChannelId == null
-          ? null
-          : [filterByMemberChannelId],
-      'hasAccessToLevel': ?hasAccessToLevel == null ? null : [hasAccessToLevel],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mode': ?mode == null ? null : [mode],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filterByMemberChannelId != null) 'filterByMemberChannelId': [filterByMemberChannelId],
+      if (hasAccessToLevel != null) 'hasAccessToLevel': [hasAccessToLevel],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mode != null) 'mode': [mode],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/members';
@@ -3374,7 +3296,7 @@ class MembershipsLevelsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/membershipsLevels';
@@ -3427,11 +3349,9 @@ class PlaylistImagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlistImages';
@@ -3510,14 +3430,10 @@ class PlaylistImagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'part': ?part,
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (part != null) 'part': part,
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -3611,17 +3527,13 @@ class PlaylistImagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parent': ?parent == null ? null : [parent],
-      'part': ?part,
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parent != null) 'parent': [parent],
+      if (part != null) 'part': part,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlistImages';
@@ -3682,11 +3594,9 @@ class PlaylistImagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'part': ?part,
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (part != null) 'part': part,
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -3749,10 +3659,8 @@ class PlaylistItemsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlistItems';
@@ -3808,10 +3716,8 @@ class PlaylistItemsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlistItems';
@@ -3890,15 +3796,13 @@ class PlaylistItemsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'playlistId': ?playlistId == null ? null : [playlistId],
-      'videoId': ?videoId == null ? null : [videoId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (playlistId != null) 'playlistId': [playlistId],
+      if (videoId != null) 'videoId': [videoId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlistItems';
@@ -3966,10 +3870,8 @@ class PlaylistItemsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlistItems';
@@ -4023,10 +3925,8 @@ class PlaylistsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlists';
@@ -4102,13 +4002,9 @@ class PlaylistsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlists';
@@ -4207,19 +4103,15 @@ class PlaylistsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'channelId': ?channelId == null ? null : [channelId],
-      'hl': ?hl == null ? null : [hl],
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (channelId != null) 'channelId': [channelId],
+      if (hl != null) 'hl': [hl],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mine != null) 'mine': ['${mine}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlists';
@@ -4283,10 +4175,8 @@ class PlaylistsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/playlists';
@@ -4517,45 +4407,37 @@ class SearchResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'channelId': ?channelId == null ? null : [channelId],
-      'channelType': ?channelType == null ? null : [channelType],
-      'eventType': ?eventType == null ? null : [eventType],
-      'forContentOwner': ?forContentOwner == null
-          ? null
-          : ['${forContentOwner}'],
-      'forDeveloper': ?forDeveloper == null ? null : ['${forDeveloper}'],
-      'forMine': ?forMine == null ? null : ['${forMine}'],
-      'location': ?location == null ? null : [location],
-      'locationRadius': ?locationRadius == null ? null : [locationRadius],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'order': ?order == null ? null : [order],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'publishedAfter': ?publishedAfter == null ? null : [publishedAfter],
-      'publishedBefore': ?publishedBefore == null ? null : [publishedBefore],
-      'q': ?q == null ? null : [q],
-      'regionCode': ?regionCode == null ? null : [regionCode],
-      'relevanceLanguage': ?relevanceLanguage == null
-          ? null
-          : [relevanceLanguage],
-      'safeSearch': ?safeSearch == null ? null : [safeSearch],
-      'topicId': ?topicId == null ? null : [topicId],
-      'type': ?type,
-      'videoCaption': ?videoCaption == null ? null : [videoCaption],
-      'videoCategoryId': ?videoCategoryId == null ? null : [videoCategoryId],
-      'videoDefinition': ?videoDefinition == null ? null : [videoDefinition],
-      'videoDimension': ?videoDimension == null ? null : [videoDimension],
-      'videoDuration': ?videoDuration == null ? null : [videoDuration],
-      'videoEmbeddable': ?videoEmbeddable == null ? null : [videoEmbeddable],
-      'videoLicense': ?videoLicense == null ? null : [videoLicense],
-      'videoPaidProductPlacement': ?videoPaidProductPlacement == null
-          ? null
-          : [videoPaidProductPlacement],
-      'videoSyndicated': ?videoSyndicated == null ? null : [videoSyndicated],
-      'videoType': ?videoType == null ? null : [videoType],
-      'fields': ?$fields == null ? null : [$fields],
+      if (channelId != null) 'channelId': [channelId],
+      if (channelType != null) 'channelType': [channelType],
+      if (eventType != null) 'eventType': [eventType],
+      if (forContentOwner != null) 'forContentOwner': ['${forContentOwner}'],
+      if (forDeveloper != null) 'forDeveloper': ['${forDeveloper}'],
+      if (forMine != null) 'forMine': ['${forMine}'],
+      if (location != null) 'location': [location],
+      if (locationRadius != null) 'locationRadius': [locationRadius],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (order != null) 'order': [order],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (publishedAfter != null) 'publishedAfter': [publishedAfter],
+      if (publishedBefore != null) 'publishedBefore': [publishedBefore],
+      if (q != null) 'q': [q],
+      if (regionCode != null) 'regionCode': [regionCode],
+      if (relevanceLanguage != null) 'relevanceLanguage': [relevanceLanguage],
+      if (safeSearch != null) 'safeSearch': [safeSearch],
+      if (topicId != null) 'topicId': [topicId],
+      if (type != null) 'type': type,
+      if (videoCaption != null) 'videoCaption': [videoCaption],
+      if (videoCategoryId != null) 'videoCategoryId': [videoCategoryId],
+      if (videoDefinition != null) 'videoDefinition': [videoDefinition],
+      if (videoDimension != null) 'videoDimension': [videoDimension],
+      if (videoDuration != null) 'videoDuration': [videoDuration],
+      if (videoEmbeddable != null) 'videoEmbeddable': [videoEmbeddable],
+      if (videoLicense != null) 'videoLicense': [videoLicense],
+      if (videoPaidProductPlacement != null) 'videoPaidProductPlacement': [videoPaidProductPlacement],
+      if (videoSyndicated != null) 'videoSyndicated': [videoSyndicated],
+      if (videoType != null) 'videoType': [videoType],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/search';
@@ -4593,7 +4475,7 @@ class SubscriptionsResource {
   async.Future<void> delete(core.String id, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/subscriptions';
@@ -4637,7 +4519,7 @@ class SubscriptionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/subscriptions';
@@ -4753,24 +4635,18 @@ class SubscriptionsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'channelId': ?channelId == null ? null : [channelId],
-      'forChannelId': ?forChannelId == null ? null : [forChannelId],
-      'id': ?id,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'myRecentSubscribers': ?myRecentSubscribers == null
-          ? null
-          : ['${myRecentSubscribers}'],
-      'mySubscribers': ?mySubscribers == null ? null : ['${mySubscribers}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'order': ?order == null ? null : [order],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (channelId != null) 'channelId': [channelId],
+      if (forChannelId != null) 'forChannelId': [forChannelId],
+      if (id != null) 'id': id,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (mine != null) 'mine': ['${mine}'],
+      if (myRecentSubscribers != null) 'myRecentSubscribers': ['${myRecentSubscribers}'],
+      if (mySubscribers != null) 'mySubscribers': ['${mySubscribers}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (order != null) 'order': [order],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/subscriptions';
@@ -4831,10 +4707,10 @@ class SuperChatEventsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'hl': ?hl == null ? null : [hl],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/superChatEvents';
@@ -4890,13 +4766,9 @@ class TestsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'externalChannelId': ?externalChannelId == null
-          ? null
-          : [externalChannelId],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'fields': ?$fields == null ? null : [$fields],
+      if (externalChannelId != null) 'externalChannelId': [externalChannelId],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/tests';
@@ -4955,11 +4827,9 @@ class ThirdPartyLinksResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'linkingToken': [linkingToken],
       'type': [type],
-      'externalChannelId': ?externalChannelId == null
-          ? null
-          : [externalChannelId],
-      'part': ?part,
-      'fields': ?$fields == null ? null : [$fields],
+      if (externalChannelId != null) 'externalChannelId': [externalChannelId],
+      if (part != null) 'part': part,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/thirdPartyLinks';
@@ -5007,10 +4877,8 @@ class ThirdPartyLinksResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'externalChannelId': ?externalChannelId == null
-          ? null
-          : [externalChannelId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (externalChannelId != null) 'externalChannelId': [externalChannelId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/thirdPartyLinks';
@@ -5071,12 +4939,10 @@ class ThirdPartyLinksResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'externalChannelId': ?externalChannelId == null
-          ? null
-          : [externalChannelId],
-      'linkingToken': ?linkingToken == null ? null : [linkingToken],
-      'type': ?type == null ? null : [type],
-      'fields': ?$fields == null ? null : [$fields],
+      if (externalChannelId != null) 'externalChannelId': [externalChannelId],
+      if (linkingToken != null) 'linkingToken': [linkingToken],
+      if (type != null) 'type': [type],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/thirdPartyLinks';
@@ -5126,10 +4992,8 @@ class ThirdPartyLinksResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'externalChannelId': ?externalChannelId == null
-          ? null
-          : [externalChannelId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (externalChannelId != null) 'externalChannelId': [externalChannelId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/thirdPartyLinks';
@@ -5196,10 +5060,8 @@ class ThumbnailsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'videoId': [videoId],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -5259,8 +5121,8 @@ class VideoAbuseReportReasonsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'hl': ?hl == null ? null : [hl],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videoAbuseReportReasons';
@@ -5318,10 +5180,10 @@ class VideoCategoriesResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'hl': ?hl == null ? null : [hl],
-      'id': ?id,
-      'regionCode': ?regionCode == null ? null : [regionCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if (id != null) 'id': id,
+      if (regionCode != null) 'regionCode': [regionCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videoCategories';
@@ -5363,8 +5225,8 @@ class VideoTrainabilityResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videoTrainability';
@@ -5431,12 +5293,10 @@ class VideosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'part': ?part,
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': id,
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (part != null) 'part': part,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos:batchGetStats';
@@ -5483,10 +5343,8 @@ class VideosResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos';
@@ -5537,10 +5395,8 @@ class VideosResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': id,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos/getRating';
@@ -5641,18 +5497,12 @@ class VideosResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'autoLevels': ?autoLevels == null ? null : ['${autoLevels}'],
-      'notifySubscribers': ?notifySubscribers == null
-          ? null
-          : ['${notifySubscribers}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'onBehalfOfContentOwnerChannel': ?onBehalfOfContentOwnerChannel == null
-          ? null
-          : [onBehalfOfContentOwnerChannel],
-      'stabilize': ?stabilize == null ? null : ['${stabilize}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (autoLevels != null) 'autoLevels': ['${autoLevels}'],
+      if (notifySubscribers != null) 'notifySubscribers': ['${notifySubscribers}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (onBehalfOfContentOwnerChannel != null) 'onBehalfOfContentOwnerChannel': [onBehalfOfContentOwnerChannel],
+      if (stabilize != null) 'stabilize': ['${stabilize}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -5787,21 +5637,19 @@ class VideosResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'chart': ?chart == null ? null : [chart],
-      'hl': ?hl == null ? null : [hl],
-      'id': ?id,
-      'locale': ?locale == null ? null : [locale],
-      'maxHeight': ?maxHeight == null ? null : ['${maxHeight}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'maxWidth': ?maxWidth == null ? null : ['${maxWidth}'],
-      'myRating': ?myRating == null ? null : [myRating],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'regionCode': ?regionCode == null ? null : [regionCode],
-      'videoCategoryId': ?videoCategoryId == null ? null : [videoCategoryId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (chart != null) 'chart': [chart],
+      if (hl != null) 'hl': [hl],
+      if (id != null) 'id': id,
+      if (locale != null) 'locale': [locale],
+      if (maxHeight != null) 'maxHeight': ['${maxHeight}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (maxWidth != null) 'maxWidth': ['${maxWidth}'],
+      if (myRating != null) 'myRating': [myRating],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (regionCode != null) 'regionCode': [regionCode],
+      if (videoCategoryId != null) 'videoCategoryId': [videoCategoryId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos';
@@ -5844,7 +5692,7 @@ class VideosResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'id': [id],
       'rating': [rating],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos/rate';
@@ -5889,10 +5737,8 @@ class VideosResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos/reportAbuse';
@@ -5963,10 +5809,8 @@ class VideosResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'part': part,
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/videos';
@@ -6030,10 +5874,8 @@ class WatermarksResource {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
       'channelId': [channelId],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -6088,10 +5930,8 @@ class WatermarksResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'channelId': [channelId],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/watermarks/unset';
@@ -6186,15 +6026,13 @@ class YoutubeV3LiveChatMessagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'hl': ?hl == null ? null : [hl],
-      'liveChatId': ?liveChatId == null ? null : [liveChatId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'part': ?part,
-      'profileImageSize': ?profileImageSize == null
-          ? null
-          : ['${profileImageSize}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (hl != null) 'hl': [hl],
+      if (liveChatId != null) 'liveChatId': [liveChatId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (part != null) 'part': part,
+      if (profileImageSize != null) 'profileImageSize': ['${profileImageSize}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'youtube/v3/liveChat/messages/stream';
@@ -6253,10 +6091,10 @@ class AbuseReport {
     final relatedEntities = this.relatedEntities;
     final subject = this.subject;
     return {
-      'abuseTypes': ?abuseTypes,
-      'description': ?description,
-      'relatedEntities': ?relatedEntities,
-      'subject': ?subject,
+      if (abuseTypes != null) 'abuseTypes': abuseTypes,
+      if (description != null) 'description': description,
+      if (relatedEntities != null) 'relatedEntities': relatedEntities,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -6286,7 +6124,7 @@ class AccessPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final allowed = this.allowed;
     final exception = this.exception;
-    return {'allowed': ?allowed, 'exception': ?exception};
+    return {if (allowed != null) 'allowed': allowed, if (exception != null) 'exception': exception};
   }
 }
 
@@ -6346,11 +6184,11 @@ class Activity {
     final kind = this.kind;
     final snippet = this.snippet;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
     };
   }
 }
@@ -6480,15 +6318,15 @@ class ActivityContentDetails {
     final subscription = this.subscription;
     final upload = this.upload;
     return {
-      'bulletin': ?bulletin,
-      'channelItem': ?channelItem,
-      'comment': ?comment,
-      'playlistItem': ?playlistItem,
-      'promotedItem': ?promotedItem,
-      'recommendation': ?recommendation,
-      'social': ?social,
-      'subscription': ?subscription,
-      'upload': ?upload,
+      if (bulletin != null) 'bulletin': bulletin,
+      if (channelItem != null) 'channelItem': channelItem,
+      if (comment != null) 'comment': comment,
+      if (playlistItem != null) 'playlistItem': playlistItem,
+      if (promotedItem != null) 'promotedItem': promotedItem,
+      if (recommendation != null) 'recommendation': recommendation,
+      if (social != null) 'social': social,
+      if (subscription != null) 'subscription': subscription,
+      if (upload != null) 'upload': upload,
     };
   }
 }
@@ -6514,7 +6352,7 @@ class ActivityContentDetailsBulletin {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceId = this.resourceId;
-    return {'resourceId': ?resourceId};
+    return {if (resourceId != null) 'resourceId': resourceId};
   }
 }
 
@@ -6537,7 +6375,7 @@ class ActivityContentDetailsChannelItem {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceId = this.resourceId;
-    return {'resourceId': ?resourceId};
+    return {if (resourceId != null) 'resourceId': resourceId};
   }
 }
 
@@ -6560,7 +6398,7 @@ class ActivityContentDetailsComment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceId = this.resourceId;
-    return {'resourceId': ?resourceId};
+    return {if (resourceId != null) 'resourceId': resourceId};
   }
 }
 
@@ -6598,9 +6436,9 @@ class ActivityContentDetailsPlaylistItem {
     final playlistItemId = this.playlistItemId;
     final resourceId = this.resourceId;
     return {
-      'playlistId': ?playlistId,
-      'playlistItemId': ?playlistItemId,
-      'resourceId': ?resourceId,
+      if (playlistId != null) 'playlistId': playlistId,
+      if (playlistItemId != null) 'playlistItemId': playlistItemId,
+      if (resourceId != null) 'resourceId': resourceId,
     };
   }
 }
@@ -6695,16 +6533,16 @@ class ActivityContentDetailsPromotedItem {
     final impressionUrl = this.impressionUrl;
     final videoId = this.videoId;
     return {
-      'adTag': ?adTag,
-      'clickTrackingUrl': ?clickTrackingUrl,
-      'creativeViewUrl': ?creativeViewUrl,
-      'ctaType': ?ctaType,
-      'customCtaButtonText': ?customCtaButtonText,
-      'descriptionText': ?descriptionText,
-      'destinationUrl': ?destinationUrl,
-      'forecastingUrl': ?forecastingUrl,
-      'impressionUrl': ?impressionUrl,
-      'videoId': ?videoId,
+      if (adTag != null) 'adTag': adTag,
+      if (clickTrackingUrl != null) 'clickTrackingUrl': clickTrackingUrl,
+      if (creativeViewUrl != null) 'creativeViewUrl': creativeViewUrl,
+      if (ctaType != null) 'ctaType': ctaType,
+      if (customCtaButtonText != null) 'customCtaButtonText': customCtaButtonText,
+      if (descriptionText != null) 'descriptionText': descriptionText,
+      if (destinationUrl != null) 'destinationUrl': destinationUrl,
+      if (forecastingUrl != null) 'forecastingUrl': forecastingUrl,
+      if (impressionUrl != null) 'impressionUrl': impressionUrl,
+      if (videoId != null) 'videoId': videoId,
     };
   }
 }
@@ -6751,9 +6589,9 @@ class ActivityContentDetailsRecommendation {
     final resourceId = this.resourceId;
     final seedResourceId = this.seedResourceId;
     return {
-      'reason': ?reason,
-      'resourceId': ?resourceId,
-      'seedResourceId': ?seedResourceId,
+      if (reason != null) 'reason': reason,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (seedResourceId != null) 'seedResourceId': seedResourceId,
     };
   }
 }
@@ -6809,11 +6647,11 @@ class ActivityContentDetailsSocial {
     final resourceId = this.resourceId;
     final type = this.type;
     return {
-      'author': ?author,
-      'imageUrl': ?imageUrl,
-      'referenceUrl': ?referenceUrl,
-      'resourceId': ?resourceId,
-      'type': ?type,
+      if (author != null) 'author': author,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (referenceUrl != null) 'referenceUrl': referenceUrl,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -6837,7 +6675,7 @@ class ActivityContentDetailsSubscription {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceId = this.resourceId;
-    return {'resourceId': ?resourceId};
+    return {if (resourceId != null) 'resourceId': resourceId};
   }
 }
 
@@ -6853,7 +6691,7 @@ class ActivityContentDetailsUpload {
 
   core.Map<core.String, core.dynamic> toJson() {
     final videoId = this.videoId;
-    return {'videoId': ?videoId};
+    return {if (videoId != null) 'videoId': videoId};
   }
 }
 
@@ -6944,15 +6782,15 @@ class ActivityListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -7050,14 +6888,14 @@ class ActivitySnippet {
     final title = this.title;
     final type = this.type;
     return {
-      'channelId': ?channelId,
-      'channelTitle': ?channelTitle,
-      'description': ?description,
-      'groupId': ?groupId,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'thumbnails': ?thumbnails,
-      'title': ?title,
-      'type': ?type,
+      if (channelId != null) 'channelId': channelId,
+      if (channelTitle != null) 'channelTitle': channelTitle,
+      if (description != null) 'description': description,
+      if (groupId != null) 'groupId': groupId,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -7089,7 +6927,7 @@ class AvailabilityConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final globalConfig = this.globalConfig;
     final regionsConfig = this.regionsConfig;
-    return {'globalConfig': ?globalConfig, 'regionsConfig': ?regionsConfig};
+    return {if (globalConfig != null) 'globalConfig': globalConfig, if (regionsConfig != null) 'regionsConfig': regionsConfig};
   }
 }
 
@@ -7126,7 +6964,7 @@ class AvailabilityConfigGlobalConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final excludedRegionCodes = this.excludedRegionCodes;
     final interval = this.interval;
-    return {'excludedRegionCodes': ?excludedRegionCodes, 'interval': ?interval};
+    return {if (excludedRegionCodes != null) 'excludedRegionCodes': excludedRegionCodes, if (interval != null) 'interval': interval};
   }
 }
 
@@ -7155,7 +6993,7 @@ class AvailabilityConfigRegionsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final regionIntervals = this.regionIntervals;
-    return {'regionIntervals': ?regionIntervals};
+    return {if (regionIntervals != null) 'regionIntervals': regionIntervals};
   }
 }
 
@@ -7192,7 +7030,7 @@ class AvailabilityConfigRegionsConfigRegionInterval {
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
     final regionCode = this.regionCode;
-    return {'interval': ?interval, 'regionCode': ?regionCode};
+    return {if (interval != null) 'interval': interval, if (regionCode != null) 'regionCode': regionCode};
   }
 }
 
@@ -7234,7 +7072,7 @@ class BatchGetStatsResponse {
     final etag = this.etag;
     final items = this.items;
     final kind = this.kind;
-    return {'etag': ?etag, 'items': ?items, 'kind': ?kind};
+    return {if (etag != null) 'etag': etag, if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -7264,7 +7102,7 @@ class BrandPartner {
   core.Map<core.String, core.dynamic> toJson() {
     final channelHandle = this.channelHandle;
     final channelId = this.channelId;
-    return {'channelHandle': ?channelHandle, 'channelId': ?channelId};
+    return {if (channelHandle != null) 'channelHandle': channelHandle, if (channelId != null) 'channelId': channelId};
   }
 }
 
@@ -7305,7 +7143,7 @@ class Caption {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -7363,11 +7201,11 @@ class CaptionListResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -7510,19 +7348,19 @@ class CaptionSnippet {
     final trackKind = this.trackKind;
     final videoId = this.videoId;
     return {
-      'audioTrackType': ?audioTrackType,
-      'failureReason': ?failureReason,
-      'isAutoSynced': ?isAutoSynced,
-      'isCC': ?isCC,
-      'isDraft': ?isDraft,
-      'isEasyReader': ?isEasyReader,
-      'isLarge': ?isLarge,
-      'language': ?language,
-      'lastUpdated': ?lastUpdated?.toUtc().toIso8601String(),
-      'name': ?name,
-      'status': ?status,
-      'trackKind': ?trackKind,
-      'videoId': ?videoId,
+      if (audioTrackType != null) 'audioTrackType': audioTrackType,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (isAutoSynced != null) 'isAutoSynced': isAutoSynced,
+      if (isCC != null) 'isCC': isCC,
+      if (isDraft != null) 'isDraft': isDraft,
+      if (isEasyReader != null) 'isEasyReader': isEasyReader,
+      if (isLarge != null) 'isLarge': isLarge,
+      if (language != null) 'language': language,
+      if (lastUpdated?.toUtc().toIso8601String() case final v?) 'lastUpdated': v,
+      if (name != null) 'name': name,
+      if (status != null) 'status': status,
+      if (trackKind != null) 'trackKind': trackKind,
+      if (videoId != null) 'videoId': videoId,
     };
   }
 }
@@ -7594,11 +7432,11 @@ class CdnSettings {
     final ingestionType = this.ingestionType;
     final resolution = this.resolution;
     return {
-      'format': ?format,
-      'frameRate': ?frameRate,
-      'ingestionInfo': ?ingestionInfo,
-      'ingestionType': ?ingestionType,
-      'resolution': ?resolution,
+      if (format != null) 'format': format,
+      if (frameRate != null) 'frameRate': frameRate,
+      if (ingestionInfo != null) 'ingestionInfo': ingestionInfo,
+      if (ingestionType != null) 'ingestionType': ingestionType,
+      if (resolution != null) 'resolution': resolution,
     };
   }
 }
@@ -7752,19 +7590,19 @@ class Channel {
     final status = this.status;
     final topicDetails = this.topicDetails;
     return {
-      'auditDetails': ?auditDetails,
-      'brandingSettings': ?brandingSettings,
-      'contentDetails': ?contentDetails,
-      'contentOwnerDetails': ?contentOwnerDetails,
-      'conversionPings': ?conversionPings,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'localizations': ?localizations,
-      'snippet': ?snippet,
-      'statistics': ?statistics,
-      'status': ?status,
-      'topicDetails': ?topicDetails,
+      if (auditDetails != null) 'auditDetails': auditDetails,
+      if (brandingSettings != null) 'brandingSettings': brandingSettings,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (contentOwnerDetails != null) 'contentOwnerDetails': contentOwnerDetails,
+      if (conversionPings != null) 'conversionPings': conversionPings,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (localizations != null) 'localizations': localizations,
+      if (snippet != null) 'snippet': snippet,
+      if (statistics != null) 'statistics': statistics,
+      if (status != null) 'status': status,
+      if (topicDetails != null) 'topicDetails': topicDetails,
     };
   }
 }
@@ -7803,9 +7641,9 @@ class ChannelAuditDetails {
     final contentIdClaimsGoodStanding = this.contentIdClaimsGoodStanding;
     final copyrightStrikesGoodStanding = this.copyrightStrikesGoodStanding;
     return {
-      'communityGuidelinesGoodStanding': ?communityGuidelinesGoodStanding,
-      'contentIdClaimsGoodStanding': ?contentIdClaimsGoodStanding,
-      'copyrightStrikesGoodStanding': ?copyrightStrikesGoodStanding,
+      if (communityGuidelinesGoodStanding != null) 'communityGuidelinesGoodStanding': communityGuidelinesGoodStanding,
+      if (contentIdClaimsGoodStanding != null) 'contentIdClaimsGoodStanding': contentIdClaimsGoodStanding,
+      if (copyrightStrikesGoodStanding != null) 'copyrightStrikesGoodStanding': copyrightStrikesGoodStanding,
     };
   }
 }
@@ -7835,7 +7673,7 @@ class ChannelBannerResource {
     final etag = this.etag;
     final kind = this.kind;
     final url = this.url;
-    return {'etag': ?etag, 'kind': ?kind, 'url': ?url};
+    return {if (etag != null) 'etag': etag, if (kind != null) 'kind': kind, if (url != null) 'url': url};
   }
 }
 
@@ -7893,10 +7731,10 @@ class ChannelBrandingSettings {
     final image = this.image;
     final watch = this.watch;
     return {
-      'channel': ?channel,
-      'hints': ?hints,
-      'image': ?image,
-      'watch': ?watch,
+      if (channel != null) 'channel': channel,
+      if (hints != null) 'hints': hints,
+      if (image != null) 'image': image,
+      if (watch != null) 'watch': watch,
     };
   }
 }
@@ -7980,11 +7818,11 @@ class ChannelContentDetailsRelatedPlaylists {
     final watchHistory = this.watchHistory;
     final watchLater = this.watchLater;
     return {
-      'favorites': ?favorites,
-      'likes': ?likes,
-      'uploads': ?uploads,
-      'watchHistory': ?watchHistory,
-      'watchLater': ?watchLater,
+      if (favorites != null) 'favorites': favorites,
+      if (likes != null) 'likes': likes,
+      if (uploads != null) 'uploads': uploads,
+      if (watchHistory != null) 'watchHistory': watchHistory,
+      if (watchLater != null) 'watchLater': watchLater,
     };
   }
 }
@@ -8007,7 +7845,7 @@ class ChannelContentDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final relatedPlaylists = this.relatedPlaylists;
-    return {'relatedPlaylists': ?relatedPlaylists};
+    return {if (relatedPlaylists != null) 'relatedPlaylists': relatedPlaylists};
   }
 }
 
@@ -8034,8 +7872,8 @@ class ChannelContentOwnerDetails {
     final contentOwner = this.contentOwner;
     final timeLinked = this.timeLinked;
     return {
-      'contentOwner': ?contentOwner,
-      'timeLinked': ?timeLinked?.toUtc().toIso8601String(),
+      if (contentOwner != null) 'contentOwner': contentOwner,
+      if (timeLinked?.toUtc().toIso8601String() case final v?) 'timeLinked': v,
     };
   }
 }
@@ -8073,7 +7911,7 @@ class ChannelConversionPing {
   core.Map<core.String, core.dynamic> toJson() {
     final context = this.context;
     final conversionUrl = this.conversionUrl;
-    return {'context': ?context, 'conversionUrl': ?conversionUrl};
+    return {if (context != null) 'context': context, if (conversionUrl != null) 'conversionUrl': conversionUrl};
   }
 }
 
@@ -8101,7 +7939,7 @@ class ChannelConversionPings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pings = this.pings;
-    return {'pings': ?pings};
+    return {if (pings != null) 'pings': pings};
   }
 }
 
@@ -8192,15 +8030,15 @@ class ChannelListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -8224,7 +8062,7 @@ class ChannelLocalization {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final title = this.title;
-    return {'description': ?description, 'title': ?title};
+    return {if (description != null) 'description': description, if (title != null) 'title': title};
   }
 }
 
@@ -8262,10 +8100,10 @@ class ChannelProfileDetails {
     final displayName = this.displayName;
     final profileImageUrl = this.profileImageUrl;
     return {
-      'channelId': ?channelId,
-      'channelUrl': ?channelUrl,
-      'displayName': ?displayName,
-      'profileImageUrl': ?profileImageUrl,
+      if (channelId != null) 'channelId': channelId,
+      if (channelUrl != null) 'channelUrl': channelUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (profileImageUrl != null) 'profileImageUrl': profileImageUrl,
     };
   }
 }
@@ -8354,13 +8192,13 @@ class ChannelSection {
     final snippet = this.snippet;
     final targeting = this.targeting;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'localizations': ?localizations,
-      'snippet': ?snippet,
-      'targeting': ?targeting,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (localizations != null) 'localizations': localizations,
+      if (snippet != null) 'snippet': snippet,
+      if (targeting != null) 'targeting': targeting,
     };
   }
 }
@@ -8390,7 +8228,7 @@ class ChannelSectionContentDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final channels = this.channels;
     final playlists = this.playlists;
-    return {'channels': ?channels, 'playlists': ?playlists};
+    return {if (channels != null) 'channels': channels, if (playlists != null) 'playlists': playlists};
   }
 }
 
@@ -8448,11 +8286,11 @@ class ChannelSectionListResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -8472,7 +8310,7 @@ class ChannelSectionLocalization {
 
   core.Map<core.String, core.dynamic> toJson() {
     final title = this.title;
-    return {'title': ?title};
+    return {if (title != null) 'title': title};
   }
 }
 
@@ -8565,13 +8403,13 @@ class ChannelSectionSnippet {
     final title = this.title;
     final type = this.type;
     return {
-      'channelId': ?channelId,
-      'defaultLanguage': ?defaultLanguage,
-      'localized': ?localized,
-      'position': ?position,
-      'style': ?style,
-      'title': ?title,
-      'type': ?type,
+      if (channelId != null) 'channelId': channelId,
+      if (defaultLanguage != null) 'defaultLanguage': defaultLanguage,
+      if (localized != null) 'localized': localized,
+      if (position != null) 'position': position,
+      if (style != null) 'style': style,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -8616,9 +8454,9 @@ class ChannelSectionTargeting {
     final languages = this.languages;
     final regions = this.regions;
     return {
-      'countries': ?countries,
-      'languages': ?languages,
-      'regions': ?regions,
+      if (countries != null) 'countries': countries,
+      if (languages != null) 'languages': languages,
+      if (regions != null) 'regions': regions,
     };
   }
 }
@@ -8742,20 +8580,20 @@ class ChannelSettings {
     final trackingAnalyticsAccountId = this.trackingAnalyticsAccountId;
     final unsubscribedTrailer = this.unsubscribedTrailer;
     return {
-      'country': ?country,
-      'defaultLanguage': ?defaultLanguage,
-      'defaultTab': ?defaultTab,
-      'description': ?description,
-      'featuredChannelsTitle': ?featuredChannelsTitle,
-      'featuredChannelsUrls': ?featuredChannelsUrls,
-      'keywords': ?keywords,
-      'moderateComments': ?moderateComments,
-      'profileColor': ?profileColor,
-      'showBrowseView': ?showBrowseView,
-      'showRelatedChannels': ?showRelatedChannels,
-      'title': ?title,
-      'trackingAnalyticsAccountId': ?trackingAnalyticsAccountId,
-      'unsubscribedTrailer': ?unsubscribedTrailer,
+      if (country != null) 'country': country,
+      if (defaultLanguage != null) 'defaultLanguage': defaultLanguage,
+      if (defaultTab != null) 'defaultTab': defaultTab,
+      if (description != null) 'description': description,
+      if (featuredChannelsTitle != null) 'featuredChannelsTitle': featuredChannelsTitle,
+      if (featuredChannelsUrls != null) 'featuredChannelsUrls': featuredChannelsUrls,
+      if (keywords != null) 'keywords': keywords,
+      if (moderateComments != null) 'moderateComments': moderateComments,
+      if (profileColor != null) 'profileColor': profileColor,
+      if (showBrowseView != null) 'showBrowseView': showBrowseView,
+      if (showRelatedChannels != null) 'showRelatedChannels': showRelatedChannels,
+      if (title != null) 'title': title,
+      if (trackingAnalyticsAccountId != null) 'trackingAnalyticsAccountId': trackingAnalyticsAccountId,
+      if (unsubscribedTrailer != null) 'unsubscribedTrailer': unsubscribedTrailer,
     };
   }
 }
@@ -8841,14 +8679,14 @@ class ChannelSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'country': ?country,
-      'customUrl': ?customUrl,
-      'defaultLanguage': ?defaultLanguage,
-      'description': ?description,
-      'localized': ?localized,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (country != null) 'country': country,
+      if (customUrl != null) 'customUrl': customUrl,
+      if (defaultLanguage != null) 'defaultLanguage': defaultLanguage,
+      if (description != null) 'description': description,
+      if (localized != null) 'localized': localized,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8895,11 +8733,11 @@ class ChannelStatistics {
     final videoCount = this.videoCount;
     final viewCount = this.viewCount;
     return {
-      'commentCount': ?commentCount,
-      'hiddenSubscriberCount': ?hiddenSubscriberCount,
-      'subscriberCount': ?subscriberCount,
-      'videoCount': ?videoCount,
-      'viewCount': ?viewCount,
+      if (commentCount != null) 'commentCount': commentCount,
+      if (hiddenSubscriberCount != null) 'hiddenSubscriberCount': hiddenSubscriberCount,
+      if (subscriberCount != null) 'subscriberCount': subscriberCount,
+      if (videoCount != null) 'videoCount': videoCount,
+      if (viewCount != null) 'viewCount': viewCount,
     };
   }
 }
@@ -8964,12 +8802,12 @@ class ChannelStatus {
     final privacyStatus = this.privacyStatus;
     final selfDeclaredMadeForKids = this.selfDeclaredMadeForKids;
     return {
-      'isChannelMonetizationEnabled': ?isChannelMonetizationEnabled,
-      'isLinked': ?isLinked,
-      'longUploadsStatus': ?longUploadsStatus,
-      'madeForKids': ?madeForKids,
-      'privacyStatus': ?privacyStatus,
-      'selfDeclaredMadeForKids': ?selfDeclaredMadeForKids,
+      if (isChannelMonetizationEnabled != null) 'isChannelMonetizationEnabled': isChannelMonetizationEnabled,
+      if (isLinked != null) 'isLinked': isLinked,
+      if (longUploadsStatus != null) 'longUploadsStatus': longUploadsStatus,
+      if (madeForKids != null) 'madeForKids': madeForKids,
+      if (privacyStatus != null) 'privacyStatus': privacyStatus,
+      if (selfDeclaredMadeForKids != null) 'selfDeclaredMadeForKids': selfDeclaredMadeForKids,
     };
   }
 }
@@ -9022,10 +8860,10 @@ class ChannelToAffiliateProgramLinkDetails {
     final statusUpdateReason = this.statusUpdateReason;
     final statusUpdateTime = this.statusUpdateTime;
     return {
-      'merchantId': ?merchantId,
-      'programStatus': ?programStatus,
-      'statusUpdateReason': ?statusUpdateReason,
-      'statusUpdateTime': ?statusUpdateTime,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (programStatus != null) 'programStatus': programStatus,
+      if (statusUpdateReason != null) 'statusUpdateReason': statusUpdateReason,
+      if (statusUpdateTime != null) 'statusUpdateTime': statusUpdateTime,
     };
   }
 }
@@ -9084,11 +8922,11 @@ class ChannelToStoreLinkDetails {
     final storeName = this.storeName;
     final storeUrl = this.storeUrl;
     return {
-      'billingDetails': ?billingDetails,
-      'merchantAffiliateProgramDetails': ?merchantAffiliateProgramDetails,
-      'merchantId': ?merchantId,
-      'storeName': ?storeName,
-      'storeUrl': ?storeUrl,
+      if (billingDetails != null) 'billingDetails': billingDetails,
+      if (merchantAffiliateProgramDetails != null) 'merchantAffiliateProgramDetails': merchantAffiliateProgramDetails,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (storeName != null) 'storeName': storeName,
+      if (storeUrl != null) 'storeUrl': storeUrl,
     };
   }
 }
@@ -9110,7 +8948,7 @@ class ChannelToStoreLinkDetailsBillingDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final billingStatus = this.billingStatus;
-    return {'billingStatus': ?billingStatus};
+    return {if (billingStatus != null) 'billingStatus': billingStatus};
   }
 }
 
@@ -9135,7 +8973,7 @@ class ChannelToStoreLinkDetailsMerchantAffiliateProgramDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
-    return {'status': ?status};
+    return {if (status != null) 'status': status};
   }
 }
 
@@ -9168,7 +9006,7 @@ class ChannelTopicDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final topicCategories = this.topicCategories;
     final topicIds = this.topicIds;
-    return {'topicCategories': ?topicCategories, 'topicIds': ?topicIds};
+    return {if (topicCategories != null) 'topicCategories': topicCategories, if (topicIds != null) 'topicIds': topicIds};
   }
 }
 
@@ -9207,7 +9045,7 @@ class Comment {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -9293,14 +9131,14 @@ class CommentListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -9450,22 +9288,22 @@ class CommentSnippet {
     final videoId = this.videoId;
     final viewerRating = this.viewerRating;
     return {
-      'authorChannelId': ?authorChannelId,
-      'authorChannelUrl': ?authorChannelUrl,
-      'authorDisplayName': ?authorDisplayName,
-      'authorProfileImageUrl': ?authorProfileImageUrl,
-      'canRate': ?canRate,
-      'channelId': ?channelId,
-      'imageUrl': ?imageUrl,
-      'likeCount': ?likeCount,
-      'moderationStatus': ?moderationStatus,
-      'parentId': ?parentId,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'textDisplay': ?textDisplay,
-      'textOriginal': ?textOriginal,
-      'updatedAt': ?updatedAt?.toUtc().toIso8601String(),
-      'videoId': ?videoId,
-      'viewerRating': ?viewerRating,
+      if (authorChannelId != null) 'authorChannelId': authorChannelId,
+      if (authorChannelUrl != null) 'authorChannelUrl': authorChannelUrl,
+      if (authorDisplayName != null) 'authorDisplayName': authorDisplayName,
+      if (authorProfileImageUrl != null) 'authorProfileImageUrl': authorProfileImageUrl,
+      if (canRate != null) 'canRate': canRate,
+      if (channelId != null) 'channelId': channelId,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (likeCount != null) 'likeCount': likeCount,
+      if (moderationStatus != null) 'moderationStatus': moderationStatus,
+      if (parentId != null) 'parentId': parentId,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (textDisplay != null) 'textDisplay': textDisplay,
+      if (textOriginal != null) 'textOriginal': textOriginal,
+      if (updatedAt?.toUtc().toIso8601String() case final v?) 'updatedAt': v,
+      if (videoId != null) 'videoId': videoId,
+      if (viewerRating != null) 'viewerRating': viewerRating,
     };
   }
 }
@@ -9482,7 +9320,7 @@ class CommentSnippetAuthorChannelId {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -9536,11 +9374,11 @@ class CommentThread {
     final replies = this.replies;
     final snippet = this.snippet;
     return {
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'replies': ?replies,
-      'snippet': ?snippet,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (replies != null) 'replies': replies,
+      if (snippet != null) 'snippet': snippet,
     };
   }
 }
@@ -9627,14 +9465,14 @@ class CommentThreadListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -9663,7 +9501,7 @@ class CommentThreadReplies {
 
   core.Map<core.String, core.dynamic> toJson() {
     final comments = this.comments;
-    return {'comments': ?comments};
+    return {if (comments != null) 'comments': comments};
   }
 }
 
@@ -9726,12 +9564,12 @@ class CommentThreadSnippet {
     final totalReplyCount = this.totalReplyCount;
     final videoId = this.videoId;
     return {
-      'canReply': ?canReply,
-      'channelId': ?channelId,
-      'isPublic': ?isPublic,
-      'topLevelComment': ?topLevelComment,
-      'totalReplyCount': ?totalReplyCount,
-      'videoId': ?videoId,
+      if (canReply != null) 'canReply': canReply,
+      if (channelId != null) 'channelId': channelId,
+      if (isPublic != null) 'isPublic': isPublic,
+      if (topLevelComment != null) 'topLevelComment': topLevelComment,
+      if (totalReplyCount != null) 'totalReplyCount': totalReplyCount,
+      if (videoId != null) 'videoId': videoId,
     };
   }
 }
@@ -10871,77 +10709,77 @@ class ContentRating {
     final tvpgRating = this.tvpgRating;
     final ytRating = this.ytRating;
     return {
-      'acbRating': ?acbRating,
-      'agcomRating': ?agcomRating,
-      'anatelRating': ?anatelRating,
-      'bbfcRating': ?bbfcRating,
-      'bfvcRating': ?bfvcRating,
-      'bmukkRating': ?bmukkRating,
-      'catvRating': ?catvRating,
-      'catvfrRating': ?catvfrRating,
-      'cbfcRating': ?cbfcRating,
-      'cccRating': ?cccRating,
-      'cceRating': ?cceRating,
-      'chfilmRating': ?chfilmRating,
-      'chvrsRating': ?chvrsRating,
-      'cicfRating': ?cicfRating,
-      'cnaRating': ?cnaRating,
-      'cncRating': ?cncRating,
-      'csaRating': ?csaRating,
-      'cscfRating': ?cscfRating,
-      'czfilmRating': ?czfilmRating,
-      'djctqRating': ?djctqRating,
-      'djctqRatingReasons': ?djctqRatingReasons,
-      'ecbmctRating': ?ecbmctRating,
-      'eefilmRating': ?eefilmRating,
-      'egfilmRating': ?egfilmRating,
-      'eirinRating': ?eirinRating,
-      'fcbmRating': ?fcbmRating,
-      'fcoRating': ?fcoRating,
-      'fmocRating': ?fmocRating,
-      'fpbRating': ?fpbRating,
-      'fpbRatingReasons': ?fpbRatingReasons,
-      'fskRating': ?fskRating,
-      'grfilmRating': ?grfilmRating,
-      'icaaRating': ?icaaRating,
-      'ifcoRating': ?ifcoRating,
-      'ilfilmRating': ?ilfilmRating,
-      'incaaRating': ?incaaRating,
-      'kfcbRating': ?kfcbRating,
-      'kijkwijzerRating': ?kijkwijzerRating,
-      'kmrbRating': ?kmrbRating,
-      'lsfRating': ?lsfRating,
-      'mccaaRating': ?mccaaRating,
-      'mccypRating': ?mccypRating,
-      'mcstRating': ?mcstRating,
-      'mdaRating': ?mdaRating,
-      'medietilsynetRating': ?medietilsynetRating,
-      'mekuRating': ?mekuRating,
-      'menaMpaaRating': ?menaMpaaRating,
-      'mibacRating': ?mibacRating,
-      'mocRating': ?mocRating,
-      'moctwRating': ?moctwRating,
-      'mpaaRating': ?mpaaRating,
-      'mpaatRating': ?mpaatRating,
-      'mtrcbRating': ?mtrcbRating,
-      'nbcRating': ?nbcRating,
-      'nbcplRating': ?nbcplRating,
-      'nfrcRating': ?nfrcRating,
-      'nfvcbRating': ?nfvcbRating,
-      'nkclvRating': ?nkclvRating,
-      'nmcRating': ?nmcRating,
-      'oflcRating': ?oflcRating,
-      'pefilmRating': ?pefilmRating,
-      'rcnofRating': ?rcnofRating,
-      'resorteviolenciaRating': ?resorteviolenciaRating,
-      'rtcRating': ?rtcRating,
-      'rteRating': ?rteRating,
-      'russiaRating': ?russiaRating,
-      'skfilmRating': ?skfilmRating,
-      'smaisRating': ?smaisRating,
-      'smsaRating': ?smsaRating,
-      'tvpgRating': ?tvpgRating,
-      'ytRating': ?ytRating,
+      if (acbRating != null) 'acbRating': acbRating,
+      if (agcomRating != null) 'agcomRating': agcomRating,
+      if (anatelRating != null) 'anatelRating': anatelRating,
+      if (bbfcRating != null) 'bbfcRating': bbfcRating,
+      if (bfvcRating != null) 'bfvcRating': bfvcRating,
+      if (bmukkRating != null) 'bmukkRating': bmukkRating,
+      if (catvRating != null) 'catvRating': catvRating,
+      if (catvfrRating != null) 'catvfrRating': catvfrRating,
+      if (cbfcRating != null) 'cbfcRating': cbfcRating,
+      if (cccRating != null) 'cccRating': cccRating,
+      if (cceRating != null) 'cceRating': cceRating,
+      if (chfilmRating != null) 'chfilmRating': chfilmRating,
+      if (chvrsRating != null) 'chvrsRating': chvrsRating,
+      if (cicfRating != null) 'cicfRating': cicfRating,
+      if (cnaRating != null) 'cnaRating': cnaRating,
+      if (cncRating != null) 'cncRating': cncRating,
+      if (csaRating != null) 'csaRating': csaRating,
+      if (cscfRating != null) 'cscfRating': cscfRating,
+      if (czfilmRating != null) 'czfilmRating': czfilmRating,
+      if (djctqRating != null) 'djctqRating': djctqRating,
+      if (djctqRatingReasons != null) 'djctqRatingReasons': djctqRatingReasons,
+      if (ecbmctRating != null) 'ecbmctRating': ecbmctRating,
+      if (eefilmRating != null) 'eefilmRating': eefilmRating,
+      if (egfilmRating != null) 'egfilmRating': egfilmRating,
+      if (eirinRating != null) 'eirinRating': eirinRating,
+      if (fcbmRating != null) 'fcbmRating': fcbmRating,
+      if (fcoRating != null) 'fcoRating': fcoRating,
+      if (fmocRating != null) 'fmocRating': fmocRating,
+      if (fpbRating != null) 'fpbRating': fpbRating,
+      if (fpbRatingReasons != null) 'fpbRatingReasons': fpbRatingReasons,
+      if (fskRating != null) 'fskRating': fskRating,
+      if (grfilmRating != null) 'grfilmRating': grfilmRating,
+      if (icaaRating != null) 'icaaRating': icaaRating,
+      if (ifcoRating != null) 'ifcoRating': ifcoRating,
+      if (ilfilmRating != null) 'ilfilmRating': ilfilmRating,
+      if (incaaRating != null) 'incaaRating': incaaRating,
+      if (kfcbRating != null) 'kfcbRating': kfcbRating,
+      if (kijkwijzerRating != null) 'kijkwijzerRating': kijkwijzerRating,
+      if (kmrbRating != null) 'kmrbRating': kmrbRating,
+      if (lsfRating != null) 'lsfRating': lsfRating,
+      if (mccaaRating != null) 'mccaaRating': mccaaRating,
+      if (mccypRating != null) 'mccypRating': mccypRating,
+      if (mcstRating != null) 'mcstRating': mcstRating,
+      if (mdaRating != null) 'mdaRating': mdaRating,
+      if (medietilsynetRating != null) 'medietilsynetRating': medietilsynetRating,
+      if (mekuRating != null) 'mekuRating': mekuRating,
+      if (menaMpaaRating != null) 'menaMpaaRating': menaMpaaRating,
+      if (mibacRating != null) 'mibacRating': mibacRating,
+      if (mocRating != null) 'mocRating': mocRating,
+      if (moctwRating != null) 'moctwRating': moctwRating,
+      if (mpaaRating != null) 'mpaaRating': mpaaRating,
+      if (mpaatRating != null) 'mpaatRating': mpaatRating,
+      if (mtrcbRating != null) 'mtrcbRating': mtrcbRating,
+      if (nbcRating != null) 'nbcRating': nbcRating,
+      if (nbcplRating != null) 'nbcplRating': nbcplRating,
+      if (nfrcRating != null) 'nfrcRating': nfrcRating,
+      if (nfvcbRating != null) 'nfvcbRating': nfvcbRating,
+      if (nkclvRating != null) 'nkclvRating': nkclvRating,
+      if (nmcRating != null) 'nmcRating': nmcRating,
+      if (oflcRating != null) 'oflcRating': oflcRating,
+      if (pefilmRating != null) 'pefilmRating': pefilmRating,
+      if (rcnofRating != null) 'rcnofRating': rcnofRating,
+      if (resorteviolenciaRating != null) 'resorteviolenciaRating': resorteviolenciaRating,
+      if (rtcRating != null) 'rtcRating': rtcRating,
+      if (rteRating != null) 'rteRating': rteRating,
+      if (russiaRating != null) 'russiaRating': russiaRating,
+      if (skfilmRating != null) 'skfilmRating': skfilmRating,
+      if (smaisRating != null) 'smaisRating': smaisRating,
+      if (smsaRating != null) 'smsaRating': smsaRating,
+      if (tvpgRating != null) 'tvpgRating': tvpgRating,
+      if (ytRating != null) 'ytRating': ytRating,
     };
   }
 }
@@ -11000,12 +10838,12 @@ class Cuepoint {
     final insertionOffsetTimeMs = this.insertionOffsetTimeMs;
     final walltimeMs = this.walltimeMs;
     return {
-      'cueType': ?cueType,
-      'durationSecs': ?durationSecs,
-      'etag': ?etag,
-      'id': ?id,
-      'insertionOffsetTimeMs': ?insertionOffsetTimeMs,
-      'walltimeMs': ?walltimeMs,
+      if (cueType != null) 'cueType': cueType,
+      if (durationSecs != null) 'durationSecs': durationSecs,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (insertionOffsetTimeMs != null) 'insertionOffsetTimeMs': insertionOffsetTimeMs,
+      if (walltimeMs != null) 'walltimeMs': walltimeMs,
     };
   }
 }
@@ -11065,10 +10903,10 @@ class CuepointSchedule {
     final repeatIntervalSecs = this.repeatIntervalSecs;
     final scheduleStrategy = this.scheduleStrategy;
     return {
-      'enabled': ?enabled,
-      'pauseAdsUntil': ?pauseAdsUntil,
-      'repeatIntervalSecs': ?repeatIntervalSecs,
-      'scheduleStrategy': ?scheduleStrategy,
+      if (enabled != null) 'enabled': enabled,
+      if (pauseAdsUntil != null) 'pauseAdsUntil': pauseAdsUntil,
+      if (repeatIntervalSecs != null) 'repeatIntervalSecs': repeatIntervalSecs,
+      if (scheduleStrategy != null) 'scheduleStrategy': scheduleStrategy,
     };
   }
 }
@@ -11091,7 +10929,7 @@ class Entity {
     final id = this.id;
     final typeId = this.typeId;
     final url = this.url;
-    return {'id': ?id, 'typeId': ?typeId, 'url': ?url};
+    return {if (id != null) 'id': id, if (typeId != null) 'typeId': typeId, if (url != null) 'url': url};
   }
 }
 
@@ -11120,9 +10958,9 @@ class GeoPoint {
     final latitude = this.latitude;
     final longitude = this.longitude;
     return {
-      'altitude': ?altitude,
-      'latitude': ?latitude,
-      'longitude': ?longitude,
+      if (altitude != null) 'altitude': altitude,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
     };
   }
 }
@@ -11164,7 +11002,7 @@ class I18nLanguage {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -11219,11 +11057,11 @@ class I18nLanguageListResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -11248,7 +11086,7 @@ class I18nLanguageSnippet {
   core.Map<core.String, core.dynamic> toJson() {
     final hl = this.hl;
     final name = this.name;
-    return {'hl': ?hl, 'name': ?name};
+    return {if (hl != null) 'hl': hl, if (name != null) 'name': name};
   }
 }
 
@@ -11288,7 +11126,7 @@ class I18nRegion {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -11349,11 +11187,11 @@ class I18nRegionListResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -11378,7 +11216,7 @@ class I18nRegionSnippet {
   core.Map<core.String, core.dynamic> toJson() {
     final gl = this.gl;
     final name = this.name;
-    return {'gl': ?gl, 'name': ?name};
+    return {if (gl != null) 'gl': gl, if (name != null) 'name': name};
   }
 }
 
@@ -11660,28 +11498,28 @@ class ImageSettings {
     final trackingImageUrl = this.trackingImageUrl;
     final watchIconImageUrl = this.watchIconImageUrl;
     return {
-      'backgroundImageUrl': ?backgroundImageUrl,
-      'bannerExternalUrl': ?bannerExternalUrl,
-      'bannerImageUrl': ?bannerImageUrl,
-      'bannerMobileExtraHdImageUrl': ?bannerMobileExtraHdImageUrl,
-      'bannerMobileHdImageUrl': ?bannerMobileHdImageUrl,
-      'bannerMobileImageUrl': ?bannerMobileImageUrl,
-      'bannerMobileLowImageUrl': ?bannerMobileLowImageUrl,
-      'bannerMobileMediumHdImageUrl': ?bannerMobileMediumHdImageUrl,
-      'bannerTabletExtraHdImageUrl': ?bannerTabletExtraHdImageUrl,
-      'bannerTabletHdImageUrl': ?bannerTabletHdImageUrl,
-      'bannerTabletImageUrl': ?bannerTabletImageUrl,
-      'bannerTabletLowImageUrl': ?bannerTabletLowImageUrl,
-      'bannerTvHighImageUrl': ?bannerTvHighImageUrl,
-      'bannerTvImageUrl': ?bannerTvImageUrl,
-      'bannerTvLowImageUrl': ?bannerTvLowImageUrl,
-      'bannerTvMediumImageUrl': ?bannerTvMediumImageUrl,
-      'largeBrandedBannerImageImapScript': ?largeBrandedBannerImageImapScript,
-      'largeBrandedBannerImageUrl': ?largeBrandedBannerImageUrl,
-      'smallBrandedBannerImageImapScript': ?smallBrandedBannerImageImapScript,
-      'smallBrandedBannerImageUrl': ?smallBrandedBannerImageUrl,
-      'trackingImageUrl': ?trackingImageUrl,
-      'watchIconImageUrl': ?watchIconImageUrl,
+      if (backgroundImageUrl != null) 'backgroundImageUrl': backgroundImageUrl,
+      if (bannerExternalUrl != null) 'bannerExternalUrl': bannerExternalUrl,
+      if (bannerImageUrl != null) 'bannerImageUrl': bannerImageUrl,
+      if (bannerMobileExtraHdImageUrl != null) 'bannerMobileExtraHdImageUrl': bannerMobileExtraHdImageUrl,
+      if (bannerMobileHdImageUrl != null) 'bannerMobileHdImageUrl': bannerMobileHdImageUrl,
+      if (bannerMobileImageUrl != null) 'bannerMobileImageUrl': bannerMobileImageUrl,
+      if (bannerMobileLowImageUrl != null) 'bannerMobileLowImageUrl': bannerMobileLowImageUrl,
+      if (bannerMobileMediumHdImageUrl != null) 'bannerMobileMediumHdImageUrl': bannerMobileMediumHdImageUrl,
+      if (bannerTabletExtraHdImageUrl != null) 'bannerTabletExtraHdImageUrl': bannerTabletExtraHdImageUrl,
+      if (bannerTabletHdImageUrl != null) 'bannerTabletHdImageUrl': bannerTabletHdImageUrl,
+      if (bannerTabletImageUrl != null) 'bannerTabletImageUrl': bannerTabletImageUrl,
+      if (bannerTabletLowImageUrl != null) 'bannerTabletLowImageUrl': bannerTabletLowImageUrl,
+      if (bannerTvHighImageUrl != null) 'bannerTvHighImageUrl': bannerTvHighImageUrl,
+      if (bannerTvImageUrl != null) 'bannerTvImageUrl': bannerTvImageUrl,
+      if (bannerTvLowImageUrl != null) 'bannerTvLowImageUrl': bannerTvLowImageUrl,
+      if (bannerTvMediumImageUrl != null) 'bannerTvMediumImageUrl': bannerTvMediumImageUrl,
+      if (largeBrandedBannerImageImapScript != null) 'largeBrandedBannerImageImapScript': largeBrandedBannerImageImapScript,
+      if (largeBrandedBannerImageUrl != null) 'largeBrandedBannerImageUrl': largeBrandedBannerImageUrl,
+      if (smallBrandedBannerImageImapScript != null) 'smallBrandedBannerImageImapScript': smallBrandedBannerImageImapScript,
+      if (smallBrandedBannerImageUrl != null) 'smallBrandedBannerImageUrl': smallBrandedBannerImageUrl,
+      if (trackingImageUrl != null) 'trackingImageUrl': trackingImageUrl,
+      if (watchIconImageUrl != null) 'watchIconImageUrl': watchIconImageUrl,
     };
   }
 }
@@ -11742,11 +11580,11 @@ class IngestionInfo {
     final rtmpsIngestionAddress = this.rtmpsIngestionAddress;
     final streamName = this.streamName;
     return {
-      'backupIngestionAddress': ?backupIngestionAddress,
-      'ingestionAddress': ?ingestionAddress,
-      'rtmpsBackupIngestionAddress': ?rtmpsBackupIngestionAddress,
-      'rtmpsIngestionAddress': ?rtmpsIngestionAddress,
-      'streamName': ?streamName,
+      if (backupIngestionAddress != null) 'backupIngestionAddress': backupIngestionAddress,
+      if (ingestionAddress != null) 'ingestionAddress': ingestionAddress,
+      if (rtmpsBackupIngestionAddress != null) 'rtmpsBackupIngestionAddress': rtmpsBackupIngestionAddress,
+      if (rtmpsIngestionAddress != null) 'rtmpsIngestionAddress': rtmpsIngestionAddress,
+      if (streamName != null) 'streamName': streamName,
     };
   }
 }
@@ -11827,11 +11665,11 @@ class InvideoBranding {
     final targetChannelId = this.targetChannelId;
     final timing = this.timing;
     return {
-      'imageBytes': ?imageBytes,
-      'imageUrl': ?imageUrl,
-      'position': ?position,
-      'targetChannelId': ?targetChannelId,
-      'timing': ?timing,
+      if (imageBytes != null) 'imageBytes': imageBytes,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (position != null) 'position': position,
+      if (targetChannelId != null) 'targetChannelId': targetChannelId,
+      if (timing != null) 'timing': timing,
     };
   }
 }
@@ -11864,7 +11702,7 @@ class InvideoPosition {
   core.Map<core.String, core.dynamic> toJson() {
     final cornerPosition = this.cornerPosition;
     final type = this.type;
-    return {'cornerPosition': ?cornerPosition, 'type': ?type};
+    return {if (cornerPosition != null) 'cornerPosition': cornerPosition, if (type != null) 'type': type};
   }
 }
 
@@ -11906,7 +11744,7 @@ class InvideoTiming {
     final durationMs = this.durationMs;
     final offsetMs = this.offsetMs;
     final type = this.type;
-    return {'durationMs': ?durationMs, 'offsetMs': ?offsetMs, 'type': ?type};
+    return {if (durationMs != null) 'durationMs': durationMs, if (offsetMs != null) 'offsetMs': offsetMs, if (type != null) 'type': type};
   }
 }
 
@@ -11923,7 +11761,7 @@ class LevelDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -12019,14 +11857,14 @@ class LiveBroadcast {
     final statistics = this.statistics;
     final status = this.status;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'monetizationDetails': ?monetizationDetails,
-      'snippet': ?snippet,
-      'statistics': ?statistics,
-      'status': ?status,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (monetizationDetails != null) 'monetizationDetails': monetizationDetails,
+      if (snippet != null) 'snippet': snippet,
+      if (statistics != null) 'statistics': statistics,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -12267,26 +12105,26 @@ class LiveBroadcastContentDetails {
     final startWithSlate = this.startWithSlate;
     final stereoLayout = this.stereoLayout;
     return {
-      'availabilityConfig': ?availabilityConfig,
-      'boundStreamId': ?boundStreamId,
-      'boundStreamLastUpdateTimeMs': ?boundStreamLastUpdateTimeMs
+      if (availabilityConfig != null) 'availabilityConfig': availabilityConfig,
+      if (boundStreamId != null) 'boundStreamId': boundStreamId,
+      if (boundStreamLastUpdateTimeMs
           ?.toUtc()
-          .toIso8601String(),
-      'closedCaptionsType': ?closedCaptionsType,
-      'enableAutoStart': ?enableAutoStart,
-      'enableAutoStop': ?enableAutoStop,
-      'enableClosedCaptions': ?enableClosedCaptions,
-      'enableContentEncryption': ?enableContentEncryption,
-      'enableDvr': ?enableDvr,
-      'enableEmbed': ?enableEmbed,
-      'enableLowLatency': ?enableLowLatency,
-      'latencyPreference': ?latencyPreference,
-      'mesh': ?mesh,
-      'monitorStream': ?monitorStream,
-      'projection': ?projection,
-      'recordFromStart': ?recordFromStart,
-      'startWithSlate': ?startWithSlate,
-      'stereoLayout': ?stereoLayout,
+          .toIso8601String() case final v?) 'boundStreamLastUpdateTimeMs': v,
+      if (closedCaptionsType != null) 'closedCaptionsType': closedCaptionsType,
+      if (enableAutoStart != null) 'enableAutoStart': enableAutoStart,
+      if (enableAutoStop != null) 'enableAutoStop': enableAutoStop,
+      if (enableClosedCaptions != null) 'enableClosedCaptions': enableClosedCaptions,
+      if (enableContentEncryption != null) 'enableContentEncryption': enableContentEncryption,
+      if (enableDvr != null) 'enableDvr': enableDvr,
+      if (enableEmbed != null) 'enableEmbed': enableEmbed,
+      if (enableLowLatency != null) 'enableLowLatency': enableLowLatency,
+      if (latencyPreference != null) 'latencyPreference': latencyPreference,
+      if (mesh != null) 'mesh': mesh,
+      if (monitorStream != null) 'monitorStream': monitorStream,
+      if (projection != null) 'projection': projection,
+      if (recordFromStart != null) 'recordFromStart': recordFromStart,
+      if (startWithSlate != null) 'startWithSlate': startWithSlate,
+      if (stereoLayout != null) 'stereoLayout': stereoLayout,
     };
   }
 }
@@ -12380,15 +12218,15 @@ class LiveBroadcastListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -12411,7 +12249,7 @@ class LiveBroadcastMonetizationDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cuepointSchedule = this.cuepointSchedule;
-    return {'cuepointSchedule': ?cuepointSchedule};
+    return {if (cuepointSchedule != null) 'cuepointSchedule': cuepointSchedule};
   }
 }
 
@@ -12536,18 +12374,18 @@ class LiveBroadcastSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'actualEndTime': ?actualEndTime?.toUtc().toIso8601String(),
-      'actualStartTime': ?actualStartTime?.toUtc().toIso8601String(),
-      'categoryId': ?categoryId,
-      'channelId': ?channelId,
-      'description': ?description,
-      'isDefaultBroadcast': ?isDefaultBroadcast,
-      'liveChatId': ?liveChatId,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'scheduledEndTime': ?scheduledEndTime?.toUtc().toIso8601String(),
-      'scheduledStartTime': ?scheduledStartTime?.toUtc().toIso8601String(),
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (actualEndTime?.toUtc().toIso8601String() case final v?) 'actualEndTime': v,
+      if (actualStartTime?.toUtc().toIso8601String() case final v?) 'actualStartTime': v,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (channelId != null) 'channelId': channelId,
+      if (description != null) 'description': description,
+      if (isDefaultBroadcast != null) 'isDefaultBroadcast': isDefaultBroadcast,
+      if (liveChatId != null) 'liveChatId': liveChatId,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (scheduledEndTime?.toUtc().toIso8601String() case final v?) 'scheduledEndTime': v,
+      if (scheduledStartTime?.toUtc().toIso8601String() case final v?) 'scheduledStartTime': v,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -12574,7 +12412,7 @@ class LiveBroadcastStatistics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final concurrentViewers = this.concurrentViewers;
-    return {'concurrentViewers': ?concurrentViewers};
+    return {if (concurrentViewers != null) 'concurrentViewers': concurrentViewers};
   }
 }
 
@@ -12667,12 +12505,12 @@ class LiveBroadcastStatus {
     final recordingStatus = this.recordingStatus;
     final selfDeclaredMadeForKids = this.selfDeclaredMadeForKids;
     return {
-      'lifeCycleStatus': ?lifeCycleStatus,
-      'liveBroadcastPriority': ?liveBroadcastPriority,
-      'madeForKids': ?madeForKids,
-      'privacyStatus': ?privacyStatus,
-      'recordingStatus': ?recordingStatus,
-      'selfDeclaredMadeForKids': ?selfDeclaredMadeForKids,
+      if (lifeCycleStatus != null) 'lifeCycleStatus': lifeCycleStatus,
+      if (liveBroadcastPriority != null) 'liveBroadcastPriority': liveBroadcastPriority,
+      if (madeForKids != null) 'madeForKids': madeForKids,
+      if (privacyStatus != null) 'privacyStatus': privacyStatus,
+      if (recordingStatus != null) 'recordingStatus': recordingStatus,
+      if (selfDeclaredMadeForKids != null) 'selfDeclaredMadeForKids': selfDeclaredMadeForKids,
     };
   }
 }
@@ -12712,7 +12550,7 @@ class LiveChatBan {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -12757,10 +12595,10 @@ class LiveChatBanSnippet {
     final liveChatId = this.liveChatId;
     final type = this.type;
     return {
-      'banDurationSeconds': ?banDurationSeconds,
-      'bannedUserDetails': ?bannedUserDetails,
-      'liveChatId': ?liveChatId,
-      'type': ?type,
+      if (banDurationSeconds != null) 'banDurationSeconds': banDurationSeconds,
+      if (bannedUserDetails != null) 'bannedUserDetails': bannedUserDetails,
+      if (liveChatId != null) 'liveChatId': liveChatId,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -12799,10 +12637,10 @@ class LiveChatFanFundingEventDetails {
     final currency = this.currency;
     final userComment = this.userComment;
     return {
-      'amountDisplayString': ?amountDisplayString,
-      'amountMicros': ?amountMicros,
-      'currency': ?currency,
-      'userComment': ?userComment,
+      if (amountDisplayString != null) 'amountDisplayString': amountDisplayString,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (currency != null) 'currency': currency,
+      if (userComment != null) 'userComment': userComment,
     };
   }
 }
@@ -12866,14 +12704,14 @@ class LiveChatGiftDetails {
     final jewelsAmount = this.jewelsAmount;
     final language = this.language;
     return {
-      'altText': ?altText,
-      'comboCount': ?comboCount,
-      'giftDuration': ?giftDuration,
-      'giftName': ?giftName,
-      'giftUrl': ?giftUrl,
-      'hasVisualEffect': ?hasVisualEffect,
-      'jewelsAmount': ?jewelsAmount,
-      'language': ?language,
+      if (altText != null) 'altText': altText,
+      if (comboCount != null) 'comboCount': comboCount,
+      if (giftDuration != null) 'giftDuration': giftDuration,
+      if (giftName != null) 'giftName': giftName,
+      if (giftUrl != null) 'giftUrl': giftUrl,
+      if (hasVisualEffect != null) 'hasVisualEffect': hasVisualEffect,
+      if (jewelsAmount != null) 'jewelsAmount': jewelsAmount,
+      if (language != null) 'language': language,
     };
   }
 }
@@ -12921,10 +12759,9 @@ class LiveChatGiftMembershipReceivedDetails {
     final gifterChannelId = this.gifterChannelId;
     final memberLevelName = this.memberLevelName;
     return {
-      'associatedMembershipGiftingMessageId':
-          ?associatedMembershipGiftingMessageId,
-      'gifterChannelId': ?gifterChannelId,
-      'memberLevelName': ?memberLevelName,
+      if (associatedMembershipGiftingMessageId != null) 'associatedMembershipGiftingMessageId': associatedMembershipGiftingMessageId,
+      if (gifterChannelId != null) 'gifterChannelId': gifterChannelId,
+      if (memberLevelName != null) 'memberLevelName': memberLevelName,
     };
   }
 }
@@ -12965,9 +12802,9 @@ class LiveChatMemberMilestoneChatDetails {
     final memberMonth = this.memberMonth;
     final userComment = this.userComment;
     return {
-      'memberLevelName': ?memberLevelName,
-      'memberMonth': ?memberMonth,
-      'userComment': ?userComment,
+      if (memberLevelName != null) 'memberLevelName': memberLevelName,
+      if (memberMonth != null) 'memberMonth': memberMonth,
+      if (userComment != null) 'userComment': userComment,
     };
   }
 }
@@ -12998,8 +12835,8 @@ class LiveChatMembershipGiftingDetails {
     final giftMembershipsCount = this.giftMembershipsCount;
     final giftMembershipsLevelName = this.giftMembershipsLevelName;
     return {
-      'giftMembershipsCount': ?giftMembershipsCount,
-      'giftMembershipsLevelName': ?giftMembershipsLevelName,
+      if (giftMembershipsCount != null) 'giftMembershipsCount': giftMembershipsCount,
+      if (giftMembershipsLevelName != null) 'giftMembershipsLevelName': giftMembershipsLevelName,
     };
   }
 }
@@ -13057,11 +12894,11 @@ class LiveChatMessage {
     final kind = this.kind;
     final snippet = this.snippet;
     return {
-      'authorDetails': ?authorDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
+      if (authorDetails != null) 'authorDetails': authorDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
     };
   }
 }
@@ -13124,14 +12961,14 @@ class LiveChatMessageAuthorDetails {
     final isVerified = this.isVerified;
     final profileImageUrl = this.profileImageUrl;
     return {
-      'channelId': ?channelId,
-      'channelUrl': ?channelUrl,
-      'displayName': ?displayName,
-      'isChatModerator': ?isChatModerator,
-      'isChatOwner': ?isChatOwner,
-      'isChatSponsor': ?isChatSponsor,
-      'isVerified': ?isVerified,
-      'profileImageUrl': ?profileImageUrl,
+      if (channelId != null) 'channelId': channelId,
+      if (channelUrl != null) 'channelUrl': channelUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (isChatModerator != null) 'isChatModerator': isChatModerator,
+      if (isChatOwner != null) 'isChatOwner': isChatOwner,
+      if (isChatSponsor != null) 'isChatSponsor': isChatSponsor,
+      if (isVerified != null) 'isVerified': isVerified,
+      if (profileImageUrl != null) 'profileImageUrl': profileImageUrl,
     };
   }
 }
@@ -13146,7 +12983,7 @@ class LiveChatMessageDeletedDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deletedMessageId = this.deletedMessageId;
-    return {'deletedMessageId': ?deletedMessageId};
+    return {if (deletedMessageId != null) 'deletedMessageId': deletedMessageId};
   }
 }
 
@@ -13251,17 +13088,17 @@ class LiveChatMessageListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'activePollItem': ?activePollItem,
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'offlineAt': ?offlineAt?.toUtc().toIso8601String(),
-      'pageInfo': ?pageInfo,
-      'pollingIntervalMillis': ?pollingIntervalMillis,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (activePollItem != null) 'activePollItem': activePollItem,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (offlineAt?.toUtc().toIso8601String() case final v?) 'offlineAt': v,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (pollingIntervalMillis != null) 'pollingIntervalMillis': pollingIntervalMillis,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -13276,7 +13113,7 @@ class LiveChatMessageRetractedDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final retractedMessageId = this.retractedMessageId;
-    return {'retractedMessageId': ?retractedMessageId};
+    return {if (retractedMessageId != null) 'retractedMessageId': retractedMessageId};
   }
 }
 
@@ -13518,25 +13355,25 @@ class LiveChatMessageSnippet {
     final type = this.type;
     final userBannedDetails = this.userBannedDetails;
     return {
-      'authorChannelId': ?authorChannelId,
-      'displayMessage': ?displayMessage,
-      'fanFundingEventDetails': ?fanFundingEventDetails,
-      'giftDetails': ?giftDetails,
-      'giftMembershipReceivedDetails': ?giftMembershipReceivedDetails,
-      'hasDisplayContent': ?hasDisplayContent,
-      'liveChatId': ?liveChatId,
-      'memberMilestoneChatDetails': ?memberMilestoneChatDetails,
-      'membershipGiftingDetails': ?membershipGiftingDetails,
-      'messageDeletedDetails': ?messageDeletedDetails,
-      'messageRetractedDetails': ?messageRetractedDetails,
-      'newSponsorDetails': ?newSponsorDetails,
-      'pollDetails': ?pollDetails,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'superChatDetails': ?superChatDetails,
-      'superStickerDetails': ?superStickerDetails,
-      'textMessageDetails': ?textMessageDetails,
-      'type': ?type,
-      'userBannedDetails': ?userBannedDetails,
+      if (authorChannelId != null) 'authorChannelId': authorChannelId,
+      if (displayMessage != null) 'displayMessage': displayMessage,
+      if (fanFundingEventDetails != null) 'fanFundingEventDetails': fanFundingEventDetails,
+      if (giftDetails != null) 'giftDetails': giftDetails,
+      if (giftMembershipReceivedDetails != null) 'giftMembershipReceivedDetails': giftMembershipReceivedDetails,
+      if (hasDisplayContent != null) 'hasDisplayContent': hasDisplayContent,
+      if (liveChatId != null) 'liveChatId': liveChatId,
+      if (memberMilestoneChatDetails != null) 'memberMilestoneChatDetails': memberMilestoneChatDetails,
+      if (membershipGiftingDetails != null) 'membershipGiftingDetails': membershipGiftingDetails,
+      if (messageDeletedDetails != null) 'messageDeletedDetails': messageDeletedDetails,
+      if (messageRetractedDetails != null) 'messageRetractedDetails': messageRetractedDetails,
+      if (newSponsorDetails != null) 'newSponsorDetails': newSponsorDetails,
+      if (pollDetails != null) 'pollDetails': pollDetails,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (superChatDetails != null) 'superChatDetails': superChatDetails,
+      if (superStickerDetails != null) 'superStickerDetails': superStickerDetails,
+      if (textMessageDetails != null) 'textMessageDetails': textMessageDetails,
+      if (type != null) 'type': type,
+      if (userBannedDetails != null) 'userBannedDetails': userBannedDetails,
     };
   }
 }
@@ -13580,7 +13417,7 @@ class LiveChatModerator {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -13673,15 +13510,15 @@ class LiveChatModeratorListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -13709,7 +13546,7 @@ class LiveChatModeratorSnippet {
   core.Map<core.String, core.dynamic> toJson() {
     final liveChatId = this.liveChatId;
     final moderatorDetails = this.moderatorDetails;
-    return {'liveChatId': ?liveChatId, 'moderatorDetails': ?moderatorDetails};
+    return {if (liveChatId != null) 'liveChatId': liveChatId, if (moderatorDetails != null) 'moderatorDetails': moderatorDetails};
   }
 }
 
@@ -13737,7 +13574,7 @@ class LiveChatNewSponsorDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final isUpgrade = this.isUpgrade;
     final memberLevelName = this.memberLevelName;
-    return {'isUpgrade': ?isUpgrade, 'memberLevelName': ?memberLevelName};
+    return {if (isUpgrade != null) 'isUpgrade': isUpgrade, if (memberLevelName != null) 'memberLevelName': memberLevelName};
   }
 }
 
@@ -13766,7 +13603,7 @@ class LiveChatPollDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final status = this.status;
-    return {'metadata': ?metadata, 'status': ?status};
+    return {if (metadata != null) 'metadata': metadata, if (status != null) 'status': status};
   }
 }
 
@@ -13792,7 +13629,7 @@ class LiveChatPollDetailsPollMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
     final questionText = this.questionText;
-    return {'options': ?options, 'questionText': ?questionText};
+    return {if (options != null) 'options': options, if (questionText != null) 'questionText': questionText};
   }
 }
 
@@ -13811,7 +13648,7 @@ class LiveChatPollDetailsPollMetadataPollOption {
   core.Map<core.String, core.dynamic> toJson() {
     final optionText = this.optionText;
     final tally = this.tally;
-    return {'optionText': ?optionText, 'tally': ?tally};
+    return {if (optionText != null) 'optionText': optionText, if (tally != null) 'tally': tally};
   }
 }
 
@@ -13857,11 +13694,11 @@ class LiveChatSuperChatDetails {
     final tier = this.tier;
     final userComment = this.userComment;
     return {
-      'amountDisplayString': ?amountDisplayString,
-      'amountMicros': ?amountMicros,
-      'currency': ?currency,
-      'tier': ?tier,
-      'userComment': ?userComment,
+      if (amountDisplayString != null) 'amountDisplayString': amountDisplayString,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (currency != null) 'currency': currency,
+      if (tier != null) 'tier': tier,
+      if (userComment != null) 'userComment': userComment,
     };
   }
 }
@@ -13913,11 +13750,11 @@ class LiveChatSuperStickerDetails {
     final superStickerMetadata = this.superStickerMetadata;
     final tier = this.tier;
     return {
-      'amountDisplayString': ?amountDisplayString,
-      'amountMicros': ?amountMicros,
-      'currency': ?currency,
-      'superStickerMetadata': ?superStickerMetadata,
-      'tier': ?tier,
+      if (amountDisplayString != null) 'amountDisplayString': amountDisplayString,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (currency != null) 'currency': currency,
+      if (superStickerMetadata != null) 'superStickerMetadata': superStickerMetadata,
+      if (tier != null) 'tier': tier,
     };
   }
 }
@@ -13933,7 +13770,7 @@ class LiveChatTextMessageDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final messageText = this.messageText;
-    return {'messageText': ?messageText};
+    return {if (messageText != null) 'messageText': messageText};
   }
 }
 
@@ -13975,9 +13812,9 @@ class LiveChatUserBannedMessageDetails {
     final banType = this.banType;
     final bannedUserDetails = this.bannedUserDetails;
     return {
-      'banDurationSeconds': ?banDurationSeconds,
-      'banType': ?banType,
-      'bannedUserDetails': ?bannedUserDetails,
+      if (banDurationSeconds != null) 'banDurationSeconds': banDurationSeconds,
+      if (banType != null) 'banType': banType,
+      if (bannedUserDetails != null) 'bannedUserDetails': bannedUserDetails,
     };
   }
 }
@@ -14059,13 +13896,13 @@ class LiveStream {
     final snippet = this.snippet;
     final status = this.status;
     return {
-      'cdn': ?cdn,
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
-      'status': ?status,
+      if (cdn != null) 'cdn': cdn,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -14143,10 +13980,10 @@ class LiveStreamConfigurationIssue {
     final severity = this.severity;
     final type = this.type;
     return {
-      'description': ?description,
-      'reason': ?reason,
-      'severity': ?severity,
-      'type': ?type,
+      if (description != null) 'description': description,
+      if (reason != null) 'reason': reason,
+      if (severity != null) 'severity': severity,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -14186,8 +14023,8 @@ class LiveStreamContentDetails {
     final closedCaptionsIngestionUrl = this.closedCaptionsIngestionUrl;
     final isReusable = this.isReusable;
     return {
-      'closedCaptionsIngestionUrl': ?closedCaptionsIngestionUrl,
-      'isReusable': ?isReusable,
+      if (closedCaptionsIngestionUrl != null) 'closedCaptionsIngestionUrl': closedCaptionsIngestionUrl,
+      if (isReusable != null) 'isReusable': isReusable,
     };
   }
 }
@@ -14232,9 +14069,9 @@ class LiveStreamHealthStatus {
     final lastUpdateTimeSeconds = this.lastUpdateTimeSeconds;
     final status = this.status;
     return {
-      'configurationIssues': ?configurationIssues,
-      'lastUpdateTimeSeconds': ?lastUpdateTimeSeconds,
-      'status': ?status,
+      if (configurationIssues != null) 'configurationIssues': configurationIssues,
+      if (lastUpdateTimeSeconds != null) 'lastUpdateTimeSeconds': lastUpdateTimeSeconds,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -14326,15 +14163,15 @@ class LiveStreamListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -14384,11 +14221,11 @@ class LiveStreamSnippet {
     final publishedAt = this.publishedAt;
     final title = this.title;
     return {
-      'channelId': ?channelId,
-      'description': ?description,
-      'isDefaultStream': ?isDefaultStream,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'title': ?title,
+      if (channelId != null) 'channelId': channelId,
+      if (description != null) 'description': description,
+      if (isDefaultStream != null) 'isDefaultStream': isDefaultStream,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -14422,7 +14259,7 @@ class LiveStreamStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final healthStatus = this.healthStatus;
     final streamStatus = this.streamStatus;
-    return {'healthStatus': ?healthStatus, 'streamStatus': ?streamStatus};
+    return {if (healthStatus != null) 'healthStatus': healthStatus, if (streamStatus != null) 'streamStatus': streamStatus};
   }
 }
 
@@ -14457,9 +14294,9 @@ class LocalizedProperty {
     final defaultLanguage = this.defaultLanguage;
     final localized = this.localized;
     return {
-      'default': ?default_,
-      'defaultLanguage': ?defaultLanguage,
-      'localized': ?localized,
+      if (default_ != null) 'default': default_,
+      if (defaultLanguage != null) 'defaultLanguage': defaultLanguage,
+      if (localized != null) 'localized': localized,
     };
   }
 }
@@ -14479,7 +14316,7 @@ class LocalizedString {
   core.Map<core.String, core.dynamic> toJson() {
     final language = this.language;
     final value = this.value;
-    return {'language': ?language, 'value': ?value};
+    return {if (language != null) 'language': language, if (value != null) 'value': value};
   }
 }
 
@@ -14516,7 +14353,7 @@ class Member {
     final etag = this.etag;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -14599,14 +14436,14 @@ class MemberListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -14648,9 +14485,9 @@ class MemberSnippet {
     final memberDetails = this.memberDetails;
     final membershipsDetails = this.membershipsDetails;
     return {
-      'creatorChannelId': ?creatorChannelId,
-      'memberDetails': ?memberDetails,
-      'membershipsDetails': ?membershipsDetails,
+      if (creatorChannelId != null) 'creatorChannelId': creatorChannelId,
+      if (memberDetails != null) 'memberDetails': memberDetails,
+      if (membershipsDetails != null) 'membershipsDetails': membershipsDetails,
     };
   }
 }
@@ -14716,11 +14553,11 @@ class MembershipsDetails {
     final membershipsDuration = this.membershipsDuration;
     final membershipsDurationAtLevels = this.membershipsDurationAtLevels;
     return {
-      'accessibleLevels': ?accessibleLevels,
-      'highestAccessibleLevel': ?highestAccessibleLevel,
-      'highestAccessibleLevelDisplayName': ?highestAccessibleLevelDisplayName,
-      'membershipsDuration': ?membershipsDuration,
-      'membershipsDurationAtLevels': ?membershipsDurationAtLevels,
+      if (accessibleLevels != null) 'accessibleLevels': accessibleLevels,
+      if (highestAccessibleLevel != null) 'highestAccessibleLevel': highestAccessibleLevel,
+      if (highestAccessibleLevelDisplayName != null) 'highestAccessibleLevelDisplayName': highestAccessibleLevelDisplayName,
+      if (membershipsDuration != null) 'membershipsDuration': membershipsDuration,
+      if (membershipsDurationAtLevels != null) 'membershipsDurationAtLevels': membershipsDurationAtLevels,
     };
   }
 }
@@ -14747,8 +14584,8 @@ class MembershipsDuration {
     final memberSince = this.memberSince;
     final memberTotalDurationMonths = this.memberTotalDurationMonths;
     return {
-      'memberSince': ?memberSince,
-      'memberTotalDurationMonths': ?memberTotalDurationMonths,
+      if (memberSince != null) 'memberSince': memberSince,
+      if (memberTotalDurationMonths != null) 'memberTotalDurationMonths': memberTotalDurationMonths,
     };
   }
 }
@@ -14784,9 +14621,9 @@ class MembershipsDurationAtLevel {
     final memberSince = this.memberSince;
     final memberTotalDurationMonths = this.memberTotalDurationMonths;
     return {
-      'level': ?level,
-      'memberSince': ?memberSince,
-      'memberTotalDurationMonths': ?memberTotalDurationMonths,
+      if (level != null) 'level': level,
+      if (memberSince != null) 'memberSince': memberSince,
+      if (memberTotalDurationMonths != null) 'memberTotalDurationMonths': memberTotalDurationMonths,
     };
   }
 }
@@ -14831,7 +14668,7 @@ class MembershipsLevel {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -14889,11 +14726,11 @@ class MembershipsLevelListResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -14921,8 +14758,8 @@ class MembershipsLevelSnippet {
     final creatorChannelId = this.creatorChannelId;
     final levelDetails = this.levelDetails;
     return {
-      'creatorChannelId': ?creatorChannelId,
-      'levelDetails': ?levelDetails,
+      if (creatorChannelId != null) 'creatorChannelId': creatorChannelId,
+      if (levelDetails != null) 'levelDetails': levelDetails,
     };
   }
 }
@@ -14968,9 +14805,9 @@ class MonitorStreamInfo {
     final embedHtml = this.embedHtml;
     final enableMonitorStream = this.enableMonitorStream;
     return {
-      'broadcastStreamDelayMs': ?broadcastStreamDelayMs,
-      'embedHtml': ?embedHtml,
-      'enableMonitorStream': ?enableMonitorStream,
+      if (broadcastStreamDelayMs != null) 'broadcastStreamDelayMs': broadcastStreamDelayMs,
+      if (embedHtml != null) 'embedHtml': embedHtml,
+      if (enableMonitorStream != null) 'enableMonitorStream': enableMonitorStream,
     };
   }
 }
@@ -14995,7 +14832,7 @@ class PageInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final resultsPerPage = this.resultsPerPage;
     final totalResults = this.totalResults;
-    return {'resultsPerPage': ?resultsPerPage, 'totalResults': ?totalResults};
+    return {if (resultsPerPage != null) 'resultsPerPage': resultsPerPage, if (totalResults != null) 'totalResults': totalResults};
   }
 }
 
@@ -15108,14 +14945,14 @@ class Playlist {
     final snippet = this.snippet;
     final status = this.status;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'localizations': ?localizations,
-      'player': ?player,
-      'snippet': ?snippet,
-      'status': ?status,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (localizations != null) 'localizations': localizations,
+      if (player != null) 'player': player,
+      if (snippet != null) 'snippet': snippet,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -15131,7 +14968,7 @@ class PlaylistContentDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final itemCount = this.itemCount;
-    return {'itemCount': ?itemCount};
+    return {if (itemCount != null) 'itemCount': itemCount};
   }
 }
 
@@ -15162,7 +14999,7 @@ class PlaylistImage {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -15219,11 +15056,11 @@ class PlaylistImageListResponse {
     final pageInfo = this.pageInfo;
     final prevPageToken = this.prevPageToken;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
     };
   }
 }
@@ -15279,10 +15116,10 @@ class PlaylistImageSnippet {
     final type = this.type;
     final width = this.width;
     return {
-      'height': ?height,
-      'playlistId': ?playlistId,
-      'type': ?type,
-      'width': ?width,
+      if (height != null) 'height': height,
+      if (playlistId != null) 'playlistId': playlistId,
+      if (type != null) 'type': type,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -15375,12 +15212,12 @@ class PlaylistItem {
     final snippet = this.snippet;
     final status = this.status;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
-      'status': ?status,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -15447,11 +15284,11 @@ class PlaylistItemContentDetails {
     final videoId = this.videoId;
     final videoPublishedAt = this.videoPublishedAt;
     return {
-      'endAt': ?endAt,
-      'note': ?note,
-      'startAt': ?startAt,
-      'videoId': ?videoId,
-      'videoPublishedAt': ?videoPublishedAt?.toUtc().toIso8601String(),
+      if (endAt != null) 'endAt': endAt,
+      if (note != null) 'note': note,
+      if (startAt != null) 'startAt': startAt,
+      if (videoId != null) 'videoId': videoId,
+      if (videoPublishedAt?.toUtc().toIso8601String() case final v?) 'videoPublishedAt': v,
     };
   }
 }
@@ -15535,15 +15372,15 @@ class PlaylistItemListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -15647,17 +15484,17 @@ class PlaylistItemSnippet {
     final videoOwnerChannelId = this.videoOwnerChannelId;
     final videoOwnerChannelTitle = this.videoOwnerChannelTitle;
     return {
-      'channelId': ?channelId,
-      'channelTitle': ?channelTitle,
-      'description': ?description,
-      'playlistId': ?playlistId,
-      'position': ?position,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'resourceId': ?resourceId,
-      'thumbnails': ?thumbnails,
-      'title': ?title,
-      'videoOwnerChannelId': ?videoOwnerChannelId,
-      'videoOwnerChannelTitle': ?videoOwnerChannelTitle,
+      if (channelId != null) 'channelId': channelId,
+      if (channelTitle != null) 'channelTitle': channelTitle,
+      if (description != null) 'description': description,
+      if (playlistId != null) 'playlistId': playlistId,
+      if (position != null) 'position': position,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
+      if (videoOwnerChannelId != null) 'videoOwnerChannelId': videoOwnerChannelId,
+      if (videoOwnerChannelTitle != null) 'videoOwnerChannelTitle': videoOwnerChannelTitle,
     };
   }
 }
@@ -15678,7 +15515,7 @@ class PlaylistItemStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final privacyStatus = this.privacyStatus;
-    return {'privacyStatus': ?privacyStatus};
+    return {if (privacyStatus != null) 'privacyStatus': privacyStatus};
   }
 }
 
@@ -15771,15 +15608,15 @@ class PlaylistListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -15803,7 +15640,7 @@ class PlaylistLocalization {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final title = this.title;
-    return {'description': ?description, 'title': ?title};
+    return {if (description != null) 'description': description, if (title != null) 'title': title};
   }
 }
 
@@ -15818,7 +15655,7 @@ class PlaylistPlayer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final embedHtml = this.embedHtml;
-    return {'embedHtml': ?embedHtml};
+    return {if (embedHtml != null) 'embedHtml': embedHtml};
   }
 }
 
@@ -15922,16 +15759,16 @@ class PlaylistSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'channelId': ?channelId,
-      'channelTitle': ?channelTitle,
-      'defaultLanguage': ?defaultLanguage,
-      'description': ?description,
-      'localized': ?localized,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'tags': ?tags,
-      'thumbnailVideoId': ?thumbnailVideoId,
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (channelId != null) 'channelId': channelId,
+      if (channelTitle != null) 'channelTitle': channelTitle,
+      if (defaultLanguage != null) 'defaultLanguage': defaultLanguage,
+      if (description != null) 'description': description,
+      if (localized != null) 'localized': localized,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (tags != null) 'tags': tags,
+      if (thumbnailVideoId != null) 'thumbnailVideoId': thumbnailVideoId,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -15961,7 +15798,7 @@ class PlaylistStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final podcastStatus = this.podcastStatus;
     final privacyStatus = this.privacyStatus;
-    return {'podcastStatus': ?podcastStatus, 'privacyStatus': ?privacyStatus};
+    return {if (podcastStatus != null) 'podcastStatus': podcastStatus, if (privacyStatus != null) 'privacyStatus': privacyStatus};
   }
 }
 
@@ -15984,7 +15821,7 @@ class PropertyValue {
   core.Map<core.String, core.dynamic> toJson() {
     final property = this.property;
     final value = this.value;
-    return {'property': ?property, 'value': ?value};
+    return {if (property != null) 'property': property, if (value != null) 'value': value};
   }
 }
 
@@ -16004,7 +15841,7 @@ class RelatedEntity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entity = this.entity;
-    return {'entity': ?entity};
+    return {if (entity != null) 'entity': entity};
   }
 }
 
@@ -16051,10 +15888,10 @@ class ResourceId {
     final playlistId = this.playlistId;
     final videoId = this.videoId;
     return {
-      'channelId': ?channelId,
-      'kind': ?kind,
-      'playlistId': ?playlistId,
-      'videoId': ?videoId,
+      if (channelId != null) 'channelId': channelId,
+      if (kind != null) 'kind': kind,
+      if (playlistId != null) 'playlistId': playlistId,
+      if (videoId != null) 'videoId': videoId,
     };
   }
 }
@@ -16143,16 +15980,16 @@ class SearchListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'regionCode': ?regionCode,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -16205,7 +16042,7 @@ class SearchResult {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -16284,13 +16121,13 @@ class SearchResultSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'channelId': ?channelId,
-      'channelTitle': ?channelTitle,
-      'description': ?description,
-      'liveBroadcastContent': ?liveBroadcastContent,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (channelId != null) 'channelId': channelId,
+      if (channelTitle != null) 'channelTitle': channelTitle,
+      if (description != null) 'description': description,
+      if (liveBroadcastContent != null) 'liveBroadcastContent': liveBroadcastContent,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -16364,12 +16201,12 @@ class Subscription {
     final snippet = this.snippet;
     final subscriberSnippet = this.subscriberSnippet;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
-      'subscriberSnippet': ?subscriberSnippet,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
+      if (subscriberSnippet != null) 'subscriberSnippet': subscriberSnippet,
     };
   }
 }
@@ -16408,9 +16245,9 @@ class SubscriptionContentDetails {
     final newItemCount = this.newItemCount;
     final totalItemCount = this.totalItemCount;
     return {
-      'activityType': ?activityType,
-      'newItemCount': ?newItemCount,
-      'totalItemCount': ?totalItemCount,
+      if (activityType != null) 'activityType': activityType,
+      if (newItemCount != null) 'newItemCount': newItemCount,
+      if (totalItemCount != null) 'totalItemCount': totalItemCount,
     };
   }
 }
@@ -16502,15 +16339,15 @@ class SubscriptionListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -16578,12 +16415,12 @@ class SubscriptionSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'channelId': ?channelId,
-      'description': ?description,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'resourceId': ?resourceId,
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (channelId != null) 'channelId': channelId,
+      if (description != null) 'description': description,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -16628,10 +16465,10 @@ class SubscriptionSubscriberSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'channelId': ?channelId,
-      'description': ?description,
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (channelId != null) 'channelId': channelId,
+      if (description != null) 'description': description,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -16672,7 +16509,7 @@ class SuperChatEvent {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -16756,14 +16593,14 @@ class SuperChatEventListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -16859,16 +16696,16 @@ class SuperChatEventSnippet {
     final superStickerMetadata = this.superStickerMetadata;
     final supporterDetails = this.supporterDetails;
     return {
-      'amountMicros': ?amountMicros,
-      'channelId': ?channelId,
-      'commentText': ?commentText,
-      'createdAt': ?createdAt?.toUtc().toIso8601String(),
-      'currency': ?currency,
-      'displayString': ?displayString,
-      'isSuperStickerEvent': ?isSuperStickerEvent,
-      'messageType': ?messageType,
-      'superStickerMetadata': ?superStickerMetadata,
-      'supporterDetails': ?supporterDetails,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (channelId != null) 'channelId': channelId,
+      if (commentText != null) 'commentText': commentText,
+      if (createdAt?.toUtc().toIso8601String() case final v?) 'createdAt': v,
+      if (currency != null) 'currency': currency,
+      if (displayString != null) 'displayString': displayString,
+      if (isSuperStickerEvent != null) 'isSuperStickerEvent': isSuperStickerEvent,
+      if (messageType != null) 'messageType': messageType,
+      if (superStickerMetadata != null) 'superStickerMetadata': superStickerMetadata,
+      if (supporterDetails != null) 'supporterDetails': supporterDetails,
     };
   }
 }
@@ -16901,9 +16738,9 @@ class SuperStickerMetadata {
     final altTextLanguage = this.altTextLanguage;
     final stickerId = this.stickerId;
     return {
-      'altText': ?altText,
-      'altTextLanguage': ?altTextLanguage,
-      'stickerId': ?stickerId,
+      if (altText != null) 'altText': altText,
+      if (altTextLanguage != null) 'altTextLanguage': altTextLanguage,
+      if (stickerId != null) 'stickerId': stickerId,
     };
   }
 }
@@ -16940,11 +16777,11 @@ class TestItem {
     final id = this.id;
     final snippet = this.snippet;
     return {
-      'etag': ?etag,
-      'featuredPart': ?featuredPart,
-      'gaia': ?gaia,
-      'id': ?id,
-      'snippet': ?snippet,
+      if (etag != null) 'etag': etag,
+      if (featuredPart != null) 'featuredPart': featuredPart,
+      if (gaia != null) 'gaia': gaia,
+      if (id != null) 'id': id,
+      if (snippet != null) 'snippet': snippet,
     };
   }
 }
@@ -17005,11 +16842,11 @@ class ThirdPartyLink {
     final snippet = this.snippet;
     final status = this.status;
     return {
-      'etag': ?etag,
-      'kind': ?kind,
-      'linkingToken': ?linkingToken,
-      'snippet': ?snippet,
-      'status': ?status,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (linkingToken != null) 'linkingToken': linkingToken,
+      if (snippet != null) 'snippet': snippet,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -17043,7 +16880,7 @@ class ThirdPartyLinkListResponse {
     final etag = this.etag;
     final items = this.items;
     final kind = this.kind;
-    return {'etag': ?etag, 'items': ?items, 'kind': ?kind};
+    return {if (etag != null) 'etag': etag, if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -17098,9 +16935,9 @@ class ThirdPartyLinkSnippet {
     final channelToStoreLink = this.channelToStoreLink;
     final type = this.type;
     return {
-      'channelToAffiliateProgramLink': ?channelToAffiliateProgramLink,
-      'channelToStoreLink': ?channelToStoreLink,
-      'type': ?type,
+      if (channelToAffiliateProgramLink != null) 'channelToAffiliateProgramLink': channelToAffiliateProgramLink,
+      if (channelToStoreLink != null) 'channelToStoreLink': channelToStoreLink,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -17123,7 +16960,7 @@ class ThirdPartyLinkStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final linkStatus = this.linkStatus;
-    return {'linkStatus': ?linkStatus};
+    return {if (linkStatus != null) 'linkStatus': linkStatus};
   }
 }
 
@@ -17151,7 +16988,7 @@ class Thumbnail {
     final height = this.height;
     final url = this.url;
     final width = this.width;
-    return {'height': ?height, 'url': ?url, 'width': ?width};
+    return {if (height != null) 'height': height, if (url != null) 'url': url, if (width != null) 'width': width};
   }
 }
 
@@ -17257,15 +17094,15 @@ class ThumbnailDetails {
     final standard = this.standard;
     final uhd = this.uhd;
     return {
-      'default': ?default_,
-      'fhd': ?fhd,
-      'high': ?high,
-      'maxres': ?maxres,
-      'medium': ?medium,
-      'qhd': ?qhd,
-      'shortsAspectRatio': ?shortsAspectRatio,
-      'standard': ?standard,
-      'uhd': ?uhd,
+      if (default_ != null) 'default': default_,
+      if (fhd != null) 'fhd': fhd,
+      if (high != null) 'high': high,
+      if (maxres != null) 'maxres': maxres,
+      if (medium != null) 'medium': medium,
+      if (qhd != null) 'qhd': qhd,
+      if (shortsAspectRatio != null) 'shortsAspectRatio': shortsAspectRatio,
+      if (standard != null) 'standard': standard,
+      if (uhd != null) 'uhd': uhd,
     };
   }
 }
@@ -17324,11 +17161,11 @@ class ThumbnailSetResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -17589,26 +17426,26 @@ class Video {
     final suggestions = this.suggestions;
     final topicDetails = this.topicDetails;
     return {
-      'ageGating': ?ageGating,
-      'brandPartner': ?brandPartner,
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'fileDetails': ?fileDetails,
-      'id': ?id,
-      'kind': ?kind,
-      'liveStreamingDetails': ?liveStreamingDetails,
-      'localizations': ?localizations,
-      'monetizationDetails': ?monetizationDetails,
-      'paidProductPlacementDetails': ?paidProductPlacementDetails,
-      'player': ?player,
-      'processingDetails': ?processingDetails,
-      'projectDetails': ?projectDetails,
-      'recordingDetails': ?recordingDetails,
-      'snippet': ?snippet,
-      'statistics': ?statistics,
-      'status': ?status,
-      'suggestions': ?suggestions,
-      'topicDetails': ?topicDetails,
+      if (ageGating != null) 'ageGating': ageGating,
+      if (brandPartner != null) 'brandPartner': brandPartner,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (fileDetails != null) 'fileDetails': fileDetails,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (liveStreamingDetails != null) 'liveStreamingDetails': liveStreamingDetails,
+      if (localizations != null) 'localizations': localizations,
+      if (monetizationDetails != null) 'monetizationDetails': monetizationDetails,
+      if (paidProductPlacementDetails != null) 'paidProductPlacementDetails': paidProductPlacementDetails,
+      if (player != null) 'player': player,
+      if (processingDetails != null) 'processingDetails': processingDetails,
+      if (projectDetails != null) 'projectDetails': projectDetails,
+      if (recordingDetails != null) 'recordingDetails': recordingDetails,
+      if (snippet != null) 'snippet': snippet,
+      if (statistics != null) 'statistics': statistics,
+      if (status != null) 'status': status,
+      if (suggestions != null) 'suggestions': suggestions,
+      if (topicDetails != null) 'topicDetails': topicDetails,
     };
   }
 }
@@ -17659,11 +17496,11 @@ class VideoAbuseReport {
     final secondaryReasonId = this.secondaryReasonId;
     final videoId = this.videoId;
     return {
-      'comments': ?comments,
-      'language': ?language,
-      'reasonId': ?reasonId,
-      'secondaryReasonId': ?secondaryReasonId,
-      'videoId': ?videoId,
+      if (comments != null) 'comments': comments,
+      if (language != null) 'language': language,
+      if (reasonId != null) 'reasonId': reasonId,
+      if (secondaryReasonId != null) 'secondaryReasonId': secondaryReasonId,
+      if (videoId != null) 'videoId': videoId,
     };
   }
 }
@@ -17706,7 +17543,7 @@ class VideoAbuseReportReason {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -17764,11 +17601,11 @@ class VideoAbuseReportReasonListResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -17800,7 +17637,7 @@ class VideoAbuseReportReasonSnippet {
   core.Map<core.String, core.dynamic> toJson() {
     final label = this.label;
     final secondaryReasons = this.secondaryReasons;
-    return {'label': ?label, 'secondaryReasons': ?secondaryReasons};
+    return {if (label != null) 'label': label, if (secondaryReasons != null) 'secondaryReasons': secondaryReasons};
   }
 }
 
@@ -17822,7 +17659,7 @@ class VideoAbuseReportSecondaryReason {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final label = this.label;
-    return {'id': ?id, 'label': ?label};
+    return {if (id != null) 'id': id, if (label != null) 'label': label};
   }
 }
 
@@ -17862,9 +17699,9 @@ class VideoAgeGating {
     final restricted = this.restricted;
     final videoGameRating = this.videoGameRating;
     return {
-      'alcoholContent': ?alcoholContent,
-      'restricted': ?restricted,
-      'videoGameRating': ?videoGameRating,
+      if (alcoholContent != null) 'alcoholContent': alcoholContent,
+      if (restricted != null) 'restricted': restricted,
+      if (videoGameRating != null) 'videoGameRating': videoGameRating,
     };
   }
 }
@@ -17906,7 +17743,7 @@ class VideoCategory {
     final id = this.id;
     final kind = this.kind;
     final snippet = this.snippet;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'snippet': ?snippet};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -18002,15 +17839,15 @@ class VideoCategoryListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -18039,9 +17876,9 @@ class VideoCategorySnippet {
     final channelId = this.channelId;
     final title = this.title;
     return {
-      'assignable': ?assignable,
-      'channelId': ?channelId,
-      'title': ?title,
+      if (assignable != null) 'assignable': assignable,
+      if (channelId != null) 'channelId': channelId,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -18163,16 +18000,16 @@ class VideoContentDetails {
     final projection = this.projection;
     final regionRestriction = this.regionRestriction;
     return {
-      'caption': ?caption,
-      'contentRating': ?contentRating,
-      'countryRestriction': ?countryRestriction,
-      'definition': ?definition,
-      'dimension': ?dimension,
-      'duration': ?duration,
-      'hasCustomThumbnail': ?hasCustomThumbnail,
-      'licensedContent': ?licensedContent,
-      'projection': ?projection,
-      'regionRestriction': ?regionRestriction,
+      if (caption != null) 'caption': caption,
+      if (contentRating != null) 'contentRating': contentRating,
+      if (countryRestriction != null) 'countryRestriction': countryRestriction,
+      if (definition != null) 'definition': definition,
+      if (dimension != null) 'dimension': dimension,
+      if (duration != null) 'duration': duration,
+      if (hasCustomThumbnail != null) 'hasCustomThumbnail': hasCustomThumbnail,
+      if (licensedContent != null) 'licensedContent': licensedContent,
+      if (projection != null) 'projection': projection,
+      if (regionRestriction != null) 'regionRestriction': regionRestriction,
     };
   }
 }
@@ -18209,7 +18046,7 @@ class VideoContentDetailsRegionRestriction {
   core.Map<core.String, core.dynamic> toJson() {
     final allowed = this.allowed;
     final blocked = this.blocked;
-    return {'allowed': ?allowed, 'blocked': ?blocked};
+    return {if (allowed != null) 'allowed': allowed, if (blocked != null) 'blocked': blocked};
   }
 }
 
@@ -18319,15 +18156,15 @@ class VideoFileDetails {
     final fileType = this.fileType;
     final videoStreams = this.videoStreams;
     return {
-      'audioStreams': ?audioStreams,
-      'bitrateBps': ?bitrateBps,
-      'container': ?container,
-      'creationTime': ?creationTime,
-      'durationMs': ?durationMs,
-      'fileName': ?fileName,
-      'fileSize': ?fileSize,
-      'fileType': ?fileType,
-      'videoStreams': ?videoStreams,
+      if (audioStreams != null) 'audioStreams': audioStreams,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (container != null) 'container': container,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (durationMs != null) 'durationMs': durationMs,
+      if (fileName != null) 'fileName': fileName,
+      if (fileSize != null) 'fileSize': fileSize,
+      if (fileType != null) 'fileType': fileType,
+      if (videoStreams != null) 'videoStreams': videoStreams,
     };
   }
 }
@@ -18369,10 +18206,10 @@ class VideoFileDetailsAudioStream {
     final codec = this.codec;
     final vendor = this.vendor;
     return {
-      'bitrateBps': ?bitrateBps,
-      'channelCount': ?channelCount,
-      'codec': ?codec,
-      'vendor': ?vendor,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (channelCount != null) 'channelCount': channelCount,
+      if (codec != null) 'codec': codec,
+      if (vendor != null) 'vendor': vendor,
     };
   }
 }
@@ -18449,14 +18286,14 @@ class VideoFileDetailsVideoStream {
     final vendor = this.vendor;
     final widthPixels = this.widthPixels;
     return {
-      'aspectRatio': ?aspectRatio,
-      'bitrateBps': ?bitrateBps,
-      'codec': ?codec,
-      'frameRateFps': ?frameRateFps,
-      'heightPixels': ?heightPixels,
-      'rotation': ?rotation,
-      'vendor': ?vendor,
-      'widthPixels': ?widthPixels,
+      if (aspectRatio != null) 'aspectRatio': aspectRatio,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (codec != null) 'codec': codec,
+      if (frameRateFps != null) 'frameRateFps': frameRateFps,
+      if (heightPixels != null) 'heightPixels': heightPixels,
+      if (rotation != null) 'rotation': rotation,
+      if (vendor != null) 'vendor': vendor,
+      if (widthPixels != null) 'widthPixels': widthPixels,
     };
   }
 }
@@ -18515,11 +18352,11 @@ class VideoGetRatingResponse {
     final kind = this.kind;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -18610,15 +18447,15 @@ class VideoListResponse {
     final tokenPagination = this.tokenPagination;
     final visitorId = this.visitorId;
     return {
-      'etag': ?etag,
-      'eventId': ?eventId,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'pageInfo': ?pageInfo,
-      'prevPageToken': ?prevPageToken,
-      'tokenPagination': ?tokenPagination,
-      'visitorId': ?visitorId,
+      if (etag != null) 'etag': etag,
+      if (eventId != null) 'eventId': eventId,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pageInfo != null) 'pageInfo': pageInfo,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
+      if (tokenPagination != null) 'tokenPagination': tokenPagination,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -18698,12 +18535,12 @@ class VideoLiveStreamingDetails {
     final scheduledEndTime = this.scheduledEndTime;
     final scheduledStartTime = this.scheduledStartTime;
     return {
-      'activeLiveChatId': ?activeLiveChatId,
-      'actualEndTime': ?actualEndTime?.toUtc().toIso8601String(),
-      'actualStartTime': ?actualStartTime?.toUtc().toIso8601String(),
-      'concurrentViewers': ?concurrentViewers,
-      'scheduledEndTime': ?scheduledEndTime?.toUtc().toIso8601String(),
-      'scheduledStartTime': ?scheduledStartTime?.toUtc().toIso8601String(),
+      if (activeLiveChatId != null) 'activeLiveChatId': activeLiveChatId,
+      if (actualEndTime?.toUtc().toIso8601String() case final v?) 'actualEndTime': v,
+      if (actualStartTime?.toUtc().toIso8601String() case final v?) 'actualStartTime': v,
+      if (concurrentViewers != null) 'concurrentViewers': concurrentViewers,
+      if (scheduledEndTime?.toUtc().toIso8601String() case final v?) 'scheduledEndTime': v,
+      if (scheduledStartTime?.toUtc().toIso8601String() case final v?) 'scheduledStartTime': v,
     };
   }
 }
@@ -18727,7 +18564,7 @@ class VideoLocalization {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final title = this.title;
-    return {'description': ?description, 'title': ?title};
+    return {if (description != null) 'description': description, if (title != null) 'title': title};
   }
 }
 
@@ -18749,7 +18586,7 @@ class VideoMonetizationDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final access = this.access;
-    return {'access': ?access};
+    return {if (access != null) 'access': access};
   }
 }
 
@@ -18772,7 +18609,7 @@ class VideoPaidProductPlacementDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hasPaidProductPlacement = this.hasPaidProductPlacement;
-    return {'hasPaidProductPlacement': ?hasPaidProductPlacement};
+    return {if (hasPaidProductPlacement != null) 'hasPaidProductPlacement': hasPaidProductPlacement};
   }
 }
 
@@ -18800,9 +18637,9 @@ class VideoPlayer {
     final embedHtml = this.embedHtml;
     final embedWidth = this.embedWidth;
     return {
-      'embedHeight': ?embedHeight,
-      'embedHtml': ?embedHtml,
-      'embedWidth': ?embedWidth,
+      if (embedHeight != null) 'embedHeight': embedHeight,
+      if (embedHtml != null) 'embedHtml': embedHtml,
+      if (embedWidth != null) 'embedWidth': embedWidth,
     };
   }
 }
@@ -18918,14 +18755,14 @@ class VideoProcessingDetails {
     final tagSuggestionsAvailability = this.tagSuggestionsAvailability;
     final thumbnailsAvailability = this.thumbnailsAvailability;
     return {
-      'editorSuggestionsAvailability': ?editorSuggestionsAvailability,
-      'fileDetailsAvailability': ?fileDetailsAvailability,
-      'processingFailureReason': ?processingFailureReason,
-      'processingIssuesAvailability': ?processingIssuesAvailability,
-      'processingProgress': ?processingProgress,
-      'processingStatus': ?processingStatus,
-      'tagSuggestionsAvailability': ?tagSuggestionsAvailability,
-      'thumbnailsAvailability': ?thumbnailsAvailability,
+      if (editorSuggestionsAvailability != null) 'editorSuggestionsAvailability': editorSuggestionsAvailability,
+      if (fileDetailsAvailability != null) 'fileDetailsAvailability': fileDetailsAvailability,
+      if (processingFailureReason != null) 'processingFailureReason': processingFailureReason,
+      if (processingIssuesAvailability != null) 'processingIssuesAvailability': processingIssuesAvailability,
+      if (processingProgress != null) 'processingProgress': processingProgress,
+      if (processingStatus != null) 'processingStatus': processingStatus,
+      if (tagSuggestionsAvailability != null) 'tagSuggestionsAvailability': tagSuggestionsAvailability,
+      if (thumbnailsAvailability != null) 'thumbnailsAvailability': thumbnailsAvailability,
     };
   }
 }
@@ -18971,9 +18808,9 @@ class VideoProcessingDetailsProcessingProgress {
     final partsTotal = this.partsTotal;
     final timeLeftMs = this.timeLeftMs;
     return {
-      'partsProcessed': ?partsProcessed,
-      'partsTotal': ?partsTotal,
-      'timeLeftMs': ?timeLeftMs,
+      if (partsProcessed != null) 'partsProcessed': partsProcessed,
+      if (partsTotal != null) 'partsTotal': partsTotal,
+      if (timeLeftMs != null) 'timeLeftMs': timeLeftMs,
     };
   }
 }
@@ -19014,7 +18851,7 @@ class VideoRating {
   core.Map<core.String, core.dynamic> toJson() {
     final rating = this.rating;
     final videoId = this.videoId;
-    return {'rating': ?rating, 'videoId': ?videoId};
+    return {if (rating != null) 'rating': rating, if (videoId != null) 'videoId': videoId};
   }
 }
 
@@ -19053,9 +18890,9 @@ class VideoRecordingDetails {
     final locationDescription = this.locationDescription;
     final recordingDate = this.recordingDate;
     return {
-      'location': ?location,
-      'locationDescription': ?locationDescription,
-      'recordingDate': ?recordingDate?.toUtc().toIso8601String(),
+      if (location != null) 'location': location,
+      if (locationDescription != null) 'locationDescription': locationDescription,
+      if (recordingDate?.toUtc().toIso8601String() case final v?) 'recordingDate': v,
     };
   }
 }
@@ -19180,18 +19017,18 @@ class VideoSnippet {
     final thumbnails = this.thumbnails;
     final title = this.title;
     return {
-      'categoryId': ?categoryId,
-      'channelId': ?channelId,
-      'channelTitle': ?channelTitle,
-      'defaultAudioLanguage': ?defaultAudioLanguage,
-      'defaultLanguage': ?defaultLanguage,
-      'description': ?description,
-      'liveBroadcastContent': ?liveBroadcastContent,
-      'localized': ?localized,
-      'publishedAt': ?publishedAt?.toUtc().toIso8601String(),
-      'tags': ?tags,
-      'thumbnails': ?thumbnails,
-      'title': ?title,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (channelId != null) 'channelId': channelId,
+      if (channelTitle != null) 'channelTitle': channelTitle,
+      if (defaultAudioLanguage != null) 'defaultAudioLanguage': defaultAudioLanguage,
+      if (defaultLanguage != null) 'defaultLanguage': defaultLanguage,
+      if (description != null) 'description': description,
+      if (liveBroadcastContent != null) 'liveBroadcastContent': liveBroadcastContent,
+      if (localized != null) 'localized': localized,
+      if (publishedAt?.toUtc().toIso8601String() case final v?) 'publishedAt': v,
+      if (tags != null) 'tags': tags,
+      if (thumbnails != null) 'thumbnails': thumbnails,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -19271,12 +19108,12 @@ class VideoStat {
     final snippet = this.snippet;
     final statistics = this.statistics;
     return {
-      'contentDetails': ?contentDetails,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
-      'statistics': ?statistics,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
+      if (statistics != null) 'statistics': statistics,
     };
   }
 }
@@ -19329,11 +19166,11 @@ class VideoStatistics {
     final likeCount = this.likeCount;
     final viewCount = this.viewCount;
     return {
-      'commentCount': ?commentCount,
-      'dislikeCount': ?dislikeCount,
-      'favoriteCount': ?favoriteCount,
-      'likeCount': ?likeCount,
-      'viewCount': ?viewCount,
+      if (commentCount != null) 'commentCount': commentCount,
+      if (dislikeCount != null) 'dislikeCount': dislikeCount,
+      if (favoriteCount != null) 'favoriteCount': favoriteCount,
+      if (likeCount != null) 'likeCount': likeCount,
+      if (viewCount != null) 'viewCount': viewCount,
     };
   }
 }
@@ -19359,7 +19196,7 @@ class VideoStatsContentDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
-    return {'duration': ?duration};
+    return {if (duration != null) 'duration': duration};
   }
 }
 
@@ -19384,7 +19221,7 @@ class VideoStatsSnippet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final publishTime = this.publishTime;
-    return {'publishTime': ?publishTime};
+    return {if (publishTime != null) 'publishTime': publishTime};
   }
 }
 
@@ -19421,9 +19258,9 @@ class VideoStatsStatistics {
     final likeCount = this.likeCount;
     final viewCount = this.viewCount;
     return {
-      'commentCount': ?commentCount,
-      'likeCount': ?likeCount,
-      'viewCount': ?viewCount,
+      if (commentCount != null) 'commentCount': commentCount,
+      if (likeCount != null) 'likeCount': likeCount,
+      if (viewCount != null) 'viewCount': viewCount,
     };
   }
 }
@@ -19560,17 +19397,17 @@ class VideoStatus {
     final selfDeclaredMadeForKids = this.selfDeclaredMadeForKids;
     final uploadStatus = this.uploadStatus;
     return {
-      'containsSyntheticMedia': ?containsSyntheticMedia,
-      'embeddable': ?embeddable,
-      'failureReason': ?failureReason,
-      'license': ?license,
-      'madeForKids': ?madeForKids,
-      'privacyStatus': ?privacyStatus,
-      'publicStatsViewable': ?publicStatsViewable,
-      'publishAt': ?publishAt?.toUtc().toIso8601String(),
-      'rejectionReason': ?rejectionReason,
-      'selfDeclaredMadeForKids': ?selfDeclaredMadeForKids,
-      'uploadStatus': ?uploadStatus,
+      if (containsSyntheticMedia != null) 'containsSyntheticMedia': containsSyntheticMedia,
+      if (embeddable != null) 'embeddable': embeddable,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (license != null) 'license': license,
+      if (madeForKids != null) 'madeForKids': madeForKids,
+      if (privacyStatus != null) 'privacyStatus': privacyStatus,
+      if (publicStatsViewable != null) 'publicStatsViewable': publicStatsViewable,
+      if (publishAt?.toUtc().toIso8601String() case final v?) 'publishAt': v,
+      if (rejectionReason != null) 'rejectionReason': rejectionReason,
+      if (selfDeclaredMadeForKids != null) 'selfDeclaredMadeForKids': selfDeclaredMadeForKids,
+      if (uploadStatus != null) 'uploadStatus': uploadStatus,
     };
   }
 }
@@ -19645,11 +19482,11 @@ class VideoSuggestions {
     final processingWarnings = this.processingWarnings;
     final tagSuggestions = this.tagSuggestions;
     return {
-      'editorSuggestions': ?editorSuggestions,
-      'processingErrors': ?processingErrors,
-      'processingHints': ?processingHints,
-      'processingWarnings': ?processingWarnings,
-      'tagSuggestions': ?tagSuggestions,
+      if (editorSuggestions != null) 'editorSuggestions': editorSuggestions,
+      if (processingErrors != null) 'processingErrors': processingErrors,
+      if (processingHints != null) 'processingHints': processingHints,
+      if (processingWarnings != null) 'processingWarnings': processingWarnings,
+      if (tagSuggestions != null) 'tagSuggestions': tagSuggestions,
     };
   }
 }
@@ -19680,7 +19517,7 @@ class VideoSuggestionsTagSuggestion {
   core.Map<core.String, core.dynamic> toJson() {
     final categoryRestricts = this.categoryRestricts;
     final tag = this.tag;
-    return {'categoryRestricts': ?categoryRestricts, 'tag': ?tag};
+    return {if (categoryRestricts != null) 'categoryRestricts': categoryRestricts, if (tag != null) 'tag': tag};
   }
 }
 
@@ -19729,9 +19566,9 @@ class VideoTopicDetails {
     final topicCategories = this.topicCategories;
     final topicIds = this.topicIds;
     return {
-      'relevantTopicIds': ?relevantTopicIds,
-      'topicCategories': ?topicCategories,
-      'topicIds': ?topicIds,
+      if (relevantTopicIds != null) 'relevantTopicIds': relevantTopicIds,
+      if (topicCategories != null) 'topicCategories': topicCategories,
+      if (topicIds != null) 'topicIds': topicIds,
     };
   }
 }
@@ -19773,10 +19610,10 @@ class VideoTrainability {
     final permitted = this.permitted;
     final videoId = this.videoId;
     return {
-      'etag': ?etag,
-      'kind': ?kind,
-      'permitted': ?permitted,
-      'videoId': ?videoId,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (permitted != null) 'permitted': permitted,
+      if (videoId != null) 'videoId': videoId,
     };
   }
 }
@@ -19813,9 +19650,9 @@ class WatchSettings {
     final featuredPlaylistId = this.featuredPlaylistId;
     final textColor = this.textColor;
     return {
-      'backgroundColor': ?backgroundColor,
-      'featuredPlaylistId': ?featuredPlaylistId,
-      'textColor': ?textColor,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (featuredPlaylistId != null) 'featuredPlaylistId': featuredPlaylistId,
+      if (textColor != null) 'textColor': textColor,
     };
   }
 }

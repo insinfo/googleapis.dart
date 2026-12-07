@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides access to information about profiles and contacts.
@@ -155,10 +155,10 @@ class ContactGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'groupFields': ?groupFields == null ? null : [groupFields],
-      'maxMembers': ?maxMembers == null ? null : ['${maxMembers}'],
-      'resourceNames': ?resourceNames,
-      'fields': ?$fields == null ? null : [$fields],
+      if (groupFields != null) 'groupFields': [groupFields],
+      if (maxMembers != null) 'maxMembers': ['${maxMembers}'],
+      if (resourceNames != null) 'resourceNames': resourceNames,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/contactGroups:batchGet';
@@ -200,7 +200,7 @@ class ContactGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/contactGroups';
@@ -247,8 +247,8 @@ class ContactGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleteContacts': ?deleteContacts == null ? null : ['${deleteContacts}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleteContacts != null) 'deleteContacts': ['${deleteContacts}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resourceName');
@@ -294,9 +294,9 @@ class ContactGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'groupFields': ?groupFields == null ? null : [groupFields],
-      'maxMembers': ?maxMembers == null ? null : ['${maxMembers}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (groupFields != null) 'groupFields': [groupFields],
+      if (maxMembers != null) 'maxMembers': ['${maxMembers}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resourceName');
@@ -352,11 +352,11 @@ class ContactGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'groupFields': ?groupFields == null ? null : [groupFields],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (groupFields != null) 'groupFields': [groupFields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/contactGroups';
@@ -405,7 +405,7 @@ class ContactGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resourceName');
@@ -459,7 +459,7 @@ class ContactGroupsMembersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -511,7 +511,7 @@ class OtherContactsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -609,15 +609,13 @@ class OtherContactsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'requestSyncToken': ?requestSyncToken == null
-          ? null
-          : ['${requestSyncToken}'],
-      'sources': ?sources,
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if (requestSyncToken != null) 'requestSyncToken': ['${requestSyncToken}'],
+      if (sources != null) 'sources': sources,
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/otherContacts';
@@ -674,10 +672,10 @@ class OtherContactsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'query': ?query == null ? null : [query],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (query != null) 'query': [query],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/otherContacts:search';
@@ -725,7 +723,7 @@ class PeopleResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:batchCreateContacts';
@@ -766,7 +764,7 @@ class PeopleResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:batchDeleteContacts';
@@ -806,7 +804,7 @@ class PeopleResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:batchUpdateContacts';
@@ -864,9 +862,9 @@ class PeopleResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'personFields': ?personFields == null ? null : [personFields],
-      'sources': ?sources,
-      'fields': ?$fields == null ? null : [$fields],
+      if (personFields != null) 'personFields': [personFields],
+      if (sources != null) 'sources': sources,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:createContact';
@@ -905,7 +903,7 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -960,9 +958,9 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'personFields': ?personFields == null ? null : [personFields],
-      'sources': ?sources,
-      'fields': ?$fields == null ? null : [$fields],
+      if (personFields != null) 'personFields': [personFields],
+      if (sources != null) 'sources': sources,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1027,12 +1025,10 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'personFields': ?personFields == null ? null : [personFields],
-      'requestMask.includeField': ?requestMask_includeField == null
-          ? null
-          : [requestMask_includeField],
-      'sources': ?sources,
-      'fields': ?$fields == null ? null : [$fields],
+      if (personFields != null) 'personFields': [personFields],
+      if (requestMask_includeField != null) 'requestMask.includeField': [requestMask_includeField],
+      if (sources != null) 'sources': sources,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resourceName');
@@ -1096,13 +1092,11 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'personFields': ?personFields == null ? null : [personFields],
-      'requestMask.includeField': ?requestMask_includeField == null
-          ? null
-          : [requestMask_includeField],
-      'resourceNames': ?resourceNames,
-      'sources': ?sources,
-      'fields': ?$fields == null ? null : [$fields],
+      if (personFields != null) 'personFields': [personFields],
+      if (requestMask_includeField != null) 'requestMask.includeField': [requestMask_includeField],
+      if (resourceNames != null) 'resourceNames': resourceNames,
+      if (sources != null) 'sources': sources,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:batchGet';
@@ -1188,16 +1182,14 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'mergeSources': ?mergeSources,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'requestSyncToken': ?requestSyncToken == null
-          ? null
-          : ['${requestSyncToken}'],
-      'sources': ?sources,
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (mergeSources != null) 'mergeSources': mergeSources,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if (requestSyncToken != null) 'requestSyncToken': ['${requestSyncToken}'],
+      if (sources != null) 'sources': sources,
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:listDirectoryPeople';
@@ -1262,11 +1254,11 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'query': ?query == null ? null : [query],
-      'readMask': ?readMask == null ? null : [readMask],
-      'sources': ?sources,
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (query != null) 'query': [query],
+      if (readMask != null) 'readMask': [readMask],
+      if (sources != null) 'sources': sources,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:searchContacts';
@@ -1333,13 +1325,13 @@ class PeopleResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'mergeSources': ?mergeSources,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'readMask': ?readMask == null ? null : [readMask],
-      'sources': ?sources,
-      'fields': ?$fields == null ? null : [$fields],
+      if (mergeSources != null) 'mergeSources': mergeSources,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if (readMask != null) 'readMask': [readMask],
+      if (sources != null) 'sources': sources,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/people:searchDirectoryPeople';
@@ -1423,12 +1415,10 @@ class PeopleResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'personFields': ?personFields == null ? null : [personFields],
-      'sources': ?sources,
-      'updatePersonFields': ?updatePersonFields == null
-          ? null
-          : [updatePersonFields],
-      'fields': ?$fields == null ? null : [$fields],
+      if (personFields != null) 'personFields': [personFields],
+      if (sources != null) 'sources': sources,
+      if (updatePersonFields != null) 'updatePersonFields': [updatePersonFields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1472,7 +1462,7 @@ class PeopleResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1589,19 +1579,15 @@ class PeopleConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'personFields': ?personFields == null ? null : [personFields],
-      'requestMask.includeField': ?requestMask_includeField == null
-          ? null
-          : [requestMask_includeField],
-      'requestSyncToken': ?requestSyncToken == null
-          ? null
-          : ['${requestSyncToken}'],
-      'sortOrder': ?sortOrder == null ? null : [sortOrder],
-      'sources': ?sources,
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (personFields != null) 'personFields': [personFields],
+      if (requestMask_includeField != null) 'requestMask.includeField': [requestMask_includeField],
+      if (requestSyncToken != null) 'requestSyncToken': ['${requestSyncToken}'],
+      if (sortOrder != null) 'sortOrder': [sortOrder],
+      if (sources != null) 'sources': sources,
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resourceName') + '/connections';
@@ -1716,18 +1702,18 @@ class Address {
     final streetAddress = this.streetAddress;
     final type = this.type;
     return {
-      'city': ?city,
-      'country': ?country,
-      'countryCode': ?countryCode,
-      'extendedAddress': ?extendedAddress,
-      'formattedType': ?formattedType,
-      'formattedValue': ?formattedValue,
-      'metadata': ?metadata,
-      'poBox': ?poBox,
-      'postalCode': ?postalCode,
-      'region': ?region,
-      'streetAddress': ?streetAddress,
-      'type': ?type,
+      if (city != null) 'city': city,
+      if (country != null) 'country': country,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (extendedAddress != null) 'extendedAddress': extendedAddress,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (formattedValue != null) 'formattedValue': formattedValue,
+      if (metadata != null) 'metadata': metadata,
+      if (poBox != null) 'poBox': poBox,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (region != null) 'region': region,
+      if (streetAddress != null) 'streetAddress': streetAddress,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1760,7 +1746,7 @@ class AgeRangeType {
   core.Map<core.String, core.dynamic> toJson() {
     final ageRange = this.ageRange;
     final metadata = this.metadata;
-    return {'ageRange': ?ageRange, 'metadata': ?metadata};
+    return {if (ageRange != null) 'ageRange': ageRange, if (metadata != null) 'metadata': metadata};
   }
 }
 
@@ -1817,7 +1803,7 @@ class BatchCreateContactsRequest {
     final contacts = this.contacts;
     final readMask = this.readMask;
     final sources = this.sources;
-    return {'contacts': ?contacts, 'readMask': ?readMask, 'sources': ?sources};
+    return {if (contacts != null) 'contacts': contacts, if (readMask != null) 'readMask': readMask, if (sources != null) 'sources': sources};
   }
 }
 
@@ -1844,7 +1830,7 @@ class BatchCreateContactsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final createdPeople = this.createdPeople;
-    return {'createdPeople': ?createdPeople};
+    return {if (createdPeople != null) 'createdPeople': createdPeople};
   }
 }
 
@@ -1868,7 +1854,7 @@ class BatchDeleteContactsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceNames = this.resourceNames;
-    return {'resourceNames': ?resourceNames};
+    return {if (resourceNames != null) 'resourceNames': resourceNames};
   }
 }
 
@@ -1892,7 +1878,7 @@ class BatchGetContactGroupsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final responses = this.responses;
-    return {'responses': ?responses};
+    return {if (responses != null) 'responses': responses};
   }
 }
 
@@ -1969,10 +1955,10 @@ class BatchUpdateContactsRequest {
     final sources = this.sources;
     final updateMask = this.updateMask;
     return {
-      'contacts': ?contacts,
-      'readMask': ?readMask,
-      'sources': ?sources,
-      'updateMask': ?updateMask,
+      if (contacts != null) 'contacts': contacts,
+      if (readMask != null) 'readMask': readMask,
+      if (sources != null) 'sources': sources,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -2004,7 +1990,7 @@ class BatchUpdateContactsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final updateResult = this.updateResult;
-    return {'updateResult': ?updateResult};
+    return {if (updateResult != null) 'updateResult': updateResult};
   }
 }
 
@@ -2041,9 +2027,9 @@ class Biography {
     final metadata = this.metadata;
     final value = this.value;
     return {
-      'contentType': ?contentType,
-      'metadata': ?metadata,
-      'value': ?value,
+      if (contentType != null) 'contentType': contentType,
+      if (metadata != null) 'metadata': metadata,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2090,7 +2076,7 @@ class Birthday {
     final date = this.date;
     final metadata = this.metadata;
     final text = this.text;
-    return {'date': ?date, 'metadata': ?metadata, 'text': ?text};
+    return {if (date != null) 'date': date, if (metadata != null) 'metadata': metadata, if (text != null) 'text': text};
   }
 }
 
@@ -2117,7 +2103,7 @@ class BraggingRights {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -2161,10 +2147,10 @@ class CalendarUrl {
     final type = this.type;
     final url = this.url;
     return {
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'url': ?url,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2199,7 +2185,7 @@ class ClientData {
     final key = this.key;
     final metadata = this.metadata;
     final value = this.value;
-    return {'key': ?key, 'metadata': ?metadata, 'value': ?value};
+    return {if (key != null) 'key': key, if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -2313,15 +2299,15 @@ class ContactGroup {
     final name = this.name;
     final resourceName = this.resourceName;
     return {
-      'clientData': ?clientData,
-      'etag': ?etag,
-      'formattedName': ?formattedName,
-      'groupType': ?groupType,
-      'memberCount': ?memberCount,
-      'memberResourceNames': ?memberResourceNames,
-      'metadata': ?metadata,
-      'name': ?name,
-      'resourceName': ?resourceName,
+      if (clientData != null) 'clientData': clientData,
+      if (etag != null) 'etag': etag,
+      if (formattedName != null) 'formattedName': formattedName,
+      if (groupType != null) 'groupType': groupType,
+      if (memberCount != null) 'memberCount': memberCount,
+      if (memberResourceNames != null) 'memberResourceNames': memberResourceNames,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -2358,8 +2344,8 @@ class ContactGroupMembership {
     final contactGroupId = this.contactGroupId;
     final contactGroupResourceName = this.contactGroupResourceName;
     return {
-      'contactGroupId': ?contactGroupId,
-      'contactGroupResourceName': ?contactGroupResourceName,
+      if (contactGroupId != null) 'contactGroupId': contactGroupId,
+      if (contactGroupResourceName != null) 'contactGroupResourceName': contactGroupResourceName,
     };
   }
 }
@@ -2391,7 +2377,7 @@ class ContactGroupMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final deleted = this.deleted;
     final updateTime = this.updateTime;
-    return {'deleted': ?deleted, 'updateTime': ?updateTime};
+    return {if (deleted != null) 'deleted': deleted, if (updateTime != null) 'updateTime': updateTime};
   }
 }
 
@@ -2432,9 +2418,9 @@ class ContactGroupResponse {
     final requestedResourceName = this.requestedResourceName;
     final status = this.status;
     return {
-      'contactGroup': ?contactGroup,
-      'requestedResourceName': ?requestedResourceName,
-      'status': ?status,
+      if (contactGroup != null) 'contactGroup': contactGroup,
+      if (requestedResourceName != null) 'requestedResourceName': requestedResourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -2459,7 +2445,7 @@ class ContactToCreate {
 
   core.Map<core.String, core.dynamic> toJson() {
     final contactPerson = this.contactPerson;
-    return {'contactPerson': ?contactPerson};
+    return {if (contactPerson != null) 'contactPerson': contactPerson};
   }
 }
 
@@ -2513,7 +2499,7 @@ class CopyOtherContactToMyContactsGroupRequest {
     final copyMask = this.copyMask;
     final readMask = this.readMask;
     final sources = this.sources;
-    return {'copyMask': ?copyMask, 'readMask': ?readMask, 'sources': ?sources};
+    return {if (copyMask != null) 'copyMask': copyMask, if (readMask != null) 'readMask': readMask, if (sources != null) 'sources': sources};
   }
 }
 
@@ -2549,7 +2535,7 @@ class CoverPhoto {
     final default_ = this.default_;
     final metadata = this.metadata;
     final url = this.url;
-    return {'default': ?default_, 'metadata': ?metadata, 'url': ?url};
+    return {if (default_ != null) 'default': default_, if (metadata != null) 'metadata': metadata, if (url != null) 'url': url};
   }
 }
 
@@ -2583,7 +2569,7 @@ class CreateContactGroupRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final contactGroup = this.contactGroup;
     final readGroupFields = this.readGroupFields;
-    return {'contactGroup': ?contactGroup, 'readGroupFields': ?readGroupFields};
+    return {if (contactGroup != null) 'contactGroup': contactGroup, if (readGroupFields != null) 'readGroupFields': readGroupFields};
   }
 }
 
@@ -2618,7 +2604,7 @@ class DeleteContactPhotoResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final person = this.person;
-    return {'person': ?person};
+    return {if (person != null) 'person': person};
   }
 }
 
@@ -2634,7 +2620,7 @@ class DomainMembership {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inViewerDomain = this.inViewerDomain;
-    return {'inViewerDomain': ?inViewerDomain};
+    return {if (inViewerDomain != null) 'inViewerDomain': inViewerDomain};
   }
 }
 
@@ -2689,11 +2675,11 @@ class EmailAddress {
     final type = this.type;
     final value = this.value;
     return {
-      'displayName': ?displayName,
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (displayName != null) 'displayName': displayName,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2750,10 +2736,10 @@ class Event {
     final metadata = this.metadata;
     final type = this.type;
     return {
-      'date': ?date,
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
+      if (date != null) 'date': date,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -2798,10 +2784,10 @@ class ExternalId {
     final type = this.type;
     final value = this.value;
     return {
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2851,10 +2837,10 @@ class FieldMetadata {
     final sourcePrimary = this.sourcePrimary;
     final verified = this.verified;
     return {
-      'primary': ?primary,
-      'source': ?source,
-      'sourcePrimary': ?sourcePrimary,
-      'verified': ?verified,
+      if (primary != null) 'primary': primary,
+      if (source != null) 'source': source,
+      if (sourcePrimary != null) 'sourcePrimary': sourcePrimary,
+      if (verified != null) 'verified': verified,
     };
   }
 }
@@ -2882,7 +2868,7 @@ class FileAs {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -2931,10 +2917,10 @@ class Gender {
     final metadata = this.metadata;
     final value = this.value;
     return {
-      'addressMeAs': ?addressMeAs,
-      'formattedValue': ?formattedValue,
-      'metadata': ?metadata,
-      'value': ?value,
+      if (addressMeAs != null) 'addressMeAs': addressMeAs,
+      if (formattedValue != null) 'formattedValue': formattedValue,
+      if (metadata != null) 'metadata': metadata,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2959,7 +2945,7 @@ class GetPeopleResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final responses = this.responses;
-    return {'responses': ?responses};
+    return {if (responses != null) 'responses': responses};
   }
 }
 
@@ -2984,7 +2970,7 @@ class GroupClientData {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -3052,12 +3038,12 @@ class ImClient {
     final type = this.type;
     final username = this.username;
     return {
-      'formattedProtocol': ?formattedProtocol,
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'protocol': ?protocol,
-      'type': ?type,
-      'username': ?username,
+      if (formattedProtocol != null) 'formattedProtocol': formattedProtocol,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (protocol != null) 'protocol': protocol,
+      if (type != null) 'type': type,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -3085,7 +3071,7 @@ class Interest {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -3145,11 +3131,11 @@ class ListConnectionsResponse {
     final totalItems = this.totalItems;
     final totalPeople = this.totalPeople;
     return {
-      'connections': ?connections,
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
-      'totalItems': ?totalItems,
-      'totalPeople': ?totalPeople,
+      if (connections != null) 'connections': connections,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
+      if (totalItems != null) 'totalItems': totalItems,
+      if (totalPeople != null) 'totalPeople': totalPeople,
     };
   }
 }
@@ -3197,10 +3183,10 @@ class ListContactGroupsResponse {
     final nextSyncToken = this.nextSyncToken;
     final totalItems = this.totalItems;
     return {
-      'contactGroups': ?contactGroups,
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
-      'totalItems': ?totalItems,
+      if (contactGroups != null) 'contactGroups': contactGroups,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
+      if (totalItems != null) 'totalItems': totalItems,
     };
   }
 }
@@ -3244,9 +3230,9 @@ class ListDirectoryPeopleResponse {
     final nextSyncToken = this.nextSyncToken;
     final people = this.people;
     return {
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
-      'people': ?people,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
+      if (people != null) 'people': people,
     };
   }
 }
@@ -3299,10 +3285,10 @@ class ListOtherContactsResponse {
     final otherContacts = this.otherContacts;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
-      'otherContacts': ?otherContacts,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
+      if (otherContacts != null) 'otherContacts': otherContacts,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -3331,7 +3317,7 @@ class Locale {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -3401,14 +3387,14 @@ class Location {
     final type = this.type;
     final value = this.value;
     return {
-      'buildingId': ?buildingId,
-      'current': ?current,
-      'deskCode': ?deskCode,
-      'floor': ?floor,
-      'floorSection': ?floorSection,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (buildingId != null) 'buildingId': buildingId,
+      if (current != null) 'current': current,
+      if (deskCode != null) 'deskCode': deskCode,
+      if (floor != null) 'floor': floor,
+      if (floorSection != null) 'floorSection': floorSection,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -3460,9 +3446,9 @@ class Membership {
     final domainMembership = this.domainMembership;
     final metadata = this.metadata;
     return {
-      'contactGroupMembership': ?contactGroupMembership,
-      'domainMembership': ?domainMembership,
-      'metadata': ?metadata,
+      if (contactGroupMembership != null) 'contactGroupMembership': contactGroupMembership,
+      if (domainMembership != null) 'domainMembership': domainMembership,
+      if (metadata != null) 'metadata': metadata,
     };
   }
 }
@@ -3517,10 +3503,10 @@ class MiscKeyword {
     final type = this.type;
     final value = this.value;
     return {
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -3567,8 +3553,8 @@ class ModifyContactGroupMembersRequest {
     final resourceNamesToAdd = this.resourceNamesToAdd;
     final resourceNamesToRemove = this.resourceNamesToRemove;
     return {
-      'resourceNamesToAdd': ?resourceNamesToAdd,
-      'resourceNamesToRemove': ?resourceNamesToRemove,
+      if (resourceNamesToAdd != null) 'resourceNamesToAdd': resourceNamesToAdd,
+      if (resourceNamesToRemove != null) 'resourceNamesToRemove': resourceNamesToRemove,
     };
   }
 }
@@ -3603,9 +3589,8 @@ class ModifyContactGroupMembersResponse {
         this.canNotRemoveLastContactGroupResourceNames;
     final notFoundResourceNames = this.notFoundResourceNames;
     return {
-      'canNotRemoveLastContactGroupResourceNames':
-          ?canNotRemoveLastContactGroupResourceNames,
-      'notFoundResourceNames': ?notFoundResourceNames,
+      if (canNotRemoveLastContactGroupResourceNames != null) 'canNotRemoveLastContactGroupResourceNames': canNotRemoveLastContactGroupResourceNames,
+      if (notFoundResourceNames != null) 'notFoundResourceNames': notFoundResourceNames,
     };
   }
 }
@@ -3726,21 +3711,21 @@ class Name {
     final phoneticMiddleName = this.phoneticMiddleName;
     final unstructuredName = this.unstructuredName;
     return {
-      'displayName': ?displayName,
-      'displayNameLastFirst': ?displayNameLastFirst,
-      'familyName': ?familyName,
-      'givenName': ?givenName,
-      'honorificPrefix': ?honorificPrefix,
-      'honorificSuffix': ?honorificSuffix,
-      'metadata': ?metadata,
-      'middleName': ?middleName,
-      'phoneticFamilyName': ?phoneticFamilyName,
-      'phoneticFullName': ?phoneticFullName,
-      'phoneticGivenName': ?phoneticGivenName,
-      'phoneticHonorificPrefix': ?phoneticHonorificPrefix,
-      'phoneticHonorificSuffix': ?phoneticHonorificSuffix,
-      'phoneticMiddleName': ?phoneticMiddleName,
-      'unstructuredName': ?unstructuredName,
+      if (displayName != null) 'displayName': displayName,
+      if (displayNameLastFirst != null) 'displayNameLastFirst': displayNameLastFirst,
+      if (familyName != null) 'familyName': familyName,
+      if (givenName != null) 'givenName': givenName,
+      if (honorificPrefix != null) 'honorificPrefix': honorificPrefix,
+      if (honorificSuffix != null) 'honorificSuffix': honorificSuffix,
+      if (metadata != null) 'metadata': metadata,
+      if (middleName != null) 'middleName': middleName,
+      if (phoneticFamilyName != null) 'phoneticFamilyName': phoneticFamilyName,
+      if (phoneticFullName != null) 'phoneticFullName': phoneticFullName,
+      if (phoneticGivenName != null) 'phoneticGivenName': phoneticGivenName,
+      if (phoneticHonorificPrefix != null) 'phoneticHonorificPrefix': phoneticHonorificPrefix,
+      if (phoneticHonorificSuffix != null) 'phoneticHonorificSuffix': phoneticHonorificSuffix,
+      if (phoneticMiddleName != null) 'phoneticMiddleName': phoneticMiddleName,
+      if (unstructuredName != null) 'unstructuredName': unstructuredName,
     };
   }
 }
@@ -3783,7 +3768,7 @@ class Nickname {
     final metadata = this.metadata;
     final type = this.type;
     final value = this.value;
-    return {'metadata': ?metadata, 'type': ?type, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -3810,7 +3795,7 @@ class Occupation {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -3946,22 +3931,22 @@ class Organization {
     final title = this.title;
     final type = this.type;
     return {
-      'costCenter': ?costCenter,
-      'current': ?current,
-      'department': ?department,
-      'domain': ?domain,
-      'endDate': ?endDate,
-      'formattedType': ?formattedType,
-      'fullTimeEquivalentMillipercent': ?fullTimeEquivalentMillipercent,
-      'jobDescription': ?jobDescription,
-      'location': ?location,
-      'metadata': ?metadata,
-      'name': ?name,
-      'phoneticName': ?phoneticName,
-      'startDate': ?startDate,
-      'symbol': ?symbol,
-      'title': ?title,
-      'type': ?type,
+      if (costCenter != null) 'costCenter': costCenter,
+      if (current != null) 'current': current,
+      if (department != null) 'department': department,
+      if (domain != null) 'domain': domain,
+      if (endDate != null) 'endDate': endDate,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (fullTimeEquivalentMillipercent != null) 'fullTimeEquivalentMillipercent': fullTimeEquivalentMillipercent,
+      if (jobDescription != null) 'jobDescription': jobDescription,
+      if (location != null) 'location': location,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (phoneticName != null) 'phoneticName': phoneticName,
+      if (startDate != null) 'startDate': startDate,
+      if (symbol != null) 'symbol': symbol,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4474,44 +4459,44 @@ class Person {
     final urls = this.urls;
     final userDefined = this.userDefined;
     return {
-      'addresses': ?addresses,
-      'ageRange': ?ageRange,
-      'ageRanges': ?ageRanges,
-      'biographies': ?biographies,
-      'birthdays': ?birthdays,
-      'braggingRights': ?braggingRights,
-      'calendarUrls': ?calendarUrls,
-      'clientData': ?clientData,
-      'coverPhotos': ?coverPhotos,
-      'emailAddresses': ?emailAddresses,
-      'etag': ?etag,
-      'events': ?events,
-      'externalIds': ?externalIds,
-      'fileAses': ?fileAses,
-      'genders': ?genders,
-      'imClients': ?imClients,
-      'interests': ?interests,
-      'locales': ?locales,
-      'locations': ?locations,
-      'memberships': ?memberships,
-      'metadata': ?metadata,
-      'miscKeywords': ?miscKeywords,
-      'names': ?names,
-      'nicknames': ?nicknames,
-      'occupations': ?occupations,
-      'organizations': ?organizations,
-      'phoneNumbers': ?phoneNumbers,
-      'photos': ?photos,
-      'relations': ?relations,
-      'relationshipInterests': ?relationshipInterests,
-      'relationshipStatuses': ?relationshipStatuses,
-      'residences': ?residences,
-      'resourceName': ?resourceName,
-      'sipAddresses': ?sipAddresses,
-      'skills': ?skills,
-      'taglines': ?taglines,
-      'urls': ?urls,
-      'userDefined': ?userDefined,
+      if (addresses != null) 'addresses': addresses,
+      if (ageRange != null) 'ageRange': ageRange,
+      if (ageRanges != null) 'ageRanges': ageRanges,
+      if (biographies != null) 'biographies': biographies,
+      if (birthdays != null) 'birthdays': birthdays,
+      if (braggingRights != null) 'braggingRights': braggingRights,
+      if (calendarUrls != null) 'calendarUrls': calendarUrls,
+      if (clientData != null) 'clientData': clientData,
+      if (coverPhotos != null) 'coverPhotos': coverPhotos,
+      if (emailAddresses != null) 'emailAddresses': emailAddresses,
+      if (etag != null) 'etag': etag,
+      if (events != null) 'events': events,
+      if (externalIds != null) 'externalIds': externalIds,
+      if (fileAses != null) 'fileAses': fileAses,
+      if (genders != null) 'genders': genders,
+      if (imClients != null) 'imClients': imClients,
+      if (interests != null) 'interests': interests,
+      if (locales != null) 'locales': locales,
+      if (locations != null) 'locations': locations,
+      if (memberships != null) 'memberships': memberships,
+      if (metadata != null) 'metadata': metadata,
+      if (miscKeywords != null) 'miscKeywords': miscKeywords,
+      if (names != null) 'names': names,
+      if (nicknames != null) 'nicknames': nicknames,
+      if (occupations != null) 'occupations': occupations,
+      if (organizations != null) 'organizations': organizations,
+      if (phoneNumbers != null) 'phoneNumbers': phoneNumbers,
+      if (photos != null) 'photos': photos,
+      if (relations != null) 'relations': relations,
+      if (relationshipInterests != null) 'relationshipInterests': relationshipInterests,
+      if (relationshipStatuses != null) 'relationshipStatuses': relationshipStatuses,
+      if (residences != null) 'residences': residences,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sipAddresses != null) 'sipAddresses': sipAddresses,
+      if (skills != null) 'skills': skills,
+      if (taglines != null) 'taglines': taglines,
+      if (urls != null) 'urls': urls,
+      if (userDefined != null) 'userDefined': userDefined,
     };
   }
 }
@@ -4593,11 +4578,11 @@ class PersonMetadata {
     final previousResourceNames = this.previousResourceNames;
     final sources = this.sources;
     return {
-      'deleted': ?deleted,
-      'linkedPeopleResourceNames': ?linkedPeopleResourceNames,
-      'objectType': ?objectType,
-      'previousResourceNames': ?previousResourceNames,
-      'sources': ?sources,
+      if (deleted != null) 'deleted': deleted,
+      if (linkedPeopleResourceNames != null) 'linkedPeopleResourceNames': linkedPeopleResourceNames,
+      if (objectType != null) 'objectType': objectType,
+      if (previousResourceNames != null) 'previousResourceNames': previousResourceNames,
+      if (sources != null) 'sources': sources,
     };
   }
 }
@@ -4654,10 +4639,10 @@ class PersonResponse {
     final requestedResourceName = this.requestedResourceName;
     final status = this.status;
     return {
-      'httpStatusCode': ?httpStatusCode,
-      'person': ?person,
-      'requestedResourceName': ?requestedResourceName,
-      'status': ?status,
+      if (httpStatusCode != null) 'httpStatusCode': httpStatusCode,
+      if (person != null) 'person': person,
+      if (requestedResourceName != null) 'requestedResourceName': requestedResourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -4718,11 +4703,11 @@ class PhoneNumber {
     final type = this.type;
     final value = this.value;
     return {
-      'canonicalForm': ?canonicalForm,
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (canonicalForm != null) 'canonicalForm': canonicalForm,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -4763,7 +4748,7 @@ class Photo {
     final default_ = this.default_;
     final metadata = this.metadata;
     final url = this.url;
-    return {'default': ?default_, 'metadata': ?metadata, 'url': ?url};
+    return {if (default_ != null) 'default': default_, if (metadata != null) 'metadata': metadata, if (url != null) 'url': url};
   }
 }
 
@@ -4797,7 +4782,7 @@ class ProfileMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final objectType = this.objectType;
     final userTypes = this.userTypes;
-    return {'objectType': ?objectType, 'userTypes': ?userTypes};
+    return {if (objectType != null) 'objectType': objectType, if (userTypes != null) 'userTypes': userTypes};
   }
 }
 
@@ -4843,10 +4828,10 @@ class Relation {
     final person = this.person;
     final type = this.type;
     return {
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'person': ?person,
-      'type': ?type,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (person != null) 'person': person,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4887,9 +4872,9 @@ class RelationshipInterest {
     final metadata = this.metadata;
     final value = this.value;
     return {
-      'formattedValue': ?formattedValue,
-      'metadata': ?metadata,
-      'value': ?value,
+      if (formattedValue != null) 'formattedValue': formattedValue,
+      if (metadata != null) 'metadata': metadata,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -4930,9 +4915,9 @@ class RelationshipStatus {
     final metadata = this.metadata;
     final value = this.value;
     return {
-      'formattedValue': ?formattedValue,
-      'metadata': ?metadata,
-      'value': ?value,
+      if (formattedValue != null) 'formattedValue': formattedValue,
+      if (metadata != null) 'metadata': metadata,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -4968,7 +4953,7 @@ class Residence {
     final current = this.current;
     final metadata = this.metadata;
     final value = this.value;
-    return {'current': ?current, 'metadata': ?metadata, 'value': ?value};
+    return {if (current != null) 'current': current, if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -5009,9 +4994,9 @@ class SearchDirectoryPeopleResponse {
     final people = this.people;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'people': ?people,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (people != null) 'people': people,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -5036,7 +5021,7 @@ class SearchResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -5058,7 +5043,7 @@ class SearchResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final person = this.person;
-    return {'person': ?person};
+    return {if (person != null) 'person': person};
   }
 }
 
@@ -5107,10 +5092,10 @@ class SipAddress {
     final type = this.type;
     final value = this.value;
     return {
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -5138,7 +5123,7 @@ class Skill {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -5213,11 +5198,11 @@ class Source {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'etag': ?etag,
-      'id': ?id,
-      'profileMetadata': ?profileMetadata,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (profileMetadata != null) 'profileMetadata': profileMetadata,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5255,7 +5240,7 @@ class Tagline {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final value = this.value;
-    return {'metadata': ?metadata, 'value': ?value};
+    return {if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }
 
@@ -5308,9 +5293,9 @@ class UpdateContactGroupRequest {
     final readGroupFields = this.readGroupFields;
     final updateGroupFields = this.updateGroupFields;
     return {
-      'contactGroup': ?contactGroup,
-      'readGroupFields': ?readGroupFields,
-      'updateGroupFields': ?updateGroupFields,
+      if (contactGroup != null) 'contactGroup': contactGroup,
+      if (readGroupFields != null) 'readGroupFields': readGroupFields,
+      if (updateGroupFields != null) 'updateGroupFields': updateGroupFields,
     };
   }
 }
@@ -5371,9 +5356,9 @@ class UpdateContactPhotoRequest {
     final photoBytes = this.photoBytes;
     final sources = this.sources;
     return {
-      'personFields': ?personFields,
-      'photoBytes': ?photoBytes,
-      'sources': ?sources,
+      if (personFields != null) 'personFields': personFields,
+      if (photoBytes != null) 'photoBytes': photoBytes,
+      if (sources != null) 'sources': sources,
     };
   }
 }
@@ -5397,7 +5382,7 @@ class UpdateContactPhotoResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final person = this.person;
-    return {'person': ?person};
+    return {if (person != null) 'person': person};
   }
 }
 
@@ -5442,10 +5427,10 @@ class Url {
     final type = this.type;
     final value = this.value;
     return {
-      'formattedType': ?formattedType,
-      'metadata': ?metadata,
-      'type': ?type,
-      'value': ?value,
+      if (formattedType != null) 'formattedType': formattedType,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -5478,6 +5463,6 @@ class UserDefined {
     final key = this.key;
     final metadata = this.metadata;
     final value = this.value;
-    return {'key': ?key, 'metadata': ?metadata, 'value': ?value};
+    return {if (key != null) 'key': key, if (metadata != null) 'metadata': metadata, if (value != null) 'value': value};
   }
 }

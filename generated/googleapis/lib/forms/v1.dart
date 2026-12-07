@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Reads and writes Google Forms and responses.
@@ -118,7 +118,7 @@ class FormsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -170,8 +170,8 @@ class FormsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'unpublished': ?unpublished == null ? null : ['${unpublished}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (unpublished != null) 'unpublished': ['${unpublished}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/forms';
@@ -203,7 +203,7 @@ class FormsResource {
   /// this method will complete with the same error.
   async.Future<Form> get(core.String formId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/forms/' + commons.escapeVariable('$formId');
@@ -245,7 +245,7 @@ class FormsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -292,7 +292,7 @@ class FormsResponsesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -351,10 +351,10 @@ class FormsResponsesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/forms/' + commons.escapeVariable('$formId') + '/responses';
@@ -404,7 +404,7 @@ class FormsWatchesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/forms/' + commons.escapeVariable('$formId') + '/watches';
@@ -442,7 +442,7 @@ class FormsWatchesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -483,7 +483,7 @@ class FormsWatchesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/forms/' + commons.escapeVariable('$formId') + '/watches';
@@ -531,7 +531,7 @@ class FormsWatchesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -609,10 +609,10 @@ class Answer {
     final questionId = this.questionId;
     final textAnswers = this.textAnswers;
     return {
-      'fileUploadAnswers': ?fileUploadAnswers,
-      'grade': ?grade,
-      'questionId': ?questionId,
-      'textAnswers': ?textAnswers,
+      if (fileUploadAnswers != null) 'fileUploadAnswers': fileUploadAnswers,
+      if (grade != null) 'grade': grade,
+      if (questionId != null) 'questionId': questionId,
+      if (textAnswers != null) 'textAnswers': textAnswers,
     };
   }
 }
@@ -660,9 +660,9 @@ class BatchUpdateFormRequest {
     final requests = this.requests;
     final writeControl = this.writeControl;
     return {
-      'includeFormInResponse': ?includeFormInResponse,
-      'requests': ?requests,
-      'writeControl': ?writeControl,
+      if (includeFormInResponse != null) 'includeFormInResponse': includeFormInResponse,
+      if (requests != null) 'requests': requests,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -711,7 +711,7 @@ class BatchUpdateFormResponse {
     final form = this.form;
     final replies = this.replies;
     final writeControl = this.writeControl;
-    return {'form': ?form, 'replies': ?replies, 'writeControl': ?writeControl};
+    return {if (form != null) 'form': form, if (replies != null) 'replies': replies, if (writeControl != null) 'writeControl': writeControl};
   }
 }
 
@@ -762,7 +762,7 @@ class ChoiceQuestion {
     final options = this.options;
     final shuffle = this.shuffle;
     final type = this.type;
-    return {'options': ?options, 'shuffle': ?shuffle, 'type': ?type};
+    return {if (options != null) 'options': options, if (shuffle != null) 'shuffle': shuffle, if (type != null) 'type': type};
   }
 }
 
@@ -783,7 +783,7 @@ class CloudPubsubTopic {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topicName = this.topicName;
-    return {'topicName': ?topicName};
+    return {if (topicName != null) 'topicName': topicName};
   }
 }
 
@@ -807,7 +807,7 @@ class CorrectAnswer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -837,7 +837,7 @@ class CorrectAnswers {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answers = this.answers;
-    return {'answers': ?answers};
+    return {if (answers != null) 'answers': answers};
   }
 }
 
@@ -872,7 +872,7 @@ class CreateItemRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final item = this.item;
     final location = this.location;
-    return {'item': ?item, 'location': ?location};
+    return {if (item != null) 'item': item, if (location != null) 'location': location};
   }
 }
 
@@ -898,7 +898,7 @@ class CreateItemResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final itemId = this.itemId;
     final questionId = this.questionId;
-    return {'itemId': ?itemId, 'questionId': ?questionId};
+    return {if (itemId != null) 'itemId': itemId, if (questionId != null) 'questionId': questionId};
   }
 }
 
@@ -933,7 +933,7 @@ class CreateWatchRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final watch = this.watch;
     final watchId = this.watchId;
-    return {'watch': ?watch, 'watchId': ?watchId};
+    return {if (watch != null) 'watch': watch, if (watchId != null) 'watchId': watchId};
   }
 }
 
@@ -958,7 +958,7 @@ class DateQuestion {
   core.Map<core.String, core.dynamic> toJson() {
     final includeTime = this.includeTime;
     final includeYear = this.includeYear;
-    return {'includeTime': ?includeTime, 'includeYear': ?includeYear};
+    return {if (includeTime != null) 'includeTime': includeTime, if (includeYear != null) 'includeYear': includeYear};
   }
 }
 
@@ -982,7 +982,7 @@ class DeleteItemRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final location = this.location;
-    return {'location': ?location};
+    return {if (location != null) 'location': location};
   }
 }
 
@@ -1021,7 +1021,7 @@ class ExtraMaterial {
   core.Map<core.String, core.dynamic> toJson() {
     final link = this.link;
     final video = this.video;
-    return {'link': ?link, 'video': ?video};
+    return {if (link != null) 'link': link, if (video != null) 'video': video};
   }
 }
 
@@ -1053,7 +1053,7 @@ class Feedback {
   core.Map<core.String, core.dynamic> toJson() {
     final material = this.material;
     final text = this.text;
-    return {'material': ?material, 'text': ?text};
+    return {if (material != null) 'material': material, if (text != null) 'text': text};
   }
 }
 
@@ -1087,7 +1087,7 @@ class FileUploadAnswer {
     final fileId = this.fileId;
     final fileName = this.fileName;
     final mimeType = this.mimeType;
-    return {'fileId': ?fileId, 'fileName': ?fileName, 'mimeType': ?mimeType};
+    return {if (fileId != null) 'fileId': fileId, if (fileName != null) 'fileName': fileName, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -1113,7 +1113,7 @@ class FileUploadAnswers {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answers = this.answers;
-    return {'answers': ?answers};
+    return {if (answers != null) 'answers': answers};
   }
 }
 
@@ -1160,10 +1160,10 @@ class FileUploadQuestion {
     final maxFiles = this.maxFiles;
     final types = this.types;
     return {
-      'folderId': ?folderId,
-      'maxFileSize': ?maxFileSize,
-      'maxFiles': ?maxFiles,
-      'types': ?types,
+      if (folderId != null) 'folderId': folderId,
+      if (maxFileSize != null) 'maxFileSize': maxFileSize,
+      if (maxFiles != null) 'maxFiles': maxFiles,
+      if (types != null) 'types': types,
     };
   }
 }
@@ -1288,14 +1288,14 @@ class Form {
     final revisionId = this.revisionId;
     final settings = this.settings;
     return {
-      'formId': ?formId,
-      'info': ?info,
-      'items': ?items,
-      'linkedSheetId': ?linkedSheetId,
-      'publishSettings': ?publishSettings,
-      'responderUri': ?responderUri,
-      'revisionId': ?revisionId,
-      'settings': ?settings,
+      if (formId != null) 'formId': formId,
+      if (info != null) 'info': info,
+      if (items != null) 'items': items,
+      if (linkedSheetId != null) 'linkedSheetId': linkedSheetId,
+      if (publishSettings != null) 'publishSettings': publishSettings,
+      if (responderUri != null) 'responderUri': responderUri,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (settings != null) 'settings': settings,
     };
   }
 }
@@ -1379,13 +1379,13 @@ class FormResponse {
     final responseId = this.responseId;
     final totalScore = this.totalScore;
     return {
-      'answers': ?answers,
-      'createTime': ?createTime,
-      'formId': ?formId,
-      'lastSubmittedTime': ?lastSubmittedTime,
-      'respondentEmail': ?respondentEmail,
-      'responseId': ?responseId,
-      'totalScore': ?totalScore,
+      if (answers != null) 'answers': answers,
+      if (createTime != null) 'createTime': createTime,
+      if (formId != null) 'formId': formId,
+      if (lastSubmittedTime != null) 'lastSubmittedTime': lastSubmittedTime,
+      if (respondentEmail != null) 'respondentEmail': respondentEmail,
+      if (responseId != null) 'responseId': responseId,
+      if (totalScore != null) 'totalScore': totalScore,
     };
   }
 }
@@ -1426,8 +1426,8 @@ class FormSettings {
     final emailCollectionType = this.emailCollectionType;
     final quizSettings = this.quizSettings;
     return {
-      'emailCollectionType': ?emailCollectionType,
-      'quizSettings': ?quizSettings,
+      if (emailCollectionType != null) 'emailCollectionType': emailCollectionType,
+      if (quizSettings != null) 'quizSettings': quizSettings,
     };
   }
 }
@@ -1469,7 +1469,7 @@ class Grade {
     final correct = this.correct;
     final feedback = this.feedback;
     final score = this.score;
-    return {'correct': ?correct, 'feedback': ?feedback, 'score': ?score};
+    return {if (correct != null) 'correct': correct, if (feedback != null) 'feedback': feedback, if (score != null) 'score': score};
   }
 }
 
@@ -1551,11 +1551,11 @@ class Grading {
     final whenRight = this.whenRight;
     final whenWrong = this.whenWrong;
     return {
-      'correctAnswers': ?correctAnswers,
-      'generalFeedback': ?generalFeedback,
-      'pointValue': ?pointValue,
-      'whenRight': ?whenRight,
-      'whenWrong': ?whenWrong,
+      if (correctAnswers != null) 'correctAnswers': correctAnswers,
+      if (generalFeedback != null) 'generalFeedback': generalFeedback,
+      if (pointValue != null) 'pointValue': pointValue,
+      if (whenRight != null) 'whenRight': whenRight,
+      if (whenWrong != null) 'whenWrong': whenWrong,
     };
   }
 }
@@ -1593,7 +1593,7 @@ class Grid {
   core.Map<core.String, core.dynamic> toJson() {
     final columns = this.columns;
     final shuffleQuestions = this.shuffleQuestions;
-    return {'columns': ?columns, 'shuffleQuestions': ?shuffleQuestions};
+    return {if (columns != null) 'columns': columns, if (shuffleQuestions != null) 'shuffleQuestions': shuffleQuestions};
   }
 }
 
@@ -1638,10 +1638,10 @@ class Image {
     final properties = this.properties;
     final sourceUri = this.sourceUri;
     return {
-      'altText': ?altText,
-      'contentUri': ?contentUri,
-      'properties': ?properties,
-      'sourceUri': ?sourceUri,
+      if (altText != null) 'altText': altText,
+      if (contentUri != null) 'contentUri': contentUri,
+      if (properties != null) 'properties': properties,
+      if (sourceUri != null) 'sourceUri': sourceUri,
     };
   }
 }
@@ -1666,7 +1666,7 @@ class ImageItem {
 
   core.Map<core.String, core.dynamic> toJson() {
     final image = this.image;
-    return {'image': ?image};
+    return {if (image != null) 'image': image};
   }
 }
 
@@ -1705,9 +1705,9 @@ class Info {
     final documentTitle = this.documentTitle;
     final title = this.title;
     return {
-      'description': ?description,
-      'documentTitle': ?documentTitle,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (documentTitle != null) 'documentTitle': documentTitle,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1807,15 +1807,15 @@ class Item {
     final title = this.title;
     final videoItem = this.videoItem;
     return {
-      'description': ?description,
-      'imageItem': ?imageItem,
-      'itemId': ?itemId,
-      'pageBreakItem': ?pageBreakItem,
-      'questionGroupItem': ?questionGroupItem,
-      'questionItem': ?questionItem,
-      'textItem': ?textItem,
-      'title': ?title,
-      'videoItem': ?videoItem,
+      if (description != null) 'description': description,
+      if (imageItem != null) 'imageItem': imageItem,
+      if (itemId != null) 'itemId': itemId,
+      if (pageBreakItem != null) 'pageBreakItem': pageBreakItem,
+      if (questionGroupItem != null) 'questionGroupItem': questionGroupItem,
+      if (questionItem != null) 'questionItem': questionItem,
+      if (textItem != null) 'textItem': textItem,
+      if (title != null) 'title': title,
+      if (videoItem != null) 'videoItem': videoItem,
     };
   }
 }
@@ -1851,7 +1851,7 @@ class ListFormResponsesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final responses = this.responses;
-    return {'nextPageToken': ?nextPageToken, 'responses': ?responses};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (responses != null) 'responses': responses};
   }
 }
 
@@ -1874,7 +1874,7 @@ class ListWatchesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final watches = this.watches;
-    return {'watches': ?watches};
+    return {if (watches != null) 'watches': watches};
   }
 }
 
@@ -1892,7 +1892,7 @@ class Location {
 
   core.Map<core.String, core.dynamic> toJson() {
     final index = this.index;
-    return {'index': ?index};
+    return {if (index != null) 'index': index};
   }
 }
 
@@ -1927,7 +1927,7 @@ class MediaProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final alignment = this.alignment;
     final width = this.width;
-    return {'alignment': ?alignment, 'width': ?width};
+    return {if (alignment != null) 'alignment': alignment, if (width != null) 'width': width};
   }
 }
 
@@ -1963,7 +1963,7 @@ class MoveItemRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final newLocation = this.newLocation;
     final originalLocation = this.originalLocation;
-    return {'newLocation': ?newLocation, 'originalLocation': ?originalLocation};
+    return {if (newLocation != null) 'newLocation': newLocation, if (originalLocation != null) 'originalLocation': originalLocation};
   }
 }
 
@@ -2022,11 +2022,11 @@ class Option {
     final isOther = this.isOther;
     final value = this.value;
     return {
-      'goToAction': ?goToAction,
-      'goToSectionId': ?goToSectionId,
-      'image': ?image,
-      'isOther': ?isOther,
-      'value': ?value,
+      if (goToAction != null) 'goToAction': goToAction,
+      if (goToSectionId != null) 'goToSectionId': goToSectionId,
+      if (image != null) 'image': image,
+      if (isOther != null) 'isOther': isOther,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2061,7 +2061,7 @@ class PublishSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final publishState = this.publishState;
-    return {'publishState': ?publishState};
+    return {if (publishState != null) 'publishState': publishState};
   }
 }
 
@@ -2091,8 +2091,8 @@ class PublishState {
     final isAcceptingResponses = this.isAcceptingResponses;
     final isPublished = this.isPublished;
     return {
-      'isAcceptingResponses': ?isAcceptingResponses,
-      'isPublished': ?isPublished,
+      if (isAcceptingResponses != null) 'isAcceptingResponses': isAcceptingResponses,
+      if (isPublished != null) 'isPublished': isPublished,
     };
   }
 }
@@ -2217,17 +2217,17 @@ class Question {
     final textQuestion = this.textQuestion;
     final timeQuestion = this.timeQuestion;
     return {
-      'choiceQuestion': ?choiceQuestion,
-      'dateQuestion': ?dateQuestion,
-      'fileUploadQuestion': ?fileUploadQuestion,
-      'grading': ?grading,
-      'questionId': ?questionId,
-      'ratingQuestion': ?ratingQuestion,
-      'required': ?required,
-      'rowQuestion': ?rowQuestion,
-      'scaleQuestion': ?scaleQuestion,
-      'textQuestion': ?textQuestion,
-      'timeQuestion': ?timeQuestion,
+      if (choiceQuestion != null) 'choiceQuestion': choiceQuestion,
+      if (dateQuestion != null) 'dateQuestion': dateQuestion,
+      if (fileUploadQuestion != null) 'fileUploadQuestion': fileUploadQuestion,
+      if (grading != null) 'grading': grading,
+      if (questionId != null) 'questionId': questionId,
+      if (ratingQuestion != null) 'ratingQuestion': ratingQuestion,
+      if (required != null) 'required': required,
+      if (rowQuestion != null) 'rowQuestion': rowQuestion,
+      if (scaleQuestion != null) 'scaleQuestion': scaleQuestion,
+      if (textQuestion != null) 'textQuestion': textQuestion,
+      if (timeQuestion != null) 'timeQuestion': timeQuestion,
     };
   }
 }
@@ -2279,7 +2279,7 @@ class QuestionGroupItem {
     final grid = this.grid;
     final image = this.image;
     final questions = this.questions;
-    return {'grid': ?grid, 'image': ?image, 'questions': ?questions};
+    return {if (grid != null) 'grid': grid, if (image != null) 'image': image, if (questions != null) 'questions': questions};
   }
 }
 
@@ -2312,7 +2312,7 @@ class QuestionItem {
   core.Map<core.String, core.dynamic> toJson() {
     final image = this.image;
     final question = this.question;
-    return {'image': ?image, 'question': ?question};
+    return {if (image != null) 'image': image, if (question != null) 'question': question};
   }
 }
 
@@ -2333,7 +2333,7 @@ class QuizSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final isQuiz = this.isQuiz;
-    return {'isQuiz': ?isQuiz};
+    return {if (isQuiz != null) 'isQuiz': isQuiz};
   }
 }
 
@@ -2367,7 +2367,7 @@ class RatingQuestion {
   core.Map<core.String, core.dynamic> toJson() {
     final iconType = this.iconType;
     final ratingScaleLevel = this.ratingScaleLevel;
-    return {'iconType': ?iconType, 'ratingScaleLevel': ?ratingScaleLevel};
+    return {if (iconType != null) 'iconType': iconType, if (ratingScaleLevel != null) 'ratingScaleLevel': ratingScaleLevel};
   }
 }
 
@@ -2445,12 +2445,12 @@ class Request {
     final updateItem = this.updateItem;
     final updateSettings = this.updateSettings;
     return {
-      'createItem': ?createItem,
-      'deleteItem': ?deleteItem,
-      'moveItem': ?moveItem,
-      'updateFormInfo': ?updateFormInfo,
-      'updateItem': ?updateItem,
-      'updateSettings': ?updateSettings,
+      if (createItem != null) 'createItem': createItem,
+      if (deleteItem != null) 'deleteItem': deleteItem,
+      if (moveItem != null) 'moveItem': moveItem,
+      if (updateFormInfo != null) 'updateFormInfo': updateFormInfo,
+      if (updateItem != null) 'updateItem': updateItem,
+      if (updateSettings != null) 'updateSettings': updateSettings,
     };
   }
 }
@@ -2473,7 +2473,7 @@ class Response {
 
   core.Map<core.String, core.dynamic> toJson() {
     final createItem = this.createItem;
-    return {'createItem': ?createItem};
+    return {if (createItem != null) 'createItem': createItem};
   }
 }
 
@@ -2491,7 +2491,7 @@ class RowQuestion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final title = this.title;
-    return {'title': ?title};
+    return {if (title != null) 'title': title};
   }
 }
 
@@ -2531,10 +2531,10 @@ class ScaleQuestion {
     final low = this.low;
     final lowLabel = this.lowLabel;
     return {
-      'high': ?high,
-      'highLabel': ?highLabel,
-      'low': ?low,
-      'lowLabel': ?lowLabel,
+      if (high != null) 'high': high,
+      if (highLabel != null) 'highLabel': highLabel,
+      if (low != null) 'low': low,
+      if (lowLabel != null) 'lowLabel': lowLabel,
     };
   }
 }
@@ -2570,7 +2570,7 @@ class SetPublishSettingsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final publishSettings = this.publishSettings;
     final updateMask = this.updateMask;
-    return {'publishSettings': ?publishSettings, 'updateMask': ?updateMask};
+    return {if (publishSettings != null) 'publishSettings': publishSettings, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2601,7 +2601,7 @@ class SetPublishSettingsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final formId = this.formId;
     final publishSettings = this.publishSettings;
-    return {'formId': ?formId, 'publishSettings': ?publishSettings};
+    return {if (formId != null) 'formId': formId, if (publishSettings != null) 'publishSettings': publishSettings};
   }
 }
 
@@ -2633,7 +2633,7 @@ class TextAnswer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -2661,7 +2661,7 @@ class TextAnswers {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answers = this.answers;
-    return {'answers': ?answers};
+    return {if (answers != null) 'answers': answers};
   }
 }
 
@@ -2691,7 +2691,7 @@ class TextLink {
   core.Map<core.String, core.dynamic> toJson() {
     final displayText = this.displayText;
     final uri = this.uri;
-    return {'displayText': ?displayText, 'uri': ?uri};
+    return {if (displayText != null) 'displayText': displayText, if (uri != null) 'uri': uri};
   }
 }
 
@@ -2709,7 +2709,7 @@ class TextQuestion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final paragraph = this.paragraph;
-    return {'paragraph': ?paragraph};
+    return {if (paragraph != null) 'paragraph': paragraph};
   }
 }
 
@@ -2727,7 +2727,7 @@ class TimeQuestion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
-    return {'duration': ?duration};
+    return {if (duration != null) 'duration': duration};
   }
 }
 
@@ -2760,7 +2760,7 @@ class UpdateFormInfoRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final info = this.info;
     final updateMask = this.updateMask;
-    return {'info': ?info, 'updateMask': ?updateMask};
+    return {if (info != null) 'info': info, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2809,7 +2809,7 @@ class UpdateItemRequest {
     final item = this.item;
     final location = this.location;
     final updateMask = this.updateMask;
-    return {'item': ?item, 'location': ?location, 'updateMask': ?updateMask};
+    return {if (item != null) 'item': item, if (location != null) 'location': location, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2844,7 +2844,7 @@ class UpdateSettingsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final settings = this.settings;
     final updateMask = this.updateMask;
-    return {'settings': ?settings, 'updateMask': ?updateMask};
+    return {if (settings != null) 'settings': settings, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2873,7 +2873,7 @@ class Video {
   core.Map<core.String, core.dynamic> toJson() {
     final properties = this.properties;
     final youtubeUri = this.youtubeUri;
-    return {'properties': ?properties, 'youtubeUri': ?youtubeUri};
+    return {if (properties != null) 'properties': properties, if (youtubeUri != null) 'youtubeUri': youtubeUri};
   }
 }
 
@@ -2902,7 +2902,7 @@ class VideoItem {
   core.Map<core.String, core.dynamic> toJson() {
     final caption = this.caption;
     final video = this.video;
-    return {'caption': ?caption, 'video': ?video};
+    return {if (caption != null) 'caption': caption, if (video != null) 'video': video};
   }
 }
 
@@ -2927,7 +2927,7 @@ class VideoLink {
   core.Map<core.String, core.dynamic> toJson() {
     final displayText = this.displayText;
     final youtubeUri = this.youtubeUri;
-    return {'displayText': ?displayText, 'youtubeUri': ?youtubeUri};
+    return {if (displayText != null) 'displayText': displayText, if (youtubeUri != null) 'youtubeUri': youtubeUri};
   }
 }
 
@@ -3047,13 +3047,13 @@ class Watch {
     final state = this.state;
     final target = this.target;
     return {
-      'createTime': ?createTime,
-      'errorType': ?errorType,
-      'eventType': ?eventType,
-      'expireTime': ?expireTime,
-      'id': ?id,
-      'state': ?state,
-      'target': ?target,
+      if (createTime != null) 'createTime': createTime,
+      if (errorType != null) 'errorType': errorType,
+      if (eventType != null) 'eventType': eventType,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (id != null) 'id': id,
+      if (state != null) 'state': state,
+      if (target != null) 'target': target,
     };
   }
 }
@@ -3082,7 +3082,7 @@ class WatchTarget {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topic = this.topic;
-    return {'topic': ?topic};
+    return {if (topic != null) 'topic': topic};
   }
 }
 
@@ -3120,8 +3120,8 @@ class WriteControl {
     final requiredRevisionId = this.requiredRevisionId;
     final targetRevisionId = this.targetRevisionId;
     return {
-      'requiredRevisionId': ?requiredRevisionId,
-      'targetRevisionId': ?targetRevisionId,
+      if (requiredRevisionId != null) 'requiredRevisionId': requiredRevisionId,
+      if (targetRevisionId != null) 'targetRevisionId': targetRevisionId,
     };
   }
 }

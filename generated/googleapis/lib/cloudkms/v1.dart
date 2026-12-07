@@ -48,13 +48,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages keys and performs cryptographic operations in a central cloud
@@ -117,7 +117,7 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -156,7 +156,7 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -202,7 +202,7 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -257,8 +257,8 @@ class FoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -306,8 +306,8 @@ class FoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -353,7 +353,7 @@ class OrganizationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -400,8 +400,8 @@ class OrganizationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -451,7 +451,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -490,7 +490,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -536,7 +536,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -578,7 +578,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -623,7 +623,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -680,8 +680,8 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -729,8 +729,8 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -796,7 +796,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -832,7 +832,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -867,7 +867,7 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -930,11 +930,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -979,8 +979,8 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1042,10 +1042,8 @@ class ProjectsLocationsEkmConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1090,7 +1088,7 @@ class ProjectsLocationsEkmConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1138,7 +1136,7 @@ class ProjectsLocationsEkmConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1193,8 +1191,8 @@ class ProjectsLocationsEkmConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ekmConnectionId': ?ekmConnectionId == null ? null : [ekmConnectionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ekmConnectionId != null) 'ekmConnectionId': [ekmConnectionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/ekmConnections';
@@ -1233,7 +1231,7 @@ class ProjectsLocationsEkmConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1290,10 +1288,8 @@ class ProjectsLocationsEkmConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1351,11 +1347,11 @@ class ProjectsLocationsEkmConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/ekmConnections';
@@ -1401,8 +1397,8 @@ class ProjectsLocationsEkmConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1451,7 +1447,7 @@ class ProjectsLocationsEkmConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1500,7 +1496,7 @@ class ProjectsLocationsEkmConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1545,7 +1541,7 @@ class ProjectsLocationsEkmConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':verifyConnectivity';
@@ -1604,8 +1600,8 @@ class ProjectsLocationsKeyHandlesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'keyHandleId': ?keyHandleId == null ? null : [keyHandleId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (keyHandleId != null) 'keyHandleId': [keyHandleId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/keyHandles';
@@ -1640,7 +1636,7 @@ class ProjectsLocationsKeyHandlesResource {
   /// this method will complete with the same error.
   async.Future<KeyHandle> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1691,10 +1687,10 @@ class ProjectsLocationsKeyHandlesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/keyHandles';
@@ -1752,8 +1748,8 @@ class ProjectsLocationsKeyRingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'keyRingId': ?keyRingId == null ? null : [keyRingId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (keyRingId != null) 'keyRingId': [keyRingId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/keyRings';
@@ -1795,7 +1791,7 @@ class ProjectsLocationsKeyRingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1828,7 +1824,7 @@ class ProjectsLocationsKeyRingsResource {
   /// this method will complete with the same error.
   async.Future<KeyRing> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1883,10 +1879,8 @@ class ProjectsLocationsKeyRingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1943,11 +1937,11 @@ class ProjectsLocationsKeyRingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/keyRings';
@@ -1995,7 +1989,7 @@ class ProjectsLocationsKeyRingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -2044,7 +2038,7 @@ class ProjectsLocationsKeyRingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2119,14 +2113,10 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'cryptoKeyId': ?cryptoKeyId == null ? null : [cryptoKeyId],
-      'skipInitialVersionCreation': ?skipInitialVersionCreation == null
-          ? null
-          : ['${skipInitialVersionCreation}'],
-      'trustedWrappingEnabled': ?trustedWrappingEnabled == null
-          ? null
-          : ['${trustedWrappingEnabled}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (cryptoKeyId != null) 'cryptoKeyId': [cryptoKeyId],
+      if (skipInitialVersionCreation != null) 'skipInitialVersionCreation': ['${skipInitialVersionCreation}'],
+      if (trustedWrappingEnabled != null) 'trustedWrappingEnabled': ['${trustedWrappingEnabled}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cryptoKeys';
@@ -2170,7 +2160,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':decrypt';
@@ -2214,7 +2204,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2258,7 +2248,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':encrypt';
@@ -2295,7 +2285,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   /// this method will complete with the same error.
   async.Future<CryptoKey> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2350,10 +2340,8 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -2420,12 +2408,12 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'versionView': ?versionView == null ? null : [versionView],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (versionView != null) 'versionView': [versionView],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cryptoKeys';
@@ -2471,8 +2459,8 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2519,7 +2507,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -2568,7 +2556,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2614,7 +2602,7 @@ class ProjectsLocationsKeyRingsCryptoKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':updatePrimaryVersion';
@@ -2666,7 +2654,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':asymmetricDecrypt';
@@ -2712,7 +2700,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':asymmetricSign';
@@ -2759,7 +2747,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cryptoKeyVersions';
@@ -2805,7 +2793,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':decapsulate';
@@ -2850,7 +2838,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2897,7 +2885,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':destroy';
@@ -2946,8 +2934,8 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'wrappingKey': ?wrappingKey == null ? null : [wrappingKey],
-      'fields': ?$fields == null ? null : [$fields],
+      if (wrappingKey != null) 'wrappingKey': [wrappingKey],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2988,7 +2976,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3055,8 +3043,8 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'publicKeyFormat': ?publicKeyFormat == null ? null : [publicKeyFormat],
-      'fields': ?$fields == null ? null : [$fields],
+      if (publicKeyFormat != null) 'publicKeyFormat': [publicKeyFormat],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/publicKey';
@@ -3103,7 +3091,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3153,7 +3141,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3226,12 +3214,12 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cryptoKeyVersions';
@@ -3275,7 +3263,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':macSign';
@@ -3321,7 +3309,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':macVerify';
@@ -3373,8 +3361,8 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3421,7 +3409,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':rawDecrypt';
@@ -3468,7 +3456,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':rawEncrypt';
@@ -3514,7 +3502,7 @@ class ProjectsLocationsKeyRingsCryptoKeysCryptoKeyVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':restore';
@@ -3571,8 +3559,8 @@ class ProjectsLocationsKeyRingsImportJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'importJobId': ?importJobId == null ? null : [importJobId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (importJobId != null) 'importJobId': [importJobId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/importJobs';
@@ -3638,8 +3626,8 @@ class ProjectsLocationsKeyRingsImportJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'publicKeyFormat': ?publicKeyFormat == null ? null : [publicKeyFormat],
-      'fields': ?$fields == null ? null : [$fields],
+      if (publicKeyFormat != null) 'publicKeyFormat': [publicKeyFormat],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3694,10 +3682,8 @@ class ProjectsLocationsKeyRingsImportJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -3755,11 +3741,11 @@ class ProjectsLocationsKeyRingsImportJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/importJobs';
@@ -3807,7 +3793,7 @@ class ProjectsLocationsKeyRingsImportJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -3856,7 +3842,7 @@ class ProjectsLocationsKeyRingsImportJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3903,7 +3889,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3947,7 +3933,7 @@ class ProjectsLocationsRetiredResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3998,9 +3984,9 @@ class ProjectsLocationsRetiredResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/retiredResources';
@@ -4059,10 +4045,8 @@ class ProjectsLocationsSingleTenantHsmInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'singleTenantHsmInstanceId': ?singleTenantHsmInstanceId == null
-          ? null
-          : [singleTenantHsmInstanceId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (singleTenantHsmInstanceId != null) 'singleTenantHsmInstanceId': [singleTenantHsmInstanceId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4100,7 +4084,7 @@ class ProjectsLocationsSingleTenantHsmInstancesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4166,12 +4150,12 @@ class ProjectsLocationsSingleTenantHsmInstancesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4226,7 +4210,7 @@ class ProjectsLocationsSingleTenantHsmInstancesProposalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -4275,11 +4259,8 @@ class ProjectsLocationsSingleTenantHsmInstancesProposalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'singleTenantHsmInstanceProposalId':
-          ?singleTenantHsmInstanceProposalId == null
-          ? null
-          : [singleTenantHsmInstanceProposalId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (singleTenantHsmInstanceProposalId != null) 'singleTenantHsmInstanceProposalId': [singleTenantHsmInstanceProposalId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/proposals';
@@ -4314,7 +4295,7 @@ class ProjectsLocationsSingleTenantHsmInstancesProposalsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4358,7 +4339,7 @@ class ProjectsLocationsSingleTenantHsmInstancesProposalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':execute';
@@ -4395,7 +4376,7 @@ class ProjectsLocationsSingleTenantHsmInstancesProposalsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4463,12 +4444,12 @@ class ProjectsLocationsSingleTenantHsmInstancesProposalsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/proposals';
@@ -4507,7 +4488,7 @@ class AddQuorumMember {
 
   core.Map<core.String, core.dynamic> toJson() {
     final twoFactorPublicKeyPem = this.twoFactorPublicKeyPem;
-    return {'twoFactorPublicKeyPem': ?twoFactorPublicKeyPem};
+    return {if (twoFactorPublicKeyPem != null) 'twoFactorPublicKeyPem': twoFactorPublicKeyPem};
   }
 }
 
@@ -4548,8 +4529,8 @@ class ApproveSingleTenantHsmInstanceProposalRequest {
     final quorumReply = this.quorumReply;
     final requiredActionQuorumReply = this.requiredActionQuorumReply;
     return {
-      'quorumReply': ?quorumReply,
-      'requiredActionQuorumReply': ?requiredActionQuorumReply,
+      if (quorumReply != null) 'quorumReply': quorumReply,
+      if (requiredActionQuorumReply != null) 'requiredActionQuorumReply': requiredActionQuorumReply,
     };
   }
 }
@@ -4602,7 +4583,7 @@ class AsymmetricDecryptRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final ciphertext = this.ciphertext;
     final ciphertextCrc32c = this.ciphertextCrc32c;
-    return {'ciphertext': ?ciphertext, 'ciphertextCrc32c': ?ciphertextCrc32c};
+    return {if (ciphertext != null) 'ciphertext': ciphertext, if (ciphertextCrc32c != null) 'ciphertextCrc32c': ciphertextCrc32c};
   }
 }
 
@@ -4678,10 +4659,10 @@ class AsymmetricDecryptResponse {
     final protectionLevel = this.protectionLevel;
     final verifiedCiphertextCrc32c = this.verifiedCiphertextCrc32c;
     return {
-      'plaintext': ?plaintext,
-      'plaintextCrc32c': ?plaintextCrc32c,
-      'protectionLevel': ?protectionLevel,
-      'verifiedCiphertextCrc32c': ?verifiedCiphertextCrc32c,
+      if (plaintext != null) 'plaintext': plaintext,
+      if (plaintextCrc32c != null) 'plaintextCrc32c': plaintextCrc32c,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (verifiedCiphertextCrc32c != null) 'verifiedCiphertextCrc32c': verifiedCiphertextCrc32c,
     };
   }
 }
@@ -4771,10 +4752,10 @@ class AsymmetricSignRequest {
     final digest = this.digest;
     final digestCrc32c = this.digestCrc32c;
     return {
-      'data': ?data,
-      'dataCrc32c': ?dataCrc32c,
-      'digest': ?digest,
-      'digestCrc32c': ?digestCrc32c,
+      if (data != null) 'data': data,
+      if (dataCrc32c != null) 'dataCrc32c': dataCrc32c,
+      if (digest != null) 'digest': digest,
+      if (digestCrc32c != null) 'digestCrc32c': digestCrc32c,
     };
   }
 }
@@ -4873,12 +4854,12 @@ class AsymmetricSignResponse {
     final verifiedDataCrc32c = this.verifiedDataCrc32c;
     final verifiedDigestCrc32c = this.verifiedDigestCrc32c;
     return {
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'signature': ?signature,
-      'signatureCrc32c': ?signatureCrc32c,
-      'verifiedDataCrc32c': ?verifiedDataCrc32c,
-      'verifiedDigestCrc32c': ?verifiedDigestCrc32c,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (signature != null) 'signature': signature,
+      if (signatureCrc32c != null) 'signatureCrc32c': signatureCrc32c,
+      if (verifiedDataCrc32c != null) 'verifiedDataCrc32c': verifiedDataCrc32c,
+      if (verifiedDigestCrc32c != null) 'verifiedDigestCrc32c': verifiedDigestCrc32c,
     };
   }
 }
@@ -4927,7 +4908,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -5037,11 +5018,11 @@ class AutokeyConfig {
     final name = this.name;
     final state = this.state;
     return {
-      'etag': ?etag,
-      'keyProject': ?keyProject,
-      'keyProjectResolutionMode': ?keyProjectResolutionMode,
-      'name': ?name,
-      'state': ?state,
+      if (etag != null) 'etag': etag,
+      if (keyProject != null) 'keyProject': keyProject,
+      if (keyProjectResolutionMode != null) 'keyProjectResolutionMode': keyProjectResolutionMode,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -5145,7 +5126,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -5258,15 +5239,15 @@ class Certificate {
     final subject = this.subject;
     final subjectAlternativeDnsNames = this.subjectAlternativeDnsNames;
     return {
-      'issuer': ?issuer,
-      'notAfterTime': ?notAfterTime,
-      'notBeforeTime': ?notBeforeTime,
-      'parsed': ?parsed,
-      'rawDer': ?rawDer,
-      'serialNumber': ?serialNumber,
-      'sha256Fingerprint': ?sha256Fingerprint,
-      'subject': ?subject,
-      'subjectAlternativeDnsNames': ?subjectAlternativeDnsNames,
+      if (issuer != null) 'issuer': issuer,
+      if (notAfterTime != null) 'notAfterTime': notAfterTime,
+      if (notBeforeTime != null) 'notBeforeTime': notBeforeTime,
+      if (parsed != null) 'parsed': parsed,
+      if (rawDer != null) 'rawDer': rawDer,
+      if (serialNumber != null) 'serialNumber': serialNumber,
+      if (sha256Fingerprint != null) 'sha256Fingerprint': sha256Fingerprint,
+      if (subject != null) 'subject': subject,
+      if (subjectAlternativeDnsNames != null) 'subjectAlternativeDnsNames': subjectAlternativeDnsNames,
     };
   }
 }
@@ -5308,7 +5289,7 @@ class Challenge {
   core.Map<core.String, core.dynamic> toJson() {
     final challenge = this.challenge;
     final publicKeyPem = this.publicKeyPem;
-    return {'challenge': ?challenge, 'publicKeyPem': ?publicKeyPem};
+    return {if (challenge != null) 'challenge': challenge, if (publicKeyPem != null) 'publicKeyPem': publicKeyPem};
   }
 }
 
@@ -5346,7 +5327,7 @@ class ChallengeReply {
   core.Map<core.String, core.dynamic> toJson() {
     final publicKeyPem = this.publicKeyPem;
     final signedChallenge = this.signedChallenge;
-    return {'publicKeyPem': ?publicKeyPem, 'signedChallenge': ?signedChallenge};
+    return {if (publicKeyPem != null) 'publicKeyPem': publicKeyPem, if (signedChallenge != null) 'signedChallenge': signedChallenge};
   }
 }
 
@@ -5387,7 +5368,7 @@ class ChecksummedData {
   core.Map<core.String, core.dynamic> toJson() {
     final crc32cChecksum = this.crc32cChecksum;
     final data = this.data;
-    return {'crc32cChecksum': ?crc32cChecksum, 'data': ?data};
+    return {if (crc32cChecksum != null) 'crc32cChecksum': crc32cChecksum, if (data != null) 'data': data};
   }
 }
 
@@ -5575,18 +5556,18 @@ class CryptoKey {
     final rotationPeriod = this.rotationPeriod;
     final versionTemplate = this.versionTemplate;
     return {
-      'createTime': ?createTime,
-      'cryptoKeyBackend': ?cryptoKeyBackend,
-      'destroyScheduledDuration': ?destroyScheduledDuration,
-      'importOnly': ?importOnly,
-      'keyAccessJustificationsPolicy': ?keyAccessJustificationsPolicy,
-      'labels': ?labels,
-      'name': ?name,
-      'nextRotationTime': ?nextRotationTime,
-      'primary': ?primary,
-      'purpose': ?purpose,
-      'rotationPeriod': ?rotationPeriod,
-      'versionTemplate': ?versionTemplate,
+      if (createTime != null) 'createTime': createTime,
+      if (cryptoKeyBackend != null) 'cryptoKeyBackend': cryptoKeyBackend,
+      if (destroyScheduledDuration != null) 'destroyScheduledDuration': destroyScheduledDuration,
+      if (importOnly != null) 'importOnly': importOnly,
+      if (keyAccessJustificationsPolicy != null) 'keyAccessJustificationsPolicy': keyAccessJustificationsPolicy,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (nextRotationTime != null) 'nextRotationTime': nextRotationTime,
+      if (primary != null) 'primary': primary,
+      if (purpose != null) 'purpose': purpose,
+      if (rotationPeriod != null) 'rotationPeriod': rotationPeriod,
+      if (versionTemplate != null) 'versionTemplate': versionTemplate,
     };
   }
 }
@@ -5930,24 +5911,24 @@ class CryptoKeyVersion {
     final state = this.state;
     final trustedWrappingEnabled = this.trustedWrappingEnabled;
     return {
-      'algorithm': ?algorithm,
-      'attestation': ?attestation,
-      'createTime': ?createTime,
-      'destroyEventTime': ?destroyEventTime,
-      'destroyTime': ?destroyTime,
-      'externalDestructionFailureReason': ?externalDestructionFailureReason,
-      'externalProtectionLevelOptions': ?externalProtectionLevelOptions,
-      'generateTime': ?generateTime,
-      'generationFailureReason': ?generationFailureReason,
-      'hsmTrusted': ?hsmTrusted,
-      'importFailureReason': ?importFailureReason,
-      'importJob': ?importJob,
-      'importTime': ?importTime,
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'reimportEligible': ?reimportEligible,
-      'state': ?state,
-      'trustedWrappingEnabled': ?trustedWrappingEnabled,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (attestation != null) 'attestation': attestation,
+      if (createTime != null) 'createTime': createTime,
+      if (destroyEventTime != null) 'destroyEventTime': destroyEventTime,
+      if (destroyTime != null) 'destroyTime': destroyTime,
+      if (externalDestructionFailureReason != null) 'externalDestructionFailureReason': externalDestructionFailureReason,
+      if (externalProtectionLevelOptions != null) 'externalProtectionLevelOptions': externalProtectionLevelOptions,
+      if (generateTime != null) 'generateTime': generateTime,
+      if (generationFailureReason != null) 'generationFailureReason': generationFailureReason,
+      if (hsmTrusted != null) 'hsmTrusted': hsmTrusted,
+      if (importFailureReason != null) 'importFailureReason': importFailureReason,
+      if (importJob != null) 'importJob': importJob,
+      if (importTime != null) 'importTime': importTime,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (reimportEligible != null) 'reimportEligible': reimportEligible,
+      if (state != null) 'state': state,
+      if (trustedWrappingEnabled != null) 'trustedWrappingEnabled': trustedWrappingEnabled,
     };
   }
 }
@@ -6002,7 +5983,7 @@ class DecapsulateRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final ciphertext = this.ciphertext;
     final ciphertextCrc32c = this.ciphertextCrc32c;
-    return {'ciphertext': ?ciphertext, 'ciphertextCrc32c': ?ciphertextCrc32c};
+    return {if (ciphertext != null) 'ciphertext': ciphertext, if (ciphertextCrc32c != null) 'ciphertextCrc32c': ciphertextCrc32c};
   }
 }
 
@@ -6091,11 +6072,11 @@ class DecapsulateResponse {
     final sharedSecretCrc32c = this.sharedSecretCrc32c;
     final verifiedCiphertextCrc32c = this.verifiedCiphertextCrc32c;
     return {
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'sharedSecret': ?sharedSecret,
-      'sharedSecretCrc32c': ?sharedSecretCrc32c,
-      'verifiedCiphertextCrc32c': ?verifiedCiphertextCrc32c,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (sharedSecret != null) 'sharedSecret': sharedSecret,
+      if (sharedSecretCrc32c != null) 'sharedSecretCrc32c': sharedSecretCrc32c,
+      if (verifiedCiphertextCrc32c != null) 'verifiedCiphertextCrc32c': verifiedCiphertextCrc32c,
     };
   }
 }
@@ -6190,10 +6171,10 @@ class DecryptRequest {
     final ciphertext = this.ciphertext;
     final ciphertextCrc32c = this.ciphertextCrc32c;
     return {
-      'additionalAuthenticatedData': ?additionalAuthenticatedData,
-      'additionalAuthenticatedDataCrc32c': ?additionalAuthenticatedDataCrc32c,
-      'ciphertext': ?ciphertext,
-      'ciphertextCrc32c': ?ciphertextCrc32c,
+      if (additionalAuthenticatedData != null) 'additionalAuthenticatedData': additionalAuthenticatedData,
+      if (additionalAuthenticatedDataCrc32c != null) 'additionalAuthenticatedDataCrc32c': additionalAuthenticatedDataCrc32c,
+      if (ciphertext != null) 'ciphertext': ciphertext,
+      if (ciphertextCrc32c != null) 'ciphertextCrc32c': ciphertextCrc32c,
     };
   }
 }
@@ -6262,10 +6243,10 @@ class DecryptResponse {
     final protectionLevel = this.protectionLevel;
     final usedPrimary = this.usedPrimary;
     return {
-      'plaintext': ?plaintext,
-      'plaintextCrc32c': ?plaintextCrc32c,
-      'protectionLevel': ?protectionLevel,
-      'usedPrimary': ?usedPrimary,
+      if (plaintext != null) 'plaintext': plaintext,
+      if (plaintextCrc32c != null) 'plaintextCrc32c': plaintextCrc32c,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (usedPrimary != null) 'usedPrimary': usedPrimary,
     };
   }
 }
@@ -6347,10 +6328,10 @@ class Digest {
     final sha384 = this.sha384;
     final sha512 = this.sha512;
     return {
-      'externalMu': ?externalMu,
-      'sha256': ?sha256,
-      'sha384': ?sha384,
-      'sha512': ?sha512,
+      if (externalMu != null) 'externalMu': externalMu,
+      if (sha256 != null) 'sha256': sha256,
+      if (sha384 != null) 'sha384': sha384,
+      if (sha512 != null) 'sha512': sha512,
     };
   }
 }
@@ -6389,7 +6370,7 @@ class EkmConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final defaultEkmConnection = this.defaultEkmConnection;
     final name = this.name;
-    return {'defaultEkmConnection': ?defaultEkmConnection, 'name': ?name};
+    return {if (defaultEkmConnection != null) 'defaultEkmConnection': defaultEkmConnection, if (name != null) 'name': name};
   }
 }
 
@@ -6488,12 +6469,12 @@ class EkmConnection {
     final name = this.name;
     final serviceResolvers = this.serviceResolvers;
     return {
-      'createTime': ?createTime,
-      'cryptoSpacePath': ?cryptoSpacePath,
-      'etag': ?etag,
-      'keyManagementMode': ?keyManagementMode,
-      'name': ?name,
-      'serviceResolvers': ?serviceResolvers,
+      if (createTime != null) 'createTime': createTime,
+      if (cryptoSpacePath != null) 'cryptoSpacePath': cryptoSpacePath,
+      if (etag != null) 'etag': etag,
+      if (keyManagementMode != null) 'keyManagementMode': keyManagementMode,
+      if (name != null) 'name': name,
+      if (serviceResolvers != null) 'serviceResolvers': serviceResolvers,
     };
   }
 }
@@ -6612,10 +6593,10 @@ class EncryptRequest {
     final plaintext = this.plaintext;
     final plaintextCrc32c = this.plaintextCrc32c;
     return {
-      'additionalAuthenticatedData': ?additionalAuthenticatedData,
-      'additionalAuthenticatedDataCrc32c': ?additionalAuthenticatedDataCrc32c,
-      'plaintext': ?plaintext,
-      'plaintextCrc32c': ?plaintextCrc32c,
+      if (additionalAuthenticatedData != null) 'additionalAuthenticatedData': additionalAuthenticatedData,
+      if (additionalAuthenticatedDataCrc32c != null) 'additionalAuthenticatedDataCrc32c': additionalAuthenticatedDataCrc32c,
+      if (plaintext != null) 'plaintext': plaintext,
+      if (plaintextCrc32c != null) 'plaintextCrc32c': plaintextCrc32c,
     };
   }
 }
@@ -6718,13 +6699,12 @@ class EncryptResponse {
         this.verifiedAdditionalAuthenticatedDataCrc32c;
     final verifiedPlaintextCrc32c = this.verifiedPlaintextCrc32c;
     return {
-      'ciphertext': ?ciphertext,
-      'ciphertextCrc32c': ?ciphertextCrc32c,
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'verifiedAdditionalAuthenticatedDataCrc32c':
-          ?verifiedAdditionalAuthenticatedDataCrc32c,
-      'verifiedPlaintextCrc32c': ?verifiedPlaintextCrc32c,
+      if (ciphertext != null) 'ciphertext': ciphertext,
+      if (ciphertextCrc32c != null) 'ciphertextCrc32c': ciphertextCrc32c,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (verifiedAdditionalAuthenticatedDataCrc32c != null) 'verifiedAdditionalAuthenticatedDataCrc32c': verifiedAdditionalAuthenticatedDataCrc32c,
+      if (verifiedPlaintextCrc32c != null) 'verifiedPlaintextCrc32c': verifiedPlaintextCrc32c,
     };
   }
 }
@@ -6777,7 +6757,7 @@ class ExportTrustedKeyWrappedCryptoKeyVersionResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final wrappedKey = this.wrappedKey;
     final wrappedKeyCrc32c = this.wrappedKeyCrc32c;
-    return {'wrappedKey': ?wrappedKey, 'wrappedKeyCrc32c': ?wrappedKeyCrc32c};
+    return {if (wrappedKey != null) 'wrappedKey': wrappedKey, if (wrappedKeyCrc32c != null) 'wrappedKeyCrc32c': wrappedKeyCrc32c};
   }
 }
 
@@ -6838,7 +6818,7 @@ class GenerateRandomBytesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final lengthBytes = this.lengthBytes;
     final protectionLevel = this.protectionLevel;
-    return {'lengthBytes': ?lengthBytes, 'protectionLevel': ?protectionLevel};
+    return {if (lengthBytes != null) 'lengthBytes': lengthBytes, if (protectionLevel != null) 'protectionLevel': protectionLevel};
   }
 }
 
@@ -6880,7 +6860,7 @@ class GenerateRandomBytesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final dataCrc32c = this.dataCrc32c;
-    return {'data': ?data, 'dataCrc32c': ?dataCrc32c};
+    return {if (data != null) 'data': data, if (dataCrc32c != null) 'dataCrc32c': dataCrc32c};
   }
 }
 
@@ -7093,12 +7073,12 @@ class ImportCryptoKeyVersionRequest {
     final trustedWrappingEnabled = this.trustedWrappingEnabled;
     final wrappedKey = this.wrappedKey;
     return {
-      'algorithm': ?algorithm,
-      'cryptoKeyVersion': ?cryptoKeyVersion,
-      'importJob': ?importJob,
-      'rsaAesWrappedKey': ?rsaAesWrappedKey,
-      'trustedWrappingEnabled': ?trustedWrappingEnabled,
-      'wrappedKey': ?wrappedKey,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (cryptoKeyVersion != null) 'cryptoKeyVersion': cryptoKeyVersion,
+      if (importJob != null) 'importJob': importJob,
+      if (rsaAesWrappedKey != null) 'rsaAesWrappedKey': rsaAesWrappedKey,
+      if (trustedWrappingEnabled != null) 'trustedWrappingEnabled': trustedWrappingEnabled,
+      if (wrappedKey != null) 'wrappedKey': wrappedKey,
     };
   }
 }
@@ -7354,18 +7334,18 @@ class ImportJob {
     final publicKeyFormat = this.publicKeyFormat;
     final state = this.state;
     return {
-      'attestation': ?attestation,
-      'createTime': ?createTime,
-      'cryptoKeyBackend': ?cryptoKeyBackend,
-      'expireEventTime': ?expireEventTime,
-      'expireTime': ?expireTime,
-      'generateTime': ?generateTime,
-      'importMethod': ?importMethod,
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'publicKey': ?publicKey,
-      'publicKeyFormat': ?publicKeyFormat,
-      'state': ?state,
+      if (attestation != null) 'attestation': attestation,
+      if (createTime != null) 'createTime': createTime,
+      if (cryptoKeyBackend != null) 'cryptoKeyBackend': cryptoKeyBackend,
+      if (expireEventTime != null) 'expireEventTime': expireEventTime,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (generateTime != null) 'generateTime': generateTime,
+      if (importMethod != null) 'importMethod': importMethod,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (publicKey != null) 'publicKey': publicKey,
+      if (publicKeyFormat != null) 'publicKeyFormat': publicKeyFormat,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -7533,10 +7513,10 @@ class ImportTrustedKeyWrappedCryptoKeyVersionRequest {
     final importingKey = this.importingKey;
     final wrappedKey = this.wrappedKey;
     return {
-      'algorithm': ?algorithm,
-      'cryptoKeyVersion': ?cryptoKeyVersion,
-      'importingKey': ?importingKey,
-      'wrappedKey': ?wrappedKey,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (cryptoKeyVersion != null) 'cryptoKeyVersion': cryptoKeyVersion,
+      if (importingKey != null) 'importingKey': importingKey,
+      if (wrappedKey != null) 'wrappedKey': wrappedKey,
     };
   }
 }
@@ -7565,8 +7545,8 @@ class KeyAccessJustificationsEnrollmentConfig {
     final auditLogging = this.auditLogging;
     final policyEnforcement = this.policyEnforcement;
     return {
-      'auditLogging': ?auditLogging,
-      'policyEnforcement': ?policyEnforcement,
+      if (auditLogging != null) 'auditLogging': auditLogging,
+      if (policyEnforcement != null) 'policyEnforcement': policyEnforcement,
     };
   }
 }
@@ -7633,10 +7613,9 @@ class KeyAccessJustificationsPolicyConfig {
     final defaultPolicyAvailable = this.defaultPolicyAvailable;
     final name = this.name;
     return {
-      'defaultKeyAccessJustificationPolicy':
-          ?defaultKeyAccessJustificationPolicy,
-      'defaultPolicyAvailable': ?defaultPolicyAvailable,
-      'name': ?name,
+      if (defaultKeyAccessJustificationPolicy != null) 'defaultKeyAccessJustificationPolicy': defaultKeyAccessJustificationPolicy,
+      if (defaultPolicyAvailable != null) 'defaultPolicyAvailable': defaultPolicyAvailable,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -7684,9 +7663,9 @@ class KeyHandle {
     final name = this.name;
     final resourceTypeSelector = this.resourceTypeSelector;
     return {
-      'kmsKey': ?kmsKey,
-      'name': ?name,
-      'resourceTypeSelector': ?resourceTypeSelector,
+      if (kmsKey != null) 'kmsKey': kmsKey,
+      if (name != null) 'name': name,
+      if (resourceTypeSelector != null) 'resourceTypeSelector': resourceTypeSelector,
     };
   }
 }
@@ -7747,7 +7726,7 @@ class KeyOperationAttestation {
     final certChains = this.certChains;
     final content = this.content;
     final format = this.format;
-    return {'certChains': ?certChains, 'content': ?content, 'format': ?format};
+    return {if (certChains != null) 'certChains': certChains, if (content != null) 'content': content, if (format != null) 'format': format};
   }
 }
 
@@ -7775,7 +7754,7 @@ class KeyRing {
   core.Map<core.String, core.dynamic> toJson() {
     final createTime = this.createTime;
     final name = this.name;
-    return {'createTime': ?createTime, 'name': ?name};
+    return {if (createTime != null) 'createTime': createTime, if (name != null) 'name': name};
   }
 }
 
@@ -7820,9 +7799,9 @@ class ListCryptoKeyVersionsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'cryptoKeyVersions': ?cryptoKeyVersions,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (cryptoKeyVersions != null) 'cryptoKeyVersions': cryptoKeyVersions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7863,9 +7842,9 @@ class ListCryptoKeysResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'cryptoKeys': ?cryptoKeys,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (cryptoKeys != null) 'cryptoKeys': cryptoKeys,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7911,9 +7890,9 @@ class ListEkmConnectionsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'ekmConnections': ?ekmConnections,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (ekmConnections != null) 'ekmConnections': ekmConnections,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7954,9 +7933,9 @@ class ListImportJobsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'importJobs': ?importJobs,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (importJobs != null) 'importJobs': importJobs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -7989,7 +7968,7 @@ class ListKeyHandlesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final keyHandles = this.keyHandles;
     final nextPageToken = this.nextPageToken;
-    return {'keyHandles': ?keyHandles, 'nextPageToken': ?nextPageToken};
+    return {if (keyHandles != null) 'keyHandles': keyHandles, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8029,9 +8008,9 @@ class ListKeyRingsResponse {
     final nextPageToken = this.nextPageToken;
     final totalSize = this.totalSize;
     return {
-      'keyRings': ?keyRings,
-      'nextPageToken': ?nextPageToken,
-      'totalSize': ?totalSize,
+      if (keyRings != null) 'keyRings': keyRings,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -8061,7 +8040,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8103,9 +8082,9 @@ class ListRetiredResourcesResponse {
     final retiredResources = this.retiredResources;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'retiredResources': ?retiredResources,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (retiredResources != null) 'retiredResources': retiredResources,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -8154,9 +8133,9 @@ class ListSingleTenantHsmInstanceProposalsResponse {
         this.singleTenantHsmInstanceProposals;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'singleTenantHsmInstanceProposals': ?singleTenantHsmInstanceProposals,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (singleTenantHsmInstanceProposals != null) 'singleTenantHsmInstanceProposals': singleTenantHsmInstanceProposals,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -8203,9 +8182,9 @@ class ListSingleTenantHsmInstancesResponse {
     final singleTenantHsmInstances = this.singleTenantHsmInstances;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'singleTenantHsmInstances': ?singleTenantHsmInstances,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (singleTenantHsmInstances != null) 'singleTenantHsmInstances': singleTenantHsmInstances,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -8258,7 +8237,7 @@ class MacSignRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final dataCrc32c = this.dataCrc32c;
-    return {'data': ?data, 'dataCrc32c': ?dataCrc32c};
+    return {if (data != null) 'data': data, if (dataCrc32c != null) 'dataCrc32c': dataCrc32c};
   }
 }
 
@@ -8341,11 +8320,11 @@ class MacSignResponse {
     final protectionLevel = this.protectionLevel;
     final verifiedDataCrc32c = this.verifiedDataCrc32c;
     return {
-      'mac': ?mac,
-      'macCrc32c': ?macCrc32c,
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'verifiedDataCrc32c': ?verifiedDataCrc32c,
+      if (mac != null) 'mac': mac,
+      if (macCrc32c != null) 'macCrc32c': macCrc32c,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (verifiedDataCrc32c != null) 'verifiedDataCrc32c': verifiedDataCrc32c,
     };
   }
 }
@@ -8428,10 +8407,10 @@ class MacVerifyRequest {
     final mac = this.mac;
     final macCrc32c = this.macCrc32c;
     return {
-      'data': ?data,
-      'dataCrc32c': ?dataCrc32c,
-      'mac': ?mac,
-      'macCrc32c': ?macCrc32c,
+      if (data != null) 'data': data,
+      if (dataCrc32c != null) 'dataCrc32c': dataCrc32c,
+      if (mac != null) 'mac': mac,
+      if (macCrc32c != null) 'macCrc32c': macCrc32c,
     };
   }
 }
@@ -8518,12 +8497,12 @@ class MacVerifyResponse {
     final verifiedMacCrc32c = this.verifiedMacCrc32c;
     final verifiedSuccessIntegrity = this.verifiedSuccessIntegrity;
     return {
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'success': ?success,
-      'verifiedDataCrc32c': ?verifiedDataCrc32c,
-      'verifiedMacCrc32c': ?verifiedMacCrc32c,
-      'verifiedSuccessIntegrity': ?verifiedSuccessIntegrity,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (success != null) 'success': success,
+      if (verifiedDataCrc32c != null) 'verifiedDataCrc32c': verifiedDataCrc32c,
+      if (verifiedMacCrc32c != null) 'verifiedMacCrc32c': verifiedMacCrc32c,
+      if (verifiedSuccessIntegrity != null) 'verifiedSuccessIntegrity': verifiedSuccessIntegrity,
     };
   }
 }
@@ -8597,11 +8576,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -8722,10 +8701,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -8932,13 +8911,13 @@ class PublicKey {
     final publicKey = this.publicKey;
     final publicKeyFormat = this.publicKeyFormat;
     return {
-      'algorithm': ?algorithm,
-      'name': ?name,
-      'pem': ?pem,
-      'pemCrc32c': ?pemCrc32c,
-      'protectionLevel': ?protectionLevel,
-      'publicKey': ?publicKey,
-      'publicKeyFormat': ?publicKeyFormat,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (name != null) 'name': name,
+      if (pem != null) 'pem': pem,
+      if (pemCrc32c != null) 'pemCrc32c': pemCrc32c,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (publicKey != null) 'publicKey': publicKey,
+      if (publicKeyFormat != null) 'publicKeyFormat': publicKeyFormat,
     };
   }
 }
@@ -8986,9 +8965,9 @@ class QuorumAuth {
     final totalApproverCount = this.totalApproverCount;
     final twoFactorPublicKeyPems = this.twoFactorPublicKeyPems;
     return {
-      'requiredApproverCount': ?requiredApproverCount,
-      'totalApproverCount': ?totalApproverCount,
-      'twoFactorPublicKeyPems': ?twoFactorPublicKeyPems,
+      if (requiredApproverCount != null) 'requiredApproverCount': requiredApproverCount,
+      if (totalApproverCount != null) 'totalApproverCount': totalApproverCount,
+      if (twoFactorPublicKeyPems != null) 'twoFactorPublicKeyPems': twoFactorPublicKeyPems,
     };
   }
 }
@@ -9044,9 +9023,9 @@ class QuorumParameters {
     final challenges = this.challenges;
     final requiredApproverCount = this.requiredApproverCount;
     return {
-      'approvedTwoFactorPublicKeyPems': ?approvedTwoFactorPublicKeyPems,
-      'challenges': ?challenges,
-      'requiredApproverCount': ?requiredApproverCount,
+      if (approvedTwoFactorPublicKeyPems != null) 'approvedTwoFactorPublicKeyPems': approvedTwoFactorPublicKeyPems,
+      if (challenges != null) 'challenges': challenges,
+      if (requiredApproverCount != null) 'requiredApproverCount': requiredApproverCount,
     };
   }
 }
@@ -9076,7 +9055,7 @@ class QuorumReply {
 
   core.Map<core.String, core.dynamic> toJson() {
     final challengeReplies = this.challengeReplies;
-    return {'challengeReplies': ?challengeReplies};
+    return {if (challengeReplies != null) 'challengeReplies': challengeReplies};
   }
 }
 
@@ -9219,13 +9198,13 @@ class RawDecryptRequest {
     final initializationVectorCrc32c = this.initializationVectorCrc32c;
     final tagLength = this.tagLength;
     return {
-      'additionalAuthenticatedData': ?additionalAuthenticatedData,
-      'additionalAuthenticatedDataCrc32c': ?additionalAuthenticatedDataCrc32c,
-      'ciphertext': ?ciphertext,
-      'ciphertextCrc32c': ?ciphertextCrc32c,
-      'initializationVector': ?initializationVector,
-      'initializationVectorCrc32c': ?initializationVectorCrc32c,
-      'tagLength': ?tagLength,
+      if (additionalAuthenticatedData != null) 'additionalAuthenticatedData': additionalAuthenticatedData,
+      if (additionalAuthenticatedDataCrc32c != null) 'additionalAuthenticatedDataCrc32c': additionalAuthenticatedDataCrc32c,
+      if (ciphertext != null) 'ciphertext': ciphertext,
+      if (ciphertextCrc32c != null) 'ciphertextCrc32c': ciphertextCrc32c,
+      if (initializationVector != null) 'initializationVector': initializationVector,
+      if (initializationVectorCrc32c != null) 'initializationVectorCrc32c': initializationVectorCrc32c,
+      if (tagLength != null) 'tagLength': tagLength,
     };
   }
 }
@@ -9337,13 +9316,12 @@ class RawDecryptResponse {
     final verifiedInitializationVectorCrc32c =
         this.verifiedInitializationVectorCrc32c;
     return {
-      'plaintext': ?plaintext,
-      'plaintextCrc32c': ?plaintextCrc32c,
-      'protectionLevel': ?protectionLevel,
-      'verifiedAdditionalAuthenticatedDataCrc32c':
-          ?verifiedAdditionalAuthenticatedDataCrc32c,
-      'verifiedCiphertextCrc32c': ?verifiedCiphertextCrc32c,
-      'verifiedInitializationVectorCrc32c': ?verifiedInitializationVectorCrc32c,
+      if (plaintext != null) 'plaintext': plaintext,
+      if (plaintextCrc32c != null) 'plaintextCrc32c': plaintextCrc32c,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (verifiedAdditionalAuthenticatedDataCrc32c != null) 'verifiedAdditionalAuthenticatedDataCrc32c': verifiedAdditionalAuthenticatedDataCrc32c,
+      if (verifiedCiphertextCrc32c != null) 'verifiedCiphertextCrc32c': verifiedCiphertextCrc32c,
+      if (verifiedInitializationVectorCrc32c != null) 'verifiedInitializationVectorCrc32c': verifiedInitializationVectorCrc32c,
     };
   }
 }
@@ -9491,12 +9469,12 @@ class RawEncryptRequest {
     final plaintext = this.plaintext;
     final plaintextCrc32c = this.plaintextCrc32c;
     return {
-      'additionalAuthenticatedData': ?additionalAuthenticatedData,
-      'additionalAuthenticatedDataCrc32c': ?additionalAuthenticatedDataCrc32c,
-      'initializationVector': ?initializationVector,
-      'initializationVectorCrc32c': ?initializationVectorCrc32c,
-      'plaintext': ?plaintext,
-      'plaintextCrc32c': ?plaintextCrc32c,
+      if (additionalAuthenticatedData != null) 'additionalAuthenticatedData': additionalAuthenticatedData,
+      if (additionalAuthenticatedDataCrc32c != null) 'additionalAuthenticatedDataCrc32c': additionalAuthenticatedDataCrc32c,
+      if (initializationVector != null) 'initializationVector': initializationVector,
+      if (initializationVectorCrc32c != null) 'initializationVectorCrc32c': initializationVectorCrc32c,
+      if (plaintext != null) 'plaintext': plaintext,
+      if (plaintextCrc32c != null) 'plaintextCrc32c': plaintextCrc32c,
     };
   }
 }
@@ -9661,17 +9639,16 @@ class RawEncryptResponse {
         this.verifiedInitializationVectorCrc32c;
     final verifiedPlaintextCrc32c = this.verifiedPlaintextCrc32c;
     return {
-      'ciphertext': ?ciphertext,
-      'ciphertextCrc32c': ?ciphertextCrc32c,
-      'initializationVector': ?initializationVector,
-      'initializationVectorCrc32c': ?initializationVectorCrc32c,
-      'name': ?name,
-      'protectionLevel': ?protectionLevel,
-      'tagLength': ?tagLength,
-      'verifiedAdditionalAuthenticatedDataCrc32c':
-          ?verifiedAdditionalAuthenticatedDataCrc32c,
-      'verifiedInitializationVectorCrc32c': ?verifiedInitializationVectorCrc32c,
-      'verifiedPlaintextCrc32c': ?verifiedPlaintextCrc32c,
+      if (ciphertext != null) 'ciphertext': ciphertext,
+      if (ciphertextCrc32c != null) 'ciphertextCrc32c': ciphertextCrc32c,
+      if (initializationVector != null) 'initializationVector': initializationVector,
+      if (initializationVectorCrc32c != null) 'initializationVectorCrc32c': initializationVectorCrc32c,
+      if (name != null) 'name': name,
+      if (protectionLevel != null) 'protectionLevel': protectionLevel,
+      if (tagLength != null) 'tagLength': tagLength,
+      if (verifiedAdditionalAuthenticatedDataCrc32c != null) 'verifiedAdditionalAuthenticatedDataCrc32c': verifiedAdditionalAuthenticatedDataCrc32c,
+      if (verifiedInitializationVectorCrc32c != null) 'verifiedInitializationVectorCrc32c': verifiedInitializationVectorCrc32c,
+      if (verifiedPlaintextCrc32c != null) 'verifiedPlaintextCrc32c': verifiedPlaintextCrc32c,
     };
   }
 }
@@ -9722,8 +9699,8 @@ class RegisterTwoFactorAuthKeys {
     final requiredApproverCount = this.requiredApproverCount;
     final twoFactorPublicKeyPems = this.twoFactorPublicKeyPems;
     return {
-      'requiredApproverCount': ?requiredApproverCount,
-      'twoFactorPublicKeyPems': ?twoFactorPublicKeyPems,
+      if (requiredApproverCount != null) 'requiredApproverCount': requiredApproverCount,
+      if (twoFactorPublicKeyPems != null) 'twoFactorPublicKeyPems': twoFactorPublicKeyPems,
     };
   }
 }
@@ -9750,7 +9727,7 @@ class RemoveQuorumMember {
 
   core.Map<core.String, core.dynamic> toJson() {
     final twoFactorPublicKeyPem = this.twoFactorPublicKeyPem;
-    return {'twoFactorPublicKeyPem': ?twoFactorPublicKeyPem};
+    return {if (twoFactorPublicKeyPem != null) 'twoFactorPublicKeyPem': twoFactorPublicKeyPem};
   }
 }
 
@@ -9821,10 +9798,10 @@ class RequiredActionQuorumParameters {
     final requiredApproverCount = this.requiredApproverCount;
     final requiredChallenges = this.requiredChallenges;
     return {
-      'approvedTwoFactorPublicKeyPems': ?approvedTwoFactorPublicKeyPems,
-      'quorumChallenges': ?quorumChallenges,
-      'requiredApproverCount': ?requiredApproverCount,
-      'requiredChallenges': ?requiredChallenges,
+      if (approvedTwoFactorPublicKeyPems != null) 'approvedTwoFactorPublicKeyPems': approvedTwoFactorPublicKeyPems,
+      if (quorumChallenges != null) 'quorumChallenges': quorumChallenges,
+      if (requiredApproverCount != null) 'requiredApproverCount': requiredApproverCount,
+      if (requiredChallenges != null) 'requiredChallenges': requiredChallenges,
     };
   }
 }
@@ -9875,8 +9852,8 @@ class RequiredActionQuorumReply {
     final quorumChallengeReplies = this.quorumChallengeReplies;
     final requiredChallengeReplies = this.requiredChallengeReplies;
     return {
-      'quorumChallengeReplies': ?quorumChallengeReplies,
-      'requiredChallengeReplies': ?requiredChallengeReplies,
+      if (quorumChallengeReplies != null) 'quorumChallengeReplies': quorumChallengeReplies,
+      if (requiredChallengeReplies != null) 'requiredChallengeReplies': requiredChallengeReplies,
     };
   }
 }
@@ -9935,10 +9912,10 @@ class RetiredResource {
     final originalResource = this.originalResource;
     final resourceType = this.resourceType;
     return {
-      'deleteTime': ?deleteTime,
-      'name': ?name,
-      'originalResource': ?originalResource,
-      'resourceType': ?resourceType,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (name != null) 'name': name,
+      if (originalResource != null) 'originalResource': originalResource,
+      if (resourceType != null) 'resourceType': resourceType,
     };
   }
 }
@@ -10004,10 +9981,10 @@ class ServiceResolver {
     final serverCertificates = this.serverCertificates;
     final serviceDirectoryService = this.serviceDirectoryService;
     return {
-      'endpointFilter': ?endpointFilter,
-      'hostname': ?hostname,
-      'serverCertificates': ?serverCertificates,
-      'serviceDirectoryService': ?serviceDirectoryService,
+      if (endpointFilter != null) 'endpointFilter': endpointFilter,
+      if (hostname != null) 'hostname': hostname,
+      if (serverCertificates != null) 'serverCertificates': serverCertificates,
+      if (serviceDirectoryService != null) 'serviceDirectoryService': serviceDirectoryService,
     };
   }
 }
@@ -10042,7 +10019,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -10098,9 +10075,9 @@ class ShowEffectiveAutokeyConfigResponse {
     final keyProjectResolutionMode = this.keyProjectResolutionMode;
     final source = this.source;
     return {
-      'keyProject': ?keyProject,
-      'keyProjectResolutionMode': ?keyProjectResolutionMode,
-      'source': ?source,
+      if (keyProject != null) 'keyProject': keyProject,
+      if (keyProjectResolutionMode != null) 'keyProjectResolutionMode': keyProjectResolutionMode,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -10151,9 +10128,9 @@ class ShowEffectiveKeyAccessJustificationsEnrollmentConfigResponse {
     final hardwareConfig = this.hardwareConfig;
     final softwareConfig = this.softwareConfig;
     return {
-      'externalConfig': ?externalConfig,
-      'hardwareConfig': ?hardwareConfig,
-      'softwareConfig': ?softwareConfig,
+      if (externalConfig != null) 'externalConfig': externalConfig,
+      if (hardwareConfig != null) 'hardwareConfig': hardwareConfig,
+      if (softwareConfig != null) 'softwareConfig': softwareConfig,
     };
   }
 }
@@ -10181,7 +10158,7 @@ class ShowEffectiveKeyAccessJustificationsPolicyConfigResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final effectiveKajPolicy = this.effectiveKajPolicy;
-    return {'effectiveKajPolicy': ?effectiveKajPolicy};
+    return {if (effectiveKajPolicy != null) 'effectiveKajPolicy': effectiveKajPolicy};
   }
 }
 
@@ -10301,14 +10278,14 @@ class SingleTenantHsmInstance {
     final unrefreshedDurationUntilDisable =
         this.unrefreshedDurationUntilDisable;
     return {
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'disableTime': ?disableTime,
-      'keyPortabilityEnabled': ?keyPortabilityEnabled,
-      'name': ?name,
-      'quorumAuth': ?quorumAuth,
-      'state': ?state,
-      'unrefreshedDurationUntilDisable': ?unrefreshedDurationUntilDisable,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (disableTime != null) 'disableTime': disableTime,
+      if (keyPortabilityEnabled != null) 'keyPortabilityEnabled': keyPortabilityEnabled,
+      if (name != null) 'name': name,
+      if (quorumAuth != null) 'quorumAuth': quorumAuth,
+      if (state != null) 'state': state,
+      if (unrefreshedDurationUntilDisable != null) 'unrefreshedDurationUntilDisable': unrefreshedDurationUntilDisable,
     };
   }
 }
@@ -10556,24 +10533,24 @@ class SingleTenantHsmInstanceProposal {
     final ttl = this.ttl;
     final upgradeKeyTrust = this.upgradeKeyTrust;
     return {
-      'addQuorumMember': ?addQuorumMember,
-      'createTime': ?createTime,
-      'deleteSingleTenantHsmInstance': ?deleteSingleTenantHsmInstance,
-      'deleteTime': ?deleteTime,
-      'disableSingleTenantHsmInstance': ?disableSingleTenantHsmInstance,
-      'enableSingleTenantHsmInstance': ?enableSingleTenantHsmInstance,
-      'expireTime': ?expireTime,
-      'failureReason': ?failureReason,
-      'name': ?name,
-      'purgeTime': ?purgeTime,
-      'quorumParameters': ?quorumParameters,
-      'refreshSingleTenantHsmInstance': ?refreshSingleTenantHsmInstance,
-      'registerTwoFactorAuthKeys': ?registerTwoFactorAuthKeys,
-      'removeQuorumMember': ?removeQuorumMember,
-      'requiredActionQuorumParameters': ?requiredActionQuorumParameters,
-      'state': ?state,
-      'ttl': ?ttl,
-      'upgradeKeyTrust': ?upgradeKeyTrust,
+      if (addQuorumMember != null) 'addQuorumMember': addQuorumMember,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteSingleTenantHsmInstance != null) 'deleteSingleTenantHsmInstance': deleteSingleTenantHsmInstance,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (disableSingleTenantHsmInstance != null) 'disableSingleTenantHsmInstance': disableSingleTenantHsmInstance,
+      if (enableSingleTenantHsmInstance != null) 'enableSingleTenantHsmInstance': enableSingleTenantHsmInstance,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (name != null) 'name': name,
+      if (purgeTime != null) 'purgeTime': purgeTime,
+      if (quorumParameters != null) 'quorumParameters': quorumParameters,
+      if (refreshSingleTenantHsmInstance != null) 'refreshSingleTenantHsmInstance': refreshSingleTenantHsmInstance,
+      if (registerTwoFactorAuthKeys != null) 'registerTwoFactorAuthKeys': registerTwoFactorAuthKeys,
+      if (removeQuorumMember != null) 'removeQuorumMember': removeQuorumMember,
+      if (requiredActionQuorumParameters != null) 'requiredActionQuorumParameters': requiredActionQuorumParameters,
+      if (state != null) 'state': state,
+      if (ttl != null) 'ttl': ttl,
+      if (upgradeKeyTrust != null) 'upgradeKeyTrust': upgradeKeyTrust,
     };
   }
 }
@@ -10591,7 +10568,7 @@ class Source {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -10624,7 +10601,7 @@ class UpdateCryptoKeyPrimaryVersionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cryptoKeyVersionId = this.cryptoKeyVersionId;
-    return {'cryptoKeyVersionId': ?cryptoKeyVersionId};
+    return {if (cryptoKeyVersionId != null) 'cryptoKeyVersionId': cryptoKeyVersionId};
   }
 }
 
@@ -10654,7 +10631,7 @@ class UpgradeKeyTrust {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final twoFactorPublicKeyPem = this.twoFactorPublicKeyPem;
-    return {'name': ?name, 'twoFactorPublicKeyPem': ?twoFactorPublicKeyPem};
+    return {if (name != null) 'name': name, if (twoFactorPublicKeyPem != null) 'twoFactorPublicKeyPem': twoFactorPublicKeyPem};
   }
 }
 
@@ -10706,6 +10683,6 @@ class WrappingPublicKey {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final pem = this.pem;
-    return {'data': ?data, 'pem': ?pem};
+    return {if (data != null) 'data': data, if (pem != null) 'pem': pem};
   }
 }

@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// An API for controlling access to data by Google personnel.
@@ -108,7 +108,7 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -145,7 +145,7 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -183,7 +183,7 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -239,8 +239,8 @@ class FoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -292,7 +292,7 @@ class FoldersApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -340,7 +340,7 @@ class FoldersApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':dismiss';
@@ -381,7 +381,7 @@ class FoldersApprovalRequestsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -427,7 +427,7 @@ class FoldersApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':invalidate';
@@ -486,10 +486,10 @@ class FoldersApprovalRequestsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/approvalRequests';
@@ -540,7 +540,7 @@ class OrganizationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -577,7 +577,7 @@ class OrganizationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -615,7 +615,7 @@ class OrganizationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -671,8 +671,8 @@ class OrganizationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -725,7 +725,7 @@ class OrganizationsApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -774,7 +774,7 @@ class OrganizationsApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':dismiss';
@@ -816,7 +816,7 @@ class OrganizationsApprovalRequestsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -863,7 +863,7 @@ class OrganizationsApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':invalidate';
@@ -922,10 +922,10 @@ class OrganizationsApprovalRequestsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/approvalRequests';
@@ -976,7 +976,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1013,7 +1013,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1051,7 +1051,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1107,8 +1107,8 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1160,7 +1160,7 @@ class ProjectsApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -1208,7 +1208,7 @@ class ProjectsApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':dismiss';
@@ -1249,7 +1249,7 @@ class ProjectsApprovalRequestsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1295,7 +1295,7 @@ class ProjectsApprovalRequestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':invalidate';
@@ -1354,10 +1354,10 @@ class ProjectsApprovalRequestsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/approvalRequests';
@@ -1396,7 +1396,7 @@ class AccessApprovalServiceAccount {
   core.Map<core.String, core.dynamic> toJson() {
     final accountEmail = this.accountEmail;
     final name = this.name;
-    return {'accountEmail': ?accountEmail, 'name': ?name};
+    return {if (accountEmail != null) 'accountEmail': accountEmail, if (name != null) 'name': name};
   }
 }
 
@@ -1625,22 +1625,21 @@ class AccessApprovalSettings {
     final requireCustomerVisibleJustification =
         this.requireCustomerVisibleJustification;
     return {
-      'activeKeyVersion': ?activeKeyVersion,
-      'ancestorHasActiveKeyVersion': ?ancestorHasActiveKeyVersion,
-      'ancestorsEnrolledServices': ?ancestorsEnrolledServices,
-      'approvalPolicy': ?approvalPolicy,
-      'effectiveApprovalPolicy': ?effectiveApprovalPolicy,
-      'enrolledAncestor': ?enrolledAncestor,
-      'enrolledServices': ?enrolledServices,
-      'invalidKeyVersion': ?invalidKeyVersion,
-      'name': ?name,
-      'notificationEmails': ?notificationEmails,
-      'notificationPubsubTopic': ?notificationPubsubTopic,
-      'preferNoBroadApprovalRequests': ?preferNoBroadApprovalRequests,
-      'preferredRequestExpirationDays': ?preferredRequestExpirationDays,
-      'requestScopeMaxWidthPreference': ?requestScopeMaxWidthPreference,
-      'requireCustomerVisibleJustification':
-          ?requireCustomerVisibleJustification,
+      if (activeKeyVersion != null) 'activeKeyVersion': activeKeyVersion,
+      if (ancestorHasActiveKeyVersion != null) 'ancestorHasActiveKeyVersion': ancestorHasActiveKeyVersion,
+      if (ancestorsEnrolledServices != null) 'ancestorsEnrolledServices': ancestorsEnrolledServices,
+      if (approvalPolicy != null) 'approvalPolicy': approvalPolicy,
+      if (effectiveApprovalPolicy != null) 'effectiveApprovalPolicy': effectiveApprovalPolicy,
+      if (enrolledAncestor != null) 'enrolledAncestor': enrolledAncestor,
+      if (enrolledServices != null) 'enrolledServices': enrolledServices,
+      if (invalidKeyVersion != null) 'invalidKeyVersion': invalidKeyVersion,
+      if (name != null) 'name': name,
+      if (notificationEmails != null) 'notificationEmails': notificationEmails,
+      if (notificationPubsubTopic != null) 'notificationPubsubTopic': notificationPubsubTopic,
+      if (preferNoBroadApprovalRequests != null) 'preferNoBroadApprovalRequests': preferNoBroadApprovalRequests,
+      if (preferredRequestExpirationDays != null) 'preferredRequestExpirationDays': preferredRequestExpirationDays,
+      if (requestScopeMaxWidthPreference != null) 'requestScopeMaxWidthPreference': requestScopeMaxWidthPreference,
+      if (requireCustomerVisibleJustification != null) 'requireCustomerVisibleJustification': requireCustomerVisibleJustification,
     };
   }
 }
@@ -1683,8 +1682,8 @@ class AccessLocations {
     final principalPhysicalLocationCountry =
         this.principalPhysicalLocationCountry;
     return {
-      'principalOfficeCountry': ?principalOfficeCountry,
-      'principalPhysicalLocationCountry': ?principalPhysicalLocationCountry,
+      if (principalOfficeCountry != null) 'principalOfficeCountry': principalOfficeCountry,
+      if (principalPhysicalLocationCountry != null) 'principalPhysicalLocationCountry': principalPhysicalLocationCountry,
     };
   }
 }
@@ -1733,7 +1732,7 @@ class AccessReason {
   core.Map<core.String, core.dynamic> toJson() {
     final detail = this.detail;
     final type = this.type;
-    return {'detail': ?detail, 'type': ?type};
+    return {if (detail != null) 'detail': detail, if (type != null) 'type': type};
   }
 }
 
@@ -1854,17 +1853,17 @@ class ApprovalRequest {
     final requestedResourceName = this.requestedResourceName;
     final requestedResourceProperties = this.requestedResourceProperties;
     return {
-      'approve': ?approve,
-      'dismiss': ?dismiss,
-      'name': ?name,
-      'requestTime': ?requestTime,
-      'requestedAugmentedInfo': ?requestedAugmentedInfo,
-      'requestedDuration': ?requestedDuration,
-      'requestedExpiration': ?requestedExpiration,
-      'requestedLocations': ?requestedLocations,
-      'requestedReason': ?requestedReason,
-      'requestedResourceName': ?requestedResourceName,
-      'requestedResourceProperties': ?requestedResourceProperties,
+      if (approve != null) 'approve': approve,
+      if (dismiss != null) 'dismiss': dismiss,
+      if (name != null) 'name': name,
+      if (requestTime != null) 'requestTime': requestTime,
+      if (requestedAugmentedInfo != null) 'requestedAugmentedInfo': requestedAugmentedInfo,
+      if (requestedDuration != null) 'requestedDuration': requestedDuration,
+      if (requestedExpiration != null) 'requestedExpiration': requestedExpiration,
+      if (requestedLocations != null) 'requestedLocations': requestedLocations,
+      if (requestedReason != null) 'requestedReason': requestedReason,
+      if (requestedResourceName != null) 'requestedResourceName': requestedResourceName,
+      if (requestedResourceProperties != null) 'requestedResourceProperties': requestedResourceProperties,
     };
   }
 }
@@ -1881,7 +1880,7 @@ class ApproveApprovalRequestMessage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final expireTime = this.expireTime;
-    return {'expireTime': ?expireTime};
+    return {if (expireTime != null) 'expireTime': expireTime};
   }
 }
 
@@ -1936,12 +1935,12 @@ class ApproveDecision {
     final policyApproved = this.policyApproved;
     final signatureInfo = this.signatureInfo;
     return {
-      'approveTime': ?approveTime,
-      'autoApproved': ?autoApproved,
-      'expireTime': ?expireTime,
-      'invalidateTime': ?invalidateTime,
-      'policyApproved': ?policyApproved,
-      'signatureInfo': ?signatureInfo,
+      if (approveTime != null) 'approveTime': approveTime,
+      if (autoApproved != null) 'autoApproved': autoApproved,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (invalidateTime != null) 'invalidateTime': invalidateTime,
+      if (policyApproved != null) 'policyApproved': policyApproved,
+      if (signatureInfo != null) 'signatureInfo': signatureInfo,
     };
   }
 }
@@ -1961,7 +1960,7 @@ class AugmentedInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final command = this.command;
-    return {'command': ?command};
+    return {if (command != null) 'command': command};
   }
 }
 
@@ -1999,7 +1998,7 @@ class CustomerApprovalApprovalPolicy {
     final justificationBasedApprovalPolicy =
         this.justificationBasedApprovalPolicy;
     return {
-      'justificationBasedApprovalPolicy': ?justificationBasedApprovalPolicy,
+      if (justificationBasedApprovalPolicy != null) 'justificationBasedApprovalPolicy': justificationBasedApprovalPolicy,
     };
   }
 }
@@ -2028,7 +2027,7 @@ class DismissDecision {
   core.Map<core.String, core.dynamic> toJson() {
     final dismissTime = this.dismissTime;
     final implicit = this.implicit;
-    return {'dismissTime': ?dismissTime, 'implicit': ?implicit};
+    return {if (dismissTime != null) 'dismissTime': dismissTime, if (implicit != null) 'implicit': implicit};
   }
 }
 
@@ -2113,7 +2112,7 @@ class EnrolledService {
   core.Map<core.String, core.dynamic> toJson() {
     final cloudProduct = this.cloudProduct;
     final enrollmentLevel = this.enrollmentLevel;
-    return {'cloudProduct': ?cloudProduct, 'enrollmentLevel': ?enrollmentLevel};
+    return {if (cloudProduct != null) 'cloudProduct': cloudProduct, if (enrollmentLevel != null) 'enrollmentLevel': enrollmentLevel};
   }
 }
 
@@ -2146,8 +2145,8 @@ class ListApprovalRequestsResponse {
     final approvalRequests = this.approvalRequests;
     final nextPageToken = this.nextPageToken;
     return {
-      'approvalRequests': ?approvalRequests,
-      'nextPageToken': ?nextPageToken,
+      if (approvalRequests != null) 'approvalRequests': approvalRequests,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -2165,7 +2164,7 @@ class ResourceProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final excludesDescendants = this.excludesDescendants;
-    return {'excludesDescendants': ?excludesDescendants};
+    return {if (excludesDescendants != null) 'excludesDescendants': excludesDescendants};
   }
 }
 
@@ -2331,11 +2330,11 @@ class SignatureInfo {
     final serializedApprovalRequest = this.serializedApprovalRequest;
     final signature = this.signature;
     return {
-      'customerKmsKeyVersion': ?customerKmsKeyVersion,
-      'googleKeyAlgorithm': ?googleKeyAlgorithm,
-      'googlePublicKeyPem': ?googlePublicKeyPem,
-      'serializedApprovalRequest': ?serializedApprovalRequest,
-      'signature': ?signature,
+      if (customerKmsKeyVersion != null) 'customerKmsKeyVersion': customerKmsKeyVersion,
+      if (googleKeyAlgorithm != null) 'googleKeyAlgorithm': googleKeyAlgorithm,
+      if (googlePublicKeyPem != null) 'googlePublicKeyPem': googlePublicKeyPem,
+      if (serializedApprovalRequest != null) 'serializedApprovalRequest': serializedApprovalRequest,
+      if (signature != null) 'signature': signature,
     };
   }
 }

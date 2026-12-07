@@ -54,13 +54,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class RecommenderApi {
@@ -152,7 +152,7 @@ class BillingAccountsLocationsInsightTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -204,9 +204,9 @@ class BillingAccountsLocationsInsightTypesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -256,7 +256,7 @@ class BillingAccountsLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -333,10 +333,10 @@ class BillingAccountsLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/insights';
@@ -384,7 +384,7 @@ class BillingAccountsLocationsInsightTypesInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markAccepted';
@@ -444,7 +444,7 @@ class BillingAccountsLocationsRecommendersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -496,9 +496,9 @@ class BillingAccountsLocationsRecommendersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -548,7 +548,7 @@ class BillingAccountsLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -625,10 +625,10 @@ class BillingAccountsLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/recommendations';
@@ -678,7 +678,7 @@ class BillingAccountsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markClaimed';
@@ -727,7 +727,7 @@ class BillingAccountsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markDismissed';
@@ -778,7 +778,7 @@ class BillingAccountsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markFailed';
@@ -829,7 +829,7 @@ class BillingAccountsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markSucceeded';
@@ -908,7 +908,7 @@ class FoldersLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -985,10 +985,10 @@ class FoldersLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/insights';
@@ -1036,7 +1036,7 @@ class FoldersLocationsInsightTypesInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markAccepted';
@@ -1096,7 +1096,7 @@ class FoldersLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1173,10 +1173,10 @@ class FoldersLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/recommendations';
@@ -1226,7 +1226,7 @@ class FoldersLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markClaimed';
@@ -1275,7 +1275,7 @@ class FoldersLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markDismissed';
@@ -1326,7 +1326,7 @@ class FoldersLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markFailed';
@@ -1377,7 +1377,7 @@ class FoldersLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markSucceeded';
@@ -1457,7 +1457,7 @@ class OrganizationsLocationsInsightTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1509,9 +1509,9 @@ class OrganizationsLocationsInsightTypesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1561,7 +1561,7 @@ class OrganizationsLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1638,10 +1638,10 @@ class OrganizationsLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/insights';
@@ -1689,7 +1689,7 @@ class OrganizationsLocationsInsightTypesInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markAccepted';
@@ -1749,7 +1749,7 @@ class OrganizationsLocationsRecommendersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1801,9 +1801,9 @@ class OrganizationsLocationsRecommendersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1853,7 +1853,7 @@ class OrganizationsLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1930,10 +1930,10 @@ class OrganizationsLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/recommendations';
@@ -1983,7 +1983,7 @@ class OrganizationsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markClaimed';
@@ -2032,7 +2032,7 @@ class OrganizationsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markDismissed';
@@ -2083,7 +2083,7 @@ class OrganizationsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markFailed';
@@ -2134,7 +2134,7 @@ class OrganizationsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markSucceeded';
@@ -2213,7 +2213,7 @@ class ProjectsLocationsInsightTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2265,9 +2265,9 @@ class ProjectsLocationsInsightTypesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2316,7 +2316,7 @@ class ProjectsLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2393,10 +2393,10 @@ class ProjectsLocationsInsightTypesInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/insights';
@@ -2444,7 +2444,7 @@ class ProjectsLocationsInsightTypesInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markAccepted';
@@ -2503,7 +2503,7 @@ class ProjectsLocationsRecommendersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2555,9 +2555,9 @@ class ProjectsLocationsRecommendersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2607,7 +2607,7 @@ class ProjectsLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2684,10 +2684,10 @@ class ProjectsLocationsRecommendersRecommendationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/recommendations';
@@ -2737,7 +2737,7 @@ class ProjectsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markClaimed';
@@ -2786,7 +2786,7 @@ class ProjectsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markDismissed';
@@ -2837,7 +2837,7 @@ class ProjectsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markFailed';
@@ -2888,7 +2888,7 @@ class ProjectsLocationsRecommendersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':markSucceeded';
@@ -2948,9 +2948,9 @@ class GoogleCloudRecommenderV1CostProjection {
     final costInLocalCurrency = this.costInLocalCurrency;
     final duration = this.duration;
     return {
-      'cost': ?cost,
-      'costInLocalCurrency': ?costInLocalCurrency,
-      'duration': ?duration,
+      if (cost != null) 'cost': cost,
+      if (costInLocalCurrency != null) 'costInLocalCurrency': costInLocalCurrency,
+      if (duration != null) 'duration': duration,
     };
   }
 }
@@ -3034,12 +3034,12 @@ class GoogleCloudRecommenderV1Impact {
     final service = this.service;
     final sustainabilityProjection = this.sustainabilityProjection;
     return {
-      'category': ?category,
-      'costProjection': ?costProjection,
-      'reliabilityProjection': ?reliabilityProjection,
-      'securityProjection': ?securityProjection,
-      'service': ?service,
-      'sustainabilityProjection': ?sustainabilityProjection,
+      if (category != null) 'category': category,
+      if (costProjection != null) 'costProjection': costProjection,
+      if (reliabilityProjection != null) 'reliabilityProjection': reliabilityProjection,
+      if (securityProjection != null) 'securityProjection': securityProjection,
+      if (service != null) 'service': service,
+      if (sustainabilityProjection != null) 'sustainabilityProjection': sustainabilityProjection,
     };
   }
 }
@@ -3176,18 +3176,18 @@ class GoogleCloudRecommenderV1Insight {
     final stateInfo = this.stateInfo;
     final targetResources = this.targetResources;
     return {
-      'associatedRecommendations': ?associatedRecommendations,
-      'category': ?category,
-      'content': ?content,
-      'description': ?description,
-      'etag': ?etag,
-      'insightSubtype': ?insightSubtype,
-      'lastRefreshTime': ?lastRefreshTime,
-      'name': ?name,
-      'observationPeriod': ?observationPeriod,
-      'severity': ?severity,
-      'stateInfo': ?stateInfo,
-      'targetResources': ?targetResources,
+      if (associatedRecommendations != null) 'associatedRecommendations': associatedRecommendations,
+      if (category != null) 'category': category,
+      if (content != null) 'content': content,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (insightSubtype != null) 'insightSubtype': insightSubtype,
+      if (lastRefreshTime != null) 'lastRefreshTime': lastRefreshTime,
+      if (name != null) 'name': name,
+      if (observationPeriod != null) 'observationPeriod': observationPeriod,
+      if (severity != null) 'severity': severity,
+      if (stateInfo != null) 'stateInfo': stateInfo,
+      if (targetResources != null) 'targetResources': targetResources,
     };
   }
 }
@@ -3206,7 +3206,7 @@ class GoogleCloudRecommenderV1InsightRecommendationReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final recommendation = this.recommendation;
-    return {'recommendation': ?recommendation};
+    return {if (recommendation != null) 'recommendation': recommendation};
   }
 }
 
@@ -3242,7 +3242,7 @@ class GoogleCloudRecommenderV1InsightStateInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
     final stateMetadata = this.stateMetadata;
-    return {'state': ?state, 'stateMetadata': ?stateMetadata};
+    return {if (state != null) 'state': state, if (stateMetadata != null) 'stateMetadata': stateMetadata};
   }
 }
 
@@ -3328,13 +3328,13 @@ class GoogleCloudRecommenderV1InsightTypeConfig {
     final revisionId = this.revisionId;
     final updateTime = this.updateTime;
     return {
-      'annotations': ?annotations,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'insightTypeGenerationConfig': ?insightTypeGenerationConfig,
-      'name': ?name,
-      'revisionId': ?revisionId,
-      'updateTime': ?updateTime,
+      if (annotations != null) 'annotations': annotations,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (insightTypeGenerationConfig != null) 'insightTypeGenerationConfig': insightTypeGenerationConfig,
+      if (name != null) 'name': name,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -3362,7 +3362,7 @@ class GoogleCloudRecommenderV1InsightTypeGenerationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final params = this.params;
-    return {'params': ?params};
+    return {if (params != null) 'params': params};
   }
 }
 
@@ -3396,7 +3396,7 @@ class GoogleCloudRecommenderV1ListInsightsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final insights = this.insights;
     final nextPageToken = this.nextPageToken;
-    return {'insights': ?insights, 'nextPageToken': ?nextPageToken};
+    return {if (insights != null) 'insights': insights, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3431,8 +3431,8 @@ class GoogleCloudRecommenderV1ListRecommendationsResponse {
     final nextPageToken = this.nextPageToken;
     final recommendations = this.recommendations;
     return {
-      'nextPageToken': ?nextPageToken,
-      'recommendations': ?recommendations,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (recommendations != null) 'recommendations': recommendations,
     };
   }
 }
@@ -3469,7 +3469,7 @@ class GoogleCloudRecommenderV1MarkInsightAcceptedRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final etag = this.etag;
     final stateMetadata = this.stateMetadata;
-    return {'etag': ?etag, 'stateMetadata': ?stateMetadata};
+    return {if (etag != null) 'etag': etag, if (stateMetadata != null) 'stateMetadata': stateMetadata};
   }
 }
 
@@ -3491,7 +3491,7 @@ class GoogleCloudRecommenderV1MarkRecommendationDismissedRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final etag = this.etag;
-    return {'etag': ?etag};
+    return {if (etag != null) 'etag': etag};
   }
 }
 
@@ -3643,16 +3643,16 @@ class GoogleCloudRecommenderV1Operation {
     final value = this.value;
     final valueMatcher = this.valueMatcher;
     return {
-      'action': ?action,
-      'path': ?path,
-      'pathFilters': ?pathFilters,
-      'pathValueMatchers': ?pathValueMatchers,
-      'resource': ?resource,
-      'resourceType': ?resourceType,
-      'sourcePath': ?sourcePath,
-      'sourceResource': ?sourceResource,
-      'value': ?value,
-      'valueMatcher': ?valueMatcher,
+      if (action != null) 'action': action,
+      if (path != null) 'path': path,
+      if (pathFilters != null) 'pathFilters': pathFilters,
+      if (pathValueMatchers != null) 'pathValueMatchers': pathValueMatchers,
+      if (resource != null) 'resource': resource,
+      if (resourceType != null) 'resourceType': resourceType,
+      if (sourcePath != null) 'sourcePath': sourcePath,
+      if (sourceResource != null) 'sourceResource': sourceResource,
+      if (value != null) 'value': value,
+      if (valueMatcher != null) 'valueMatcher': valueMatcher,
     };
   }
 }
@@ -3679,7 +3679,7 @@ class GoogleCloudRecommenderV1OperationGroup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
-    return {'operations': ?operations};
+    return {if (operations != null) 'operations': operations};
   }
 }
 
@@ -3834,19 +3834,19 @@ class GoogleCloudRecommenderV1Recommendation {
     final targetResources = this.targetResources;
     final xorGroupId = this.xorGroupId;
     return {
-      'additionalImpact': ?additionalImpact,
-      'associatedInsights': ?associatedInsights,
-      'content': ?content,
-      'description': ?description,
-      'etag': ?etag,
-      'lastRefreshTime': ?lastRefreshTime,
-      'name': ?name,
-      'primaryImpact': ?primaryImpact,
-      'priority': ?priority,
-      'recommenderSubtype': ?recommenderSubtype,
-      'stateInfo': ?stateInfo,
-      'targetResources': ?targetResources,
-      'xorGroupId': ?xorGroupId,
+      if (additionalImpact != null) 'additionalImpact': additionalImpact,
+      if (associatedInsights != null) 'associatedInsights': associatedInsights,
+      if (content != null) 'content': content,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (lastRefreshTime != null) 'lastRefreshTime': lastRefreshTime,
+      if (name != null) 'name': name,
+      if (primaryImpact != null) 'primaryImpact': primaryImpact,
+      if (priority != null) 'priority': priority,
+      if (recommenderSubtype != null) 'recommenderSubtype': recommenderSubtype,
+      if (stateInfo != null) 'stateInfo': stateInfo,
+      if (targetResources != null) 'targetResources': targetResources,
+      if (xorGroupId != null) 'xorGroupId': xorGroupId,
     };
   }
 }
@@ -3886,7 +3886,7 @@ class GoogleCloudRecommenderV1RecommendationContent {
   core.Map<core.String, core.dynamic> toJson() {
     final operationGroups = this.operationGroups;
     final overview = this.overview;
-    return {'operationGroups': ?operationGroups, 'overview': ?overview};
+    return {if (operationGroups != null) 'operationGroups': operationGroups, if (overview != null) 'overview': overview};
   }
 }
 
@@ -3904,7 +3904,7 @@ class GoogleCloudRecommenderV1RecommendationInsightReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final insight = this.insight;
-    return {'insight': ?insight};
+    return {if (insight != null) 'insight': insight};
   }
 }
 
@@ -3951,7 +3951,7 @@ class GoogleCloudRecommenderV1RecommendationStateInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
     final stateMetadata = this.stateMetadata;
-    return {'state': ?state, 'stateMetadata': ?stateMetadata};
+    return {if (state != null) 'state': state, if (stateMetadata != null) 'stateMetadata': stateMetadata};
   }
 }
 
@@ -4037,13 +4037,13 @@ class GoogleCloudRecommenderV1RecommenderConfig {
     final revisionId = this.revisionId;
     final updateTime = this.updateTime;
     return {
-      'annotations': ?annotations,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'name': ?name,
-      'recommenderGenerationConfig': ?recommenderGenerationConfig,
-      'revisionId': ?revisionId,
-      'updateTime': ?updateTime,
+      if (annotations != null) 'annotations': annotations,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (recommenderGenerationConfig != null) 'recommenderGenerationConfig': recommenderGenerationConfig,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4072,7 +4072,7 @@ class GoogleCloudRecommenderV1RecommenderGenerationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final params = this.params;
-    return {'params': ?params};
+    return {if (params != null) 'params': params};
   }
 }
 
@@ -4102,7 +4102,7 @@ class GoogleCloudRecommenderV1ReliabilityProjection {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final risks = this.risks;
-    return {'details': ?details, 'risks': ?risks};
+    return {if (details != null) 'details': details, if (risks != null) 'risks': risks};
   }
 }
 
@@ -4125,7 +4125,7 @@ class GoogleCloudRecommenderV1SecurityProjection {
 
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
-    return {'details': ?details};
+    return {if (details != null) 'details': details};
   }
 }
 
@@ -4154,7 +4154,7 @@ class GoogleCloudRecommenderV1SustainabilityProjection {
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
     final kgCO2e = this.kgCO2e;
-    return {'duration': ?duration, 'kgCO2e': ?kgCO2e};
+    return {if (duration != null) 'duration': duration, if (kgCO2e != null) 'kgCO2e': kgCO2e};
   }
 }
 
@@ -4174,7 +4174,7 @@ class GoogleCloudRecommenderV1ValueMatcher {
 
   core.Map<core.String, core.dynamic> toJson() {
     final matchesPattern = this.matchesPattern;
-    return {'matchesPattern': ?matchesPattern};
+    return {if (matchesPattern != null) 'matchesPattern': matchesPattern};
   }
 }
 

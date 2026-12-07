@@ -35,12 +35,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -120,7 +120,7 @@ class AccountsCustomAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -205,10 +205,10 @@ class CustomApp {
     final packageName = this.packageName;
     final title = this.title;
     return {
-      'languageCode': ?languageCode,
-      'organizations': ?organizations,
-      'packageName': ?packageName,
-      'title': ?title,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (organizations != null) 'organizations': organizations,
+      if (packageName != null) 'packageName': packageName,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -238,8 +238,8 @@ class Organization {
     final organizationId = this.organizationId;
     final organizationName = this.organizationName;
     return {
-      'organizationId': ?organizationId,
-      'organizationName': ?organizationName,
+      if (organizationId != null) 'organizationId': organizationId,
+      if (organizationName != null) 'organizationName': organizationName,
     };
   }
 }

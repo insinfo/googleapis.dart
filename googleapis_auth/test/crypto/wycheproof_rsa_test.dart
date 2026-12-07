@@ -9,8 +9,8 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:googleapis_auth/src/crypto/rsa.dart';
-import 'package:googleapis_auth/src/crypto/rsa_sign.dart';
+import 'package:googleapis_auth_compat/src/crypto/rsa.dart';
+import 'package:googleapis_auth_compat/src/crypto/rsa_sign.dart';
 import 'package:test/test.dart';
 
 import 'wycheproof_data.dart';

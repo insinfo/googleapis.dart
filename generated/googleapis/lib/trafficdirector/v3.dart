@@ -31,13 +31,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class TrafficDirectorServiceApi {
@@ -87,7 +87,7 @@ class DiscoveryResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v3/discovery:client_status';
@@ -140,9 +140,9 @@ class Address {
     final pipe = this.pipe;
     final socketAddress = this.socketAddress;
     return {
-      'envoyInternalAddress': ?envoyInternalAddress,
-      'pipe': ?pipe,
-      'socketAddress': ?socketAddress,
+      if (envoyInternalAddress != null) 'envoyInternalAddress': envoyInternalAddress,
+      if (pipe != null) 'pipe': pipe,
+      if (socketAddress != null) 'socketAddress': socketAddress,
     };
   }
 }
@@ -179,7 +179,7 @@ class BuildVersion {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final version = this.version;
-    return {'metadata': ?metadata, 'version': ?version};
+    return {if (metadata != null) 'metadata': metadata, if (version != null) 'version': version};
   }
 }
 
@@ -242,10 +242,10 @@ class ClientConfig {
     final node = this.node;
     final xdsConfig = this.xdsConfig;
     return {
-      'clientScope': ?clientScope,
-      'genericXdsConfigs': ?genericXdsConfigs,
-      'node': ?node,
-      'xdsConfig': ?xdsConfig,
+      if (clientScope != null) 'clientScope': clientScope,
+      if (genericXdsConfigs != null) 'genericXdsConfigs': genericXdsConfigs,
+      if (node != null) 'node': node,
+      if (xdsConfig != null) 'xdsConfig': xdsConfig,
     };
   }
 }
@@ -294,9 +294,9 @@ class ClientStatusRequest {
     final node = this.node;
     final nodeMatchers = this.nodeMatchers;
     return {
-      'excludeResourceContents': ?excludeResourceContents,
-      'node': ?node,
-      'nodeMatchers': ?nodeMatchers,
+      if (excludeResourceContents != null) 'excludeResourceContents': excludeResourceContents,
+      if (node != null) 'node': node,
+      if (nodeMatchers != null) 'nodeMatchers': nodeMatchers,
     };
   }
 }
@@ -320,7 +320,7 @@ class ClientStatusResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final config = this.config;
-    return {'config': ?config};
+    return {if (config != null) 'config': config};
   }
 }
 
@@ -392,10 +392,10 @@ class ClustersConfigDump {
     final staticClusters = this.staticClusters;
     final versionInfo = this.versionInfo;
     return {
-      'dynamicActiveClusters': ?dynamicActiveClusters,
-      'dynamicWarmingClusters': ?dynamicWarmingClusters,
-      'staticClusters': ?staticClusters,
-      'versionInfo': ?versionInfo,
+      if (dynamicActiveClusters != null) 'dynamicActiveClusters': dynamicActiveClusters,
+      if (dynamicWarmingClusters != null) 'dynamicWarmingClusters': dynamicWarmingClusters,
+      if (staticClusters != null) 'staticClusters': staticClusters,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -422,7 +422,7 @@ class ContextParams {
 
   core.Map<core.String, core.dynamic> toJson() {
     final params = this.params;
-    return {'params': ?params};
+    return {if (params != null) 'params': params};
   }
 }
 
@@ -452,7 +452,7 @@ class DoubleMatcher {
   core.Map<core.String, core.dynamic> toJson() {
     final exact = this.exact;
     final range = this.range;
-    return {'exact': ?exact, 'range': ?range};
+    return {if (exact != null) 'exact': exact, if (range != null) 'range': range};
   }
 }
 
@@ -476,7 +476,7 @@ class DoubleRange {
   core.Map<core.String, core.dynamic> toJson() {
     final end = this.end;
     final start = this.start;
-    return {'end': ?end, 'start': ?start};
+    return {if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -561,11 +561,11 @@ class DynamicCluster {
     final lastUpdated = this.lastUpdated;
     final versionInfo = this.versionInfo;
     return {
-      'clientStatus': ?clientStatus,
-      'cluster': ?cluster,
-      'errorState': ?errorState,
-      'lastUpdated': ?lastUpdated,
-      'versionInfo': ?versionInfo,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (cluster != null) 'cluster': cluster,
+      if (errorState != null) 'errorState': errorState,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -649,11 +649,11 @@ class DynamicEndpointConfig {
     final lastUpdated = this.lastUpdated;
     final versionInfo = this.versionInfo;
     return {
-      'clientStatus': ?clientStatus,
-      'endpointConfig': ?endpointConfig,
-      'errorState': ?errorState,
-      'lastUpdated': ?lastUpdated,
-      'versionInfo': ?versionInfo,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (endpointConfig != null) 'endpointConfig': endpointConfig,
+      if (errorState != null) 'errorState': errorState,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -760,12 +760,12 @@ class DynamicListener {
     final name = this.name;
     final warmingState = this.warmingState;
     return {
-      'activeState': ?activeState,
-      'clientStatus': ?clientStatus,
-      'drainingState': ?drainingState,
-      'errorState': ?errorState,
-      'name': ?name,
-      'warmingState': ?warmingState,
+      if (activeState != null) 'activeState': activeState,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (drainingState != null) 'drainingState': drainingState,
+      if (errorState != null) 'errorState': errorState,
+      if (name != null) 'name': name,
+      if (warmingState != null) 'warmingState': warmingState,
     };
   }
 }
@@ -803,9 +803,9 @@ class DynamicListenerState {
     final listener = this.listener;
     final versionInfo = this.versionInfo;
     return {
-      'lastUpdated': ?lastUpdated,
-      'listener': ?listener,
-      'versionInfo': ?versionInfo,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (listener != null) 'listener': listener,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -888,11 +888,11 @@ class DynamicRouteConfig {
     final routeConfig = this.routeConfig;
     final versionInfo = this.versionInfo;
     return {
-      'clientStatus': ?clientStatus,
-      'errorState': ?errorState,
-      'lastUpdated': ?lastUpdated,
-      'routeConfig': ?routeConfig,
-      'versionInfo': ?versionInfo,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (errorState != null) 'errorState': errorState,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (routeConfig != null) 'routeConfig': routeConfig,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -981,12 +981,12 @@ class DynamicScopedRouteConfigs {
     final scopedRouteConfigs = this.scopedRouteConfigs;
     final versionInfo = this.versionInfo;
     return {
-      'clientStatus': ?clientStatus,
-      'errorState': ?errorState,
-      'lastUpdated': ?lastUpdated,
-      'name': ?name,
-      'scopedRouteConfigs': ?scopedRouteConfigs,
-      'versionInfo': ?versionInfo,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (errorState != null) 'errorState': errorState,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (name != null) 'name': name,
+      if (scopedRouteConfigs != null) 'scopedRouteConfigs': scopedRouteConfigs,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -1030,8 +1030,8 @@ class EndpointsConfigDump {
     final dynamicEndpointConfigs = this.dynamicEndpointConfigs;
     final staticEndpointConfigs = this.staticEndpointConfigs;
     return {
-      'dynamicEndpointConfigs': ?dynamicEndpointConfigs,
-      'staticEndpointConfigs': ?staticEndpointConfigs,
+      if (dynamicEndpointConfigs != null) 'dynamicEndpointConfigs': dynamicEndpointConfigs,
+      if (staticEndpointConfigs != null) 'staticEndpointConfigs': staticEndpointConfigs,
     };
   }
 }
@@ -1063,8 +1063,8 @@ class EnvoyInternalAddress {
     final endpointId = this.endpointId;
     final serverListenerName = this.serverListenerName;
     return {
-      'endpointId': ?endpointId,
-      'serverListenerName': ?serverListenerName,
+      if (endpointId != null) 'endpointId': endpointId,
+      if (serverListenerName != null) 'serverListenerName': serverListenerName,
     };
   }
 }
@@ -1139,12 +1139,12 @@ class Extension {
     final typeUrls = this.typeUrls;
     final version = this.version;
     return {
-      'category': ?category,
-      'disabled': ?disabled,
-      'name': ?name,
-      'typeDescriptor': ?typeDescriptor,
-      'typeUrls': ?typeUrls,
-      'version': ?version,
+      if (category != null) 'category': category,
+      if (disabled != null) 'disabled': disabled,
+      if (name != null) 'name': name,
+      if (typeDescriptor != null) 'typeDescriptor': typeDescriptor,
+      if (typeUrls != null) 'typeUrls': typeUrls,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1270,15 +1270,15 @@ class GenericXdsConfig {
     final versionInfo = this.versionInfo;
     final xdsConfig = this.xdsConfig;
     return {
-      'clientStatus': ?clientStatus,
-      'configStatus': ?configStatus,
-      'errorState': ?errorState,
-      'isStaticResource': ?isStaticResource,
-      'lastUpdated': ?lastUpdated,
-      'name': ?name,
-      'typeUrl': ?typeUrl,
-      'versionInfo': ?versionInfo,
-      'xdsConfig': ?xdsConfig,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (configStatus != null) 'configStatus': configStatus,
+      if (errorState != null) 'errorState': errorState,
+      if (isStaticResource != null) 'isStaticResource': isStaticResource,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (name != null) 'name': name,
+      if (typeUrl != null) 'typeUrl': typeUrl,
+      if (versionInfo != null) 'versionInfo': versionInfo,
+      if (xdsConfig != null) 'xdsConfig': xdsConfig,
     };
   }
 }
@@ -1322,7 +1322,7 @@ class GoogleRE2 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxProgramSize = this.maxProgramSize;
-    return {'maxProgramSize': ?maxProgramSize};
+    return {if (maxProgramSize != null) 'maxProgramSize': maxProgramSize};
   }
 }
 
@@ -1359,9 +1359,9 @@ class InlineScopedRouteConfigs {
     final name = this.name;
     final scopedRouteConfigs = this.scopedRouteConfigs;
     return {
-      'lastUpdated': ?lastUpdated,
-      'name': ?name,
-      'scopedRouteConfigs': ?scopedRouteConfigs,
+      if (lastUpdated != null) 'lastUpdated': lastUpdated,
+      if (name != null) 'name': name,
+      if (scopedRouteConfigs != null) 'scopedRouteConfigs': scopedRouteConfigs,
     };
   }
 }
@@ -1385,7 +1385,7 @@ class ListMatcher {
 
   core.Map<core.String, core.dynamic> toJson() {
     final oneOf = this.oneOf;
-    return {'oneOf': ?oneOf};
+    return {if (oneOf != null) 'oneOf': oneOf};
   }
 }
 
@@ -1438,9 +1438,9 @@ class ListenersConfigDump {
     final staticListeners = this.staticListeners;
     final versionInfo = this.versionInfo;
     return {
-      'dynamicListeners': ?dynamicListeners,
-      'staticListeners': ?staticListeners,
-      'versionInfo': ?versionInfo,
+      if (dynamicListeners != null) 'dynamicListeners': dynamicListeners,
+      if (staticListeners != null) 'staticListeners': staticListeners,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -1476,7 +1476,7 @@ class Locality {
     final region = this.region;
     final subZone = this.subZone;
     final zone = this.zone;
-    return {'region': ?region, 'subZone': ?subZone, 'zone': ?zone};
+    return {if (region != null) 'region': region, if (subZone != null) 'subZone': subZone, if (zone != null) 'zone': zone};
   }
 }
 
@@ -1636,17 +1636,17 @@ class Node {
     final userAgentName = this.userAgentName;
     final userAgentVersion = this.userAgentVersion;
     return {
-      'clientFeatures': ?clientFeatures,
-      'cluster': ?cluster,
-      'dynamicParameters': ?dynamicParameters,
-      'extensions': ?extensions,
-      'id': ?id,
-      'listeningAddresses': ?listeningAddresses,
-      'locality': ?locality,
-      'metadata': ?metadata,
-      'userAgentBuildVersion': ?userAgentBuildVersion,
-      'userAgentName': ?userAgentName,
-      'userAgentVersion': ?userAgentVersion,
+      if (clientFeatures != null) 'clientFeatures': clientFeatures,
+      if (cluster != null) 'cluster': cluster,
+      if (dynamicParameters != null) 'dynamicParameters': dynamicParameters,
+      if (extensions != null) 'extensions': extensions,
+      if (id != null) 'id': id,
+      if (listeningAddresses != null) 'listeningAddresses': listeningAddresses,
+      if (locality != null) 'locality': locality,
+      if (metadata != null) 'metadata': metadata,
+      if (userAgentBuildVersion != null) 'userAgentBuildVersion': userAgentBuildVersion,
+      if (userAgentName != null) 'userAgentName': userAgentName,
+      if (userAgentVersion != null) 'userAgentVersion': userAgentVersion,
     };
   }
 }
@@ -1682,7 +1682,7 @@ class NodeMatcher {
   core.Map<core.String, core.dynamic> toJson() {
     final nodeId = this.nodeId;
     final nodeMetadatas = this.nodeMetadatas;
-    return {'nodeId': ?nodeId, 'nodeMetadatas': ?nodeMetadatas};
+    return {if (nodeId != null) 'nodeId': nodeId, if (nodeMetadatas != null) 'nodeMetadatas': nodeMetadatas};
   }
 }
 
@@ -1708,7 +1708,7 @@ class OrMatcher {
 
   core.Map<core.String, core.dynamic> toJson() {
     final valueMatchers = this.valueMatchers;
-    return {'valueMatchers': ?valueMatchers};
+    return {if (valueMatchers != null) 'valueMatchers': valueMatchers};
   }
 }
 
@@ -1724,7 +1724,7 @@ class PathSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
-    return {'key': ?key};
+    return {if (key != null) 'key': key};
   }
 }
 
@@ -1826,13 +1826,13 @@ class PerXdsConfig {
     final scopedRouteConfig = this.scopedRouteConfig;
     final status = this.status;
     return {
-      'clientStatus': ?clientStatus,
-      'clusterConfig': ?clusterConfig,
-      'endpointConfig': ?endpointConfig,
-      'listenerConfig': ?listenerConfig,
-      'routeConfig': ?routeConfig,
-      'scopedRouteConfig': ?scopedRouteConfig,
-      'status': ?status,
+      if (clientStatus != null) 'clientStatus': clientStatus,
+      if (clusterConfig != null) 'clusterConfig': clusterConfig,
+      if (endpointConfig != null) 'endpointConfig': endpointConfig,
+      if (listenerConfig != null) 'listenerConfig': listenerConfig,
+      if (routeConfig != null) 'routeConfig': routeConfig,
+      if (scopedRouteConfig != null) 'scopedRouteConfig': scopedRouteConfig,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -1861,7 +1861,7 @@ class Pipe {
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
     final path = this.path;
-    return {'mode': ?mode, 'path': ?path};
+    return {if (mode != null) 'mode': mode, if (path != null) 'path': path};
   }
 }
 
@@ -1894,7 +1894,7 @@ class RegexMatcher {
   core.Map<core.String, core.dynamic> toJson() {
     final googleRe2 = this.googleRe2;
     final regex = this.regex;
-    return {'googleRe2': ?googleRe2, 'regex': ?regex};
+    return {if (googleRe2 != null) 'googleRe2': googleRe2, if (regex != null) 'regex': regex};
   }
 }
 
@@ -1937,8 +1937,8 @@ class RoutesConfigDump {
     final dynamicRouteConfigs = this.dynamicRouteConfigs;
     final staticRouteConfigs = this.staticRouteConfigs;
     return {
-      'dynamicRouteConfigs': ?dynamicRouteConfigs,
-      'staticRouteConfigs': ?staticRouteConfigs,
+      if (dynamicRouteConfigs != null) 'dynamicRouteConfigs': dynamicRouteConfigs,
+      if (staticRouteConfigs != null) 'staticRouteConfigs': staticRouteConfigs,
     };
   }
 }
@@ -1986,8 +1986,8 @@ class ScopedRoutesConfigDump {
     final dynamicScopedRouteConfigs = this.dynamicScopedRouteConfigs;
     final inlineScopedRouteConfigs = this.inlineScopedRouteConfigs;
     return {
-      'dynamicScopedRouteConfigs': ?dynamicScopedRouteConfigs,
-      'inlineScopedRouteConfigs': ?inlineScopedRouteConfigs,
+      if (dynamicScopedRouteConfigs != null) 'dynamicScopedRouteConfigs': dynamicScopedRouteConfigs,
+      if (inlineScopedRouteConfigs != null) 'inlineScopedRouteConfigs': inlineScopedRouteConfigs,
     };
   }
 }
@@ -2015,9 +2015,9 @@ class SemanticVersion {
     final minorNumber = this.minorNumber;
     final patch = this.patch;
     return {
-      'majorNumber': ?majorNumber,
-      'minorNumber': ?minorNumber,
-      'patch': ?patch,
+      if (majorNumber != null) 'majorNumber': majorNumber,
+      if (minorNumber != null) 'minorNumber': minorNumber,
+      if (patch != null) 'patch': patch,
     };
   }
 }
@@ -2105,13 +2105,13 @@ class SocketAddress {
     final protocol = this.protocol;
     final resolverName = this.resolverName;
     return {
-      'address': ?address,
-      'ipv4Compat': ?ipv4Compat,
-      'namedPort': ?namedPort,
-      'networkNamespaceFilepath': ?networkNamespaceFilepath,
-      'portValue': ?portValue,
-      'protocol': ?protocol,
-      'resolverName': ?resolverName,
+      if (address != null) 'address': address,
+      if (ipv4Compat != null) 'ipv4Compat': ipv4Compat,
+      if (namedPort != null) 'namedPort': namedPort,
+      if (networkNamespaceFilepath != null) 'networkNamespaceFilepath': networkNamespaceFilepath,
+      if (portValue != null) 'portValue': portValue,
+      if (protocol != null) 'protocol': protocol,
+      if (resolverName != null) 'resolverName': resolverName,
     };
   }
 }
@@ -2140,7 +2140,7 @@ class StaticCluster {
   core.Map<core.String, core.dynamic> toJson() {
     final cluster = this.cluster;
     final lastUpdated = this.lastUpdated;
-    return {'cluster': ?cluster, 'lastUpdated': ?lastUpdated};
+    return {if (cluster != null) 'cluster': cluster, if (lastUpdated != null) 'lastUpdated': lastUpdated};
   }
 }
 
@@ -2168,7 +2168,7 @@ class StaticEndpointConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final endpointConfig = this.endpointConfig;
     final lastUpdated = this.lastUpdated;
-    return {'endpointConfig': ?endpointConfig, 'lastUpdated': ?lastUpdated};
+    return {if (endpointConfig != null) 'endpointConfig': endpointConfig, if (lastUpdated != null) 'lastUpdated': lastUpdated};
   }
 }
 
@@ -2196,7 +2196,7 @@ class StaticListener {
   core.Map<core.String, core.dynamic> toJson() {
     final lastUpdated = this.lastUpdated;
     final listener = this.listener;
-    return {'lastUpdated': ?lastUpdated, 'listener': ?listener};
+    return {if (lastUpdated != null) 'lastUpdated': lastUpdated, if (listener != null) 'listener': listener};
   }
 }
 
@@ -2223,7 +2223,7 @@ class StaticRouteConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final lastUpdated = this.lastUpdated;
     final routeConfig = this.routeConfig;
-    return {'lastUpdated': ?lastUpdated, 'routeConfig': ?routeConfig};
+    return {if (lastUpdated != null) 'lastUpdated': lastUpdated, if (routeConfig != null) 'routeConfig': routeConfig};
   }
 }
 
@@ -2308,13 +2308,13 @@ class StringMatcher {
     final safeRegex = this.safeRegex;
     final suffix = this.suffix;
     return {
-      'contains': ?contains,
-      'custom': ?custom,
-      'exact': ?exact,
-      'ignoreCase': ?ignoreCase,
-      'prefix': ?prefix,
-      'safeRegex': ?safeRegex,
-      'suffix': ?suffix,
+      if (contains != null) 'contains': contains,
+      if (custom != null) 'custom': custom,
+      if (exact != null) 'exact': exact,
+      if (ignoreCase != null) 'ignoreCase': ignoreCase,
+      if (prefix != null) 'prefix': prefix,
+      if (safeRegex != null) 'safeRegex': safeRegex,
+      if (suffix != null) 'suffix': suffix,
     };
   }
 }
@@ -2363,7 +2363,7 @@ class StructMatcher {
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
     final value = this.value;
-    return {'path': ?path, 'value': ?value};
+    return {if (path != null) 'path': path, if (value != null) 'value': value};
   }
 }
 
@@ -2400,7 +2400,7 @@ class TypedExtensionConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final typedConfig = this.typedConfig;
-    return {'name': ?name, 'typedConfig': ?typedConfig};
+    return {if (name != null) 'name': name, if (typedConfig != null) 'typedConfig': typedConfig};
   }
 }
 
@@ -2449,10 +2449,10 @@ class UpdateFailureState {
     final lastUpdateAttempt = this.lastUpdateAttempt;
     final versionInfo = this.versionInfo;
     return {
-      'details': ?details,
-      'failedConfiguration': ?failedConfiguration,
-      'lastUpdateAttempt': ?lastUpdateAttempt,
-      'versionInfo': ?versionInfo,
+      if (details != null) 'details': details,
+      if (failedConfiguration != null) 'failedConfiguration': failedConfiguration,
+      if (lastUpdateAttempt != null) 'lastUpdateAttempt': lastUpdateAttempt,
+      if (versionInfo != null) 'versionInfo': versionInfo,
     };
   }
 }
@@ -2543,13 +2543,13 @@ class ValueMatcher {
     final presentMatch = this.presentMatch;
     final stringMatch = this.stringMatch;
     return {
-      'boolMatch': ?boolMatch,
-      'doubleMatch': ?doubleMatch,
-      'listMatch': ?listMatch,
-      'nullMatch': ?nullMatch,
-      'orMatch': ?orMatch,
-      'presentMatch': ?presentMatch,
-      'stringMatch': ?stringMatch,
+      if (boolMatch != null) 'boolMatch': boolMatch,
+      if (doubleMatch != null) 'doubleMatch': doubleMatch,
+      if (listMatch != null) 'listMatch': listMatch,
+      if (nullMatch != null) 'nullMatch': nullMatch,
+      if (orMatch != null) 'orMatch': orMatch,
+      if (presentMatch != null) 'presentMatch': presentMatch,
+      if (stringMatch != null) 'stringMatch': stringMatch,
     };
   }
 }

@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class GKEHubApi {
@@ -105,7 +105,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -168,11 +168,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/locations';
@@ -239,9 +239,9 @@ class ProjectsLocationsMembershipsFeaturesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'featureId': ?featureId == null ? null : [featureId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (featureId != null) 'featureId': [featureId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/features';
@@ -283,8 +283,8 @@ class ProjectsLocationsMembershipsFeaturesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -322,7 +322,7 @@ class ProjectsLocationsMembershipsFeaturesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -384,11 +384,11 @@ class ProjectsLocationsMembershipsFeaturesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/features';
@@ -445,10 +445,10 @@ class ProjectsLocationsMembershipsFeaturesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -505,7 +505,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -542,7 +542,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -597,13 +597,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/operations';
@@ -639,7 +637,7 @@ class AppDevExperienceState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final networkingInstallSucceeded = this.networkingInstallSucceeded;
-    return {'networkingInstallSucceeded': ?networkingInstallSucceeded};
+    return {if (networkingInstallSucceeded != null) 'networkingInstallSucceeded': networkingInstallSucceeded};
   }
 }
 
@@ -671,7 +669,7 @@ class AppDevExperienceStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final description = this.description;
-    return {'code': ?code, 'description': ?description};
+    return {if (code != null) 'code': code, if (description != null) 'description': description};
   }
 }
 
@@ -701,7 +699,7 @@ class CloudBuildSpec {
   core.Map<core.String, core.dynamic> toJson() {
     final securityPolicy = this.securityPolicy;
     final version = this.version;
-    return {'securityPolicy': ?securityPolicy, 'version': ?version};
+    return {if (securityPolicy != null) 'securityPolicy': securityPolicy, if (version != null) 'version': version};
   }
 }
 
@@ -724,7 +722,7 @@ class ClusterUpgradeGKEUpgrade {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final version = this.version;
-    return {'name': ?name, 'version': ?version};
+    return {if (name != null) 'name': name, if (version != null) 'version': version};
   }
 }
 
@@ -750,7 +748,7 @@ class ClusterUpgradeIgnoredMembership {
   core.Map<core.String, core.dynamic> toJson() {
     final ignoredTime = this.ignoredTime;
     final reason = this.reason;
-    return {'ignoredTime': ?ignoredTime, 'reason': ?reason};
+    return {if (ignoredTime != null) 'ignoredTime': ignoredTime, if (reason != null) 'reason': reason};
   }
 }
 
@@ -781,7 +779,7 @@ class ClusterUpgradeMembershipGKEUpgradeState {
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
     final upgrade = this.upgrade;
-    return {'status': ?status, 'upgrade': ?upgrade};
+    return {if (status != null) 'status': status, if (upgrade != null) 'upgrade': upgrade};
   }
 }
 
@@ -817,7 +815,7 @@ class ClusterUpgradeState {
   core.Map<core.String, core.dynamic> toJson() {
     final ignored = this.ignored;
     final upgrades = this.upgrades;
-    return {'ignored': ?ignored, 'upgrades': ?upgrades};
+    return {if (ignored != null) 'ignored': ignored, if (upgrades != null) 'upgrades': upgrades};
   }
 }
 
@@ -860,7 +858,7 @@ class ClusterUpgradeUpgradeStatus {
     final code = this.code;
     final reason = this.reason;
     final updateTime = this.updateTime;
-    return {'code': ?code, 'reason': ?reason, 'updateTime': ?updateTime};
+    return {if (code != null) 'code': code, if (reason != null) 'reason': reason, if (updateTime != null) 'updateTime': updateTime};
   }
 }
 
@@ -876,7 +874,7 @@ class ConfigManagementBinauthzConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -910,7 +908,7 @@ class ConfigManagementBinauthzState {
   core.Map<core.String, core.dynamic> toJson() {
     final version = this.version;
     final webhook = this.webhook;
-    return {'version': ?version, 'webhook': ?webhook};
+    return {if (version != null) 'version': version, if (webhook != null) 'webhook': webhook};
   }
 }
 
@@ -926,7 +924,7 @@ class ConfigManagementBinauthzVersion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final webhookVersion = this.webhookVersion;
-    return {'webhookVersion': ?webhookVersion};
+    return {if (webhookVersion != null) 'webhookVersion': webhookVersion};
   }
 }
 
@@ -1058,14 +1056,14 @@ class ConfigManagementConfigSync {
     final sourceFormat = this.sourceFormat;
     final stopSyncing = this.stopSyncing;
     return {
-      'deploymentOverrides': ?deploymentOverrides,
-      'enabled': ?enabled,
-      'git': ?git,
-      'metricsGcpServiceAccountEmail': ?metricsGcpServiceAccountEmail,
-      'oci': ?oci,
-      'preventDrift': ?preventDrift,
-      'sourceFormat': ?sourceFormat,
-      'stopSyncing': ?stopSyncing,
+      if (deploymentOverrides != null) 'deploymentOverrides': deploymentOverrides,
+      if (enabled != null) 'enabled': enabled,
+      if (git != null) 'git': git,
+      if (metricsGcpServiceAccountEmail != null) 'metricsGcpServiceAccountEmail': metricsGcpServiceAccountEmail,
+      if (oci != null) 'oci': oci,
+      if (preventDrift != null) 'preventDrift': preventDrift,
+      if (sourceFormat != null) 'sourceFormat': sourceFormat,
+      if (stopSyncing != null) 'stopSyncing': stopSyncing,
     };
   }
 }
@@ -1199,15 +1197,15 @@ class ConfigManagementConfigSyncDeploymentState {
     final rootReconciler = this.rootReconciler;
     final syncer = this.syncer;
     return {
-      'admissionWebhook': ?admissionWebhook,
-      'gitSync': ?gitSync,
-      'importer': ?importer,
-      'monitor': ?monitor,
-      'otelCollector': ?otelCollector,
-      'reconcilerManager': ?reconcilerManager,
-      'resourceGroupControllerManager': ?resourceGroupControllerManager,
-      'rootReconciler': ?rootReconciler,
-      'syncer': ?syncer,
+      if (admissionWebhook != null) 'admissionWebhook': admissionWebhook,
+      if (gitSync != null) 'gitSync': gitSync,
+      if (importer != null) 'importer': importer,
+      if (monitor != null) 'monitor': monitor,
+      if (otelCollector != null) 'otelCollector': otelCollector,
+      if (reconcilerManager != null) 'reconcilerManager': reconcilerManager,
+      if (resourceGroupControllerManager != null) 'resourceGroupControllerManager': resourceGroupControllerManager,
+      if (rootReconciler != null) 'rootReconciler': rootReconciler,
+      if (syncer != null) 'syncer': syncer,
     };
   }
 }
@@ -1224,7 +1222,7 @@ class ConfigManagementConfigSyncError {
 
   core.Map<core.String, core.dynamic> toJson() {
     final errorMessage = this.errorMessage;
-    return {'errorMessage': ?errorMessage};
+    return {if (errorMessage != null) 'errorMessage': errorMessage};
   }
 }
 
@@ -1361,15 +1359,15 @@ class ConfigManagementConfigSyncState {
     final syncState = this.syncState;
     final version = this.version;
     return {
-      'clusterLevelStopSyncingState': ?clusterLevelStopSyncingState,
-      'crCount': ?crCount,
-      'deploymentState': ?deploymentState,
-      'errors': ?errors,
-      'reposyncCrd': ?reposyncCrd,
-      'rootsyncCrd': ?rootsyncCrd,
-      'state': ?state,
-      'syncState': ?syncState,
-      'version': ?version,
+      if (clusterLevelStopSyncingState != null) 'clusterLevelStopSyncingState': clusterLevelStopSyncingState,
+      if (crCount != null) 'crCount': crCount,
+      if (deploymentState != null) 'deploymentState': deploymentState,
+      if (errors != null) 'errors': errors,
+      if (reposyncCrd != null) 'reposyncCrd': reposyncCrd,
+      if (rootsyncCrd != null) 'rootsyncCrd': rootsyncCrd,
+      if (state != null) 'state': state,
+      if (syncState != null) 'syncState': syncState,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1440,15 +1438,15 @@ class ConfigManagementConfigSyncVersion {
     final rootReconciler = this.rootReconciler;
     final syncer = this.syncer;
     return {
-      'admissionWebhook': ?admissionWebhook,
-      'gitSync': ?gitSync,
-      'importer': ?importer,
-      'monitor': ?monitor,
-      'otelCollector': ?otelCollector,
-      'reconcilerManager': ?reconcilerManager,
-      'resourceGroupControllerManager': ?resourceGroupControllerManager,
-      'rootReconciler': ?rootReconciler,
-      'syncer': ?syncer,
+      if (admissionWebhook != null) 'admissionWebhook': admissionWebhook,
+      if (gitSync != null) 'gitSync': gitSync,
+      if (importer != null) 'importer': importer,
+      if (monitor != null) 'monitor': monitor,
+      if (otelCollector != null) 'otelCollector': otelCollector,
+      if (reconcilerManager != null) 'reconcilerManager': reconcilerManager,
+      if (resourceGroupControllerManager != null) 'resourceGroupControllerManager': resourceGroupControllerManager,
+      if (rootReconciler != null) 'rootReconciler': rootReconciler,
+      if (syncer != null) 'syncer': syncer,
     };
   }
 }
@@ -1516,11 +1514,11 @@ class ConfigManagementContainerOverride {
     final memoryLimit = this.memoryLimit;
     final memoryRequest = this.memoryRequest;
     return {
-      'containerName': ?containerName,
-      'cpuLimit': ?cpuLimit,
-      'cpuRequest': ?cpuRequest,
-      'memoryLimit': ?memoryLimit,
-      'memoryRequest': ?memoryRequest,
+      if (containerName != null) 'containerName': containerName,
+      if (cpuLimit != null) 'cpuLimit': cpuLimit,
+      if (cpuRequest != null) 'cpuRequest': cpuRequest,
+      if (memoryLimit != null) 'memoryLimit': memoryLimit,
+      if (memoryRequest != null) 'memoryRequest': memoryRequest,
     };
   }
 }
@@ -1566,9 +1564,9 @@ class ConfigManagementDeploymentOverride {
     final deploymentName = this.deploymentName;
     final deploymentNamespace = this.deploymentNamespace;
     return {
-      'containers': ?containers,
-      'deploymentName': ?deploymentName,
-      'deploymentNamespace': ?deploymentNamespace,
+      if (containers != null) 'containers': containers,
+      if (deploymentName != null) 'deploymentName': deploymentName,
+      if (deploymentNamespace != null) 'deploymentNamespace': deploymentNamespace,
     };
   }
 }
@@ -1612,10 +1610,10 @@ class ConfigManagementErrorResource {
     final resourceNamespace = this.resourceNamespace;
     final sourcePath = this.sourcePath;
     return {
-      'resourceGvk': ?resourceGvk,
-      'resourceName': ?resourceName,
-      'resourceNamespace': ?resourceNamespace,
-      'sourcePath': ?sourcePath,
+      if (resourceGvk != null) 'resourceGvk': resourceGvk,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (resourceNamespace != null) 'resourceNamespace': resourceNamespace,
+      if (sourcePath != null) 'sourcePath': sourcePath,
     };
   }
 }
@@ -1672,9 +1670,9 @@ class ConfigManagementGatekeeperDeploymentState {
         this.gatekeeperControllerManagerState;
     final gatekeeperMutation = this.gatekeeperMutation;
     return {
-      'gatekeeperAudit': ?gatekeeperAudit,
-      'gatekeeperControllerManagerState': ?gatekeeperControllerManagerState,
-      'gatekeeperMutation': ?gatekeeperMutation,
+      if (gatekeeperAudit != null) 'gatekeeperAudit': gatekeeperAudit,
+      if (gatekeeperControllerManagerState != null) 'gatekeeperControllerManagerState': gatekeeperControllerManagerState,
+      if (gatekeeperMutation != null) 'gatekeeperMutation': gatekeeperMutation,
     };
   }
 }
@@ -1779,14 +1777,14 @@ class ConfigManagementGitConfig {
     final syncRev = this.syncRev;
     final syncWaitSecs = this.syncWaitSecs;
     return {
-      'gcpServiceAccountEmail': ?gcpServiceAccountEmail,
-      'httpsProxy': ?httpsProxy,
-      'policyDir': ?policyDir,
-      'secretType': ?secretType,
-      'syncBranch': ?syncBranch,
-      'syncRepo': ?syncRepo,
-      'syncRev': ?syncRev,
-      'syncWaitSecs': ?syncWaitSecs,
+      if (gcpServiceAccountEmail != null) 'gcpServiceAccountEmail': gcpServiceAccountEmail,
+      if (httpsProxy != null) 'httpsProxy': httpsProxy,
+      if (policyDir != null) 'policyDir': policyDir,
+      if (secretType != null) 'secretType': secretType,
+      if (syncBranch != null) 'syncBranch': syncBranch,
+      if (syncRepo != null) 'syncRepo': syncRepo,
+      if (syncRev != null) 'syncRev': syncRev,
+      if (syncWaitSecs != null) 'syncWaitSecs': syncWaitSecs,
     };
   }
 }
@@ -1815,7 +1813,7 @@ class ConfigManagementGroupVersionKind {
     final group = this.group;
     final kind = this.kind;
     final version = this.version;
-    return {'group': ?group, 'kind': ?kind, 'version': ?version};
+    return {if (group != null) 'group': group, if (kind != null) 'kind': kind, if (version != null) 'version': version};
   }
 }
 
@@ -1850,9 +1848,9 @@ class ConfigManagementHierarchyControllerConfig {
     final enablePodTreeLabels = this.enablePodTreeLabels;
     final enabled = this.enabled;
     return {
-      'enableHierarchicalResourceQuota': ?enableHierarchicalResourceQuota,
-      'enablePodTreeLabels': ?enablePodTreeLabels,
-      'enabled': ?enabled,
+      if (enableHierarchicalResourceQuota != null) 'enableHierarchicalResourceQuota': enableHierarchicalResourceQuota,
+      if (enablePodTreeLabels != null) 'enablePodTreeLabels': enablePodTreeLabels,
+      if (enabled != null) 'enabled': enabled,
     };
   }
 }
@@ -1894,7 +1892,7 @@ class ConfigManagementHierarchyControllerDeploymentState {
   core.Map<core.String, core.dynamic> toJson() {
     final extension = this.extension;
     final hnc = this.hnc;
-    return {'extension': ?extension, 'hnc': ?hnc};
+    return {if (extension != null) 'extension': extension, if (hnc != null) 'hnc': hnc};
   }
 }
 
@@ -1925,7 +1923,7 @@ class ConfigManagementHierarchyControllerState {
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
     final version = this.version;
-    return {'state': ?state, 'version': ?version};
+    return {if (state != null) 'state': state, if (version != null) 'version': version};
   }
 }
 
@@ -1948,7 +1946,7 @@ class ConfigManagementHierarchyControllerVersion {
   core.Map<core.String, core.dynamic> toJson() {
     final extension = this.extension;
     final hnc = this.hnc;
-    return {'extension': ?extension, 'hnc': ?hnc};
+    return {if (extension != null) 'extension': extension, if (hnc != null) 'hnc': hnc};
   }
 }
 
@@ -1964,7 +1962,7 @@ class ConfigManagementInstallError {
 
   core.Map<core.String, core.dynamic> toJson() {
     final errorMessage = this.errorMessage;
-    return {'errorMessage': ?errorMessage};
+    return {if (errorMessage != null) 'errorMessage': errorMessage};
   }
 }
 
@@ -2032,11 +2030,11 @@ class ConfigManagementOciConfig {
     final syncRepo = this.syncRepo;
     final syncWaitSecs = this.syncWaitSecs;
     return {
-      'gcpServiceAccountEmail': ?gcpServiceAccountEmail,
-      'policyDir': ?policyDir,
-      'secretType': ?secretType,
-      'syncRepo': ?syncRepo,
-      'syncWaitSecs': ?syncWaitSecs,
+      if (gcpServiceAccountEmail != null) 'gcpServiceAccountEmail': gcpServiceAccountEmail,
+      if (policyDir != null) 'policyDir': policyDir,
+      if (secretType != null) 'secretType': secretType,
+      if (syncRepo != null) 'syncRepo': syncRepo,
+      if (syncWaitSecs != null) 'syncWaitSecs': syncWaitSecs,
     };
   }
 }
@@ -2083,9 +2081,9 @@ class ConfigManagementOperatorState {
     final errors = this.errors;
     final version = this.version;
     return {
-      'deploymentState': ?deploymentState,
-      'errors': ?errors,
-      'version': ?version,
+      if (deploymentState != null) 'deploymentState': deploymentState,
+      if (errors != null) 'errors': errors,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2174,15 +2172,15 @@ class ConfigManagementPolicyController {
     final templateLibraryInstalled = this.templateLibraryInstalled;
     final updateTime = this.updateTime;
     return {
-      'auditIntervalSeconds': ?auditIntervalSeconds,
-      'enabled': ?enabled,
-      'exemptableNamespaces': ?exemptableNamespaces,
-      'logDeniesEnabled': ?logDeniesEnabled,
-      'monitoring': ?monitoring,
-      'mutationEnabled': ?mutationEnabled,
-      'referentialRulesEnabled': ?referentialRulesEnabled,
-      'templateLibraryInstalled': ?templateLibraryInstalled,
-      'updateTime': ?updateTime,
+      if (auditIntervalSeconds != null) 'auditIntervalSeconds': auditIntervalSeconds,
+      if (enabled != null) 'enabled': enabled,
+      if (exemptableNamespaces != null) 'exemptableNamespaces': exemptableNamespaces,
+      if (logDeniesEnabled != null) 'logDeniesEnabled': logDeniesEnabled,
+      if (monitoring != null) 'monitoring': monitoring,
+      if (mutationEnabled != null) 'mutationEnabled': mutationEnabled,
+      if (referentialRulesEnabled != null) 'referentialRulesEnabled': referentialRulesEnabled,
+      if (templateLibraryInstalled != null) 'templateLibraryInstalled': templateLibraryInstalled,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2212,7 +2210,7 @@ class ConfigManagementPolicyControllerMigration {
   core.Map<core.String, core.dynamic> toJson() {
     final copyTime = this.copyTime;
     final stage = this.stage;
-    return {'copyTime': ?copyTime, 'stage': ?stage};
+    return {if (copyTime != null) 'copyTime': copyTime, if (stage != null) 'stage': stage};
   }
 }
 
@@ -2264,9 +2262,9 @@ class ConfigManagementPolicyControllerState {
     final migration = this.migration;
     final version = this.version;
     return {
-      'deploymentState': ?deploymentState,
-      'migration': ?migration,
-      'version': ?version,
+      if (deploymentState != null) 'deploymentState': deploymentState,
+      if (migration != null) 'migration': migration,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2284,7 +2282,7 @@ class ConfigManagementPolicyControllerVersion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final version = this.version;
-    return {'version': ?version};
+    return {if (version != null) 'version': version};
   }
 }
 
@@ -2418,13 +2416,13 @@ class ConfigManagementSpec {
     final policyController = this.policyController;
     final version = this.version;
     return {
-      'binauthz': ?binauthz,
-      'cluster': ?cluster,
-      'configSync': ?configSync,
-      'hierarchyController': ?hierarchyController,
-      'management': ?management,
-      'policyController': ?policyController,
-      'version': ?version,
+      if (binauthz != null) 'binauthz': binauthz,
+      if (cluster != null) 'cluster': cluster,
+      if (configSync != null) 'configSync': configSync,
+      if (hierarchyController != null) 'hierarchyController': hierarchyController,
+      if (management != null) 'management': management,
+      if (policyController != null) 'policyController': policyController,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2537,14 +2535,14 @@ class ConfigManagementState {
     final operatorState = this.operatorState;
     final policyControllerState = this.policyControllerState;
     return {
-      'binauthzState': ?binauthzState,
-      'clusterName': ?clusterName,
-      'configSyncState': ?configSyncState,
-      'hierarchyControllerState': ?hierarchyControllerState,
-      'kubernetesApiServerVersion': ?kubernetesApiServerVersion,
-      'membershipSpec': ?membershipSpec,
-      'operatorState': ?operatorState,
-      'policyControllerState': ?policyControllerState,
+      if (binauthzState != null) 'binauthzState': binauthzState,
+      if (clusterName != null) 'clusterName': clusterName,
+      if (configSyncState != null) 'configSyncState': configSyncState,
+      if (hierarchyControllerState != null) 'hierarchyControllerState': hierarchyControllerState,
+      if (kubernetesApiServerVersion != null) 'kubernetesApiServerVersion': kubernetesApiServerVersion,
+      if (membershipSpec != null) 'membershipSpec': membershipSpec,
+      if (operatorState != null) 'operatorState': operatorState,
+      if (policyControllerState != null) 'policyControllerState': policyControllerState,
     };
   }
 }
@@ -2584,9 +2582,9 @@ class ConfigManagementSyncError {
     final errorMessage = this.errorMessage;
     final errorResources = this.errorResources;
     return {
-      'code': ?code,
-      'errorMessage': ?errorMessage,
-      'errorResources': ?errorResources,
+      if (code != null) 'code': code,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (errorResources != null) 'errorResources': errorResources,
     };
   }
 }
@@ -2669,13 +2667,13 @@ class ConfigManagementSyncState {
     final sourceToken = this.sourceToken;
     final syncToken = this.syncToken;
     return {
-      'code': ?code,
-      'errors': ?errors,
-      'importToken': ?importToken,
-      'lastSync': ?lastSync,
-      'lastSyncTime': ?lastSyncTime,
-      'sourceToken': ?sourceToken,
-      'syncToken': ?syncToken,
+      if (code != null) 'code': code,
+      if (errors != null) 'errors': errors,
+      if (importToken != null) 'importToken': importToken,
+      if (lastSync != null) 'lastSync': lastSync,
+      if (lastSyncTime != null) 'lastSyncTime': lastSyncTime,
+      if (sourceToken != null) 'sourceToken': sourceToken,
+      if (syncToken != null) 'syncToken': syncToken,
     };
   }
 }
@@ -2786,14 +2784,14 @@ class FeatureSpec {
     final servicemesh = this.servicemesh;
     final workloadcertificate = this.workloadcertificate;
     return {
-      'cloudbuild': ?cloudbuild,
-      'configmanagement': ?configmanagement,
-      'identityservice': ?identityservice,
-      'origin': ?origin,
-      'policycontroller': ?policycontroller,
-      'rbacrolebindingactuation': ?rbacrolebindingactuation,
-      'servicemesh': ?servicemesh,
-      'workloadcertificate': ?workloadcertificate,
+      if (cloudbuild != null) 'cloudbuild': cloudbuild,
+      if (configmanagement != null) 'configmanagement': configmanagement,
+      if (identityservice != null) 'identityservice': identityservice,
+      if (origin != null) 'origin': origin,
+      if (policycontroller != null) 'policycontroller': policycontroller,
+      if (rbacrolebindingactuation != null) 'rbacrolebindingactuation': rbacrolebindingactuation,
+      if (servicemesh != null) 'servicemesh': servicemesh,
+      if (workloadcertificate != null) 'workloadcertificate': workloadcertificate,
     };
   }
 }
@@ -2915,16 +2913,16 @@ class FeatureState {
     final state = this.state;
     final workloadidentity = this.workloadidentity;
     return {
-      'appdevexperience': ?appdevexperience,
-      'clusterupgrade': ?clusterupgrade,
-      'configmanagement': ?configmanagement,
-      'identityservice': ?identityservice,
-      'metering': ?metering,
-      'policycontroller': ?policycontroller,
-      'rbacrolebindingactuation': ?rbacrolebindingactuation,
-      'servicemesh': ?servicemesh,
-      'state': ?state,
-      'workloadidentity': ?workloadidentity,
+      if (appdevexperience != null) 'appdevexperience': appdevexperience,
+      if (clusterupgrade != null) 'clusterupgrade': clusterupgrade,
+      if (configmanagement != null) 'configmanagement': configmanagement,
+      if (identityservice != null) 'identityservice': identityservice,
+      if (metering != null) 'metering': metering,
+      if (policycontroller != null) 'policycontroller': policycontroller,
+      if (rbacrolebindingactuation != null) 'rbacrolebindingactuation': rbacrolebindingactuation,
+      if (servicemesh != null) 'servicemesh': servicemesh,
+      if (state != null) 'state': state,
+      if (workloadidentity != null) 'workloadidentity': workloadidentity,
     };
   }
 }
@@ -3014,13 +3012,13 @@ class IdentityServiceAuthMethod {
     final proxy = this.proxy;
     final samlConfig = this.samlConfig;
     return {
-      'azureadConfig': ?azureadConfig,
-      'googleConfig': ?googleConfig,
-      'ldapConfig': ?ldapConfig,
-      'name': ?name,
-      'oidcConfig': ?oidcConfig,
-      'proxy': ?proxy,
-      'samlConfig': ?samlConfig,
+      if (azureadConfig != null) 'azureadConfig': azureadConfig,
+      if (googleConfig != null) 'googleConfig': googleConfig,
+      if (ldapConfig != null) 'ldapConfig': ldapConfig,
+      if (name != null) 'name': name,
+      if (oidcConfig != null) 'oidcConfig': oidcConfig,
+      if (proxy != null) 'proxy': proxy,
+      if (samlConfig != null) 'samlConfig': samlConfig,
     };
   }
 }
@@ -3098,13 +3096,13 @@ class IdentityServiceAzureADConfig {
     final tenant = this.tenant;
     final userClaim = this.userClaim;
     return {
-      'clientId': ?clientId,
-      'clientSecret': ?clientSecret,
-      'encryptedClientSecret': ?encryptedClientSecret,
-      'groupFormat': ?groupFormat,
-      'kubectlRedirectUri': ?kubectlRedirectUri,
-      'tenant': ?tenant,
-      'userClaim': ?userClaim,
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (encryptedClientSecret != null) 'encryptedClientSecret': encryptedClientSecret,
+      if (groupFormat != null) 'groupFormat': groupFormat,
+      if (kubectlRedirectUri != null) 'kubectlRedirectUri': kubectlRedirectUri,
+      if (tenant != null) 'tenant': tenant,
+      if (userClaim != null) 'userClaim': userClaim,
     };
   }
 }
@@ -3130,7 +3128,7 @@ class IdentityServiceDiagnosticInterface {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final expirationTime = this.expirationTime;
-    return {'enabled': ?enabled, 'expirationTime': ?expirationTime};
+    return {if (enabled != null) 'enabled': enabled, if (expirationTime != null) 'expirationTime': expirationTime};
   }
 }
 
@@ -3146,7 +3144,7 @@ class IdentityServiceGoogleConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disable = this.disable;
-    return {'disable': ?disable};
+    return {if (disable != null) 'disable': disable};
   }
 }
 
@@ -3190,7 +3188,7 @@ class IdentityServiceGroupConfig {
     final baseDn = this.baseDn;
     final filter = this.filter;
     final idAttribute = this.idAttribute;
-    return {'baseDn': ?baseDn, 'filter': ?filter, 'idAttribute': ?idAttribute};
+    return {if (baseDn != null) 'baseDn': baseDn, if (filter != null) 'filter': filter, if (idAttribute != null) 'idAttribute': idAttribute};
   }
 }
 
@@ -3222,8 +3220,8 @@ class IdentityServiceIdentityServiceOptions {
     final diagnosticInterface = this.diagnosticInterface;
     final sessionDuration = this.sessionDuration;
     return {
-      'diagnosticInterface': ?diagnosticInterface,
-      'sessionDuration': ?sessionDuration,
+      if (diagnosticInterface != null) 'diagnosticInterface': diagnosticInterface,
+      if (sessionDuration != null) 'sessionDuration': sessionDuration,
     };
   }
 }
@@ -3292,10 +3290,10 @@ class IdentityServiceLdapConfig {
     final serviceAccount = this.serviceAccount;
     final user = this.user;
     return {
-      'group': ?group,
-      'server': ?server,
-      'serviceAccount': ?serviceAccount,
-      'user': ?user,
+      if (group != null) 'group': group,
+      if (server != null) 'server': server,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -3415,20 +3413,20 @@ class IdentityServiceOidcConfig {
     final userClaim = this.userClaim;
     final userPrefix = this.userPrefix;
     return {
-      'certificateAuthorityData': ?certificateAuthorityData,
-      'clientId': ?clientId,
-      'clientSecret': ?clientSecret,
-      'deployCloudConsoleProxy': ?deployCloudConsoleProxy,
-      'enableAccessToken': ?enableAccessToken,
-      'encryptedClientSecret': ?encryptedClientSecret,
-      'extraParams': ?extraParams,
-      'groupPrefix': ?groupPrefix,
-      'groupsClaim': ?groupsClaim,
-      'issuerUri': ?issuerUri,
-      'kubectlRedirectUri': ?kubectlRedirectUri,
-      'scopes': ?scopes,
-      'userClaim': ?userClaim,
-      'userPrefix': ?userPrefix,
+      if (certificateAuthorityData != null) 'certificateAuthorityData': certificateAuthorityData,
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (deployCloudConsoleProxy != null) 'deployCloudConsoleProxy': deployCloudConsoleProxy,
+      if (enableAccessToken != null) 'enableAccessToken': enableAccessToken,
+      if (encryptedClientSecret != null) 'encryptedClientSecret': encryptedClientSecret,
+      if (extraParams != null) 'extraParams': extraParams,
+      if (groupPrefix != null) 'groupPrefix': groupPrefix,
+      if (groupsClaim != null) 'groupsClaim': groupsClaim,
+      if (issuerUri != null) 'issuerUri': issuerUri,
+      if (kubectlRedirectUri != null) 'kubectlRedirectUri': kubectlRedirectUri,
+      if (scopes != null) 'scopes': scopes,
+      if (userClaim != null) 'userClaim': userClaim,
+      if (userPrefix != null) 'userPrefix': userPrefix,
     };
   }
 }
@@ -3527,14 +3525,14 @@ class IdentityServiceSamlConfig {
     final userAttribute = this.userAttribute;
     final userPrefix = this.userPrefix;
     return {
-      'attributeMapping': ?attributeMapping,
-      'groupPrefix': ?groupPrefix,
-      'groupsAttribute': ?groupsAttribute,
-      'identityProviderCertificates': ?identityProviderCertificates,
-      'identityProviderId': ?identityProviderId,
-      'identityProviderSsoUri': ?identityProviderSsoUri,
-      'userAttribute': ?userAttribute,
-      'userPrefix': ?userPrefix,
+      if (attributeMapping != null) 'attributeMapping': attributeMapping,
+      if (groupPrefix != null) 'groupPrefix': groupPrefix,
+      if (groupsAttribute != null) 'groupsAttribute': groupsAttribute,
+      if (identityProviderCertificates != null) 'identityProviderCertificates': identityProviderCertificates,
+      if (identityProviderId != null) 'identityProviderId': identityProviderId,
+      if (identityProviderSsoUri != null) 'identityProviderSsoUri': identityProviderSsoUri,
+      if (userAttribute != null) 'userAttribute': userAttribute,
+      if (userPrefix != null) 'userPrefix': userPrefix,
     };
   }
 }
@@ -3593,9 +3591,9 @@ class IdentityServiceServerConfig {
     final connectionType = this.connectionType;
     final host = this.host;
     return {
-      'certificateAuthorityData': ?certificateAuthorityData,
-      'connectionType': ?connectionType,
-      'host': ?host,
+      if (certificateAuthorityData != null) 'certificateAuthorityData': certificateAuthorityData,
+      if (connectionType != null) 'connectionType': connectionType,
+      if (host != null) 'host': host,
     };
   }
 }
@@ -3623,7 +3621,7 @@ class IdentityServiceServiceAccountConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final simpleBindCredentials = this.simpleBindCredentials;
-    return {'simpleBindCredentials': ?simpleBindCredentials};
+    return {if (simpleBindCredentials != null) 'simpleBindCredentials': simpleBindCredentials};
   }
 }
 
@@ -3673,9 +3671,9 @@ class IdentityServiceSimpleBindCredentials {
     final encryptedPassword = this.encryptedPassword;
     final password = this.password;
     return {
-      'dn': ?dn,
-      'encryptedPassword': ?encryptedPassword,
-      'password': ?password,
+      if (dn != null) 'dn': dn,
+      if (encryptedPassword != null) 'encryptedPassword': encryptedPassword,
+      if (password != null) 'password': password,
     };
   }
 }
@@ -3713,8 +3711,8 @@ class IdentityServiceSpec {
     final authMethods = this.authMethods;
     final identityServiceOptions = this.identityServiceOptions;
     return {
-      'authMethods': ?authMethods,
-      'identityServiceOptions': ?identityServiceOptions,
+      if (authMethods != null) 'authMethods': authMethods,
+      if (identityServiceOptions != null) 'identityServiceOptions': identityServiceOptions,
     };
   }
 }
@@ -3766,10 +3764,10 @@ class IdentityServiceState {
     final memberConfig = this.memberConfig;
     final state = this.state;
     return {
-      'failureReason': ?failureReason,
-      'installedVersion': ?installedVersion,
-      'memberConfig': ?memberConfig,
-      'state': ?state,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (installedVersion != null) 'installedVersion': installedVersion,
+      if (memberConfig != null) 'memberConfig': memberConfig,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -3835,10 +3833,10 @@ class IdentityServiceUserConfig {
     final idAttribute = this.idAttribute;
     final loginAttribute = this.loginAttribute;
     return {
-      'baseDn': ?baseDn,
-      'filter': ?filter,
-      'idAttribute': ?idAttribute,
-      'loginAttribute': ?loginAttribute,
+      if (baseDn != null) 'baseDn': baseDn,
+      if (filter != null) 'filter': filter,
+      if (idAttribute != null) 'idAttribute': idAttribute,
+      if (loginAttribute != null) 'loginAttribute': loginAttribute,
     };
   }
 }
@@ -3872,7 +3870,7 @@ class LifecycleState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
-    return {'state': ?state};
+    return {if (state != null) 'state': state};
   }
 }
 
@@ -3901,7 +3899,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3946,9 +3944,9 @@ class ListMembershipFeaturesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'membershipFeatures': ?membershipFeatures,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (membershipFeatures != null) 'membershipFeatures': membershipFeatures,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -3995,9 +3993,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -4097,14 +4095,14 @@ class MembershipFeature {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'labels': ?labels,
-      'lifecycleState': ?lifecycleState,
-      'name': ?name,
-      'spec': ?spec,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (labels != null) 'labels': labels,
+      if (lifecycleState != null) 'lifecycleState': lifecycleState,
+      if (name != null) 'name': name,
+      if (spec != null) 'spec': spec,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4138,9 +4136,8 @@ class MeteringState {
     final preciseLastMeasuredClusterVcpuCapacity =
         this.preciseLastMeasuredClusterVcpuCapacity;
     return {
-      'lastMeasurementTime': ?lastMeasurementTime,
-      'preciseLastMeasuredClusterVcpuCapacity':
-          ?preciseLastMeasuredClusterVcpuCapacity,
+      if (lastMeasurementTime != null) 'lastMeasurementTime': lastMeasurementTime,
+      if (preciseLastMeasuredClusterVcpuCapacity != null) 'preciseLastMeasuredClusterVcpuCapacity': preciseLastMeasuredClusterVcpuCapacity,
     };
   }
 }
@@ -4214,11 +4211,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -4240,7 +4237,7 @@ class Origin {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -4261,7 +4258,7 @@ class PolicyControllerBundleInstallSpec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final exemptedNamespaces = this.exemptedNamespaces;
-    return {'exemptedNamespaces': ?exemptedNamespaces};
+    return {if (exemptedNamespaces != null) 'exemptedNamespaces': exemptedNamespaces};
   }
 }
 
@@ -4379,16 +4376,16 @@ class PolicyControllerHubConfig {
     final policyContent = this.policyContent;
     final referentialRulesEnabled = this.referentialRulesEnabled;
     return {
-      'auditIntervalSeconds': ?auditIntervalSeconds,
-      'constraintViolationLimit': ?constraintViolationLimit,
-      'deploymentConfigs': ?deploymentConfigs,
-      'exemptableNamespaces': ?exemptableNamespaces,
-      'installSpec': ?installSpec,
-      'logDeniesEnabled': ?logDeniesEnabled,
-      'monitoring': ?monitoring,
-      'mutationEnabled': ?mutationEnabled,
-      'policyContent': ?policyContent,
-      'referentialRulesEnabled': ?referentialRulesEnabled,
+      if (auditIntervalSeconds != null) 'auditIntervalSeconds': auditIntervalSeconds,
+      if (constraintViolationLimit != null) 'constraintViolationLimit': constraintViolationLimit,
+      if (deploymentConfigs != null) 'deploymentConfigs': deploymentConfigs,
+      if (exemptableNamespaces != null) 'exemptableNamespaces': exemptableNamespaces,
+      if (installSpec != null) 'installSpec': installSpec,
+      if (logDeniesEnabled != null) 'logDeniesEnabled': logDeniesEnabled,
+      if (monitoring != null) 'monitoring': monitoring,
+      if (mutationEnabled != null) 'mutationEnabled': mutationEnabled,
+      if (policyContent != null) 'policyContent': policyContent,
+      if (referentialRulesEnabled != null) 'referentialRulesEnabled': referentialRulesEnabled,
     };
   }
 }
@@ -4458,7 +4455,7 @@ class PolicyControllerOnClusterState {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final state = this.state;
-    return {'details': ?details, 'state': ?state};
+    return {if (details != null) 'details': details, if (state != null) 'state': state};
   }
 }
 
@@ -4497,7 +4494,7 @@ class PolicyControllerPolicyContentSpec {
   core.Map<core.String, core.dynamic> toJson() {
     final bundles = this.bundles;
     final templateLibrary = this.templateLibrary;
-    return {'bundles': ?bundles, 'templateLibrary': ?templateLibrary};
+    return {if (bundles != null) 'bundles': bundles, if (templateLibrary != null) 'templateLibrary': templateLibrary};
   }
 }
 
@@ -4554,9 +4551,9 @@ class PolicyControllerPolicyContentState {
     final referentialSyncConfigState = this.referentialSyncConfigState;
     final templateLibraryState = this.templateLibraryState;
     return {
-      'bundleStates': ?bundleStates,
-      'referentialSyncConfigState': ?referentialSyncConfigState,
-      'templateLibraryState': ?templateLibraryState,
+      if (bundleStates != null) 'bundleStates': bundleStates,
+      if (referentialSyncConfigState != null) 'referentialSyncConfigState': referentialSyncConfigState,
+      if (templateLibraryState != null) 'templateLibraryState': templateLibraryState,
     };
   }
 }
@@ -4624,11 +4621,11 @@ class PolicyControllerPolicyControllerDeploymentConfig {
     final podTolerations = this.podTolerations;
     final replicaCount = this.replicaCount;
     return {
-      'containerResources': ?containerResources,
-      'podAffinity': ?podAffinity,
-      'podAntiAffinity': ?podAntiAffinity,
-      'podTolerations': ?podTolerations,
-      'replicaCount': ?replicaCount,
+      if (containerResources != null) 'containerResources': containerResources,
+      if (podAffinity != null) 'podAffinity': podAffinity,
+      if (podAntiAffinity != null) 'podAntiAffinity': podAntiAffinity,
+      if (podTolerations != null) 'podTolerations': podTolerations,
+      if (replicaCount != null) 'replicaCount': replicaCount,
     };
   }
 }
@@ -4652,7 +4649,7 @@ class PolicyControllerResourceList {
   core.Map<core.String, core.dynamic> toJson() {
     final cpu = this.cpu;
     final memory = this.memory;
-    return {'cpu': ?cpu, 'memory': ?memory};
+    return {if (cpu != null) 'cpu': cpu, if (memory != null) 'memory': memory};
   }
 }
 
@@ -4685,7 +4682,7 @@ class PolicyControllerResourceRequirements {
   core.Map<core.String, core.dynamic> toJson() {
     final limits = this.limits;
     final requests = this.requests;
-    return {'limits': ?limits, 'requests': ?requests};
+    return {if (limits != null) 'limits': limits, if (requests != null) 'requests': requests};
   }
 }
 
@@ -4717,8 +4714,8 @@ class PolicyControllerSpec {
     final policyControllerHubConfig = this.policyControllerHubConfig;
     final version = this.version;
     return {
-      'policyControllerHubConfig': ?policyControllerHubConfig,
-      'version': ?version,
+      if (policyControllerHubConfig != null) 'policyControllerHubConfig': policyControllerHubConfig,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -4808,9 +4805,9 @@ class PolicyControllerState {
     final policyContentState = this.policyContentState;
     final state = this.state;
     return {
-      'componentStates': ?componentStates,
-      'policyContentState': ?policyContentState,
-      'state': ?state,
+      if (componentStates != null) 'componentStates': componentStates,
+      if (policyContentState != null) 'policyContentState': policyContentState,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -4833,7 +4830,7 @@ class PolicyControllerTemplateLibraryConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final installation = this.installation;
-    return {'installation': ?installation};
+    return {if (installation != null) 'installation': installation};
   }
 }
 
@@ -4872,10 +4869,10 @@ class PolicyControllerToleration {
     final operator = this.operator;
     final value = this.value;
     return {
-      'effect': ?effect,
-      'key': ?key,
-      'operator': ?operator,
-      'value': ?value,
+      if (effect != null) 'effect': effect,
+      if (key != null) 'key': key,
+      if (operator != null) 'operator': operator,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -4918,9 +4915,9 @@ class RBACRoleBindingActuationRBACRoleBindingState {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'description': ?description,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (description != null) 'description': description,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4959,7 +4956,7 @@ class RBACRoleBindingActuationState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rbacrolebindingStates = this.rbacrolebindingStates;
-    return {'rbacrolebindingStates': ?rbacrolebindingStates};
+    return {if (rbacrolebindingStates != null) 'rbacrolebindingStates': rbacrolebindingStates};
   }
 }
 
@@ -5019,10 +5016,10 @@ class ServiceMeshAnalysisMessage {
     final messageBase = this.messageBase;
     final resourcePaths = this.resourcePaths;
     return {
-      'args': ?args,
-      'description': ?description,
-      'messageBase': ?messageBase,
-      'resourcePaths': ?resourcePaths,
+      if (args != null) 'args': args,
+      if (description != null) 'description': description,
+      if (messageBase != null) 'messageBase': messageBase,
+      if (resourcePaths != null) 'resourcePaths': resourcePaths,
     };
   }
 }
@@ -5068,9 +5065,9 @@ class ServiceMeshAnalysisMessageBase {
     final level = this.level;
     final type = this.type;
     return {
-      'documentationUrl': ?documentationUrl,
-      'level': ?level,
-      'type': ?type,
+      if (documentationUrl != null) 'documentationUrl': documentationUrl,
+      if (level != null) 'level': level,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5230,10 +5227,10 @@ class ServiceMeshCondition {
     final documentationLink = this.documentationLink;
     final severity = this.severity;
     return {
-      'code': ?code,
-      'details': ?details,
-      'documentationLink': ?documentationLink,
-      'severity': ?severity,
+      if (code != null) 'code': code,
+      if (details != null) 'details': details,
+      if (documentationLink != null) 'documentationLink': documentationLink,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -5297,9 +5294,9 @@ class ServiceMeshControlPlaneManagement {
     final implementation = this.implementation;
     final state = this.state;
     return {
-      'details': ?details,
-      'implementation': ?implementation,
-      'state': ?state,
+      if (details != null) 'details': details,
+      if (implementation != null) 'implementation': implementation,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -5346,7 +5343,7 @@ class ServiceMeshDataPlaneManagement {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final state = this.state;
-    return {'details': ?details, 'state': ?state};
+    return {if (details != null) 'details': details, if (state != null) 'state': state};
   }
 }
 
@@ -5425,10 +5422,10 @@ class ServiceMeshSpec {
     final defaultChannel = this.defaultChannel;
     final management = this.management;
     return {
-      'configApi': ?configApi,
-      'controlPlane': ?controlPlane,
-      'defaultChannel': ?defaultChannel,
-      'management': ?management,
+      if (configApi != null) 'configApi': configApi,
+      if (controlPlane != null) 'controlPlane': controlPlane,
+      if (defaultChannel != null) 'defaultChannel': defaultChannel,
+      if (management != null) 'management': management,
     };
   }
 }
@@ -5508,11 +5505,11 @@ class ServiceMeshState {
     final controlPlaneManagement = this.controlPlaneManagement;
     final dataPlaneManagement = this.dataPlaneManagement;
     return {
-      'analysisMessages': ?analysisMessages,
-      'conditions': ?conditions,
-      'configApiVersion': ?configApiVersion,
-      'controlPlaneManagement': ?controlPlaneManagement,
-      'dataPlaneManagement': ?dataPlaneManagement,
+      if (analysisMessages != null) 'analysisMessages': analysisMessages,
+      if (conditions != null) 'conditions': conditions,
+      if (configApiVersion != null) 'configApiVersion': configApiVersion,
+      if (controlPlaneManagement != null) 'controlPlaneManagement': controlPlaneManagement,
+      if (dataPlaneManagement != null) 'dataPlaneManagement': dataPlaneManagement,
     };
   }
 }
@@ -5536,7 +5533,7 @@ class ServiceMeshStatusDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final details = this.details;
-    return {'code': ?code, 'details': ?details};
+    return {if (code != null) 'code': code, if (details != null) 'details': details};
   }
 }
 
@@ -5571,7 +5568,7 @@ class ServiceMeshType {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final displayName = this.displayName;
-    return {'code': ?code, 'displayName': ?displayName};
+    return {if (code != null) 'code': code, if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -5612,9 +5609,9 @@ class State {
     final description = this.description;
     final updateTime = this.updateTime;
     return {
-      'code': ?code,
-      'description': ?description,
-      'updateTime': ?updateTime,
+      if (code != null) 'code': code,
+      if (description != null) 'description': description,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5639,7 +5636,7 @@ class WorkloadCertificateSpec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final certificateManagement = this.certificateManagement;
-    return {'certificateManagement': ?certificateManagement};
+    return {if (certificateManagement != null) 'certificateManagement': certificateManagement};
   }
 }
 
@@ -5669,7 +5666,7 @@ class WorkloadIdentityIdentityProviderStateDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final description = this.description;
-    return {'code': ?code, 'description': ?description};
+    return {if (code != null) 'code': code, if (description != null) 'description': description};
   }
 }
 
@@ -5706,8 +5703,8 @@ class WorkloadIdentityState {
     final description = this.description;
     final identityProviderStateDetails = this.identityProviderStateDetails;
     return {
-      'description': ?description,
-      'identityProviderStateDetails': ?identityProviderStateDetails,
+      if (description != null) 'description': description,
+      if (identityProviderStateDetails != null) 'identityProviderStateDetails': identityProviderStateDetails,
     };
   }
 }

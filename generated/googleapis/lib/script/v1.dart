@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages and executes Google Apps Script projects.
@@ -206,30 +206,18 @@ class ProcessesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'userProcessFilter.deploymentId': ?userProcessFilter_deploymentId == null
-          ? null
-          : [userProcessFilter_deploymentId],
-      'userProcessFilter.endTime': ?userProcessFilter_endTime == null
-          ? null
-          : [userProcessFilter_endTime],
-      'userProcessFilter.functionName': ?userProcessFilter_functionName == null
-          ? null
-          : [userProcessFilter_functionName],
-      'userProcessFilter.projectName': ?userProcessFilter_projectName == null
-          ? null
-          : [userProcessFilter_projectName],
-      'userProcessFilter.scriptId': ?userProcessFilter_scriptId == null
-          ? null
-          : [userProcessFilter_scriptId],
-      'userProcessFilter.startTime': ?userProcessFilter_startTime == null
-          ? null
-          : [userProcessFilter_startTime],
-      'userProcessFilter.statuses': ?userProcessFilter_statuses,
-      'userProcessFilter.types': ?userProcessFilter_types,
-      'userProcessFilter.userAccessLevels': ?userProcessFilter_userAccessLevels,
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (userProcessFilter_deploymentId != null) 'userProcessFilter.deploymentId': [userProcessFilter_deploymentId],
+      if (userProcessFilter_endTime != null) 'userProcessFilter.endTime': [userProcessFilter_endTime],
+      if (userProcessFilter_functionName != null) 'userProcessFilter.functionName': [userProcessFilter_functionName],
+      if (userProcessFilter_projectName != null) 'userProcessFilter.projectName': [userProcessFilter_projectName],
+      if (userProcessFilter_scriptId != null) 'userProcessFilter.scriptId': [userProcessFilter_scriptId],
+      if (userProcessFilter_startTime != null) 'userProcessFilter.startTime': [userProcessFilter_startTime],
+      if (userProcessFilter_statuses != null) 'userProcessFilter.statuses': userProcessFilter_statuses,
+      if (userProcessFilter_types != null) 'userProcessFilter.types': userProcessFilter_types,
+      if (userProcessFilter_userAccessLevels != null) 'userProcessFilter.userAccessLevels': userProcessFilter_userAccessLevels,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/processes';
@@ -306,28 +294,17 @@ class ProcessesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'scriptId': ?scriptId == null ? null : [scriptId],
-      'scriptProcessFilter.deploymentId':
-          ?scriptProcessFilter_deploymentId == null
-          ? null
-          : [scriptProcessFilter_deploymentId],
-      'scriptProcessFilter.endTime': ?scriptProcessFilter_endTime == null
-          ? null
-          : [scriptProcessFilter_endTime],
-      'scriptProcessFilter.functionName':
-          ?scriptProcessFilter_functionName == null
-          ? null
-          : [scriptProcessFilter_functionName],
-      'scriptProcessFilter.startTime': ?scriptProcessFilter_startTime == null
-          ? null
-          : [scriptProcessFilter_startTime],
-      'scriptProcessFilter.statuses': ?scriptProcessFilter_statuses,
-      'scriptProcessFilter.types': ?scriptProcessFilter_types,
-      'scriptProcessFilter.userAccessLevels':
-          ?scriptProcessFilter_userAccessLevels,
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (scriptId != null) 'scriptId': [scriptId],
+      if (scriptProcessFilter_deploymentId != null) 'scriptProcessFilter.deploymentId': [scriptProcessFilter_deploymentId],
+      if (scriptProcessFilter_endTime != null) 'scriptProcessFilter.endTime': [scriptProcessFilter_endTime],
+      if (scriptProcessFilter_functionName != null) 'scriptProcessFilter.functionName': [scriptProcessFilter_functionName],
+      if (scriptProcessFilter_startTime != null) 'scriptProcessFilter.startTime': [scriptProcessFilter_startTime],
+      if (scriptProcessFilter_statuses != null) 'scriptProcessFilter.statuses': scriptProcessFilter_statuses,
+      if (scriptProcessFilter_types != null) 'scriptProcessFilter.types': scriptProcessFilter_types,
+      if (scriptProcessFilter_userAccessLevels != null) 'scriptProcessFilter.userAccessLevels': scriptProcessFilter_userAccessLevels,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/processes:listScriptProcesses';
@@ -375,7 +352,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/projects';
@@ -410,7 +387,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/projects/' + commons.escapeVariable('$scriptId');
@@ -449,8 +426,8 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'versionNumber': ?versionNumber == null ? null : ['${versionNumber}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (versionNumber != null) 'versionNumber': ['${versionNumber}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -499,13 +476,9 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'metricsFilter.deploymentId': ?metricsFilter_deploymentId == null
-          ? null
-          : [metricsFilter_deploymentId],
-      'metricsGranularity': ?metricsGranularity == null
-          ? null
-          : [metricsGranularity],
-      'fields': ?$fields == null ? null : [$fields],
+      if (metricsFilter_deploymentId != null) 'metricsFilter.deploymentId': [metricsFilter_deploymentId],
+      if (metricsGranularity != null) 'metricsGranularity': [metricsGranularity],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -549,7 +522,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -596,7 +569,7 @@ class ProjectsDeploymentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -637,7 +610,7 @@ class ProjectsDeploymentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -678,7 +651,7 @@ class ProjectsDeploymentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -727,9 +700,9 @@ class ProjectsDeploymentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -773,7 +746,7 @@ class ProjectsDeploymentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -825,7 +798,7 @@ class ProjectsVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -864,7 +837,7 @@ class ProjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -911,9 +884,9 @@ class ProjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -962,7 +935,7 @@ class ScriptsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/scripts/' + commons.escapeVariable('$scriptId') + ':run';
@@ -1005,7 +978,7 @@ class Content {
   core.Map<core.String, core.dynamic> toJson() {
     final files = this.files;
     final scriptId = this.scriptId;
-    return {'files': ?files, 'scriptId': ?scriptId};
+    return {if (files != null) 'files': files, if (scriptId != null) 'scriptId': scriptId};
   }
 }
 
@@ -1031,7 +1004,7 @@ class CreateProjectRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final parentId = this.parentId;
     final title = this.title;
-    return {'parentId': ?parentId, 'title': ?title};
+    return {if (parentId != null) 'parentId': parentId, if (title != null) 'title': title};
   }
 }
 
@@ -1081,10 +1054,10 @@ class Deployment {
     final entryPoints = this.entryPoints;
     final updateTime = this.updateTime;
     return {
-      'deploymentConfig': ?deploymentConfig,
-      'deploymentId': ?deploymentId,
-      'entryPoints': ?entryPoints,
-      'updateTime': ?updateTime,
+      if (deploymentConfig != null) 'deploymentConfig': deploymentConfig,
+      if (deploymentId != null) 'deploymentId': deploymentId,
+      if (entryPoints != null) 'entryPoints': entryPoints,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -1124,10 +1097,10 @@ class DeploymentConfig {
     final scriptId = this.scriptId;
     final versionNumber = this.versionNumber;
     return {
-      'description': ?description,
-      'manifestFileName': ?manifestFileName,
-      'scriptId': ?scriptId,
-      'versionNumber': ?versionNumber,
+      if (description != null) 'description': description,
+      if (manifestFileName != null) 'manifestFileName': manifestFileName,
+      if (scriptId != null) 'scriptId': scriptId,
+      if (versionNumber != null) 'versionNumber': versionNumber,
     };
   }
 }
@@ -1187,10 +1160,10 @@ class EntryPoint {
     final executionApi = this.executionApi;
     final webApp = this.webApp;
     return {
-      'addOn': ?addOn,
-      'entryPointType': ?entryPointType,
-      'executionApi': ?executionApi,
-      'webApp': ?webApp,
+      if (addOn != null) 'addOn': addOn,
+      if (entryPointType != null) 'entryPointType': entryPointType,
+      if (executionApi != null) 'executionApi': executionApi,
+      if (webApp != null) 'webApp': webApp,
     };
   }
 }
@@ -1263,10 +1236,10 @@ class ExecutionRequest {
     final parameters = this.parameters;
     final sessionState = this.sessionState;
     return {
-      'devMode': ?devMode,
-      'function': ?function,
-      'parameters': ?parameters,
-      'sessionState': ?sessionState,
+      if (devMode != null) 'devMode': devMode,
+      if (function != null) 'function': function,
+      if (parameters != null) 'parameters': parameters,
+      if (sessionState != null) 'sessionState': sessionState,
     };
   }
 }
@@ -1349,13 +1322,13 @@ class File {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'functionSet': ?functionSet,
-      'lastModifyUser': ?lastModifyUser,
-      'name': ?name,
-      'source': ?source,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (functionSet != null) 'functionSet': functionSet,
+      if (lastModifyUser != null) 'lastModifyUser': lastModifyUser,
+      if (name != null) 'name': name,
+      if (source != null) 'source': source,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -1411,12 +1384,12 @@ class GoogleAppsScriptTypeAddOnEntryPoint {
     final reportIssueUrl = this.reportIssueUrl;
     final title = this.title;
     return {
-      'addOnType': ?addOnType,
-      'description': ?description,
-      'helpUrl': ?helpUrl,
-      'postInstallTipUrl': ?postInstallTipUrl,
-      'reportIssueUrl': ?reportIssueUrl,
-      'title': ?title,
+      if (addOnType != null) 'addOnType': addOnType,
+      if (description != null) 'description': description,
+      if (helpUrl != null) 'helpUrl': helpUrl,
+      if (postInstallTipUrl != null) 'postInstallTipUrl': postInstallTipUrl,
+      if (reportIssueUrl != null) 'reportIssueUrl': reportIssueUrl,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1443,7 +1416,7 @@ class GoogleAppsScriptTypeExecutionApiConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final access = this.access;
-    return {'access': ?access};
+    return {if (access != null) 'access': access};
   }
 }
 
@@ -1466,7 +1439,7 @@ class GoogleAppsScriptTypeExecutionApiEntryPoint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entryPointConfig = this.entryPointConfig;
-    return {'entryPointConfig': ?entryPointConfig};
+    return {if (entryPointConfig != null) 'entryPointConfig': entryPointConfig};
   }
 }
 
@@ -1491,7 +1464,7 @@ class GoogleAppsScriptTypeFunction {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final parameters = this.parameters;
-    return {'name': ?name, 'parameters': ?parameters};
+    return {if (name != null) 'name': name, if (parameters != null) 'parameters': parameters};
   }
 }
 
@@ -1517,7 +1490,7 @@ class GoogleAppsScriptTypeFunctionSet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -1617,14 +1590,14 @@ class GoogleAppsScriptTypeProcess {
     final startTime = this.startTime;
     final userAccessLevel = this.userAccessLevel;
     return {
-      'duration': ?duration,
-      'functionName': ?functionName,
-      'processStatus': ?processStatus,
-      'processType': ?processType,
-      'projectName': ?projectName,
-      'runtimeVersion': ?runtimeVersion,
-      'startTime': ?startTime,
-      'userAccessLevel': ?userAccessLevel,
+      if (duration != null) 'duration': duration,
+      if (functionName != null) 'functionName': functionName,
+      if (processStatus != null) 'processStatus': processStatus,
+      if (processType != null) 'processType': processType,
+      if (projectName != null) 'projectName': projectName,
+      if (runtimeVersion != null) 'runtimeVersion': runtimeVersion,
+      if (startTime != null) 'startTime': startTime,
+      if (userAccessLevel != null) 'userAccessLevel': userAccessLevel,
     };
   }
 }
@@ -1659,10 +1632,10 @@ class GoogleAppsScriptTypeUser {
     final name = this.name;
     final photoUrl = this.photoUrl;
     return {
-      'domain': ?domain,
-      'email': ?email,
-      'name': ?name,
-      'photoUrl': ?photoUrl,
+      if (domain != null) 'domain': domain,
+      if (email != null) 'email': email,
+      if (name != null) 'name': name,
+      if (photoUrl != null) 'photoUrl': photoUrl,
     };
   }
 }
@@ -1701,7 +1674,7 @@ class GoogleAppsScriptTypeWebAppConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final access = this.access;
     final executeAs = this.executeAs;
-    return {'access': ?access, 'executeAs': ?executeAs};
+    return {if (access != null) 'access': access, if (executeAs != null) 'executeAs': executeAs};
   }
 }
 
@@ -1729,7 +1702,7 @@ class GoogleAppsScriptTypeWebAppEntryPoint {
   core.Map<core.String, core.dynamic> toJson() {
     final entryPointConfig = this.entryPointConfig;
     final url = this.url;
-    return {'entryPointConfig': ?entryPointConfig, 'url': ?url};
+    return {if (entryPointConfig != null) 'entryPointConfig': entryPointConfig, if (url != null) 'url': url};
   }
 }
 
@@ -1759,7 +1732,7 @@ class ListDeploymentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final deployments = this.deployments;
     final nextPageToken = this.nextPageToken;
-    return {'deployments': ?deployments, 'nextPageToken': ?nextPageToken};
+    return {if (deployments != null) 'deployments': deployments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1790,7 +1763,7 @@ class ListScriptProcessesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final processes = this.processes;
-    return {'nextPageToken': ?nextPageToken, 'processes': ?processes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (processes != null) 'processes': processes};
   }
 }
 
@@ -1821,7 +1794,7 @@ class ListUserProcessesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final processes = this.processes;
-    return {'nextPageToken': ?nextPageToken, 'processes': ?processes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (processes != null) 'processes': processes};
   }
 }
 
@@ -1852,7 +1825,7 @@ class ListVersionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final versions = this.versions;
-    return {'nextPageToken': ?nextPageToken, 'versions': ?versions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (versions != null) 'versions': versions};
   }
 }
 
@@ -1900,9 +1873,9 @@ class Metrics {
     final failedExecutions = this.failedExecutions;
     final totalExecutions = this.totalExecutions;
     return {
-      'activeUsers': ?activeUsers,
-      'failedExecutions': ?failedExecutions,
-      'totalExecutions': ?totalExecutions,
+      if (activeUsers != null) 'activeUsers': activeUsers,
+      if (failedExecutions != null) 'failedExecutions': failedExecutions,
+      if (totalExecutions != null) 'totalExecutions': totalExecutions,
     };
   }
 }
@@ -1931,7 +1904,7 @@ class MetricsValue {
     final endTime = this.endTime;
     final startTime = this.startTime;
     final value = this.value;
-    return {'endTime': ?endTime, 'startTime': ?startTime, 'value': ?value};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime, if (value != null) 'value': value};
   }
 }
 
@@ -1995,7 +1968,7 @@ class Operation {
     final done = this.done;
     final error = this.error;
     final response = this.response;
-    return {'done': ?done, 'error': ?error, 'response': ?response};
+    return {if (done != null) 'done': done, if (error != null) 'error': error, if (response != null) 'response': response};
   }
 }
 
@@ -2063,13 +2036,13 @@ class Project {
     final title = this.title;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'lastModifyUser': ?lastModifyUser,
-      'parentId': ?parentId,
-      'scriptId': ?scriptId,
-      'title': ?title,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (lastModifyUser != null) 'lastModifyUser': lastModifyUser,
+      if (parentId != null) 'parentId': parentId,
+      if (scriptId != null) 'scriptId': scriptId,
+      if (title != null) 'title': title,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2113,7 +2086,7 @@ class Status {
     final code = this.code;
     final details = this.details;
     final message = this.message;
-    return {'code': ?code, 'details': ?details, 'message': ?message};
+    return {if (code != null) 'code': code, if (details != null) 'details': details, if (message != null) 'message': message};
   }
 }
 
@@ -2136,7 +2109,7 @@ class UpdateDeploymentRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deploymentConfig = this.deploymentConfig;
-    return {'deploymentConfig': ?deploymentConfig};
+    return {if (deploymentConfig != null) 'deploymentConfig': deploymentConfig};
   }
 }
 
@@ -2182,10 +2155,10 @@ class Version {
     final scriptId = this.scriptId;
     final versionNumber = this.versionNumber;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'scriptId': ?scriptId,
-      'versionNumber': ?versionNumber,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (scriptId != null) 'scriptId': scriptId,
+      if (versionNumber != null) 'versionNumber': versionNumber,
     };
   }
 }

@@ -34,12 +34,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -122,7 +122,7 @@ class AccountsLoyaltyCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -208,12 +208,12 @@ class AddressInfo {
     final regionCode = this.regionCode;
     final state = this.state;
     return {
-      'city': ?city,
-      'familyName': ?familyName,
-      'givenName': ?givenName,
-      'postalCode': ?postalCode,
-      'regionCode': ?regionCode,
-      'state': ?state,
+      if (city != null) 'city': city,
+      if (familyName != null) 'familyName': familyName,
+      if (givenName != null) 'givenName': givenName,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -268,9 +268,9 @@ class LoyaltyCustomer {
     final pointBalance = this.pointBalance;
     final userIdentifier = this.userIdentifier;
     return {
-      'loyaltyTier': ?loyaltyTier,
-      'pointBalance': ?pointBalance,
-      'userIdentifier': ?userIdentifier,
+      if (loyaltyTier != null) 'loyaltyTier': loyaltyTier,
+      if (pointBalance != null) 'pointBalance': pointBalance,
+      if (userIdentifier != null) 'userIdentifier': userIdentifier,
     };
   }
 }
@@ -295,7 +295,7 @@ class ManageLoyaltyCustomerMatchRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final loyaltyCustomer = this.loyaltyCustomer;
-    return {'loyaltyCustomer': ?loyaltyCustomer};
+    return {if (loyaltyCustomer != null) 'loyaltyCustomer': loyaltyCustomer};
   }
 }
 
@@ -321,7 +321,7 @@ class ManageLoyaltyCustomerMatchResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final loyaltyCustomer = this.loyaltyCustomer;
-    return {'loyaltyCustomer': ?loyaltyCustomer};
+    return {if (loyaltyCustomer != null) 'loyaltyCustomer': loyaltyCustomer};
   }
 }
 
@@ -364,9 +364,9 @@ class UserIdentifier {
     final emailAddress = this.emailAddress;
     final phoneNumber = this.phoneNumber;
     return {
-      'address': ?address,
-      'emailAddress': ?emailAddress,
-      'phoneNumber': ?phoneNumber,
+      if (address != null) 'address': address,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }

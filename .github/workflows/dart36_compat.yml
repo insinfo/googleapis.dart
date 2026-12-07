@@ -1,0 +1,68 @@
+# CI of the unofficial `dart-3.6` fork branch: googleapis_compat,
+# googleapis_auth_compat and discoveryapis_commons_compat must resolve, analyze
+# and pass their tests on Dart 3.6.2 (the minimum supported SDK) and on stable.
+name: Dart 3.6 compat
+
+on:
+  push:
+    branches: [dart-3.6]
+  pull_request:
+    branches: [dart-3.6]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  PUB_ENVIRONMENT: bot.github
+
+jobs:
+  check:
+    name: SDK ${{ matrix.sdk }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        sdk: ['3.6.2', stable]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart --version
+
+      - name: dart pub get (workspace)
+        run: dart pub get
+
+      - name: No Dart 3.8 null-aware elements left
+        run: >-
+          dart run tool/dart36/downgrade_null_aware_elements.dart --check
+          discoveryapis_commons googleapis_auth generated/googleapis
+
+      - name: Analyze discoveryapis_commons_compat
+        working-directory: discoveryapis_commons
+        run: dart analyze .
+      - name: Analyze googleapis_auth_compat
+        working-directory: googleapis_auth
+        run: dart analyze .
+      - name: Analyze googleapis_compat (lib, example, test)
+        working-directory: generated/googleapis
+        run: dart analyze .
+
+      - name: Test discoveryapis_commons_compat
+        working-directory: discoveryapis_commons
+        run: dart test -p vm
+      - name: Test googleapis_auth_compat (vm)
+        working-directory: googleapis_auth
+        run: dart test -p vm
+      - name: Test googleapis_auth_compat (chrome, dart2js)
+        working-directory: googleapis_auth
+        run: dart test -p chrome --compiler dart2js
+      - name: Test googleapis_compat (full generated suite)
+        working-directory: generated/googleapis
+        run: dart test -p vm

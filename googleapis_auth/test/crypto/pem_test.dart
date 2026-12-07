@@ -8,7 +8,7 @@
 
 import 'dart:convert';
 
-import 'package:googleapis_auth/src/crypto/pem.dart';
+import 'package:googleapis_auth_compat/src/crypto/pem.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';

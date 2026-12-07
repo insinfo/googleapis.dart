@@ -47,13 +47,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Creates short-lived credentials for impersonating IAM service accounts.
@@ -120,7 +120,7 @@ class LocationsWorkforcePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/allowedLocations';
@@ -185,7 +185,7 @@ class ProjectsLocationsWorkloadIdentityPoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/allowedLocations';
@@ -236,7 +236,7 @@ class ProjectsServiceAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':generateAccessToken';
@@ -281,7 +281,7 @@ class ProjectsServiceAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':generateIdToken';
@@ -320,7 +320,7 @@ class ProjectsServiceAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/allowedLocations';
@@ -364,7 +364,7 @@ class ProjectsServiceAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':signBlob';
@@ -409,7 +409,7 @@ class ProjectsServiceAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':signJwt';
@@ -479,7 +479,7 @@ class GenerateAccessTokenRequest {
     final delegates = this.delegates;
     final lifetime = this.lifetime;
     final scope = this.scope;
-    return {'delegates': ?delegates, 'lifetime': ?lifetime, 'scope': ?scope};
+    return {if (delegates != null) 'delegates': delegates, if (lifetime != null) 'lifetime': lifetime, if (scope != null) 'scope': scope};
   }
 }
 
@@ -503,7 +503,7 @@ class GenerateAccessTokenResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accessToken = this.accessToken;
     final expireTime = this.expireTime;
-    return {'accessToken': ?accessToken, 'expireTime': ?expireTime};
+    return {if (accessToken != null) 'accessToken': accessToken, if (expireTime != null) 'expireTime': expireTime};
   }
 }
 
@@ -563,10 +563,10 @@ class GenerateIdTokenRequest {
     final includeEmail = this.includeEmail;
     final organizationNumberIncluded = this.organizationNumberIncluded;
     return {
-      'audience': ?audience,
-      'delegates': ?delegates,
-      'includeEmail': ?includeEmail,
-      'organizationNumberIncluded': ?organizationNumberIncluded,
+      if (audience != null) 'audience': audience,
+      if (delegates != null) 'delegates': delegates,
+      if (includeEmail != null) 'includeEmail': includeEmail,
+      if (organizationNumberIncluded != null) 'organizationNumberIncluded': organizationNumberIncluded,
     };
   }
 }
@@ -591,7 +591,7 @@ class GenerateIdTokenResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final token = this.token;
-    return {'token': ?token};
+    return {if (token != null) 'token': token};
   }
 }
 
@@ -637,7 +637,7 @@ class SignBlobRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final delegates = this.delegates;
     final payload = this.payload;
-    return {'delegates': ?delegates, 'payload': ?payload};
+    return {if (delegates != null) 'delegates': delegates, if (payload != null) 'payload': payload};
   }
 }
 
@@ -683,7 +683,7 @@ class SignBlobResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final keyId = this.keyId;
     final signedBlob = this.signedBlob;
-    return {'keyId': ?keyId, 'signedBlob': ?signedBlob};
+    return {if (keyId != null) 'keyId': keyId, if (signedBlob != null) 'signedBlob': signedBlob};
   }
 }
 
@@ -723,7 +723,7 @@ class SignJwtRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final delegates = this.delegates;
     final payload = this.payload;
-    return {'delegates': ?delegates, 'payload': ?payload};
+    return {if (delegates != null) 'delegates': delegates, if (payload != null) 'payload': payload};
   }
 }
 
@@ -762,7 +762,7 @@ class SignJwtResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final keyId = this.keyId;
     final signedJwt = this.signedJwt;
-    return {'keyId': ?keyId, 'signedJwt': ?signedJwt};
+    return {if (keyId != null) 'keyId': keyId, if (signedJwt != null) 'signedJwt': signedJwt};
   }
 }
 

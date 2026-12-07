@@ -7,9 +7,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:googleapis_auth/src/adc_utils.dart'
+import 'package:googleapis_auth_compat/src/adc_utils.dart'
     show fromApplicationsCredentialsFile;
-import 'package:googleapis_auth/src/known_uris.dart';
+import 'package:googleapis_auth_compat/src/known_uris.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
 

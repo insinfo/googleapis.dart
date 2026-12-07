@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -106,7 +106,7 @@ class AccountsConversionSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -150,7 +150,7 @@ class AccountsConversionSourcesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'conversions/v1/' + core.Uri.encodeFull('$name');
@@ -186,7 +186,7 @@ class AccountsConversionSourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'conversions/v1/' + core.Uri.encodeFull('$name');
@@ -238,10 +238,10 @@ class AccountsConversionSourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -297,8 +297,8 @@ class AccountsConversionSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'conversions/v1/' + core.Uri.encodeFull('$name');
@@ -343,7 +343,7 @@ class AccountsConversionSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'conversions/v1/' + core.Uri.encodeFull('$name') + ':undelete';
@@ -418,9 +418,9 @@ class AttributionSettings {
     final attributionModel = this.attributionModel;
     final conversionType = this.conversionType;
     return {
-      'attributionLookbackWindowDays': ?attributionLookbackWindowDays,
-      'attributionModel': ?attributionModel,
-      'conversionType': ?conversionType,
+      if (attributionLookbackWindowDays != null) 'attributionLookbackWindowDays': attributionLookbackWindowDays,
+      if (attributionModel != null) 'attributionModel': attributionModel,
+      if (conversionType != null) 'conversionType': conversionType,
     };
   }
 }
@@ -517,12 +517,12 @@ class ConversionSource {
     final name = this.name;
     final state = this.state;
     return {
-      'controller': ?controller,
-      'expireTime': ?expireTime,
-      'googleAnalyticsLink': ?googleAnalyticsLink,
-      'merchantCenterDestination': ?merchantCenterDestination,
-      'name': ?name,
-      'state': ?state,
+      if (controller != null) 'controller': controller,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (googleAnalyticsLink != null) 'googleAnalyticsLink': googleAnalyticsLink,
+      if (merchantCenterDestination != null) 'merchantCenterDestination': merchantCenterDestination,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -551,7 +551,7 @@ class ConversionType {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final report = this.report;
-    return {'name': ?name, 'report': ?report};
+    return {if (name != null) 'name': name, if (report != null) 'report': report};
   }
 }
 
@@ -604,9 +604,9 @@ class GoogleAnalyticsLink {
     final property = this.property;
     final propertyId = this.propertyId;
     return {
-      'attributionSettings': ?attributionSettings,
-      'property': ?property,
-      'propertyId': ?propertyId,
+      if (attributionSettings != null) 'attributionSettings': attributionSettings,
+      if (property != null) 'property': property,
+      if (propertyId != null) 'propertyId': propertyId,
     };
   }
 }
@@ -637,8 +637,8 @@ class ListConversionSourcesResponse {
     final conversionSources = this.conversionSources;
     final nextPageToken = this.nextPageToken;
     return {
-      'conversionSources': ?conversionSources,
-      'nextPageToken': ?nextPageToken,
+      if (conversionSources != null) 'conversionSources': conversionSources,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -699,10 +699,10 @@ class MerchantCenterDestination {
     final destination = this.destination;
     final displayName = this.displayName;
     return {
-      'attributionSettings': ?attributionSettings,
-      'currencyCode': ?currencyCode,
-      'destination': ?destination,
-      'displayName': ?displayName,
+      if (attributionSettings != null) 'attributionSettings': attributionSettings,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (destination != null) 'destination': destination,
+      if (displayName != null) 'displayName': displayName,
     };
   }
 }

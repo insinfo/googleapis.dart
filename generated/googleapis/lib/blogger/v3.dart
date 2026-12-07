@@ -42,12 +42,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Blogger API provides access to posts, comments and pages of a Blogger
@@ -115,8 +115,8 @@ class BlogUserInfosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxPosts': ?maxPosts == null ? null : ['${maxPosts}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxPosts != null) 'maxPosts': ['${maxPosts}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -173,9 +173,9 @@ class BlogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxPosts': ?maxPosts == null ? null : ['${maxPosts}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxPosts != null) 'maxPosts': ['${maxPosts}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId');
@@ -218,8 +218,8 @@ class BlogsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'url': [url],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v3/blogs/byurl';
@@ -270,11 +270,11 @@ class BlogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fetchUserInfo': ?fetchUserInfo == null ? null : ['${fetchUserInfo}'],
-      'role': ?role,
-      'status': ?status,
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchUserInfo != null) 'fetchUserInfo': ['${fetchUserInfo}'],
+      if (role != null) 'role': role,
+      if (status != null) 'status': status,
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/users/' + commons.escapeVariable('$userId') + '/blogs';
@@ -320,7 +320,7 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -365,7 +365,7 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -419,8 +419,8 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -494,14 +494,14 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endDate': ?endDate == null ? null : [endDate],
-      'fetchBodies': ?fetchBodies == null ? null : ['${fetchBodies}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startDate': ?startDate == null ? null : [startDate],
-      'status': ?status == null ? null : [status],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endDate != null) 'endDate': [endDate],
+      if (fetchBodies != null) 'fetchBodies': ['${fetchBodies}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startDate != null) 'startDate': [startDate],
+      if (status != null) 'status': [status],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -560,13 +560,13 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endDate': ?endDate == null ? null : [endDate],
-      'fetchBodies': ?fetchBodies == null ? null : ['${fetchBodies}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startDate': ?startDate == null ? null : [startDate],
-      'status': ?status,
-      'fields': ?$fields == null ? null : [$fields],
+      if (endDate != null) 'endDate': [endDate],
+      if (fetchBodies != null) 'fetchBodies': ['${fetchBodies}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startDate != null) 'startDate': [startDate],
+      if (status != null) 'status': status,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId') + '/comments';
@@ -608,7 +608,7 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -655,7 +655,7 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -705,8 +705,8 @@ class PageViewsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'range': ?range,
-      'fields': ?$fields == null ? null : [$fields],
+      if (range != null) 'range': range,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId') + '/pageviews';
@@ -750,8 +750,8 @@ class PagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useTrash': ?useTrash == null ? null : ['${useTrash}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useTrash != null) 'useTrash': ['${useTrash}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -800,8 +800,8 @@ class PagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -846,8 +846,8 @@ class PagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'isDraft': ?isDraft == null ? null : ['${isDraft}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (isDraft != null) 'isDraft': ['${isDraft}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId') + '/pages';
@@ -902,12 +902,12 @@ class PagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fetchBodies': ?fetchBodies == null ? null : ['${fetchBodies}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'status': ?status,
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchBodies != null) 'fetchBodies': ['${fetchBodies}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (status != null) 'status': status,
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId') + '/pages';
@@ -954,9 +954,9 @@ class PagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'publish': ?publish_1 == null ? null : ['${publish_1}'],
-      'revert': ?revert_1 == null ? null : ['${revert_1}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (publish_1 != null) 'publish': ['${publish_1}'],
+      if (revert_1 != null) 'revert': ['${revert_1}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -998,7 +998,7 @@ class PagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1040,7 +1040,7 @@ class PagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1092,9 +1092,9 @@ class PagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'publish': ?publish_1 == null ? null : ['${publish_1}'],
-      'revert': ?revert_1 == null ? null : ['${revert_1}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (publish_1 != null) 'publish': ['${publish_1}'],
+      if (revert_1 != null) 'revert': ['${revert_1}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1148,8 +1148,8 @@ class PostUserInfosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxComments': ?maxComments == null ? null : ['${maxComments}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxComments != null) 'maxComments': ['${maxComments}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1230,16 +1230,16 @@ class PostUserInfosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endDate': ?endDate == null ? null : [endDate],
-      'fetchBodies': ?fetchBodies == null ? null : ['${fetchBodies}'],
-      'labels': ?labels == null ? null : [labels],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startDate': ?startDate == null ? null : [startDate],
-      'status': ?status,
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endDate != null) 'endDate': [endDate],
+      if (fetchBodies != null) 'fetchBodies': ['${fetchBodies}'],
+      if (labels != null) 'labels': [labels],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startDate != null) 'startDate': [startDate],
+      if (status != null) 'status': status,
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1290,8 +1290,8 @@ class PostsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useTrash': ?useTrash == null ? null : ['${useTrash}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useTrash != null) 'useTrash': ['${useTrash}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1349,11 +1349,11 @@ class PostsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fetchBody': ?fetchBody == null ? null : ['${fetchBody}'],
-      'fetchImages': ?fetchImages == null ? null : ['${fetchImages}'],
-      'maxComments': ?maxComments == null ? null : ['${maxComments}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchBody != null) 'fetchBody': ['${fetchBody}'],
+      if (fetchImages != null) 'fetchImages': ['${fetchImages}'],
+      if (maxComments != null) 'maxComments': ['${maxComments}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1406,9 +1406,9 @@ class PostsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'path': [path],
-      'maxComments': ?maxComments == null ? null : ['${maxComments}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxComments != null) 'maxComments': ['${maxComments}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1456,10 +1456,10 @@ class PostsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fetchBody': ?fetchBody == null ? null : ['${fetchBody}'],
-      'fetchImages': ?fetchImages == null ? null : ['${fetchImages}'],
-      'isDraft': ?isDraft == null ? null : ['${isDraft}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchBody != null) 'fetchBody': ['${fetchBody}'],
+      if (fetchImages != null) 'fetchImages': ['${fetchImages}'],
+      if (isDraft != null) 'isDraft': ['${isDraft}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId') + '/posts';
@@ -1540,18 +1540,18 @@ class PostsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endDate': ?endDate == null ? null : [endDate],
-      'fetchBodies': ?fetchBodies == null ? null : ['${fetchBodies}'],
-      'fetchImages': ?fetchImages == null ? null : ['${fetchImages}'],
-      'labels': ?labels == null ? null : [labels],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'sortOption': ?sortOption == null ? null : [sortOption],
-      'startDate': ?startDate == null ? null : [startDate],
-      'status': ?status,
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endDate != null) 'endDate': [endDate],
+      if (fetchBodies != null) 'fetchBodies': ['${fetchBodies}'],
+      if (fetchImages != null) 'fetchImages': ['${fetchImages}'],
+      if (labels != null) 'labels': [labels],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (sortOption != null) 'sortOption': [sortOption],
+      if (startDate != null) 'startDate': [startDate],
+      if (status != null) 'status': status,
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/blogs/' + commons.escapeVariable('$blogId') + '/posts';
@@ -1607,12 +1607,12 @@ class PostsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fetchBody': ?fetchBody == null ? null : ['${fetchBody}'],
-      'fetchImages': ?fetchImages == null ? null : ['${fetchImages}'],
-      'maxComments': ?maxComments == null ? null : ['${maxComments}'],
-      'publish': ?publish_1 == null ? null : ['${publish_1}'],
-      'revert': ?revert_1 == null ? null : ['${revert_1}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchBody != null) 'fetchBody': ['${fetchBody}'],
+      if (fetchImages != null) 'fetchImages': ['${fetchImages}'],
+      if (maxComments != null) 'maxComments': ['${maxComments}'],
+      if (publish_1 != null) 'publish': ['${publish_1}'],
+      if (revert_1 != null) 'revert': ['${revert_1}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1657,8 +1657,8 @@ class PostsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'publishDate': ?publishDate == null ? null : [publishDate],
-      'fields': ?$fields == null ? null : [$fields],
+      if (publishDate != null) 'publishDate': [publishDate],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1700,7 +1700,7 @@ class PostsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1753,9 +1753,9 @@ class PostsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'q': [q],
-      'fetchBodies': ?fetchBodies == null ? null : ['${fetchBodies}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchBodies != null) 'fetchBodies': ['${fetchBodies}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1812,12 +1812,12 @@ class PostsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fetchBody': ?fetchBody == null ? null : ['${fetchBody}'],
-      'fetchImages': ?fetchImages == null ? null : ['${fetchImages}'],
-      'maxComments': ?maxComments == null ? null : ['${maxComments}'],
-      'publish': ?publish_1 == null ? null : ['${publish_1}'],
-      'revert': ?revert_1 == null ? null : ['${revert_1}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fetchBody != null) 'fetchBody': ['${fetchBody}'],
+      if (fetchImages != null) 'fetchImages': ['${fetchImages}'],
+      if (maxComments != null) 'maxComments': ['${maxComments}'],
+      if (publish_1 != null) 'publish': ['${publish_1}'],
+      if (revert_1 != null) 'revert': ['${revert_1}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1859,7 +1859,7 @@ class UsersResource {
   /// this method will complete with the same error.
   async.Future<User> get(core.String userId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/users/' + commons.escapeVariable('$userId');
@@ -1897,7 +1897,7 @@ class BlogLocale {
     final country = this.country;
     final language = this.language;
     final variant = this.variant;
-    return {'country': ?country, 'language': ?language, 'variant': ?variant};
+    return {if (country != null) 'country': country, if (language != null) 'language': language, if (variant != null) 'variant': variant};
   }
 }
 
@@ -1920,7 +1920,7 @@ class BlogPages {
   core.Map<core.String, core.dynamic> toJson() {
     final selfLink = this.selfLink;
     final totalItems = this.totalItems;
-    return {'selfLink': ?selfLink, 'totalItems': ?totalItems};
+    return {if (selfLink != null) 'selfLink': selfLink, if (totalItems != null) 'totalItems': totalItems};
   }
 }
 
@@ -1953,7 +1953,7 @@ class BlogPosts {
     final items = this.items;
     final selfLink = this.selfLink;
     final totalItems = this.totalItems;
-    return {'items': ?items, 'selfLink': ?selfLink, 'totalItems': ?totalItems};
+    return {if (items != null) 'items': items, if (selfLink != null) 'selfLink': selfLink, if (totalItems != null) 'totalItems': totalItems};
   }
 }
 
@@ -2069,19 +2069,19 @@ class Blog {
     final updated = this.updated;
     final url = this.url;
     return {
-      'customMetaData': ?customMetaData,
-      'description': ?description,
-      'id': ?id,
-      'kind': ?kind,
-      'locale': ?locale,
-      'name': ?name,
-      'pages': ?pages,
-      'posts': ?posts,
-      'published': ?published,
-      'selfLink': ?selfLink,
-      'status': ?status,
-      'updated': ?updated,
-      'url': ?url,
+      if (customMetaData != null) 'customMetaData': customMetaData,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (locale != null) 'locale': locale,
+      if (name != null) 'name': name,
+      if (pages != null) 'pages': pages,
+      if (posts != null) 'posts': posts,
+      if (published != null) 'published': published,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (status != null) 'status': status,
+      if (updated != null) 'updated': updated,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2122,7 +2122,7 @@ class BlogList {
     final blogUserInfos = this.blogUserInfos;
     final items = this.items;
     final kind = this.kind;
-    return {'blogUserInfos': ?blogUserInfos, 'items': ?items, 'kind': ?kind};
+    return {if (blogUserInfos != null) 'blogUserInfos': blogUserInfos, if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -2180,12 +2180,12 @@ class BlogPerUserInfo {
     final role = this.role;
     final userId = this.userId;
     return {
-      'blogId': ?blogId,
-      'hasAdminAccess': ?hasAdminAccess,
-      'kind': ?kind,
-      'photosAlbumKey': ?photosAlbumKey,
-      'role': ?role,
-      'userId': ?userId,
+      if (blogId != null) 'blogId': blogId,
+      if (hasAdminAccess != null) 'hasAdminAccess': hasAdminAccess,
+      if (kind != null) 'kind': kind,
+      if (photosAlbumKey != null) 'photosAlbumKey': photosAlbumKey,
+      if (role != null) 'role': role,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -2223,7 +2223,7 @@ class BlogUserInfo {
     final blog = this.blog;
     final blogUserInfo = this.blogUserInfo;
     final kind = this.kind;
-    return {'blog': ?blog, 'blog_user_info': ?blogUserInfo, 'kind': ?kind};
+    return {if (blog != null) 'blog': blog, if (blogUserInfo != null) 'blog_user_info': blogUserInfo, if (kind != null) 'kind': kind};
   }
 }
 
@@ -2239,7 +2239,7 @@ class CommentAuthorImage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -2277,10 +2277,10 @@ class CommentAuthor {
     final image = this.image;
     final url = this.url;
     return {
-      'displayName': ?displayName,
-      'id': ?id,
-      'image': ?image,
-      'url': ?url,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (image != null) 'image': image,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2296,7 +2296,7 @@ class CommentBlog {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2312,7 +2312,7 @@ class CommentInReplyTo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2327,7 +2327,7 @@ class CommentPost {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2432,17 +2432,17 @@ class Comment {
     final status = this.status;
     final updated = this.updated;
     return {
-      'author': ?author,
-      'blog': ?blog,
-      'content': ?content,
-      'id': ?id,
-      'inReplyTo': ?inReplyTo,
-      'kind': ?kind,
-      'post': ?post,
-      'published': ?published,
-      'selfLink': ?selfLink,
-      'status': ?status,
-      'updated': ?updated,
+      if (author != null) 'author': author,
+      if (blog != null) 'blog': blog,
+      if (content != null) 'content': content,
+      if (id != null) 'id': id,
+      if (inReplyTo != null) 'inReplyTo': inReplyTo,
+      if (kind != null) 'kind': kind,
+      if (post != null) 'post': post,
+      if (published != null) 'published': published,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (status != null) 'status': status,
+      if (updated != null) 'updated': updated,
     };
   }
 }
@@ -2495,11 +2495,11 @@ class CommentList {
     final nextPageToken = this.nextPageToken;
     final prevPageToken = this.prevPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'prevPageToken': ?prevPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
     };
   }
 }
@@ -2516,7 +2516,7 @@ class PageAuthorImage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -2554,10 +2554,10 @@ class PageAuthor {
     final image = this.image;
     final url = this.url;
     return {
-      'displayName': ?displayName,
-      'id': ?id,
-      'image': ?image,
-      'url': ?url,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (image != null) 'image': image,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2573,7 +2573,7 @@ class PageBlog {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2681,19 +2681,19 @@ class Page {
     final updated = this.updated;
     final url = this.url;
     return {
-      'author': ?author,
-      'blog': ?blog,
-      'content': ?content,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'published': ?published,
-      'selfLink': ?selfLink,
-      'status': ?status,
-      'title': ?title,
-      'trashed': ?trashed,
-      'updated': ?updated,
-      'url': ?url,
+      if (author != null) 'author': author,
+      if (blog != null) 'blog': blog,
+      if (content != null) 'content': content,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (published != null) 'published': published,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (status != null) 'status': status,
+      if (title != null) 'title': title,
+      if (trashed != null) 'trashed': trashed,
+      if (updated != null) 'updated': updated,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2734,10 +2734,10 @@ class PageList {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -2764,7 +2764,7 @@ class PageviewsCounts {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final timeRange = this.timeRange;
-    return {'count': ?count, 'timeRange': ?timeRange};
+    return {if (count != null) 'count': count, if (timeRange != null) 'timeRange': timeRange};
   }
 }
 
@@ -2799,7 +2799,7 @@ class Pageviews {
     final blogId = this.blogId;
     final counts = this.counts;
     final kind = this.kind;
-    return {'blogId': ?blogId, 'counts': ?counts, 'kind': ?kind};
+    return {if (blogId != null) 'blogId': blogId, if (counts != null) 'counts': counts, if (kind != null) 'kind': kind};
   }
 }
 
@@ -2815,7 +2815,7 @@ class PostAuthorImage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -2853,10 +2853,10 @@ class PostAuthor {
     final image = this.image;
     final url = this.url;
     return {
-      'displayName': ?displayName,
-      'id': ?id,
-      'image': ?image,
-      'url': ?url,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (image != null) 'image': image,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -2872,7 +2872,7 @@ class PostBlog {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2885,7 +2885,7 @@ class PostImages {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -2920,7 +2920,7 @@ class PostLocation {
     final lng = this.lng;
     final name = this.name;
     final span = this.span;
-    return {'lat': ?lat, 'lng': ?lng, 'name': ?name, 'span': ?span};
+    return {if (lat != null) 'lat': lat, if (lng != null) 'lng': lng, if (name != null) 'name': name, if (span != null) 'span': span};
   }
 }
 
@@ -2954,7 +2954,7 @@ class PostReplies {
     final items = this.items;
     final selfLink = this.selfLink;
     final totalItems = this.totalItems;
-    return {'items': ?items, 'selfLink': ?selfLink, 'totalItems': ?totalItems};
+    return {if (items != null) 'items': items, if (selfLink != null) 'selfLink': selfLink, if (totalItems != null) 'totalItems': totalItems};
   }
 }
 
@@ -3130,26 +3130,26 @@ class Post {
     final updated = this.updated;
     final url = this.url;
     return {
-      'author': ?author,
-      'blog': ?blog,
-      'content': ?content,
-      'customMetaData': ?customMetaData,
-      'etag': ?etag,
-      'id': ?id,
-      'images': ?images,
-      'kind': ?kind,
-      'labels': ?labels,
-      'location': ?location,
-      'published': ?published,
-      'readerComments': ?readerComments,
-      'replies': ?replies,
-      'selfLink': ?selfLink,
-      'status': ?status,
-      'title': ?title,
-      'titleLink': ?titleLink,
-      'trashed': ?trashed,
-      'updated': ?updated,
-      'url': ?url,
+      if (author != null) 'author': author,
+      if (blog != null) 'blog': blog,
+      if (content != null) 'content': content,
+      if (customMetaData != null) 'customMetaData': customMetaData,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (images != null) 'images': images,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (location != null) 'location': location,
+      if (published != null) 'published': published,
+      if (readerComments != null) 'readerComments': readerComments,
+      if (replies != null) 'replies': replies,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (status != null) 'status': status,
+      if (title != null) 'title': title,
+      if (titleLink != null) 'titleLink': titleLink,
+      if (trashed != null) 'trashed': trashed,
+      if (updated != null) 'updated': updated,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -3201,11 +3201,11 @@ class PostList {
     final nextPageToken = this.nextPageToken;
     final prevPageToken = this.prevPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'prevPageToken': ?prevPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
     };
   }
 }
@@ -3252,11 +3252,11 @@ class PostPerUserInfo {
     final postId = this.postId;
     final userId = this.userId;
     return {
-      'blogId': ?blogId,
-      'hasEditAccess': ?hasEditAccess,
-      'kind': ?kind,
-      'postId': ?postId,
-      'userId': ?userId,
+      if (blogId != null) 'blogId': blogId,
+      if (hasEditAccess != null) 'hasEditAccess': hasEditAccess,
+      if (kind != null) 'kind': kind,
+      if (postId != null) 'postId': postId,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -3294,7 +3294,7 @@ class PostUserInfo {
     final kind = this.kind;
     final post = this.post;
     final postUserInfo = this.postUserInfo;
-    return {'kind': ?kind, 'post': ?post, 'post_user_info': ?postUserInfo};
+    return {if (kind != null) 'kind': kind, if (post != null) 'post': post, if (postUserInfo != null) 'post_user_info': postUserInfo};
   }
 }
 
@@ -3329,7 +3329,7 @@ class PostUserInfosList {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3345,7 +3345,7 @@ class UserBlogs {
 
   core.Map<core.String, core.dynamic> toJson() {
     final selfLink = this.selfLink;
-    return {'selfLink': ?selfLink};
+    return {if (selfLink != null) 'selfLink': selfLink};
   }
 }
 
@@ -3373,7 +3373,7 @@ class UserLocale {
     final country = this.country;
     final language = this.language;
     final variant = this.variant;
-    return {'country': ?country, 'language': ?language, 'variant': ?variant};
+    return {if (country != null) 'country': country, if (language != null) 'language': language, if (variant != null) 'variant': variant};
   }
 }
 
@@ -3451,15 +3451,15 @@ class User {
     final selfLink = this.selfLink;
     final url = this.url;
     return {
-      'about': ?about,
-      'blogs': ?blogs,
-      'created': ?created,
-      'displayName': ?displayName,
-      'id': ?id,
-      'kind': ?kind,
-      'locale': ?locale,
-      'selfLink': ?selfLink,
-      'url': ?url,
+      if (about != null) 'about': about,
+      if (blogs != null) 'blogs': blogs,
+      if (created != null) 'created': created,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (locale != null) 'locale': locale,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (url != null) 'url': url,
     };
   }
 }

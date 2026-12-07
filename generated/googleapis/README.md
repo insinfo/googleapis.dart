@@ -1,3 +1,17 @@
+> [!IMPORTANT]
+> **Unofficial fork. Not affiliated with, endorsed by or supported by Google.**
+>
+> `googleapis_compat` 19.0.0 is a republication of the official
+> [`googleapis` 19.0.0](https://pub.dev/packages/googleapis/versions/19.0.0) package whose **only purpose is to lower the
+> minimum Dart SDK from 3.9 to 3.6** (`sdk: '>=3.6.0 <4.0.0'`). The public API
+> and behavior are unchanged: the generated API code is the same; the only source change is a mechanical rewrite of the Dart 3.8 null-aware map entries emitted by the generator (`'key': ?value` and `'key': ?x == null ? null : [x]`) into the equivalent Dart 3.0 collection-`if` form (`if (value != null) 'key': value`, or `if (expr case final v?) 'key': v` for the 125 entries whose value is a longer expression such as `time?.toUtc().toIso8601String()`). Imports change from
+> `package:googleapis/...` to `package:googleapis_compat/...`.
+>
+> If you can use Dart 3.9 or later, use the official
+> [`googleapis`](https://pub.dev/packages/googleapis) package instead. Source of this
+> fork and issue tracker: <https://github.com/insinfo/googleapis.dart/tree/dart-3.6>. Please do not report problems with this fork
+> to Google.
+
 Generated Dart libraries for accessing
 [Google APIs](https://developers.google.com/api-client-library).
 

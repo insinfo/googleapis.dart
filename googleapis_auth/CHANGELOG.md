@@ -1,5 +1,17 @@
 ## 2.4.0
 
+### `googleapis_auth_compat` (unofficial fork)
+
+- First release of `googleapis_auth_compat`, an unofficial fork of `googleapis_auth` 2.4.0 that
+  only lowers the minimum SDK from `^3.9.0` to `>=3.6.0 <4.0.0`.
+- Package renamed from `googleapis_auth` to `googleapis_auth_compat`; internal `package:` imports and
+  dependencies point to the renamed packages (`discoveryapis_commons_compat`,
+  `googleapis_auth_compat`, `googleapis_compat`).
+- Source changes: the source changes are (1) a mechanical rewrite of 7 Dart 3.8 null-aware map entries (`'key': ?value`) into the equivalent `if (value != null) 'key': value`, and (2) the three small files of `package:google_cloud` 0.5.0 that this package uses (metadata server helpers, Apache-2.0) are vendored unmodified in `lib/src/third_party/google_cloud/`, because every `google_cloud` release accepted by `googleapis_auth` 2.4.0 requires Dart 3.9.
+- See <https://github.com/insinfo/googleapis.dart/tree/dart-3.6> (`tool/dart36/`) for the script used for the rewrite.
+
+### Upstream `googleapis_auth` 2.4.0
+
 - Exported `defaultUniverseDomain` (`googleapis.com`), added `universeDomain` to
   `AccessCredentials` (defaulting to `googleapis.com`, normalized to lowercase
   and validated as a DNS domain name, omitted from `toJson()` when default), and

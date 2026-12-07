@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages the service consumers of a Service Infrastructure service.
@@ -110,7 +110,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -147,7 +147,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -182,7 +182,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -237,13 +237,11 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -316,10 +314,10 @@ class ServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':search';
@@ -374,7 +372,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':addProject';
@@ -431,7 +429,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':applyProjectConfig';
@@ -483,7 +481,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':attachProject';
@@ -533,7 +531,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/tenancyUnits';
@@ -575,7 +573,7 @@ class ServicesTenancyUnitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -625,7 +623,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':deleteProject';
@@ -684,10 +682,10 @@ class ServicesTenancyUnitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/tenancyUnits';
@@ -738,7 +736,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':removeProject';
@@ -785,7 +783,7 @@ class ServicesTenancyUnitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':undeleteProject';
@@ -829,7 +827,7 @@ class AddTenantProjectRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final projectConfig = this.projectConfig;
     final tag = this.tag;
-    return {'projectConfig': ?projectConfig, 'tag': ?tag};
+    return {if (projectConfig != null) 'projectConfig': projectConfig, if (tag != null) 'tag': tag};
   }
 }
 
@@ -860,7 +858,7 @@ class ApplyTenantProjectConfigRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final projectConfig = this.projectConfig;
     final tag = this.tag;
-    return {'projectConfig': ?projectConfig, 'tag': ?tag};
+    return {if (projectConfig != null) 'projectConfig': projectConfig, if (tag != null) 'tag': tag};
   }
 }
 
@@ -903,9 +901,9 @@ class AttachTenantProjectRequest {
     final reservedResource = this.reservedResource;
     final tag = this.tag;
     return {
-      'externalResource': ?externalResource,
-      'reservedResource': ?reservedResource,
-      'tag': ?tag,
+      if (externalResource != null) 'externalResource': externalResource,
+      if (reservedResource != null) 'reservedResource': reservedResource,
+      if (tag != null) 'tag': tag,
     };
   }
 }
@@ -924,7 +922,7 @@ class BillingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final billingAccount = this.billingAccount;
-    return {'billingAccount': ?billingAccount};
+    return {if (billingAccount != null) 'billingAccount': billingAccount};
   }
 }
 
@@ -953,7 +951,7 @@ class CreateTenancyUnitRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tenancyUnitId = this.tenancyUnitId;
-    return {'tenancyUnitId': ?tenancyUnitId};
+    return {if (tenancyUnitId != null) 'tenancyUnitId': tenancyUnitId};
   }
 }
 
@@ -1010,9 +1008,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1042,7 +1040,7 @@ class ListTenancyUnitsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final tenancyUnits = this.tenancyUnits;
-    return {'nextPageToken': ?nextPageToken, 'tenancyUnits': ?tenancyUnits};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (tenancyUnits != null) 'tenancyUnits': tenancyUnits};
   }
 }
 
@@ -1115,11 +1113,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1151,7 +1149,7 @@ class PolicyBinding {
   core.Map<core.String, core.dynamic> toJson() {
     final members = this.members;
     final role = this.role;
-    return {'members': ?members, 'role': ?role};
+    return {if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -1183,7 +1181,7 @@ class SearchTenancyUnitsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final tenancyUnits = this.tenancyUnits;
-    return {'nextPageToken': ?nextPageToken, 'tenancyUnits': ?tenancyUnits};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (tenancyUnits != null) 'tenancyUnits': tenancyUnits};
   }
 }
 
@@ -1213,7 +1211,7 @@ class ServiceAccountConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final accountId = this.accountId;
     final tenantProjectRoles = this.tenantProjectRoles;
-    return {'accountId': ?accountId, 'tenantProjectRoles': ?tenantProjectRoles};
+    return {if (accountId != null) 'accountId': accountId, if (tenantProjectRoles != null) 'tenantProjectRoles': tenantProjectRoles};
   }
 }
 
@@ -1286,11 +1284,11 @@ class TenancyUnit {
     final service = this.service;
     final tenantResources = this.tenantResources;
     return {
-      'consumer': ?consumer,
-      'createTime': ?createTime,
-      'name': ?name,
-      'service': ?service,
-      'tenantResources': ?tenantResources,
+      if (consumer != null) 'consumer': consumer,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (service != null) 'service': service,
+      if (tenantResources != null) 'tenantResources': tenantResources,
     };
   }
 }
@@ -1376,12 +1374,12 @@ class TenantProjectConfig {
     final services = this.services;
     final tenantProjectPolicy = this.tenantProjectPolicy;
     return {
-      'billingConfig': ?billingConfig,
-      'folder': ?folder,
-      'labels': ?labels,
-      'serviceAccountConfig': ?serviceAccountConfig,
-      'services': ?services,
-      'tenantProjectPolicy': ?tenantProjectPolicy,
+      if (billingConfig != null) 'billingConfig': billingConfig,
+      if (folder != null) 'folder': folder,
+      if (labels != null) 'labels': labels,
+      if (serviceAccountConfig != null) 'serviceAccountConfig': serviceAccountConfig,
+      if (services != null) 'services': services,
+      if (tenantProjectPolicy != null) 'tenantProjectPolicy': tenantProjectPolicy,
     };
   }
 }
@@ -1409,7 +1407,7 @@ class TenantProjectPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policyBindings = this.policyBindings;
-    return {'policyBindings': ?policyBindings};
+    return {if (policyBindings != null) 'policyBindings': policyBindings};
   }
 }
 
@@ -1479,11 +1477,11 @@ class TenantResource {
     final status = this.status;
     final tag = this.tag;
     return {
-      'migratedTenantProject': ?migratedTenantProject,
-      'resource': ?resource,
-      'sourceTenantProject': ?sourceTenantProject,
-      'status': ?status,
-      'tag': ?tag,
+      if (migratedTenantProject != null) 'migratedTenantProject': migratedTenantProject,
+      if (resource != null) 'resource': resource,
+      if (sourceTenantProject != null) 'sourceTenantProject': sourceTenantProject,
+      if (status != null) 'status': status,
+      if (tag != null) 'tag': tag,
     };
   }
 }

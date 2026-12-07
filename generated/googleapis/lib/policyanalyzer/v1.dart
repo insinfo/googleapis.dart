@@ -42,12 +42,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class PolicyAnalyzerApi {
@@ -158,10 +158,10 @@ class FoldersLocationsActivityTypesActivitiesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/activities:query';
@@ -263,10 +263,10 @@ class OrganizationsLocationsActivityTypesActivitiesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/activities:query';
@@ -366,10 +366,10 @@ class ProjectsLocationsActivityTypesActivitiesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/activities:query';
@@ -433,10 +433,10 @@ class GoogleCloudPolicyanalyzerV1Activity {
     final fullResourceName = this.fullResourceName;
     final observationPeriod = this.observationPeriod;
     return {
-      'activity': ?activity,
-      'activityType': ?activityType,
-      'fullResourceName': ?fullResourceName,
-      'observationPeriod': ?observationPeriod,
+      if (activity != null) 'activity': activity,
+      if (activityType != null) 'activityType': activityType,
+      if (fullResourceName != null) 'fullResourceName': fullResourceName,
+      if (observationPeriod != null) 'observationPeriod': observationPeriod,
     };
   }
 }
@@ -464,7 +464,7 @@ class GoogleCloudPolicyanalyzerV1ObservationPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -500,6 +500,6 @@ class GoogleCloudPolicyanalyzerV1QueryActivityResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final activities = this.activities;
     final nextPageToken = this.nextPageToken;
-    return {'activities': ?activities, 'nextPageToken': ?nextPageToken};
+    return {if (activities != null) 'activities': activities, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }

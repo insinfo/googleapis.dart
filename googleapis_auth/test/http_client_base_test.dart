@@ -6,8 +6,8 @@
 
 import 'dart:async';
 
-import 'package:googleapis_auth/src/auth_http_utils.dart';
-import 'package:googleapis_auth/src/http_client_base.dart';
+import 'package:googleapis_auth_compat/src/auth_http_utils.dart';
+import 'package:googleapis_auth_compat/src/http_client_base.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 

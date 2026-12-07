@@ -1,14 +1,16 @@
-name: googleapis
+name: googleapis_compat
 version: 19.0.0
-description: Auto-generated client libraries for accessing Google APIs described through the API discovery service.
-repository: https://github.com/google/googleapis.dart/tree/master/generated/googleapis
+description: >-
+  Unofficial fork of googleapis 19.0.0 (auto-generated Google API clients) with
+  the minimum SDK lowered to Dart 3.6. Not affiliated with Google.
+repository: https://github.com/insinfo/googleapis.dart/tree/dart-3.6/generated/googleapis
 resolution: workspace
 environment:
-  sdk: '^3.9.0'
+  sdk: '>=3.6.0 <4.0.0'
 dependencies:
   # This is a private package dependency used by the generated client stubs.
-  _discoveryapis_commons: ^1.0.8
+  discoveryapis_commons_compat: ^1.0.8
   http: ^1.0.0
 dev_dependencies:
-  googleapis_auth: ^2.3.5
+  googleapis_auth_compat: ^2.4.0
   test: ^1.16.0

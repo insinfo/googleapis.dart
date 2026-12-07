@@ -34,12 +34,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Developer Knowledge API provides access to Google's developer knowledge.
@@ -114,9 +114,9 @@ class DocumentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/documents:batchGet';
@@ -173,8 +173,8 @@ class DocumentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -262,11 +262,11 @@ class DocumentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/documents:searchDocumentChunks';
@@ -309,7 +309,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1:answerQuery';
@@ -367,9 +367,9 @@ class Answer {
     final citations = this.citations;
     final references = this.references;
     return {
-      'answerText': ?answerText,
-      'citations': ?citations,
-      'references': ?references,
+      if (answerText != null) 'answerText': answerText,
+      if (citations != null) 'citations': citations,
+      if (references != null) 'references': references,
     };
   }
 }
@@ -419,9 +419,9 @@ class AnswerCitation {
     final sources = this.sources;
     final startIndex = this.startIndex;
     return {
-      'endIndex': ?endIndex,
-      'sources': ?sources,
-      'startIndex': ?startIndex,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (sources != null) 'sources': sources,
+      if (startIndex != null) 'startIndex': startIndex,
     };
   }
 }
@@ -478,7 +478,7 @@ class AnswerQueryRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
     final query = this.query;
-    return {'filter': ?filter, 'query': ?query};
+    return {if (filter != null) 'filter': filter, if (query != null) 'query': query};
   }
 }
 
@@ -500,7 +500,7 @@ class AnswerQueryResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answer = this.answer;
-    return {'answer': ?answer};
+    return {if (answer != null) 'answer': answer};
   }
 }
 
@@ -525,7 +525,7 @@ class AnswerReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documentReference = this.documentReference;
-    return {'documentReference': ?documentReference};
+    return {if (documentReference != null) 'documentReference': documentReference};
   }
 }
 
@@ -549,7 +549,7 @@ class BatchGetDocumentsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documents = this.documents;
-    return {'documents': ?documents};
+    return {if (documents != null) 'documents': documents};
   }
 }
 
@@ -568,7 +568,7 @@ class CitationSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final referenceIndex = this.referenceIndex;
-    return {'referenceIndex': ?referenceIndex};
+    return {if (referenceIndex != null) 'referenceIndex': referenceIndex};
   }
 }
 
@@ -674,15 +674,15 @@ class Document {
     final uri = this.uri;
     final view = this.view;
     return {
-      'content': ?content,
-      'contentLengthBytes': ?contentLengthBytes,
-      'dataSource': ?dataSource,
-      'description': ?description,
-      'name': ?name,
-      'title': ?title,
-      'updateTime': ?updateTime,
-      'uri': ?uri,
-      'view': ?view,
+      if (content != null) 'content': content,
+      if (contentLengthBytes != null) 'contentLengthBytes': contentLengthBytes,
+      if (dataSource != null) 'dataSource': dataSource,
+      if (description != null) 'description': description,
+      if (name != null) 'name': name,
+      if (title != null) 'title': title,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (uri != null) 'uri': uri,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -762,11 +762,11 @@ class DocumentChunk {
     final parent = this.parent;
     final relevanceScore = this.relevanceScore;
     return {
-      'content': ?content,
-      'document': ?document,
-      'id': ?id,
-      'parent': ?parent,
-      'relevanceScore': ?relevanceScore,
+      if (content != null) 'content': content,
+      if (document != null) 'document': document,
+      if (id != null) 'id': id,
+      if (parent != null) 'parent': parent,
+      if (relevanceScore != null) 'relevanceScore': relevanceScore,
     };
   }
 }
@@ -793,7 +793,7 @@ class DocumentReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documentChunk = this.documentChunk;
-    return {'documentChunk': ?documentChunk};
+    return {if (documentChunk != null) 'documentChunk': documentChunk};
   }
 }
 
@@ -830,6 +830,6 @@ class SearchDocumentChunksResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final results = this.results;
-    return {'nextPageToken': ?nextPageToken, 'results': ?results};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (results != null) 'results': results};
   }
 }

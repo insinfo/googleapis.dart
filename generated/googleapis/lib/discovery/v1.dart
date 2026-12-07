@@ -33,12 +33,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides information about other Google APIs, such as what APIs are
@@ -89,7 +89,7 @@ class ApisResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -133,9 +133,9 @@ class ApisResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'preferred': ?preferred == null ? null : ['${preferred}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if (preferred != null) 'preferred': ['${preferred}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apis';
@@ -170,7 +170,7 @@ class DirectoryListItemsIcons {
   core.Map<core.String, core.dynamic> toJson() {
     final x16 = this.x16;
     final x32 = this.x32;
-    return {'x16': ?x16, 'x32': ?x32};
+    return {if (x16 != null) 'x16': x16, if (x32 != null) 'x32': x32};
   }
 }
 
@@ -262,18 +262,18 @@ class DirectoryListItems {
     final title = this.title;
     final version = this.version;
     return {
-      'description': ?description,
-      'discoveryLink': ?discoveryLink,
-      'discoveryRestUrl': ?discoveryRestUrl,
-      'documentationLink': ?documentationLink,
-      'icons': ?icons,
-      'id': ?id,
-      'kind': ?kind,
-      'labels': ?labels,
-      'name': ?name,
-      'preferred': ?preferred,
-      'title': ?title,
-      'version': ?version,
+      if (description != null) 'description': description,
+      if (discoveryLink != null) 'discoveryLink': discoveryLink,
+      if (discoveryRestUrl != null) 'discoveryRestUrl': discoveryRestUrl,
+      if (documentationLink != null) 'documentationLink': documentationLink,
+      if (icons != null) 'icons': icons,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (preferred != null) 'preferred': preferred,
+      if (title != null) 'title': title,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -310,9 +310,9 @@ class DirectoryList {
     final items = this.items;
     final kind = this.kind;
     return {
-      'discoveryVersion': ?discoveryVersion,
-      'items': ?items,
-      'kind': ?kind,
+      if (discoveryVersion != null) 'discoveryVersion': discoveryVersion,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
     };
   }
 }
@@ -333,7 +333,7 @@ class JsonSchemaAnnotations {
 
   core.Map<core.String, core.dynamic> toJson() {
     final required = this.required;
-    return {'required': ?required};
+    return {if (required != null) 'required': required};
   }
 }
 
@@ -352,7 +352,7 @@ class JsonSchemaVariantMap {
   core.Map<core.String, core.dynamic> toJson() {
     final P_ref = this.P_ref;
     final typeValue = this.typeValue;
-    return {r'$ref': ?P_ref, 'type_value': ?typeValue};
+    return {if (P_ref != null) r'$ref': P_ref, if (typeValue != null) 'type_value': typeValue};
   }
 }
 
@@ -384,7 +384,7 @@ class JsonSchemaVariant {
   core.Map<core.String, core.dynamic> toJson() {
     final discriminant = this.discriminant;
     final map = this.map;
-    return {'discriminant': ?discriminant, 'map': ?map};
+    return {if (discriminant != null) 'discriminant': discriminant, if (map != null) 'map': map};
   }
 }
 
@@ -585,28 +585,28 @@ class JsonSchema {
     final type = this.type;
     final variant = this.variant;
     return {
-      r'$ref': ?P_ref,
-      'additionalProperties': ?additionalProperties,
-      'annotations': ?annotations,
-      'default': ?default_,
-      'deprecated': ?deprecated,
-      'description': ?description,
-      'enum': ?enum_,
-      'enumDeprecated': ?enumDeprecated,
-      'enumDescriptions': ?enumDescriptions,
-      'format': ?format,
-      'id': ?id,
-      'items': ?items,
-      'location': ?location,
-      'maximum': ?maximum,
-      'minimum': ?minimum,
-      'pattern': ?pattern,
-      'properties': ?properties,
-      'readOnly': ?readOnly,
-      'repeated': ?repeated,
-      'required': ?required,
-      'type': ?type,
-      'variant': ?variant,
+      if (P_ref != null) r'$ref': P_ref,
+      if (additionalProperties != null) 'additionalProperties': additionalProperties,
+      if (annotations != null) 'annotations': annotations,
+      if (default_ != null) 'default': default_,
+      if (deprecated != null) 'deprecated': deprecated,
+      if (description != null) 'description': description,
+      if (enum_ != null) 'enum': enum_,
+      if (enumDeprecated != null) 'enumDeprecated': enumDeprecated,
+      if (enumDescriptions != null) 'enumDescriptions': enumDescriptions,
+      if (format != null) 'format': format,
+      if (id != null) 'id': id,
+      if (items != null) 'items': items,
+      if (location != null) 'location': location,
+      if (maximum != null) 'maximum': maximum,
+      if (minimum != null) 'minimum': minimum,
+      if (pattern != null) 'pattern': pattern,
+      if (properties != null) 'properties': properties,
+      if (readOnly != null) 'readOnly': readOnly,
+      if (repeated != null) 'repeated': repeated,
+      if (required != null) 'required': required,
+      if (type != null) 'type': type,
+      if (variant != null) 'variant': variant,
     };
   }
 }
@@ -623,7 +623,7 @@ class RestDescriptionAuthOauth2ScopesValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
-    return {'description': ?description};
+    return {if (description != null) 'description': description};
   }
 }
 
@@ -648,7 +648,7 @@ class RestDescriptionAuthOauth2 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scopes = this.scopes;
-    return {'scopes': ?scopes};
+    return {if (scopes != null) 'scopes': scopes};
   }
 }
 
@@ -670,7 +670,7 @@ class RestDescriptionAuth {
 
   core.Map<core.String, core.dynamic> toJson() {
     final oauth2 = this.oauth2;
-    return {'oauth2': ?oauth2};
+    return {if (oauth2 != null) 'oauth2': oauth2};
   }
 }
 
@@ -709,10 +709,10 @@ class RestDescriptionEndpoints {
     final endpointUrl = this.endpointUrl;
     final location = this.location;
     return {
-      'deprecated': ?deprecated,
-      'description': ?description,
-      'endpointUrl': ?endpointUrl,
-      'location': ?location,
+      if (deprecated != null) 'deprecated': deprecated,
+      if (description != null) 'description': description,
+      if (endpointUrl != null) 'endpointUrl': endpointUrl,
+      if (location != null) 'location': location,
     };
   }
 }
@@ -736,7 +736,7 @@ class RestDescriptionIcons {
   core.Map<core.String, core.dynamic> toJson() {
     final x16 = this.x16;
     final x32 = this.x32;
-    return {'x16': ?x16, 'x32': ?x32};
+    return {if (x16 != null) 'x16': x16, if (x32 != null) 'x32': x32};
   }
 }
 
@@ -1003,37 +1003,37 @@ class RestDescription {
     final version = this.version;
     final versionModule = this.versionModule;
     return {
-      'auth': ?auth,
-      'basePath': ?basePath,
-      'baseUrl': ?baseUrl,
-      'batchPath': ?batchPath,
-      'canonicalName': ?canonicalName,
-      'description': ?description,
-      'discoveryVersion': ?discoveryVersion,
-      'documentationLink': ?documentationLink,
-      'endpoints': ?endpoints,
-      'etag': ?etag,
-      'exponentialBackoffDefault': ?exponentialBackoffDefault,
-      'features': ?features,
-      'icons': ?icons,
-      'id': ?id,
-      'kind': ?kind,
-      'labels': ?labels,
-      'methods': ?methods,
-      'name': ?name,
-      'ownerDomain': ?ownerDomain,
-      'ownerName': ?ownerName,
-      'packagePath': ?packagePath,
-      'parameters': ?parameters,
-      'protocol': ?protocol,
-      'resources': ?resources,
-      'revision': ?revision,
-      'rootUrl': ?rootUrl,
-      'schemas': ?schemas,
-      'servicePath': ?servicePath,
-      'title': ?title,
-      'version': ?version,
-      'version_module': ?versionModule,
+      if (auth != null) 'auth': auth,
+      if (basePath != null) 'basePath': basePath,
+      if (baseUrl != null) 'baseUrl': baseUrl,
+      if (batchPath != null) 'batchPath': batchPath,
+      if (canonicalName != null) 'canonicalName': canonicalName,
+      if (description != null) 'description': description,
+      if (discoveryVersion != null) 'discoveryVersion': discoveryVersion,
+      if (documentationLink != null) 'documentationLink': documentationLink,
+      if (endpoints != null) 'endpoints': endpoints,
+      if (etag != null) 'etag': etag,
+      if (exponentialBackoffDefault != null) 'exponentialBackoffDefault': exponentialBackoffDefault,
+      if (features != null) 'features': features,
+      if (icons != null) 'icons': icons,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (methods != null) 'methods': methods,
+      if (name != null) 'name': name,
+      if (ownerDomain != null) 'ownerDomain': ownerDomain,
+      if (ownerName != null) 'ownerName': ownerName,
+      if (packagePath != null) 'packagePath': packagePath,
+      if (parameters != null) 'parameters': parameters,
+      if (protocol != null) 'protocol': protocol,
+      if (resources != null) 'resources': resources,
+      if (revision != null) 'revision': revision,
+      if (rootUrl != null) 'rootUrl': rootUrl,
+      if (schemas != null) 'schemas': schemas,
+      if (servicePath != null) 'servicePath': servicePath,
+      if (title != null) 'title': title,
+      if (version != null) 'version': version,
+      if (versionModule != null) 'version_module': versionModule,
     };
   }
 }
@@ -1059,7 +1059,7 @@ class RestMethodMediaUploadProtocolsResumable {
   core.Map<core.String, core.dynamic> toJson() {
     final multipart = this.multipart;
     final path = this.path;
-    return {'multipart': ?multipart, 'path': ?path};
+    return {if (multipart != null) 'multipart': multipart, if (path != null) 'path': path};
   }
 }
 
@@ -1084,7 +1084,7 @@ class RestMethodMediaUploadProtocolsSimple {
   core.Map<core.String, core.dynamic> toJson() {
     final multipart = this.multipart;
     final path = this.path;
-    return {'multipart': ?multipart, 'path': ?path};
+    return {if (multipart != null) 'multipart': multipart, if (path != null) 'path': path};
   }
 }
 
@@ -1115,7 +1115,7 @@ class RestMethodMediaUploadProtocols {
   core.Map<core.String, core.dynamic> toJson() {
     final resumable = this.resumable;
     final simple = this.simple;
-    return {'resumable': ?resumable, 'simple': ?simple};
+    return {if (resumable != null) 'resumable': resumable, if (simple != null) 'simple': simple};
   }
 }
 
@@ -1149,7 +1149,7 @@ class RestMethodMediaUpload {
     final accept = this.accept;
     final maxSize = this.maxSize;
     final protocols = this.protocols;
-    return {'accept': ?accept, 'maxSize': ?maxSize, 'protocols': ?protocols};
+    return {if (accept != null) 'accept': accept, if (maxSize != null) 'maxSize': maxSize, if (protocols != null) 'protocols': protocols};
   }
 }
 
@@ -1197,10 +1197,10 @@ class RestMethodRequest {
     final parameterName = this.parameterName;
     final type = this.type;
     return {
-      r'$ref': ?P_ref,
-      'additionalProperties': ?additionalProperties,
-      'parameterName': ?parameterName,
-      'type': ?type,
+      if (P_ref != null) r'$ref': P_ref,
+      if (additionalProperties != null) 'additionalProperties': additionalProperties,
+      if (parameterName != null) 'parameterName': parameterName,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1239,9 +1239,9 @@ class RestMethodResponse {
     final additionalProperties = this.additionalProperties;
     final type = this.type;
     return {
-      r'$ref': ?P_ref,
-      'additionalProperties': ?additionalProperties,
-      'type': ?type,
+      if (P_ref != null) r'$ref': P_ref,
+      if (additionalProperties != null) 'additionalProperties': additionalProperties,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1406,24 +1406,24 @@ class RestMethod {
     final supportsSubscription = this.supportsSubscription;
     final useMediaDownloadService = this.useMediaDownloadService;
     return {
-      'apiVersion': ?apiVersion,
-      'deprecated': ?deprecated,
-      'description': ?description,
-      'etagRequired': ?etagRequired,
-      'flatPath': ?flatPath,
-      'httpMethod': ?httpMethod,
-      'id': ?id,
-      'mediaUpload': ?mediaUpload,
-      'parameterOrder': ?parameterOrder,
-      'parameters': ?parameters,
-      'path': ?path,
-      'request': ?request,
-      'response': ?response,
-      'scopes': ?scopes,
-      'supportsMediaDownload': ?supportsMediaDownload,
-      'supportsMediaUpload': ?supportsMediaUpload,
-      'supportsSubscription': ?supportsSubscription,
-      'useMediaDownloadService': ?useMediaDownloadService,
+      if (apiVersion != null) 'apiVersion': apiVersion,
+      if (deprecated != null) 'deprecated': deprecated,
+      if (description != null) 'description': description,
+      if (etagRequired != null) 'etagRequired': etagRequired,
+      if (flatPath != null) 'flatPath': flatPath,
+      if (httpMethod != null) 'httpMethod': httpMethod,
+      if (id != null) 'id': id,
+      if (mediaUpload != null) 'mediaUpload': mediaUpload,
+      if (parameterOrder != null) 'parameterOrder': parameterOrder,
+      if (parameters != null) 'parameters': parameters,
+      if (path != null) 'path': path,
+      if (request != null) 'request': request,
+      if (response != null) 'response': response,
+      if (scopes != null) 'scopes': scopes,
+      if (supportsMediaDownload != null) 'supportsMediaDownload': supportsMediaDownload,
+      if (supportsMediaUpload != null) 'supportsMediaUpload': supportsMediaUpload,
+      if (supportsSubscription != null) 'supportsSubscription': supportsSubscription,
+      if (useMediaDownloadService != null) 'useMediaDownloadService': useMediaDownloadService,
     };
   }
 }
@@ -1468,9 +1468,9 @@ class RestResource {
     final methods = this.methods;
     final resources = this.resources;
     return {
-      'deprecated': ?deprecated,
-      'methods': ?methods,
-      'resources': ?resources,
+      if (deprecated != null) 'deprecated': deprecated,
+      if (methods != null) 'methods': methods,
+      if (resources != null) 'resources': resources,
     };
   }
 }

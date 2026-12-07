@@ -134,13 +134,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Search Ads 360 API allows developers to automate downloading reports
@@ -211,7 +211,7 @@ class AudienceInsightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23/audienceInsights:listInsightsEligibleDates';
@@ -460,7 +460,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -512,7 +512,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -569,7 +569,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -623,7 +623,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -680,7 +680,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -737,7 +737,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -790,7 +790,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -845,7 +845,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -899,7 +899,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -950,7 +950,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1001,7 +1001,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1057,7 +1057,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1113,7 +1113,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1160,7 +1160,7 @@ class CustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1200,7 +1200,7 @@ class CustomersResource {
   async.Future<GoogleAdsSearchads360V23ServicesListAccessibleCustomersResponse>
   listAccessibleCustomers({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23/customers:listAccessibleCustomers';
@@ -1246,7 +1246,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1299,7 +1299,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1353,7 +1353,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1403,7 +1403,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1450,7 +1450,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1498,7 +1498,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1549,7 +1549,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1600,7 +1600,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1651,7 +1651,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1702,7 +1702,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1755,7 +1755,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1807,7 +1807,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1867,7 +1867,7 @@ class CustomersAdGroupCriterionCustomizersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1928,7 +1928,7 @@ class CustomersCampaignGoalConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1987,7 +1987,7 @@ class CustomersCustomerCustomizersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2043,7 +2043,7 @@ class CustomersGoalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2104,7 +2104,7 @@ class CustomersAccountBudgetProposalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2164,7 +2164,7 @@ class CustomersAccountLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2218,7 +2218,7 @@ class CustomersAccountLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2278,7 +2278,7 @@ class CustomersAdGroupAdLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2350,7 +2350,7 @@ class CustomersAdGroupAdsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2402,7 +2402,7 @@ class CustomersAdGroupAdsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2459,7 +2459,7 @@ class CustomersAdGroupAssetSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2520,7 +2520,7 @@ class CustomersAdGroupAssetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2587,7 +2587,7 @@ class CustomersAdGroupBidModifiersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2655,7 +2655,7 @@ class CustomersAdGroupCriteriaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2717,7 +2717,7 @@ class CustomersAdGroupCriterionLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2774,7 +2774,7 @@ class CustomersAdGroupCustomizersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2835,7 +2835,7 @@ class CustomersAdGroupLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2899,7 +2899,7 @@ class CustomersAdGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2960,7 +2960,7 @@ class CustomersAdParametersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3027,7 +3027,7 @@ class CustomersAdsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3082,7 +3082,7 @@ class CustomersAssetGroupAssetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3142,7 +3142,7 @@ class CustomersAssetGroupListingGroupFiltersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3199,7 +3199,7 @@ class CustomersAssetGroupSignalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3256,7 +3256,7 @@ class CustomersAssetGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3313,7 +3313,7 @@ class CustomersAssetSetAssetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3368,7 +3368,7 @@ class CustomersAssetSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3431,7 +3431,7 @@ class CustomersAssetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3487,7 +3487,7 @@ class CustomersAudiencesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3544,7 +3544,7 @@ class CustomersBatchJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3611,12 +3611,10 @@ class CustomersBatchJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'responseContentType': ?responseContentType == null
-          ? null
-          : [responseContentType],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (responseContentType != null) 'responseContentType': [responseContentType],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$resourceName') + ':listResults';
@@ -3662,7 +3660,7 @@ class CustomersBatchJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3713,7 +3711,7 @@ class CustomersBatchJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$resourceName') + ':run';
@@ -3769,7 +3767,7 @@ class CustomersBiddingDataExclusionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3829,7 +3827,7 @@ class CustomersBiddingSeasonalityAdjustmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3894,7 +3892,7 @@ class CustomersBiddingStrategiesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3953,7 +3951,7 @@ class CustomersBillingSetupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4010,7 +4008,7 @@ class CustomersCampaignAssetSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4071,7 +4069,7 @@ class CustomersCampaignAssetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4137,7 +4135,7 @@ class CustomersCampaignBidModifiersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4201,7 +4199,7 @@ class CustomersCampaignBudgetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4261,7 +4259,7 @@ class CustomersCampaignConversionGoalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4328,7 +4326,7 @@ class CustomersCampaignCriteriaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4387,7 +4385,7 @@ class CustomersCampaignCustomizersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4456,9 +4454,9 @@ class CustomersCampaignDraftsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4509,7 +4507,7 @@ class CustomersCampaignDraftsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4565,7 +4563,7 @@ class CustomersCampaignDraftsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$campaignDraft') + ':promote';
@@ -4619,7 +4617,7 @@ class CustomersCampaignGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4680,7 +4678,7 @@ class CustomersCampaignLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4741,7 +4739,7 @@ class CustomersCampaignLifecycleGoalResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4805,7 +4803,7 @@ class CustomersCampaignSharedSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4867,7 +4865,7 @@ class CustomersCampaignsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4928,7 +4926,7 @@ class CustomersCampaignsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4991,7 +4989,7 @@ class CustomersConversionActionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5054,7 +5052,7 @@ class CustomersConversionCustomVariablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5114,7 +5112,7 @@ class CustomersConversionGoalCampaignConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5174,7 +5172,7 @@ class CustomersConversionValueRuleSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5233,7 +5231,7 @@ class CustomersConversionValueRulesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5295,7 +5293,7 @@ class CustomersCustomAudiencesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5344,7 +5342,7 @@ class CustomersCustomColumnsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$resourceName');
@@ -5384,7 +5382,7 @@ class CustomersCustomColumnsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5442,7 +5440,7 @@ class CustomersCustomConversionGoalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5503,7 +5501,7 @@ class CustomersCustomInterestsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5560,7 +5558,7 @@ class CustomersCustomerAssetSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5620,7 +5618,7 @@ class CustomersCustomerAssetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5681,7 +5679,7 @@ class CustomersCustomerClientLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5741,7 +5739,7 @@ class CustomersCustomerConversionGoalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5801,7 +5799,7 @@ class CustomersCustomerLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5862,7 +5860,7 @@ class CustomersCustomerLifecycleGoalResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5925,7 +5923,7 @@ class CustomersCustomerManagerLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5981,7 +5979,7 @@ class CustomersCustomerManagerLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6044,7 +6042,7 @@ class CustomersCustomerNegativeCriteriaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6106,7 +6104,7 @@ class CustomersCustomerSkAdNetworkConversionValueSchemasResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6168,7 +6166,7 @@ class CustomersCustomerUserAccessInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6227,7 +6225,7 @@ class CustomersCustomerUserAccessesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6286,7 +6284,7 @@ class CustomersCustomizerAttributesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6346,7 +6344,7 @@ class CustomersDataLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6396,7 +6394,7 @@ class CustomersDataLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6446,7 +6444,7 @@ class CustomersDataLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6506,7 +6504,7 @@ class CustomersExperimentArmsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6564,7 +6562,7 @@ class CustomersExperimentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$experiment') + ':endExperiment';
@@ -6610,7 +6608,7 @@ class CustomersExperimentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6670,9 +6668,9 @@ class CustomersExperimentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6723,7 +6721,7 @@ class CustomersExperimentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6777,7 +6775,7 @@ class CustomersExperimentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6832,7 +6830,7 @@ class CustomersExperimentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6889,7 +6887,7 @@ class CustomersIncentivesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -6975,14 +6973,11 @@ class CustomersInvoicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'billingSetup': ?billingSetup == null ? null : [billingSetup],
-      'includeGranularLevelInvoiceDetails':
-          ?includeGranularLevelInvoiceDetails == null
-          ? null
-          : ['${includeGranularLevelInvoiceDetails}'],
-      'issueMonth': ?issueMonth == null ? null : [issueMonth],
-      'issueYear': ?issueYear == null ? null : [issueYear],
-      'fields': ?$fields == null ? null : [$fields],
+      if (billingSetup != null) 'billingSetup': [billingSetup],
+      if (includeGranularLevelInvoiceDetails != null) 'includeGranularLevelInvoiceDetails': ['${includeGranularLevelInvoiceDetails}'],
+      if (issueMonth != null) 'issueMonth': [issueMonth],
+      if (issueYear != null) 'issueYear': [issueYear],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7044,7 +7039,7 @@ class CustomersKeywordPlanAdGroupKeywordsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7108,7 +7103,7 @@ class CustomersKeywordPlanAdGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7172,7 +7167,7 @@ class CustomersKeywordPlanCampaignKeywordsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7236,7 +7231,7 @@ class CustomersKeywordPlanCampaignsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7298,7 +7293,7 @@ class CustomersKeywordPlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7359,7 +7354,7 @@ class CustomersLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7415,7 +7410,7 @@ class CustomersLocalServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7470,7 +7465,7 @@ class CustomersLocalServicesLeadsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7530,7 +7525,7 @@ class CustomersOfflineUserDataJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7581,7 +7576,7 @@ class CustomersOfflineUserDataJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7633,7 +7628,7 @@ class CustomersOfflineUserDataJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$resourceName') + ':run';
@@ -7684,7 +7679,7 @@ class CustomersPaymentsAccountsResource {
   async.Future<GoogleAdsSearchads360V23ServicesListPaymentsAccountsResponse>
   list(core.String customerId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7739,7 +7734,7 @@ class CustomersProductLinkInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7789,7 +7784,7 @@ class CustomersProductLinkInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7838,7 +7833,7 @@ class CustomersProductLinkInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7897,7 +7892,7 @@ class CustomersProductLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -7948,7 +7943,7 @@ class CustomersProductLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8011,7 +8006,7 @@ class CustomersRecommendationSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8070,7 +8065,7 @@ class CustomersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8121,7 +8116,7 @@ class CustomersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8173,7 +8168,7 @@ class CustomersRecommendationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8233,7 +8228,7 @@ class CustomersRemarketingActionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8335,7 +8330,7 @@ class CustomersSearchAds360Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8387,7 +8382,7 @@ class CustomersSearchAds360Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8448,7 +8443,7 @@ class CustomersSearchAds360CampaignsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8511,7 +8506,7 @@ class CustomersSharedCriteriaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8574,7 +8569,7 @@ class CustomersSharedSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8626,7 +8621,7 @@ class CustomersSmartCampaignSettingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8675,7 +8670,7 @@ class CustomersSmartCampaignSettingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8736,7 +8731,7 @@ class CustomersThirdPartyAppAnalyticsLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8798,7 +8793,7 @@ class CustomersUserListCustomerTypesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8861,7 +8856,7 @@ class CustomersUserListsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -8917,7 +8912,7 @@ class GeoTargetConstantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23/geoTargetConstants:suggest';
@@ -8981,11 +8976,11 @@ class IncentivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'countryCode': ?countryCode == null ? null : [countryCode],
-      'email': ?email == null ? null : [email],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'type': ?type == null ? null : [type],
-      'fields': ?$fields == null ? null : [$fields],
+      if (countryCode != null) 'countryCode': [countryCode],
+      if (email != null) 'email': [email],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (type != null) 'type': [type],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23/incentives:fetchIncentive';
@@ -9037,7 +9032,7 @@ class KeywordThemeConstantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23/keywordThemeConstants:suggest';
@@ -9084,7 +9079,7 @@ class SearchAds360FieldsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v23/' + core.Uri.encodeFull('$resourceName');
@@ -9128,7 +9123,7 @@ class SearchAds360FieldsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23/searchAds360Fields:search';
@@ -9178,7 +9173,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:generateConversionRates';
@@ -9225,7 +9220,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listBenchmarksAvailableDates';
@@ -9270,7 +9265,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listBenchmarksLocations';
@@ -9314,7 +9309,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listBenchmarksProducts';
@@ -9358,7 +9353,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listBenchmarksSources';
@@ -9401,7 +9396,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listPlannableLocations';
@@ -9445,7 +9440,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listPlannableProducts';
@@ -9493,7 +9488,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listPlannableUserInterests';
@@ -9540,7 +9535,7 @@ class V23Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v23:listPlannableUserLists';
@@ -9598,11 +9593,9 @@ class GoogleAdsSearchads360V23CommonCampaignGoalSettingsCampaignLoyaltyRetention
         this.showTargetedLoyaltyMemberBenefitsInPla;
     final valueSettingsOverride = this.valueSettingsOverride;
     return {
-      'enableBidAdjustmentsForLoyaltyMembers':
-          ?enableBidAdjustmentsForLoyaltyMembers,
-      'showTargetedLoyaltyMemberBenefitsInPla':
-          ?showTargetedLoyaltyMemberBenefitsInPla,
-      'valueSettingsOverride': ?valueSettingsOverride,
+      if (enableBidAdjustmentsForLoyaltyMembers != null) 'enableBidAdjustmentsForLoyaltyMembers': enableBidAdjustmentsForLoyaltyMembers,
+      if (showTargetedLoyaltyMemberBenefitsInPla != null) 'showTargetedLoyaltyMemberBenefitsInPla': showTargetedLoyaltyMemberBenefitsInPla,
+      if (valueSettingsOverride != null) 'valueSettingsOverride': valueSettingsOverride,
     };
   }
 }
@@ -9648,8 +9641,8 @@ class GoogleAdsSearchads360V23CommonCampaignGoalSettingsCampaignNewCustomerAcqui
     final targetOption = this.targetOption;
     final valueSettingsOverride = this.valueSettingsOverride;
     return {
-      'targetOption': ?targetOption,
-      'valueSettingsOverride': ?valueSettingsOverride,
+      if (targetOption != null) 'targetOption': targetOption,
+      if (valueSettingsOverride != null) 'valueSettingsOverride': valueSettingsOverride,
     };
   }
 }
@@ -9695,8 +9688,8 @@ class GoogleAdsSearchads360V23CommonCampaignGoalSettingsCampaignRetentionGoalSet
     final targetOption = this.targetOption;
     final valueSettingsOverride = this.valueSettingsOverride;
     return {
-      'targetOption': ?targetOption,
-      'valueSettingsOverride': ?valueSettingsOverride,
+      if (targetOption != null) 'targetOption': targetOption,
+      if (valueSettingsOverride != null) 'valueSettingsOverride': valueSettingsOverride,
     };
   }
 }
@@ -9721,7 +9714,7 @@ class GoogleAdsSearchads360V23CommonGoalSettingRetentionGoal {
 
   core.Map<core.String, core.dynamic> toJson() {
     final valueSettings = this.valueSettings;
-    return {'valueSettings': ?valueSettings};
+    return {if (valueSettings != null) 'valueSettings': valueSettings};
   }
 }
 
@@ -9765,9 +9758,9 @@ class GoogleAdsSearchads360V23CommonLineupAttributeMetadataSampleChannel {
     final youtubeChannel = this.youtubeChannel;
     final youtubeChannelMetadata = this.youtubeChannelMetadata;
     return {
-      'displayName': ?displayName,
-      'youtubeChannel': ?youtubeChannel,
-      'youtubeChannelMetadata': ?youtubeChannelMetadata,
+      if (displayName != null) 'displayName': displayName,
+      if (youtubeChannel != null) 'youtubeChannel': youtubeChannel,
+      if (youtubeChannelMetadata != null) 'youtubeChannelMetadata': youtubeChannelMetadata,
     };
   }
 }
@@ -9789,7 +9782,7 @@ class GoogleAdsSearchads360V23CommonPolicyTopicConstraintCountryConstraint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final countryCriterion = this.countryCriterion;
-    return {'countryCriterion': ?countryCriterion};
+    return {if (countryCriterion != null) 'countryCriterion': countryCriterion};
   }
 }
 
@@ -9827,8 +9820,8 @@ class GoogleAdsSearchads360V23CommonPolicyTopicConstraintCountryConstraintList {
     final countries = this.countries;
     final totalTargetedCountries = this.totalTargetedCountries;
     return {
-      'countries': ?countries,
-      'totalTargetedCountries': ?totalTargetedCountries,
+      if (countries != null) 'countries': countries,
+      if (totalTargetedCountries != null) 'totalTargetedCountries': totalTargetedCountries,
     };
   }
 }
@@ -9857,7 +9850,7 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceDestinationMismatch {
 
   core.Map<core.String, core.dynamic> toJson() {
     final urlTypes = this.urlTypes;
-    return {'urlTypes': ?urlTypes};
+    return {if (urlTypes != null) 'urlTypes': urlTypes};
   }
 }
 
@@ -9923,11 +9916,11 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceDestinationNotWorking {
     final httpErrorCode = this.httpErrorCode;
     final lastCheckedDateTime = this.lastCheckedDateTime;
     return {
-      'device': ?device,
-      'dnsErrorType': ?dnsErrorType,
-      'expandedUrl': ?expandedUrl,
-      'httpErrorCode': ?httpErrorCode,
-      'lastCheckedDateTime': ?lastCheckedDateTime,
+      if (device != null) 'device': device,
+      if (dnsErrorType != null) 'dnsErrorType': dnsErrorType,
+      if (expandedUrl != null) 'expandedUrl': expandedUrl,
+      if (httpErrorCode != null) 'httpErrorCode': httpErrorCode,
+      if (lastCheckedDateTime != null) 'lastCheckedDateTime': lastCheckedDateTime,
     };
   }
 }
@@ -9951,7 +9944,7 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceDestinationTextList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final destinationTexts = this.destinationTexts;
-    return {'destinationTexts': ?destinationTexts};
+    return {if (destinationTexts != null) 'destinationTexts': destinationTexts};
   }
 }
 
@@ -9972,7 +9965,7 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceTextList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final texts = this.texts;
-    return {'texts': ?texts};
+    return {if (texts != null) 'texts': texts};
   }
 }
 
@@ -9997,7 +9990,7 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidenceWebsiteList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final websites = this.websites;
-    return {'websites': ?websites};
+    return {if (websites != null) 'websites': websites};
   }
 }
 
@@ -10015,7 +10008,7 @@ class GoogleAdsSearchads360V23CommonActivityCityInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -10033,7 +10026,7 @@ class GoogleAdsSearchads360V23CommonActivityCountryInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -10049,7 +10042,7 @@ class GoogleAdsSearchads360V23CommonActivityIdInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -10065,7 +10058,7 @@ class GoogleAdsSearchads360V23CommonActivityRatingInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -10083,7 +10076,7 @@ class GoogleAdsSearchads360V23CommonActivityStateInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -10099,7 +10092,7 @@ class GoogleAdsSearchads360V23CommonAdAppDeepLinkAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
-    return {'asset': ?asset};
+    return {if (asset != null) 'asset': asset};
   }
 }
 
@@ -10160,9 +10153,9 @@ class GoogleAdsSearchads360V23CommonAdAssetPolicySummary {
     final policyTopicEntries = this.policyTopicEntries;
     final reviewStatus = this.reviewStatus;
     return {
-      'approvalStatus': ?approvalStatus,
-      'policyTopicEntries': ?policyTopicEntries,
-      'reviewStatus': ?reviewStatus,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (policyTopicEntries != null) 'policyTopicEntries': policyTopicEntries,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
     };
   }
 }
@@ -10179,7 +10172,7 @@ class GoogleAdsSearchads360V23CommonAdCallToActionAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
-    return {'asset': ?asset};
+    return {if (asset != null) 'asset': asset};
   }
 }
 
@@ -10196,7 +10189,7 @@ class GoogleAdsSearchads360V23CommonAdDemandGenCarouselCardAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
-    return {'asset': ?asset};
+    return {if (asset != null) 'asset': asset};
   }
 }
 
@@ -10212,7 +10205,7 @@ class GoogleAdsSearchads360V23CommonAdImageAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
-    return {'asset': ?asset};
+    return {if (asset != null) 'asset': asset};
   }
 }
 
@@ -10228,7 +10221,7 @@ class GoogleAdsSearchads360V23CommonAdMediaBundleAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
-    return {'asset': ?asset};
+    return {if (asset != null) 'asset': asset};
   }
 }
 
@@ -10316,11 +10309,11 @@ class GoogleAdsSearchads360V23CommonAdScheduleInfo {
     final startHour = this.startHour;
     final startMinute = this.startMinute;
     return {
-      'dayOfWeek': ?dayOfWeek,
-      'endHour': ?endHour,
-      'endMinute': ?endMinute,
-      'startHour': ?startHour,
-      'startMinute': ?startMinute,
+      if (dayOfWeek != null) 'dayOfWeek': dayOfWeek,
+      if (endHour != null) 'endHour': endHour,
+      if (endMinute != null) 'endMinute': endMinute,
+      if (startHour != null) 'startHour': startHour,
+      if (startMinute != null) 'startMinute': startMinute,
     };
   }
 }
@@ -10437,10 +10430,10 @@ class GoogleAdsSearchads360V23CommonAdTextAsset {
     final policySummaryInfo = this.policySummaryInfo;
     final text = this.text;
     return {
-      'assetPerformanceLabel': ?assetPerformanceLabel,
-      'pinnedField': ?pinnedField,
-      'policySummaryInfo': ?policySummaryInfo,
-      'text': ?text,
+      if (assetPerformanceLabel != null) 'assetPerformanceLabel': assetPerformanceLabel,
+      if (pinnedField != null) 'pinnedField': pinnedField,
+      if (policySummaryInfo != null) 'policySummaryInfo': policySummaryInfo,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -10472,7 +10465,7 @@ class GoogleAdsSearchads360V23CommonAdVideoAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final adVideoAssetInfo = this.adVideoAssetInfo;
     final asset = this.asset;
-    return {'adVideoAssetInfo': ?adVideoAssetInfo, 'asset': ?asset};
+    return {if (adVideoAssetInfo != null) 'adVideoAssetInfo': adVideoAssetInfo, if (asset != null) 'asset': asset};
   }
 }
 
@@ -10502,7 +10495,7 @@ class GoogleAdsSearchads360V23CommonAdVideoAssetInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adVideoAssetFeatureControl = this.adVideoAssetFeatureControl;
-    return {'adVideoAssetFeatureControl': ?adVideoAssetFeatureControl};
+    return {if (adVideoAssetFeatureControl != null) 'adVideoAssetFeatureControl': adVideoAssetFeatureControl};
   }
 }
 
@@ -10522,7 +10515,7 @@ class GoogleAdsSearchads360V23CommonAdVideoAssetLinkFeatureControl {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowYoutubeComments = this.allowYoutubeComments;
-    return {'allowYoutubeComments': ?allowYoutubeComments};
+    return {if (allowYoutubeComments != null) 'allowYoutubeComments': allowYoutubeComments};
   }
 }
 
@@ -10563,8 +10556,8 @@ class GoogleAdsSearchads360V23CommonAdditionalApplicationInfo {
     final applicationId = this.applicationId;
     final applicationInstance = this.applicationInstance;
     return {
-      'applicationId': ?applicationId,
-      'applicationInstance': ?applicationInstance,
+      if (applicationId != null) 'applicationId': applicationId,
+      if (applicationInstance != null) 'applicationInstance': applicationInstance,
     };
   }
 }
@@ -10625,13 +10618,13 @@ class GoogleAdsSearchads360V23CommonAddressInfo {
     final streetAddress = this.streetAddress;
     final streetAddress2 = this.streetAddress2;
     return {
-      'cityName': ?cityName,
-      'countryCode': ?countryCode,
-      'postalCode': ?postalCode,
-      'provinceCode': ?provinceCode,
-      'provinceName': ?provinceName,
-      'streetAddress': ?streetAddress,
-      'streetAddress2': ?streetAddress2,
+      if (cityName != null) 'cityName': cityName,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (provinceCode != null) 'provinceCode': provinceCode,
+      if (provinceName != null) 'provinceName': provinceName,
+      if (streetAddress != null) 'streetAddress': streetAddress,
+      if (streetAddress2 != null) 'streetAddress2': streetAddress2,
     };
   }
 }
@@ -10665,8 +10658,8 @@ class GoogleAdsSearchads360V23CommonAgeDimension {
     final ageRanges = this.ageRanges;
     final includeUndetermined = this.includeUndetermined;
     return {
-      'ageRanges': ?ageRanges,
-      'includeUndetermined': ?includeUndetermined,
+      if (ageRanges != null) 'ageRanges': ageRanges,
+      if (includeUndetermined != null) 'includeUndetermined': includeUndetermined,
     };
   }
 }
@@ -10694,7 +10687,7 @@ class GoogleAdsSearchads360V23CommonAgeRangeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -10723,7 +10716,7 @@ class GoogleAdsSearchads360V23CommonAgeSegment {
   core.Map<core.String, core.dynamic> toJson() {
     final maxAge = this.maxAge;
     final minAge = this.minAge;
-    return {'maxAge': ?maxAge, 'minAge': ?minAge};
+    return {if (maxAge != null) 'maxAge': maxAge, if (minAge != null) 'minAge': minAge};
   }
 }
 
@@ -10824,13 +10817,13 @@ class GoogleAdsSearchads360V23CommonAppAdInfo {
     final mandatoryAdText = this.mandatoryAdText;
     final youtubeVideos = this.youtubeVideos;
     return {
-      'appDeepLink': ?appDeepLink,
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'html5MediaBundles': ?html5MediaBundles,
-      'images': ?images,
-      'mandatoryAdText': ?mandatoryAdText,
-      'youtubeVideos': ?youtubeVideos,
+      if (appDeepLink != null) 'appDeepLink': appDeepLink,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (html5MediaBundles != null) 'html5MediaBundles': html5MediaBundles,
+      if (images != null) 'images': images,
+      if (mandatoryAdText != null) 'mandatoryAdText': mandatoryAdText,
+      if (youtubeVideos != null) 'youtubeVideos': youtubeVideos,
     };
   }
 }
@@ -10849,7 +10842,7 @@ class GoogleAdsSearchads360V23CommonAppDeepLinkAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final appDeepLinkUri = this.appDeepLinkUri;
-    return {'appDeepLinkUri': ?appDeepLinkUri};
+    return {if (appDeepLinkUri != null) 'appDeepLinkUri': appDeepLinkUri};
   }
 }
 
@@ -10920,10 +10913,10 @@ class GoogleAdsSearchads360V23CommonAppEngagementAdInfo {
     final images = this.images;
     final videos = this.videos;
     return {
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'images': ?images,
-      'videos': ?videos,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (images != null) 'images': images,
+      if (videos != null) 'videos': videos,
     };
   }
 }
@@ -10945,7 +10938,7 @@ class GoogleAdsSearchads360V23CommonAppPaymentModelInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -11018,10 +11011,10 @@ class GoogleAdsSearchads360V23CommonAppPreRegistrationAdInfo {
     final images = this.images;
     final youtubeVideos = this.youtubeVideos;
     return {
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'images': ?images,
-      'youtubeVideos': ?youtubeVideos,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (images != null) 'images': images,
+      if (youtubeVideos != null) 'youtubeVideos': youtubeVideos,
     };
   }
 }
@@ -11045,7 +11038,7 @@ class GoogleAdsSearchads360V23CommonAssetDisapproved {
 
   core.Map<core.String, core.dynamic> toJson() {
     final offlineEvaluationErrorReasons = this.offlineEvaluationErrorReasons;
-    return {'offlineEvaluationErrorReasons': ?offlineEvaluationErrorReasons};
+    return {if (offlineEvaluationErrorReasons != null) 'offlineEvaluationErrorReasons': offlineEvaluationErrorReasons};
   }
 }
 
@@ -11074,7 +11067,7 @@ class GoogleAdsSearchads360V23CommonAssetInteractionTarget {
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
     final interactionOnThisAsset = this.interactionOnThisAsset;
-    return {'asset': ?asset, 'interactionOnThisAsset': ?interactionOnThisAsset};
+    return {if (asset != null) 'asset': asset, if (interactionOnThisAsset != null) 'interactionOnThisAsset': interactionOnThisAsset};
   }
 }
 
@@ -11144,9 +11137,9 @@ class GoogleAdsSearchads360V23CommonAssetLinkPrimaryStatusDetails {
     final reason = this.reason;
     final status = this.status;
     return {
-      'assetDisapproved': ?assetDisapproved,
-      'reason': ?reason,
-      'status': ?status,
+      if (assetDisapproved != null) 'assetDisapproved': assetDisapproved,
+      if (reason != null) 'reason': reason,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -11227,7 +11220,7 @@ class GoogleAdsSearchads360V23CommonAssetUsage {
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
     final servedAssetFieldType = this.servedAssetFieldType;
-    return {'asset': ?asset, 'servedAssetFieldType': ?servedAssetFieldType};
+    return {if (asset != null) 'asset': asset, if (servedAssetFieldType != null) 'servedAssetFieldType': servedAssetFieldType};
   }
 }
 
@@ -11293,11 +11286,11 @@ class GoogleAdsSearchads360V23CommonAudienceDimension {
     final householdIncome = this.householdIncome;
     final parentalStatus = this.parentalStatus;
     return {
-      'age': ?age,
-      'audienceSegments': ?audienceSegments,
-      'gender': ?gender,
-      'householdIncome': ?householdIncome,
-      'parentalStatus': ?parentalStatus,
+      if (age != null) 'age': age,
+      if (audienceSegments != null) 'audienceSegments': audienceSegments,
+      if (gender != null) 'gender': gender,
+      if (householdIncome != null) 'householdIncome': householdIncome,
+      if (parentalStatus != null) 'parentalStatus': parentalStatus,
     };
   }
 }
@@ -11324,7 +11317,7 @@ class GoogleAdsSearchads360V23CommonAudienceExclusionDimension {
 
   core.Map<core.String, core.dynamic> toJson() {
     final exclusions = this.exclusions;
-    return {'exclusions': ?exclusions};
+    return {if (exclusions != null) 'exclusions': exclusions};
   }
 }
 
@@ -11340,7 +11333,7 @@ class GoogleAdsSearchads360V23CommonAudienceInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final audience = this.audience;
-    return {'audience': ?audience};
+    return {if (audience != null) 'audience': audience};
   }
 }
 
@@ -11490,19 +11483,19 @@ class GoogleAdsSearchads360V23CommonAudienceInsightsAttribute {
     final youtubeChannel = this.youtubeChannel;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'ageRange': ?ageRange,
-      'category': ?category,
-      'device': ?device,
-      'entity': ?entity,
-      'gender': ?gender,
-      'incomeRange': ?incomeRange,
-      'lineup': ?lineup,
-      'location': ?location,
-      'parentalStatus': ?parentalStatus,
-      'userInterest': ?userInterest,
-      'userList': ?userList,
-      'youtubeChannel': ?youtubeChannel,
-      'youtubeVideo': ?youtubeVideo,
+      if (ageRange != null) 'ageRange': ageRange,
+      if (category != null) 'category': category,
+      if (device != null) 'device': device,
+      if (entity != null) 'entity': entity,
+      if (gender != null) 'gender': gender,
+      if (incomeRange != null) 'incomeRange': incomeRange,
+      if (lineup != null) 'lineup': lineup,
+      if (location != null) 'location': location,
+      if (parentalStatus != null) 'parentalStatus': parentalStatus,
+      if (userInterest != null) 'userInterest': userInterest,
+      if (userList != null) 'userList': userList,
+      if (youtubeChannel != null) 'youtubeChannel': youtubeChannel,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -11689,20 +11682,20 @@ class GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadata {
     final youtubeChannelMetadata = this.youtubeChannelMetadata;
     final youtubeVideoMetadata = this.youtubeVideoMetadata;
     return {
-      'attribute': ?attribute,
-      'dimension': ?dimension,
-      'displayInfo': ?displayInfo,
-      'displayName': ?displayName,
-      'knowledgeGraphAttributeMetadata': ?knowledgeGraphAttributeMetadata,
-      'lineupAttributeMetadata': ?lineupAttributeMetadata,
-      'locationAttributeMetadata': ?locationAttributeMetadata,
-      'potentialYoutubeReach': ?potentialYoutubeReach,
-      'subscriberShare': ?subscriberShare,
-      'userInterestAttributeMetadata': ?userInterestAttributeMetadata,
-      'userListAttributeMetadata': ?userListAttributeMetadata,
-      'viewerShare': ?viewerShare,
-      'youtubeChannelMetadata': ?youtubeChannelMetadata,
-      'youtubeVideoMetadata': ?youtubeVideoMetadata,
+      if (attribute != null) 'attribute': attribute,
+      if (dimension != null) 'dimension': dimension,
+      if (displayInfo != null) 'displayInfo': displayInfo,
+      if (displayName != null) 'displayName': displayName,
+      if (knowledgeGraphAttributeMetadata != null) 'knowledgeGraphAttributeMetadata': knowledgeGraphAttributeMetadata,
+      if (lineupAttributeMetadata != null) 'lineupAttributeMetadata': lineupAttributeMetadata,
+      if (locationAttributeMetadata != null) 'locationAttributeMetadata': locationAttributeMetadata,
+      if (potentialYoutubeReach != null) 'potentialYoutubeReach': potentialYoutubeReach,
+      if (subscriberShare != null) 'subscriberShare': subscriberShare,
+      if (userInterestAttributeMetadata != null) 'userInterestAttributeMetadata': userInterestAttributeMetadata,
+      if (userListAttributeMetadata != null) 'userListAttributeMetadata': userListAttributeMetadata,
+      if (viewerShare != null) 'viewerShare': viewerShare,
+      if (youtubeChannelMetadata != null) 'youtubeChannelMetadata': youtubeChannelMetadata,
+      if (youtubeVideoMetadata != null) 'youtubeVideoMetadata': youtubeVideoMetadata,
     };
   }
 }
@@ -11733,7 +11726,7 @@ class GoogleAdsSearchads360V23CommonAudienceInsightsAttributeMetadataGroup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
-    return {'attributes': ?attributes};
+    return {if (attributes != null) 'attributes': attributes};
   }
 }
 
@@ -11752,7 +11745,7 @@ class GoogleAdsSearchads360V23CommonAudienceInsightsCategory {
 
   core.Map<core.String, core.dynamic> toJson() {
     final categoryId = this.categoryId;
-    return {'categoryId': ?categoryId};
+    return {if (categoryId != null) 'categoryId': categoryId};
   }
 }
 
@@ -11775,7 +11768,7 @@ class GoogleAdsSearchads360V23CommonAudienceInsightsEntity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final knowledgeGraphMachineId = this.knowledgeGraphMachineId;
-    return {'knowledgeGraphMachineId': ?knowledgeGraphMachineId};
+    return {if (knowledgeGraphMachineId != null) 'knowledgeGraphMachineId': knowledgeGraphMachineId};
   }
 }
 
@@ -11793,7 +11786,7 @@ class GoogleAdsSearchads360V23CommonAudienceInsightsLineup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lineupId = this.lineupId;
-    return {'lineupId': ?lineupId};
+    return {if (lineupId != null) 'lineupId': lineupId};
   }
 }
 
@@ -11859,11 +11852,11 @@ class GoogleAdsSearchads360V23CommonAudienceSegment {
     final userInterest = this.userInterest;
     final userList = this.userList;
     return {
-      'customAudience': ?customAudience,
-      'detailedDemographic': ?detailedDemographic,
-      'lifeEvent': ?lifeEvent,
-      'userInterest': ?userInterest,
-      'userList': ?userList,
+      if (customAudience != null) 'customAudience': customAudience,
+      if (detailedDemographic != null) 'detailedDemographic': detailedDemographic,
+      if (lifeEvent != null) 'lifeEvent': lifeEvent,
+      if (userInterest != null) 'userInterest': userInterest,
+      if (userList != null) 'userList': userList,
     };
   }
 }
@@ -11891,7 +11884,7 @@ class GoogleAdsSearchads360V23CommonAudienceSegmentDimension {
 
   core.Map<core.String, core.dynamic> toJson() {
     final segments = this.segments;
-    return {'segments': ?segments};
+    return {if (segments != null) 'segments': segments};
   }
 }
 
@@ -11915,7 +11908,7 @@ class GoogleAdsSearchads360V23CommonBasicUserListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final actions = this.actions;
-    return {'actions': ?actions};
+    return {if (actions != null) 'actions': actions};
   }
 }
 
@@ -12002,11 +11995,11 @@ class GoogleAdsSearchads360V23CommonBrandInfo {
     final rejectionReason = this.rejectionReason;
     final status = this.status;
     return {
-      'displayName': ?displayName,
-      'entityId': ?entityId,
-      'primaryUrl': ?primaryUrl,
-      'rejectionReason': ?rejectionReason,
-      'status': ?status,
+      if (displayName != null) 'displayName': displayName,
+      if (entityId != null) 'entityId': entityId,
+      if (primaryUrl != null) 'primaryUrl': primaryUrl,
+      if (rejectionReason != null) 'rejectionReason': rejectionReason,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -12026,7 +12019,7 @@ class GoogleAdsSearchads360V23CommonBrandListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sharedSet = this.sharedSet;
-    return {'sharedSet': ?sharedSet};
+    return {if (sharedSet != null) 'sharedSet': sharedSet};
   }
 }
 
@@ -12105,15 +12098,15 @@ class GoogleAdsSearchads360V23CommonBudgetSimulationPoint {
     final requiredCpcBidCeilingMicros = this.requiredCpcBidCeilingMicros;
     final topSlotImpressions = this.topSlotImpressions;
     return {
-      'biddableConversions': ?biddableConversions,
-      'biddableConversionsValue': ?biddableConversionsValue,
-      'budgetAmountMicros': ?budgetAmountMicros,
-      'clicks': ?clicks,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
-      'interactions': ?interactions,
-      'requiredCpcBidCeilingMicros': ?requiredCpcBidCeilingMicros,
-      'topSlotImpressions': ?topSlotImpressions,
+      if (biddableConversions != null) 'biddableConversions': biddableConversions,
+      if (biddableConversionsValue != null) 'biddableConversionsValue': biddableConversionsValue,
+      if (budgetAmountMicros != null) 'budgetAmountMicros': budgetAmountMicros,
+      if (clicks != null) 'clicks': clicks,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (interactions != null) 'interactions': interactions,
+      if (requiredCpcBidCeilingMicros != null) 'requiredCpcBidCeilingMicros': requiredCpcBidCeilingMicros,
+      if (topSlotImpressions != null) 'topSlotImpressions': topSlotImpressions,
     };
   }
 }
@@ -12140,7 +12133,7 @@ class GoogleAdsSearchads360V23CommonBudgetSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -12220,12 +12213,12 @@ class GoogleAdsSearchads360V23CommonBusinessMessageAsset {
     final whatsappInfo = this.whatsappInfo;
     final zaloInfo = this.zaloInfo;
     return {
-      'callToAction': ?callToAction,
-      'facebookMessengerInfo': ?facebookMessengerInfo,
-      'messageProvider': ?messageProvider,
-      'starterMessage': ?starterMessage,
-      'whatsappInfo': ?whatsappInfo,
-      'zaloInfo': ?zaloInfo,
+      if (callToAction != null) 'callToAction': callToAction,
+      if (facebookMessengerInfo != null) 'facebookMessengerInfo': facebookMessengerInfo,
+      if (messageProvider != null) 'messageProvider': messageProvider,
+      if (starterMessage != null) 'starterMessage': starterMessage,
+      if (whatsappInfo != null) 'whatsappInfo': whatsappInfo,
+      if (zaloInfo != null) 'zaloInfo': zaloInfo,
     };
   }
 }
@@ -12274,8 +12267,8 @@ class GoogleAdsSearchads360V23CommonBusinessMessageCallToActionInfo {
     final callToActionDescription = this.callToActionDescription;
     final callToActionSelection = this.callToActionSelection;
     return {
-      'callToActionDescription': ?callToActionDescription,
-      'callToActionSelection': ?callToActionSelection,
+      if (callToActionDescription != null) 'callToActionDescription': callToActionDescription,
+      if (callToActionSelection != null) 'callToActionSelection': callToActionSelection,
     };
   }
 }
@@ -12308,7 +12301,7 @@ class GoogleAdsSearchads360V23CommonBusinessProfileBusinessNameFilter {
   core.Map<core.String, core.dynamic> toJson() {
     final businessName = this.businessName;
     final filterType = this.filterType;
-    return {'businessName': ?businessName, 'filterType': ?filterType};
+    return {if (businessName != null) 'businessName': businessName, if (filterType != null) 'filterType': filterType};
   }
 }
 
@@ -12351,9 +12344,9 @@ class GoogleAdsSearchads360V23CommonBusinessProfileLocation {
     final listingId = this.listingId;
     final storeCode = this.storeCode;
     return {
-      'labels': ?labels,
-      'listingId': ?listingId,
-      'storeCode': ?storeCode,
+      if (labels != null) 'labels': labels,
+      if (listingId != null) 'listingId': listingId,
+      if (storeCode != null) 'storeCode': storeCode,
     };
   }
 }
@@ -12387,8 +12380,7 @@ class GoogleAdsSearchads360V23CommonBusinessProfileLocationGroup {
     final dynamicBusinessProfileLocationGroupFilter =
         this.dynamicBusinessProfileLocationGroupFilter;
     return {
-      'dynamicBusinessProfileLocationGroupFilter':
-          ?dynamicBusinessProfileLocationGroupFilter,
+      if (dynamicBusinessProfileLocationGroupFilter != null) 'dynamicBusinessProfileLocationGroupFilter': dynamicBusinessProfileLocationGroupFilter,
     };
   }
 }
@@ -12471,12 +12463,12 @@ class GoogleAdsSearchads360V23CommonBusinessProfileLocationSet {
     final labelFilters = this.labelFilters;
     final listingIdFilters = this.listingIdFilters;
     return {
-      'businessAccountId': ?businessAccountId,
-      'businessNameFilter': ?businessNameFilter,
-      'emailAddress': ?emailAddress,
-      'httpAuthorizationToken': ?httpAuthorizationToken,
-      'labelFilters': ?labelFilters,
-      'listingIdFilters': ?listingIdFilters,
+      if (businessAccountId != null) 'businessAccountId': businessAccountId,
+      if (businessNameFilter != null) 'businessNameFilter': businessNameFilter,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (httpAuthorizationToken != null) 'httpAuthorizationToken': httpAuthorizationToken,
+      if (labelFilters != null) 'labelFilters': labelFilters,
+      if (listingIdFilters != null) 'listingIdFilters': listingIdFilters,
     };
   }
 }
@@ -12555,11 +12547,11 @@ class GoogleAdsSearchads360V23CommonCallAsset {
     final countryCode = this.countryCode;
     final phoneNumber = this.phoneNumber;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'callConversionAction': ?callConversionAction,
-      'callConversionReportingState': ?callConversionReportingState,
-      'countryCode': ?countryCode,
-      'phoneNumber': ?phoneNumber,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (callConversionAction != null) 'callConversionAction': callConversionAction,
+      if (callConversionReportingState != null) 'callConversionReportingState': callConversionReportingState,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }
@@ -12636,12 +12628,12 @@ class GoogleAdsSearchads360V23CommonCallFeedItem {
     final countryCode = this.countryCode;
     final phoneNumber = this.phoneNumber;
     return {
-      'callConversionAction': ?callConversionAction,
-      'callConversionReportingState': ?callConversionReportingState,
-      'callConversionTrackingDisabled': ?callConversionTrackingDisabled,
-      'callTrackingEnabled': ?callTrackingEnabled,
-      'countryCode': ?countryCode,
-      'phoneNumber': ?phoneNumber,
+      if (callConversionAction != null) 'callConversionAction': callConversionAction,
+      if (callConversionReportingState != null) 'callConversionReportingState': callConversionReportingState,
+      if (callConversionTrackingDisabled != null) 'callConversionTrackingDisabled': callConversionTrackingDisabled,
+      if (callTrackingEnabled != null) 'callTrackingEnabled': callTrackingEnabled,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }
@@ -12679,7 +12671,7 @@ class GoogleAdsSearchads360V23CommonCallToActionAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final callToAction = this.callToAction;
-    return {'callToAction': ?callToAction};
+    return {if (callToAction != null) 'callToAction': callToAction};
   }
 }
 
@@ -12733,10 +12725,10 @@ class GoogleAdsSearchads360V23CommonCalloutAsset {
     final endDate = this.endDate;
     final startDate = this.startDate;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'calloutText': ?calloutText,
-      'endDate': ?endDate,
-      'startDate': ?startDate,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (calloutText != null) 'calloutText': calloutText,
+      if (endDate != null) 'endDate': endDate,
+      if (startDate != null) 'startDate': startDate,
     };
   }
 }
@@ -12755,7 +12747,7 @@ class GoogleAdsSearchads360V23CommonCalloutFeedItem {
 
   core.Map<core.String, core.dynamic> toJson() {
     final calloutText = this.calloutText;
-    return {'calloutText': ?calloutText};
+    return {if (calloutText != null) 'calloutText': calloutText};
   }
 }
 
@@ -12809,9 +12801,9 @@ class GoogleAdsSearchads360V23CommonCampaignThirdPartyBrandLiftIntegrationPartne
         this.brandLiftIntegrationPartnerData;
     final shareCost = this.shareCost;
     return {
-      'brandLiftIntegrationPartner': ?brandLiftIntegrationPartner,
-      'brandLiftIntegrationPartnerData': ?brandLiftIntegrationPartnerData,
-      'shareCost': ?shareCost,
+      if (brandLiftIntegrationPartner != null) 'brandLiftIntegrationPartner': brandLiftIntegrationPartner,
+      if (brandLiftIntegrationPartnerData != null) 'brandLiftIntegrationPartnerData': brandLiftIntegrationPartnerData,
+      if (shareCost != null) 'shareCost': shareCost,
     };
   }
 }
@@ -12859,8 +12851,8 @@ class GoogleAdsSearchads360V23CommonCampaignThirdPartyBrandSafetyIntegrationPart
     final brandSafetyIntegrationPartnerData =
         this.brandSafetyIntegrationPartnerData;
     return {
-      'brandSafetyIntegrationPartner': ?brandSafetyIntegrationPartner,
-      'brandSafetyIntegrationPartnerData': ?brandSafetyIntegrationPartnerData,
+      if (brandSafetyIntegrationPartner != null) 'brandSafetyIntegrationPartner': brandSafetyIntegrationPartner,
+      if (brandSafetyIntegrationPartnerData != null) 'brandSafetyIntegrationPartnerData': brandSafetyIntegrationPartnerData,
     };
   }
 }
@@ -12947,10 +12939,10 @@ class GoogleAdsSearchads360V23CommonCampaignThirdPartyIntegrationPartners {
     final reachIntegrationPartners = this.reachIntegrationPartners;
     final viewabilityIntegrationPartners = this.viewabilityIntegrationPartners;
     return {
-      'brandLiftIntegrationPartners': ?brandLiftIntegrationPartners,
-      'brandSafetyIntegrationPartners': ?brandSafetyIntegrationPartners,
-      'reachIntegrationPartners': ?reachIntegrationPartners,
-      'viewabilityIntegrationPartners': ?viewabilityIntegrationPartners,
+      if (brandLiftIntegrationPartners != null) 'brandLiftIntegrationPartners': brandLiftIntegrationPartners,
+      if (brandSafetyIntegrationPartners != null) 'brandSafetyIntegrationPartners': brandSafetyIntegrationPartners,
+      if (reachIntegrationPartners != null) 'reachIntegrationPartners': reachIntegrationPartners,
+      if (viewabilityIntegrationPartners != null) 'viewabilityIntegrationPartners': viewabilityIntegrationPartners,
     };
   }
 }
@@ -13009,9 +13001,9 @@ class GoogleAdsSearchads360V23CommonCampaignThirdPartyReachIntegrationPartner {
     final reachIntegrationPartnerData = this.reachIntegrationPartnerData;
     final shareCost = this.shareCost;
     return {
-      'reachIntegrationPartner': ?reachIntegrationPartner,
-      'reachIntegrationPartnerData': ?reachIntegrationPartnerData,
-      'shareCost': ?shareCost,
+      if (reachIntegrationPartner != null) 'reachIntegrationPartner': reachIntegrationPartner,
+      if (reachIntegrationPartnerData != null) 'reachIntegrationPartnerData': reachIntegrationPartnerData,
+      if (shareCost != null) 'shareCost': shareCost,
     };
   }
 }
@@ -13065,9 +13057,9 @@ class GoogleAdsSearchads360V23CommonCampaignThirdPartyViewabilityIntegrationPart
     final viewabilityIntegrationPartnerData =
         this.viewabilityIntegrationPartnerData;
     return {
-      'shareCost': ?shareCost,
-      'viewabilityIntegrationPartner': ?viewabilityIntegrationPartner,
-      'viewabilityIntegrationPartnerData': ?viewabilityIntegrationPartnerData,
+      if (shareCost != null) 'shareCost': shareCost,
+      if (viewabilityIntegrationPartner != null) 'viewabilityIntegrationPartner': viewabilityIntegrationPartner,
+      if (viewabilityIntegrationPartnerData != null) 'viewabilityIntegrationPartnerData': viewabilityIntegrationPartnerData,
     };
   }
 }
@@ -13084,7 +13076,7 @@ class GoogleAdsSearchads360V23CommonCarrierInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final carrierConstant = this.carrierConstant;
-    return {'carrierConstant': ?carrierConstant};
+    return {if (carrierConstant != null) 'carrierConstant': carrierConstant};
   }
 }
 
@@ -13123,7 +13115,7 @@ class GoogleAdsSearchads360V23CommonChainFilter {
   core.Map<core.String, core.dynamic> toJson() {
     final chainId = this.chainId;
     final locationAttributes = this.locationAttributes;
-    return {'chainId': ?chainId, 'locationAttributes': ?locationAttributes};
+    return {if (chainId != null) 'chainId': chainId, if (locationAttributes != null) 'locationAttributes': locationAttributes};
   }
 }
 
@@ -13159,7 +13151,7 @@ class GoogleAdsSearchads360V23CommonChainLocationGroup {
     final dynamicChainLocationGroupFilters =
         this.dynamicChainLocationGroupFilters;
     return {
-      'dynamicChainLocationGroupFilters': ?dynamicChainLocationGroupFilters,
+      if (dynamicChainLocationGroupFilters != null) 'dynamicChainLocationGroupFilters': dynamicChainLocationGroupFilters,
     };
   }
 }
@@ -13199,7 +13191,7 @@ class GoogleAdsSearchads360V23CommonChainSet {
   core.Map<core.String, core.dynamic> toJson() {
     final chains = this.chains;
     final relationshipType = this.relationshipType;
-    return {'chains': ?chains, 'relationshipType': ?relationshipType};
+    return {if (chains != null) 'chains': chains, if (relationshipType != null) 'relationshipType': relationshipType};
   }
 }
 
@@ -13244,11 +13236,11 @@ class GoogleAdsSearchads360V23CommonClickLocation {
     final mostSpecific = this.mostSpecific;
     final region = this.region;
     return {
-      'city': ?city,
-      'country': ?country,
-      'metro': ?metro,
-      'mostSpecific': ?mostSpecific,
-      'region': ?region,
+      if (city != null) 'city': city,
+      if (country != null) 'country': country,
+      if (metro != null) 'metro': metro,
+      if (mostSpecific != null) 'mostSpecific': mostSpecific,
+      if (region != null) 'region': region,
     };
   }
 }
@@ -13265,7 +13257,7 @@ class GoogleAdsSearchads360V23CommonCombinedAudienceInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final combinedAudience = this.combinedAudience;
-    return {'combinedAudience': ?combinedAudience};
+    return {if (combinedAudience != null) 'combinedAudience': combinedAudience};
   }
 }
 
@@ -13287,7 +13279,7 @@ class GoogleAdsSearchads360V23CommonCommission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final commissionRateMicros = this.commissionRateMicros;
-    return {'commissionRateMicros': ?commissionRateMicros};
+    return {if (commissionRateMicros != null) 'commissionRateMicros': commissionRateMicros};
   }
 }
 
@@ -13321,7 +13313,7 @@ class GoogleAdsSearchads360V23CommonConceptGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final type = this.type;
-    return {'name': ?name, 'type': ?type};
+    return {if (name != null) 'name': name, if (type != null) 'type': type};
   }
 }
 
@@ -13361,7 +13353,7 @@ class GoogleAdsSearchads360V23CommonConsent {
   core.Map<core.String, core.dynamic> toJson() {
     final adPersonalization = this.adPersonalization;
     final adUserData = this.adUserData;
-    return {'adPersonalization': ?adPersonalization, 'adUserData': ?adUserData};
+    return {if (adPersonalization != null) 'adPersonalization': adPersonalization, if (adUserData != null) 'adUserData': adUserData};
   }
 }
 
@@ -13424,7 +13416,7 @@ class GoogleAdsSearchads360V23CommonContentLabelInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -13502,15 +13494,15 @@ class GoogleAdsSearchads360V23CommonCpcBidSimulationPoint {
     final requiredBudgetAmountMicros = this.requiredBudgetAmountMicros;
     final topSlotImpressions = this.topSlotImpressions;
     return {
-      'biddableConversions': ?biddableConversions,
-      'biddableConversionsValue': ?biddableConversionsValue,
-      'clicks': ?clicks,
-      'costMicros': ?costMicros,
-      'cpcBidMicros': ?cpcBidMicros,
-      'cpcBidScalingModifier': ?cpcBidScalingModifier,
-      'impressions': ?impressions,
-      'requiredBudgetAmountMicros': ?requiredBudgetAmountMicros,
-      'topSlotImpressions': ?topSlotImpressions,
+      if (biddableConversions != null) 'biddableConversions': biddableConversions,
+      if (biddableConversionsValue != null) 'biddableConversionsValue': biddableConversionsValue,
+      if (clicks != null) 'clicks': clicks,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (cpcBidScalingModifier != null) 'cpcBidScalingModifier': cpcBidScalingModifier,
+      if (impressions != null) 'impressions': impressions,
+      if (requiredBudgetAmountMicros != null) 'requiredBudgetAmountMicros': requiredBudgetAmountMicros,
+      if (topSlotImpressions != null) 'topSlotImpressions': topSlotImpressions,
     };
   }
 }
@@ -13537,7 +13529,7 @@ class GoogleAdsSearchads360V23CommonCpcBidSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -13576,10 +13568,10 @@ class GoogleAdsSearchads360V23CommonCpvBidSimulationPoint {
     final impressions = this.impressions;
     final views = this.views;
     return {
-      'costMicros': ?costMicros,
-      'cpvBidMicros': ?cpvBidMicros,
-      'impressions': ?impressions,
-      'views': ?views,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (cpvBidMicros != null) 'cpvBidMicros': cpvBidMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (views != null) 'views': views,
     };
   }
 }
@@ -13606,7 +13598,7 @@ class GoogleAdsSearchads360V23CommonCpvBidSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -13645,7 +13637,7 @@ class GoogleAdsSearchads360V23CommonCriterionCategoryAvailability {
   core.Map<core.String, core.dynamic> toJson() {
     final channel = this.channel;
     final locale = this.locale;
-    return {'channel': ?channel, 'locale': ?locale};
+    return {if (channel != null) 'channel': channel, if (locale != null) 'locale': locale};
   }
 }
 
@@ -13731,10 +13723,10 @@ class GoogleAdsSearchads360V23CommonCriterionCategoryChannelAvailability {
     final availabilityMode = this.availabilityMode;
     final includeDefaultChannelSubType = this.includeDefaultChannelSubType;
     return {
-      'advertisingChannelSubType': ?advertisingChannelSubType,
-      'advertisingChannelType': ?advertisingChannelType,
-      'availabilityMode': ?availabilityMode,
-      'includeDefaultChannelSubType': ?includeDefaultChannelSubType,
+      if (advertisingChannelSubType != null) 'advertisingChannelSubType': advertisingChannelSubType,
+      if (advertisingChannelType != null) 'advertisingChannelType': advertisingChannelType,
+      if (availabilityMode != null) 'availabilityMode': availabilityMode,
+      if (includeDefaultChannelSubType != null) 'includeDefaultChannelSubType': includeDefaultChannelSubType,
     };
   }
 }
@@ -13784,9 +13776,9 @@ class GoogleAdsSearchads360V23CommonCriterionCategoryLocaleAvailability {
     final countryCode = this.countryCode;
     final languageCode = this.languageCode;
     return {
-      'availabilityMode': ?availabilityMode,
-      'countryCode': ?countryCode,
-      'languageCode': ?languageCode,
+      if (availabilityMode != null) 'availabilityMode': availabilityMode,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (languageCode != null) 'languageCode': languageCode,
     };
   }
 }
@@ -13857,9 +13849,9 @@ class GoogleAdsSearchads360V23CommonCrmBasedUserListInfo {
     final dataSourceType = this.dataSourceType;
     final uploadKeyType = this.uploadKeyType;
     return {
-      'appId': ?appId,
-      'dataSourceType': ?dataSourceType,
-      'uploadKeyType': ?uploadKeyType,
+      if (appId != null) 'appId': appId,
+      if (dataSourceType != null) 'dataSourceType': dataSourceType,
+      if (uploadKeyType != null) 'uploadKeyType': uploadKeyType,
     };
   }
 }
@@ -13878,7 +13870,7 @@ class GoogleAdsSearchads360V23CommonCustomAffinityInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customAffinity = this.customAffinity;
-    return {'customAffinity': ?customAffinity};
+    return {if (customAffinity != null) 'customAffinity': customAffinity};
   }
 }
 
@@ -13894,7 +13886,7 @@ class GoogleAdsSearchads360V23CommonCustomAudienceInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customAudience = this.customAudience;
-    return {'customAudience': ?customAudience};
+    return {if (customAudience != null) 'customAudience': customAudience};
   }
 }
 
@@ -13910,7 +13902,7 @@ class GoogleAdsSearchads360V23CommonCustomAudienceSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customAudience = this.customAudience;
-    return {'customAudience': ?customAudience};
+    return {if (customAudience != null) 'customAudience': customAudience};
   }
 }
 
@@ -13928,7 +13920,7 @@ class GoogleAdsSearchads360V23CommonCustomIntentInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customIntent = this.customIntent;
-    return {'customIntent': ?customIntent};
+    return {if (customIntent != null) 'customIntent': customIntent};
   }
 }
 
@@ -13952,7 +13944,7 @@ class GoogleAdsSearchads360V23CommonCustomParameter {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -13988,8 +13980,8 @@ class GoogleAdsSearchads360V23CommonCustomerLifecycleOptimizationValueSettings {
     final additionalHighLifetimeValue = this.additionalHighLifetimeValue;
     final additionalValue = this.additionalValue;
     return {
-      'additionalHighLifetimeValue': ?additionalHighLifetimeValue,
-      'additionalValue': ?additionalValue,
+      if (additionalHighLifetimeValue != null) 'additionalHighLifetimeValue': additionalHighLifetimeValue,
+      if (additionalValue != null) 'additionalValue': additionalValue,
     };
   }
 }
@@ -14023,7 +14015,7 @@ class GoogleAdsSearchads360V23CommonCustomerMatchUserListMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final consent = this.consent;
     final userList = this.userList;
-    return {'consent': ?consent, 'userList': ?userList};
+    return {if (consent != null) 'consent': consent, if (userList != null) 'userList': userList};
   }
 }
 
@@ -14060,8 +14052,8 @@ class GoogleAdsSearchads360V23CommonCustomerThirdPartyBrandLiftIntegrationPartne
     final allowShareCost = this.allowShareCost;
     final brandLiftIntegrationPartner = this.brandLiftIntegrationPartner;
     return {
-      'allowShareCost': ?allowShareCost,
-      'brandLiftIntegrationPartner': ?brandLiftIntegrationPartner,
+      if (allowShareCost != null) 'allowShareCost': allowShareCost,
+      if (brandLiftIntegrationPartner != null) 'brandLiftIntegrationPartner': brandLiftIntegrationPartner,
     };
   }
 }
@@ -14091,7 +14083,7 @@ class GoogleAdsSearchads360V23CommonCustomerThirdPartyBrandSafetyIntegrationPart
 
   core.Map<core.String, core.dynamic> toJson() {
     final brandSafetyIntegrationPartner = this.brandSafetyIntegrationPartner;
-    return {'brandSafetyIntegrationPartner': ?brandSafetyIntegrationPartner};
+    return {if (brandSafetyIntegrationPartner != null) 'brandSafetyIntegrationPartner': brandSafetyIntegrationPartner};
   }
 }
 
@@ -14175,10 +14167,10 @@ class GoogleAdsSearchads360V23CommonCustomerThirdPartyIntegrationPartners {
     final reachIntegrationPartners = this.reachIntegrationPartners;
     final viewabilityIntegrationPartners = this.viewabilityIntegrationPartners;
     return {
-      'brandLiftIntegrationPartners': ?brandLiftIntegrationPartners,
-      'brandSafetyIntegrationPartners': ?brandSafetyIntegrationPartners,
-      'reachIntegrationPartners': ?reachIntegrationPartners,
-      'viewabilityIntegrationPartners': ?viewabilityIntegrationPartners,
+      if (brandLiftIntegrationPartners != null) 'brandLiftIntegrationPartners': brandLiftIntegrationPartners,
+      if (brandSafetyIntegrationPartners != null) 'brandSafetyIntegrationPartners': brandSafetyIntegrationPartners,
+      if (reachIntegrationPartners != null) 'reachIntegrationPartners': reachIntegrationPartners,
+      if (viewabilityIntegrationPartners != null) 'viewabilityIntegrationPartners': viewabilityIntegrationPartners,
     };
   }
 }
@@ -14221,8 +14213,8 @@ class GoogleAdsSearchads360V23CommonCustomerThirdPartyReachIntegrationPartner {
     final allowShareCost = this.allowShareCost;
     final reachIntegrationPartner = this.reachIntegrationPartner;
     return {
-      'allowShareCost': ?allowShareCost,
-      'reachIntegrationPartner': ?reachIntegrationPartner,
+      if (allowShareCost != null) 'allowShareCost': allowShareCost,
+      if (reachIntegrationPartner != null) 'reachIntegrationPartner': reachIntegrationPartner,
     };
   }
 }
@@ -14259,8 +14251,8 @@ class GoogleAdsSearchads360V23CommonCustomerThirdPartyViewabilityIntegrationPart
     final allowShareCost = this.allowShareCost;
     final viewabilityIntegrationPartner = this.viewabilityIntegrationPartner;
     return {
-      'allowShareCost': ?allowShareCost,
-      'viewabilityIntegrationPartner': ?viewabilityIntegrationPartner,
+      if (allowShareCost != null) 'allowShareCost': allowShareCost,
+      if (viewabilityIntegrationPartner != null) 'viewabilityIntegrationPartner': viewabilityIntegrationPartner,
     };
   }
 }
@@ -14302,7 +14294,7 @@ class GoogleAdsSearchads360V23CommonCustomizerValue {
   core.Map<core.String, core.dynamic> toJson() {
     final stringValue = this.stringValue;
     final type = this.type;
-    return {'stringValue': ?stringValue, 'type': ?type};
+    return {if (stringValue != null) 'stringValue': stringValue, if (type != null) 'type': type};
   }
 }
 
@@ -14329,7 +14321,7 @@ class GoogleAdsSearchads360V23CommonDateRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endDate = this.endDate;
     final startDate = this.startDate;
-    return {'endDate': ?endDate, 'startDate': ?startDate};
+    return {if (endDate != null) 'endDate': endDate, if (startDate != null) 'startDate': startDate};
   }
 }
 
@@ -14414,12 +14406,12 @@ class GoogleAdsSearchads360V23CommonDemandGenCarouselAdInfo {
     final headline = this.headline;
     final logoImage = this.logoImage;
     return {
-      'businessName': ?businessName,
-      'callToActionText': ?callToActionText,
-      'carouselCards': ?carouselCards,
-      'description': ?description,
-      'headline': ?headline,
-      'logoImage': ?logoImage,
+      if (businessName != null) 'businessName': businessName,
+      if (callToActionText != null) 'callToActionText': callToActionText,
+      if (carouselCards != null) 'carouselCards': carouselCards,
+      if (description != null) 'description': description,
+      if (headline != null) 'headline': headline,
+      if (logoImage != null) 'logoImage': logoImage,
     };
   }
 }
@@ -14474,11 +14466,11 @@ class GoogleAdsSearchads360V23CommonDemandGenCarouselCardAsset {
     final portraitMarketingImageAsset = this.portraitMarketingImageAsset;
     final squareMarketingImageAsset = this.squareMarketingImageAsset;
     return {
-      'callToActionText': ?callToActionText,
-      'headline': ?headline,
-      'marketingImageAsset': ?marketingImageAsset,
-      'portraitMarketingImageAsset': ?portraitMarketingImageAsset,
-      'squareMarketingImageAsset': ?squareMarketingImageAsset,
+      if (callToActionText != null) 'callToActionText': callToActionText,
+      if (headline != null) 'headline': headline,
+      if (marketingImageAsset != null) 'marketingImageAsset': marketingImageAsset,
+      if (portraitMarketingImageAsset != null) 'portraitMarketingImageAsset': portraitMarketingImageAsset,
+      if (squareMarketingImageAsset != null) 'squareMarketingImageAsset': squareMarketingImageAsset,
     };
   }
 }
@@ -14625,15 +14617,15 @@ class GoogleAdsSearchads360V23CommonDemandGenMultiAssetAdInfo {
     final squareMarketingImages = this.squareMarketingImages;
     final tallPortraitMarketingImages = this.tallPortraitMarketingImages;
     return {
-      'businessName': ?businessName,
-      'callToActionText': ?callToActionText,
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'logoImages': ?logoImages,
-      'marketingImages': ?marketingImages,
-      'portraitMarketingImages': ?portraitMarketingImages,
-      'squareMarketingImages': ?squareMarketingImages,
-      'tallPortraitMarketingImages': ?tallPortraitMarketingImages,
+      if (businessName != null) 'businessName': businessName,
+      if (callToActionText != null) 'callToActionText': callToActionText,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (logoImages != null) 'logoImages': logoImages,
+      if (marketingImages != null) 'marketingImages': marketingImages,
+      if (portraitMarketingImages != null) 'portraitMarketingImages': portraitMarketingImages,
+      if (squareMarketingImages != null) 'squareMarketingImages': squareMarketingImages,
+      if (tallPortraitMarketingImages != null) 'tallPortraitMarketingImages': tallPortraitMarketingImages,
     };
   }
 }
@@ -14722,13 +14714,13 @@ class GoogleAdsSearchads360V23CommonDemandGenProductAdInfo {
     final headline = this.headline;
     final logoImage = this.logoImage;
     return {
-      'breadcrumb1': ?breadcrumb1,
-      'breadcrumb2': ?breadcrumb2,
-      'businessName': ?businessName,
-      'callToAction': ?callToAction,
-      'description': ?description,
-      'headline': ?headline,
-      'logoImage': ?logoImage,
+      if (breadcrumb1 != null) 'breadcrumb1': breadcrumb1,
+      if (breadcrumb2 != null) 'breadcrumb2': breadcrumb2,
+      if (businessName != null) 'businessName': businessName,
+      if (callToAction != null) 'callToAction': callToAction,
+      if (description != null) 'description': description,
+      if (headline != null) 'headline': headline,
+      if (logoImage != null) 'logoImage': logoImage,
     };
   }
 }
@@ -14860,16 +14852,16 @@ class GoogleAdsSearchads360V23CommonDemandGenVideoResponsiveAdInfo {
     final longHeadlines = this.longHeadlines;
     final videos = this.videos;
     return {
-      'breadcrumb1': ?breadcrumb1,
-      'breadcrumb2': ?breadcrumb2,
-      'businessName': ?businessName,
-      'callToActions': ?callToActions,
-      'companionBanners': ?companionBanners,
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'logoImages': ?logoImages,
-      'longHeadlines': ?longHeadlines,
-      'videos': ?videos,
+      if (breadcrumb1 != null) 'breadcrumb1': breadcrumb1,
+      if (breadcrumb2 != null) 'breadcrumb2': breadcrumb2,
+      if (businessName != null) 'businessName': businessName,
+      if (callToActions != null) 'callToActions': callToActions,
+      if (companionBanners != null) 'companionBanners': companionBanners,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (logoImages != null) 'logoImages': logoImages,
+      if (longHeadlines != null) 'longHeadlines': longHeadlines,
+      if (videos != null) 'videos': videos,
     };
   }
 }
@@ -14889,7 +14881,7 @@ class GoogleAdsSearchads360V23CommonDetailedDemographicSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final detailedDemographic = this.detailedDemographic;
-    return {'detailedDemographic': ?detailedDemographic};
+    return {if (detailedDemographic != null) 'detailedDemographic': detailedDemographic};
   }
 }
 
@@ -14913,7 +14905,7 @@ class GoogleAdsSearchads360V23CommonDeviceInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -14989,8 +14981,8 @@ class GoogleAdsSearchads360V23CommonDisplayUploadAdInfo {
     final displayUploadProductType = this.displayUploadProductType;
     final mediaBundle = this.mediaBundle;
     return {
-      'displayUploadProductType': ?displayUploadProductType,
-      'mediaBundle': ?mediaBundle,
+      if (displayUploadProductType != null) 'displayUploadProductType': displayUploadProductType,
+      if (mediaBundle != null) 'mediaBundle': mediaBundle,
     };
   }
 }
@@ -15040,9 +15032,9 @@ class GoogleAdsSearchads360V23CommonDynamicBusinessProfileLocationGroupFilter {
     final labelFilters = this.labelFilters;
     final listingIdFilters = this.listingIdFilters;
     return {
-      'businessNameFilter': ?businessNameFilter,
-      'labelFilters': ?labelFilters,
-      'listingIdFilters': ?listingIdFilters,
+      if (businessNameFilter != null) 'businessNameFilter': businessNameFilter,
+      if (labelFilters != null) 'labelFilters': labelFilters,
+      if (listingIdFilters != null) 'listingIdFilters': listingIdFilters,
     };
   }
 }
@@ -15199,23 +15191,23 @@ class GoogleAdsSearchads360V23CommonDynamicCustomAsset {
     final salePrice = this.salePrice;
     final similarIds = this.similarIds;
     return {
-      'androidAppLink': ?androidAppLink,
-      'contextualKeywords': ?contextualKeywords,
-      'formattedPrice': ?formattedPrice,
-      'formattedSalePrice': ?formattedSalePrice,
-      'id': ?id,
-      'id2': ?id2,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'itemAddress': ?itemAddress,
-      'itemCategory': ?itemCategory,
-      'itemDescription': ?itemDescription,
-      'itemSubtitle': ?itemSubtitle,
-      'itemTitle': ?itemTitle,
-      'price': ?price,
-      'salePrice': ?salePrice,
-      'similarIds': ?similarIds,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (formattedPrice != null) 'formattedPrice': formattedPrice,
+      if (formattedSalePrice != null) 'formattedSalePrice': formattedSalePrice,
+      if (id != null) 'id': id,
+      if (id2 != null) 'id2': id2,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (itemAddress != null) 'itemAddress': itemAddress,
+      if (itemCategory != null) 'itemCategory': itemCategory,
+      if (itemDescription != null) 'itemDescription': itemDescription,
+      if (itemSubtitle != null) 'itemSubtitle': itemSubtitle,
+      if (itemTitle != null) 'itemTitle': itemTitle,
+      if (price != null) 'price': price,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (similarIds != null) 'similarIds': similarIds,
     };
   }
 }
@@ -15343,20 +15335,20 @@ class GoogleAdsSearchads360V23CommonDynamicEducationAsset {
     final subject = this.subject;
     final thumbnailImageUrl = this.thumbnailImageUrl;
     return {
-      'address': ?address,
-      'androidAppLink': ?androidAppLink,
-      'contextualKeywords': ?contextualKeywords,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'locationId': ?locationId,
-      'programDescription': ?programDescription,
-      'programId': ?programId,
-      'programName': ?programName,
-      'schoolName': ?schoolName,
-      'similarProgramIds': ?similarProgramIds,
-      'subject': ?subject,
-      'thumbnailImageUrl': ?thumbnailImageUrl,
+      if (address != null) 'address': address,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (locationId != null) 'locationId': locationId,
+      if (programDescription != null) 'programDescription': programDescription,
+      if (programId != null) 'programId': programId,
+      if (programName != null) 'programName': programName,
+      if (schoolName != null) 'schoolName': schoolName,
+      if (similarProgramIds != null) 'similarProgramIds': similarProgramIds,
+      if (subject != null) 'subject': subject,
+      if (thumbnailImageUrl != null) 'thumbnailImageUrl': thumbnailImageUrl,
     };
   }
 }
@@ -15499,21 +15491,21 @@ class GoogleAdsSearchads360V23CommonDynamicFlightsAsset {
     final originName = this.originName;
     final similarDestinationIds = this.similarDestinationIds;
     return {
-      'androidAppLink': ?androidAppLink,
-      'customMapping': ?customMapping,
-      'destinationId': ?destinationId,
-      'destinationName': ?destinationName,
-      'flightDescription': ?flightDescription,
-      'flightPrice': ?flightPrice,
-      'flightSalePrice': ?flightSalePrice,
-      'formattedPrice': ?formattedPrice,
-      'formattedSalePrice': ?formattedSalePrice,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'originId': ?originId,
-      'originName': ?originName,
-      'similarDestinationIds': ?similarDestinationIds,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (customMapping != null) 'customMapping': customMapping,
+      if (destinationId != null) 'destinationId': destinationId,
+      if (destinationName != null) 'destinationName': destinationName,
+      if (flightDescription != null) 'flightDescription': flightDescription,
+      if (flightPrice != null) 'flightPrice': flightPrice,
+      if (flightSalePrice != null) 'flightSalePrice': flightSalePrice,
+      if (formattedPrice != null) 'formattedPrice': formattedPrice,
+      if (formattedSalePrice != null) 'formattedSalePrice': formattedSalePrice,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (originId != null) 'originId': originId,
+      if (originName != null) 'originName': originName,
+      if (similarDestinationIds != null) 'similarDestinationIds': similarDestinationIds,
     };
   }
 }
@@ -15671,23 +15663,23 @@ class GoogleAdsSearchads360V23CommonDynamicHotelsAndRentalsAsset {
     final similarPropertyIds = this.similarPropertyIds;
     final starRating = this.starRating;
     return {
-      'address': ?address,
-      'androidAppLink': ?androidAppLink,
-      'category': ?category,
-      'contextualKeywords': ?contextualKeywords,
-      'description': ?description,
-      'destinationName': ?destinationName,
-      'formattedPrice': ?formattedPrice,
-      'formattedSalePrice': ?formattedSalePrice,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'price': ?price,
-      'propertyId': ?propertyId,
-      'propertyName': ?propertyName,
-      'salePrice': ?salePrice,
-      'similarPropertyIds': ?similarPropertyIds,
-      'starRating': ?starRating,
+      if (address != null) 'address': address,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (category != null) 'category': category,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (description != null) 'description': description,
+      if (destinationName != null) 'destinationName': destinationName,
+      if (formattedPrice != null) 'formattedPrice': formattedPrice,
+      if (formattedSalePrice != null) 'formattedSalePrice': formattedSalePrice,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (price != null) 'price': price,
+      if (propertyId != null) 'propertyId': propertyId,
+      if (propertyName != null) 'propertyName': propertyName,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (similarPropertyIds != null) 'similarPropertyIds': similarPropertyIds,
+      if (starRating != null) 'starRating': starRating,
     };
   }
 }
@@ -15813,20 +15805,20 @@ class GoogleAdsSearchads360V23CommonDynamicJobsAsset {
     final salary = this.salary;
     final similarJobIds = this.similarJobIds;
     return {
-      'address': ?address,
-      'androidAppLink': ?androidAppLink,
-      'contextualKeywords': ?contextualKeywords,
-      'description': ?description,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'jobCategory': ?jobCategory,
-      'jobId': ?jobId,
-      'jobSubtitle': ?jobSubtitle,
-      'jobTitle': ?jobTitle,
-      'locationId': ?locationId,
-      'salary': ?salary,
-      'similarJobIds': ?similarJobIds,
+      if (address != null) 'address': address,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (description != null) 'description': description,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (jobCategory != null) 'jobCategory': jobCategory,
+      if (jobId != null) 'jobId': jobId,
+      if (jobSubtitle != null) 'jobSubtitle': jobSubtitle,
+      if (jobTitle != null) 'jobTitle': jobTitle,
+      if (locationId != null) 'locationId': locationId,
+      if (salary != null) 'salary': salary,
+      if (similarJobIds != null) 'similarJobIds': similarJobIds,
     };
   }
 }
@@ -15975,22 +15967,22 @@ class GoogleAdsSearchads360V23CommonDynamicLocalAsset {
     final similarDealIds = this.similarDealIds;
     final subtitle = this.subtitle;
     return {
-      'address': ?address,
-      'androidAppLink': ?androidAppLink,
-      'category': ?category,
-      'contextualKeywords': ?contextualKeywords,
-      'dealId': ?dealId,
-      'dealName': ?dealName,
-      'description': ?description,
-      'formattedPrice': ?formattedPrice,
-      'formattedSalePrice': ?formattedSalePrice,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'price': ?price,
-      'salePrice': ?salePrice,
-      'similarDealIds': ?similarDealIds,
-      'subtitle': ?subtitle,
+      if (address != null) 'address': address,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (category != null) 'category': category,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (dealId != null) 'dealId': dealId,
+      if (dealName != null) 'dealName': dealName,
+      if (description != null) 'description': description,
+      if (formattedPrice != null) 'formattedPrice': formattedPrice,
+      if (formattedSalePrice != null) 'formattedSalePrice': formattedSalePrice,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (price != null) 'price': price,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (similarDealIds != null) 'similarDealIds': similarDealIds,
+      if (subtitle != null) 'subtitle': subtitle,
     };
   }
 }
@@ -16128,21 +16120,21 @@ class GoogleAdsSearchads360V23CommonDynamicRealEstateAsset {
     final propertyType = this.propertyType;
     final similarListingIds = this.similarListingIds;
     return {
-      'address': ?address,
-      'androidAppLink': ?androidAppLink,
-      'cityName': ?cityName,
-      'contextualKeywords': ?contextualKeywords,
-      'description': ?description,
-      'formattedPrice': ?formattedPrice,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'listingId': ?listingId,
-      'listingName': ?listingName,
-      'listingType': ?listingType,
-      'price': ?price,
-      'propertyType': ?propertyType,
-      'similarListingIds': ?similarListingIds,
+      if (address != null) 'address': address,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (cityName != null) 'cityName': cityName,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (description != null) 'description': description,
+      if (formattedPrice != null) 'formattedPrice': formattedPrice,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (listingId != null) 'listingId': listingId,
+      if (listingName != null) 'listingName': listingName,
+      if (listingType != null) 'listingType': listingType,
+      if (price != null) 'price': price,
+      if (propertyType != null) 'propertyType': propertyType,
+      if (similarListingIds != null) 'similarListingIds': similarListingIds,
     };
   }
 }
@@ -16300,23 +16292,23 @@ class GoogleAdsSearchads360V23CommonDynamicTravelAsset {
     final similarDestinationIds = this.similarDestinationIds;
     final title = this.title;
     return {
-      'androidAppLink': ?androidAppLink,
-      'category': ?category,
-      'contextualKeywords': ?contextualKeywords,
-      'destinationAddress': ?destinationAddress,
-      'destinationId': ?destinationId,
-      'destinationName': ?destinationName,
-      'formattedPrice': ?formattedPrice,
-      'formattedSalePrice': ?formattedSalePrice,
-      'imageUrl': ?imageUrl,
-      'iosAppLink': ?iosAppLink,
-      'iosAppStoreId': ?iosAppStoreId,
-      'originId': ?originId,
-      'originName': ?originName,
-      'price': ?price,
-      'salePrice': ?salePrice,
-      'similarDestinationIds': ?similarDestinationIds,
-      'title': ?title,
+      if (androidAppLink != null) 'androidAppLink': androidAppLink,
+      if (category != null) 'category': category,
+      if (contextualKeywords != null) 'contextualKeywords': contextualKeywords,
+      if (destinationAddress != null) 'destinationAddress': destinationAddress,
+      if (destinationId != null) 'destinationId': destinationId,
+      if (destinationName != null) 'destinationName': destinationName,
+      if (formattedPrice != null) 'formattedPrice': formattedPrice,
+      if (formattedSalePrice != null) 'formattedSalePrice': formattedSalePrice,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (iosAppLink != null) 'iosAppLink': iosAppLink,
+      if (iosAppStoreId != null) 'iosAppStoreId': iosAppStoreId,
+      if (originId != null) 'originId': originId,
+      if (originName != null) 'originName': originName,
+      if (price != null) 'price': price,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (similarDestinationIds != null) 'similarDestinationIds': similarDestinationIds,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -16380,9 +16372,9 @@ class GoogleAdsSearchads360V23CommonEventAttribute {
     final eventDateTime = this.eventDateTime;
     final itemAttribute = this.itemAttribute;
     return {
-      'event': ?event,
-      'eventDateTime': ?eventDateTime,
-      'itemAttribute': ?itemAttribute,
+      if (event != null) 'event': event,
+      if (eventDateTime != null) 'eventDateTime': eventDateTime,
+      if (itemAttribute != null) 'itemAttribute': itemAttribute,
     };
   }
 }
@@ -16404,7 +16396,7 @@ class GoogleAdsSearchads360V23CommonEventItemAttribute {
 
   core.Map<core.String, core.dynamic> toJson() {
     final itemId = this.itemId;
-    return {'itemId': ?itemId};
+    return {if (itemId != null) 'itemId': itemId};
   }
 }
 
@@ -16426,7 +16418,7 @@ class GoogleAdsSearchads360V23CommonExclusionSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userList = this.userList;
-    return {'userList': ?userList};
+    return {if (userList != null) 'userList': userList};
   }
 }
 
@@ -16453,7 +16445,7 @@ class GoogleAdsSearchads360V23CommonExpandedDynamicSearchAdInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final description2 = this.description2;
-    return {'description': ?description, 'description2': ?description2};
+    return {if (description != null) 'description': description, if (description2 != null) 'description2': description2};
   }
 }
 
@@ -16512,13 +16504,13 @@ class GoogleAdsSearchads360V23CommonExpandedTextAdInfo {
     final path1 = this.path1;
     final path2 = this.path2;
     return {
-      'description': ?description,
-      'description2': ?description2,
-      'headlinePart1': ?headlinePart1,
-      'headlinePart2': ?headlinePart2,
-      'headlinePart3': ?headlinePart3,
-      'path1': ?path1,
-      'path2': ?path2,
+      if (description != null) 'description': description,
+      if (description2 != null) 'description2': description2,
+      if (headlinePart1 != null) 'headlinePart1': headlinePart1,
+      if (headlinePart2 != null) 'headlinePart2': headlinePart2,
+      if (headlinePart3 != null) 'headlinePart3': headlinePart3,
+      if (path1 != null) 'path1': path1,
+      if (path2 != null) 'path2': path2,
     };
   }
 }
@@ -16539,7 +16531,7 @@ class GoogleAdsSearchads360V23CommonExtendedDemographicInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final extendedDemographicId = this.extendedDemographicId;
-    return {'extendedDemographicId': ?extendedDemographicId};
+    return {if (extendedDemographicId != null) 'extendedDemographicId': extendedDemographicId};
   }
 }
 
@@ -16560,7 +16552,7 @@ class GoogleAdsSearchads360V23CommonFacebookMessengerBusinessMessageInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pageName = this.pageName;
-    return {'pageName': ?pageName};
+    return {if (pageName != null) 'pageName': pageName};
   }
 }
 
@@ -16598,7 +16590,7 @@ class GoogleAdsSearchads360V23CommonFinalAppUrl {
   core.Map<core.String, core.dynamic> toJson() {
     final osType = this.osType;
     final url = this.url;
-    return {'osType': ?osType, 'url': ?url};
+    return {if (osType != null) 'osType': osType, if (url != null) 'url': url};
   }
 }
 
@@ -16632,7 +16624,7 @@ class GoogleAdsSearchads360V23CommonFlexibleRuleOperandInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final lookbackWindowDays = this.lookbackWindowDays;
     final rule = this.rule;
-    return {'lookbackWindowDays': ?lookbackWindowDays, 'rule': ?rule};
+    return {if (lookbackWindowDays != null) 'lookbackWindowDays': lookbackWindowDays, if (rule != null) 'rule': rule};
   }
 }
 
@@ -16701,9 +16693,9 @@ class GoogleAdsSearchads360V23CommonFlexibleRuleUserListInfo {
     final inclusiveOperands = this.inclusiveOperands;
     final inclusiveRuleOperator = this.inclusiveRuleOperator;
     return {
-      'exclusiveOperands': ?exclusiveOperands,
-      'inclusiveOperands': ?inclusiveOperands,
-      'inclusiveRuleOperator': ?inclusiveRuleOperator,
+      if (exclusiveOperands != null) 'exclusiveOperands': exclusiveOperands,
+      if (inclusiveOperands != null) 'inclusiveOperands': inclusiveOperands,
+      if (inclusiveRuleOperator != null) 'inclusiveRuleOperator': inclusiveRuleOperator,
     };
   }
 }
@@ -16734,7 +16726,7 @@ class GoogleAdsSearchads360V23CommonFrequencyCapEntry {
   core.Map<core.String, core.dynamic> toJson() {
     final cap = this.cap;
     final key = this.key;
-    return {'cap': ?cap, 'key': ?key};
+    return {if (cap != null) 'cap': cap, if (key != null) 'key': key};
   }
 }
 
@@ -16798,10 +16790,10 @@ class GoogleAdsSearchads360V23CommonFrequencyCapKey {
     final timeLength = this.timeLength;
     final timeUnit = this.timeUnit;
     return {
-      'eventType': ?eventType,
-      'level': ?level,
-      'timeLength': ?timeLength,
-      'timeUnit': ?timeUnit,
+      if (eventType != null) 'eventType': eventType,
+      if (level != null) 'level': level,
+      if (timeLength != null) 'timeLength': timeLength,
+      if (timeUnit != null) 'timeUnit': timeUnit,
     };
   }
 }
@@ -16830,7 +16822,7 @@ class GoogleAdsSearchads360V23CommonGenderDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final genders = this.genders;
     final includeUndetermined = this.includeUndetermined;
-    return {'genders': ?genders, 'includeUndetermined': ?includeUndetermined};
+    return {if (genders != null) 'genders': genders, if (includeUndetermined != null) 'includeUndetermined': includeUndetermined};
   }
 }
 
@@ -16853,7 +16845,7 @@ class GoogleAdsSearchads360V23CommonGenderInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -16880,8 +16872,8 @@ class GoogleAdsSearchads360V23CommonGeoPointInfo {
     final latitudeInMicroDegrees = this.latitudeInMicroDegrees;
     final longitudeInMicroDegrees = this.longitudeInMicroDegrees;
     return {
-      'latitudeInMicroDegrees': ?latitudeInMicroDegrees,
-      'longitudeInMicroDegrees': ?longitudeInMicroDegrees,
+      if (latitudeInMicroDegrees != null) 'latitudeInMicroDegrees': latitudeInMicroDegrees,
+      if (longitudeInMicroDegrees != null) 'longitudeInMicroDegrees': longitudeInMicroDegrees,
     };
   }
 }
@@ -16921,8 +16913,8 @@ class GoogleAdsSearchads360V23CommonHistoricalMetricsOptions {
     final includeAverageCpc = this.includeAverageCpc;
     final yearMonthRange = this.yearMonthRange;
     return {
-      'includeAverageCpc': ?includeAverageCpc,
-      'yearMonthRange': ?yearMonthRange,
+      if (includeAverageCpc != null) 'includeAverageCpc': includeAverageCpc,
+      if (yearMonthRange != null) 'yearMonthRange': yearMonthRange,
     };
   }
 }
@@ -16953,7 +16945,7 @@ class GoogleAdsSearchads360V23CommonHotelAdvanceBookingWindowInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final maxDays = this.maxDays;
     final minDays = this.minDays;
-    return {'maxDays': ?maxDays, 'minDays': ?minDays};
+    return {if (maxDays != null) 'maxDays': maxDays, if (minDays != null) 'minDays': minDays};
   }
 }
 
@@ -16987,7 +16979,7 @@ class GoogleAdsSearchads360V23CommonHotelCalloutAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final languageCode = this.languageCode;
     final text = this.text;
-    return {'languageCode': ?languageCode, 'text': ?text};
+    return {if (languageCode != null) 'languageCode': languageCode, if (text != null) 'text': text};
   }
 }
 
@@ -17014,7 +17006,7 @@ class GoogleAdsSearchads360V23CommonHotelCheckInDateRangeInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final endDate = this.endDate;
     final startDate = this.startDate;
-    return {'endDate': ?endDate, 'startDate': ?startDate};
+    return {if (endDate != null) 'endDate': endDate, if (startDate != null) 'startDate': startDate};
   }
 }
 
@@ -17040,7 +17032,7 @@ class GoogleAdsSearchads360V23CommonHotelCheckInDayInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dayOfWeek = this.dayOfWeek;
-    return {'dayOfWeek': ?dayOfWeek};
+    return {if (dayOfWeek != null) 'dayOfWeek': dayOfWeek};
   }
 }
 
@@ -17056,7 +17048,7 @@ class GoogleAdsSearchads360V23CommonHotelCityInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cityCriterion = this.cityCriterion;
-    return {'cityCriterion': ?cityCriterion};
+    return {if (cityCriterion != null) 'cityCriterion': cityCriterion};
   }
 }
 
@@ -17072,7 +17064,7 @@ class GoogleAdsSearchads360V23CommonHotelClassInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -17092,7 +17084,7 @@ class GoogleAdsSearchads360V23CommonHotelCountryRegionInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final countryRegionCriterion = this.countryRegionCriterion;
-    return {'countryRegionCriterion': ?countryRegionCriterion};
+    return {if (countryRegionCriterion != null) 'countryRegionCriterion': countryRegionCriterion};
   }
 }
 
@@ -17115,7 +17107,7 @@ class GoogleAdsSearchads360V23CommonHotelDateSelectionTypeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -17131,7 +17123,7 @@ class GoogleAdsSearchads360V23CommonHotelIdInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -17157,7 +17149,7 @@ class GoogleAdsSearchads360V23CommonHotelLengthOfStayInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final maxNights = this.maxNights;
     final minNights = this.minNights;
-    return {'maxNights': ?maxNights, 'minNights': ?minNights};
+    return {if (maxNights != null) 'maxNights': maxNights, if (minNights != null) 'minNights': minNights};
   }
 }
 
@@ -17198,9 +17190,9 @@ class GoogleAdsSearchads360V23CommonHotelPropertyAsset {
     final hotelName = this.hotelName;
     final placeId = this.placeId;
     return {
-      'hotelAddress': ?hotelAddress,
-      'hotelName': ?hotelName,
-      'placeId': ?placeId,
+      if (hotelAddress != null) 'hotelAddress': hotelAddress,
+      if (hotelName != null) 'hotelName': hotelName,
+      if (placeId != null) 'placeId': placeId,
     };
   }
 }
@@ -17217,7 +17209,7 @@ class GoogleAdsSearchads360V23CommonHotelStateInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final stateCriterion = this.stateCriterion;
-    return {'stateCriterion': ?stateCriterion};
+    return {if (stateCriterion != null) 'stateCriterion': stateCriterion};
   }
 }
 
@@ -17247,8 +17239,8 @@ class GoogleAdsSearchads360V23CommonHouseholdIncomeDimension {
     final includeUndetermined = this.includeUndetermined;
     final incomeRanges = this.incomeRanges;
     return {
-      'includeUndetermined': ?includeUndetermined,
-      'incomeRanges': ?incomeRanges,
+      if (includeUndetermined != null) 'includeUndetermined': includeUndetermined,
+      if (incomeRanges != null) 'incomeRanges': incomeRanges,
     };
   }
 }
@@ -17361,17 +17353,17 @@ class GoogleAdsSearchads360V23CommonImageAdInfo {
     final previewPixelHeight = this.previewPixelHeight;
     final previewPixelWidth = this.previewPixelWidth;
     return {
-      'adIdToCopyImageFrom': ?adIdToCopyImageFrom,
-      'data': ?data,
-      'imageAsset': ?imageAsset,
-      'imageUrl': ?imageUrl,
-      'mimeType': ?mimeType,
-      'name': ?name,
-      'pixelHeight': ?pixelHeight,
-      'pixelWidth': ?pixelWidth,
-      'previewImageUrl': ?previewImageUrl,
-      'previewPixelHeight': ?previewPixelHeight,
-      'previewPixelWidth': ?previewPixelWidth,
+      if (adIdToCopyImageFrom != null) 'adIdToCopyImageFrom': adIdToCopyImageFrom,
+      if (data != null) 'data': data,
+      if (imageAsset != null) 'imageAsset': imageAsset,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (name != null) 'name': name,
+      if (pixelHeight != null) 'pixelHeight': pixelHeight,
+      if (pixelWidth != null) 'pixelWidth': pixelWidth,
+      if (previewImageUrl != null) 'previewImageUrl': previewImageUrl,
+      if (previewPixelHeight != null) 'previewPixelHeight': previewPixelHeight,
+      if (previewPixelWidth != null) 'previewPixelWidth': previewPixelWidth,
     };
   }
 }
@@ -17441,10 +17433,10 @@ class GoogleAdsSearchads360V23CommonImageAsset {
     final fullSize = this.fullSize;
     final mimeType = this.mimeType;
     return {
-      'data': ?data,
-      'fileSize': ?fileSize,
-      'fullSize': ?fullSize,
-      'mimeType': ?mimeType,
+      if (data != null) 'data': data,
+      if (fileSize != null) 'fileSize': fileSize,
+      if (fullSize != null) 'fullSize': fullSize,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -17478,9 +17470,9 @@ class GoogleAdsSearchads360V23CommonImageDimension {
     final url = this.url;
     final widthPixels = this.widthPixels;
     return {
-      'heightPixels': ?heightPixels,
-      'url': ?url,
-      'widthPixels': ?widthPixels,
+      if (heightPixels != null) 'heightPixels': heightPixels,
+      if (url != null) 'url': url,
+      if (widthPixels != null) 'widthPixels': widthPixels,
     };
   }
 }
@@ -17508,7 +17500,7 @@ class GoogleAdsSearchads360V23CommonIncomeRangeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -17529,7 +17521,7 @@ class GoogleAdsSearchads360V23CommonInteractionTypeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -17555,7 +17547,7 @@ class GoogleAdsSearchads360V23CommonIpBlockInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ipAddress = this.ipAddress;
-    return {'ipAddress': ?ipAddress};
+    return {if (ipAddress != null) 'ipAddress': ipAddress};
   }
 }
 
@@ -17619,11 +17611,11 @@ class GoogleAdsSearchads360V23CommonItemAttribute {
     final merchantId = this.merchantId;
     final quantity = this.quantity;
     return {
-      'countryCode': ?countryCode,
-      'itemId': ?itemId,
-      'languageCode': ?languageCode,
-      'merchantId': ?merchantId,
-      'quantity': ?quantity,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (itemId != null) 'itemId': itemId,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (quantity != null) 'quantity': quantity,
     };
   }
 }
@@ -17651,7 +17643,7 @@ class GoogleAdsSearchads360V23CommonKeyword {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroupCriterion = this.adGroupCriterion;
     final info = this.info;
-    return {'adGroupCriterion': ?adGroupCriterion, 'info': ?info};
+    return {if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion, if (info != null) 'info': info};
   }
 }
 
@@ -17675,7 +17667,7 @@ class GoogleAdsSearchads360V23CommonKeywordAnnotations {
 
   core.Map<core.String, core.dynamic> toJson() {
     final concepts = this.concepts;
-    return {'concepts': ?concepts};
+    return {if (concepts != null) 'concepts': concepts};
   }
 }
 
@@ -17702,7 +17694,7 @@ class GoogleAdsSearchads360V23CommonKeywordConcept {
   core.Map<core.String, core.dynamic> toJson() {
     final conceptGroup = this.conceptGroup;
     final name = this.name;
-    return {'conceptGroup': ?conceptGroup, 'name': ?name};
+    return {if (conceptGroup != null) 'conceptGroup': conceptGroup, if (name != null) 'name': name};
   }
 }
 
@@ -17732,7 +17724,7 @@ class GoogleAdsSearchads360V23CommonKeywordInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final matchType = this.matchType;
     final text = this.text;
-    return {'matchType': ?matchType, 'text': ?text};
+    return {if (matchType != null) 'matchType': matchType, if (text != null) 'text': text};
   }
 }
 
@@ -17766,7 +17758,7 @@ class GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetricResults {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceSearches = this.deviceSearches;
-    return {'deviceSearches': ?deviceSearches};
+    return {if (deviceSearches != null) 'deviceSearches': deviceSearches};
   }
 }
 
@@ -17789,7 +17781,7 @@ class GoogleAdsSearchads360V23CommonKeywordPlanAggregateMetrics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final aggregateMetricTypes = this.aggregateMetricTypes;
-    return {'aggregateMetricTypes': ?aggregateMetricTypes};
+    return {if (aggregateMetricTypes != null) 'aggregateMetricTypes': aggregateMetricTypes};
   }
 }
 
@@ -17824,7 +17816,7 @@ class GoogleAdsSearchads360V23CommonKeywordPlanDeviceSearches {
   core.Map<core.String, core.dynamic> toJson() {
     final device = this.device;
     final searchCount = this.searchCount;
-    return {'device': ?device, 'searchCount': ?searchCount};
+    return {if (device != null) 'device': device, if (searchCount != null) 'searchCount': searchCount};
   }
 }
 
@@ -17908,13 +17900,13 @@ class GoogleAdsSearchads360V23CommonKeywordPlanHistoricalMetrics {
     final lowTopOfPageBidMicros = this.lowTopOfPageBidMicros;
     final monthlySearchVolumes = this.monthlySearchVolumes;
     return {
-      'averageCpcMicros': ?averageCpcMicros,
-      'avgMonthlySearches': ?avgMonthlySearches,
-      'competition': ?competition,
-      'competitionIndex': ?competitionIndex,
-      'highTopOfPageBidMicros': ?highTopOfPageBidMicros,
-      'lowTopOfPageBidMicros': ?lowTopOfPageBidMicros,
-      'monthlySearchVolumes': ?monthlySearchVolumes,
+      if (averageCpcMicros != null) 'averageCpcMicros': averageCpcMicros,
+      if (avgMonthlySearches != null) 'avgMonthlySearches': avgMonthlySearches,
+      if (competition != null) 'competition': competition,
+      if (competitionIndex != null) 'competitionIndex': competitionIndex,
+      if (highTopOfPageBidMicros != null) 'highTopOfPageBidMicros': highTopOfPageBidMicros,
+      if (lowTopOfPageBidMicros != null) 'lowTopOfPageBidMicros': lowTopOfPageBidMicros,
+      if (monthlySearchVolumes != null) 'monthlySearchVolumes': monthlySearchVolumes,
     };
   }
 }
@@ -17945,8 +17937,8 @@ class GoogleAdsSearchads360V23CommonKeywordThemeInfo {
     final freeFormKeywordTheme = this.freeFormKeywordTheme;
     final keywordThemeConstant = this.keywordThemeConstant;
     return {
-      'freeFormKeywordTheme': ?freeFormKeywordTheme,
-      'keywordThemeConstant': ?keywordThemeConstant,
+      if (freeFormKeywordTheme != null) 'freeFormKeywordTheme': freeFormKeywordTheme,
+      if (keywordThemeConstant != null) 'keywordThemeConstant': keywordThemeConstant,
     };
   }
 }
@@ -17985,8 +17977,8 @@ class GoogleAdsSearchads360V23CommonKnowledgeGraphAttributeMetadata {
     final entityCapabilities = this.entityCapabilities;
     final relatedCategories = this.relatedCategories;
     return {
-      'entityCapabilities': ?entityCapabilities,
-      'relatedCategories': ?relatedCategories,
+      if (entityCapabilities != null) 'entityCapabilities': entityCapabilities,
+      if (relatedCategories != null) 'relatedCategories': relatedCategories,
     };
   }
 }
@@ -18003,7 +17995,7 @@ class GoogleAdsSearchads360V23CommonLanguageInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final languageConstant = this.languageConstant;
-    return {'languageConstant': ?languageConstant};
+    return {if (languageConstant != null) 'languageConstant': languageConstant};
   }
 }
 
@@ -18195,21 +18187,21 @@ class GoogleAdsSearchads360V23CommonLeadFormAsset {
     final postSubmitHeadline = this.postSubmitHeadline;
     final privacyPolicyUrl = this.privacyPolicyUrl;
     return {
-      'backgroundImageAsset': ?backgroundImageAsset,
-      'businessName': ?businessName,
-      'callToActionDescription': ?callToActionDescription,
-      'callToActionType': ?callToActionType,
-      'customDisclosure': ?customDisclosure,
-      'customQuestionFields': ?customQuestionFields,
-      'deliveryMethods': ?deliveryMethods,
-      'description': ?description,
-      'desiredIntent': ?desiredIntent,
-      'fields': ?fields,
-      'headline': ?headline,
-      'postSubmitCallToActionType': ?postSubmitCallToActionType,
-      'postSubmitDescription': ?postSubmitDescription,
-      'postSubmitHeadline': ?postSubmitHeadline,
-      'privacyPolicyUrl': ?privacyPolicyUrl,
+      if (backgroundImageAsset != null) 'backgroundImageAsset': backgroundImageAsset,
+      if (businessName != null) 'businessName': businessName,
+      if (callToActionDescription != null) 'callToActionDescription': callToActionDescription,
+      if (callToActionType != null) 'callToActionType': callToActionType,
+      if (customDisclosure != null) 'customDisclosure': customDisclosure,
+      if (customQuestionFields != null) 'customQuestionFields': customQuestionFields,
+      if (deliveryMethods != null) 'deliveryMethods': deliveryMethods,
+      if (description != null) 'description': description,
+      if (desiredIntent != null) 'desiredIntent': desiredIntent,
+      if (fields != null) 'fields': fields,
+      if (headline != null) 'headline': headline,
+      if (postSubmitCallToActionType != null) 'postSubmitCallToActionType': postSubmitCallToActionType,
+      if (postSubmitDescription != null) 'postSubmitDescription': postSubmitDescription,
+      if (postSubmitHeadline != null) 'postSubmitHeadline': postSubmitHeadline,
+      if (privacyPolicyUrl != null) 'privacyPolicyUrl': privacyPolicyUrl,
     };
   }
 }
@@ -18259,9 +18251,9 @@ class GoogleAdsSearchads360V23CommonLeadFormCustomQuestionField {
     final hasLocationAnswer = this.hasLocationAnswer;
     final singleChoiceAnswers = this.singleChoiceAnswers;
     return {
-      'customQuestionText': ?customQuestionText,
-      'hasLocationAnswer': ?hasLocationAnswer,
-      'singleChoiceAnswers': ?singleChoiceAnswers,
+      if (customQuestionText != null) 'customQuestionText': customQuestionText,
+      if (hasLocationAnswer != null) 'hasLocationAnswer': hasLocationAnswer,
+      if (singleChoiceAnswers != null) 'singleChoiceAnswers': singleChoiceAnswers,
     };
   }
 }
@@ -18284,7 +18276,7 @@ class GoogleAdsSearchads360V23CommonLeadFormDeliveryMethod {
 
   core.Map<core.String, core.dynamic> toJson() {
     final webhook = this.webhook;
-    return {'webhook': ?webhook};
+    return {if (webhook != null) 'webhook': webhook};
   }
 }
 
@@ -18737,9 +18729,9 @@ class GoogleAdsSearchads360V23CommonLeadFormField {
     final inputType = this.inputType;
     final singleChoiceAnswers = this.singleChoiceAnswers;
     return {
-      'hasLocationAnswer': ?hasLocationAnswer,
-      'inputType': ?inputType,
-      'singleChoiceAnswers': ?singleChoiceAnswers,
+      if (hasLocationAnswer != null) 'hasLocationAnswer': hasLocationAnswer,
+      if (inputType != null) 'inputType': inputType,
+      if (singleChoiceAnswers != null) 'singleChoiceAnswers': singleChoiceAnswers,
     };
   }
 }
@@ -18765,7 +18757,7 @@ class GoogleAdsSearchads360V23CommonLeadFormSingleChoiceAnswers {
 
   core.Map<core.String, core.dynamic> toJson() {
     final answers = this.answers;
-    return {'answers': ?answers};
+    return {if (answers != null) 'answers': answers};
   }
 }
 
@@ -18819,11 +18811,11 @@ class GoogleAdsSearchads360V23CommonLegacyAppInstallAdInfo {
     final description2 = this.description2;
     final headline = this.headline;
     return {
-      'appId': ?appId,
-      'appStore': ?appStore,
-      'description1': ?description1,
-      'description2': ?description2,
-      'headline': ?headline,
+      if (appId != null) 'appId': appId,
+      if (appStore != null) 'appStore': appStore,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
+      if (headline != null) 'headline': headline,
     };
   }
 }
@@ -18956,21 +18948,21 @@ class GoogleAdsSearchads360V23CommonLegacyResponsiveDisplayAdInfo {
     final squareLogoImage = this.squareLogoImage;
     final squareMarketingImage = this.squareMarketingImage;
     return {
-      'accentColor': ?accentColor,
-      'allowFlexibleColor': ?allowFlexibleColor,
-      'businessName': ?businessName,
-      'callToActionText': ?callToActionText,
-      'description': ?description,
-      'formatSetting': ?formatSetting,
-      'logoImage': ?logoImage,
-      'longHeadline': ?longHeadline,
-      'mainColor': ?mainColor,
-      'marketingImage': ?marketingImage,
-      'pricePrefix': ?pricePrefix,
-      'promoText': ?promoText,
-      'shortHeadline': ?shortHeadline,
-      'squareLogoImage': ?squareLogoImage,
-      'squareMarketingImage': ?squareMarketingImage,
+      if (accentColor != null) 'accentColor': accentColor,
+      if (allowFlexibleColor != null) 'allowFlexibleColor': allowFlexibleColor,
+      if (businessName != null) 'businessName': businessName,
+      if (callToActionText != null) 'callToActionText': callToActionText,
+      if (description != null) 'description': description,
+      if (formatSetting != null) 'formatSetting': formatSetting,
+      if (logoImage != null) 'logoImage': logoImage,
+      if (longHeadline != null) 'longHeadline': longHeadline,
+      if (mainColor != null) 'mainColor': mainColor,
+      if (marketingImage != null) 'marketingImage': marketingImage,
+      if (pricePrefix != null) 'pricePrefix': pricePrefix,
+      if (promoText != null) 'promoText': promoText,
+      if (shortHeadline != null) 'shortHeadline': shortHeadline,
+      if (squareLogoImage != null) 'squareLogoImage': squareLogoImage,
+      if (squareMarketingImage != null) 'squareMarketingImage': squareMarketingImage,
     };
   }
 }
@@ -18987,7 +18979,7 @@ class GoogleAdsSearchads360V23CommonLifeEventInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lifeEventId = this.lifeEventId;
-    return {'lifeEventId': ?lifeEventId};
+    return {if (lifeEventId != null) 'lifeEventId': lifeEventId};
   }
 }
 
@@ -19003,7 +18995,7 @@ class GoogleAdsSearchads360V23CommonLifeEventSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lifeEvent = this.lifeEvent;
-    return {'lifeEvent': ?lifeEvent};
+    return {if (lifeEvent != null) 'lifeEvent': lifeEvent};
   }
 }
 
@@ -19038,7 +19030,7 @@ class GoogleAdsSearchads360V23CommonLifecycleGoalValueSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final highLifetimeValue = this.highLifetimeValue;
     final value = this.value;
-    return {'highLifetimeValue': ?highLifetimeValue, 'value': ?value};
+    return {if (highLifetimeValue != null) 'highLifetimeValue': highLifetimeValue, if (value != null) 'value': value};
   }
 }
 
@@ -19096,11 +19088,11 @@ class GoogleAdsSearchads360V23CommonLineupAttributeMetadata {
     final medianMonthlyInventory = this.medianMonthlyInventory;
     final sampleChannels = this.sampleChannels;
     return {
-      'channelCountLowerBound': ?channelCountLowerBound,
-      'channelCountUpperBound': ?channelCountUpperBound,
-      'inventoryCountry': ?inventoryCountry,
-      'medianMonthlyInventory': ?medianMonthlyInventory,
-      'sampleChannels': ?sampleChannels,
+      if (channelCountLowerBound != null) 'channelCountLowerBound': channelCountLowerBound,
+      if (channelCountUpperBound != null) 'channelCountUpperBound': channelCountUpperBound,
+      if (inventoryCountry != null) 'inventoryCountry': inventoryCountry,
+      if (medianMonthlyInventory != null) 'medianMonthlyInventory': medianMonthlyInventory,
+      if (sampleChannels != null) 'sampleChannels': sampleChannels,
     };
   }
 }
@@ -19371,29 +19363,29 @@ class GoogleAdsSearchads360V23CommonListingDimensionInfo {
     final productTypeFull = this.productTypeFull;
     final unknownListingDimension = this.unknownListingDimension;
     return {
-      'activityCity': ?activityCity,
-      'activityCountry': ?activityCountry,
-      'activityId': ?activityId,
-      'activityRating': ?activityRating,
-      'activityState': ?activityState,
-      'hotelCity': ?hotelCity,
-      'hotelClass': ?hotelClass,
-      'hotelCountryRegion': ?hotelCountryRegion,
-      'hotelId': ?hotelId,
-      'hotelState': ?hotelState,
-      'productBrand': ?productBrand,
-      'productCategory': ?productCategory,
-      'productChannel': ?productChannel,
-      'productChannelExclusivity': ?productChannelExclusivity,
-      'productCondition': ?productCondition,
-      'productCustomAttribute': ?productCustomAttribute,
-      'productGrouping': ?productGrouping,
-      'productItemId': ?productItemId,
-      'productLabels': ?productLabels,
-      'productLegacyCondition': ?productLegacyCondition,
-      'productType': ?productType,
-      'productTypeFull': ?productTypeFull,
-      'unknownListingDimension': ?unknownListingDimension,
+      if (activityCity != null) 'activityCity': activityCity,
+      if (activityCountry != null) 'activityCountry': activityCountry,
+      if (activityId != null) 'activityId': activityId,
+      if (activityRating != null) 'activityRating': activityRating,
+      if (activityState != null) 'activityState': activityState,
+      if (hotelCity != null) 'hotelCity': hotelCity,
+      if (hotelClass != null) 'hotelClass': hotelClass,
+      if (hotelCountryRegion != null) 'hotelCountryRegion': hotelCountryRegion,
+      if (hotelId != null) 'hotelId': hotelId,
+      if (hotelState != null) 'hotelState': hotelState,
+      if (productBrand != null) 'productBrand': productBrand,
+      if (productCategory != null) 'productCategory': productCategory,
+      if (productChannel != null) 'productChannel': productChannel,
+      if (productChannelExclusivity != null) 'productChannelExclusivity': productChannelExclusivity,
+      if (productCondition != null) 'productCondition': productCondition,
+      if (productCustomAttribute != null) 'productCustomAttribute': productCustomAttribute,
+      if (productGrouping != null) 'productGrouping': productGrouping,
+      if (productItemId != null) 'productItemId': productItemId,
+      if (productLabels != null) 'productLabels': productLabels,
+      if (productLegacyCondition != null) 'productLegacyCondition': productLegacyCondition,
+      if (productType != null) 'productType': productType,
+      if (productTypeFull != null) 'productTypeFull': productTypeFull,
+      if (unknownListingDimension != null) 'unknownListingDimension': unknownListingDimension,
     };
   }
 }
@@ -19420,7 +19412,7 @@ class GoogleAdsSearchads360V23CommonListingDimensionPath {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dimensions = this.dimensions;
-    return {'dimensions': ?dimensions};
+    return {if (dimensions != null) 'dimensions': dimensions};
   }
 }
 
@@ -19480,10 +19472,10 @@ class GoogleAdsSearchads360V23CommonListingGroupInfo {
     final path = this.path;
     final type = this.type;
     return {
-      'caseValue': ?caseValue,
-      'parentAdGroupCriterion': ?parentAdGroupCriterion,
-      'path': ?path,
-      'type': ?type,
+      if (caseValue != null) 'caseValue': caseValue,
+      if (parentAdGroupCriterion != null) 'parentAdGroupCriterion': parentAdGroupCriterion,
+      if (path != null) 'path': path,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -19509,7 +19501,7 @@ class GoogleAdsSearchads360V23CommonListingScopeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dimensions = this.dimensions;
-    return {'dimensions': ?dimensions};
+    return {if (dimensions != null) 'dimensions': dimensions};
   }
 }
 
@@ -19627,14 +19619,14 @@ class GoogleAdsSearchads360V23CommonLocalAdInfo {
     final path2 = this.path2;
     final videos = this.videos;
     return {
-      'callToActions': ?callToActions,
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'logoImages': ?logoImages,
-      'marketingImages': ?marketingImages,
-      'path1': ?path1,
-      'path2': ?path2,
-      'videos': ?videos,
+      if (callToActions != null) 'callToActions': callToActions,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (logoImages != null) 'logoImages': logoImages,
+      if (marketingImages != null) 'marketingImages': marketingImages,
+      if (path1 != null) 'path1': path1,
+      if (path2 != null) 'path2': path2,
+      if (videos != null) 'videos': videos,
     };
   }
 }
@@ -19654,7 +19646,7 @@ class GoogleAdsSearchads360V23CommonLocalServiceIdInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serviceId = this.serviceId;
-    return {'serviceId': ?serviceId};
+    return {if (serviceId != null) 'serviceId': serviceId};
   }
 }
 
@@ -19673,7 +19665,7 @@ class GoogleAdsSearchads360V23CommonLocalServicesDocumentReadOnly {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documentUrl = this.documentUrl;
-    return {'documentUrl': ?documentUrl};
+    return {if (documentUrl != null) 'documentUrl': documentUrl};
   }
 }
 
@@ -19733,9 +19725,9 @@ class GoogleAdsSearchads360V23CommonLocationAsset {
     final locationOwnershipType = this.locationOwnershipType;
     final placeId = this.placeId;
     return {
-      'businessProfileLocations': ?businessProfileLocations,
-      'locationOwnershipType': ?locationOwnershipType,
-      'placeId': ?placeId,
+      if (businessProfileLocations != null) 'businessProfileLocations': businessProfileLocations,
+      if (locationOwnershipType != null) 'locationOwnershipType': locationOwnershipType,
+      if (placeId != null) 'placeId': placeId,
     };
   }
 }
@@ -19762,7 +19754,7 @@ class GoogleAdsSearchads360V23CommonLocationAttributeMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final countryLocation = this.countryLocation;
-    return {'countryLocation': ?countryLocation};
+    return {if (countryLocation != null) 'countryLocation': countryLocation};
   }
 }
 
@@ -19852,13 +19844,12 @@ class GoogleAdsSearchads360V23CommonLocationGroupInfo {
     final radius = this.radius;
     final radiusUnits = this.radiusUnits;
     return {
-      'enableCustomerLevelLocationAssetSet':
-          ?enableCustomerLevelLocationAssetSet,
-      'feedItemSets': ?feedItemSets,
-      'geoTargetConstants': ?geoTargetConstants,
-      'locationGroupAssetSets': ?locationGroupAssetSets,
-      'radius': ?radius,
-      'radiusUnits': ?radiusUnits,
+      if (enableCustomerLevelLocationAssetSet != null) 'enableCustomerLevelLocationAssetSet': enableCustomerLevelLocationAssetSet,
+      if (feedItemSets != null) 'feedItemSets': feedItemSets,
+      if (geoTargetConstants != null) 'geoTargetConstants': geoTargetConstants,
+      if (locationGroupAssetSets != null) 'locationGroupAssetSets': locationGroupAssetSets,
+      if (radius != null) 'radius': radius,
+      if (radiusUnits != null) 'radiusUnits': radiusUnits,
     };
   }
 }
@@ -19875,7 +19866,7 @@ class GoogleAdsSearchads360V23CommonLocationInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final geoTargetConstant = this.geoTargetConstant;
-    return {'geoTargetConstant': ?geoTargetConstant};
+    return {if (geoTargetConstant != null) 'geoTargetConstant': geoTargetConstant};
   }
 }
 
@@ -19944,10 +19935,10 @@ class GoogleAdsSearchads360V23CommonLocationSet {
     final locationOwnershipType = this.locationOwnershipType;
     final mapsLocationSet = this.mapsLocationSet;
     return {
-      'businessProfileLocationSet': ?businessProfileLocationSet,
-      'chainLocationSet': ?chainLocationSet,
-      'locationOwnershipType': ?locationOwnershipType,
-      'mapsLocationSet': ?mapsLocationSet,
+      if (businessProfileLocationSet != null) 'businessProfileLocationSet': businessProfileLocationSet,
+      if (chainLocationSet != null) 'chainLocationSet': chainLocationSet,
+      if (locationOwnershipType != null) 'locationOwnershipType': locationOwnershipType,
+      if (mapsLocationSet != null) 'mapsLocationSet': mapsLocationSet,
     };
   }
 }
@@ -19977,7 +19968,7 @@ class GoogleAdsSearchads360V23CommonLogicalUserListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rules = this.rules;
-    return {'rules': ?rules};
+    return {if (rules != null) 'rules': rules};
   }
 }
 
@@ -19994,7 +19985,7 @@ class GoogleAdsSearchads360V23CommonLogicalUserListOperandInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userList = this.userList;
-    return {'userList': ?userList};
+    return {if (userList != null) 'userList': userList};
   }
 }
 
@@ -20043,9 +20034,9 @@ class GoogleAdsSearchads360V23CommonLookalikeUserListInfo {
     final expansionLevel = this.expansionLevel;
     final seedUserListIds = this.seedUserListIds;
     return {
-      'countryCodes': ?countryCodes,
-      'expansionLevel': ?expansionLevel,
-      'seedUserListIds': ?seedUserListIds,
+      if (countryCodes != null) 'countryCodes': countryCodes,
+      if (expansionLevel != null) 'expansionLevel': expansionLevel,
+      if (seedUserListIds != null) 'seedUserListIds': seedUserListIds,
     };
   }
 }
@@ -20066,7 +20057,7 @@ class GoogleAdsSearchads360V23CommonManualCpc {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enhancedCpcEnabled = this.enhancedCpcEnabled;
-    return {'enhancedCpcEnabled': ?enhancedCpcEnabled};
+    return {if (enhancedCpcEnabled != null) 'enhancedCpcEnabled': enhancedCpcEnabled};
   }
 }
 
@@ -20088,7 +20079,7 @@ class GoogleAdsSearchads360V23CommonMapsLocationInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final placeId = this.placeId;
-    return {'placeId': ?placeId};
+    return {if (placeId != null) 'placeId': placeId};
   }
 }
 
@@ -20115,7 +20106,7 @@ class GoogleAdsSearchads360V23CommonMapsLocationSet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mapsLocations = this.mapsLocations;
-    return {'mapsLocations': ?mapsLocations};
+    return {if (mapsLocations != null) 'mapsLocations': mapsLocations};
   }
 }
 
@@ -20173,10 +20164,10 @@ class GoogleAdsSearchads360V23CommonMaximizeConversionValue {
     final targetRoasTolerancePercentMillis =
         this.targetRoasTolerancePercentMillis;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'cpcBidFloorMicros': ?cpcBidFloorMicros,
-      'targetRoas': ?targetRoas,
-      'targetRoasTolerancePercentMillis': ?targetRoasTolerancePercentMillis,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (cpcBidFloorMicros != null) 'cpcBidFloorMicros': cpcBidFloorMicros,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (targetRoasTolerancePercentMillis != null) 'targetRoasTolerancePercentMillis': targetRoasTolerancePercentMillis,
     };
   }
 }
@@ -20223,9 +20214,9 @@ class GoogleAdsSearchads360V23CommonMaximizeConversions {
     final cpcBidFloorMicros = this.cpcBidFloorMicros;
     final targetCpaMicros = this.targetCpaMicros;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'cpcBidFloorMicros': ?cpcBidFloorMicros,
-      'targetCpaMicros': ?targetCpaMicros,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (cpcBidFloorMicros != null) 'cpcBidFloorMicros': cpcBidFloorMicros,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
     };
   }
 }
@@ -20255,7 +20246,7 @@ class GoogleAdsSearchads360V23CommonMediaBundleAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
-    return {'data': ?data};
+    return {if (data != null) 'data': data};
   }
 }
 
@@ -20313,7 +20304,7 @@ class GoogleAdsSearchads360V23CommonMetricGoal {
   core.Map<core.String, core.dynamic> toJson() {
     final direction = this.direction;
     final metric = this.metric;
-    return {'direction': ?direction, 'metric': ?metric};
+    return {if (direction != null) 'direction': direction, if (metric != null) 'metric': metric};
   }
 }
 
@@ -21621,121 +21612,106 @@ class GoogleAdsSearchads360V23CommonMetrics {
         this.valuePerConversionsByConversionDate;
     final visits = this.visits;
     return {
-      'absoluteTopImpressionPercentage': ?absoluteTopImpressionPercentage,
-      'allConversions': ?allConversions,
-      'allConversionsByConversionDate': ?allConversionsByConversionDate,
-      'allConversionsFromClickToCall': ?allConversionsFromClickToCall,
-      'allConversionsFromDirections': ?allConversionsFromDirections,
-      'allConversionsFromInteractionsRate': ?allConversionsFromInteractionsRate,
-      'allConversionsFromInteractionsValuePerInteraction':
-          ?allConversionsFromInteractionsValuePerInteraction,
-      'allConversionsFromMenu': ?allConversionsFromMenu,
-      'allConversionsFromOrder': ?allConversionsFromOrder,
-      'allConversionsFromOtherEngagement': ?allConversionsFromOtherEngagement,
-      'allConversionsFromStoreVisit': ?allConversionsFromStoreVisit,
-      'allConversionsFromStoreWebsite': ?allConversionsFromStoreWebsite,
-      'allConversionsValue': ?allConversionsValue,
-      'allConversionsValueByConversionDate':
-          ?allConversionsValueByConversionDate,
-      'allConversionsValuePerCost': ?allConversionsValuePerCost,
-      'averageCartSize': ?averageCartSize,
-      'averageCost': ?averageCost,
-      'averageCpc': ?averageCpc,
-      'averageCpm': ?averageCpm,
-      'averageImpressionFrequencyPerUser': ?averageImpressionFrequencyPerUser,
-      'averageOrderValueMicros': ?averageOrderValueMicros,
-      'averageQualityScore': ?averageQualityScore,
-      'clicks': ?clicks,
-      'clientAccountConversions': ?clientAccountConversions,
-      'clientAccountConversionsValue': ?clientAccountConversionsValue,
-      'clientAccountCrossSellCostOfGoodsSoldMicros':
-          ?clientAccountCrossSellCostOfGoodsSoldMicros,
-      'clientAccountCrossSellGrossProfitMicros':
-          ?clientAccountCrossSellGrossProfitMicros,
-      'clientAccountCrossSellRevenueMicros':
-          ?clientAccountCrossSellRevenueMicros,
-      'clientAccountCrossSellUnitsSold': ?clientAccountCrossSellUnitsSold,
-      'clientAccountLeadCostOfGoodsSoldMicros':
-          ?clientAccountLeadCostOfGoodsSoldMicros,
-      'clientAccountLeadGrossProfitMicros': ?clientAccountLeadGrossProfitMicros,
-      'clientAccountLeadRevenueMicros': ?clientAccountLeadRevenueMicros,
-      'clientAccountLeadUnitsSold': ?clientAccountLeadUnitsSold,
-      'clientAccountViewThroughConversions':
-          ?clientAccountViewThroughConversions,
-      'contentBudgetLostImpressionShare': ?contentBudgetLostImpressionShare,
-      'contentImpressionShare': ?contentImpressionShare,
-      'contentRankLostImpressionShare': ?contentRankLostImpressionShare,
-      'conversionCustomMetrics': ?conversionCustomMetrics,
-      'conversions': ?conversions,
-      'conversionsByConversionDate': ?conversionsByConversionDate,
-      'conversionsFromInteractionsRate': ?conversionsFromInteractionsRate,
-      'conversionsFromInteractionsValuePerInteraction':
-          ?conversionsFromInteractionsValuePerInteraction,
-      'conversionsValue': ?conversionsValue,
-      'conversionsValueByConversionDate': ?conversionsValueByConversionDate,
-      'conversionsValuePerCost': ?conversionsValuePerCost,
-      'costMicros': ?costMicros,
-      'costOfGoodsSoldMicros': ?costOfGoodsSoldMicros,
-      'costPerAllConversions': ?costPerAllConversions,
-      'costPerConversion': ?costPerConversion,
-      'costPerCurrentModelAttributedConversion':
-          ?costPerCurrentModelAttributedConversion,
-      'crossDeviceConversions': ?crossDeviceConversions,
-      'crossDeviceConversionsByConversionDate':
-          ?crossDeviceConversionsByConversionDate,
-      'crossDeviceConversionsValue': ?crossDeviceConversionsValue,
-      'crossDeviceConversionsValueByConversionDate':
-          ?crossDeviceConversionsValueByConversionDate,
-      'crossSellCostOfGoodsSoldMicros': ?crossSellCostOfGoodsSoldMicros,
-      'crossSellGrossProfitMicros': ?crossSellGrossProfitMicros,
-      'crossSellRevenueMicros': ?crossSellRevenueMicros,
-      'crossSellUnitsSold': ?crossSellUnitsSold,
-      'ctr': ?ctr,
-      'generalInvalidClickRate': ?generalInvalidClickRate,
-      'generalInvalidClicks': ?generalInvalidClicks,
-      'grossProfitMargin': ?grossProfitMargin,
-      'grossProfitMicros': ?grossProfitMicros,
-      'historicalCreativeQualityScore': ?historicalCreativeQualityScore,
-      'historicalLandingPageQualityScore': ?historicalLandingPageQualityScore,
-      'historicalQualityScore': ?historicalQualityScore,
-      'historicalSearchPredictedCtr': ?historicalSearchPredictedCtr,
-      'impressions': ?impressions,
-      'interactionEventTypes': ?interactionEventTypes,
-      'interactionRate': ?interactionRate,
-      'interactions': ?interactions,
-      'invalidClickRate': ?invalidClickRate,
-      'invalidClicks': ?invalidClicks,
-      'leadCostOfGoodsSoldMicros': ?leadCostOfGoodsSoldMicros,
-      'leadGrossProfitMicros': ?leadGrossProfitMicros,
-      'leadRevenueMicros': ?leadRevenueMicros,
-      'leadUnitsSold': ?leadUnitsSold,
-      'mobileFriendlyClicksPercentage': ?mobileFriendlyClicksPercentage,
-      'orders': ?orders,
-      'rawEventConversionMetrics': ?rawEventConversionMetrics,
-      'revenueMicros': ?revenueMicros,
-      'searchAbsoluteTopImpressionShare': ?searchAbsoluteTopImpressionShare,
-      'searchBudgetLostAbsoluteTopImpressionShare':
-          ?searchBudgetLostAbsoluteTopImpressionShare,
-      'searchBudgetLostImpressionShare': ?searchBudgetLostImpressionShare,
-      'searchBudgetLostTopImpressionShare': ?searchBudgetLostTopImpressionShare,
-      'searchClickShare': ?searchClickShare,
-      'searchExactMatchImpressionShare': ?searchExactMatchImpressionShare,
-      'searchImpressionShare': ?searchImpressionShare,
-      'searchRankLostAbsoluteTopImpressionShare':
-          ?searchRankLostAbsoluteTopImpressionShare,
-      'searchRankLostImpressionShare': ?searchRankLostImpressionShare,
-      'searchRankLostTopImpressionShare': ?searchRankLostTopImpressionShare,
-      'searchTopImpressionShare': ?searchTopImpressionShare,
-      'topImpressionPercentage': ?topImpressionPercentage,
-      'uniqueUsers': ?uniqueUsers,
-      'unitsSold': ?unitsSold,
-      'valuePerAllConversions': ?valuePerAllConversions,
-      'valuePerAllConversionsByConversionDate':
-          ?valuePerAllConversionsByConversionDate,
-      'valuePerConversion': ?valuePerConversion,
-      'valuePerConversionsByConversionDate':
-          ?valuePerConversionsByConversionDate,
-      'visits': ?visits,
+      if (absoluteTopImpressionPercentage != null) 'absoluteTopImpressionPercentage': absoluteTopImpressionPercentage,
+      if (allConversions != null) 'allConversions': allConversions,
+      if (allConversionsByConversionDate != null) 'allConversionsByConversionDate': allConversionsByConversionDate,
+      if (allConversionsFromClickToCall != null) 'allConversionsFromClickToCall': allConversionsFromClickToCall,
+      if (allConversionsFromDirections != null) 'allConversionsFromDirections': allConversionsFromDirections,
+      if (allConversionsFromInteractionsRate != null) 'allConversionsFromInteractionsRate': allConversionsFromInteractionsRate,
+      if (allConversionsFromInteractionsValuePerInteraction != null) 'allConversionsFromInteractionsValuePerInteraction': allConversionsFromInteractionsValuePerInteraction,
+      if (allConversionsFromMenu != null) 'allConversionsFromMenu': allConversionsFromMenu,
+      if (allConversionsFromOrder != null) 'allConversionsFromOrder': allConversionsFromOrder,
+      if (allConversionsFromOtherEngagement != null) 'allConversionsFromOtherEngagement': allConversionsFromOtherEngagement,
+      if (allConversionsFromStoreVisit != null) 'allConversionsFromStoreVisit': allConversionsFromStoreVisit,
+      if (allConversionsFromStoreWebsite != null) 'allConversionsFromStoreWebsite': allConversionsFromStoreWebsite,
+      if (allConversionsValue != null) 'allConversionsValue': allConversionsValue,
+      if (allConversionsValueByConversionDate != null) 'allConversionsValueByConversionDate': allConversionsValueByConversionDate,
+      if (allConversionsValuePerCost != null) 'allConversionsValuePerCost': allConversionsValuePerCost,
+      if (averageCartSize != null) 'averageCartSize': averageCartSize,
+      if (averageCost != null) 'averageCost': averageCost,
+      if (averageCpc != null) 'averageCpc': averageCpc,
+      if (averageCpm != null) 'averageCpm': averageCpm,
+      if (averageImpressionFrequencyPerUser != null) 'averageImpressionFrequencyPerUser': averageImpressionFrequencyPerUser,
+      if (averageOrderValueMicros != null) 'averageOrderValueMicros': averageOrderValueMicros,
+      if (averageQualityScore != null) 'averageQualityScore': averageQualityScore,
+      if (clicks != null) 'clicks': clicks,
+      if (clientAccountConversions != null) 'clientAccountConversions': clientAccountConversions,
+      if (clientAccountConversionsValue != null) 'clientAccountConversionsValue': clientAccountConversionsValue,
+      if (clientAccountCrossSellCostOfGoodsSoldMicros != null) 'clientAccountCrossSellCostOfGoodsSoldMicros': clientAccountCrossSellCostOfGoodsSoldMicros,
+      if (clientAccountCrossSellGrossProfitMicros != null) 'clientAccountCrossSellGrossProfitMicros': clientAccountCrossSellGrossProfitMicros,
+      if (clientAccountCrossSellRevenueMicros != null) 'clientAccountCrossSellRevenueMicros': clientAccountCrossSellRevenueMicros,
+      if (clientAccountCrossSellUnitsSold != null) 'clientAccountCrossSellUnitsSold': clientAccountCrossSellUnitsSold,
+      if (clientAccountLeadCostOfGoodsSoldMicros != null) 'clientAccountLeadCostOfGoodsSoldMicros': clientAccountLeadCostOfGoodsSoldMicros,
+      if (clientAccountLeadGrossProfitMicros != null) 'clientAccountLeadGrossProfitMicros': clientAccountLeadGrossProfitMicros,
+      if (clientAccountLeadRevenueMicros != null) 'clientAccountLeadRevenueMicros': clientAccountLeadRevenueMicros,
+      if (clientAccountLeadUnitsSold != null) 'clientAccountLeadUnitsSold': clientAccountLeadUnitsSold,
+      if (clientAccountViewThroughConversions != null) 'clientAccountViewThroughConversions': clientAccountViewThroughConversions,
+      if (contentBudgetLostImpressionShare != null) 'contentBudgetLostImpressionShare': contentBudgetLostImpressionShare,
+      if (contentImpressionShare != null) 'contentImpressionShare': contentImpressionShare,
+      if (contentRankLostImpressionShare != null) 'contentRankLostImpressionShare': contentRankLostImpressionShare,
+      if (conversionCustomMetrics != null) 'conversionCustomMetrics': conversionCustomMetrics,
+      if (conversions != null) 'conversions': conversions,
+      if (conversionsByConversionDate != null) 'conversionsByConversionDate': conversionsByConversionDate,
+      if (conversionsFromInteractionsRate != null) 'conversionsFromInteractionsRate': conversionsFromInteractionsRate,
+      if (conversionsFromInteractionsValuePerInteraction != null) 'conversionsFromInteractionsValuePerInteraction': conversionsFromInteractionsValuePerInteraction,
+      if (conversionsValue != null) 'conversionsValue': conversionsValue,
+      if (conversionsValueByConversionDate != null) 'conversionsValueByConversionDate': conversionsValueByConversionDate,
+      if (conversionsValuePerCost != null) 'conversionsValuePerCost': conversionsValuePerCost,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (costOfGoodsSoldMicros != null) 'costOfGoodsSoldMicros': costOfGoodsSoldMicros,
+      if (costPerAllConversions != null) 'costPerAllConversions': costPerAllConversions,
+      if (costPerConversion != null) 'costPerConversion': costPerConversion,
+      if (costPerCurrentModelAttributedConversion != null) 'costPerCurrentModelAttributedConversion': costPerCurrentModelAttributedConversion,
+      if (crossDeviceConversions != null) 'crossDeviceConversions': crossDeviceConversions,
+      if (crossDeviceConversionsByConversionDate != null) 'crossDeviceConversionsByConversionDate': crossDeviceConversionsByConversionDate,
+      if (crossDeviceConversionsValue != null) 'crossDeviceConversionsValue': crossDeviceConversionsValue,
+      if (crossDeviceConversionsValueByConversionDate != null) 'crossDeviceConversionsValueByConversionDate': crossDeviceConversionsValueByConversionDate,
+      if (crossSellCostOfGoodsSoldMicros != null) 'crossSellCostOfGoodsSoldMicros': crossSellCostOfGoodsSoldMicros,
+      if (crossSellGrossProfitMicros != null) 'crossSellGrossProfitMicros': crossSellGrossProfitMicros,
+      if (crossSellRevenueMicros != null) 'crossSellRevenueMicros': crossSellRevenueMicros,
+      if (crossSellUnitsSold != null) 'crossSellUnitsSold': crossSellUnitsSold,
+      if (ctr != null) 'ctr': ctr,
+      if (generalInvalidClickRate != null) 'generalInvalidClickRate': generalInvalidClickRate,
+      if (generalInvalidClicks != null) 'generalInvalidClicks': generalInvalidClicks,
+      if (grossProfitMargin != null) 'grossProfitMargin': grossProfitMargin,
+      if (grossProfitMicros != null) 'grossProfitMicros': grossProfitMicros,
+      if (historicalCreativeQualityScore != null) 'historicalCreativeQualityScore': historicalCreativeQualityScore,
+      if (historicalLandingPageQualityScore != null) 'historicalLandingPageQualityScore': historicalLandingPageQualityScore,
+      if (historicalQualityScore != null) 'historicalQualityScore': historicalQualityScore,
+      if (historicalSearchPredictedCtr != null) 'historicalSearchPredictedCtr': historicalSearchPredictedCtr,
+      if (impressions != null) 'impressions': impressions,
+      if (interactionEventTypes != null) 'interactionEventTypes': interactionEventTypes,
+      if (interactionRate != null) 'interactionRate': interactionRate,
+      if (interactions != null) 'interactions': interactions,
+      if (invalidClickRate != null) 'invalidClickRate': invalidClickRate,
+      if (invalidClicks != null) 'invalidClicks': invalidClicks,
+      if (leadCostOfGoodsSoldMicros != null) 'leadCostOfGoodsSoldMicros': leadCostOfGoodsSoldMicros,
+      if (leadGrossProfitMicros != null) 'leadGrossProfitMicros': leadGrossProfitMicros,
+      if (leadRevenueMicros != null) 'leadRevenueMicros': leadRevenueMicros,
+      if (leadUnitsSold != null) 'leadUnitsSold': leadUnitsSold,
+      if (mobileFriendlyClicksPercentage != null) 'mobileFriendlyClicksPercentage': mobileFriendlyClicksPercentage,
+      if (orders != null) 'orders': orders,
+      if (rawEventConversionMetrics != null) 'rawEventConversionMetrics': rawEventConversionMetrics,
+      if (revenueMicros != null) 'revenueMicros': revenueMicros,
+      if (searchAbsoluteTopImpressionShare != null) 'searchAbsoluteTopImpressionShare': searchAbsoluteTopImpressionShare,
+      if (searchBudgetLostAbsoluteTopImpressionShare != null) 'searchBudgetLostAbsoluteTopImpressionShare': searchBudgetLostAbsoluteTopImpressionShare,
+      if (searchBudgetLostImpressionShare != null) 'searchBudgetLostImpressionShare': searchBudgetLostImpressionShare,
+      if (searchBudgetLostTopImpressionShare != null) 'searchBudgetLostTopImpressionShare': searchBudgetLostTopImpressionShare,
+      if (searchClickShare != null) 'searchClickShare': searchClickShare,
+      if (searchExactMatchImpressionShare != null) 'searchExactMatchImpressionShare': searchExactMatchImpressionShare,
+      if (searchImpressionShare != null) 'searchImpressionShare': searchImpressionShare,
+      if (searchRankLostAbsoluteTopImpressionShare != null) 'searchRankLostAbsoluteTopImpressionShare': searchRankLostAbsoluteTopImpressionShare,
+      if (searchRankLostImpressionShare != null) 'searchRankLostImpressionShare': searchRankLostImpressionShare,
+      if (searchRankLostTopImpressionShare != null) 'searchRankLostTopImpressionShare': searchRankLostTopImpressionShare,
+      if (searchTopImpressionShare != null) 'searchTopImpressionShare': searchTopImpressionShare,
+      if (topImpressionPercentage != null) 'topImpressionPercentage': topImpressionPercentage,
+      if (uniqueUsers != null) 'uniqueUsers': uniqueUsers,
+      if (unitsSold != null) 'unitsSold': unitsSold,
+      if (valuePerAllConversions != null) 'valuePerAllConversions': valuePerAllConversions,
+      if (valuePerAllConversionsByConversionDate != null) 'valuePerAllConversionsByConversionDate': valuePerAllConversionsByConversionDate,
+      if (valuePerConversion != null) 'valuePerConversion': valuePerConversion,
+      if (valuePerConversionsByConversionDate != null) 'valuePerConversionsByConversionDate': valuePerConversionsByConversionDate,
+      if (visits != null) 'visits': visits,
     };
   }
 }
@@ -21800,11 +21776,11 @@ class GoogleAdsSearchads360V23CommonMobileAppAsset {
     final linkText = this.linkText;
     final startDate = this.startDate;
     return {
-      'appId': ?appId,
-      'appStore': ?appStore,
-      'endDate': ?endDate,
-      'linkText': ?linkText,
-      'startDate': ?startDate,
+      if (appId != null) 'appId': appId,
+      if (appStore != null) 'appStore': appStore,
+      if (endDate != null) 'endDate': endDate,
+      if (linkText != null) 'linkText': linkText,
+      if (startDate != null) 'startDate': startDate,
     };
   }
 }
@@ -21826,7 +21802,7 @@ class GoogleAdsSearchads360V23CommonMobileAppCategoryInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mobileAppCategoryConstant = this.mobileAppCategoryConstant;
-    return {'mobileAppCategoryConstant': ?mobileAppCategoryConstant};
+    return {if (mobileAppCategoryConstant != null) 'mobileAppCategoryConstant': mobileAppCategoryConstant};
   }
 }
 
@@ -21863,7 +21839,7 @@ class GoogleAdsSearchads360V23CommonMobileApplicationInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final appId = this.appId;
     final name = this.name;
-    return {'appId': ?appId, 'name': ?name};
+    return {if (appId != null) 'appId': appId, if (name != null) 'name': name};
   }
 }
 
@@ -21879,7 +21855,7 @@ class GoogleAdsSearchads360V23CommonMobileDeviceInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mobileDeviceConstant = this.mobileDeviceConstant;
-    return {'mobileDeviceConstant': ?mobileDeviceConstant};
+    return {if (mobileDeviceConstant != null) 'mobileDeviceConstant': mobileDeviceConstant};
   }
 }
 
@@ -21904,7 +21880,7 @@ class GoogleAdsSearchads360V23CommonMoney {
   core.Map<core.String, core.dynamic> toJson() {
     final amountMicros = this.amountMicros;
     final currencyCode = this.currencyCode;
-    return {'amountMicros': ?amountMicros, 'currencyCode': ?currencyCode};
+    return {if (amountMicros != null) 'amountMicros': amountMicros, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -21954,9 +21930,9 @@ class GoogleAdsSearchads360V23CommonMonthlySearchVolume {
     final monthlySearches = this.monthlySearches;
     final year = this.year;
     return {
-      'month': ?month,
-      'monthlySearches': ?monthlySearches,
-      'year': ?year,
+      if (month != null) 'month': month,
+      if (monthlySearches != null) 'monthlySearches': monthlySearches,
+      if (year != null) 'year': year,
     };
   }
 }
@@ -21977,7 +21953,7 @@ class GoogleAdsSearchads360V23CommonNegativeKeywordListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sharedSet = this.sharedSet;
-    return {'sharedSet': ?sharedSet};
+    return {if (sharedSet != null) 'sharedSet': sharedSet};
   }
 }
 
@@ -22044,13 +22020,13 @@ class GoogleAdsSearchads360V23CommonOfflineUserAddressInfo {
     final postalCode = this.postalCode;
     final state = this.state;
     return {
-      'city': ?city,
-      'countryCode': ?countryCode,
-      'hashedFirstName': ?hashedFirstName,
-      'hashedLastName': ?hashedLastName,
-      'hashedStreetAddress': ?hashedStreetAddress,
-      'postalCode': ?postalCode,
-      'state': ?state,
+      if (city != null) 'city': city,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (hashedFirstName != null) 'hashedFirstName': hashedFirstName,
+      if (hashedLastName != null) 'hashedLastName': hashedLastName,
+      if (hashedStreetAddress != null) 'hashedStreetAddress': hashedStreetAddress,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -22073,7 +22049,7 @@ class GoogleAdsSearchads360V23CommonOperatingSystemVersionInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operatingSystemVersionConstant = this.operatingSystemVersionConstant;
-    return {'operatingSystemVersionConstant': ?operatingSystemVersionConstant};
+    return {if (operatingSystemVersionConstant != null) 'operatingSystemVersionConstant': operatingSystemVersionConstant};
   }
 }
 
@@ -22100,7 +22076,7 @@ class GoogleAdsSearchads360V23CommonPageFeedAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
     final pageUrl = this.pageUrl;
-    return {'labels': ?labels, 'pageUrl': ?pageUrl};
+    return {if (labels != null) 'labels': labels, if (pageUrl != null) 'pageUrl': pageUrl};
   }
 }
 
@@ -22129,8 +22105,8 @@ class GoogleAdsSearchads360V23CommonParentalStatusDimension {
     final includeUndetermined = this.includeUndetermined;
     final parentalStatuses = this.parentalStatuses;
     return {
-      'includeUndetermined': ?includeUndetermined,
-      'parentalStatuses': ?parentalStatuses,
+      if (includeUndetermined != null) 'includeUndetermined': includeUndetermined,
+      if (parentalStatuses != null) 'parentalStatuses': parentalStatuses,
     };
   }
 }
@@ -22154,7 +22130,7 @@ class GoogleAdsSearchads360V23CommonParentalStatusInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -22190,8 +22166,8 @@ class GoogleAdsSearchads360V23CommonPercentCpc {
     final cpcBidCeilingMicros = this.cpcBidCeilingMicros;
     final enhancedCpcEnabled = this.enhancedCpcEnabled;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'enhancedCpcEnabled': ?enhancedCpcEnabled,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (enhancedCpcEnabled != null) 'enhancedCpcEnabled': enhancedCpcEnabled,
     };
   }
 }
@@ -22257,13 +22233,13 @@ class GoogleAdsSearchads360V23CommonPercentCpcBidSimulationPoint {
     final percentCpcBidMicros = this.percentCpcBidMicros;
     final topSlotImpressions = this.topSlotImpressions;
     return {
-      'biddableConversions': ?biddableConversions,
-      'biddableConversionsValue': ?biddableConversionsValue,
-      'clicks': ?clicks,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
-      'percentCpcBidMicros': ?percentCpcBidMicros,
-      'topSlotImpressions': ?topSlotImpressions,
+      if (biddableConversions != null) 'biddableConversions': biddableConversions,
+      if (biddableConversionsValue != null) 'biddableConversionsValue': biddableConversionsValue,
+      if (clicks != null) 'clicks': clicks,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (percentCpcBidMicros != null) 'percentCpcBidMicros': percentCpcBidMicros,
+      if (topSlotImpressions != null) 'topSlotImpressions': topSlotImpressions,
     };
   }
 }
@@ -22290,7 +22266,7 @@ class GoogleAdsSearchads360V23CommonPercentCpcBidSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -22311,7 +22287,7 @@ class GoogleAdsSearchads360V23CommonPlacementInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -22330,7 +22306,7 @@ class GoogleAdsSearchads360V23CommonPlacementListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sharedSet = this.sharedSet;
-    return {'sharedSet': ?sharedSet};
+    return {if (sharedSet != null) 'sharedSet': sharedSet};
   }
 }
 
@@ -22391,9 +22367,9 @@ class GoogleAdsSearchads360V23CommonPolicySummary {
     final policyTopicEntries = this.policyTopicEntries;
     final reviewStatus = this.reviewStatus;
     return {
-      'approvalStatus': ?approvalStatus,
-      'policyTopicEntries': ?policyTopicEntries,
-      'reviewStatus': ?reviewStatus,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (policyTopicEntries != null) 'policyTopicEntries': policyTopicEntries,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
     };
   }
 }
@@ -22462,11 +22438,10 @@ class GoogleAdsSearchads360V23CommonPolicyTopicConstraint {
     final countryConstraintList = this.countryConstraintList;
     final resellerConstraint = this.resellerConstraint;
     return {
-      'certificateDomainMismatchInCountryList':
-          ?certificateDomainMismatchInCountryList,
-      'certificateMissingInCountryList': ?certificateMissingInCountryList,
-      'countryConstraintList': ?countryConstraintList,
-      'resellerConstraint': ?resellerConstraint,
+      if (certificateDomainMismatchInCountryList != null) 'certificateDomainMismatchInCountryList': certificateDomainMismatchInCountryList,
+      if (certificateMissingInCountryList != null) 'certificateMissingInCountryList': certificateMissingInCountryList,
+      if (countryConstraintList != null) 'countryConstraintList': countryConstraintList,
+      if (resellerConstraint != null) 'resellerConstraint': resellerConstraint,
     };
   }
 }
@@ -22547,10 +22522,10 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEntry {
     final topic = this.topic;
     final type = this.type;
     return {
-      'constraints': ?constraints,
-      'evidences': ?evidences,
-      'topic': ?topic,
-      'type': ?type,
+      if (constraints != null) 'constraints': constraints,
+      if (evidences != null) 'evidences': evidences,
+      if (topic != null) 'topic': topic,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -22632,12 +22607,12 @@ class GoogleAdsSearchads360V23CommonPolicyTopicEvidence {
     final textList = this.textList;
     final websiteList = this.websiteList;
     return {
-      'destinationMismatch': ?destinationMismatch,
-      'destinationNotWorking': ?destinationNotWorking,
-      'destinationTextList': ?destinationTextList,
-      'languageCode': ?languageCode,
-      'textList': ?textList,
-      'websiteList': ?websiteList,
+      if (destinationMismatch != null) 'destinationMismatch': destinationMismatch,
+      if (destinationNotWorking != null) 'destinationNotWorking': destinationNotWorking,
+      if (destinationTextList != null) 'destinationTextList': destinationTextList,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (textList != null) 'textList': textList,
+      if (websiteList != null) 'websiteList': websiteList,
     };
   }
 }
@@ -22694,8 +22669,8 @@ class GoogleAdsSearchads360V23CommonPolicyValidationParameter {
     final exemptPolicyViolationKeys = this.exemptPolicyViolationKeys;
     final ignorablePolicyTopics = this.ignorablePolicyTopics;
     return {
-      'exemptPolicyViolationKeys': ?exemptPolicyViolationKeys,
-      'ignorablePolicyTopics': ?ignorablePolicyTopics,
+      if (exemptPolicyViolationKeys != null) 'exemptPolicyViolationKeys': exemptPolicyViolationKeys,
+      if (ignorablePolicyTopics != null) 'ignorablePolicyTopics': ignorablePolicyTopics,
     };
   }
 }
@@ -22730,7 +22705,7 @@ class GoogleAdsSearchads360V23CommonPolicyViolationKey {
   core.Map<core.String, core.dynamic> toJson() {
     final policyName = this.policyName;
     final violatingText = this.violatingText;
-    return {'policyName': ?policyName, 'violatingText': ?violatingText};
+    return {if (policyName != null) 'policyName': policyName, if (violatingText != null) 'violatingText': violatingText};
   }
 }
 
@@ -22809,10 +22784,10 @@ class GoogleAdsSearchads360V23CommonPriceAsset {
     final priceQualifier = this.priceQualifier;
     final type = this.type;
     return {
-      'languageCode': ?languageCode,
-      'priceOfferings': ?priceOfferings,
-      'priceQualifier': ?priceQualifier,
-      'type': ?type,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (priceOfferings != null) 'priceOfferings': priceOfferings,
+      if (priceQualifier != null) 'priceQualifier': priceQualifier,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -22890,12 +22865,12 @@ class GoogleAdsSearchads360V23CommonPriceOffering {
     final price = this.price;
     final unit = this.unit;
     return {
-      'description': ?description,
-      'finalMobileUrl': ?finalMobileUrl,
-      'finalUrl': ?finalUrl,
-      'header': ?header,
-      'price': ?price,
-      'unit': ?unit,
+      if (description != null) 'description': description,
+      if (finalMobileUrl != null) 'finalMobileUrl': finalMobileUrl,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (header != null) 'header': header,
+      if (price != null) 'price': price,
+      if (unit != null) 'unit': unit,
     };
   }
 }
@@ -22937,7 +22912,7 @@ class GoogleAdsSearchads360V23CommonProductCategoryInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final categoryId = this.categoryId;
     final level = this.level;
-    return {'categoryId': ?categoryId, 'level': ?level};
+    return {if (categoryId != null) 'categoryId': categoryId, if (level != null) 'level': level};
   }
 }
 
@@ -22965,7 +22940,7 @@ class GoogleAdsSearchads360V23CommonProductChannelExclusivityInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final channelExclusivity = this.channelExclusivity;
-    return {'channelExclusivity': ?channelExclusivity};
+    return {if (channelExclusivity != null) 'channelExclusivity': channelExclusivity};
   }
 }
 
@@ -23007,7 +22982,7 @@ class GoogleAdsSearchads360V23CommonProductCustomAttributeInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final index = this.index;
     final value = this.value;
-    return {'index': ?index, 'value': ?value};
+    return {if (index != null) 'index': index, if (value != null) 'value': value};
   }
 }
 
@@ -23026,7 +23001,7 @@ class GoogleAdsSearchads360V23CommonProductGroupingInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -23048,7 +23023,7 @@ class GoogleAdsSearchads360V23CommonProductLabelsInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -23068,7 +23043,7 @@ class GoogleAdsSearchads360V23CommonProductLegacyConditionInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -23087,7 +23062,7 @@ class GoogleAdsSearchads360V23CommonProductTypeFullInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -23299,23 +23274,23 @@ class GoogleAdsSearchads360V23CommonPromotionAsset {
     final termsAndConditionsText = this.termsAndConditionsText;
     final termsAndConditionsUri = this.termsAndConditionsUri;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'discountModifier': ?discountModifier,
-      'endDate': ?endDate,
-      'languageCode': ?languageCode,
-      'moneyAmountOff': ?moneyAmountOff,
-      'occasion': ?occasion,
-      'ordersOverAmount': ?ordersOverAmount,
-      'percentOff': ?percentOff,
-      'promotionBarcodeInfo': ?promotionBarcodeInfo,
-      'promotionCode': ?promotionCode,
-      'promotionQrCodeInfo': ?promotionQrCodeInfo,
-      'promotionTarget': ?promotionTarget,
-      'redemptionEndDate': ?redemptionEndDate,
-      'redemptionStartDate': ?redemptionStartDate,
-      'startDate': ?startDate,
-      'termsAndConditionsText': ?termsAndConditionsText,
-      'termsAndConditionsUri': ?termsAndConditionsUri,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (discountModifier != null) 'discountModifier': discountModifier,
+      if (endDate != null) 'endDate': endDate,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (moneyAmountOff != null) 'moneyAmountOff': moneyAmountOff,
+      if (occasion != null) 'occasion': occasion,
+      if (ordersOverAmount != null) 'ordersOverAmount': ordersOverAmount,
+      if (percentOff != null) 'percentOff': percentOff,
+      if (promotionBarcodeInfo != null) 'promotionBarcodeInfo': promotionBarcodeInfo,
+      if (promotionCode != null) 'promotionCode': promotionCode,
+      if (promotionQrCodeInfo != null) 'promotionQrCodeInfo': promotionQrCodeInfo,
+      if (promotionTarget != null) 'promotionTarget': promotionTarget,
+      if (redemptionEndDate != null) 'redemptionEndDate': redemptionEndDate,
+      if (redemptionStartDate != null) 'redemptionStartDate': redemptionStartDate,
+      if (startDate != null) 'startDate': startDate,
+      if (termsAndConditionsText != null) 'termsAndConditionsText': termsAndConditionsText,
+      if (termsAndConditionsUri != null) 'termsAndConditionsUri': termsAndConditionsUri,
     };
   }
 }
@@ -23367,7 +23342,7 @@ class GoogleAdsSearchads360V23CommonPromotionBarcodeInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final barcodeContent = this.barcodeContent;
     final type = this.type;
-    return {'barcodeContent': ?barcodeContent, 'type': ?type};
+    return {if (barcodeContent != null) 'barcodeContent': barcodeContent, if (type != null) 'type': type};
   }
 }
 
@@ -23383,7 +23358,7 @@ class GoogleAdsSearchads360V23CommonPromotionQrCodeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final qrCodeContent = this.qrCodeContent;
-    return {'qrCodeContent': ?qrCodeContent};
+    return {if (qrCodeContent != null) 'qrCodeContent': qrCodeContent};
   }
 }
 
@@ -23445,10 +23420,10 @@ class GoogleAdsSearchads360V23CommonProximityInfo {
     final radius = this.radius;
     final radiusUnits = this.radiusUnits;
     return {
-      'address': ?address,
-      'geoPoint': ?geoPoint,
-      'radius': ?radius,
-      'radiusUnits': ?radiusUnits,
+      if (address != null) 'address': address,
+      if (geoPoint != null) 'geoPoint': geoPoint,
+      if (radius != null) 'radius': radius,
+      if (radiusUnits != null) 'radiusUnits': radiusUnits,
     };
   }
 }
@@ -23466,7 +23441,7 @@ class GoogleAdsSearchads360V23CommonRealTimeBiddingSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optIn = this.optIn;
-    return {'optIn': ?optIn};
+    return {if (optIn != null) 'optIn': optIn};
   }
 }
 
@@ -23494,8 +23469,8 @@ class GoogleAdsSearchads360V23CommonResponsiveDisplayAdControlSpec {
     final enableAssetEnhancements = this.enableAssetEnhancements;
     final enableAutogenVideo = this.enableAutogenVideo;
     return {
-      'enableAssetEnhancements': ?enableAssetEnhancements,
-      'enableAutogenVideo': ?enableAutogenVideo,
+      if (enableAssetEnhancements != null) 'enableAssetEnhancements': enableAssetEnhancements,
+      if (enableAutogenVideo != null) 'enableAutogenVideo': enableAutogenVideo,
     };
   }
 }
@@ -23717,23 +23692,23 @@ class GoogleAdsSearchads360V23CommonResponsiveDisplayAdInfo {
     final squareMarketingImages = this.squareMarketingImages;
     final youtubeVideos = this.youtubeVideos;
     return {
-      'accentColor': ?accentColor,
-      'allowFlexibleColor': ?allowFlexibleColor,
-      'businessName': ?businessName,
-      'callToActionText': ?callToActionText,
-      'controlSpec': ?controlSpec,
-      'descriptions': ?descriptions,
-      'formatSetting': ?formatSetting,
-      'headlines': ?headlines,
-      'logoImages': ?logoImages,
-      'longHeadline': ?longHeadline,
-      'mainColor': ?mainColor,
-      'marketingImages': ?marketingImages,
-      'pricePrefix': ?pricePrefix,
-      'promoText': ?promoText,
-      'squareLogoImages': ?squareLogoImages,
-      'squareMarketingImages': ?squareMarketingImages,
-      'youtubeVideos': ?youtubeVideos,
+      if (accentColor != null) 'accentColor': accentColor,
+      if (allowFlexibleColor != null) 'allowFlexibleColor': allowFlexibleColor,
+      if (businessName != null) 'businessName': businessName,
+      if (callToActionText != null) 'callToActionText': callToActionText,
+      if (controlSpec != null) 'controlSpec': controlSpec,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (formatSetting != null) 'formatSetting': formatSetting,
+      if (headlines != null) 'headlines': headlines,
+      if (logoImages != null) 'logoImages': logoImages,
+      if (longHeadline != null) 'longHeadline': longHeadline,
+      if (mainColor != null) 'mainColor': mainColor,
+      if (marketingImages != null) 'marketingImages': marketingImages,
+      if (pricePrefix != null) 'pricePrefix': pricePrefix,
+      if (promoText != null) 'promoText': promoText,
+      if (squareLogoImages != null) 'squareLogoImages': squareLogoImages,
+      if (squareMarketingImages != null) 'squareMarketingImages': squareMarketingImages,
+      if (youtubeVideos != null) 'youtubeVideos': youtubeVideos,
     };
   }
 }
@@ -23800,10 +23775,10 @@ class GoogleAdsSearchads360V23CommonResponsiveSearchAdInfo {
     final path1 = this.path1;
     final path2 = this.path2;
     return {
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'path1': ?path1,
-      'path2': ?path2,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (path1 != null) 'path1': path1,
+      if (path2 != null) 'path2': path2,
     };
   }
 }
@@ -23858,8 +23833,8 @@ class GoogleAdsSearchads360V23CommonRuleBasedUserListInfo {
     final flexibleRuleUserList = this.flexibleRuleUserList;
     final prepopulationStatus = this.prepopulationStatus;
     return {
-      'flexibleRuleUserList': ?flexibleRuleUserList,
-      'prepopulationStatus': ?prepopulationStatus,
+      if (flexibleRuleUserList != null) 'flexibleRuleUserList': flexibleRuleUserList,
+      if (prepopulationStatus != null) 'prepopulationStatus': prepopulationStatus,
     };
   }
 }
@@ -23894,9 +23869,9 @@ class GoogleAdsSearchads360V23CommonSearchAds360ExpandedDynamicSearchAdInfo {
     final description1 = this.description1;
     final description2 = this.description2;
     return {
-      'adTrackingId': ?adTrackingId,
-      'description1': ?description1,
-      'description2': ?description2,
+      if (adTrackingId != null) 'adTrackingId': adTrackingId,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
     };
   }
 }
@@ -23964,14 +23939,14 @@ class GoogleAdsSearchads360V23CommonSearchAds360ExpandedTextAdInfo {
     final path1 = this.path1;
     final path2 = this.path2;
     return {
-      'adTrackingId': ?adTrackingId,
-      'description1': ?description1,
-      'description2': ?description2,
-      'headline': ?headline,
-      'headline2': ?headline2,
-      'headline3': ?headline3,
-      'path1': ?path1,
-      'path2': ?path2,
+      if (adTrackingId != null) 'adTrackingId': adTrackingId,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
+      if (headline != null) 'headline': headline,
+      if (headline2 != null) 'headline2': headline2,
+      if (headline3 != null) 'headline3': headline3,
+      if (path1 != null) 'path1': path1,
+      if (path2 != null) 'path2': path2,
     };
   }
 }
@@ -24037,11 +24012,11 @@ class GoogleAdsSearchads360V23CommonSearchAds360ResponsiveSearchAdInfo {
     final path1 = this.path1;
     final path2 = this.path2;
     return {
-      'adTrackingId': ?adTrackingId,
-      'descriptions': ?descriptions,
-      'headlines': ?headlines,
-      'path1': ?path1,
-      'path2': ?path2,
+      if (adTrackingId != null) 'adTrackingId': adTrackingId,
+      if (descriptions != null) 'descriptions': descriptions,
+      if (headlines != null) 'headlines': headlines,
+      if (path1 != null) 'path1': path1,
+      if (path2 != null) 'path2': path2,
     };
   }
 }
@@ -24093,12 +24068,12 @@ class GoogleAdsSearchads360V23CommonSearchAds360TextAdInfo {
     final displayUrl = this.displayUrl;
     final headline = this.headline;
     return {
-      'adTrackingId': ?adTrackingId,
-      'description1': ?description1,
-      'description2': ?description2,
-      'displayMobileUrl': ?displayMobileUrl,
-      'displayUrl': ?displayUrl,
-      'headline': ?headline,
+      if (adTrackingId != null) 'adTrackingId': adTrackingId,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
+      if (displayMobileUrl != null) 'displayMobileUrl': displayMobileUrl,
+      if (displayUrl != null) 'displayUrl': displayUrl,
+      if (headline != null) 'headline': headline,
     };
   }
 }
@@ -24120,7 +24095,7 @@ class GoogleAdsSearchads360V23CommonSearchThemeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -24827,82 +24802,81 @@ class GoogleAdsSearchads360V23CommonSegments {
     final week = this.week;
     final year = this.year;
     return {
-      'adFormatType': ?adFormatType,
-      'adNetworkType': ?adNetworkType,
-      'assetInteractionTarget': ?assetInteractionTarget,
-      'conversionAction': ?conversionAction,
-      'conversionActionCategory': ?conversionActionCategory,
-      'conversionActionName': ?conversionActionName,
-      'conversionCustomDimensions': ?conversionCustomDimensions,
-      'date': ?date,
-      'dayOfWeek': ?dayOfWeek,
-      'device': ?device,
-      'geoTargetCity': ?geoTargetCity,
-      'geoTargetCountry': ?geoTargetCountry,
-      'geoTargetMetro': ?geoTargetMetro,
-      'geoTargetPostalCode': ?geoTargetPostalCode,
-      'geoTargetRegion': ?geoTargetRegion,
-      'hour': ?hour,
-      'keyword': ?keyword,
-      'mobileDevicePlatform': ?mobileDevicePlatform,
-      'month': ?month,
-      'productBiddingCategoryLevel1': ?productBiddingCategoryLevel1,
-      'productBiddingCategoryLevel2': ?productBiddingCategoryLevel2,
-      'productBiddingCategoryLevel3': ?productBiddingCategoryLevel3,
-      'productBiddingCategoryLevel4': ?productBiddingCategoryLevel4,
-      'productBiddingCategoryLevel5': ?productBiddingCategoryLevel5,
-      'productBrand': ?productBrand,
-      'productChannel': ?productChannel,
-      'productChannelExclusivity': ?productChannelExclusivity,
-      'productCondition': ?productCondition,
-      'productCountry': ?productCountry,
-      'productCustomAttribute0': ?productCustomAttribute0,
-      'productCustomAttribute1': ?productCustomAttribute1,
-      'productCustomAttribute2': ?productCustomAttribute2,
-      'productCustomAttribute3': ?productCustomAttribute3,
-      'productCustomAttribute4': ?productCustomAttribute4,
-      'productItemId': ?productItemId,
-      'productLanguage': ?productLanguage,
-      'productSoldBiddingCategoryLevel1': ?productSoldBiddingCategoryLevel1,
-      'productSoldBiddingCategoryLevel2': ?productSoldBiddingCategoryLevel2,
-      'productSoldBiddingCategoryLevel3': ?productSoldBiddingCategoryLevel3,
-      'productSoldBiddingCategoryLevel4': ?productSoldBiddingCategoryLevel4,
-      'productSoldBiddingCategoryLevel5': ?productSoldBiddingCategoryLevel5,
-      'productSoldBrand': ?productSoldBrand,
-      'productSoldCondition': ?productSoldCondition,
-      'productSoldCustomAttribute0': ?productSoldCustomAttribute0,
-      'productSoldCustomAttribute1': ?productSoldCustomAttribute1,
-      'productSoldCustomAttribute2': ?productSoldCustomAttribute2,
-      'productSoldCustomAttribute3': ?productSoldCustomAttribute3,
-      'productSoldCustomAttribute4': ?productSoldCustomAttribute4,
-      'productSoldItemId': ?productSoldItemId,
-      'productSoldTitle': ?productSoldTitle,
-      'productSoldTypeL1': ?productSoldTypeL1,
-      'productSoldTypeL2': ?productSoldTypeL2,
-      'productSoldTypeL3': ?productSoldTypeL3,
-      'productSoldTypeL4': ?productSoldTypeL4,
-      'productSoldTypeL5': ?productSoldTypeL5,
-      'productStoreId': ?productStoreId,
-      'productTitle': ?productTitle,
-      'productTypeL1': ?productTypeL1,
-      'productTypeL2': ?productTypeL2,
-      'productTypeL3': ?productTypeL3,
-      'productTypeL4': ?productTypeL4,
-      'productTypeL5': ?productTypeL5,
-      'quarter': ?quarter,
-      'rawEventConversionDimensions': ?rawEventConversionDimensions,
-      'verticalAdsEventParticipantDisplayNames':
-          ?verticalAdsEventParticipantDisplayNames,
-      'verticalAdsHotelClass': ?verticalAdsHotelClass,
-      'verticalAdsListing': ?verticalAdsListing,
-      'verticalAdsListingBrand': ?verticalAdsListingBrand,
-      'verticalAdsListingCity': ?verticalAdsListingCity,
-      'verticalAdsListingCountry': ?verticalAdsListingCountry,
-      'verticalAdsListingRegion': ?verticalAdsListingRegion,
-      'verticalAdsPartnerAccount': ?verticalAdsPartnerAccount,
-      'verticalAdsVertical': ?verticalAdsVertical,
-      'week': ?week,
-      'year': ?year,
+      if (adFormatType != null) 'adFormatType': adFormatType,
+      if (adNetworkType != null) 'adNetworkType': adNetworkType,
+      if (assetInteractionTarget != null) 'assetInteractionTarget': assetInteractionTarget,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (conversionActionCategory != null) 'conversionActionCategory': conversionActionCategory,
+      if (conversionActionName != null) 'conversionActionName': conversionActionName,
+      if (conversionCustomDimensions != null) 'conversionCustomDimensions': conversionCustomDimensions,
+      if (date != null) 'date': date,
+      if (dayOfWeek != null) 'dayOfWeek': dayOfWeek,
+      if (device != null) 'device': device,
+      if (geoTargetCity != null) 'geoTargetCity': geoTargetCity,
+      if (geoTargetCountry != null) 'geoTargetCountry': geoTargetCountry,
+      if (geoTargetMetro != null) 'geoTargetMetro': geoTargetMetro,
+      if (geoTargetPostalCode != null) 'geoTargetPostalCode': geoTargetPostalCode,
+      if (geoTargetRegion != null) 'geoTargetRegion': geoTargetRegion,
+      if (hour != null) 'hour': hour,
+      if (keyword != null) 'keyword': keyword,
+      if (mobileDevicePlatform != null) 'mobileDevicePlatform': mobileDevicePlatform,
+      if (month != null) 'month': month,
+      if (productBiddingCategoryLevel1 != null) 'productBiddingCategoryLevel1': productBiddingCategoryLevel1,
+      if (productBiddingCategoryLevel2 != null) 'productBiddingCategoryLevel2': productBiddingCategoryLevel2,
+      if (productBiddingCategoryLevel3 != null) 'productBiddingCategoryLevel3': productBiddingCategoryLevel3,
+      if (productBiddingCategoryLevel4 != null) 'productBiddingCategoryLevel4': productBiddingCategoryLevel4,
+      if (productBiddingCategoryLevel5 != null) 'productBiddingCategoryLevel5': productBiddingCategoryLevel5,
+      if (productBrand != null) 'productBrand': productBrand,
+      if (productChannel != null) 'productChannel': productChannel,
+      if (productChannelExclusivity != null) 'productChannelExclusivity': productChannelExclusivity,
+      if (productCondition != null) 'productCondition': productCondition,
+      if (productCountry != null) 'productCountry': productCountry,
+      if (productCustomAttribute0 != null) 'productCustomAttribute0': productCustomAttribute0,
+      if (productCustomAttribute1 != null) 'productCustomAttribute1': productCustomAttribute1,
+      if (productCustomAttribute2 != null) 'productCustomAttribute2': productCustomAttribute2,
+      if (productCustomAttribute3 != null) 'productCustomAttribute3': productCustomAttribute3,
+      if (productCustomAttribute4 != null) 'productCustomAttribute4': productCustomAttribute4,
+      if (productItemId != null) 'productItemId': productItemId,
+      if (productLanguage != null) 'productLanguage': productLanguage,
+      if (productSoldBiddingCategoryLevel1 != null) 'productSoldBiddingCategoryLevel1': productSoldBiddingCategoryLevel1,
+      if (productSoldBiddingCategoryLevel2 != null) 'productSoldBiddingCategoryLevel2': productSoldBiddingCategoryLevel2,
+      if (productSoldBiddingCategoryLevel3 != null) 'productSoldBiddingCategoryLevel3': productSoldBiddingCategoryLevel3,
+      if (productSoldBiddingCategoryLevel4 != null) 'productSoldBiddingCategoryLevel4': productSoldBiddingCategoryLevel4,
+      if (productSoldBiddingCategoryLevel5 != null) 'productSoldBiddingCategoryLevel5': productSoldBiddingCategoryLevel5,
+      if (productSoldBrand != null) 'productSoldBrand': productSoldBrand,
+      if (productSoldCondition != null) 'productSoldCondition': productSoldCondition,
+      if (productSoldCustomAttribute0 != null) 'productSoldCustomAttribute0': productSoldCustomAttribute0,
+      if (productSoldCustomAttribute1 != null) 'productSoldCustomAttribute1': productSoldCustomAttribute1,
+      if (productSoldCustomAttribute2 != null) 'productSoldCustomAttribute2': productSoldCustomAttribute2,
+      if (productSoldCustomAttribute3 != null) 'productSoldCustomAttribute3': productSoldCustomAttribute3,
+      if (productSoldCustomAttribute4 != null) 'productSoldCustomAttribute4': productSoldCustomAttribute4,
+      if (productSoldItemId != null) 'productSoldItemId': productSoldItemId,
+      if (productSoldTitle != null) 'productSoldTitle': productSoldTitle,
+      if (productSoldTypeL1 != null) 'productSoldTypeL1': productSoldTypeL1,
+      if (productSoldTypeL2 != null) 'productSoldTypeL2': productSoldTypeL2,
+      if (productSoldTypeL3 != null) 'productSoldTypeL3': productSoldTypeL3,
+      if (productSoldTypeL4 != null) 'productSoldTypeL4': productSoldTypeL4,
+      if (productSoldTypeL5 != null) 'productSoldTypeL5': productSoldTypeL5,
+      if (productStoreId != null) 'productStoreId': productStoreId,
+      if (productTitle != null) 'productTitle': productTitle,
+      if (productTypeL1 != null) 'productTypeL1': productTypeL1,
+      if (productTypeL2 != null) 'productTypeL2': productTypeL2,
+      if (productTypeL3 != null) 'productTypeL3': productTypeL3,
+      if (productTypeL4 != null) 'productTypeL4': productTypeL4,
+      if (productTypeL5 != null) 'productTypeL5': productTypeL5,
+      if (quarter != null) 'quarter': quarter,
+      if (rawEventConversionDimensions != null) 'rawEventConversionDimensions': rawEventConversionDimensions,
+      if (verticalAdsEventParticipantDisplayNames != null) 'verticalAdsEventParticipantDisplayNames': verticalAdsEventParticipantDisplayNames,
+      if (verticalAdsHotelClass != null) 'verticalAdsHotelClass': verticalAdsHotelClass,
+      if (verticalAdsListing != null) 'verticalAdsListing': verticalAdsListing,
+      if (verticalAdsListingBrand != null) 'verticalAdsListingBrand': verticalAdsListingBrand,
+      if (verticalAdsListingCity != null) 'verticalAdsListingCity': verticalAdsListingCity,
+      if (verticalAdsListingCountry != null) 'verticalAdsListingCountry': verticalAdsListingCountry,
+      if (verticalAdsListingRegion != null) 'verticalAdsListingRegion': verticalAdsListingRegion,
+      if (verticalAdsPartnerAccount != null) 'verticalAdsPartnerAccount': verticalAdsPartnerAccount,
+      if (verticalAdsVertical != null) 'verticalAdsVertical': verticalAdsVertical,
+      if (week != null) 'week': week,
+      if (year != null) 'year': year,
     };
   }
 }
@@ -24924,7 +24898,7 @@ class GoogleAdsSearchads360V23CommonShoppingComparisonListingAdInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final headline = this.headline;
-    return {'headline': ?headline};
+    return {if (headline != null) 'headline': headline};
   }
 }
 
@@ -24947,7 +24921,7 @@ class GoogleAdsSearchads360V23CommonShoppingLoyalty {
 
   core.Map<core.String, core.dynamic> toJson() {
     final loyaltyTier = this.loyaltyTier;
-    return {'loyaltyTier': ?loyaltyTier};
+    return {if (loyaltyTier != null) 'loyaltyTier': loyaltyTier};
   }
 }
 
@@ -24972,7 +24946,7 @@ class GoogleAdsSearchads360V23CommonSimilarUserListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final seedUserList = this.seedUserList;
-    return {'seedUserList': ?seedUserList};
+    return {if (seedUserList != null) 'seedUserList': seedUserList};
   }
 }
 
@@ -25044,12 +25018,12 @@ class GoogleAdsSearchads360V23CommonSitelinkAsset {
     final linkText = this.linkText;
     final startDate = this.startDate;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'description1': ?description1,
-      'description2': ?description2,
-      'endDate': ?endDate,
-      'linkText': ?linkText,
-      'startDate': ?startDate,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
+      if (endDate != null) 'endDate': endDate,
+      if (linkText != null) 'linkText': linkText,
+      if (startDate != null) 'startDate': startDate,
     };
   }
 }
@@ -25133,14 +25107,14 @@ class GoogleAdsSearchads360V23CommonSitelinkFeedItem {
     final trackingUrlTemplate = this.trackingUrlTemplate;
     final urlCustomParameters = this.urlCustomParameters;
     return {
-      'finalMobileUrls': ?finalMobileUrls,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'finalUrls': ?finalUrls,
-      'line1': ?line1,
-      'line2': ?line2,
-      'linkText': ?linkText,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'urlCustomParameters': ?urlCustomParameters,
+      if (finalMobileUrls != null) 'finalMobileUrls': finalMobileUrls,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (finalUrls != null) 'finalUrls': finalUrls,
+      if (line1 != null) 'line1': line1,
+      if (line2 != null) 'line2': line2,
+      if (linkText != null) 'linkText': linkText,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (urlCustomParameters != null) 'urlCustomParameters': urlCustomParameters,
     };
   }
 }
@@ -25185,7 +25159,7 @@ class GoogleAdsSearchads360V23CommonSmartCampaignAdInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final descriptions = this.descriptions;
     final headlines = this.headlines;
-    return {'descriptions': ?descriptions, 'headlines': ?headlines};
+    return {if (descriptions != null) 'descriptions': descriptions, if (headlines != null) 'headlines': headlines};
   }
 }
 
@@ -25202,7 +25176,7 @@ class GoogleAdsSearchads360V23CommonStoreAttribute {
 
   core.Map<core.String, core.dynamic> toJson() {
     final storeCode = this.storeCode;
-    return {'storeCode': ?storeCode};
+    return {if (storeCode != null) 'storeCode': storeCode};
   }
 }
 
@@ -25260,10 +25234,10 @@ class GoogleAdsSearchads360V23CommonStoreSalesMetadata {
     final thirdPartyMetadata = this.thirdPartyMetadata;
     final transactionUploadFraction = this.transactionUploadFraction;
     return {
-      'customKey': ?customKey,
-      'loyaltyFraction': ?loyaltyFraction,
-      'thirdPartyMetadata': ?thirdPartyMetadata,
-      'transactionUploadFraction': ?transactionUploadFraction,
+      if (customKey != null) 'customKey': customKey,
+      if (loyaltyFraction != null) 'loyaltyFraction': loyaltyFraction,
+      if (thirdPartyMetadata != null) 'thirdPartyMetadata': thirdPartyMetadata,
+      if (transactionUploadFraction != null) 'transactionUploadFraction': transactionUploadFraction,
     };
   }
 }
@@ -25337,12 +25311,12 @@ class GoogleAdsSearchads360V23CommonStoreSalesThirdPartyMetadata {
     final partnerUploadFraction = this.partnerUploadFraction;
     final validTransactionFraction = this.validTransactionFraction;
     return {
-      'advertiserUploadDateTime': ?advertiserUploadDateTime,
-      'bridgeMapVersionId': ?bridgeMapVersionId,
-      'partnerId': ?partnerId,
-      'partnerMatchFraction': ?partnerMatchFraction,
-      'partnerUploadFraction': ?partnerUploadFraction,
-      'validTransactionFraction': ?validTransactionFraction,
+      if (advertiserUploadDateTime != null) 'advertiserUploadDateTime': advertiserUploadDateTime,
+      if (bridgeMapVersionId != null) 'bridgeMapVersionId': bridgeMapVersionId,
+      if (partnerId != null) 'partnerId': partnerId,
+      if (partnerMatchFraction != null) 'partnerMatchFraction': partnerMatchFraction,
+      if (partnerUploadFraction != null) 'partnerUploadFraction': partnerUploadFraction,
+      if (validTransactionFraction != null) 'validTransactionFraction': validTransactionFraction,
     };
   }
 }
@@ -25381,7 +25355,7 @@ class GoogleAdsSearchads360V23CommonStructuredSnippetAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final header = this.header;
     final values = this.values;
-    return {'header': ?header, 'values': ?values};
+    return {if (header != null) 'header': header, if (values != null) 'values': values};
   }
 }
 
@@ -25423,7 +25397,7 @@ class GoogleAdsSearchads360V23CommonSyntheticContentAttestation {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final status = this.status;
-    return {'source': ?source, 'status': ?status};
+    return {if (source != null) 'source': source, if (status != null) 'status': status};
   }
 }
 
@@ -25464,8 +25438,8 @@ class GoogleAdsSearchads360V23CommonSyntheticContentInfo {
     final advertiserAttestation = this.advertiserAttestation;
     final systemAttestation = this.systemAttestation;
     return {
-      'advertiserAttestation': ?advertiserAttestation,
-      'systemAttestation': ?systemAttestation,
+      if (advertiserAttestation != null) 'advertiserAttestation': advertiserAttestation,
+      if (systemAttestation != null) 'systemAttestation': systemAttestation,
     };
   }
 }
@@ -25527,10 +25501,10 @@ class GoogleAdsSearchads360V23CommonTagSnippet {
     final pageFormat = this.pageFormat;
     final type = this.type;
     return {
-      'eventSnippet': ?eventSnippet,
-      'globalSiteTag': ?globalSiteTag,
-      'pageFormat': ?pageFormat,
-      'type': ?type,
+      if (eventSnippet != null) 'eventSnippet': eventSnippet,
+      if (globalSiteTag != null) 'globalSiteTag': globalSiteTag,
+      if (pageFormat != null) 'pageFormat': pageFormat,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -25574,9 +25548,9 @@ class GoogleAdsSearchads360V23CommonTargetCpa {
     final cpcBidFloorMicros = this.cpcBidFloorMicros;
     final targetCpaMicros = this.targetCpaMicros;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'cpcBidFloorMicros': ?cpcBidFloorMicros,
-      'targetCpaMicros': ?targetCpaMicros,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (cpcBidFloorMicros != null) 'cpcBidFloorMicros': cpcBidFloorMicros,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
     };
   }
 }
@@ -25677,18 +25651,18 @@ class GoogleAdsSearchads360V23CommonTargetCpaSimulationPoint {
     final targetCpaScalingModifier = this.targetCpaScalingModifier;
     final topSlotImpressions = this.topSlotImpressions;
     return {
-      'appInstalls': ?appInstalls,
-      'biddableConversions': ?biddableConversions,
-      'biddableConversionsValue': ?biddableConversionsValue,
-      'clicks': ?clicks,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
-      'inAppActions': ?inAppActions,
-      'interactions': ?interactions,
-      'requiredBudgetAmountMicros': ?requiredBudgetAmountMicros,
-      'targetCpaMicros': ?targetCpaMicros,
-      'targetCpaScalingModifier': ?targetCpaScalingModifier,
-      'topSlotImpressions': ?topSlotImpressions,
+      if (appInstalls != null) 'appInstalls': appInstalls,
+      if (biddableConversions != null) 'biddableConversions': biddableConversions,
+      if (biddableConversionsValue != null) 'biddableConversionsValue': biddableConversionsValue,
+      if (clicks != null) 'clicks': clicks,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (inAppActions != null) 'inAppActions': inAppActions,
+      if (interactions != null) 'interactions': interactions,
+      if (requiredBudgetAmountMicros != null) 'requiredBudgetAmountMicros': requiredBudgetAmountMicros,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
+      if (targetCpaScalingModifier != null) 'targetCpaScalingModifier': targetCpaScalingModifier,
+      if (topSlotImpressions != null) 'topSlotImpressions': topSlotImpressions,
     };
   }
 }
@@ -25715,7 +25689,7 @@ class GoogleAdsSearchads360V23CommonTargetCpaSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -25735,7 +25709,7 @@ class GoogleAdsSearchads360V23CommonTargetCpc {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetCpcMicros = this.targetCpcMicros;
-    return {'targetCpcMicros': ?targetCpcMicros};
+    return {if (targetCpcMicros != null) 'targetCpcMicros': targetCpcMicros};
   }
 }
 
@@ -25786,9 +25760,9 @@ class GoogleAdsSearchads360V23CommonTargetImpressionShare {
     final location = this.location;
     final locationFractionMicros = this.locationFractionMicros;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'location': ?location,
-      'locationFractionMicros': ?locationFractionMicros,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (location != null) 'location': location,
+      if (locationFractionMicros != null) 'locationFractionMicros': locationFractionMicros,
     };
   }
 }
@@ -25880,16 +25854,16 @@ class GoogleAdsSearchads360V23CommonTargetImpressionShareSimulationPoint {
     final targetImpressionShareMicros = this.targetImpressionShareMicros;
     final topSlotImpressions = this.topSlotImpressions;
     return {
-      'absoluteTopImpressions': ?absoluteTopImpressions,
-      'biddableConversions': ?biddableConversions,
-      'biddableConversionsValue': ?biddableConversionsValue,
-      'clicks': ?clicks,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
-      'requiredBudgetAmountMicros': ?requiredBudgetAmountMicros,
-      'requiredCpcBidCeilingMicros': ?requiredCpcBidCeilingMicros,
-      'targetImpressionShareMicros': ?targetImpressionShareMicros,
-      'topSlotImpressions': ?topSlotImpressions,
+      if (absoluteTopImpressions != null) 'absoluteTopImpressions': absoluteTopImpressions,
+      if (biddableConversions != null) 'biddableConversions': biddableConversions,
+      if (biddableConversionsValue != null) 'biddableConversionsValue': biddableConversionsValue,
+      if (clicks != null) 'clicks': clicks,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (requiredBudgetAmountMicros != null) 'requiredBudgetAmountMicros': requiredBudgetAmountMicros,
+      if (requiredCpcBidCeilingMicros != null) 'requiredCpcBidCeilingMicros': requiredCpcBidCeilingMicros,
+      if (targetImpressionShareMicros != null) 'targetImpressionShareMicros': targetImpressionShareMicros,
+      if (topSlotImpressions != null) 'topSlotImpressions': topSlotImpressions,
     };
   }
 }
@@ -25920,7 +25894,7 @@ class GoogleAdsSearchads360V23CommonTargetImpressionShareSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -25971,7 +25945,7 @@ class GoogleAdsSearchads360V23CommonTargetRestriction {
   core.Map<core.String, core.dynamic> toJson() {
     final bidOnly = this.bidOnly;
     final targetingDimension = this.targetingDimension;
-    return {'bidOnly': ?bidOnly, 'targetingDimension': ?targetingDimension};
+    return {if (bidOnly != null) 'bidOnly': bidOnly, if (targetingDimension != null) 'targetingDimension': targetingDimension};
   }
 }
 
@@ -26008,7 +25982,7 @@ class GoogleAdsSearchads360V23CommonTargetRestrictionOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final operator = this.operator;
     final value = this.value;
-    return {'operator': ?operator, 'value': ?value};
+    return {if (operator != null) 'operator': operator, if (value != null) 'value': value};
   }
 }
 
@@ -26066,10 +26040,10 @@ class GoogleAdsSearchads360V23CommonTargetRoas {
     final targetRoasTolerancePercentMillis =
         this.targetRoasTolerancePercentMillis;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'cpcBidFloorMicros': ?cpcBidFloorMicros,
-      'targetRoas': ?targetRoas,
-      'targetRoasTolerancePercentMillis': ?targetRoasTolerancePercentMillis,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (cpcBidFloorMicros != null) 'cpcBidFloorMicros': cpcBidFloorMicros,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (targetRoasTolerancePercentMillis != null) 'targetRoasTolerancePercentMillis': targetRoasTolerancePercentMillis,
     };
   }
 }
@@ -26140,14 +26114,14 @@ class GoogleAdsSearchads360V23CommonTargetRoasSimulationPoint {
     final targetRoas = this.targetRoas;
     final topSlotImpressions = this.topSlotImpressions;
     return {
-      'biddableConversions': ?biddableConversions,
-      'biddableConversionsValue': ?biddableConversionsValue,
-      'clicks': ?clicks,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
-      'requiredBudgetAmountMicros': ?requiredBudgetAmountMicros,
-      'targetRoas': ?targetRoas,
-      'topSlotImpressions': ?topSlotImpressions,
+      if (biddableConversions != null) 'biddableConversions': biddableConversions,
+      if (biddableConversionsValue != null) 'biddableConversionsValue': biddableConversionsValue,
+      if (clicks != null) 'clicks': clicks,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (requiredBudgetAmountMicros != null) 'requiredBudgetAmountMicros': requiredBudgetAmountMicros,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (topSlotImpressions != null) 'topSlotImpressions': topSlotImpressions,
     };
   }
 }
@@ -26174,7 +26148,7 @@ class GoogleAdsSearchads360V23CommonTargetRoasSimulationPointList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final points = this.points;
-    return {'points': ?points};
+    return {if (points != null) 'points': points};
   }
 }
 
@@ -26214,8 +26188,8 @@ class GoogleAdsSearchads360V23CommonTargetSpend {
     final cpcBidCeilingMicros = this.cpcBidCeilingMicros;
     final targetSpendMicros = this.targetSpendMicros;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'targetSpendMicros': ?targetSpendMicros,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (targetSpendMicros != null) 'targetSpendMicros': targetSpendMicros,
     };
   }
 }
@@ -26268,8 +26242,8 @@ class GoogleAdsSearchads360V23CommonTargetingSetting {
     final targetRestrictionOperations = this.targetRestrictionOperations;
     final targetRestrictions = this.targetRestrictions;
     return {
-      'targetRestrictionOperations': ?targetRestrictionOperations,
-      'targetRestrictions': ?targetRestrictions,
+      if (targetRestrictionOperations != null) 'targetRestrictionOperations': targetRestrictionOperations,
+      if (targetRestrictions != null) 'targetRestrictions': targetRestrictions,
     };
   }
 }
@@ -26303,9 +26277,9 @@ class GoogleAdsSearchads360V23CommonTextAdInfo {
     final description2 = this.description2;
     final headline = this.headline;
     return {
-      'description1': ?description1,
-      'description2': ?description2,
-      'headline': ?headline,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
+      if (headline != null) 'headline': headline,
     };
   }
 }
@@ -26322,7 +26296,7 @@ class GoogleAdsSearchads360V23CommonTextAsset {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -26354,7 +26328,7 @@ class GoogleAdsSearchads360V23CommonTextLabel {
   core.Map<core.String, core.dynamic> toJson() {
     final backgroundColor = this.backgroundColor;
     final description = this.description;
-    return {'backgroundColor': ?backgroundColor, 'description': ?description};
+    return {if (backgroundColor != null) 'backgroundColor': backgroundColor, if (description != null) 'description': description};
   }
 }
 
@@ -26384,8 +26358,8 @@ class GoogleAdsSearchads360V23CommonThirdPartyIntegrationPartnerData {
     final clientId = this.clientId;
     final thirdPartyPlacementId = this.thirdPartyPlacementId;
     return {
-      'clientId': ?clientId,
-      'thirdPartyPlacementId': ?thirdPartyPlacementId,
+      if (clientId != null) 'clientId': clientId,
+      if (thirdPartyPlacementId != null) 'thirdPartyPlacementId': thirdPartyPlacementId,
     };
   }
 }
@@ -26419,7 +26393,7 @@ class GoogleAdsSearchads360V23CommonTopicInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
     final topicConstant = this.topicConstant;
-    return {'path': ?path, 'topicConstant': ?topicConstant};
+    return {if (path != null) 'path': path, if (topicConstant != null) 'topicConstant': topicConstant};
   }
 }
 
@@ -26511,14 +26485,14 @@ class GoogleAdsSearchads360V23CommonTransactionAttribute {
     final transactionAmountMicros = this.transactionAmountMicros;
     final transactionDateTime = this.transactionDateTime;
     return {
-      'conversionAction': ?conversionAction,
-      'currencyCode': ?currencyCode,
-      'customValue': ?customValue,
-      'itemAttribute': ?itemAttribute,
-      'orderId': ?orderId,
-      'storeAttribute': ?storeAttribute,
-      'transactionAmountMicros': ?transactionAmountMicros,
-      'transactionDateTime': ?transactionDateTime,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customValue != null) 'customValue': customValue,
+      if (itemAttribute != null) 'itemAttribute': itemAttribute,
+      if (orderId != null) 'orderId': orderId,
+      if (storeAttribute != null) 'storeAttribute': storeAttribute,
+      if (transactionAmountMicros != null) 'transactionAmountMicros': transactionAmountMicros,
+      if (transactionDateTime != null) 'transactionDateTime': transactionDateTime,
     };
   }
 }
@@ -26637,16 +26611,16 @@ class GoogleAdsSearchads360V23CommonUnifiedCallAsset {
     final startDate = this.startDate;
     final useSearcherTimeZone = this.useSearcherTimeZone;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'callConversionAction': ?callConversionAction,
-      'callConversionReportingState': ?callConversionReportingState,
-      'callOnly': ?callOnly,
-      'callTrackingEnabled': ?callTrackingEnabled,
-      'countryCode': ?countryCode,
-      'endDate': ?endDate,
-      'phoneNumber': ?phoneNumber,
-      'startDate': ?startDate,
-      'useSearcherTimeZone': ?useSearcherTimeZone,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (callConversionAction != null) 'callConversionAction': callConversionAction,
+      if (callConversionReportingState != null) 'callConversionReportingState': callConversionReportingState,
+      if (callOnly != null) 'callOnly': callOnly,
+      if (callTrackingEnabled != null) 'callTrackingEnabled': callTrackingEnabled,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (endDate != null) 'endDate': endDate,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (startDate != null) 'startDate': startDate,
+      if (useSearcherTimeZone != null) 'useSearcherTimeZone': useSearcherTimeZone,
     };
   }
 }
@@ -26707,11 +26681,11 @@ class GoogleAdsSearchads360V23CommonUnifiedCalloutAsset {
     final startDate = this.startDate;
     final useSearcherTimeZone = this.useSearcherTimeZone;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'calloutText': ?calloutText,
-      'endDate': ?endDate,
-      'startDate': ?startDate,
-      'useSearcherTimeZone': ?useSearcherTimeZone,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (calloutText != null) 'calloutText': calloutText,
+      if (endDate != null) 'endDate': endDate,
+      if (startDate != null) 'startDate': startDate,
+      if (useSearcherTimeZone != null) 'useSearcherTimeZone': useSearcherTimeZone,
     };
   }
 }
@@ -26772,9 +26746,9 @@ class GoogleAdsSearchads360V23CommonUnifiedLocationAsset {
     final locationOwnershipType = this.locationOwnershipType;
     final placeId = this.placeId;
     return {
-      'businessProfileLocations': ?businessProfileLocations,
-      'locationOwnershipType': ?locationOwnershipType,
-      'placeId': ?placeId,
+      if (businessProfileLocations != null) 'businessProfileLocations': businessProfileLocations,
+      if (locationOwnershipType != null) 'locationOwnershipType': locationOwnershipType,
+      if (placeId != null) 'placeId': placeId,
     };
   }
 }
@@ -26803,7 +26777,7 @@ class GoogleAdsSearchads360V23CommonUnifiedPageFeedAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
     final pageUrl = this.pageUrl;
-    return {'labels': ?labels, 'pageUrl': ?pageUrl};
+    return {if (labels != null) 'labels': labels, if (pageUrl != null) 'pageUrl': pageUrl};
   }
 }
 
@@ -26898,15 +26872,15 @@ class GoogleAdsSearchads360V23CommonUnifiedSitelinkAsset {
     final trackingId = this.trackingId;
     final useSearcherTimeZone = this.useSearcherTimeZone;
     return {
-      'adScheduleTargets': ?adScheduleTargets,
-      'description1': ?description1,
-      'description2': ?description2,
-      'endDate': ?endDate,
-      'linkText': ?linkText,
-      'mobilePreferred': ?mobilePreferred,
-      'startDate': ?startDate,
-      'trackingId': ?trackingId,
-      'useSearcherTimeZone': ?useSearcherTimeZone,
+      if (adScheduleTargets != null) 'adScheduleTargets': adScheduleTargets,
+      if (description1 != null) 'description1': description1,
+      if (description2 != null) 'description2': description2,
+      if (endDate != null) 'endDate': endDate,
+      if (linkText != null) 'linkText': linkText,
+      if (mobilePreferred != null) 'mobilePreferred': mobilePreferred,
+      if (startDate != null) 'startDate': startDate,
+      if (trackingId != null) 'trackingId': trackingId,
+      if (useSearcherTimeZone != null) 'useSearcherTimeZone': useSearcherTimeZone,
     };
   }
 }
@@ -26953,10 +26927,10 @@ class GoogleAdsSearchads360V23CommonUrlCollection {
     final trackingUrlTemplate = this.trackingUrlTemplate;
     final urlCollectionId = this.urlCollectionId;
     return {
-      'finalMobileUrls': ?finalMobileUrls,
-      'finalUrls': ?finalUrls,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'urlCollectionId': ?urlCollectionId,
+      if (finalMobileUrls != null) 'finalMobileUrls': finalMobileUrls,
+      if (finalUrls != null) 'finalUrls': finalUrls,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (urlCollectionId != null) 'urlCollectionId': urlCollectionId,
     };
   }
 }
@@ -27074,16 +27048,16 @@ class GoogleAdsSearchads360V23CommonUserAttribute {
     final lifetimeValueMicros = this.lifetimeValueMicros;
     final shoppingLoyalty = this.shoppingLoyalty;
     return {
-      'acquisitionDateTime': ?acquisitionDateTime,
-      'averagePurchaseCount': ?averagePurchaseCount,
-      'averagePurchaseValueMicros': ?averagePurchaseValueMicros,
-      'eventAttribute': ?eventAttribute,
-      'firstPurchaseDateTime': ?firstPurchaseDateTime,
-      'lastPurchaseDateTime': ?lastPurchaseDateTime,
-      'lifecycleStage': ?lifecycleStage,
-      'lifetimeValueBucket': ?lifetimeValueBucket,
-      'lifetimeValueMicros': ?lifetimeValueMicros,
-      'shoppingLoyalty': ?shoppingLoyalty,
+      if (acquisitionDateTime != null) 'acquisitionDateTime': acquisitionDateTime,
+      if (averagePurchaseCount != null) 'averagePurchaseCount': averagePurchaseCount,
+      if (averagePurchaseValueMicros != null) 'averagePurchaseValueMicros': averagePurchaseValueMicros,
+      if (eventAttribute != null) 'eventAttribute': eventAttribute,
+      if (firstPurchaseDateTime != null) 'firstPurchaseDateTime': firstPurchaseDateTime,
+      if (lastPurchaseDateTime != null) 'lastPurchaseDateTime': lastPurchaseDateTime,
+      if (lifecycleStage != null) 'lifecycleStage': lifecycleStage,
+      if (lifetimeValueBucket != null) 'lifetimeValueBucket': lifetimeValueBucket,
+      if (lifetimeValueMicros != null) 'lifetimeValueMicros': lifetimeValueMicros,
+      if (shoppingLoyalty != null) 'shoppingLoyalty': shoppingLoyalty,
     };
   }
 }
@@ -27149,10 +27123,10 @@ class GoogleAdsSearchads360V23CommonUserData {
     final userAttribute = this.userAttribute;
     final userIdentifiers = this.userIdentifiers;
     return {
-      'consent': ?consent,
-      'transactionAttribute': ?transactionAttribute,
-      'userAttribute': ?userAttribute,
-      'userIdentifiers': ?userIdentifiers,
+      if (consent != null) 'consent': consent,
+      if (transactionAttribute != null) 'transactionAttribute': transactionAttribute,
+      if (userAttribute != null) 'userAttribute': userAttribute,
+      if (userIdentifiers != null) 'userIdentifiers': userIdentifiers,
     };
   }
 }
@@ -27218,12 +27192,12 @@ class GoogleAdsSearchads360V23CommonUserIdentifier {
     final thirdPartyUserId = this.thirdPartyUserId;
     final userIdentifierSource = this.userIdentifierSource;
     return {
-      'addressInfo': ?addressInfo,
-      'hashedEmail': ?hashedEmail,
-      'hashedPhoneNumber': ?hashedPhoneNumber,
-      'mobileId': ?mobileId,
-      'thirdPartyUserId': ?thirdPartyUserId,
-      'userIdentifierSource': ?userIdentifierSource,
+      if (addressInfo != null) 'addressInfo': addressInfo,
+      if (hashedEmail != null) 'hashedEmail': hashedEmail,
+      if (hashedPhoneNumber != null) 'hashedPhoneNumber': hashedPhoneNumber,
+      if (mobileId != null) 'mobileId': mobileId,
+      if (thirdPartyUserId != null) 'thirdPartyUserId': thirdPartyUserId,
+      if (userIdentifierSource != null) 'userIdentifierSource': userIdentifierSource,
     };
   }
 }
@@ -27247,7 +27221,7 @@ class GoogleAdsSearchads360V23CommonUserInterestAttributeMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userInterestDescription = this.userInterestDescription;
-    return {'userInterestDescription': ?userInterestDescription};
+    return {if (userInterestDescription != null) 'userInterestDescription': userInterestDescription};
   }
 }
 
@@ -27263,7 +27237,7 @@ class GoogleAdsSearchads360V23CommonUserInterestInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userInterestCategory = this.userInterestCategory;
-    return {'userInterestCategory': ?userInterestCategory};
+    return {if (userInterestCategory != null) 'userInterestCategory': userInterestCategory};
   }
 }
 
@@ -27281,7 +27255,7 @@ class GoogleAdsSearchads360V23CommonUserInterestSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userInterestCategory = this.userInterestCategory;
-    return {'userInterestCategory': ?userInterestCategory};
+    return {if (userInterestCategory != null) 'userInterestCategory': userInterestCategory};
   }
 }
 
@@ -27308,8 +27282,8 @@ class GoogleAdsSearchads360V23CommonUserListActionInfo {
     final conversionAction = this.conversionAction;
     final remarketingAction = this.remarketingAction;
     return {
-      'conversionAction': ?conversionAction,
-      'remarketingAction': ?remarketingAction,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (remarketingAction != null) 'remarketingAction': remarketingAction,
     };
   }
 }
@@ -27343,7 +27317,7 @@ class GoogleAdsSearchads360V23CommonUserListAttributeMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userListType = this.userListType;
-    return {'userListType': ?userListType};
+    return {if (userListType != null) 'userListType': userListType};
   }
 }
 
@@ -27394,9 +27368,9 @@ class GoogleAdsSearchads360V23CommonUserListDateRuleItemInfo {
     final operator = this.operator;
     final value = this.value;
     return {
-      'offsetInDays': ?offsetInDays,
-      'operator': ?operator,
-      'value': ?value,
+      if (offsetInDays != null) 'offsetInDays': offsetInDays,
+      if (operator != null) 'operator': operator,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -27415,7 +27389,7 @@ class GoogleAdsSearchads360V23CommonUserListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userList = this.userList;
-    return {'userList': ?userList};
+    return {if (userList != null) 'userList': userList};
   }
 }
 
@@ -27459,7 +27433,7 @@ class GoogleAdsSearchads360V23CommonUserListLogicalRuleInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final operator = this.operator;
     final ruleOperands = this.ruleOperands;
-    return {'operator': ?operator, 'ruleOperands': ?ruleOperands};
+    return {if (operator != null) 'operator': operator, if (ruleOperands != null) 'ruleOperands': ruleOperands};
   }
 }
 
@@ -27502,7 +27476,7 @@ class GoogleAdsSearchads360V23CommonUserListNumberRuleItemInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final operator = this.operator;
     final value = this.value;
-    return {'operator': ?operator, 'value': ?value};
+    return {if (operator != null) 'operator': operator, if (value != null) 'value': value};
   }
 }
 
@@ -27550,7 +27524,7 @@ class GoogleAdsSearchads360V23CommonUserListRuleInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final ruleItemGroups = this.ruleItemGroups;
     final ruleType = this.ruleType;
-    return {'ruleItemGroups': ?ruleItemGroups, 'ruleType': ?ruleType};
+    return {if (ruleItemGroups != null) 'ruleItemGroups': ruleItemGroups, if (ruleType != null) 'ruleType': ruleType};
   }
 }
 
@@ -27576,7 +27550,7 @@ class GoogleAdsSearchads360V23CommonUserListRuleItemGroupInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ruleItems = this.ruleItems;
-    return {'ruleItems': ?ruleItems};
+    return {if (ruleItems != null) 'ruleItems': ruleItems};
   }
 }
 
@@ -27634,10 +27608,10 @@ class GoogleAdsSearchads360V23CommonUserListRuleItemInfo {
     final numberRuleItem = this.numberRuleItem;
     final stringRuleItem = this.stringRuleItem;
     return {
-      'dateRuleItem': ?dateRuleItem,
-      'name': ?name,
-      'numberRuleItem': ?numberRuleItem,
-      'stringRuleItem': ?stringRuleItem,
+      if (dateRuleItem != null) 'dateRuleItem': dateRuleItem,
+      if (name != null) 'name': name,
+      if (numberRuleItem != null) 'numberRuleItem': numberRuleItem,
+      if (stringRuleItem != null) 'stringRuleItem': stringRuleItem,
     };
   }
 }
@@ -27654,7 +27628,7 @@ class GoogleAdsSearchads360V23CommonUserListSegment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userList = this.userList;
-    return {'userList': ?userList};
+    return {if (userList != null) 'userList': userList};
   }
 }
 
@@ -27700,7 +27674,7 @@ class GoogleAdsSearchads360V23CommonUserListStringRuleItemInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final operator = this.operator;
     final value = this.value;
-    return {'operator': ?operator, 'value': ?value};
+    return {if (operator != null) 'operator': operator, if (value != null) 'value': value};
   }
 }
 
@@ -27745,11 +27719,11 @@ class GoogleAdsSearchads360V23CommonValue {
     final int64Value = this.int64Value;
     final stringValue = this.stringValue;
     return {
-      'booleanValue': ?booleanValue,
-      'doubleValue': ?doubleValue,
-      'floatValue': ?floatValue,
-      'int64Value': ?int64Value,
-      'stringValue': ?stringValue,
+      if (booleanValue != null) 'booleanValue': booleanValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (floatValue != null) 'floatValue': floatValue,
+      if (int64Value != null) 'int64Value': int64Value,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -27798,11 +27772,11 @@ class GoogleAdsSearchads360V23CommonVerticalAdsItemGroupRuleInfo {
     final itemCode = this.itemCode;
     final regionCriterionId = this.regionCriterionId;
     return {
-      'cityCriterionId': ?cityCriterionId,
-      'countryCriterionId': ?countryCriterionId,
-      'hotelClass': ?hotelClass,
-      'itemCode': ?itemCode,
-      'regionCriterionId': ?regionCriterionId,
+      if (cityCriterionId != null) 'cityCriterionId': cityCriterionId,
+      if (countryCriterionId != null) 'countryCriterionId': countryCriterionId,
+      if (hotelClass != null) 'hotelClass': hotelClass,
+      if (itemCode != null) 'itemCode': itemCode,
+      if (regionCriterionId != null) 'regionCriterionId': regionCriterionId,
     };
   }
 }
@@ -27823,7 +27797,7 @@ class GoogleAdsSearchads360V23CommonVerticalAdsItemGroupRuleListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sharedSet = this.sharedSet;
-    return {'sharedSet': ?sharedSet};
+    return {if (sharedSet != null) 'sharedSet': sharedSet};
   }
 }
 
@@ -27841,7 +27815,7 @@ class GoogleAdsSearchads360V23CommonVideoLineupInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final videoLineupId = this.videoLineupId;
-    return {'videoLineupId': ?videoLineupId};
+    return {if (videoLineupId != null) 'videoLineupId': videoLineupId};
   }
 }
 
@@ -27878,9 +27852,9 @@ class GoogleAdsSearchads360V23CommonWebhookDelivery {
     final googleSecret = this.googleSecret;
     final payloadSchemaVersion = this.payloadSchemaVersion;
     return {
-      'advertiserWebhookUrl': ?advertiserWebhookUrl,
-      'googleSecret': ?googleSecret,
-      'payloadSchemaVersion': ?payloadSchemaVersion,
+      if (advertiserWebhookUrl != null) 'advertiserWebhookUrl': advertiserWebhookUrl,
+      if (googleSecret != null) 'googleSecret': googleSecret,
+      if (payloadSchemaVersion != null) 'payloadSchemaVersion': payloadSchemaVersion,
     };
   }
 }
@@ -27931,7 +27905,7 @@ class GoogleAdsSearchads360V23CommonWebpageConditionInfo {
     final argument = this.argument;
     final operand = this.operand;
     final operator = this.operator;
-    return {'argument': ?argument, 'operand': ?operand, 'operator': ?operator};
+    return {if (argument != null) 'argument': argument, if (operand != null) 'operand': operand, if (operator != null) 'operator': operator};
   }
 }
 
@@ -27998,10 +27972,10 @@ class GoogleAdsSearchads360V23CommonWebpageInfo {
     final criterionName = this.criterionName;
     final sample = this.sample;
     return {
-      'conditions': ?conditions,
-      'coveragePercentage': ?coveragePercentage,
-      'criterionName': ?criterionName,
-      'sample': ?sample,
+      if (conditions != null) 'conditions': conditions,
+      if (coveragePercentage != null) 'coveragePercentage': coveragePercentage,
+      if (criterionName != null) 'criterionName': criterionName,
+      if (sample != null) 'sample': sample,
     };
   }
 }
@@ -28018,7 +27992,7 @@ class GoogleAdsSearchads360V23CommonWebpageListInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sharedSet = this.sharedSet;
-    return {'sharedSet': ?sharedSet};
+    return {if (sharedSet != null) 'sharedSet': sharedSet};
   }
 }
 
@@ -28038,7 +28012,7 @@ class GoogleAdsSearchads360V23CommonWebpageSampleInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sampleUrls = this.sampleUrls;
-    return {'sampleUrls': ?sampleUrls};
+    return {if (sampleUrls != null) 'sampleUrls': sampleUrls};
   }
 }
 
@@ -28073,7 +28047,7 @@ class GoogleAdsSearchads360V23CommonWhatsappBusinessMessageInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final countryCode = this.countryCode;
     final phoneNumber = this.phoneNumber;
-    return {'countryCode': ?countryCode, 'phoneNumber': ?phoneNumber};
+    return {if (countryCode != null) 'countryCode': countryCode, if (phoneNumber != null) 'phoneNumber': phoneNumber};
   }
 }
 
@@ -28113,7 +28087,7 @@ class GoogleAdsSearchads360V23CommonYearMonth {
   core.Map<core.String, core.dynamic> toJson() {
     final month = this.month;
     final year = this.year;
-    return {'month': ?month, 'year': ?year};
+    return {if (month != null) 'month': month, if (year != null) 'year': year};
   }
 }
 
@@ -28146,7 +28120,7 @@ class GoogleAdsSearchads360V23CommonYearMonthRange {
   core.Map<core.String, core.dynamic> toJson() {
     final end = this.end;
     final start = this.start;
-    return {'end': ?end, 'start': ?start};
+    return {if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -28165,7 +28139,7 @@ class GoogleAdsSearchads360V23CommonYouTubeChannelAttributeMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subscriberCount = this.subscriberCount;
-    return {'subscriberCount': ?subscriberCount};
+    return {if (subscriberCount != null) 'subscriberCount': subscriberCount};
   }
 }
 
@@ -28181,7 +28155,7 @@ class GoogleAdsSearchads360V23CommonYouTubeChannelInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final channelId = this.channelId;
-    return {'channelId': ?channelId};
+    return {if (channelId != null) 'channelId': channelId};
   }
 }
 
@@ -28243,13 +28217,13 @@ class GoogleAdsSearchads360V23CommonYouTubeVideoAttributeMetadata {
     final videoUrl = this.videoUrl;
     final viewsCount = this.viewsCount;
     return {
-      'commentsCount': ?commentsCount,
-      'likesCount': ?likesCount,
-      'publishDate': ?publishDate,
-      'thumbnailUrl': ?thumbnailUrl,
-      'videoProperties': ?videoProperties,
-      'videoUrl': ?videoUrl,
-      'viewsCount': ?viewsCount,
+      if (commentsCount != null) 'commentsCount': commentsCount,
+      if (likesCount != null) 'likesCount': likesCount,
+      if (publishDate != null) 'publishDate': publishDate,
+      if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
+      if (videoProperties != null) 'videoProperties': videoProperties,
+      if (videoUrl != null) 'videoUrl': videoUrl,
+      if (viewsCount != null) 'viewsCount': viewsCount,
     };
   }
 }
@@ -28266,7 +28240,7 @@ class GoogleAdsSearchads360V23CommonYouTubeVideoInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final videoId = this.videoId;
-    return {'videoId': ?videoId};
+    return {if (videoId != null) 'videoId': videoId};
   }
 }
 
@@ -28295,8 +28269,8 @@ class GoogleAdsSearchads360V23CommonYoutubeVideoAsset {
     final youtubeVideoId = this.youtubeVideoId;
     final youtubeVideoTitle = this.youtubeVideoTitle;
     return {
-      'youtubeVideoId': ?youtubeVideoId,
-      'youtubeVideoTitle': ?youtubeVideoTitle,
+      if (youtubeVideoId != null) 'youtubeVideoId': youtubeVideoId,
+      if (youtubeVideoTitle != null) 'youtubeVideoTitle': youtubeVideoTitle,
     };
   }
 }
@@ -28325,7 +28299,7 @@ class GoogleAdsSearchads360V23CommonZaloBusinessMessageInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final customName = this.customName;
     final oaId = this.oaId;
-    return {'customName': ?customName, 'oaId': ?oaId};
+    return {if (customName != null) 'customName': customName, if (oaId != null) 'oaId': oaId};
   }
 }
 
@@ -28352,7 +28326,7 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategyMaximizeConversi
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetRoas = this.targetRoas;
-    return {'targetRoas': ?targetRoas};
+    return {if (targetRoas != null) 'targetRoas': targetRoas};
   }
 }
 
@@ -28376,7 +28350,7 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategyMaximizeConversi
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetCpaMicros = this.targetCpaMicros;
-    return {'targetCpaMicros': ?targetCpaMicros};
+    return {if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros};
   }
 }
 
@@ -28401,7 +28375,7 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategyTargetCpa {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetCpaMicros = this.targetCpaMicros;
-    return {'targetCpaMicros': ?targetCpaMicros};
+    return {if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros};
   }
 }
 
@@ -28453,9 +28427,9 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategyTargetImpression
     final location = this.location;
     final locationFractionMicros = this.locationFractionMicros;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'location': ?location,
-      'locationFractionMicros': ?locationFractionMicros,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (location != null) 'location': location,
+      if (locationFractionMicros != null) 'locationFractionMicros': locationFractionMicros,
     };
   }
 }
@@ -28478,7 +28452,7 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategyTargetRoas {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetRoas = this.targetRoas;
-    return {'targetRoas': ?targetRoas};
+    return {if (targetRoas != null) 'targetRoas': targetRoas};
   }
 }
 
@@ -28523,8 +28497,8 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategyTargetSpend {
     final cpcBidCeilingMicros = this.cpcBidCeilingMicros;
     final targetSpendMicros = this.targetSpendMicros;
     return {
-      'cpcBidCeilingMicros': ?cpcBidCeilingMicros,
-      'targetSpendMicros': ?targetSpendMicros,
+      if (cpcBidCeilingMicros != null) 'cpcBidCeilingMicros': cpcBidCeilingMicros,
+      if (targetSpendMicros != null) 'targetSpendMicros': targetSpendMicros,
     };
   }
 }
@@ -28659,17 +28633,17 @@ class GoogleAdsSearchads360V23ResourcesAccountBudgetPendingAccountBudgetProposal
     final spendingLimitType = this.spendingLimitType;
     final startDateTime = this.startDateTime;
     return {
-      'accountBudgetProposal': ?accountBudgetProposal,
-      'creationDateTime': ?creationDateTime,
-      'endDateTime': ?endDateTime,
-      'endTimeType': ?endTimeType,
-      'name': ?name,
-      'notes': ?notes,
-      'proposalType': ?proposalType,
-      'purchaseOrderNumber': ?purchaseOrderNumber,
-      'spendingLimitMicros': ?spendingLimitMicros,
-      'spendingLimitType': ?spendingLimitType,
-      'startDateTime': ?startDateTime,
+      if (accountBudgetProposal != null) 'accountBudgetProposal': accountBudgetProposal,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (endDateTime != null) 'endDateTime': endDateTime,
+      if (endTimeType != null) 'endTimeType': endTimeType,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (proposalType != null) 'proposalType': proposalType,
+      if (purchaseOrderNumber != null) 'purchaseOrderNumber': purchaseOrderNumber,
+      if (spendingLimitMicros != null) 'spendingLimitMicros': spendingLimitMicros,
+      if (spendingLimitType != null) 'spendingLimitType': spendingLimitType,
+      if (startDateTime != null) 'startDateTime': startDateTime,
     };
   }
 }
@@ -28735,12 +28709,11 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterionPositionEstimates {
     final firstPositionCpcMicros = this.firstPositionCpcMicros;
     final topOfPageCpcMicros = this.topOfPageCpcMicros;
     return {
-      'estimatedAddClicksAtFirstPositionCpc':
-          ?estimatedAddClicksAtFirstPositionCpc,
-      'estimatedAddCostAtFirstPositionCpc': ?estimatedAddCostAtFirstPositionCpc,
-      'firstPageCpcMicros': ?firstPageCpcMicros,
-      'firstPositionCpcMicros': ?firstPositionCpcMicros,
-      'topOfPageCpcMicros': ?topOfPageCpcMicros,
+      if (estimatedAddClicksAtFirstPositionCpc != null) 'estimatedAddClicksAtFirstPositionCpc': estimatedAddClicksAtFirstPositionCpc,
+      if (estimatedAddCostAtFirstPositionCpc != null) 'estimatedAddCostAtFirstPositionCpc': estimatedAddCostAtFirstPositionCpc,
+      if (firstPageCpcMicros != null) 'firstPageCpcMicros': firstPageCpcMicros,
+      if (firstPositionCpcMicros != null) 'firstPositionCpcMicros': firstPositionCpcMicros,
+      if (topOfPageCpcMicros != null) 'topOfPageCpcMicros': topOfPageCpcMicros,
     };
   }
 }
@@ -28813,10 +28786,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterionQualityInfo {
     final qualityScore = this.qualityScore;
     final searchPredictedCtr = this.searchPredictedCtr;
     return {
-      'creativeQualityScore': ?creativeQualityScore,
-      'postClickQualityScore': ?postClickQualityScore,
-      'qualityScore': ?qualityScore,
-      'searchPredictedCtr': ?searchPredictedCtr,
+      if (creativeQualityScore != null) 'creativeQualityScore': creativeQualityScore,
+      if (postClickQualityScore != null) 'postClickQualityScore': postClickQualityScore,
+      if (qualityScore != null) 'qualityScore': qualityScore,
+      if (searchPredictedCtr != null) 'searchPredictedCtr': searchPredictedCtr,
     };
   }
 }
@@ -28869,12 +28842,12 @@ class GoogleAdsSearchads360V23ResourcesAdGroupDemandGenAdGroupSettingsDemandGenC
     final youtubeInStream = this.youtubeInStream;
     final youtubeShorts = this.youtubeShorts;
     return {
-      'discover': ?discover,
-      'display': ?display,
-      'gmail': ?gmail,
-      'youtubeInFeed': ?youtubeInFeed,
-      'youtubeInStream': ?youtubeInStream,
-      'youtubeShorts': ?youtubeShorts,
+      if (discover != null) 'discover': discover,
+      if (display != null) 'display': display,
+      if (gmail != null) 'gmail': gmail,
+      if (youtubeInFeed != null) 'youtubeInFeed': youtubeInFeed,
+      if (youtubeInStream != null) 'youtubeInStream': youtubeInStream,
+      if (youtubeShorts != null) 'youtubeShorts': youtubeShorts,
     };
   }
 }
@@ -28932,9 +28905,9 @@ class GoogleAdsSearchads360V23ResourcesAdGroupDemandGenAdGroupSettingsDemandGenC
     final channelStrategy = this.channelStrategy;
     final selectedChannels = this.selectedChannels;
     return {
-      'channelConfig': ?channelConfig,
-      'channelStrategy': ?channelStrategy,
-      'selectedChannels': ?selectedChannels,
+      if (channelConfig != null) 'channelConfig': channelConfig,
+      if (channelStrategy != null) 'channelStrategy': channelStrategy,
+      if (selectedChannels != null) 'selectedChannels': selectedChannels,
     };
   }
 }
@@ -28960,7 +28933,7 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAiMaxAdGroupSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disableSearchTermMatching = this.disableSearchTermMatching;
-    return {'disableSearchTermMatching': ?disableSearchTermMatching};
+    return {if (disableSearchTermMatching != null) 'disableSearchTermMatching': disableSearchTermMatching};
   }
 }
 
@@ -28983,7 +28956,7 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAudienceSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final useAudienceGrouped = this.useAudienceGrouped;
-    return {'useAudienceGrouped': ?useAudienceGrouped};
+    return {if (useAudienceGrouped != null) 'useAudienceGrouped': useAudienceGrouped};
   }
 }
 
@@ -29009,7 +28982,7 @@ class GoogleAdsSearchads360V23ResourcesAdGroupDemandGenAdGroupSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final channelControls = this.channelControls;
-    return {'channelControls': ?channelControls};
+    return {if (channelControls != null) 'channelControls': channelControls};
   }
 }
 
@@ -29045,9 +29018,9 @@ class GoogleAdsSearchads360V23ResourcesAdGroupVerticalAdsFormatSetting {
     final enableBookingLinks = this.enableBookingLinks;
     final enableVerticalPromotionAds = this.enableVerticalPromotionAds;
     return {
-      'disableTextAds': ?disableTextAds,
-      'enableBookingLinks': ?enableBookingLinks,
-      'enableVerticalPromotionAds': ?enableVerticalPromotionAds,
+      if (disableTextAds != null) 'disableTextAds': disableTextAds,
+      if (enableBookingLinks != null) 'enableBookingLinks': enableBookingLinks,
+      if (enableVerticalPromotionAds != null) 'enableVerticalPromotionAds': enableVerticalPromotionAds,
     };
   }
 }
@@ -29145,9 +29118,9 @@ class GoogleAdsSearchads360V23ResourcesAdStrengthActionItemAddAssetDetails {
     final assetFieldType = this.assetFieldType;
     final videoAspectRatioRequirement = this.videoAspectRatioRequirement;
     return {
-      'assetCount': ?assetCount,
-      'assetFieldType': ?assetFieldType,
-      'videoAspectRatioRequirement': ?videoAspectRatioRequirement,
+      if (assetCount != null) 'assetCount': assetCount,
+      if (assetFieldType != null) 'assetFieldType': assetFieldType,
+      if (videoAspectRatioRequirement != null) 'videoAspectRatioRequirement': videoAspectRatioRequirement,
     };
   }
 }
@@ -29182,7 +29155,7 @@ class GoogleAdsSearchads360V23ResourcesAssetSetHotelPropertyData {
   core.Map<core.String, core.dynamic> toJson() {
     final hotelCenterId = this.hotelCenterId;
     final partnerName = this.partnerName;
-    return {'hotelCenterId': ?hotelCenterId, 'partnerName': ?partnerName};
+    return {if (hotelCenterId != null) 'hotelCenterId': hotelCenterId, if (partnerName != null) 'partnerName': partnerName};
   }
 }
 
@@ -29213,7 +29186,7 @@ class GoogleAdsSearchads360V23ResourcesAssetSetMerchantCenterFeed {
   core.Map<core.String, core.dynamic> toJson() {
     final feedLabel = this.feedLabel;
     final merchantId = this.merchantId;
-    return {'feedLabel': ?feedLabel, 'merchantId': ?merchantId};
+    return {if (feedLabel != null) 'feedLabel': feedLabel, if (merchantId != null) 'merchantId': merchantId};
   }
 }
 
@@ -29302,13 +29275,13 @@ class GoogleAdsSearchads360V23ResourcesBatchJobBatchJobMetadata {
     final operationCount = this.operationCount;
     final startDateTime = this.startDateTime;
     return {
-      'completionDateTime': ?completionDateTime,
-      'creationDateTime': ?creationDateTime,
-      'estimatedCompletionRatio': ?estimatedCompletionRatio,
-      'executedOperationCount': ?executedOperationCount,
-      'executionLimitSeconds': ?executionLimitSeconds,
-      'operationCount': ?operationCount,
-      'startDateTime': ?startDateTime,
+      if (completionDateTime != null) 'completionDateTime': completionDateTime,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (estimatedCompletionRatio != null) 'estimatedCompletionRatio': estimatedCompletionRatio,
+      if (executedOperationCount != null) 'executedOperationCount': executedOperationCount,
+      if (executionLimitSeconds != null) 'executionLimitSeconds': executionLimitSeconds,
+      if (operationCount != null) 'operationCount': operationCount,
+      if (startDateTime != null) 'startDateTime': startDateTime,
     };
   }
 }
@@ -29379,11 +29352,11 @@ class GoogleAdsSearchads360V23ResourcesBillingSetupPaymentsAccountInfo {
     final paymentsProfileName = this.paymentsProfileName;
     final secondaryPaymentsProfileId = this.secondaryPaymentsProfileId;
     return {
-      'paymentsAccountId': ?paymentsAccountId,
-      'paymentsAccountName': ?paymentsAccountName,
-      'paymentsProfileId': ?paymentsProfileId,
-      'paymentsProfileName': ?paymentsProfileName,
-      'secondaryPaymentsProfileId': ?secondaryPaymentsProfileId,
+      if (paymentsAccountId != null) 'paymentsAccountId': paymentsAccountId,
+      if (paymentsAccountName != null) 'paymentsAccountName': paymentsAccountName,
+      if (paymentsProfileId != null) 'paymentsProfileId': paymentsProfileId,
+      if (paymentsProfileName != null) 'paymentsProfileName': paymentsProfileName,
+      if (secondaryPaymentsProfileId != null) 'secondaryPaymentsProfileId': secondaryPaymentsProfileId,
     };
   }
 }
@@ -29406,7 +29379,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignPmaxCampaignSettingsBrandTargetin
 
   core.Map<core.String, core.dynamic> toJson() {
     final ignoreExclusionsForShoppingAds = this.ignoreExclusionsForShoppingAds;
-    return {'ignoreExclusionsForShoppingAds': ?ignoreExclusionsForShoppingAds};
+    return {if (ignoreExclusionsForShoppingAds != null) 'ignoreExclusionsForShoppingAds': ignoreExclusionsForShoppingAds};
   }
 }
 
@@ -29452,7 +29425,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignAiMaxSetting {
   core.Map<core.String, core.dynamic> toJson() {
     final bundlingRequired = this.bundlingRequired;
     final enableAiMax = this.enableAiMax;
-    return {'bundlingRequired': ?bundlingRequired, 'enableAiMax': ?enableAiMax};
+    return {if (bundlingRequired != null) 'bundlingRequired': bundlingRequired, if (enableAiMax != null) 'enableAiMax': enableAiMax};
   }
 }
 
@@ -29525,9 +29498,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignAppCampaignSetting {
     final appStore = this.appStore;
     final biddingStrategyGoalType = this.biddingStrategyGoalType;
     return {
-      'appId': ?appId,
-      'appStore': ?appStore,
-      'biddingStrategyGoalType': ?biddingStrategyGoalType,
+      if (appId != null) 'appId': appId,
+      if (appStore != null) 'appStore': appStore,
+      if (biddingStrategyGoalType != null) 'biddingStrategyGoalType': biddingStrategyGoalType,
     };
   }
 }
@@ -29613,8 +29586,8 @@ class GoogleAdsSearchads360V23ResourcesCampaignAssetAutomationSetting {
     final assetAutomationStatus = this.assetAutomationStatus;
     final assetAutomationType = this.assetAutomationType;
     return {
-      'assetAutomationStatus': ?assetAutomationStatus,
-      'assetAutomationType': ?assetAutomationType,
+      if (assetAutomationStatus != null) 'assetAutomationStatus': assetAutomationStatus,
+      if (assetAutomationType != null) 'assetAutomationType': assetAutomationType,
     };
   }
 }
@@ -29638,7 +29611,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignAudienceSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final useAudienceGrouped = this.useAudienceGrouped;
-    return {'useAudienceGrouped': ?useAudienceGrouped};
+    return {if (useAudienceGrouped != null) 'useAudienceGrouped': useAudienceGrouped};
   }
 }
 
@@ -29682,9 +29655,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignBrandGuidelines {
     final mainColor = this.mainColor;
     final predefinedFontFamily = this.predefinedFontFamily;
     return {
-      'accentColor': ?accentColor,
-      'mainColor': ?mainColor,
-      'predefinedFontFamily': ?predefinedFontFamily,
+      if (accentColor != null) 'accentColor': accentColor,
+      if (mainColor != null) 'mainColor': mainColor,
+      if (predefinedFontFamily != null) 'predefinedFontFamily': predefinedFontFamily,
     };
   }
 }
@@ -29725,9 +29698,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignCategoryBid {
     final manualCpaBidMicros = this.manualCpaBidMicros;
     final targetCpaBidMicros = this.targetCpaBidMicros;
     return {
-      'categoryId': ?categoryId,
-      'manualCpaBidMicros': ?manualCpaBidMicros,
-      'targetCpaBidMicros': ?targetCpaBidMicros,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (manualCpaBidMicros != null) 'manualCpaBidMicros': manualCpaBidMicros,
+      if (targetCpaBidMicros != null) 'targetCpaBidMicros': targetCpaBidMicros,
     };
   }
 }
@@ -29753,7 +29726,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignDemandGenCampaignSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final upgradedTargeting = this.upgradedTargeting;
-    return {'upgradedTargeting': ?upgradedTargeting};
+    return {if (upgradedTargeting != null) 'upgradedTargeting': upgradedTargeting};
   }
 }
 
@@ -29793,9 +29766,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignDynamicSearchAdsSetting {
     final languageCode = this.languageCode;
     final useSuppliedUrlsOnly = this.useSuppliedUrlsOnly;
     return {
-      'domainName': ?domainName,
-      'languageCode': ?languageCode,
-      'useSuppliedUrlsOnly': ?useSuppliedUrlsOnly,
+      if (domainName != null) 'domainName': domainName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (useSuppliedUrlsOnly != null) 'useSuppliedUrlsOnly': useSuppliedUrlsOnly,
     };
   }
 }
@@ -29842,8 +29815,8 @@ class GoogleAdsSearchads360V23ResourcesCampaignGeoTargetTypeSetting {
     final negativeGeoTargetType = this.negativeGeoTargetType;
     final positiveGeoTargetType = this.positiveGeoTargetType;
     return {
-      'negativeGeoTargetType': ?negativeGeoTargetType,
-      'positiveGeoTargetType': ?positiveGeoTargetType,
+      if (negativeGeoTargetType != null) 'negativeGeoTargetType': negativeGeoTargetType,
+      if (positiveGeoTargetType != null) 'positiveGeoTargetType': positiveGeoTargetType,
     };
   }
 }
@@ -29865,7 +29838,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignHotelSettingInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hotelCenterId = this.hotelCenterId;
-    return {'hotelCenterId': ?hotelCenterId};
+    return {if (hotelCenterId != null) 'hotelCenterId': hotelCenterId};
   }
 }
 
@@ -29892,7 +29865,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignLocalCampaignSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final locationSourceType = this.locationSourceType;
-    return {'locationSourceType': ?locationSourceType};
+    return {if (locationSourceType != null) 'locationSourceType': locationSourceType};
   }
 }
 
@@ -29920,7 +29893,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignLocalServicesCampaignSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final categoryBids = this.categoryBids;
-    return {'categoryBids': ?categoryBids};
+    return {if (categoryBids != null) 'categoryBids': categoryBids};
   }
 }
 
@@ -29982,12 +29955,12 @@ class GoogleAdsSearchads360V23ResourcesCampaignNetworkSettings {
     final targetSearchNetwork = this.targetSearchNetwork;
     final targetYoutube = this.targetYoutube;
     return {
-      'targetContentNetwork': ?targetContentNetwork,
-      'targetGoogleSearch': ?targetGoogleSearch,
-      'targetGoogleTvNetwork': ?targetGoogleTvNetwork,
-      'targetPartnerSearchNetwork': ?targetPartnerSearchNetwork,
-      'targetSearchNetwork': ?targetSearchNetwork,
-      'targetYoutube': ?targetYoutube,
+      if (targetContentNetwork != null) 'targetContentNetwork': targetContentNetwork,
+      if (targetGoogleSearch != null) 'targetGoogleSearch': targetGoogleSearch,
+      if (targetGoogleTvNetwork != null) 'targetGoogleTvNetwork': targetGoogleTvNetwork,
+      if (targetPartnerSearchNetwork != null) 'targetPartnerSearchNetwork': targetPartnerSearchNetwork,
+      if (targetSearchNetwork != null) 'targetSearchNetwork': targetSearchNetwork,
+      if (targetYoutube != null) 'targetYoutube': targetYoutube,
     };
   }
 }
@@ -30012,7 +29985,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignOptimizationGoalSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optimizationGoalTypes = this.optimizationGoalTypes;
-    return {'optimizationGoalTypes': ?optimizationGoalTypes};
+    return {if (optimizationGoalTypes != null) 'optimizationGoalTypes': optimizationGoalTypes};
   }
 }
 
@@ -30066,9 +30039,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignPerformanceMaxUpgrade {
     final preUpgradeCampaign = this.preUpgradeCampaign;
     final status = this.status;
     return {
-      'performanceMaxCampaign': ?performanceMaxCampaign,
-      'preUpgradeCampaign': ?preUpgradeCampaign,
-      'status': ?status,
+      if (performanceMaxCampaign != null) 'performanceMaxCampaign': performanceMaxCampaign,
+      if (preUpgradeCampaign != null) 'preUpgradeCampaign': preUpgradeCampaign,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -30096,7 +30069,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignPmaxCampaignSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final brandTargetingOverrides = this.brandTargetingOverrides;
-    return {'brandTargetingOverrides': ?brandTargetingOverrides};
+    return {if (brandTargetingOverrides != null) 'brandTargetingOverrides': brandTargetingOverrides};
   }
 }
 
@@ -30125,7 +30098,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignSelectiveOptimization {
 
   core.Map<core.String, core.dynamic> toJson() {
     final conversionActions = this.conversionActions;
-    return {'conversionActions': ?conversionActions};
+    return {if (conversionActions != null) 'conversionActions': conversionActions};
   }
 }
 
@@ -30214,13 +30187,13 @@ class GoogleAdsSearchads360V23ResourcesCampaignShoppingSetting {
     final merchantId = this.merchantId;
     final useVehicleInventory = this.useVehicleInventory;
     return {
-      'advertisingPartnerIds': ?advertisingPartnerIds,
-      'campaignPriority': ?campaignPriority,
-      'disableProductFeed': ?disableProductFeed,
-      'enableLocal': ?enableLocal,
-      'feedLabel': ?feedLabel,
-      'merchantId': ?merchantId,
-      'useVehicleInventory': ?useVehicleInventory,
+      if (advertisingPartnerIds != null) 'advertisingPartnerIds': advertisingPartnerIds,
+      if (campaignPriority != null) 'campaignPriority': campaignPriority,
+      if (disableProductFeed != null) 'disableProductFeed': disableProductFeed,
+      if (enableLocal != null) 'enableLocal': enableLocal,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (useVehicleInventory != null) 'useVehicleInventory': useVehicleInventory,
     };
   }
 }
@@ -30240,7 +30213,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignTrackingSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final trackingUrl = this.trackingUrl;
-    return {'trackingUrl': ?trackingUrl};
+    return {if (trackingUrl != null) 'trackingUrl': trackingUrl};
   }
 }
 
@@ -30261,7 +30234,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignTravelCampaignSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final travelAccountId = this.travelAccountId;
-    return {'travelAccountId': ?travelAccountId};
+    return {if (travelAccountId != null) 'travelAccountId': travelAccountId};
   }
 }
 
@@ -30327,8 +30300,8 @@ class GoogleAdsSearchads360V23ResourcesCampaignVanityPharma {
     final vanityPharmaDisplayUrlMode = this.vanityPharmaDisplayUrlMode;
     final vanityPharmaText = this.vanityPharmaText;
     return {
-      'vanityPharmaDisplayUrlMode': ?vanityPharmaDisplayUrlMode,
-      'vanityPharmaText': ?vanityPharmaText,
+      if (vanityPharmaDisplayUrlMode != null) 'vanityPharmaDisplayUrlMode': vanityPharmaDisplayUrlMode,
+      if (vanityPharmaText != null) 'vanityPharmaText': vanityPharmaText,
     };
   }
 }
@@ -30531,21 +30504,21 @@ class GoogleAdsSearchads360V23ResourcesChangeEventChangedResource {
     final campaignCriterion = this.campaignCriterion;
     final customerAsset = this.customerAsset;
     return {
-      'ad': ?ad,
-      'adGroup': ?adGroup,
-      'adGroupAd': ?adGroupAd,
-      'adGroupAsset': ?adGroupAsset,
-      'adGroupBidModifier': ?adGroupBidModifier,
-      'adGroupCriterion': ?adGroupCriterion,
-      'asset': ?asset,
-      'assetSet': ?assetSet,
-      'assetSetAsset': ?assetSetAsset,
-      'campaign': ?campaign,
-      'campaignAsset': ?campaignAsset,
-      'campaignAssetSet': ?campaignAssetSet,
-      'campaignBudget': ?campaignBudget,
-      'campaignCriterion': ?campaignCriterion,
-      'customerAsset': ?customerAsset,
+      if (ad != null) 'ad': ad,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (adGroupAsset != null) 'adGroupAsset': adGroupAsset,
+      if (adGroupBidModifier != null) 'adGroupBidModifier': adGroupBidModifier,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (asset != null) 'asset': asset,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (assetSetAsset != null) 'assetSetAsset': assetSetAsset,
+      if (campaign != null) 'campaign': campaign,
+      if (campaignAsset != null) 'campaignAsset': campaignAsset,
+      if (campaignAssetSet != null) 'campaignAssetSet': campaignAssetSet,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (campaignCriterion != null) 'campaignCriterion': campaignCriterion,
+      if (customerAsset != null) 'customerAsset': customerAsset,
     };
   }
 }
@@ -30611,8 +30584,8 @@ class GoogleAdsSearchads360V23ResourcesConversionActionAttributionModelSettings 
     final attributionModel = this.attributionModel;
     final dataDrivenModelStatus = this.dataDrivenModelStatus;
     return {
-      'attributionModel': ?attributionModel,
-      'dataDrivenModelStatus': ?dataDrivenModelStatus,
+      if (attributionModel != null) 'attributionModel': attributionModel,
+      if (dataDrivenModelStatus != null) 'dataDrivenModelStatus': dataDrivenModelStatus,
     };
   }
 }
@@ -30661,10 +30634,10 @@ class GoogleAdsSearchads360V23ResourcesConversionActionFirebaseSettings {
     final propertyId = this.propertyId;
     final propertyName = this.propertyName;
     return {
-      'eventName': ?eventName,
-      'projectId': ?projectId,
-      'propertyId': ?propertyId,
-      'propertyName': ?propertyName,
+      if (eventName != null) 'eventName': eventName,
+      if (projectId != null) 'projectId': projectId,
+      if (propertyId != null) 'propertyId': propertyId,
+      if (propertyName != null) 'propertyName': propertyName,
     };
   }
 }
@@ -30706,9 +30679,9 @@ class GoogleAdsSearchads360V23ResourcesConversionActionFloodlightSettings {
     final activityId = this.activityId;
     final activityTag = this.activityTag;
     return {
-      'activityGroupTag': ?activityGroupTag,
-      'activityId': ?activityId,
-      'activityTag': ?activityTag,
+      if (activityGroupTag != null) 'activityGroupTag': activityGroupTag,
+      if (activityId != null) 'activityId': activityId,
+      if (activityTag != null) 'activityTag': activityTag,
     };
   }
 }
@@ -30749,9 +30722,9 @@ class GoogleAdsSearchads360V23ResourcesConversionActionGoogleAnalytics4Settings 
     final propertyId = this.propertyId;
     final propertyName = this.propertyName;
     return {
-      'eventName': ?eventName,
-      'propertyId': ?propertyId,
-      'propertyName': ?propertyName,
+      if (eventName != null) 'eventName': eventName,
+      if (propertyId != null) 'propertyId': propertyId,
+      if (propertyName != null) 'propertyName': propertyName,
     };
   }
 }
@@ -30783,7 +30756,7 @@ class GoogleAdsSearchads360V23ResourcesConversionActionThirdPartyAppAnalyticsSet
   core.Map<core.String, core.dynamic> toJson() {
     final eventName = this.eventName;
     final providerName = this.providerName;
-    return {'eventName': ?eventName, 'providerName': ?providerName};
+    return {if (eventName != null) 'eventName': eventName, if (providerName != null) 'providerName': providerName};
   }
 }
 
@@ -30824,9 +30797,9 @@ class GoogleAdsSearchads360V23ResourcesConversionActionValueSettings {
     final defaultCurrencyCode = this.defaultCurrencyCode;
     final defaultValue = this.defaultValue;
     return {
-      'alwaysUseDefaultValue': ?alwaysUseDefaultValue,
-      'defaultCurrencyCode': ?defaultCurrencyCode,
-      'defaultValue': ?defaultValue,
+      if (alwaysUseDefaultValue != null) 'alwaysUseDefaultValue': alwaysUseDefaultValue,
+      if (defaultCurrencyCode != null) 'defaultCurrencyCode': defaultCurrencyCode,
+      if (defaultValue != null) 'defaultValue': defaultValue,
     };
   }
 }
@@ -30876,8 +30849,8 @@ class GoogleAdsSearchads360V23ResourcesConversionCustomVariableFloodlightConvers
     final floodlightVariableDataType = this.floodlightVariableDataType;
     final floodlightVariableType = this.floodlightVariableType;
     return {
-      'floodlightVariableDataType': ?floodlightVariableDataType,
-      'floodlightVariableType': ?floodlightVariableType,
+      if (floodlightVariableDataType != null) 'floodlightVariableDataType': floodlightVariableDataType,
+      if (floodlightVariableType != null) 'floodlightVariableType': floodlightVariableType,
     };
   }
 }
@@ -30912,7 +30885,7 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleAction {
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
     final value = this.value;
-    return {'operation': ?operation, 'value': ?value};
+    return {if (operation != null) 'operation': operation, if (value != null) 'value': value};
   }
 }
 
@@ -30943,7 +30916,7 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleAudienceCondi
   core.Map<core.String, core.dynamic> toJson() {
     final userInterests = this.userInterests;
     final userLists = this.userLists;
-    return {'userInterests': ?userInterests, 'userLists': ?userLists};
+    return {if (userInterests != null) 'userInterests': userInterests, if (userLists != null) 'userLists': userLists};
   }
 }
 
@@ -30966,7 +30939,7 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleDeviceConditi
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceTypes = this.deviceTypes;
-    return {'deviceTypes': ?deviceTypes};
+    return {if (deviceTypes != null) 'deviceTypes': deviceTypes};
   }
 }
 
@@ -31025,10 +30998,10 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleGeoLocationCo
     final geoMatchType = this.geoMatchType;
     final geoTargetConstants = this.geoTargetConstants;
     return {
-      'excludedGeoMatchType': ?excludedGeoMatchType,
-      'excludedGeoTargetConstants': ?excludedGeoTargetConstants,
-      'geoMatchType': ?geoMatchType,
-      'geoTargetConstants': ?geoTargetConstants,
+      if (excludedGeoMatchType != null) 'excludedGeoMatchType': excludedGeoMatchType,
+      if (excludedGeoTargetConstants != null) 'excludedGeoTargetConstants': excludedGeoTargetConstants,
+      if (geoMatchType != null) 'geoMatchType': geoMatchType,
+      if (geoTargetConstants != null) 'geoTargetConstants': geoTargetConstants,
     };
   }
 }
@@ -31057,7 +31030,7 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleItineraryAdva
   core.Map<core.String, core.dynamic> toJson() {
     final maxDays = this.maxDays;
     final minDays = this.minDays;
-    return {'maxDays': ?maxDays, 'minDays': ?minDays};
+    return {if (maxDays != null) 'maxDays': maxDays, if (minDays != null) 'minDays': minDays};
   }
 }
 
@@ -31108,9 +31081,9 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleItineraryCond
     final travelLength = this.travelLength;
     final travelStartDay = this.travelStartDay;
     return {
-      'advanceBookingWindow': ?advanceBookingWindow,
-      'travelLength': ?travelLength,
-      'travelStartDay': ?travelStartDay,
+      if (advanceBookingWindow != null) 'advanceBookingWindow': advanceBookingWindow,
+      if (travelLength != null) 'travelLength': travelLength,
+      if (travelStartDay != null) 'travelStartDay': travelStartDay,
     };
   }
 }
@@ -31138,7 +31111,7 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleItineraryTrav
   core.Map<core.String, core.dynamic> toJson() {
     final maxNights = this.maxNights;
     final minNights = this.minNights;
-    return {'maxNights': ?maxNights, 'minNights': ?minNights};
+    return {if (maxNights != null) 'maxNights': maxNights, if (minNights != null) 'minNights': minNights};
   }
 }
 
@@ -31196,13 +31169,13 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleValueRuleItineraryTrav
     final tuesday = this.tuesday;
     final wednesday = this.wednesday;
     return {
-      'friday': ?friday,
-      'monday': ?monday,
-      'saturday': ?saturday,
-      'sunday': ?sunday,
-      'thursday': ?thursday,
-      'tuesday': ?tuesday,
-      'wednesday': ?wednesday,
+      if (friday != null) 'friday': friday,
+      if (monday != null) 'monday': monday,
+      if (saturday != null) 'saturday': saturday,
+      if (sunday != null) 'sunday': sunday,
+      if (thursday != null) 'thursday': thursday,
+      if (tuesday != null) 'tuesday': tuesday,
+      if (wednesday != null) 'wednesday': wednesday,
     };
   }
 }
@@ -31238,7 +31211,7 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
   core.Map<core.String, core.dynamic> toJson() {
     final maxEventCount = this.maxEventCount;
     final minEventCount = this.minEventCount;
-    return {'maxEventCount': ?maxEventCount, 'minEventCount': ?minEventCount};
+    return {if (maxEventCount != null) 'maxEventCount': maxEventCount, if (minEventCount != null) 'minEventCount': minEventCount};
   }
 }
 
@@ -31276,8 +31249,8 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final maxEventRevenue = this.maxEventRevenue;
     final minEventRevenue = this.minEventRevenue;
     return {
-      'maxEventRevenue': ?maxEventRevenue,
-      'minEventRevenue': ?minEventRevenue,
+      if (maxEventRevenue != null) 'maxEventRevenue': maxEventRevenue,
+      if (minEventRevenue != null) 'minEventRevenue': minEventRevenue,
     };
   }
 }
@@ -31339,9 +31312,9 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final lowConversionValueMapping = this.lowConversionValueMapping;
     final mediumConversionValueMapping = this.mediumConversionValueMapping;
     return {
-      'highConversionValueMapping': ?highConversionValueMapping,
-      'lowConversionValueMapping': ?lowConversionValueMapping,
-      'mediumConversionValueMapping': ?mediumConversionValueMapping,
+      if (highConversionValueMapping != null) 'highConversionValueMapping': highConversionValueMapping,
+      if (lowConversionValueMapping != null) 'lowConversionValueMapping': lowConversionValueMapping,
+      if (mediumConversionValueMapping != null) 'mediumConversionValueMapping': mediumConversionValueMapping,
     };
   }
 }
@@ -31398,9 +31371,9 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final maxTimePostInstallHours = this.maxTimePostInstallHours;
     final minTimePostInstallHours = this.minTimePostInstallHours;
     return {
-      'mappedEvents': ?mappedEvents,
-      'maxTimePostInstallHours': ?maxTimePostInstallHours,
-      'minTimePostInstallHours': ?minTimePostInstallHours,
+      if (mappedEvents != null) 'mappedEvents': mappedEvents,
+      if (maxTimePostInstallHours != null) 'maxTimePostInstallHours': maxTimePostInstallHours,
+      if (minTimePostInstallHours != null) 'minTimePostInstallHours': minTimePostInstallHours,
     };
   }
 }
@@ -31480,12 +31453,12 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final eventRevenueValue = this.eventRevenueValue;
     final mappedEventName = this.mappedEventName;
     return {
-      'currencyCode': ?currencyCode,
-      'eventCounter': ?eventCounter,
-      'eventOccurrenceRange': ?eventOccurrenceRange,
-      'eventRevenueRange': ?eventRevenueRange,
-      'eventRevenueValue': ?eventRevenueValue,
-      'mappedEventName': ?mappedEventName,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (eventCounter != null) 'eventCounter': eventCounter,
+      if (eventOccurrenceRange != null) 'eventOccurrenceRange': eventOccurrenceRange,
+      if (eventRevenueRange != null) 'eventRevenueRange': eventRevenueRange,
+      if (eventRevenueValue != null) 'eventRevenueValue': eventRevenueValue,
+      if (mappedEventName != null) 'mappedEventName': mappedEventName,
     };
   }
 }
@@ -31527,8 +31500,8 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final conversionValueMapping = this.conversionValueMapping;
     final fineGrainedConversionValue = this.fineGrainedConversionValue;
     return {
-      'conversionValueMapping': ?conversionValueMapping,
-      'fineGrainedConversionValue': ?fineGrainedConversionValue,
+      if (conversionValueMapping != null) 'conversionValueMapping': conversionValueMapping,
+      if (fineGrainedConversionValue != null) 'fineGrainedConversionValue': fineGrainedConversionValue,
     };
   }
 }
@@ -31607,12 +31580,11 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final lockWindowFineConversionValue = this.lockWindowFineConversionValue;
     final postbackSequenceIndex = this.postbackSequenceIndex;
     return {
-      'coarseGrainedConversionValueMappings':
-          ?coarseGrainedConversionValueMappings,
-      'lockWindowCoarseConversionValue': ?lockWindowCoarseConversionValue,
-      'lockWindowEvent': ?lockWindowEvent,
-      'lockWindowFineConversionValue': ?lockWindowFineConversionValue,
-      'postbackSequenceIndex': ?postbackSequenceIndex,
+      if (coarseGrainedConversionValueMappings != null) 'coarseGrainedConversionValueMappings': coarseGrainedConversionValueMappings,
+      if (lockWindowCoarseConversionValue != null) 'lockWindowCoarseConversionValue': lockWindowCoarseConversionValue,
+      if (lockWindowEvent != null) 'lockWindowEvent': lockWindowEvent,
+      if (lockWindowFineConversionValue != null) 'lockWindowFineConversionValue': lockWindowFineConversionValue,
+      if (postbackSequenceIndex != null) 'postbackSequenceIndex': postbackSequenceIndex,
     };
   }
 }
@@ -31688,10 +31660,10 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchemaS
     final measurementWindowHours = this.measurementWindowHours;
     final postbackMappings = this.postbackMappings;
     return {
-      'appId': ?appId,
-      'fineGrainedConversionValueMappings': ?fineGrainedConversionValueMappings,
-      'measurementWindowHours': ?measurementWindowHours,
-      'postbackMappings': ?postbackMappings,
+      if (appId != null) 'appId': appId,
+      if (fineGrainedConversionValueMappings != null) 'fineGrainedConversionValueMappings': fineGrainedConversionValueMappings,
+      if (measurementWindowHours != null) 'measurementWindowHours': measurementWindowHours,
+      if (postbackMappings != null) 'postbackMappings': postbackMappings,
     };
   }
 }
@@ -31767,7 +31739,7 @@ class GoogleAdsSearchads360V23ResourcesExperimentArmAssetGroupAssetInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
     final fieldType = this.fieldType;
-    return {'asset': ?asset, 'fieldType': ?fieldType};
+    return {if (asset != null) 'asset': asset, if (fieldType != null) 'fieldType': fieldType};
   }
 }
 
@@ -31802,7 +31774,7 @@ class GoogleAdsSearchads360V23ResourcesExperimentArmAssetGroupInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final assetGroup = this.assetGroup;
     final assetGroupAssets = this.assetGroupAssets;
-    return {'assetGroup': ?assetGroup, 'assetGroupAssets': ?assetGroupAssets};
+    return {if (assetGroup != null) 'assetGroup': assetGroup, if (assetGroupAssets != null) 'assetGroupAssets': assetGroupAssets};
   }
 }
 
@@ -31996,21 +31968,21 @@ class GoogleAdsSearchads360V23ResourcesInvoiceAccountBudgetSummary {
     final taxAmountMicros = this.taxAmountMicros;
     final totalAmountMicros = this.totalAmountMicros;
     return {
-      'accountBudget': ?accountBudget,
-      'accountBudgetName': ?accountBudgetName,
-      'billableActivityDateRange': ?billableActivityDateRange,
-      'billedAmountMicros': ?billedAmountMicros,
-      'campaignSummaries': ?campaignSummaries,
-      'customer': ?customer,
-      'customerDescriptiveName': ?customerDescriptiveName,
-      'invalidActivityAmountMicros': ?invalidActivityAmountMicros,
-      'invalidActivitySummaries': ?invalidActivitySummaries,
-      'overdeliveryAmountMicros': ?overdeliveryAmountMicros,
-      'purchaseOrderNumber': ?purchaseOrderNumber,
-      'servedAmountMicros': ?servedAmountMicros,
-      'subtotalAmountMicros': ?subtotalAmountMicros,
-      'taxAmountMicros': ?taxAmountMicros,
-      'totalAmountMicros': ?totalAmountMicros,
+      if (accountBudget != null) 'accountBudget': accountBudget,
+      if (accountBudgetName != null) 'accountBudgetName': accountBudgetName,
+      if (billableActivityDateRange != null) 'billableActivityDateRange': billableActivityDateRange,
+      if (billedAmountMicros != null) 'billedAmountMicros': billedAmountMicros,
+      if (campaignSummaries != null) 'campaignSummaries': campaignSummaries,
+      if (customer != null) 'customer': customer,
+      if (customerDescriptiveName != null) 'customerDescriptiveName': customerDescriptiveName,
+      if (invalidActivityAmountMicros != null) 'invalidActivityAmountMicros': invalidActivityAmountMicros,
+      if (invalidActivitySummaries != null) 'invalidActivitySummaries': invalidActivitySummaries,
+      if (overdeliveryAmountMicros != null) 'overdeliveryAmountMicros': overdeliveryAmountMicros,
+      if (purchaseOrderNumber != null) 'purchaseOrderNumber': purchaseOrderNumber,
+      if (servedAmountMicros != null) 'servedAmountMicros': servedAmountMicros,
+      if (subtotalAmountMicros != null) 'subtotalAmountMicros': subtotalAmountMicros,
+      if (taxAmountMicros != null) 'taxAmountMicros': taxAmountMicros,
+      if (totalAmountMicros != null) 'totalAmountMicros': totalAmountMicros,
     };
   }
 }
@@ -32243,33 +32215,27 @@ class GoogleAdsSearchads360V23ResourcesInvoiceAccountSummary {
     final taxAmountMicros = this.taxAmountMicros;
     final totalAmountMicros = this.totalAmountMicros;
     return {
-      'adjustmentSummaries': ?adjustmentSummaries,
-      'billingCorrectionSubtotalAmountMicros':
-          ?billingCorrectionSubtotalAmountMicros,
-      'billingCorrectionTaxAmountMicros': ?billingCorrectionTaxAmountMicros,
-      'billingCorrectionTotalAmountMicros': ?billingCorrectionTotalAmountMicros,
-      'couponAdjustmentSubtotalAmountMicros':
-          ?couponAdjustmentSubtotalAmountMicros,
-      'couponAdjustmentTaxAmountMicros': ?couponAdjustmentTaxAmountMicros,
-      'couponAdjustmentTotalAmountMicros': ?couponAdjustmentTotalAmountMicros,
-      'customer': ?customer,
-      'excessCreditAdjustmentSubtotalAmountMicros':
-          ?excessCreditAdjustmentSubtotalAmountMicros,
-      'excessCreditAdjustmentTaxAmountMicros':
-          ?excessCreditAdjustmentTaxAmountMicros,
-      'excessCreditAdjustmentTotalAmountMicros':
-          ?excessCreditAdjustmentTotalAmountMicros,
-      'exportChargeSubtotalAmountMicros': ?exportChargeSubtotalAmountMicros,
-      'exportChargeTaxAmountMicros': ?exportChargeTaxAmountMicros,
-      'exportChargeTotalAmountMicros': ?exportChargeTotalAmountMicros,
-      'regulatoryCostSummaries': ?regulatoryCostSummaries,
-      'regulatoryCostsSubtotalAmountMicros':
-          ?regulatoryCostsSubtotalAmountMicros,
-      'regulatoryCostsTaxAmountMicros': ?regulatoryCostsTaxAmountMicros,
-      'regulatoryCostsTotalAmountMicros': ?regulatoryCostsTotalAmountMicros,
-      'subtotalAmountMicros': ?subtotalAmountMicros,
-      'taxAmountMicros': ?taxAmountMicros,
-      'totalAmountMicros': ?totalAmountMicros,
+      if (adjustmentSummaries != null) 'adjustmentSummaries': adjustmentSummaries,
+      if (billingCorrectionSubtotalAmountMicros != null) 'billingCorrectionSubtotalAmountMicros': billingCorrectionSubtotalAmountMicros,
+      if (billingCorrectionTaxAmountMicros != null) 'billingCorrectionTaxAmountMicros': billingCorrectionTaxAmountMicros,
+      if (billingCorrectionTotalAmountMicros != null) 'billingCorrectionTotalAmountMicros': billingCorrectionTotalAmountMicros,
+      if (couponAdjustmentSubtotalAmountMicros != null) 'couponAdjustmentSubtotalAmountMicros': couponAdjustmentSubtotalAmountMicros,
+      if (couponAdjustmentTaxAmountMicros != null) 'couponAdjustmentTaxAmountMicros': couponAdjustmentTaxAmountMicros,
+      if (couponAdjustmentTotalAmountMicros != null) 'couponAdjustmentTotalAmountMicros': couponAdjustmentTotalAmountMicros,
+      if (customer != null) 'customer': customer,
+      if (excessCreditAdjustmentSubtotalAmountMicros != null) 'excessCreditAdjustmentSubtotalAmountMicros': excessCreditAdjustmentSubtotalAmountMicros,
+      if (excessCreditAdjustmentTaxAmountMicros != null) 'excessCreditAdjustmentTaxAmountMicros': excessCreditAdjustmentTaxAmountMicros,
+      if (excessCreditAdjustmentTotalAmountMicros != null) 'excessCreditAdjustmentTotalAmountMicros': excessCreditAdjustmentTotalAmountMicros,
+      if (exportChargeSubtotalAmountMicros != null) 'exportChargeSubtotalAmountMicros': exportChargeSubtotalAmountMicros,
+      if (exportChargeTaxAmountMicros != null) 'exportChargeTaxAmountMicros': exportChargeTaxAmountMicros,
+      if (exportChargeTotalAmountMicros != null) 'exportChargeTotalAmountMicros': exportChargeTotalAmountMicros,
+      if (regulatoryCostSummaries != null) 'regulatoryCostSummaries': regulatoryCostSummaries,
+      if (regulatoryCostsSubtotalAmountMicros != null) 'regulatoryCostsSubtotalAmountMicros': regulatoryCostsSubtotalAmountMicros,
+      if (regulatoryCostsTaxAmountMicros != null) 'regulatoryCostsTaxAmountMicros': regulatoryCostsTaxAmountMicros,
+      if (regulatoryCostsTotalAmountMicros != null) 'regulatoryCostsTotalAmountMicros': regulatoryCostsTotalAmountMicros,
+      if (subtotalAmountMicros != null) 'subtotalAmountMicros': subtotalAmountMicros,
+      if (taxAmountMicros != null) 'taxAmountMicros': taxAmountMicros,
+      if (totalAmountMicros != null) 'totalAmountMicros': totalAmountMicros,
     };
   }
 }
@@ -32307,8 +32273,8 @@ class GoogleAdsSearchads360V23ResourcesInvoiceAdjustmentSummary {
     final adjustmentDescription = this.adjustmentDescription;
     final amountMicros = this.amountMicros;
     return {
-      'adjustmentDescription': ?adjustmentDescription,
-      'amountMicros': ?amountMicros,
+      if (adjustmentDescription != null) 'adjustmentDescription': adjustmentDescription,
+      if (amountMicros != null) 'amountMicros': amountMicros,
     };
   }
 }
@@ -32380,10 +32346,10 @@ class GoogleAdsSearchads360V23ResourcesInvoiceCampaignSummary {
     final quantity = this.quantity;
     final unitOfMeasure = this.unitOfMeasure;
     return {
-      'amountMicros': ?amountMicros,
-      'campaignDescription': ?campaignDescription,
-      'quantity': ?quantity,
-      'unitOfMeasure': ?unitOfMeasure,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (campaignDescription != null) 'campaignDescription': campaignDescription,
+      if (quantity != null) 'quantity': quantity,
+      if (unitOfMeasure != null) 'unitOfMeasure': unitOfMeasure,
     };
   }
 }
@@ -32466,12 +32432,12 @@ class GoogleAdsSearchads360V23ResourcesInvoiceInvalidActivitySummary {
     final originalPurchaseOrderNumber = this.originalPurchaseOrderNumber;
     final originalYearOfService = this.originalYearOfService;
     return {
-      'amountMicros': ?amountMicros,
-      'originalAccountBudgetName': ?originalAccountBudgetName,
-      'originalInvoiceId': ?originalInvoiceId,
-      'originalMonthOfService': ?originalMonthOfService,
-      'originalPurchaseOrderNumber': ?originalPurchaseOrderNumber,
-      'originalYearOfService': ?originalYearOfService,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (originalAccountBudgetName != null) 'originalAccountBudgetName': originalAccountBudgetName,
+      if (originalInvoiceId != null) 'originalInvoiceId': originalInvoiceId,
+      if (originalMonthOfService != null) 'originalMonthOfService': originalMonthOfService,
+      if (originalPurchaseOrderNumber != null) 'originalPurchaseOrderNumber': originalPurchaseOrderNumber,
+      if (originalYearOfService != null) 'originalYearOfService': originalYearOfService,
     };
   }
 }
@@ -32527,8 +32493,8 @@ class GoogleAdsSearchads360V23ResourcesInvoiceRegulatoryCostSummary {
     final amountMicros = this.amountMicros;
     final regulatoryFeeType = this.regulatoryFeeType;
     return {
-      'amountMicros': ?amountMicros,
-      'regulatoryFeeType': ?regulatoryFeeType,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (regulatoryFeeType != null) 'regulatoryFeeType': regulatoryFeeType,
     };
   }
 }
@@ -32577,7 +32543,7 @@ class GoogleAdsSearchads360V23ResourcesListingGroupFilterDimensionProductCategor
   core.Map<core.String, core.dynamic> toJson() {
     final categoryId = this.categoryId;
     final level = this.level;
-    return {'categoryId': ?categoryId, 'level': ?level};
+    return {if (categoryId != null) 'categoryId': categoryId, if (level != null) 'level': level};
   }
 }
 
@@ -32621,7 +32587,7 @@ class GoogleAdsSearchads360V23ResourcesListingGroupFilterDimensionProductCustomA
   core.Map<core.String, core.dynamic> toJson() {
     final index = this.index;
     final value = this.value;
-    return {'index': ?index, 'value': ?value};
+    return {if (index != null) 'index': index, if (value != null) 'value': value};
   }
 }
 
@@ -32672,7 +32638,7 @@ class GoogleAdsSearchads360V23ResourcesListingGroupFilterDimensionWebpage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final conditions = this.conditions;
-    return {'conditions': ?conditions};
+    return {if (conditions != null) 'conditions': conditions};
   }
 }
 
@@ -32703,7 +32669,7 @@ class GoogleAdsSearchads360V23ResourcesListingGroupFilterDimensionWebpageConditi
   core.Map<core.String, core.dynamic> toJson() {
     final customLabel = this.customLabel;
     final urlContains = this.urlContains;
-    return {'customLabel': ?customLabel, 'urlContains': ?urlContains};
+    return {if (customLabel != null) 'customLabel': customLabel, if (urlContains != null) 'urlContains': urlContains};
   }
 }
 
@@ -32743,9 +32709,9 @@ class GoogleAdsSearchads360V23ResourcesProductCategoryConstantProductCategoryLoc
     final regionCode = this.regionCode;
     final value = this.value;
     return {
-      'languageCode': ?languageCode,
-      'regionCode': ?regionCode,
-      'value': ?value,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -32782,7 +32748,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationCampaignBudgetRecommendatio
   core.Map<core.String, core.dynamic> toJson() {
     final budgetAmountMicros = this.budgetAmountMicros;
     final impact = this.impact;
-    return {'budgetAmountMicros': ?budgetAmountMicros, 'impact': ?impact};
+    return {if (budgetAmountMicros != null) 'budgetAmountMicros': budgetAmountMicros, if (impact != null) 'impact': impact};
   }
 }
 
@@ -32815,8 +32781,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationKeywordRecommendationSearch
     final estimatedWeeklySearchCount = this.estimatedWeeklySearchCount;
     final text = this.text;
     return {
-      'estimatedWeeklySearchCount': ?estimatedWeeklySearchCount,
-      'text': ?text,
+      if (estimatedWeeklySearchCount != null) 'estimatedWeeklySearchCount': estimatedWeeklySearchCount,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -32887,10 +32853,10 @@ class GoogleAdsSearchads360V23ResourcesRecommendationTargetCpaOptInRecommendatio
         this.requiredCampaignBudgetAmountMicros;
     final targetCpaMicros = this.targetCpaMicros;
     return {
-      'goal': ?goal,
-      'impact': ?impact,
-      'requiredCampaignBudgetAmountMicros': ?requiredCampaignBudgetAmountMicros,
-      'targetCpaMicros': ?targetCpaMicros,
+      if (goal != null) 'goal': goal,
+      if (impact != null) 'impact': impact,
+      if (requiredCampaignBudgetAmountMicros != null) 'requiredCampaignBudgetAmountMicros': requiredCampaignBudgetAmountMicros,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
     };
   }
 }
@@ -32922,7 +32888,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationAccountInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final customerId = this.customerId;
     final descriptiveName = this.descriptiveName;
-    return {'customerId': ?customerId, 'descriptiveName': ?descriptiveName};
+    return {if (customerId != null) 'customerId': customerId, if (descriptiveName != null) 'descriptiveName': descriptiveName};
   }
 }
 
@@ -32976,8 +32942,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationCalloutAssetRecommendation 
     final recommendedCustomerCalloutAssets =
         this.recommendedCustomerCalloutAssets;
     return {
-      'recommendedCampaignCalloutAssets': ?recommendedCampaignCalloutAssets,
-      'recommendedCustomerCalloutAssets': ?recommendedCustomerCalloutAssets,
+      if (recommendedCampaignCalloutAssets != null) 'recommendedCampaignCalloutAssets': recommendedCampaignCalloutAssets,
+      if (recommendedCustomerCalloutAssets != null) 'recommendedCustomerCalloutAssets': recommendedCustomerCalloutAssets,
     };
   }
 }
@@ -33022,9 +32988,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationCampaignBudget {
     final newStartDate = this.newStartDate;
     final recommendedNewAmountMicros = this.recommendedNewAmountMicros;
     return {
-      'currentAmountMicros': ?currentAmountMicros,
-      'newStartDate': ?newStartDate,
-      'recommendedNewAmountMicros': ?recommendedNewAmountMicros,
+      if (currentAmountMicros != null) 'currentAmountMicros': currentAmountMicros,
+      if (newStartDate != null) 'newStartDate': newStartDate,
+      if (recommendedNewAmountMicros != null) 'recommendedNewAmountMicros': recommendedNewAmountMicros,
     };
   }
 }
@@ -33078,9 +33044,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationCampaignBudgetRecommendatio
     final currentBudgetAmountMicros = this.currentBudgetAmountMicros;
     final recommendedBudgetAmountMicros = this.recommendedBudgetAmountMicros;
     return {
-      'budgetOptions': ?budgetOptions,
-      'currentBudgetAmountMicros': ?currentBudgetAmountMicros,
-      'recommendedBudgetAmountMicros': ?recommendedBudgetAmountMicros,
+      if (budgetOptions != null) 'budgetOptions': budgetOptions,
+      if (currentBudgetAmountMicros != null) 'currentBudgetAmountMicros': currentBudgetAmountMicros,
+      if (recommendedBudgetAmountMicros != null) 'recommendedBudgetAmountMicros': recommendedBudgetAmountMicros,
     };
   }
 }
@@ -33110,7 +33076,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationCustomAudienceOptInRecommen
 
   core.Map<core.String, core.dynamic> toJson() {
     final keywords = this.keywords;
-    return {'keywords': ?keywords};
+    return {if (keywords != null) 'keywords': keywords};
   }
 }
 
@@ -33161,8 +33127,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationForecastingSetTargetCpaReco
     final campaignBudget = this.campaignBudget;
     final recommendedTargetCpaMicros = this.recommendedTargetCpaMicros;
     return {
-      'campaignBudget': ?campaignBudget,
-      'recommendedTargetCpaMicros': ?recommendedTargetCpaMicros,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (recommendedTargetCpaMicros != null) 'recommendedTargetCpaMicros': recommendedTargetCpaMicros,
     };
   }
 }
@@ -33202,8 +33168,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationForecastingSetTargetRoasRec
     final campaignBudget = this.campaignBudget;
     final recommendedTargetRoas = this.recommendedTargetRoas;
     return {
-      'campaignBudget': ?campaignBudget,
-      'recommendedTargetRoas': ?recommendedTargetRoas,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (recommendedTargetRoas != null) 'recommendedTargetRoas': recommendedTargetRoas,
     };
   }
 }
@@ -33257,9 +33223,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationImproveDemandGenAdStrengthR
     final adStrength = this.adStrength;
     final demandGenAssetActionItems = this.demandGenAssetActionItems;
     return {
-      'ad': ?ad,
-      'adStrength': ?adStrength,
-      'demandGenAssetActionItems': ?demandGenAssetActionItems,
+      if (ad != null) 'ad': ad,
+      if (adStrength != null) 'adStrength': adStrength,
+      if (demandGenAssetActionItems != null) 'demandGenAssetActionItems': demandGenAssetActionItems,
     };
   }
 }
@@ -33306,7 +33272,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationImprovePerformanceMaxAdStre
   core.Map<core.String, core.dynamic> toJson() {
     final adStrength = this.adStrength;
     final assetGroup = this.assetGroup;
-    return {'adStrength': ?adStrength, 'assetGroup': ?assetGroup};
+    return {if (adStrength != null) 'adStrength': adStrength, if (assetGroup != null) 'assetGroup': assetGroup};
   }
 }
 
@@ -33348,7 +33314,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationKeywordMatchTypeRecommendat
   core.Map<core.String, core.dynamic> toJson() {
     final keyword = this.keyword;
     final recommendedMatchType = this.recommendedMatchType;
-    return {'keyword': ?keyword, 'recommendedMatchType': ?recommendedMatchType};
+    return {if (keyword != null) 'keyword': keyword, if (recommendedMatchType != null) 'recommendedMatchType': recommendedMatchType};
   }
 }
 
@@ -33405,9 +33371,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationKeywordRecommendation {
     final recommendedCpcBidMicros = this.recommendedCpcBidMicros;
     final searchTerms = this.searchTerms;
     return {
-      'keyword': ?keyword,
-      'recommendedCpcBidMicros': ?recommendedCpcBidMicros,
-      'searchTerms': ?searchTerms,
+      if (keyword != null) 'keyword': keyword,
+      if (recommendedCpcBidMicros != null) 'recommendedCpcBidMicros': recommendedCpcBidMicros,
+      if (searchTerms != null) 'searchTerms': searchTerms,
     };
   }
 }
@@ -33441,7 +33407,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationLowerTargetRoasRecommendati
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetAdjustment = this.targetAdjustment;
-    return {'targetAdjustment': ?targetAdjustment};
+    return {if (targetAdjustment != null) 'targetAdjustment': targetAdjustment};
   }
 }
 
@@ -33467,7 +33433,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationMaximizeClicksOptInRecommen
 
   core.Map<core.String, core.dynamic> toJson() {
     final recommendedBudgetAmountMicros = this.recommendedBudgetAmountMicros;
-    return {'recommendedBudgetAmountMicros': ?recommendedBudgetAmountMicros};
+    return {if (recommendedBudgetAmountMicros != null) 'recommendedBudgetAmountMicros': recommendedBudgetAmountMicros};
   }
 }
 
@@ -33495,7 +33461,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationMaximizeConversionsOptInRec
 
   core.Map<core.String, core.dynamic> toJson() {
     final recommendedBudgetAmountMicros = this.recommendedBudgetAmountMicros;
-    return {'recommendedBudgetAmountMicros': ?recommendedBudgetAmountMicros};
+    return {if (recommendedBudgetAmountMicros != null) 'recommendedBudgetAmountMicros': recommendedBudgetAmountMicros};
   }
 }
 
@@ -33534,7 +33500,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationMerchantInfo {
     final id = this.id;
     final multiClient = this.multiClient;
     final name = this.name;
-    return {'id': ?id, 'multiClient': ?multiClient, 'name': ?name};
+    return {if (id != null) 'id': id, if (multiClient != null) 'multiClient': multiClient, if (name != null) 'name': name};
   }
 }
 
@@ -33556,7 +33522,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationMigrateDynamicSearchAdsCamp
 
   core.Map<core.String, core.dynamic> toJson() {
     final applyLink = this.applyLink;
-    return {'applyLink': ?applyLink};
+    return {if (applyLink != null) 'applyLink': applyLink};
   }
 }
 
@@ -33594,8 +33560,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationMoveUnusedBudgetRecommendat
     final budgetRecommendation = this.budgetRecommendation;
     final excessCampaignBudget = this.excessCampaignBudget;
     return {
-      'budgetRecommendation': ?budgetRecommendation,
-      'excessCampaignBudget': ?excessCampaignBudget,
+      if (budgetRecommendation != null) 'budgetRecommendation': budgetRecommendation,
+      if (excessCampaignBudget != null) 'excessCampaignBudget': excessCampaignBudget,
     };
   }
 }
@@ -33644,8 +33610,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationRaiseTargetCpaBidTooLowReco
     final averageTargetCpaMicros = this.averageTargetCpaMicros;
     final recommendedTargetMultiplier = this.recommendedTargetMultiplier;
     return {
-      'averageTargetCpaMicros': ?averageTargetCpaMicros,
-      'recommendedTargetMultiplier': ?recommendedTargetMultiplier,
+      if (averageTargetCpaMicros != null) 'averageTargetCpaMicros': averageTargetCpaMicros,
+      if (recommendedTargetMultiplier != null) 'recommendedTargetMultiplier': recommendedTargetMultiplier,
     };
   }
 }
@@ -33710,8 +33676,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationRaiseTargetCpaRecommendatio
     final appBiddingGoal = this.appBiddingGoal;
     final targetAdjustment = this.targetAdjustment;
     return {
-      'appBiddingGoal': ?appBiddingGoal,
-      'targetAdjustment': ?targetAdjustment,
+      if (appBiddingGoal != null) 'appBiddingGoal': appBiddingGoal,
+      if (targetAdjustment != null) 'targetAdjustment': targetAdjustment,
     };
   }
 }
@@ -33756,7 +33722,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationRecommendationImpact {
   core.Map<core.String, core.dynamic> toJson() {
     final baseMetrics = this.baseMetrics;
     final potentialMetrics = this.potentialMetrics;
-    return {'baseMetrics': ?baseMetrics, 'potentialMetrics': ?potentialMetrics};
+    return {if (baseMetrics != null) 'baseMetrics': baseMetrics, if (potentialMetrics != null) 'potentialMetrics': potentialMetrics};
   }
 }
 
@@ -33823,12 +33789,12 @@ class GoogleAdsSearchads360V23ResourcesRecommendationRecommendationMetrics {
     final impressions = this.impressions;
     final videoViews = this.videoViews;
     return {
-      'clicks': ?clicks,
-      'conversions': ?conversions,
-      'conversionsValue': ?conversionsValue,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
-      'videoViews': ?videoViews,
+      if (clicks != null) 'clicks': clicks,
+      if (conversions != null) 'conversions': conversions,
+      if (conversionsValue != null) 'conversionsValue': conversionsValue,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
+      if (videoViews != null) 'videoViews': videoViews,
     };
   }
 }
@@ -33914,12 +33880,12 @@ class GoogleAdsSearchads360V23ResourcesRecommendationRefreshCustomerMatchListRec
     final userListId = this.userListId;
     final userListName = this.userListName;
     return {
-      'daysSinceLastRefresh': ?daysSinceLastRefresh,
-      'ownerAccount': ?ownerAccount,
-      'targetingAccountsCount': ?targetingAccountsCount,
-      'topSpendingAccount': ?topSpendingAccount,
-      'userListId': ?userListId,
-      'userListName': ?userListName,
+      if (daysSinceLastRefresh != null) 'daysSinceLastRefresh': daysSinceLastRefresh,
+      if (ownerAccount != null) 'ownerAccount': ownerAccount,
+      if (targetingAccountsCount != null) 'targetingAccountsCount': targetingAccountsCount,
+      if (topSpendingAccount != null) 'topSpendingAccount': topSpendingAccount,
+      if (userListId != null) 'userListId': userListId,
+      if (userListName != null) 'userListName': userListName,
     };
   }
 }
@@ -33963,7 +33929,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationResponsiveSearchAdAssetReco
   core.Map<core.String, core.dynamic> toJson() {
     final currentAd = this.currentAd;
     final recommendedAssets = this.recommendedAssets;
-    return {'currentAd': ?currentAd, 'recommendedAssets': ?recommendedAssets};
+    return {if (currentAd != null) 'currentAd': currentAd, if (recommendedAssets != null) 'recommendedAssets': recommendedAssets};
   }
 }
 
@@ -34002,7 +33968,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationResponsiveSearchAdImproveAd
   core.Map<core.String, core.dynamic> toJson() {
     final currentAd = this.currentAd;
     final recommendedAd = this.recommendedAd;
-    return {'currentAd': ?currentAd, 'recommendedAd': ?recommendedAd};
+    return {if (currentAd != null) 'currentAd': currentAd, if (recommendedAd != null) 'recommendedAd': recommendedAd};
   }
 }
 
@@ -34029,7 +33995,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationResponsiveSearchAdRecommend
 
   core.Map<core.String, core.dynamic> toJson() {
     final ad = this.ad;
-    return {'ad': ?ad};
+    return {if (ad != null) 'ad': ad};
   }
 }
 
@@ -34089,7 +34055,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationShoppingAddProductsToCampai
     final feedLabel = this.feedLabel;
     final merchant = this.merchant;
     final reason = this.reason;
-    return {'feedLabel': ?feedLabel, 'merchant': ?merchant, 'reason': ?reason};
+    return {if (feedLabel != null) 'feedLabel': feedLabel, if (merchant != null) 'merchant': merchant, if (reason != null) 'reason': reason};
   }
 }
 
@@ -34143,10 +34109,10 @@ class GoogleAdsSearchads360V23ResourcesRecommendationShoppingFixDisapprovedProdu
     final merchant = this.merchant;
     final productsCount = this.productsCount;
     return {
-      'disapprovedProductsCount': ?disapprovedProductsCount,
-      'feedLabel': ?feedLabel,
-      'merchant': ?merchant,
-      'productsCount': ?productsCount,
+      if (disapprovedProductsCount != null) 'disapprovedProductsCount': disapprovedProductsCount,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (merchant != null) 'merchant': merchant,
+      if (productsCount != null) 'productsCount': productsCount,
     };
   }
 }
@@ -34183,7 +34149,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationShoppingMerchantCenterAccou
   core.Map<core.String, core.dynamic> toJson() {
     final feedLabel = this.feedLabel;
     final merchant = this.merchant;
-    return {'feedLabel': ?feedLabel, 'merchant': ?merchant};
+    return {if (feedLabel != null) 'feedLabel': feedLabel, if (merchant != null) 'merchant': merchant};
   }
 }
 
@@ -34220,7 +34186,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationShoppingMigrateRegularShopp
   core.Map<core.String, core.dynamic> toJson() {
     final feedLabel = this.feedLabel;
     final merchant = this.merchant;
-    return {'feedLabel': ?feedLabel, 'merchant': ?merchant};
+    return {if (feedLabel != null) 'feedLabel': feedLabel, if (merchant != null) 'merchant': merchant};
   }
 }
 
@@ -34276,10 +34242,10 @@ class GoogleAdsSearchads360V23ResourcesRecommendationShoppingOfferAttributeRecom
     final merchant = this.merchant;
     final offersCount = this.offersCount;
     return {
-      'demotedOffersCount': ?demotedOffersCount,
-      'feedLabel': ?feedLabel,
-      'merchant': ?merchant,
-      'offersCount': ?offersCount,
+      if (demotedOffersCount != null) 'demotedOffersCount': demotedOffersCount,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (merchant != null) 'merchant': merchant,
+      if (offersCount != null) 'offersCount': offersCount,
     };
   }
 }
@@ -34325,9 +34291,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationShoppingTargetAllOffersReco
     final merchant = this.merchant;
     final untargetedOffersCount = this.untargetedOffersCount;
     return {
-      'feedLabel': ?feedLabel,
-      'merchant': ?merchant,
-      'untargetedOffersCount': ?untargetedOffersCount,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (merchant != null) 'merchant': merchant,
+      if (untargetedOffersCount != null) 'untargetedOffersCount': untargetedOffersCount,
     };
   }
 }
@@ -34378,8 +34344,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationSitelinkAssetRecommendation
     final recommendedCustomerSitelinkAssets =
         this.recommendedCustomerSitelinkAssets;
     return {
-      'recommendedCampaignSitelinkAssets': ?recommendedCampaignSitelinkAssets,
-      'recommendedCustomerSitelinkAssets': ?recommendedCustomerSitelinkAssets,
+      if (recommendedCampaignSitelinkAssets != null) 'recommendedCampaignSitelinkAssets': recommendedCampaignSitelinkAssets,
+      if (recommendedCustomerSitelinkAssets != null) 'recommendedCustomerSitelinkAssets': recommendedCustomerSitelinkAssets,
     };
   }
 }
@@ -34426,9 +34392,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationTargetAdjustmentInfo {
     final recommendedTargetMultiplier = this.recommendedTargetMultiplier;
     final sharedSet = this.sharedSet;
     return {
-      'currentAverageTargetMicros': ?currentAverageTargetMicros,
-      'recommendedTargetMultiplier': ?recommendedTargetMultiplier,
-      'sharedSet': ?sharedSet,
+      if (currentAverageTargetMicros != null) 'currentAverageTargetMicros': currentAverageTargetMicros,
+      if (recommendedTargetMultiplier != null) 'recommendedTargetMultiplier': recommendedTargetMultiplier,
+      if (sharedSet != null) 'sharedSet': sharedSet,
     };
   }
 }
@@ -34475,8 +34441,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationTargetCpaOptInRecommendatio
     final options = this.options;
     final recommendedTargetCpaMicros = this.recommendedTargetCpaMicros;
     return {
-      'options': ?options,
-      'recommendedTargetCpaMicros': ?recommendedTargetCpaMicros,
+      if (options != null) 'options': options,
+      if (recommendedTargetCpaMicros != null) 'recommendedTargetCpaMicros': recommendedTargetCpaMicros,
     };
   }
 }
@@ -34518,8 +34484,8 @@ class GoogleAdsSearchads360V23ResourcesRecommendationTargetRoasOptInRecommendati
     final requiredCampaignBudgetAmountMicros =
         this.requiredCampaignBudgetAmountMicros;
     return {
-      'recommendedTargetRoas': ?recommendedTargetRoas,
-      'requiredCampaignBudgetAmountMicros': ?requiredCampaignBudgetAmountMicros,
+      if (recommendedTargetRoas != null) 'recommendedTargetRoas': recommendedTargetRoas,
+      if (requiredCampaignBudgetAmountMicros != null) 'requiredCampaignBudgetAmountMicros': requiredCampaignBudgetAmountMicros,
     };
   }
 }
@@ -34569,9 +34535,9 @@ class GoogleAdsSearchads360V23ResourcesRecommendationTextAdRecommendation {
     final autoApplyDate = this.autoApplyDate;
     final creationDate = this.creationDate;
     return {
-      'ad': ?ad,
-      'autoApplyDate': ?autoApplyDate,
-      'creationDate': ?creationDate,
+      if (ad != null) 'ad': ad,
+      if (autoApplyDate != null) 'autoApplyDate': autoApplyDate,
+      if (creationDate != null) 'creationDate': creationDate,
     };
   }
 }
@@ -34608,7 +34574,7 @@ class GoogleAdsSearchads360V23ResourcesRecommendationUpgradeSmartShoppingCampaig
   core.Map<core.String, core.dynamic> toJson() {
     final merchantId = this.merchantId;
     final salesCountryCode = this.salesCountryCode;
-    return {'merchantId': ?merchantId, 'salesCountryCode': ?salesCountryCode};
+    return {if (merchantId != null) 'merchantId': merchantId, if (salesCountryCode != null) 'salesCountryCode': salesCountryCode};
   }
 }
 
@@ -34674,11 +34640,11 @@ class GoogleAdsSearchads360V23ResourcesRecommendationUseBroadMatchKeywordRecomme
         this.requiredCampaignBudgetAmountMicros;
     final suggestedKeywordsCount = this.suggestedKeywordsCount;
     return {
-      'campaignKeywordsCount': ?campaignKeywordsCount,
-      'campaignUsesSharedBudget': ?campaignUsesSharedBudget,
-      'keyword': ?keyword,
-      'requiredCampaignBudgetAmountMicros': ?requiredCampaignBudgetAmountMicros,
-      'suggestedKeywordsCount': ?suggestedKeywordsCount,
+      if (campaignKeywordsCount != null) 'campaignKeywordsCount': campaignKeywordsCount,
+      if (campaignUsesSharedBudget != null) 'campaignUsesSharedBudget': campaignUsesSharedBudget,
+      if (keyword != null) 'keyword': keyword,
+      if (requiredCampaignBudgetAmountMicros != null) 'requiredCampaignBudgetAmountMicros': requiredCampaignBudgetAmountMicros,
+      if (suggestedKeywordsCount != null) 'suggestedKeywordsCount': suggestedKeywordsCount,
     };
   }
 }
@@ -34762,13 +34728,13 @@ class GoogleAdsSearchads360V23ResourcesShoppingProductProductIssue {
     final documentation = this.documentation;
     final errorCode = this.errorCode;
     return {
-      'adsSeverity': ?adsSeverity,
-      'affectedRegions': ?affectedRegions,
-      'attributeName': ?attributeName,
-      'description': ?description,
-      'detail': ?detail,
-      'documentation': ?documentation,
-      'errorCode': ?errorCode,
+      if (adsSeverity != null) 'adsSeverity': adsSeverity,
+      if (affectedRegions != null) 'affectedRegions': affectedRegions,
+      if (attributeName != null) 'attributeName': attributeName,
+      if (description != null) 'description': description,
+      if (detail != null) 'detail': detail,
+      if (documentation != null) 'documentation': documentation,
+      if (errorCode != null) 'errorCode': errorCode,
     };
   }
 }
@@ -34791,7 +34757,7 @@ class GoogleAdsSearchads360V23ResourcesSmartCampaignSettingAdOptimizedBusinessPr
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeLeadForm = this.includeLeadForm;
-    return {'includeLeadForm': ?includeLeadForm};
+    return {if (includeLeadForm != null) 'includeLeadForm': includeLeadForm};
   }
 }
 
@@ -34818,7 +34784,7 @@ class GoogleAdsSearchads360V23ResourcesSmartCampaignSettingPhoneNumber {
   core.Map<core.String, core.dynamic> toJson() {
     final countryCode = this.countryCode;
     final phoneNumber = this.phoneNumber;
-    return {'countryCode': ?countryCode, 'phoneNumber': ?phoneNumber};
+    return {if (countryCode != null) 'countryCode': countryCode, if (phoneNumber != null) 'phoneNumber': phoneNumber};
   }
 }
 
@@ -35031,18 +34997,18 @@ class GoogleAdsSearchads360V23ResourcesAccessibleBiddingStrategy {
     final targetSpend = this.targetSpend;
     final type = this.type;
     return {
-      'id': ?id,
-      'maximizeConversionValue': ?maximizeConversionValue,
-      'maximizeConversions': ?maximizeConversions,
-      'name': ?name,
-      'ownerCustomerId': ?ownerCustomerId,
-      'ownerDescriptiveName': ?ownerDescriptiveName,
-      'resourceName': ?resourceName,
-      'targetCpa': ?targetCpa,
-      'targetImpressionShare': ?targetImpressionShare,
-      'targetRoas': ?targetRoas,
-      'targetSpend': ?targetSpend,
-      'type': ?type,
+      if (id != null) 'id': id,
+      if (maximizeConversionValue != null) 'maximizeConversionValue': maximizeConversionValue,
+      if (maximizeConversions != null) 'maximizeConversions': maximizeConversions,
+      if (name != null) 'name': name,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (ownerDescriptiveName != null) 'ownerDescriptiveName': ownerDescriptiveName,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetCpa != null) 'targetCpa': targetCpa,
+      if (targetImpressionShare != null) 'targetImpressionShare': targetImpressionShare,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (targetSpend != null) 'targetSpend': targetSpend,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -35332,28 +35298,28 @@ class GoogleAdsSearchads360V23ResourcesAccountBudget {
     final status = this.status;
     final totalAdjustmentsMicros = this.totalAdjustmentsMicros;
     return {
-      'adjustedSpendingLimitMicros': ?adjustedSpendingLimitMicros,
-      'adjustedSpendingLimitType': ?adjustedSpendingLimitType,
-      'amountServedMicros': ?amountServedMicros,
-      'approvedEndDateTime': ?approvedEndDateTime,
-      'approvedEndTimeType': ?approvedEndTimeType,
-      'approvedSpendingLimitMicros': ?approvedSpendingLimitMicros,
-      'approvedSpendingLimitType': ?approvedSpendingLimitType,
-      'approvedStartDateTime': ?approvedStartDateTime,
-      'billingSetup': ?billingSetup,
-      'id': ?id,
-      'name': ?name,
-      'notes': ?notes,
-      'pendingProposal': ?pendingProposal,
-      'proposedEndDateTime': ?proposedEndDateTime,
-      'proposedEndTimeType': ?proposedEndTimeType,
-      'proposedSpendingLimitMicros': ?proposedSpendingLimitMicros,
-      'proposedSpendingLimitType': ?proposedSpendingLimitType,
-      'proposedStartDateTime': ?proposedStartDateTime,
-      'purchaseOrderNumber': ?purchaseOrderNumber,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'totalAdjustmentsMicros': ?totalAdjustmentsMicros,
+      if (adjustedSpendingLimitMicros != null) 'adjustedSpendingLimitMicros': adjustedSpendingLimitMicros,
+      if (adjustedSpendingLimitType != null) 'adjustedSpendingLimitType': adjustedSpendingLimitType,
+      if (amountServedMicros != null) 'amountServedMicros': amountServedMicros,
+      if (approvedEndDateTime != null) 'approvedEndDateTime': approvedEndDateTime,
+      if (approvedEndTimeType != null) 'approvedEndTimeType': approvedEndTimeType,
+      if (approvedSpendingLimitMicros != null) 'approvedSpendingLimitMicros': approvedSpendingLimitMicros,
+      if (approvedSpendingLimitType != null) 'approvedSpendingLimitType': approvedSpendingLimitType,
+      if (approvedStartDateTime != null) 'approvedStartDateTime': approvedStartDateTime,
+      if (billingSetup != null) 'billingSetup': billingSetup,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (pendingProposal != null) 'pendingProposal': pendingProposal,
+      if (proposedEndDateTime != null) 'proposedEndDateTime': proposedEndDateTime,
+      if (proposedEndTimeType != null) 'proposedEndTimeType': proposedEndTimeType,
+      if (proposedSpendingLimitMicros != null) 'proposedSpendingLimitMicros': proposedSpendingLimitMicros,
+      if (proposedSpendingLimitType != null) 'proposedSpendingLimitType': proposedSpendingLimitType,
+      if (proposedStartDateTime != null) 'proposedStartDateTime': proposedStartDateTime,
+      if (purchaseOrderNumber != null) 'purchaseOrderNumber': purchaseOrderNumber,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (totalAdjustmentsMicros != null) 'totalAdjustmentsMicros': totalAdjustmentsMicros,
     };
   }
 }
@@ -35621,28 +35587,28 @@ class GoogleAdsSearchads360V23ResourcesAccountBudgetProposal {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'accountBudget': ?accountBudget,
-      'approvalDateTime': ?approvalDateTime,
-      'approvedEndDateTime': ?approvedEndDateTime,
-      'approvedEndTimeType': ?approvedEndTimeType,
-      'approvedSpendingLimitMicros': ?approvedSpendingLimitMicros,
-      'approvedSpendingLimitType': ?approvedSpendingLimitType,
-      'approvedStartDateTime': ?approvedStartDateTime,
-      'billingSetup': ?billingSetup,
-      'creationDateTime': ?creationDateTime,
-      'id': ?id,
-      'proposalType': ?proposalType,
-      'proposedEndDateTime': ?proposedEndDateTime,
-      'proposedEndTimeType': ?proposedEndTimeType,
-      'proposedName': ?proposedName,
-      'proposedNotes': ?proposedNotes,
-      'proposedPurchaseOrderNumber': ?proposedPurchaseOrderNumber,
-      'proposedSpendingLimitMicros': ?proposedSpendingLimitMicros,
-      'proposedSpendingLimitType': ?proposedSpendingLimitType,
-      'proposedStartDateTime': ?proposedStartDateTime,
-      'proposedStartTimeType': ?proposedStartTimeType,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (accountBudget != null) 'accountBudget': accountBudget,
+      if (approvalDateTime != null) 'approvalDateTime': approvalDateTime,
+      if (approvedEndDateTime != null) 'approvedEndDateTime': approvedEndDateTime,
+      if (approvedEndTimeType != null) 'approvedEndTimeType': approvedEndTimeType,
+      if (approvedSpendingLimitMicros != null) 'approvedSpendingLimitMicros': approvedSpendingLimitMicros,
+      if (approvedSpendingLimitType != null) 'approvedSpendingLimitType': approvedSpendingLimitType,
+      if (approvedStartDateTime != null) 'approvedStartDateTime': approvedStartDateTime,
+      if (billingSetup != null) 'billingSetup': billingSetup,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (id != null) 'id': id,
+      if (proposalType != null) 'proposalType': proposalType,
+      if (proposedEndDateTime != null) 'proposedEndDateTime': proposedEndDateTime,
+      if (proposedEndTimeType != null) 'proposedEndTimeType': proposedEndTimeType,
+      if (proposedName != null) 'proposedName': proposedName,
+      if (proposedNotes != null) 'proposedNotes': proposedNotes,
+      if (proposedPurchaseOrderNumber != null) 'proposedPurchaseOrderNumber': proposedPurchaseOrderNumber,
+      if (proposedSpendingLimitMicros != null) 'proposedSpendingLimitMicros': proposedSpendingLimitMicros,
+      if (proposedSpendingLimitType != null) 'proposedSpendingLimitType': proposedSpendingLimitType,
+      if (proposedStartDateTime != null) 'proposedStartDateTime': proposedStartDateTime,
+      if (proposedStartTimeType != null) 'proposedStartTimeType': proposedStartTimeType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -35728,11 +35694,11 @@ class GoogleAdsSearchads360V23ResourcesAccountLink {
     final thirdPartyAppAnalytics = this.thirdPartyAppAnalytics;
     final type = this.type;
     return {
-      'accountLinkId': ?accountLinkId,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'thirdPartyAppAnalytics': ?thirdPartyAppAnalytics,
-      'type': ?type,
+      if (accountLinkId != null) 'accountLinkId': accountLinkId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (thirdPartyAppAnalytics != null) 'thirdPartyAppAnalytics': thirdPartyAppAnalytics,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -36306,51 +36272,50 @@ class GoogleAdsSearchads360V23ResourcesAd {
     final urlCollections = this.urlCollections;
     final urlCustomParameters = this.urlCustomParameters;
     return {
-      'addedByGoogleAds': ?addedByGoogleAds,
-      'appAd': ?appAd,
-      'appEngagementAd': ?appEngagementAd,
-      'appPreRegistrationAd': ?appPreRegistrationAd,
-      'demandGenCarouselAd': ?demandGenCarouselAd,
-      'demandGenMultiAssetAd': ?demandGenMultiAssetAd,
-      'demandGenProductAd': ?demandGenProductAd,
-      'demandGenVideoResponsiveAd': ?demandGenVideoResponsiveAd,
-      'devicePreference': ?devicePreference,
-      'displayUploadAd': ?displayUploadAd,
-      'displayUrl': ?displayUrl,
-      'expandedDynamicSearchAd': ?expandedDynamicSearchAd,
-      'expandedTextAd': ?expandedTextAd,
-      'finalAppUrls': ?finalAppUrls,
-      'finalMobileUrls': ?finalMobileUrls,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'finalUrls': ?finalUrls,
-      'hotelAd': ?hotelAd,
-      'id': ?id,
-      'imageAd': ?imageAd,
-      'legacyAppInstallAd': ?legacyAppInstallAd,
-      'legacyResponsiveDisplayAd': ?legacyResponsiveDisplayAd,
-      'localAd': ?localAd,
-      'name': ?name,
-      'productAd': ?productAd,
-      'resourceName': ?resourceName,
-      'responsiveDisplayAd': ?responsiveDisplayAd,
-      'responsiveSearchAd': ?responsiveSearchAd,
-      'searchAds360ExpandedDynamicSearchAd':
-          ?searchAds360ExpandedDynamicSearchAd,
-      'searchAds360ExpandedTextAd': ?searchAds360ExpandedTextAd,
-      'searchAds360ResponsiveSearchAd': ?searchAds360ResponsiveSearchAd,
-      'searchAds360TextAd': ?searchAds360TextAd,
-      'shoppingComparisonListingAd': ?shoppingComparisonListingAd,
-      'shoppingProductAd': ?shoppingProductAd,
-      'shoppingSmartAd': ?shoppingSmartAd,
-      'smartCampaignAd': ?smartCampaignAd,
-      'syntheticContentInfo': ?syntheticContentInfo,
-      'systemManagedResourceSource': ?systemManagedResourceSource,
-      'textAd': ?textAd,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'travelAd': ?travelAd,
-      'type': ?type,
-      'urlCollections': ?urlCollections,
-      'urlCustomParameters': ?urlCustomParameters,
+      if (addedByGoogleAds != null) 'addedByGoogleAds': addedByGoogleAds,
+      if (appAd != null) 'appAd': appAd,
+      if (appEngagementAd != null) 'appEngagementAd': appEngagementAd,
+      if (appPreRegistrationAd != null) 'appPreRegistrationAd': appPreRegistrationAd,
+      if (demandGenCarouselAd != null) 'demandGenCarouselAd': demandGenCarouselAd,
+      if (demandGenMultiAssetAd != null) 'demandGenMultiAssetAd': demandGenMultiAssetAd,
+      if (demandGenProductAd != null) 'demandGenProductAd': demandGenProductAd,
+      if (demandGenVideoResponsiveAd != null) 'demandGenVideoResponsiveAd': demandGenVideoResponsiveAd,
+      if (devicePreference != null) 'devicePreference': devicePreference,
+      if (displayUploadAd != null) 'displayUploadAd': displayUploadAd,
+      if (displayUrl != null) 'displayUrl': displayUrl,
+      if (expandedDynamicSearchAd != null) 'expandedDynamicSearchAd': expandedDynamicSearchAd,
+      if (expandedTextAd != null) 'expandedTextAd': expandedTextAd,
+      if (finalAppUrls != null) 'finalAppUrls': finalAppUrls,
+      if (finalMobileUrls != null) 'finalMobileUrls': finalMobileUrls,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (finalUrls != null) 'finalUrls': finalUrls,
+      if (hotelAd != null) 'hotelAd': hotelAd,
+      if (id != null) 'id': id,
+      if (imageAd != null) 'imageAd': imageAd,
+      if (legacyAppInstallAd != null) 'legacyAppInstallAd': legacyAppInstallAd,
+      if (legacyResponsiveDisplayAd != null) 'legacyResponsiveDisplayAd': legacyResponsiveDisplayAd,
+      if (localAd != null) 'localAd': localAd,
+      if (name != null) 'name': name,
+      if (productAd != null) 'productAd': productAd,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (responsiveDisplayAd != null) 'responsiveDisplayAd': responsiveDisplayAd,
+      if (responsiveSearchAd != null) 'responsiveSearchAd': responsiveSearchAd,
+      if (searchAds360ExpandedDynamicSearchAd != null) 'searchAds360ExpandedDynamicSearchAd': searchAds360ExpandedDynamicSearchAd,
+      if (searchAds360ExpandedTextAd != null) 'searchAds360ExpandedTextAd': searchAds360ExpandedTextAd,
+      if (searchAds360ResponsiveSearchAd != null) 'searchAds360ResponsiveSearchAd': searchAds360ResponsiveSearchAd,
+      if (searchAds360TextAd != null) 'searchAds360TextAd': searchAds360TextAd,
+      if (shoppingComparisonListingAd != null) 'shoppingComparisonListingAd': shoppingComparisonListingAd,
+      if (shoppingProductAd != null) 'shoppingProductAd': shoppingProductAd,
+      if (shoppingSmartAd != null) 'shoppingSmartAd': shoppingSmartAd,
+      if (smartCampaignAd != null) 'smartCampaignAd': smartCampaignAd,
+      if (syntheticContentInfo != null) 'syntheticContentInfo': syntheticContentInfo,
+      if (systemManagedResourceSource != null) 'systemManagedResourceSource': systemManagedResourceSource,
+      if (textAd != null) 'textAd': textAd,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (travelAd != null) 'travelAd': travelAd,
+      if (type != null) 'type': type,
+      if (urlCollections != null) 'urlCollections': urlCollections,
+      if (urlCustomParameters != null) 'urlCustomParameters': urlCustomParameters,
     };
   }
 }
@@ -36983,55 +36948,55 @@ class GoogleAdsSearchads360V23ResourcesAdGroup {
     final urlCustomParameters = this.urlCustomParameters;
     final verticalAdsFormatSetting = this.verticalAdsFormatSetting;
     return {
-      'adRotationMode': ?adRotationMode,
-      'aiMaxAdGroupSetting': ?aiMaxAdGroupSetting,
-      'audienceSetting': ?audienceSetting,
-      'baseAdGroup': ?baseAdGroup,
-      'campaign': ?campaign,
-      'cpcBidMicros': ?cpcBidMicros,
-      'cpmBidMicros': ?cpmBidMicros,
-      'cpvBidMicros': ?cpvBidMicros,
-      'creationTime': ?creationTime,
-      'demandGenAdGroupSettings': ?demandGenAdGroupSettings,
-      'displayCustomBidDimension': ?displayCustomBidDimension,
-      'effectiveCpcBidMicros': ?effectiveCpcBidMicros,
-      'effectiveLabels': ?effectiveLabels,
-      'effectiveTargetCpaMicros': ?effectiveTargetCpaMicros,
-      'effectiveTargetCpaSource': ?effectiveTargetCpaSource,
-      'effectiveTargetCpc': ?effectiveTargetCpc,
-      'effectiveTargetCpcSource': ?effectiveTargetCpcSource,
-      'effectiveTargetRoas': ?effectiveTargetRoas,
-      'effectiveTargetRoasSource': ?effectiveTargetRoasSource,
-      'endDate': ?endDate,
-      'engineId': ?engineId,
-      'engineStatus': ?engineStatus,
-      'excludeDemographicExpansion': ?excludeDemographicExpansion,
-      'excludedParentAssetFieldTypes': ?excludedParentAssetFieldTypes,
-      'excludedParentAssetSetTypes': ?excludedParentAssetSetTypes,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'fixedCpmMicros': ?fixedCpmMicros,
-      'id': ?id,
-      'labels': ?labels,
-      'languageCode': ?languageCode,
-      'lastModifiedTime': ?lastModifiedTime,
-      'name': ?name,
-      'optimizedTargetingEnabled': ?optimizedTargetingEnabled,
-      'percentCpcBidMicros': ?percentCpcBidMicros,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'startDate': ?startDate,
-      'status': ?status,
-      'targetCpaMicros': ?targetCpaMicros,
-      'targetCpcMicros': ?targetCpcMicros,
-      'targetCpmMicros': ?targetCpmMicros,
-      'targetCpvMicros': ?targetCpvMicros,
-      'targetRoas': ?targetRoas,
-      'targetingSetting': ?targetingSetting,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'type': ?type,
-      'urlCustomParameters': ?urlCustomParameters,
-      'verticalAdsFormatSetting': ?verticalAdsFormatSetting,
+      if (adRotationMode != null) 'adRotationMode': adRotationMode,
+      if (aiMaxAdGroupSetting != null) 'aiMaxAdGroupSetting': aiMaxAdGroupSetting,
+      if (audienceSetting != null) 'audienceSetting': audienceSetting,
+      if (baseAdGroup != null) 'baseAdGroup': baseAdGroup,
+      if (campaign != null) 'campaign': campaign,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (cpmBidMicros != null) 'cpmBidMicros': cpmBidMicros,
+      if (cpvBidMicros != null) 'cpvBidMicros': cpvBidMicros,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (demandGenAdGroupSettings != null) 'demandGenAdGroupSettings': demandGenAdGroupSettings,
+      if (displayCustomBidDimension != null) 'displayCustomBidDimension': displayCustomBidDimension,
+      if (effectiveCpcBidMicros != null) 'effectiveCpcBidMicros': effectiveCpcBidMicros,
+      if (effectiveLabels != null) 'effectiveLabels': effectiveLabels,
+      if (effectiveTargetCpaMicros != null) 'effectiveTargetCpaMicros': effectiveTargetCpaMicros,
+      if (effectiveTargetCpaSource != null) 'effectiveTargetCpaSource': effectiveTargetCpaSource,
+      if (effectiveTargetCpc != null) 'effectiveTargetCpc': effectiveTargetCpc,
+      if (effectiveTargetCpcSource != null) 'effectiveTargetCpcSource': effectiveTargetCpcSource,
+      if (effectiveTargetRoas != null) 'effectiveTargetRoas': effectiveTargetRoas,
+      if (effectiveTargetRoasSource != null) 'effectiveTargetRoasSource': effectiveTargetRoasSource,
+      if (endDate != null) 'endDate': endDate,
+      if (engineId != null) 'engineId': engineId,
+      if (engineStatus != null) 'engineStatus': engineStatus,
+      if (excludeDemographicExpansion != null) 'excludeDemographicExpansion': excludeDemographicExpansion,
+      if (excludedParentAssetFieldTypes != null) 'excludedParentAssetFieldTypes': excludedParentAssetFieldTypes,
+      if (excludedParentAssetSetTypes != null) 'excludedParentAssetSetTypes': excludedParentAssetSetTypes,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (fixedCpmMicros != null) 'fixedCpmMicros': fixedCpmMicros,
+      if (id != null) 'id': id,
+      if (labels != null) 'labels': labels,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (name != null) 'name': name,
+      if (optimizedTargetingEnabled != null) 'optimizedTargetingEnabled': optimizedTargetingEnabled,
+      if (percentCpcBidMicros != null) 'percentCpcBidMicros': percentCpcBidMicros,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDate != null) 'startDate': startDate,
+      if (status != null) 'status': status,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
+      if (targetCpcMicros != null) 'targetCpcMicros': targetCpcMicros,
+      if (targetCpmMicros != null) 'targetCpmMicros': targetCpmMicros,
+      if (targetCpvMicros != null) 'targetCpvMicros': targetCpvMicros,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (targetingSetting != null) 'targetingSetting': targetingSetting,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (type != null) 'type': type,
+      if (urlCustomParameters != null) 'urlCustomParameters': urlCustomParameters,
+      if (verticalAdsFormatSetting != null) 'verticalAdsFormatSetting': verticalAdsFormatSetting,
     };
   }
 }
@@ -37279,22 +37244,22 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAd {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'actionItems': ?actionItems,
-      'ad': ?ad,
-      'adGroup': ?adGroup,
-      'adGroupAdAssetAutomationSettings': ?adGroupAdAssetAutomationSettings,
-      'adStrength': ?adStrength,
-      'creationTime': ?creationTime,
-      'effectiveLabels': ?effectiveLabels,
-      'engineId': ?engineId,
-      'engineStatus': ?engineStatus,
-      'labels': ?labels,
-      'lastModifiedTime': ?lastModifiedTime,
-      'policySummary': ?policySummary,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (actionItems != null) 'actionItems': actionItems,
+      if (ad != null) 'ad': ad,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (adGroupAdAssetAutomationSettings != null) 'adGroupAdAssetAutomationSettings': adGroupAdAssetAutomationSettings,
+      if (adStrength != null) 'adStrength': adStrength,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (effectiveLabels != null) 'effectiveLabels': effectiveLabels,
+      if (engineId != null) 'engineId': engineId,
+      if (engineStatus != null) 'engineStatus': engineStatus,
+      if (labels != null) 'labels': labels,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (policySummary != null) 'policySummary': policySummary,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -37379,8 +37344,8 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdAssetAutomationSetting {
     final assetAutomationStatus = this.assetAutomationStatus;
     final assetAutomationType = this.assetAutomationType;
     return {
-      'assetAutomationStatus': ?assetAutomationStatus,
-      'assetAutomationType': ?assetAutomationType,
+      if (assetAutomationStatus != null) 'assetAutomationStatus': assetAutomationStatus,
+      if (assetAutomationType != null) 'assetAutomationType': assetAutomationType,
     };
   }
 }
@@ -37440,9 +37405,9 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdAssetCombinationView {
     final resourceName = this.resourceName;
     final servedAssets = this.servedAssets;
     return {
-      'enabled': ?enabled,
-      'resourceName': ?resourceName,
-      'servedAssets': ?servedAssets,
+      if (enabled != null) 'enabled': enabled,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (servedAssets != null) 'servedAssets': servedAssets,
     };
   }
 }
@@ -37511,9 +37476,9 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdAssetPolicySummary {
     final policyTopicEntries = this.policyTopicEntries;
     final reviewStatus = this.reviewStatus;
     return {
-      'approvalStatus': ?approvalStatus,
-      'policyTopicEntries': ?policyTopicEntries,
-      'reviewStatus': ?reviewStatus,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (policyTopicEntries != null) 'policyTopicEntries': policyTopicEntries,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
     };
   }
 }
@@ -37740,15 +37705,15 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdAssetView {
     final resourceName = this.resourceName;
     final source = this.source;
     return {
-      'adGroupAd': ?adGroupAd,
-      'asset': ?asset,
-      'enabled': ?enabled,
-      'fieldType': ?fieldType,
-      'performanceLabel': ?performanceLabel,
-      'pinnedField': ?pinnedField,
-      'policySummary': ?policySummary,
-      'resourceName': ?resourceName,
-      'source': ?source,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (asset != null) 'asset': asset,
+      if (enabled != null) 'enabled': enabled,
+      if (fieldType != null) 'fieldType': fieldType,
+      if (performanceLabel != null) 'performanceLabel': performanceLabel,
+      if (pinnedField != null) 'pinnedField': pinnedField,
+      if (policySummary != null) 'policySummary': policySummary,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -37803,10 +37768,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdEffectiveLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'adGroupAd': ?adGroupAd,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -37857,10 +37822,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'adGroupAd': ?adGroupAd,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -37929,9 +37894,9 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAdPolicySummary {
     final policyTopicEntries = this.policyTopicEntries;
     final reviewStatus = this.reviewStatus;
     return {
-      'approvalStatus': ?approvalStatus,
-      'policyTopicEntries': ?policyTopicEntries,
-      'reviewStatus': ?reviewStatus,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (policyTopicEntries != null) 'policyTopicEntries': policyTopicEntries,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
     };
   }
 }
@@ -38108,15 +38073,15 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAsset {
     final source = this.source;
     final status = this.status;
     return {
-      'adGroup': ?adGroup,
-      'asset': ?asset,
-      'fieldType': ?fieldType,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusDetails': ?primaryStatusDetails,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'source': ?source,
-      'status': ?status,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (asset != null) 'asset': asset,
+      if (fieldType != null) 'fieldType': fieldType,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusDetails != null) 'primaryStatusDetails': primaryStatusDetails,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (source != null) 'source': source,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -38177,10 +38142,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAssetSet {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'adGroup': ?adGroup,
-      'assetSet': ?assetSet,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -38206,7 +38171,7 @@ class GoogleAdsSearchads360V23ResourcesAdGroupAudienceView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -38368,18 +38333,18 @@ class GoogleAdsSearchads360V23ResourcesAdGroupBidModifier {
     final hotelLengthOfStay = this.hotelLengthOfStay;
     final resourceName = this.resourceName;
     return {
-      'adGroup': ?adGroup,
-      'baseAdGroup': ?baseAdGroup,
-      'bidModifier': ?bidModifier,
-      'bidModifierSource': ?bidModifierSource,
-      'criterionId': ?criterionId,
-      'device': ?device,
-      'hotelAdvanceBookingWindow': ?hotelAdvanceBookingWindow,
-      'hotelCheckInDateRange': ?hotelCheckInDateRange,
-      'hotelCheckInDay': ?hotelCheckInDay,
-      'hotelDateSelectionType': ?hotelDateSelectionType,
-      'hotelLengthOfStay': ?hotelLengthOfStay,
-      'resourceName': ?resourceName,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (baseAdGroup != null) 'baseAdGroup': baseAdGroup,
+      if (bidModifier != null) 'bidModifier': bidModifier,
+      if (bidModifierSource != null) 'bidModifierSource': bidModifierSource,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (device != null) 'device': device,
+      if (hotelAdvanceBookingWindow != null) 'hotelAdvanceBookingWindow': hotelAdvanceBookingWindow,
+      if (hotelCheckInDateRange != null) 'hotelCheckInDateRange': hotelCheckInDateRange,
+      if (hotelCheckInDay != null) 'hotelCheckInDay': hotelCheckInDay,
+      if (hotelDateSelectionType != null) 'hotelDateSelectionType': hotelDateSelectionType,
+      if (hotelLengthOfStay != null) 'hotelLengthOfStay': hotelLengthOfStay,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -39247,72 +39212,72 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterion {
     final youtubeChannel = this.youtubeChannel;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'adGroup': ?adGroup,
-      'ageRange': ?ageRange,
-      'appPaymentModel': ?appPaymentModel,
-      'approvalStatus': ?approvalStatus,
-      'audience': ?audience,
-      'bidModifier': ?bidModifier,
-      'brandList': ?brandList,
-      'combinedAudience': ?combinedAudience,
-      'cpcBidMicros': ?cpcBidMicros,
-      'cpmBidMicros': ?cpmBidMicros,
-      'cpvBidMicros': ?cpvBidMicros,
-      'creationTime': ?creationTime,
-      'criterionId': ?criterionId,
-      'customAffinity': ?customAffinity,
-      'customAudience': ?customAudience,
-      'customIntent': ?customIntent,
-      'disapprovalReasons': ?disapprovalReasons,
-      'displayName': ?displayName,
-      'effectiveCpcBidMicros': ?effectiveCpcBidMicros,
-      'effectiveCpcBidSource': ?effectiveCpcBidSource,
-      'effectiveCpmBidMicros': ?effectiveCpmBidMicros,
-      'effectiveCpmBidSource': ?effectiveCpmBidSource,
-      'effectiveCpvBidMicros': ?effectiveCpvBidMicros,
-      'effectiveCpvBidSource': ?effectiveCpvBidSource,
-      'effectiveLabels': ?effectiveLabels,
-      'effectivePercentCpcBidMicros': ?effectivePercentCpcBidMicros,
-      'effectivePercentCpcBidSource': ?effectivePercentCpcBidSource,
-      'engineId': ?engineId,
-      'engineStatus': ?engineStatus,
-      'extendedDemographic': ?extendedDemographic,
-      'finalMobileUrls': ?finalMobileUrls,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'finalUrls': ?finalUrls,
-      'gender': ?gender,
-      'incomeRange': ?incomeRange,
-      'keyword': ?keyword,
-      'labels': ?labels,
-      'language': ?language,
-      'lastModifiedTime': ?lastModifiedTime,
-      'lifeEvent': ?lifeEvent,
-      'listingGroup': ?listingGroup,
-      'location': ?location,
-      'mobileAppCategory': ?mobileAppCategory,
-      'mobileApplication': ?mobileApplication,
-      'negative': ?negative,
-      'parentalStatus': ?parentalStatus,
-      'percentCpcBidMicros': ?percentCpcBidMicros,
-      'placement': ?placement,
-      'positionEstimates': ?positionEstimates,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'qualityInfo': ?qualityInfo,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'systemServingStatus': ?systemServingStatus,
-      'topic': ?topic,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'type': ?type,
-      'urlCustomParameters': ?urlCustomParameters,
-      'userInterest': ?userInterest,
-      'userList': ?userList,
-      'verticalAdsItemGroupRuleList': ?verticalAdsItemGroupRuleList,
-      'videoLineup': ?videoLineup,
-      'webpage': ?webpage,
-      'youtubeChannel': ?youtubeChannel,
-      'youtubeVideo': ?youtubeVideo,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (ageRange != null) 'ageRange': ageRange,
+      if (appPaymentModel != null) 'appPaymentModel': appPaymentModel,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (audience != null) 'audience': audience,
+      if (bidModifier != null) 'bidModifier': bidModifier,
+      if (brandList != null) 'brandList': brandList,
+      if (combinedAudience != null) 'combinedAudience': combinedAudience,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (cpmBidMicros != null) 'cpmBidMicros': cpmBidMicros,
+      if (cpvBidMicros != null) 'cpvBidMicros': cpvBidMicros,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (customAffinity != null) 'customAffinity': customAffinity,
+      if (customAudience != null) 'customAudience': customAudience,
+      if (customIntent != null) 'customIntent': customIntent,
+      if (disapprovalReasons != null) 'disapprovalReasons': disapprovalReasons,
+      if (displayName != null) 'displayName': displayName,
+      if (effectiveCpcBidMicros != null) 'effectiveCpcBidMicros': effectiveCpcBidMicros,
+      if (effectiveCpcBidSource != null) 'effectiveCpcBidSource': effectiveCpcBidSource,
+      if (effectiveCpmBidMicros != null) 'effectiveCpmBidMicros': effectiveCpmBidMicros,
+      if (effectiveCpmBidSource != null) 'effectiveCpmBidSource': effectiveCpmBidSource,
+      if (effectiveCpvBidMicros != null) 'effectiveCpvBidMicros': effectiveCpvBidMicros,
+      if (effectiveCpvBidSource != null) 'effectiveCpvBidSource': effectiveCpvBidSource,
+      if (effectiveLabels != null) 'effectiveLabels': effectiveLabels,
+      if (effectivePercentCpcBidMicros != null) 'effectivePercentCpcBidMicros': effectivePercentCpcBidMicros,
+      if (effectivePercentCpcBidSource != null) 'effectivePercentCpcBidSource': effectivePercentCpcBidSource,
+      if (engineId != null) 'engineId': engineId,
+      if (engineStatus != null) 'engineStatus': engineStatus,
+      if (extendedDemographic != null) 'extendedDemographic': extendedDemographic,
+      if (finalMobileUrls != null) 'finalMobileUrls': finalMobileUrls,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (finalUrls != null) 'finalUrls': finalUrls,
+      if (gender != null) 'gender': gender,
+      if (incomeRange != null) 'incomeRange': incomeRange,
+      if (keyword != null) 'keyword': keyword,
+      if (labels != null) 'labels': labels,
+      if (language != null) 'language': language,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (lifeEvent != null) 'lifeEvent': lifeEvent,
+      if (listingGroup != null) 'listingGroup': listingGroup,
+      if (location != null) 'location': location,
+      if (mobileAppCategory != null) 'mobileAppCategory': mobileAppCategory,
+      if (mobileApplication != null) 'mobileApplication': mobileApplication,
+      if (negative != null) 'negative': negative,
+      if (parentalStatus != null) 'parentalStatus': parentalStatus,
+      if (percentCpcBidMicros != null) 'percentCpcBidMicros': percentCpcBidMicros,
+      if (placement != null) 'placement': placement,
+      if (positionEstimates != null) 'positionEstimates': positionEstimates,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (qualityInfo != null) 'qualityInfo': qualityInfo,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (systemServingStatus != null) 'systemServingStatus': systemServingStatus,
+      if (topic != null) 'topic': topic,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (type != null) 'type': type,
+      if (urlCustomParameters != null) 'urlCustomParameters': urlCustomParameters,
+      if (userInterest != null) 'userInterest': userInterest,
+      if (userList != null) 'userList': userList,
+      if (verticalAdsItemGroupRuleList != null) 'verticalAdsItemGroupRuleList': verticalAdsItemGroupRuleList,
+      if (videoLineup != null) 'videoLineup': videoLineup,
+      if (webpage != null) 'webpage': webpage,
+      if (youtubeChannel != null) 'youtubeChannel': youtubeChannel,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -39386,11 +39351,11 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterionCustomizer {
     final status = this.status;
     final value = this.value;
     return {
-      'adGroupCriterion': ?adGroupCriterion,
-      'customizerAttribute': ?customizerAttribute,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'value': ?value,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (customizerAttribute != null) 'customizerAttribute': customizerAttribute,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -39445,10 +39410,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterionEffectiveLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'adGroupCriterion': ?adGroupCriterion,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -39500,10 +39465,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterionLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'adGroupCriterion': ?adGroupCriterion,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -39638,15 +39603,15 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCriterionSimulation {
     final startDate = this.startDate;
     final type = this.type;
     return {
-      'adGroupId': ?adGroupId,
-      'cpcBidPointList': ?cpcBidPointList,
-      'criterionId': ?criterionId,
-      'endDate': ?endDate,
-      'modificationMethod': ?modificationMethod,
-      'percentCpcBidPointList': ?percentCpcBidPointList,
-      'resourceName': ?resourceName,
-      'startDate': ?startDate,
-      'type': ?type,
+      if (adGroupId != null) 'adGroupId': adGroupId,
+      if (cpcBidPointList != null) 'cpcBidPointList': cpcBidPointList,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (endDate != null) 'endDate': endDate,
+      if (modificationMethod != null) 'modificationMethod': modificationMethod,
+      if (percentCpcBidPointList != null) 'percentCpcBidPointList': percentCpcBidPointList,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDate != null) 'startDate': startDate,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -39717,11 +39682,11 @@ class GoogleAdsSearchads360V23ResourcesAdGroupCustomizer {
     final status = this.status;
     final value = this.value;
     return {
-      'adGroup': ?adGroup,
-      'customizerAttribute': ?customizerAttribute,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'value': ?value,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (customizerAttribute != null) 'customizerAttribute': customizerAttribute,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -39776,10 +39741,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupEffectiveLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'adGroup': ?adGroup,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -39830,10 +39795,10 @@ class GoogleAdsSearchads360V23ResourcesAdGroupLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'adGroup': ?adGroup,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -39983,16 +39948,16 @@ class GoogleAdsSearchads360V23ResourcesAdGroupSimulation {
     final targetRoasPointList = this.targetRoasPointList;
     final type = this.type;
     return {
-      'adGroupId': ?adGroupId,
-      'cpcBidPointList': ?cpcBidPointList,
-      'cpvBidPointList': ?cpvBidPointList,
-      'endDate': ?endDate,
-      'modificationMethod': ?modificationMethod,
-      'resourceName': ?resourceName,
-      'startDate': ?startDate,
-      'targetCpaPointList': ?targetCpaPointList,
-      'targetRoasPointList': ?targetRoasPointList,
-      'type': ?type,
+      if (adGroupId != null) 'adGroupId': adGroupId,
+      if (cpcBidPointList != null) 'cpcBidPointList': cpcBidPointList,
+      if (cpvBidPointList != null) 'cpvBidPointList': cpvBidPointList,
+      if (endDate != null) 'endDate': endDate,
+      if (modificationMethod != null) 'modificationMethod': modificationMethod,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDate != null) 'startDate': startDate,
+      if (targetCpaPointList != null) 'targetCpaPointList': targetCpaPointList,
+      if (targetRoasPointList != null) 'targetRoasPointList': targetRoasPointList,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -40059,10 +40024,10 @@ class GoogleAdsSearchads360V23ResourcesAdParameter {
     final parameterIndex = this.parameterIndex;
     final resourceName = this.resourceName;
     return {
-      'adGroupCriterion': ?adGroupCriterion,
-      'insertionText': ?insertionText,
-      'parameterIndex': ?parameterIndex,
-      'resourceName': ?resourceName,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (insertionText != null) 'insertionText': insertionText,
+      if (parameterIndex != null) 'parameterIndex': parameterIndex,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -40085,7 +40050,7 @@ class GoogleAdsSearchads360V23ResourcesAdScheduleView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -40127,8 +40092,8 @@ class GoogleAdsSearchads360V23ResourcesAdStrengthActionItem {
     final actionItemType = this.actionItemType;
     final addAssetDetails = this.addAssetDetails;
     return {
-      'actionItemType': ?actionItemType,
-      'addAssetDetails': ?addAssetDetails,
+      if (actionItemType != null) 'actionItemType': actionItemType,
+      if (addAssetDetails != null) 'addAssetDetails': addAssetDetails,
     };
   }
 }
@@ -40154,7 +40119,7 @@ class GoogleAdsSearchads360V23ResourcesAdvertisingPartnerIdentifier {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customer = this.customer;
-    return {'customer': ?customer};
+    return {if (customer != null) 'customer': customer};
   }
 }
 
@@ -40177,7 +40142,7 @@ class GoogleAdsSearchads360V23ResourcesAdvertisingPartnerLinkInvitationIdentifie
 
   core.Map<core.String, core.dynamic> toJson() {
     final customer = this.customer;
-    return {'customer': ?customer};
+    return {if (customer != null) 'customer': customer};
   }
 }
 
@@ -40206,7 +40171,7 @@ class GoogleAdsSearchads360V23ResourcesAgeRangeView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -40271,11 +40236,11 @@ class GoogleAdsSearchads360V23ResourcesAiMaxSearchTermAdCombinationView {
     final resourceName = this.resourceName;
     final searchTerm = this.searchTerm;
     return {
-      'adGroup': ?adGroup,
-      'headline': ?headline,
-      'landingPage': ?landingPage,
-      'resourceName': ?resourceName,
-      'searchTerm': ?searchTerm,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (headline != null) 'headline': headline,
+      if (landingPage != null) 'landingPage': landingPage,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchTerm != null) 'searchTerm': searchTerm,
     };
   }
 }
@@ -40372,13 +40337,13 @@ class GoogleAdsSearchads360V23ResourcesAndroidPrivacySharedKeyGoogleAdGroup {
     final resourceName = this.resourceName;
     final sharedAdGroupKey = this.sharedAdGroupKey;
     return {
-      'adGroupId': ?adGroupId,
-      'androidPrivacyInteractionDate': ?androidPrivacyInteractionDate,
-      'androidPrivacyInteractionType': ?androidPrivacyInteractionType,
-      'androidPrivacyNetworkType': ?androidPrivacyNetworkType,
-      'campaignId': ?campaignId,
-      'resourceName': ?resourceName,
-      'sharedAdGroupKey': ?sharedAdGroupKey,
+      if (adGroupId != null) 'adGroupId': adGroupId,
+      if (androidPrivacyInteractionDate != null) 'androidPrivacyInteractionDate': androidPrivacyInteractionDate,
+      if (androidPrivacyInteractionType != null) 'androidPrivacyInteractionType': androidPrivacyInteractionType,
+      if (androidPrivacyNetworkType != null) 'androidPrivacyNetworkType': androidPrivacyNetworkType,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sharedAdGroupKey != null) 'sharedAdGroupKey': sharedAdGroupKey,
     };
   }
 }
@@ -40452,11 +40417,11 @@ class GoogleAdsSearchads360V23ResourcesAndroidPrivacySharedKeyGoogleCampaign {
     final resourceName = this.resourceName;
     final sharedCampaignKey = this.sharedCampaignKey;
     return {
-      'androidPrivacyInteractionDate': ?androidPrivacyInteractionDate,
-      'androidPrivacyInteractionType': ?androidPrivacyInteractionType,
-      'campaignId': ?campaignId,
-      'resourceName': ?resourceName,
-      'sharedCampaignKey': ?sharedCampaignKey,
+      if (androidPrivacyInteractionDate != null) 'androidPrivacyInteractionDate': androidPrivacyInteractionDate,
+      if (androidPrivacyInteractionType != null) 'androidPrivacyInteractionType': androidPrivacyInteractionType,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sharedCampaignKey != null) 'sharedCampaignKey': sharedCampaignKey,
     };
   }
 }
@@ -40545,12 +40510,12 @@ class GoogleAdsSearchads360V23ResourcesAndroidPrivacySharedKeyGoogleNetworkType 
     final resourceName = this.resourceName;
     final sharedNetworkTypeKey = this.sharedNetworkTypeKey;
     return {
-      'androidPrivacyInteractionDate': ?androidPrivacyInteractionDate,
-      'androidPrivacyInteractionType': ?androidPrivacyInteractionType,
-      'androidPrivacyNetworkType': ?androidPrivacyNetworkType,
-      'campaignId': ?campaignId,
-      'resourceName': ?resourceName,
-      'sharedNetworkTypeKey': ?sharedNetworkTypeKey,
+      if (androidPrivacyInteractionDate != null) 'androidPrivacyInteractionDate': androidPrivacyInteractionDate,
+      if (androidPrivacyInteractionType != null) 'androidPrivacyInteractionType': androidPrivacyInteractionType,
+      if (androidPrivacyNetworkType != null) 'androidPrivacyNetworkType': androidPrivacyNetworkType,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sharedNetworkTypeKey != null) 'sharedNetworkTypeKey': sharedNetworkTypeKey,
     };
   }
 }
@@ -41206,58 +41171,58 @@ class GoogleAdsSearchads360V23ResourcesAsset {
     final urlCustomParameters = this.urlCustomParameters;
     final youtubeVideoAsset = this.youtubeVideoAsset;
     return {
-      'appDeepLinkAsset': ?appDeepLinkAsset,
-      'bookOnGoogleAsset': ?bookOnGoogleAsset,
-      'businessMessageAsset': ?businessMessageAsset,
-      'callAsset': ?callAsset,
-      'callToActionAsset': ?callToActionAsset,
-      'calloutAsset': ?calloutAsset,
-      'creationTime': ?creationTime,
-      'demandGenCarouselCardAsset': ?demandGenCarouselCardAsset,
-      'dynamicCustomAsset': ?dynamicCustomAsset,
-      'dynamicEducationAsset': ?dynamicEducationAsset,
-      'dynamicFlightsAsset': ?dynamicFlightsAsset,
-      'dynamicHotelsAndRentalsAsset': ?dynamicHotelsAndRentalsAsset,
-      'dynamicJobsAsset': ?dynamicJobsAsset,
-      'dynamicLocalAsset': ?dynamicLocalAsset,
-      'dynamicRealEstateAsset': ?dynamicRealEstateAsset,
-      'dynamicTravelAsset': ?dynamicTravelAsset,
-      'engineStatus': ?engineStatus,
-      'fieldTypePolicySummaries': ?fieldTypePolicySummaries,
-      'finalMobileUrls': ?finalMobileUrls,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'finalUrls': ?finalUrls,
-      'hotelCalloutAsset': ?hotelCalloutAsset,
-      'hotelPropertyAsset': ?hotelPropertyAsset,
-      'id': ?id,
-      'imageAsset': ?imageAsset,
-      'lastModifiedTime': ?lastModifiedTime,
-      'leadFormAsset': ?leadFormAsset,
-      'locationAsset': ?locationAsset,
-      'mediaBundleAsset': ?mediaBundleAsset,
-      'mobileAppAsset': ?mobileAppAsset,
-      'name': ?name,
-      'orientation': ?orientation,
-      'pageFeedAsset': ?pageFeedAsset,
-      'policySummary': ?policySummary,
-      'priceAsset': ?priceAsset,
-      'promotionAsset': ?promotionAsset,
-      'resourceName': ?resourceName,
-      'searchAds360CallAsset': ?searchAds360CallAsset,
-      'searchAds360CalloutAsset': ?searchAds360CalloutAsset,
-      'searchAds360LocationAsset': ?searchAds360LocationAsset,
-      'searchAds360PageFeedAsset': ?searchAds360PageFeedAsset,
-      'searchAds360SitelinkAsset': ?searchAds360SitelinkAsset,
-      'sitelinkAsset': ?sitelinkAsset,
-      'source': ?source,
-      'status': ?status,
-      'structuredSnippetAsset': ?structuredSnippetAsset,
-      'syntheticContentInfo': ?syntheticContentInfo,
-      'textAsset': ?textAsset,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'type': ?type,
-      'urlCustomParameters': ?urlCustomParameters,
-      'youtubeVideoAsset': ?youtubeVideoAsset,
+      if (appDeepLinkAsset != null) 'appDeepLinkAsset': appDeepLinkAsset,
+      if (bookOnGoogleAsset != null) 'bookOnGoogleAsset': bookOnGoogleAsset,
+      if (businessMessageAsset != null) 'businessMessageAsset': businessMessageAsset,
+      if (callAsset != null) 'callAsset': callAsset,
+      if (callToActionAsset != null) 'callToActionAsset': callToActionAsset,
+      if (calloutAsset != null) 'calloutAsset': calloutAsset,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (demandGenCarouselCardAsset != null) 'demandGenCarouselCardAsset': demandGenCarouselCardAsset,
+      if (dynamicCustomAsset != null) 'dynamicCustomAsset': dynamicCustomAsset,
+      if (dynamicEducationAsset != null) 'dynamicEducationAsset': dynamicEducationAsset,
+      if (dynamicFlightsAsset != null) 'dynamicFlightsAsset': dynamicFlightsAsset,
+      if (dynamicHotelsAndRentalsAsset != null) 'dynamicHotelsAndRentalsAsset': dynamicHotelsAndRentalsAsset,
+      if (dynamicJobsAsset != null) 'dynamicJobsAsset': dynamicJobsAsset,
+      if (dynamicLocalAsset != null) 'dynamicLocalAsset': dynamicLocalAsset,
+      if (dynamicRealEstateAsset != null) 'dynamicRealEstateAsset': dynamicRealEstateAsset,
+      if (dynamicTravelAsset != null) 'dynamicTravelAsset': dynamicTravelAsset,
+      if (engineStatus != null) 'engineStatus': engineStatus,
+      if (fieldTypePolicySummaries != null) 'fieldTypePolicySummaries': fieldTypePolicySummaries,
+      if (finalMobileUrls != null) 'finalMobileUrls': finalMobileUrls,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (finalUrls != null) 'finalUrls': finalUrls,
+      if (hotelCalloutAsset != null) 'hotelCalloutAsset': hotelCalloutAsset,
+      if (hotelPropertyAsset != null) 'hotelPropertyAsset': hotelPropertyAsset,
+      if (id != null) 'id': id,
+      if (imageAsset != null) 'imageAsset': imageAsset,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (leadFormAsset != null) 'leadFormAsset': leadFormAsset,
+      if (locationAsset != null) 'locationAsset': locationAsset,
+      if (mediaBundleAsset != null) 'mediaBundleAsset': mediaBundleAsset,
+      if (mobileAppAsset != null) 'mobileAppAsset': mobileAppAsset,
+      if (name != null) 'name': name,
+      if (orientation != null) 'orientation': orientation,
+      if (pageFeedAsset != null) 'pageFeedAsset': pageFeedAsset,
+      if (policySummary != null) 'policySummary': policySummary,
+      if (priceAsset != null) 'priceAsset': priceAsset,
+      if (promotionAsset != null) 'promotionAsset': promotionAsset,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchAds360CallAsset != null) 'searchAds360CallAsset': searchAds360CallAsset,
+      if (searchAds360CalloutAsset != null) 'searchAds360CalloutAsset': searchAds360CalloutAsset,
+      if (searchAds360LocationAsset != null) 'searchAds360LocationAsset': searchAds360LocationAsset,
+      if (searchAds360PageFeedAsset != null) 'searchAds360PageFeedAsset': searchAds360PageFeedAsset,
+      if (searchAds360SitelinkAsset != null) 'searchAds360SitelinkAsset': searchAds360SitelinkAsset,
+      if (sitelinkAsset != null) 'sitelinkAsset': sitelinkAsset,
+      if (source != null) 'source': source,
+      if (status != null) 'status': status,
+      if (structuredSnippetAsset != null) 'structuredSnippetAsset': structuredSnippetAsset,
+      if (syntheticContentInfo != null) 'syntheticContentInfo': syntheticContentInfo,
+      if (textAsset != null) 'textAsset': textAsset,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (type != null) 'type': type,
+      if (urlCustomParameters != null) 'urlCustomParameters': urlCustomParameters,
+      if (youtubeVideoAsset != null) 'youtubeVideoAsset': youtubeVideoAsset,
     };
   }
 }
@@ -41286,7 +41251,7 @@ class GoogleAdsSearchads360V23ResourcesAssetCoverage {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adStrengthActionItems = this.adStrengthActionItems;
-    return {'adStrengthActionItems': ?adStrengthActionItems};
+    return {if (adStrengthActionItems != null) 'adStrengthActionItems': adStrengthActionItems};
   }
 }
 
@@ -41385,9 +41350,9 @@ class GoogleAdsSearchads360V23ResourcesAssetFieldTypePolicySummary {
     final assetSource = this.assetSource;
     final policySummaryInfo = this.policySummaryInfo;
     return {
-      'assetFieldType': ?assetFieldType,
-      'assetSource': ?assetSource,
-      'policySummaryInfo': ?policySummaryInfo,
+      if (assetFieldType != null) 'assetFieldType': assetFieldType,
+      if (assetSource != null) 'assetSource': assetSource,
+      if (policySummaryInfo != null) 'policySummaryInfo': policySummaryInfo,
     };
   }
 }
@@ -41471,7 +41436,7 @@ class GoogleAdsSearchads360V23ResourcesAssetFieldTypeView {
   core.Map<core.String, core.dynamic> toJson() {
     final fieldType = this.fieldType;
     final resourceName = this.resourceName;
-    return {'fieldType': ?fieldType, 'resourceName': ?resourceName};
+    return {if (fieldType != null) 'fieldType': fieldType, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -41644,19 +41609,19 @@ class GoogleAdsSearchads360V23ResourcesAssetGroup {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'adStrength': ?adStrength,
-      'assetCoverage': ?assetCoverage,
-      'campaign': ?campaign,
-      'finalMobileUrls': ?finalMobileUrls,
-      'finalUrls': ?finalUrls,
-      'id': ?id,
-      'name': ?name,
-      'path1': ?path1,
-      'path2': ?path2,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (adStrength != null) 'adStrength': adStrength,
+      if (assetCoverage != null) 'assetCoverage': assetCoverage,
+      if (campaign != null) 'campaign': campaign,
+      if (finalMobileUrls != null) 'finalMobileUrls': finalMobileUrls,
+      if (finalUrls != null) 'finalUrls': finalUrls,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (path1 != null) 'path1': path1,
+      if (path2 != null) 'path2': path2,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -41847,16 +41812,16 @@ class GoogleAdsSearchads360V23ResourcesAssetGroupAsset {
     final source = this.source;
     final status = this.status;
     return {
-      'asset': ?asset,
-      'assetGroup': ?assetGroup,
-      'fieldType': ?fieldType,
-      'policySummary': ?policySummary,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusDetails': ?primaryStatusDetails,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'source': ?source,
-      'status': ?status,
+      if (asset != null) 'asset': asset,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (fieldType != null) 'fieldType': fieldType,
+      if (policySummary != null) 'policySummary': policySummary,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusDetails != null) 'primaryStatusDetails': primaryStatusDetails,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (source != null) 'source': source,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -41888,7 +41853,7 @@ class GoogleAdsSearchads360V23ResourcesAssetGroupAssetCombinationData {
 
   core.Map<core.String, core.dynamic> toJson() {
     final assetCombinationServedAssets = this.assetCombinationServedAssets;
-    return {'assetCombinationServedAssets': ?assetCombinationServedAssets};
+    return {if (assetCombinationServedAssets != null) 'assetCombinationServedAssets': assetCombinationServedAssets};
   }
 }
 
@@ -41998,14 +41963,14 @@ class GoogleAdsSearchads360V23ResourcesAssetGroupListingGroupFilter {
     final resourceName = this.resourceName;
     final type = this.type;
     return {
-      'assetGroup': ?assetGroup,
-      'caseValue': ?caseValue,
-      'id': ?id,
-      'listingSource': ?listingSource,
-      'parentListingGroupFilter': ?parentListingGroupFilter,
-      'path': ?path,
-      'resourceName': ?resourceName,
-      'type': ?type,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (caseValue != null) 'caseValue': caseValue,
+      if (id != null) 'id': id,
+      if (listingSource != null) 'listingSource': listingSource,
+      if (parentListingGroupFilter != null) 'parentListingGroupFilter': parentListingGroupFilter,
+      if (path != null) 'path': path,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -42050,9 +42015,9 @@ class GoogleAdsSearchads360V23ResourcesAssetGroupProductGroupView {
     final assetGroupListingGroupFilter = this.assetGroupListingGroupFilter;
     final resourceName = this.resourceName;
     return {
-      'assetGroup': ?assetGroup,
-      'assetGroupListingGroupFilter': ?assetGroupListingGroupFilter,
-      'resourceName': ?resourceName,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (assetGroupListingGroupFilter != null) 'assetGroupListingGroupFilter': assetGroupListingGroupFilter,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -42156,12 +42121,12 @@ class GoogleAdsSearchads360V23ResourcesAssetGroupSignal {
     final resourceName = this.resourceName;
     final searchTheme = this.searchTheme;
     return {
-      'approvalStatus': ?approvalStatus,
-      'assetGroup': ?assetGroup,
-      'audience': ?audience,
-      'disapprovalReasons': ?disapprovalReasons,
-      'resourceName': ?resourceName,
-      'searchTheme': ?searchTheme,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (audience != null) 'audience': audience,
+      if (disapprovalReasons != null) 'disapprovalReasons': disapprovalReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchTheme != null) 'searchTheme': searchTheme,
     };
   }
 }
@@ -42206,8 +42171,8 @@ class GoogleAdsSearchads360V23ResourcesAssetGroupTopCombinationView {
     final assetGroupTopCombinations = this.assetGroupTopCombinations;
     final resourceName = this.resourceName;
     return {
-      'assetGroupTopCombinations': ?assetGroupTopCombinations,
-      'resourceName': ?resourceName,
+      if (assetGroupTopCombinations != null) 'assetGroupTopCombinations': assetGroupTopCombinations,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -42275,9 +42240,9 @@ class GoogleAdsSearchads360V23ResourcesAssetPolicySummary {
     final policyTopicEntries = this.policyTopicEntries;
     final reviewStatus = this.reviewStatus;
     return {
-      'approvalStatus': ?approvalStatus,
-      'policyTopicEntries': ?policyTopicEntries,
-      'reviewStatus': ?reviewStatus,
+      if (approvalStatus != null) 'approvalStatus': approvalStatus,
+      if (policyTopicEntries != null) 'policyTopicEntries': policyTopicEntries,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
     };
   }
 }
@@ -42457,17 +42422,17 @@ class GoogleAdsSearchads360V23ResourcesAssetSet {
     final status = this.status;
     final type = this.type;
     return {
-      'businessProfileLocationGroup': ?businessProfileLocationGroup,
-      'chainLocationGroup': ?chainLocationGroup,
-      'hotelPropertyData': ?hotelPropertyData,
-      'id': ?id,
-      'locationGroupParentAssetSetId': ?locationGroupParentAssetSetId,
-      'locationSet': ?locationSet,
-      'merchantCenterFeed': ?merchantCenterFeed,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
+      if (businessProfileLocationGroup != null) 'businessProfileLocationGroup': businessProfileLocationGroup,
+      if (chainLocationGroup != null) 'chainLocationGroup': chainLocationGroup,
+      if (hotelPropertyData != null) 'hotelPropertyData': hotelPropertyData,
+      if (id != null) 'id': id,
+      if (locationGroupParentAssetSetId != null) 'locationGroupParentAssetSetId': locationGroupParentAssetSetId,
+      if (locationSet != null) 'locationSet': locationSet,
+      if (merchantCenterFeed != null) 'merchantCenterFeed': merchantCenterFeed,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -42528,10 +42493,10 @@ class GoogleAdsSearchads360V23ResourcesAssetSetAsset {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'asset': ?asset,
-      'assetSet': ?assetSet,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (asset != null) 'asset': asset,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -42594,7 +42559,7 @@ class GoogleAdsSearchads360V23ResourcesAssetSetTypeView {
   core.Map<core.String, core.dynamic> toJson() {
     final assetSetType = this.assetSetType;
     final resourceName = this.resourceName;
-    return {'assetSetType': ?assetSetType, 'resourceName': ?resourceName};
+    return {if (assetSetType != null) 'assetSetType': assetSetType, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -42715,15 +42680,15 @@ class GoogleAdsSearchads360V23ResourcesAudience {
     final scope = this.scope;
     final status = this.status;
     return {
-      'assetGroup': ?assetGroup,
-      'description': ?description,
-      'dimensions': ?dimensions,
-      'exclusionDimension': ?exclusionDimension,
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'scope': ?scope,
-      'status': ?status,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (description != null) 'description': description,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (exclusionDimension != null) 'exclusionDimension': exclusionDimension,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (scope != null) 'scope': scope,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -42760,8 +42725,8 @@ class GoogleAdsSearchads360V23ResourcesBackgroundCheckVerificationArtifact {
     final caseUrl = this.caseUrl;
     final finalAdjudicationDateTime = this.finalAdjudicationDateTime;
     return {
-      'caseUrl': ?caseUrl,
-      'finalAdjudicationDateTime': ?finalAdjudicationDateTime,
+      if (caseUrl != null) 'caseUrl': caseUrl,
+      if (finalAdjudicationDateTime != null) 'finalAdjudicationDateTime': finalAdjudicationDateTime,
     };
   }
 }
@@ -42848,12 +42813,12 @@ class GoogleAdsSearchads360V23ResourcesBatchJob {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'id': ?id,
-      'longRunningOperation': ?longRunningOperation,
-      'metadata': ?metadata,
-      'nextAddSequenceToken': ?nextAddSequenceToken,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (id != null) 'id': id,
+      if (longRunningOperation != null) 'longRunningOperation': longRunningOperation,
+      if (metadata != null) 'metadata': metadata,
+      if (nextAddSequenceToken != null) 'nextAddSequenceToken': nextAddSequenceToken,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -43002,17 +42967,17 @@ class GoogleAdsSearchads360V23ResourcesBiddingDataExclusion {
     final startDateTime = this.startDateTime;
     final status = this.status;
     return {
-      'advertisingChannelTypes': ?advertisingChannelTypes,
-      'campaigns': ?campaigns,
-      'dataExclusionId': ?dataExclusionId,
-      'description': ?description,
-      'devices': ?devices,
-      'endDateTime': ?endDateTime,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'scope': ?scope,
-      'startDateTime': ?startDateTime,
-      'status': ?status,
+      if (advertisingChannelTypes != null) 'advertisingChannelTypes': advertisingChannelTypes,
+      if (campaigns != null) 'campaigns': campaigns,
+      if (dataExclusionId != null) 'dataExclusionId': dataExclusionId,
+      if (description != null) 'description': description,
+      if (devices != null) 'devices': devices,
+      if (endDateTime != null) 'endDateTime': endDateTime,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (scope != null) 'scope': scope,
+      if (startDateTime != null) 'startDateTime': startDateTime,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -43173,18 +43138,18 @@ class GoogleAdsSearchads360V23ResourcesBiddingSeasonalityAdjustment {
     final startDateTime = this.startDateTime;
     final status = this.status;
     return {
-      'advertisingChannelTypes': ?advertisingChannelTypes,
-      'campaigns': ?campaigns,
-      'conversionRateModifier': ?conversionRateModifier,
-      'description': ?description,
-      'devices': ?devices,
-      'endDateTime': ?endDateTime,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'scope': ?scope,
-      'seasonalityAdjustmentId': ?seasonalityAdjustmentId,
-      'startDateTime': ?startDateTime,
-      'status': ?status,
+      if (advertisingChannelTypes != null) 'advertisingChannelTypes': advertisingChannelTypes,
+      if (campaigns != null) 'campaigns': campaigns,
+      if (conversionRateModifier != null) 'conversionRateModifier': conversionRateModifier,
+      if (description != null) 'description': description,
+      if (devices != null) 'devices': devices,
+      if (endDateTime != null) 'endDateTime': endDateTime,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (scope != null) 'scope': scope,
+      if (seasonalityAdjustmentId != null) 'seasonalityAdjustmentId': seasonalityAdjustmentId,
+      if (startDateTime != null) 'startDateTime': startDateTime,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -43452,23 +43417,23 @@ class GoogleAdsSearchads360V23ResourcesBiddingStrategy {
     final targetSpend = this.targetSpend;
     final type = this.type;
     return {
-      'alignedCampaignBudgetId': ?alignedCampaignBudgetId,
-      'campaignCount': ?campaignCount,
-      'currencyCode': ?currencyCode,
-      'effectiveCurrencyCode': ?effectiveCurrencyCode,
-      'enhancedCpc': ?enhancedCpc,
-      'id': ?id,
-      'maximizeConversionValue': ?maximizeConversionValue,
-      'maximizeConversions': ?maximizeConversions,
-      'name': ?name,
-      'nonRemovedCampaignCount': ?nonRemovedCampaignCount,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'targetCpa': ?targetCpa,
-      'targetImpressionShare': ?targetImpressionShare,
-      'targetRoas': ?targetRoas,
-      'targetSpend': ?targetSpend,
-      'type': ?type,
+      if (alignedCampaignBudgetId != null) 'alignedCampaignBudgetId': alignedCampaignBudgetId,
+      if (campaignCount != null) 'campaignCount': campaignCount,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (effectiveCurrencyCode != null) 'effectiveCurrencyCode': effectiveCurrencyCode,
+      if (enhancedCpc != null) 'enhancedCpc': enhancedCpc,
+      if (id != null) 'id': id,
+      if (maximizeConversionValue != null) 'maximizeConversionValue': maximizeConversionValue,
+      if (maximizeConversions != null) 'maximizeConversions': maximizeConversions,
+      if (name != null) 'name': name,
+      if (nonRemovedCampaignCount != null) 'nonRemovedCampaignCount': nonRemovedCampaignCount,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (targetCpa != null) 'targetCpa': targetCpa,
+      if (targetImpressionShare != null) 'targetImpressionShare': targetImpressionShare,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (targetSpend != null) 'targetSpend': targetSpend,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -43593,14 +43558,14 @@ class GoogleAdsSearchads360V23ResourcesBiddingStrategySimulation {
     final targetRoasPointList = this.targetRoasPointList;
     final type = this.type;
     return {
-      'biddingStrategyId': ?biddingStrategyId,
-      'endDate': ?endDate,
-      'modificationMethod': ?modificationMethod,
-      'resourceName': ?resourceName,
-      'startDate': ?startDate,
-      'targetCpaPointList': ?targetCpaPointList,
-      'targetRoasPointList': ?targetRoasPointList,
-      'type': ?type,
+      if (biddingStrategyId != null) 'biddingStrategyId': biddingStrategyId,
+      if (endDate != null) 'endDate': endDate,
+      if (modificationMethod != null) 'modificationMethod': modificationMethod,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDate != null) 'startDate': startDate,
+      if (targetCpaPointList != null) 'targetCpaPointList': targetCpaPointList,
+      if (targetRoasPointList != null) 'targetRoasPointList': targetRoasPointList,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -43739,15 +43704,15 @@ class GoogleAdsSearchads360V23ResourcesBillingSetup {
     final startTimeType = this.startTimeType;
     final status = this.status;
     return {
-      'endDateTime': ?endDateTime,
-      'endTimeType': ?endTimeType,
-      'id': ?id,
-      'paymentsAccount': ?paymentsAccount,
-      'paymentsAccountInfo': ?paymentsAccountInfo,
-      'resourceName': ?resourceName,
-      'startDateTime': ?startDateTime,
-      'startTimeType': ?startTimeType,
-      'status': ?status,
+      if (endDateTime != null) 'endDateTime': endDateTime,
+      if (endTimeType != null) 'endTimeType': endTimeType,
+      if (id != null) 'id': id,
+      if (paymentsAccount != null) 'paymentsAccount': paymentsAccount,
+      if (paymentsAccountInfo != null) 'paymentsAccountInfo': paymentsAccountInfo,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDateTime != null) 'startDateTime': startDateTime,
+      if (startTimeType != null) 'startTimeType': startTimeType,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -43841,11 +43806,11 @@ class GoogleAdsSearchads360V23ResourcesBusinessRegistrationCheckVerificationArti
     final registrationType = this.registrationType;
     final rejectionReason = this.rejectionReason;
     return {
-      'checkId': ?checkId,
-      'registrationDocument': ?registrationDocument,
-      'registrationNumber': ?registrationNumber,
-      'registrationType': ?registrationType,
-      'rejectionReason': ?rejectionReason,
+      if (checkId != null) 'checkId': checkId,
+      if (registrationDocument != null) 'registrationDocument': registrationDocument,
+      if (registrationNumber != null) 'registrationNumber': registrationNumber,
+      if (registrationType != null) 'registrationType': registrationType,
+      if (rejectionReason != null) 'rejectionReason': rejectionReason,
     };
   }
 }
@@ -43875,7 +43840,7 @@ class GoogleAdsSearchads360V23ResourcesBusinessRegistrationDocument {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documentReadonly = this.documentReadonly;
-    return {'documentReadonly': ?documentReadonly};
+    return {if (documentReadonly != null) 'documentReadonly': documentReadonly};
   }
 }
 
@@ -43894,7 +43859,7 @@ class GoogleAdsSearchads360V23ResourcesBusinessRegistrationNumber {
 
   core.Map<core.String, core.dynamic> toJson() {
     final number = this.number;
-    return {'number': ?number};
+    return {if (number != null) 'number': number};
   }
 }
 
@@ -43932,9 +43897,9 @@ class GoogleAdsSearchads360V23ResourcesCallReportingSetting {
     final callConversionReportingEnabled = this.callConversionReportingEnabled;
     final callReportingEnabled = this.callReportingEnabled;
     return {
-      'callConversionAction': ?callConversionAction,
-      'callConversionReportingEnabled': ?callConversionReportingEnabled,
-      'callReportingEnabled': ?callReportingEnabled,
+      if (callConversionAction != null) 'callConversionAction': callConversionAction,
+      if (callConversionReportingEnabled != null) 'callConversionReportingEnabled': callConversionReportingEnabled,
+      if (callReportingEnabled != null) 'callReportingEnabled': callReportingEnabled,
     };
   }
 }
@@ -44048,15 +44013,15 @@ class GoogleAdsSearchads360V23ResourcesCallView {
     final startCallDateTime = this.startCallDateTime;
     final type = this.type;
     return {
-      'callDurationSeconds': ?callDurationSeconds,
-      'callStatus': ?callStatus,
-      'callTrackingDisplayLocation': ?callTrackingDisplayLocation,
-      'callerAreaCode': ?callerAreaCode,
-      'callerCountryCode': ?callerCountryCode,
-      'endCallDateTime': ?endCallDateTime,
-      'resourceName': ?resourceName,
-      'startCallDateTime': ?startCallDateTime,
-      'type': ?type,
+      if (callDurationSeconds != null) 'callDurationSeconds': callDurationSeconds,
+      if (callStatus != null) 'callStatus': callStatus,
+      if (callTrackingDisplayLocation != null) 'callTrackingDisplayLocation': callTrackingDisplayLocation,
+      if (callerAreaCode != null) 'callerAreaCode': callerAreaCode,
+      if (callerCountryCode != null) 'callerCountryCode': callerCountryCode,
+      if (endCallDateTime != null) 'endCallDateTime': endCallDateTime,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startCallDateTime != null) 'startCallDateTime': startCallDateTime,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -45240,85 +45205,84 @@ class GoogleAdsSearchads360V23ResourcesCampaign {
     final vanityPharma = this.vanityPharma;
     final videoBrandSafetySuitability = this.videoBrandSafetySuitability;
     return {
-      'accessibleBiddingStrategy': ?accessibleBiddingStrategy,
-      'adServingOptimizationStatus': ?adServingOptimizationStatus,
-      'advertisingChannelSubType': ?advertisingChannelSubType,
-      'advertisingChannelType': ?advertisingChannelType,
-      'aiMaxSetting': ?aiMaxSetting,
-      'appCampaignSetting': ?appCampaignSetting,
-      'assetAutomationSettings': ?assetAutomationSettings,
-      'audienceSetting': ?audienceSetting,
-      'baseCampaign': ?baseCampaign,
-      'biddingStrategy': ?biddingStrategy,
-      'biddingStrategySystemStatus': ?biddingStrategySystemStatus,
-      'biddingStrategyType': ?biddingStrategyType,
-      'brandGuidelines': ?brandGuidelines,
-      'brandGuidelinesEnabled': ?brandGuidelinesEnabled,
-      'campaignBudget': ?campaignBudget,
-      'campaignGroup': ?campaignGroup,
-      'commission': ?commission,
-      'containsEuPoliticalAdvertising': ?containsEuPoliticalAdvertising,
-      'demandGenCampaignSettings': ?demandGenCampaignSettings,
-      'dynamicSearchAdsSetting': ?dynamicSearchAdsSetting,
-      'effectiveLabels': ?effectiveLabels,
-      'endDateTime': ?endDateTime,
-      'engineId': ?engineId,
-      'excludedParentAssetFieldTypes': ?excludedParentAssetFieldTypes,
-      'excludedParentAssetSetTypes': ?excludedParentAssetSetTypes,
-      'experimentType': ?experimentType,
-      'feedTypes': ?feedTypes,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'frequencyCaps': ?frequencyCaps,
-      'geoTargetTypeSetting': ?geoTargetTypeSetting,
-      'hotelPropertyAssetSet': ?hotelPropertyAssetSet,
-      'hotelSetting': ?hotelSetting,
-      'id': ?id,
-      'keywordMatchType': ?keywordMatchType,
-      'labels': ?labels,
-      'lastModifiedTime': ?lastModifiedTime,
-      'listingType': ?listingType,
-      'localCampaignSetting': ?localCampaignSetting,
-      'localServicesCampaignSettings': ?localServicesCampaignSettings,
-      'manualCpa': ?manualCpa,
-      'manualCpc': ?manualCpc,
-      'manualCpm': ?manualCpm,
-      'manualCpv': ?manualCpv,
-      'maximizeConversionValue': ?maximizeConversionValue,
-      'maximizeConversions': ?maximizeConversions,
-      'missingEuPoliticalAdvertisingDeclaration':
-          ?missingEuPoliticalAdvertisingDeclaration,
-      'name': ?name,
-      'networkSettings': ?networkSettings,
-      'optimizationGoalSetting': ?optimizationGoalSetting,
-      'optimizationScore': ?optimizationScore,
-      'paymentMode': ?paymentMode,
-      'percentCpc': ?percentCpc,
-      'performanceMaxUpgrade': ?performanceMaxUpgrade,
-      'pmaxCampaignSettings': ?pmaxCampaignSettings,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'realTimeBiddingSetting': ?realTimeBiddingSetting,
-      'resourceName': ?resourceName,
-      'selectiveOptimization': ?selectiveOptimization,
-      'selectiveOptimizationMode': ?selectiveOptimizationMode,
-      'servingStatus': ?servingStatus,
-      'shoppingSetting': ?shoppingSetting,
-      'startDateTime': ?startDateTime,
-      'status': ?status,
-      'targetCpa': ?targetCpa,
-      'targetCpc': ?targetCpc,
-      'targetCpm': ?targetCpm,
-      'targetImpressionShare': ?targetImpressionShare,
-      'targetRoas': ?targetRoas,
-      'targetSpend': ?targetSpend,
-      'targetingSetting': ?targetingSetting,
-      'thirdPartyIntegrationPartners': ?thirdPartyIntegrationPartners,
-      'trackingSetting': ?trackingSetting,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'travelCampaignSettings': ?travelCampaignSettings,
-      'urlCustomParameters': ?urlCustomParameters,
-      'vanityPharma': ?vanityPharma,
-      'videoBrandSafetySuitability': ?videoBrandSafetySuitability,
+      if (accessibleBiddingStrategy != null) 'accessibleBiddingStrategy': accessibleBiddingStrategy,
+      if (adServingOptimizationStatus != null) 'adServingOptimizationStatus': adServingOptimizationStatus,
+      if (advertisingChannelSubType != null) 'advertisingChannelSubType': advertisingChannelSubType,
+      if (advertisingChannelType != null) 'advertisingChannelType': advertisingChannelType,
+      if (aiMaxSetting != null) 'aiMaxSetting': aiMaxSetting,
+      if (appCampaignSetting != null) 'appCampaignSetting': appCampaignSetting,
+      if (assetAutomationSettings != null) 'assetAutomationSettings': assetAutomationSettings,
+      if (audienceSetting != null) 'audienceSetting': audienceSetting,
+      if (baseCampaign != null) 'baseCampaign': baseCampaign,
+      if (biddingStrategy != null) 'biddingStrategy': biddingStrategy,
+      if (biddingStrategySystemStatus != null) 'biddingStrategySystemStatus': biddingStrategySystemStatus,
+      if (biddingStrategyType != null) 'biddingStrategyType': biddingStrategyType,
+      if (brandGuidelines != null) 'brandGuidelines': brandGuidelines,
+      if (brandGuidelinesEnabled != null) 'brandGuidelinesEnabled': brandGuidelinesEnabled,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (campaignGroup != null) 'campaignGroup': campaignGroup,
+      if (commission != null) 'commission': commission,
+      if (containsEuPoliticalAdvertising != null) 'containsEuPoliticalAdvertising': containsEuPoliticalAdvertising,
+      if (demandGenCampaignSettings != null) 'demandGenCampaignSettings': demandGenCampaignSettings,
+      if (dynamicSearchAdsSetting != null) 'dynamicSearchAdsSetting': dynamicSearchAdsSetting,
+      if (effectiveLabels != null) 'effectiveLabels': effectiveLabels,
+      if (endDateTime != null) 'endDateTime': endDateTime,
+      if (engineId != null) 'engineId': engineId,
+      if (excludedParentAssetFieldTypes != null) 'excludedParentAssetFieldTypes': excludedParentAssetFieldTypes,
+      if (excludedParentAssetSetTypes != null) 'excludedParentAssetSetTypes': excludedParentAssetSetTypes,
+      if (experimentType != null) 'experimentType': experimentType,
+      if (feedTypes != null) 'feedTypes': feedTypes,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (frequencyCaps != null) 'frequencyCaps': frequencyCaps,
+      if (geoTargetTypeSetting != null) 'geoTargetTypeSetting': geoTargetTypeSetting,
+      if (hotelPropertyAssetSet != null) 'hotelPropertyAssetSet': hotelPropertyAssetSet,
+      if (hotelSetting != null) 'hotelSetting': hotelSetting,
+      if (id != null) 'id': id,
+      if (keywordMatchType != null) 'keywordMatchType': keywordMatchType,
+      if (labels != null) 'labels': labels,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (listingType != null) 'listingType': listingType,
+      if (localCampaignSetting != null) 'localCampaignSetting': localCampaignSetting,
+      if (localServicesCampaignSettings != null) 'localServicesCampaignSettings': localServicesCampaignSettings,
+      if (manualCpa != null) 'manualCpa': manualCpa,
+      if (manualCpc != null) 'manualCpc': manualCpc,
+      if (manualCpm != null) 'manualCpm': manualCpm,
+      if (manualCpv != null) 'manualCpv': manualCpv,
+      if (maximizeConversionValue != null) 'maximizeConversionValue': maximizeConversionValue,
+      if (maximizeConversions != null) 'maximizeConversions': maximizeConversions,
+      if (missingEuPoliticalAdvertisingDeclaration != null) 'missingEuPoliticalAdvertisingDeclaration': missingEuPoliticalAdvertisingDeclaration,
+      if (name != null) 'name': name,
+      if (networkSettings != null) 'networkSettings': networkSettings,
+      if (optimizationGoalSetting != null) 'optimizationGoalSetting': optimizationGoalSetting,
+      if (optimizationScore != null) 'optimizationScore': optimizationScore,
+      if (paymentMode != null) 'paymentMode': paymentMode,
+      if (percentCpc != null) 'percentCpc': percentCpc,
+      if (performanceMaxUpgrade != null) 'performanceMaxUpgrade': performanceMaxUpgrade,
+      if (pmaxCampaignSettings != null) 'pmaxCampaignSettings': pmaxCampaignSettings,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (realTimeBiddingSetting != null) 'realTimeBiddingSetting': realTimeBiddingSetting,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (selectiveOptimization != null) 'selectiveOptimization': selectiveOptimization,
+      if (selectiveOptimizationMode != null) 'selectiveOptimizationMode': selectiveOptimizationMode,
+      if (servingStatus != null) 'servingStatus': servingStatus,
+      if (shoppingSetting != null) 'shoppingSetting': shoppingSetting,
+      if (startDateTime != null) 'startDateTime': startDateTime,
+      if (status != null) 'status': status,
+      if (targetCpa != null) 'targetCpa': targetCpa,
+      if (targetCpc != null) 'targetCpc': targetCpc,
+      if (targetCpm != null) 'targetCpm': targetCpm,
+      if (targetImpressionShare != null) 'targetImpressionShare': targetImpressionShare,
+      if (targetRoas != null) 'targetRoas': targetRoas,
+      if (targetSpend != null) 'targetSpend': targetSpend,
+      if (targetingSetting != null) 'targetingSetting': targetingSetting,
+      if (thirdPartyIntegrationPartners != null) 'thirdPartyIntegrationPartners': thirdPartyIntegrationPartners,
+      if (trackingSetting != null) 'trackingSetting': trackingSetting,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (travelCampaignSettings != null) 'travelCampaignSettings': travelCampaignSettings,
+      if (urlCustomParameters != null) 'urlCustomParameters': urlCustomParameters,
+      if (vanityPharma != null) 'vanityPharma': vanityPharma,
+      if (videoBrandSafetySuitability != null) 'videoBrandSafetySuitability': videoBrandSafetySuitability,
     };
   }
 }
@@ -45497,15 +45461,15 @@ class GoogleAdsSearchads360V23ResourcesCampaignAsset {
     final source = this.source;
     final status = this.status;
     return {
-      'asset': ?asset,
-      'campaign': ?campaign,
-      'fieldType': ?fieldType,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusDetails': ?primaryStatusDetails,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'source': ?source,
-      'status': ?status,
+      if (asset != null) 'asset': asset,
+      if (campaign != null) 'campaign': campaign,
+      if (fieldType != null) 'fieldType': fieldType,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusDetails != null) 'primaryStatusDetails': primaryStatusDetails,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (source != null) 'source': source,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -45566,10 +45530,10 @@ class GoogleAdsSearchads360V23ResourcesCampaignAssetSet {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'assetSet': ?assetSet,
-      'campaign': ?campaign,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (campaign != null) 'campaign': campaign,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -45596,7 +45560,7 @@ class GoogleAdsSearchads360V23ResourcesCampaignAudienceView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -45660,11 +45624,11 @@ class GoogleAdsSearchads360V23ResourcesCampaignBidModifier {
     final interactionType = this.interactionType;
     final resourceName = this.resourceName;
     return {
-      'bidModifier': ?bidModifier,
-      'campaign': ?campaign,
-      'criterionId': ?criterionId,
-      'interactionType': ?interactionType,
-      'resourceName': ?resourceName,
+      if (bidModifier != null) 'bidModifier': bidModifier,
+      if (campaign != null) 'campaign': campaign,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (interactionType != null) 'interactionType': interactionType,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -45936,28 +45900,24 @@ class GoogleAdsSearchads360V23ResourcesCampaignBudget {
     final totalAmountMicros = this.totalAmountMicros;
     final type = this.type;
     return {
-      'alignedBiddingStrategyId': ?alignedBiddingStrategyId,
-      'amountMicros': ?amountMicros,
-      'deliveryMethod': ?deliveryMethod,
-      'explicitlyShared': ?explicitlyShared,
-      'hasRecommendedBudget': ?hasRecommendedBudget,
-      'id': ?id,
-      'name': ?name,
-      'period': ?period,
-      'recommendedBudgetAmountMicros': ?recommendedBudgetAmountMicros,
-      'recommendedBudgetEstimatedChangeWeeklyClicks':
-          ?recommendedBudgetEstimatedChangeWeeklyClicks,
-      'recommendedBudgetEstimatedChangeWeeklyCostMicros':
-          ?recommendedBudgetEstimatedChangeWeeklyCostMicros,
-      'recommendedBudgetEstimatedChangeWeeklyInteractions':
-          ?recommendedBudgetEstimatedChangeWeeklyInteractions,
-      'recommendedBudgetEstimatedChangeWeeklyViews':
-          ?recommendedBudgetEstimatedChangeWeeklyViews,
-      'referenceCount': ?referenceCount,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'totalAmountMicros': ?totalAmountMicros,
-      'type': ?type,
+      if (alignedBiddingStrategyId != null) 'alignedBiddingStrategyId': alignedBiddingStrategyId,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (deliveryMethod != null) 'deliveryMethod': deliveryMethod,
+      if (explicitlyShared != null) 'explicitlyShared': explicitlyShared,
+      if (hasRecommendedBudget != null) 'hasRecommendedBudget': hasRecommendedBudget,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (period != null) 'period': period,
+      if (recommendedBudgetAmountMicros != null) 'recommendedBudgetAmountMicros': recommendedBudgetAmountMicros,
+      if (recommendedBudgetEstimatedChangeWeeklyClicks != null) 'recommendedBudgetEstimatedChangeWeeklyClicks': recommendedBudgetEstimatedChangeWeeklyClicks,
+      if (recommendedBudgetEstimatedChangeWeeklyCostMicros != null) 'recommendedBudgetEstimatedChangeWeeklyCostMicros': recommendedBudgetEstimatedChangeWeeklyCostMicros,
+      if (recommendedBudgetEstimatedChangeWeeklyInteractions != null) 'recommendedBudgetEstimatedChangeWeeklyInteractions': recommendedBudgetEstimatedChangeWeeklyInteractions,
+      if (recommendedBudgetEstimatedChangeWeeklyViews != null) 'recommendedBudgetEstimatedChangeWeeklyViews': recommendedBudgetEstimatedChangeWeeklyViews,
+      if (referenceCount != null) 'referenceCount': referenceCount,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (totalAmountMicros != null) 'totalAmountMicros': totalAmountMicros,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -46077,12 +46037,12 @@ class GoogleAdsSearchads360V23ResourcesCampaignConversionGoal {
     final resourceName = this.resourceName;
     final searchAds360Biddable = this.searchAds360Biddable;
     return {
-      'biddable': ?biddable,
-      'campaign': ?campaign,
-      'category': ?category,
-      'origin': ?origin,
-      'resourceName': ?resourceName,
-      'searchAds360Biddable': ?searchAds360Biddable,
+      if (biddable != null) 'biddable': biddable,
+      if (campaign != null) 'campaign': campaign,
+      if (category != null) 'category': category,
+      if (origin != null) 'origin': origin,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchAds360Biddable != null) 'searchAds360Biddable': searchAds360Biddable,
     };
   }
 }
@@ -46657,49 +46617,49 @@ class GoogleAdsSearchads360V23ResourcesCampaignCriterion {
     final youtubeChannel = this.youtubeChannel;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'adSchedule': ?adSchedule,
-      'ageRange': ?ageRange,
-      'bidModifier': ?bidModifier,
-      'brandList': ?brandList,
-      'campaign': ?campaign,
-      'carrier': ?carrier,
-      'combinedAudience': ?combinedAudience,
-      'contentLabel': ?contentLabel,
-      'criterionId': ?criterionId,
-      'device': ?device,
-      'displayName': ?displayName,
-      'extendedDemographic': ?extendedDemographic,
-      'gender': ?gender,
-      'incomeRange': ?incomeRange,
-      'ipBlock': ?ipBlock,
-      'keyword': ?keyword,
-      'keywordTheme': ?keywordTheme,
-      'language': ?language,
-      'lastModifiedTime': ?lastModifiedTime,
-      'lifeEvent': ?lifeEvent,
-      'listingScope': ?listingScope,
-      'localServiceId': ?localServiceId,
-      'location': ?location,
-      'locationGroup': ?locationGroup,
-      'mobileAppCategory': ?mobileAppCategory,
-      'mobileApplication': ?mobileApplication,
-      'mobileDevice': ?mobileDevice,
-      'negative': ?negative,
-      'operatingSystemVersion': ?operatingSystemVersion,
-      'parentalStatus': ?parentalStatus,
-      'placement': ?placement,
-      'proximity': ?proximity,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'topic': ?topic,
-      'type': ?type,
-      'userInterest': ?userInterest,
-      'userList': ?userList,
-      'videoLineup': ?videoLineup,
-      'webpage': ?webpage,
-      'webpageList': ?webpageList,
-      'youtubeChannel': ?youtubeChannel,
-      'youtubeVideo': ?youtubeVideo,
+      if (adSchedule != null) 'adSchedule': adSchedule,
+      if (ageRange != null) 'ageRange': ageRange,
+      if (bidModifier != null) 'bidModifier': bidModifier,
+      if (brandList != null) 'brandList': brandList,
+      if (campaign != null) 'campaign': campaign,
+      if (carrier != null) 'carrier': carrier,
+      if (combinedAudience != null) 'combinedAudience': combinedAudience,
+      if (contentLabel != null) 'contentLabel': contentLabel,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (device != null) 'device': device,
+      if (displayName != null) 'displayName': displayName,
+      if (extendedDemographic != null) 'extendedDemographic': extendedDemographic,
+      if (gender != null) 'gender': gender,
+      if (incomeRange != null) 'incomeRange': incomeRange,
+      if (ipBlock != null) 'ipBlock': ipBlock,
+      if (keyword != null) 'keyword': keyword,
+      if (keywordTheme != null) 'keywordTheme': keywordTheme,
+      if (language != null) 'language': language,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (lifeEvent != null) 'lifeEvent': lifeEvent,
+      if (listingScope != null) 'listingScope': listingScope,
+      if (localServiceId != null) 'localServiceId': localServiceId,
+      if (location != null) 'location': location,
+      if (locationGroup != null) 'locationGroup': locationGroup,
+      if (mobileAppCategory != null) 'mobileAppCategory': mobileAppCategory,
+      if (mobileApplication != null) 'mobileApplication': mobileApplication,
+      if (mobileDevice != null) 'mobileDevice': mobileDevice,
+      if (negative != null) 'negative': negative,
+      if (operatingSystemVersion != null) 'operatingSystemVersion': operatingSystemVersion,
+      if (parentalStatus != null) 'parentalStatus': parentalStatus,
+      if (placement != null) 'placement': placement,
+      if (proximity != null) 'proximity': proximity,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (topic != null) 'topic': topic,
+      if (type != null) 'type': type,
+      if (userInterest != null) 'userInterest': userInterest,
+      if (userList != null) 'userList': userList,
+      if (videoLineup != null) 'videoLineup': videoLineup,
+      if (webpage != null) 'webpage': webpage,
+      if (webpageList != null) 'webpageList': webpageList,
+      if (youtubeChannel != null) 'youtubeChannel': youtubeChannel,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -46770,11 +46730,11 @@ class GoogleAdsSearchads360V23ResourcesCampaignCustomizer {
     final status = this.status;
     final value = this.value;
     return {
-      'campaign': ?campaign,
-      'customizerAttribute': ?customizerAttribute,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'value': ?value,
+      if (campaign != null) 'campaign': campaign,
+      if (customizerAttribute != null) 'customizerAttribute': customizerAttribute,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -46885,14 +46845,14 @@ class GoogleAdsSearchads360V23ResourcesCampaignDraft {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'baseCampaign': ?baseCampaign,
-      'draftCampaign': ?draftCampaign,
-      'draftId': ?draftId,
-      'hasExperimentRunning': ?hasExperimentRunning,
-      'longRunningOperation': ?longRunningOperation,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (baseCampaign != null) 'baseCampaign': baseCampaign,
+      if (draftCampaign != null) 'draftCampaign': draftCampaign,
+      if (draftId != null) 'draftId': draftId,
+      if (hasExperimentRunning != null) 'hasExperimentRunning': hasExperimentRunning,
+      if (longRunningOperation != null) 'longRunningOperation': longRunningOperation,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -46947,10 +46907,10 @@ class GoogleAdsSearchads360V23ResourcesCampaignEffectiveLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'campaign': ?campaign,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (campaign != null) 'campaign': campaign,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -47054,14 +47014,13 @@ class GoogleAdsSearchads360V23ResourcesCampaignGoalConfig {
     final goalType = this.goalType;
     final resourceName = this.resourceName;
     return {
-      'campaign': ?campaign,
-      'campaignLoyaltyRetentionSettings': ?campaignLoyaltyRetentionSettings,
-      'campaignNewCustomerAcquisitionSettings':
-          ?campaignNewCustomerAcquisitionSettings,
-      'campaignRetentionSettings': ?campaignRetentionSettings,
-      'goal': ?goal,
-      'goalType': ?goalType,
-      'resourceName': ?resourceName,
+      if (campaign != null) 'campaign': campaign,
+      if (campaignLoyaltyRetentionSettings != null) 'campaignLoyaltyRetentionSettings': campaignLoyaltyRetentionSettings,
+      if (campaignNewCustomerAcquisitionSettings != null) 'campaignNewCustomerAcquisitionSettings': campaignNewCustomerAcquisitionSettings,
+      if (campaignRetentionSettings != null) 'campaignRetentionSettings': campaignRetentionSettings,
+      if (goal != null) 'goal': goal,
+      if (goalType != null) 'goalType': goalType,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -47120,10 +47079,10 @@ class GoogleAdsSearchads360V23ResourcesCampaignGroup {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -47174,10 +47133,10 @@ class GoogleAdsSearchads360V23ResourcesCampaignLabel {
     final ownerCustomerId = this.ownerCustomerId;
     final resourceName = this.resourceName;
     return {
-      'campaign': ?campaign,
-      'label': ?label,
-      'ownerCustomerId': ?ownerCustomerId,
-      'resourceName': ?resourceName,
+      if (campaign != null) 'campaign': campaign,
+      if (label != null) 'label': label,
+      if (ownerCustomerId != null) 'ownerCustomerId': ownerCustomerId,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -47231,9 +47190,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignLifecycleGoal {
         this.customerAcquisitionGoalSettings;
     final resourceName = this.resourceName;
     return {
-      'campaign': ?campaign,
-      'customerAcquisitionGoalSettings': ?customerAcquisitionGoalSettings,
-      'resourceName': ?resourceName,
+      if (campaign != null) 'campaign': campaign,
+      if (customerAcquisitionGoalSettings != null) 'customerAcquisitionGoalSettings': customerAcquisitionGoalSettings,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -47292,10 +47251,10 @@ class GoogleAdsSearchads360V23ResourcesCampaignSearchTermInsight {
     final id = this.id;
     final resourceName = this.resourceName;
     return {
-      'campaignId': ?campaignId,
-      'categoryLabel': ?categoryLabel,
-      'id': ?id,
-      'resourceName': ?resourceName,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (categoryLabel != null) 'categoryLabel': categoryLabel,
+      if (id != null) 'id': id,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -47343,9 +47302,9 @@ class GoogleAdsSearchads360V23ResourcesCampaignSearchTermView {
     final resourceName = this.resourceName;
     final searchTerm = this.searchTerm;
     return {
-      'campaign': ?campaign,
-      'resourceName': ?resourceName,
-      'searchTerm': ?searchTerm,
+      if (campaign != null) 'campaign': campaign,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchTerm != null) 'searchTerm': searchTerm,
     };
   }
 }
@@ -47412,10 +47371,10 @@ class GoogleAdsSearchads360V23ResourcesCampaignSharedSet {
     final sharedSet = this.sharedSet;
     final status = this.status;
     return {
-      'campaign': ?campaign,
-      'resourceName': ?resourceName,
-      'sharedSet': ?sharedSet,
-      'status': ?status,
+      if (campaign != null) 'campaign': campaign,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sharedSet != null) 'sharedSet': sharedSet,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -47585,17 +47544,17 @@ class GoogleAdsSearchads360V23ResourcesCampaignSimulation {
     final targetRoasPointList = this.targetRoasPointList;
     final type = this.type;
     return {
-      'budgetPointList': ?budgetPointList,
-      'campaignId': ?campaignId,
-      'cpcBidPointList': ?cpcBidPointList,
-      'endDate': ?endDate,
-      'modificationMethod': ?modificationMethod,
-      'resourceName': ?resourceName,
-      'startDate': ?startDate,
-      'targetCpaPointList': ?targetCpaPointList,
-      'targetImpressionSharePointList': ?targetImpressionSharePointList,
-      'targetRoasPointList': ?targetRoasPointList,
-      'type': ?type,
+      if (budgetPointList != null) 'budgetPointList': budgetPointList,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (cpcBidPointList != null) 'cpcBidPointList': cpcBidPointList,
+      if (endDate != null) 'endDate': endDate,
+      if (modificationMethod != null) 'modificationMethod': modificationMethod,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDate != null) 'startDate': startDate,
+      if (targetCpaPointList != null) 'targetCpaPointList': targetCpaPointList,
+      if (targetImpressionSharePointList != null) 'targetImpressionSharePointList': targetImpressionSharePointList,
+      if (targetRoasPointList != null) 'targetRoasPointList': targetRoasPointList,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -47647,10 +47606,10 @@ class GoogleAdsSearchads360V23ResourcesCarrierConstant {
     final name = this.name;
     final resourceName = this.resourceName;
     return {
-      'countryCode': ?countryCode,
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -47680,7 +47639,7 @@ class GoogleAdsSearchads360V23ResourcesCartDataSalesView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -47877,19 +47836,19 @@ class GoogleAdsSearchads360V23ResourcesChangeEvent {
     final resourceName = this.resourceName;
     final userEmail = this.userEmail;
     return {
-      'adGroup': ?adGroup,
-      'asset': ?asset,
-      'campaign': ?campaign,
-      'changeDateTime': ?changeDateTime,
-      'changeResourceName': ?changeResourceName,
-      'changeResourceType': ?changeResourceType,
-      'changedFields': ?changedFields,
-      'clientType': ?clientType,
-      'newResource': ?newResource,
-      'oldResource': ?oldResource,
-      'resourceChangeOperation': ?resourceChangeOperation,
-      'resourceName': ?resourceName,
-      'userEmail': ?userEmail,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (asset != null) 'asset': asset,
+      if (campaign != null) 'campaign': campaign,
+      if (changeDateTime != null) 'changeDateTime': changeDateTime,
+      if (changeResourceName != null) 'changeResourceName': changeResourceName,
+      if (changeResourceType != null) 'changeResourceType': changeResourceType,
+      if (changedFields != null) 'changedFields': changedFields,
+      if (clientType != null) 'clientType': clientType,
+      if (newResource != null) 'newResource': newResource,
+      if (oldResource != null) 'oldResource': oldResource,
+      if (resourceChangeOperation != null) 'resourceChangeOperation': resourceChangeOperation,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (userEmail != null) 'userEmail': userEmail,
     };
   }
 }
@@ -48113,27 +48072,27 @@ class GoogleAdsSearchads360V23ResourcesChangeStatus {
     final resourceType = this.resourceType;
     final sharedSet = this.sharedSet;
     return {
-      'adGroup': ?adGroup,
-      'adGroupAd': ?adGroupAd,
-      'adGroupAsset': ?adGroupAsset,
-      'adGroupBidModifier': ?adGroupBidModifier,
-      'adGroupCriterion': ?adGroupCriterion,
-      'asset': ?asset,
-      'assetGroup': ?assetGroup,
-      'assetSet': ?assetSet,
-      'campaign': ?campaign,
-      'campaignAsset': ?campaignAsset,
-      'campaignAssetSet': ?campaignAssetSet,
-      'campaignBudget': ?campaignBudget,
-      'campaignCriterion': ?campaignCriterion,
-      'campaignSharedSet': ?campaignSharedSet,
-      'combinedAudience': ?combinedAudience,
-      'customerAsset': ?customerAsset,
-      'lastChangeDateTime': ?lastChangeDateTime,
-      'resourceName': ?resourceName,
-      'resourceStatus': ?resourceStatus,
-      'resourceType': ?resourceType,
-      'sharedSet': ?sharedSet,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (adGroupAsset != null) 'adGroupAsset': adGroupAsset,
+      if (adGroupBidModifier != null) 'adGroupBidModifier': adGroupBidModifier,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (asset != null) 'asset': asset,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (campaign != null) 'campaign': campaign,
+      if (campaignAsset != null) 'campaignAsset': campaignAsset,
+      if (campaignAssetSet != null) 'campaignAssetSet': campaignAssetSet,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (campaignCriterion != null) 'campaignCriterion': campaignCriterion,
+      if (campaignSharedSet != null) 'campaignSharedSet': campaignSharedSet,
+      if (combinedAudience != null) 'combinedAudience': combinedAudience,
+      if (customerAsset != null) 'customerAsset': customerAsset,
+      if (lastChangeDateTime != null) 'lastChangeDateTime': lastChangeDateTime,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (resourceStatus != null) 'resourceStatus': resourceStatus,
+      if (resourceType != null) 'resourceType': resourceType,
+      if (sharedSet != null) 'sharedSet': sharedSet,
     };
   }
 }
@@ -48256,16 +48215,16 @@ class GoogleAdsSearchads360V23ResourcesClickView {
     final resourceName = this.resourceName;
     final userList = this.userList;
     return {
-      'adGroupAd': ?adGroupAd,
-      'areaOfInterest': ?areaOfInterest,
-      'campaignLocationTarget': ?campaignLocationTarget,
-      'gclid': ?gclid,
-      'keyword': ?keyword,
-      'keywordInfo': ?keywordInfo,
-      'locationOfPresence': ?locationOfPresence,
-      'pageNumber': ?pageNumber,
-      'resourceName': ?resourceName,
-      'userList': ?userList,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (areaOfInterest != null) 'areaOfInterest': areaOfInterest,
+      if (campaignLocationTarget != null) 'campaignLocationTarget': campaignLocationTarget,
+      if (gclid != null) 'gclid': gclid,
+      if (keyword != null) 'keyword': keyword,
+      if (keywordInfo != null) 'keywordInfo': keywordInfo,
+      if (locationOfPresence != null) 'locationOfPresence': locationOfPresence,
+      if (pageNumber != null) 'pageNumber': pageNumber,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (userList != null) 'userList': userList,
     };
   }
 }
@@ -48337,11 +48296,11 @@ class GoogleAdsSearchads360V23ResourcesCombinedAudience {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'description': ?description,
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -48387,9 +48346,9 @@ class GoogleAdsSearchads360V23ResourcesContactDetails {
     final email = this.email;
     final phoneNumber = this.phoneNumber;
     return {
-      'consumerName': ?consumerName,
-      'email': ?email,
-      'phoneNumber': ?phoneNumber,
+      if (consumerName != null) 'consumerName': consumerName,
+      if (email != null) 'email': email,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }
@@ -48411,7 +48370,7 @@ class GoogleAdsSearchads360V23ResourcesContentCriterionView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -48718,30 +48677,30 @@ class GoogleAdsSearchads360V23ResourcesConversion {
     final status = this.status;
     final visitId = this.visitId;
     return {
-      'adId': ?adId,
-      'advertiserConversionId': ?advertiserConversionId,
-      'assetFieldType': ?assetFieldType,
-      'assetId': ?assetId,
-      'attributionType': ?attributionType,
-      'clickId': ?clickId,
-      'conversionDateTime': ?conversionDateTime,
-      'conversionLastModifiedDateTime': ?conversionLastModifiedDateTime,
-      'conversionQuantity': ?conversionQuantity,
-      'conversionRevenueMicros': ?conversionRevenueMicros,
-      'conversionVisitDateTime': ?conversionVisitDateTime,
-      'criterionId': ?criterionId,
-      'floodlightOrderId': ?floodlightOrderId,
-      'floodlightOriginalRevenue': ?floodlightOriginalRevenue,
-      'id': ?id,
-      'merchantId': ?merchantId,
-      'productChannel': ?productChannel,
-      'productCountryCode': ?productCountryCode,
-      'productId': ?productId,
-      'productLanguageCode': ?productLanguageCode,
-      'productStoreId': ?productStoreId,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'visitId': ?visitId,
+      if (adId != null) 'adId': adId,
+      if (advertiserConversionId != null) 'advertiserConversionId': advertiserConversionId,
+      if (assetFieldType != null) 'assetFieldType': assetFieldType,
+      if (assetId != null) 'assetId': assetId,
+      if (attributionType != null) 'attributionType': attributionType,
+      if (clickId != null) 'clickId': clickId,
+      if (conversionDateTime != null) 'conversionDateTime': conversionDateTime,
+      if (conversionLastModifiedDateTime != null) 'conversionLastModifiedDateTime': conversionLastModifiedDateTime,
+      if (conversionQuantity != null) 'conversionQuantity': conversionQuantity,
+      if (conversionRevenueMicros != null) 'conversionRevenueMicros': conversionRevenueMicros,
+      if (conversionVisitDateTime != null) 'conversionVisitDateTime': conversionVisitDateTime,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (floodlightOrderId != null) 'floodlightOrderId': floodlightOrderId,
+      if (floodlightOriginalRevenue != null) 'floodlightOriginalRevenue': floodlightOriginalRevenue,
+      if (id != null) 'id': id,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (productChannel != null) 'productChannel': productChannel,
+      if (productCountryCode != null) 'productCountryCode': productCountryCode,
+      if (productId != null) 'productId': productId,
+      if (productLanguageCode != null) 'productLanguageCode': productLanguageCode,
+      if (productStoreId != null) 'productStoreId': productStoreId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (visitId != null) 'visitId': visitId,
     };
   }
 }
@@ -49175,32 +49134,31 @@ class GoogleAdsSearchads360V23ResourcesConversionAction {
     final valueSettings = this.valueSettings;
     final viewThroughLookbackWindowDays = this.viewThroughLookbackWindowDays;
     return {
-      'appId': ?appId,
-      'attributionModelSettings': ?attributionModelSettings,
-      'category': ?category,
-      'clickThroughLookbackWindowDays': ?clickThroughLookbackWindowDays,
-      'countingType': ?countingType,
-      'creationTime': ?creationTime,
-      'firebaseSettings': ?firebaseSettings,
-      'floodlightSettings': ?floodlightSettings,
-      'googleAnalytics4Settings': ?googleAnalytics4Settings,
-      'id': ?id,
-      'includeInClientAccountConversionsMetric':
-          ?includeInClientAccountConversionsMetric,
-      'includeInConversionsMetric': ?includeInConversionsMetric,
-      'mobileAppVendor': ?mobileAppVendor,
-      'name': ?name,
-      'origin': ?origin,
-      'ownerCustomer': ?ownerCustomer,
-      'phoneCallDurationSeconds': ?phoneCallDurationSeconds,
-      'primaryForGoal': ?primaryForGoal,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'tagSnippets': ?tagSnippets,
-      'thirdPartyAppAnalyticsSettings': ?thirdPartyAppAnalyticsSettings,
-      'type': ?type,
-      'valueSettings': ?valueSettings,
-      'viewThroughLookbackWindowDays': ?viewThroughLookbackWindowDays,
+      if (appId != null) 'appId': appId,
+      if (attributionModelSettings != null) 'attributionModelSettings': attributionModelSettings,
+      if (category != null) 'category': category,
+      if (clickThroughLookbackWindowDays != null) 'clickThroughLookbackWindowDays': clickThroughLookbackWindowDays,
+      if (countingType != null) 'countingType': countingType,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (firebaseSettings != null) 'firebaseSettings': firebaseSettings,
+      if (floodlightSettings != null) 'floodlightSettings': floodlightSettings,
+      if (googleAnalytics4Settings != null) 'googleAnalytics4Settings': googleAnalytics4Settings,
+      if (id != null) 'id': id,
+      if (includeInClientAccountConversionsMetric != null) 'includeInClientAccountConversionsMetric': includeInClientAccountConversionsMetric,
+      if (includeInConversionsMetric != null) 'includeInConversionsMetric': includeInConversionsMetric,
+      if (mobileAppVendor != null) 'mobileAppVendor': mobileAppVendor,
+      if (name != null) 'name': name,
+      if (origin != null) 'origin': origin,
+      if (ownerCustomer != null) 'ownerCustomer': ownerCustomer,
+      if (phoneCallDurationSeconds != null) 'phoneCallDurationSeconds': phoneCallDurationSeconds,
+      if (primaryForGoal != null) 'primaryForGoal': primaryForGoal,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (tagSnippets != null) 'tagSnippets': tagSnippets,
+      if (thirdPartyAppAnalyticsSettings != null) 'thirdPartyAppAnalyticsSettings': thirdPartyAppAnalyticsSettings,
+      if (type != null) 'type': type,
+      if (valueSettings != null) 'valueSettings': valueSettings,
+      if (viewThroughLookbackWindowDays != null) 'viewThroughLookbackWindowDays': viewThroughLookbackWindowDays,
     };
   }
 }
@@ -49356,17 +49314,16 @@ class GoogleAdsSearchads360V23ResourcesConversionCustomVariable {
     final status = this.status;
     final tag = this.tag;
     return {
-      'cardinality': ?cardinality,
-      'customColumnIds': ?customColumnIds,
-      'family': ?family,
-      'floodlightConversionCustomVariableInfo':
-          ?floodlightConversionCustomVariableInfo,
-      'id': ?id,
-      'name': ?name,
-      'ownerCustomer': ?ownerCustomer,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'tag': ?tag,
+      if (cardinality != null) 'cardinality': cardinality,
+      if (customColumnIds != null) 'customColumnIds': customColumnIds,
+      if (family != null) 'family': family,
+      if (floodlightConversionCustomVariableInfo != null) 'floodlightConversionCustomVariableInfo': floodlightConversionCustomVariableInfo,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (ownerCustomer != null) 'ownerCustomer': ownerCustomer,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (tag != null) 'tag': tag,
     };
   }
 }
@@ -49441,12 +49398,12 @@ class GoogleAdsSearchads360V23ResourcesConversionGoalCampaignConfig {
         this.searchAds360CustomConversionGoal;
     final searchAds360GoalConfigLevel = this.searchAds360GoalConfigLevel;
     return {
-      'campaign': ?campaign,
-      'customConversionGoal': ?customConversionGoal,
-      'goalConfigLevel': ?goalConfigLevel,
-      'resourceName': ?resourceName,
-      'searchAds360CustomConversionGoal': ?searchAds360CustomConversionGoal,
-      'searchAds360GoalConfigLevel': ?searchAds360GoalConfigLevel,
+      if (campaign != null) 'campaign': campaign,
+      if (customConversionGoal != null) 'customConversionGoal': customConversionGoal,
+      if (goalConfigLevel != null) 'goalConfigLevel': goalConfigLevel,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchAds360CustomConversionGoal != null) 'searchAds360CustomConversionGoal': searchAds360CustomConversionGoal,
+      if (searchAds360GoalConfigLevel != null) 'searchAds360GoalConfigLevel': searchAds360GoalConfigLevel,
     };
   }
 }
@@ -49566,14 +49523,13 @@ class GoogleAdsSearchads360V23ResourcesConversionTrackingSetting {
     final googleAdsCrossAccountConversionTrackingId =
         this.googleAdsCrossAccountConversionTrackingId;
     return {
-      'acceptedCustomerDataTerms': ?acceptedCustomerDataTerms,
-      'conversionTrackingId': ?conversionTrackingId,
-      'conversionTrackingStatus': ?conversionTrackingStatus,
-      'crossAccountConversionTrackingId': ?crossAccountConversionTrackingId,
-      'enhancedConversionsForLeadsEnabled': ?enhancedConversionsForLeadsEnabled,
-      'googleAdsConversionCustomer': ?googleAdsConversionCustomer,
-      'googleAdsCrossAccountConversionTrackingId':
-          ?googleAdsCrossAccountConversionTrackingId,
+      if (acceptedCustomerDataTerms != null) 'acceptedCustomerDataTerms': acceptedCustomerDataTerms,
+      if (conversionTrackingId != null) 'conversionTrackingId': conversionTrackingId,
+      if (conversionTrackingStatus != null) 'conversionTrackingStatus': conversionTrackingStatus,
+      if (crossAccountConversionTrackingId != null) 'crossAccountConversionTrackingId': crossAccountConversionTrackingId,
+      if (enhancedConversionsForLeadsEnabled != null) 'enhancedConversionsForLeadsEnabled': enhancedConversionsForLeadsEnabled,
+      if (googleAdsConversionCustomer != null) 'googleAdsConversionCustomer': googleAdsConversionCustomer,
+      if (googleAdsCrossAccountConversionTrackingId != null) 'googleAdsCrossAccountConversionTrackingId': googleAdsCrossAccountConversionTrackingId,
     };
   }
 }
@@ -49694,15 +49650,15 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRule {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'action': ?action,
-      'audienceCondition': ?audienceCondition,
-      'deviceCondition': ?deviceCondition,
-      'geoLocationCondition': ?geoLocationCondition,
-      'id': ?id,
-      'itineraryCondition': ?itineraryCondition,
-      'ownerCustomer': ?ownerCustomer,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (action != null) 'action': action,
+      if (audienceCondition != null) 'audienceCondition': audienceCondition,
+      if (deviceCondition != null) 'deviceCondition': deviceCondition,
+      if (geoLocationCondition != null) 'geoLocationCondition': geoLocationCondition,
+      if (id != null) 'id': id,
+      if (itineraryCondition != null) 'itineraryCondition': itineraryCondition,
+      if (ownerCustomer != null) 'ownerCustomer': ownerCustomer,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -49826,15 +49782,15 @@ class GoogleAdsSearchads360V23ResourcesConversionValueRuleSet {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'attachmentType': ?attachmentType,
-      'campaign': ?campaign,
-      'conversionActionCategories': ?conversionActionCategories,
-      'conversionValueRules': ?conversionValueRules,
-      'dimensions': ?dimensions,
-      'id': ?id,
-      'ownerCustomer': ?ownerCustomer,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (attachmentType != null) 'attachmentType': attachmentType,
+      if (campaign != null) 'campaign': campaign,
+      if (conversionActionCategories != null) 'conversionActionCategories': conversionActionCategories,
+      if (conversionValueRules != null) 'conversionValueRules': conversionValueRules,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (id != null) 'id': id,
+      if (ownerCustomer != null) 'ownerCustomer': ownerCustomer,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -49877,8 +49833,8 @@ class GoogleAdsSearchads360V23ResourcesCreditDetails {
     final creditState = this.creditState;
     final creditStateLastUpdateDateTime = this.creditStateLastUpdateDateTime;
     return {
-      'creditState': ?creditState,
-      'creditStateLastUpdateDateTime': ?creditStateLastUpdateDateTime,
+      if (creditState != null) 'creditState': creditState,
+      if (creditStateLastUpdateDateTime != null) 'creditStateLastUpdateDateTime': creditStateLastUpdateDateTime,
     };
   }
 }
@@ -49939,11 +49895,11 @@ class GoogleAdsSearchads360V23ResourcesCurrencyConstant {
     final resourceName = this.resourceName;
     final symbol = this.symbol;
     return {
-      'billableUnitMicros': ?billableUnitMicros,
-      'code': ?code,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'symbol': ?symbol,
+      if (billableUnitMicros != null) 'billableUnitMicros': billableUnitMicros,
+      if (code != null) 'code': code,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (symbol != null) 'symbol': symbol,
     };
   }
 }
@@ -50050,13 +50006,13 @@ class GoogleAdsSearchads360V23ResourcesCustomAudience {
     final status = this.status;
     final type = this.type;
     return {
-      'description': ?description,
-      'id': ?id,
-      'members': ?members,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (members != null) 'members': members,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -50120,11 +50076,11 @@ class GoogleAdsSearchads360V23ResourcesCustomAudienceMember {
     final placeCategory = this.placeCategory;
     final url = this.url;
     return {
-      'app': ?app,
-      'keyword': ?keyword,
-      'memberType': ?memberType,
-      'placeCategory': ?placeCategory,
-      'url': ?url,
+      if (app != null) 'app': app,
+      if (keyword != null) 'keyword': keyword,
+      if (memberType != null) 'memberType': memberType,
+      if (placeCategory != null) 'placeCategory': placeCategory,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -50253,16 +50209,16 @@ class GoogleAdsSearchads360V23ResourcesCustomColumn {
     final resourceName = this.resourceName;
     final valueType = this.valueType;
     return {
-      'description': ?description,
-      'id': ?id,
-      'name': ?name,
-      'queryable': ?queryable,
-      'referencedSystemColumns': ?referencedSystemColumns,
-      'referencesAttributes': ?referencesAttributes,
-      'referencesMetrics': ?referencesMetrics,
-      'renderType': ?renderType,
-      'resourceName': ?resourceName,
-      'valueType': ?valueType,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (queryable != null) 'queryable': queryable,
+      if (referencedSystemColumns != null) 'referencedSystemColumns': referencedSystemColumns,
+      if (referencesAttributes != null) 'referencesAttributes': referencesAttributes,
+      if (referencesMetrics != null) 'referencesMetrics': referencesMetrics,
+      if (renderType != null) 'renderType': renderType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (valueType != null) 'valueType': valueType,
     };
   }
 }
@@ -50322,11 +50278,11 @@ class GoogleAdsSearchads360V23ResourcesCustomConversionGoal {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'conversionActions': ?conversionActions,
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (conversionActions != null) 'conversionActions': conversionActions,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -50426,13 +50382,13 @@ class GoogleAdsSearchads360V23ResourcesCustomInterest {
     final status = this.status;
     final type = this.type;
     return {
-      'description': ?description,
-      'id': ?id,
-      'members': ?members,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (members != null) 'members': members,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -50469,7 +50425,7 @@ class GoogleAdsSearchads360V23ResourcesCustomInterestMember {
   core.Map<core.String, core.dynamic> toJson() {
     final memberType = this.memberType;
     final parameter = this.parameter;
-    return {'memberType': ?memberType, 'parameter': ?parameter};
+    return {if (memberType != null) 'memberType': memberType, if (parameter != null) 'parameter': parameter};
   }
 }
 
@@ -50501,7 +50457,7 @@ class GoogleAdsSearchads360V23ResourcesCustomLeadFormSubmissionField {
   core.Map<core.String, core.dynamic> toJson() {
     final fieldValue = this.fieldValue;
     final questionText = this.questionText;
-    return {'fieldValue': ?fieldValue, 'questionText': ?questionText};
+    return {if (fieldValue != null) 'fieldValue': fieldValue, if (questionText != null) 'questionText': questionText};
   }
 }
 
@@ -51007,49 +50963,46 @@ class GoogleAdsSearchads360V23ResourcesCustomer {
     final videoBrandSafetySuitability = this.videoBrandSafetySuitability;
     final videoCustomer = this.videoCustomer;
     return {
-      'accountLevel': ?accountLevel,
-      'accountStatus': ?accountStatus,
-      'accountType': ?accountType,
-      'associateManagerDescriptiveName': ?associateManagerDescriptiveName,
-      'associateManagerId': ?associateManagerId,
-      'autoTaggingEnabled': ?autoTaggingEnabled,
-      'callReportingSetting': ?callReportingSetting,
-      'containsEuPoliticalAdvertising': ?containsEuPoliticalAdvertising,
-      'conversionTrackingSetting': ?conversionTrackingSetting,
-      'creationTime': ?creationTime,
-      'currencyCode': ?currencyCode,
-      'customerAgreementSetting': ?customerAgreementSetting,
-      'descriptiveName': ?descriptiveName,
-      'doubleClickCampaignManagerSetting': ?doubleClickCampaignManagerSetting,
-      'engineId': ?engineId,
-      'finalUrlSuffix': ?finalUrlSuffix,
-      'hasPartnersBadge': ?hasPartnersBadge,
-      'id': ?id,
-      'imageAssetAutoMigrationDone': ?imageAssetAutoMigrationDone,
-      'imageAssetAutoMigrationDoneDateTime':
-          ?imageAssetAutoMigrationDoneDateTime,
-      'lastModifiedTime': ?lastModifiedTime,
-      'localServicesSettings': ?localServicesSettings,
-      'locationAssetAutoMigrationDone': ?locationAssetAutoMigrationDone,
-      'locationAssetAutoMigrationDoneDateTime':
-          ?locationAssetAutoMigrationDoneDateTime,
-      'manager': ?manager,
-      'managerDescriptiveName': ?managerDescriptiveName,
-      'managerId': ?managerId,
-      'optimizationScore': ?optimizationScore,
-      'optimizationScoreWeight': ?optimizationScoreWeight,
-      'payPerConversionEligibilityFailureReasons':
-          ?payPerConversionEligibilityFailureReasons,
-      'remarketingSetting': ?remarketingSetting,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'subManagerDescriptiveName': ?subManagerDescriptiveName,
-      'subManagerId': ?subManagerId,
-      'testAccount': ?testAccount,
-      'timeZone': ?timeZone,
-      'trackingUrlTemplate': ?trackingUrlTemplate,
-      'videoBrandSafetySuitability': ?videoBrandSafetySuitability,
-      'videoCustomer': ?videoCustomer,
+      if (accountLevel != null) 'accountLevel': accountLevel,
+      if (accountStatus != null) 'accountStatus': accountStatus,
+      if (accountType != null) 'accountType': accountType,
+      if (associateManagerDescriptiveName != null) 'associateManagerDescriptiveName': associateManagerDescriptiveName,
+      if (associateManagerId != null) 'associateManagerId': associateManagerId,
+      if (autoTaggingEnabled != null) 'autoTaggingEnabled': autoTaggingEnabled,
+      if (callReportingSetting != null) 'callReportingSetting': callReportingSetting,
+      if (containsEuPoliticalAdvertising != null) 'containsEuPoliticalAdvertising': containsEuPoliticalAdvertising,
+      if (conversionTrackingSetting != null) 'conversionTrackingSetting': conversionTrackingSetting,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customerAgreementSetting != null) 'customerAgreementSetting': customerAgreementSetting,
+      if (descriptiveName != null) 'descriptiveName': descriptiveName,
+      if (doubleClickCampaignManagerSetting != null) 'doubleClickCampaignManagerSetting': doubleClickCampaignManagerSetting,
+      if (engineId != null) 'engineId': engineId,
+      if (finalUrlSuffix != null) 'finalUrlSuffix': finalUrlSuffix,
+      if (hasPartnersBadge != null) 'hasPartnersBadge': hasPartnersBadge,
+      if (id != null) 'id': id,
+      if (imageAssetAutoMigrationDone != null) 'imageAssetAutoMigrationDone': imageAssetAutoMigrationDone,
+      if (imageAssetAutoMigrationDoneDateTime != null) 'imageAssetAutoMigrationDoneDateTime': imageAssetAutoMigrationDoneDateTime,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (localServicesSettings != null) 'localServicesSettings': localServicesSettings,
+      if (locationAssetAutoMigrationDone != null) 'locationAssetAutoMigrationDone': locationAssetAutoMigrationDone,
+      if (locationAssetAutoMigrationDoneDateTime != null) 'locationAssetAutoMigrationDoneDateTime': locationAssetAutoMigrationDoneDateTime,
+      if (manager != null) 'manager': manager,
+      if (managerDescriptiveName != null) 'managerDescriptiveName': managerDescriptiveName,
+      if (managerId != null) 'managerId': managerId,
+      if (optimizationScore != null) 'optimizationScore': optimizationScore,
+      if (optimizationScoreWeight != null) 'optimizationScoreWeight': optimizationScoreWeight,
+      if (payPerConversionEligibilityFailureReasons != null) 'payPerConversionEligibilityFailureReasons': payPerConversionEligibilityFailureReasons,
+      if (remarketingSetting != null) 'remarketingSetting': remarketingSetting,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (subManagerDescriptiveName != null) 'subManagerDescriptiveName': subManagerDescriptiveName,
+      if (subManagerId != null) 'subManagerId': subManagerId,
+      if (testAccount != null) 'testAccount': testAccount,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (trackingUrlTemplate != null) 'trackingUrlTemplate': trackingUrlTemplate,
+      if (videoBrandSafetySuitability != null) 'videoBrandSafetySuitability': videoBrandSafetySuitability,
+      if (videoCustomer != null) 'videoCustomer': videoCustomer,
     };
   }
 }
@@ -51096,8 +51049,8 @@ class GoogleAdsSearchads360V23ResourcesCustomerAcquisitionGoalSettings {
     final optimizationMode = this.optimizationMode;
     final valueSettings = this.valueSettings;
     return {
-      'optimizationMode': ?optimizationMode,
-      'valueSettings': ?valueSettings,
+      if (optimizationMode != null) 'optimizationMode': optimizationMode,
+      if (valueSettings != null) 'valueSettings': valueSettings,
     };
   }
 }
@@ -51119,7 +51072,7 @@ class GoogleAdsSearchads360V23ResourcesCustomerAgreementSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final acceptedLeadFormTerms = this.acceptedLeadFormTerms;
-    return {'acceptedLeadFormTerms': ?acceptedLeadFormTerms};
+    return {if (acceptedLeadFormTerms != null) 'acceptedLeadFormTerms': acceptedLeadFormTerms};
   }
 }
 
@@ -51287,14 +51240,14 @@ class GoogleAdsSearchads360V23ResourcesCustomerAsset {
     final source = this.source;
     final status = this.status;
     return {
-      'asset': ?asset,
-      'fieldType': ?fieldType,
-      'primaryStatus': ?primaryStatus,
-      'primaryStatusDetails': ?primaryStatusDetails,
-      'primaryStatusReasons': ?primaryStatusReasons,
-      'resourceName': ?resourceName,
-      'source': ?source,
-      'status': ?status,
+      if (asset != null) 'asset': asset,
+      if (fieldType != null) 'fieldType': fieldType,
+      if (primaryStatus != null) 'primaryStatus': primaryStatus,
+      if (primaryStatusDetails != null) 'primaryStatusDetails': primaryStatusDetails,
+      if (primaryStatusReasons != null) 'primaryStatusReasons': primaryStatusReasons,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (source != null) 'source': source,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -51355,10 +51308,10 @@ class GoogleAdsSearchads360V23ResourcesCustomerAssetSet {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'assetSet': ?assetSet,
-      'customer': ?customer,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (customer != null) 'customer': customer,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -51515,18 +51468,18 @@ class GoogleAdsSearchads360V23ResourcesCustomerClient {
     final testAccount = this.testAccount;
     final timeZone = this.timeZone;
     return {
-      'appliedLabels': ?appliedLabels,
-      'clientCustomer': ?clientCustomer,
-      'currencyCode': ?currencyCode,
-      'descriptiveName': ?descriptiveName,
-      'hidden': ?hidden,
-      'id': ?id,
-      'level': ?level,
-      'manager': ?manager,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'testAccount': ?testAccount,
-      'timeZone': ?timeZone,
+      if (appliedLabels != null) 'appliedLabels': appliedLabels,
+      if (clientCustomer != null) 'clientCustomer': clientCustomer,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (descriptiveName != null) 'descriptiveName': descriptiveName,
+      if (hidden != null) 'hidden': hidden,
+      if (id != null) 'id': id,
+      if (level != null) 'level': level,
+      if (manager != null) 'manager': manager,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (testAccount != null) 'testAccount': testAccount,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -51598,11 +51551,11 @@ class GoogleAdsSearchads360V23ResourcesCustomerClientLink {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'clientCustomer': ?clientCustomer,
-      'hidden': ?hidden,
-      'managerLinkId': ?managerLinkId,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (clientCustomer != null) 'clientCustomer': clientCustomer,
+      if (hidden != null) 'hidden': hidden,
+      if (managerLinkId != null) 'managerLinkId': managerLinkId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -51714,10 +51667,10 @@ class GoogleAdsSearchads360V23ResourcesCustomerConversionGoal {
     final origin = this.origin;
     final resourceName = this.resourceName;
     return {
-      'biddable': ?biddable,
-      'category': ?category,
-      'origin': ?origin,
-      'resourceName': ?resourceName,
+      if (biddable != null) 'biddable': biddable,
+      if (category != null) 'category': category,
+      if (origin != null) 'origin': origin,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -51780,10 +51733,10 @@ class GoogleAdsSearchads360V23ResourcesCustomerCustomizer {
     final status = this.status;
     final value = this.value;
     return {
-      'customizerAttribute': ?customizerAttribute,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'value': ?value,
+      if (customizerAttribute != null) 'customizerAttribute': customizerAttribute,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -51836,9 +51789,9 @@ class GoogleAdsSearchads360V23ResourcesCustomerLabel {
     final label = this.label;
     final resourceName = this.resourceName;
     return {
-      'customer': ?customer,
-      'label': ?label,
-      'resourceName': ?resourceName,
+      if (customer != null) 'customer': customer,
+      if (label != null) 'label': label,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -51890,10 +51843,9 @@ class GoogleAdsSearchads360V23ResourcesCustomerLifecycleGoal {
     final ownerCustomer = this.ownerCustomer;
     final resourceName = this.resourceName;
     return {
-      'customerAcquisitionGoalValueSettings':
-          ?customerAcquisitionGoalValueSettings,
-      'ownerCustomer': ?ownerCustomer,
-      'resourceName': ?resourceName,
+      if (customerAcquisitionGoalValueSettings != null) 'customerAcquisitionGoalValueSettings': customerAcquisitionGoalValueSettings,
+      if (ownerCustomer != null) 'ownerCustomer': ownerCustomer,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -51967,11 +51919,11 @@ class GoogleAdsSearchads360V23ResourcesCustomerManagerLink {
     final startTime = this.startTime;
     final status = this.status;
     return {
-      'managerCustomer': ?managerCustomer,
-      'managerLinkId': ?managerLinkId,
-      'resourceName': ?resourceName,
-      'startTime': ?startTime,
-      'status': ?status,
+      if (managerCustomer != null) 'managerCustomer': managerCustomer,
+      if (managerLinkId != null) 'managerLinkId': managerLinkId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startTime != null) 'startTime': startTime,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -52181,18 +52133,18 @@ class GoogleAdsSearchads360V23ResourcesCustomerNegativeCriterion {
     final youtubeChannel = this.youtubeChannel;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'contentLabel': ?contentLabel,
-      'id': ?id,
-      'ipBlock': ?ipBlock,
-      'mobileAppCategory': ?mobileAppCategory,
-      'mobileApplication': ?mobileApplication,
-      'negativeKeywordList': ?negativeKeywordList,
-      'placement': ?placement,
-      'placementList': ?placementList,
-      'resourceName': ?resourceName,
-      'type': ?type,
-      'youtubeChannel': ?youtubeChannel,
-      'youtubeVideo': ?youtubeVideo,
+      if (contentLabel != null) 'contentLabel': contentLabel,
+      if (id != null) 'id': id,
+      if (ipBlock != null) 'ipBlock': ipBlock,
+      if (mobileAppCategory != null) 'mobileAppCategory': mobileAppCategory,
+      if (mobileApplication != null) 'mobileApplication': mobileApplication,
+      if (negativeKeywordList != null) 'negativeKeywordList': negativeKeywordList,
+      if (placement != null) 'placement': placement,
+      if (placementList != null) 'placementList': placementList,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (type != null) 'type': type,
+      if (youtubeChannel != null) 'youtubeChannel': youtubeChannel,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -52243,9 +52195,9 @@ class GoogleAdsSearchads360V23ResourcesCustomerSearchTermInsight {
     final id = this.id;
     final resourceName = this.resourceName;
     return {
-      'categoryLabel': ?categoryLabel,
-      'id': ?id,
-      'resourceName': ?resourceName,
+      if (categoryLabel != null) 'categoryLabel': categoryLabel,
+      if (id != null) 'id': id,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -52285,7 +52237,7 @@ class GoogleAdsSearchads360V23ResourcesCustomerSkAdNetworkConversionValueSchema 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
     final schema = this.schema;
-    return {'resourceName': ?resourceName, 'schema': ?schema};
+    return {if (resourceName != null) 'resourceName': resourceName, if (schema != null) 'schema': schema};
   }
 }
 
@@ -52368,12 +52320,12 @@ class GoogleAdsSearchads360V23ResourcesCustomerUserAccess {
     final resourceName = this.resourceName;
     final userId = this.userId;
     return {
-      'accessCreationDateTime': ?accessCreationDateTime,
-      'accessRole': ?accessRole,
-      'emailAddress': ?emailAddress,
-      'inviterUserEmailAddress': ?inviterUserEmailAddress,
-      'resourceName': ?resourceName,
-      'userId': ?userId,
+      if (accessCreationDateTime != null) 'accessCreationDateTime': accessCreationDateTime,
+      if (accessRole != null) 'accessRole': accessRole,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (inviterUserEmailAddress != null) 'inviterUserEmailAddress': inviterUserEmailAddress,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -52468,12 +52420,12 @@ class GoogleAdsSearchads360V23ResourcesCustomerUserAccessInvitation {
     final invitationStatus = this.invitationStatus;
     final resourceName = this.resourceName;
     return {
-      'accessRole': ?accessRole,
-      'creationDateTime': ?creationDateTime,
-      'emailAddress': ?emailAddress,
-      'invitationId': ?invitationId,
-      'invitationStatus': ?invitationStatus,
-      'resourceName': ?resourceName,
+      if (accessRole != null) 'accessRole': accessRole,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (invitationId != null) 'invitationId': invitationId,
+      if (invitationStatus != null) 'invitationStatus': invitationStatus,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -52552,11 +52504,11 @@ class GoogleAdsSearchads360V23ResourcesCustomizerAttribute {
     final status = this.status;
     final type = this.type;
     return {
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -52645,12 +52597,12 @@ class GoogleAdsSearchads360V23ResourcesDataLink {
     final type = this.type;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'dataLinkId': ?dataLinkId,
-      'productLinkId': ?productLinkId,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
-      'youtubeVideo': ?youtubeVideo,
+      if (dataLinkId != null) 'dataLinkId': dataLinkId,
+      if (productLinkId != null) 'productLinkId': productLinkId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -52673,7 +52625,7 @@ class GoogleAdsSearchads360V23ResourcesDataPartnerIdentifier {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataPartnerId = this.dataPartnerId;
-    return {'dataPartnerId': ?dataPartnerId};
+    return {if (dataPartnerId != null) 'dataPartnerId': dataPartnerId};
   }
 }
 
@@ -52752,11 +52704,11 @@ class GoogleAdsSearchads360V23ResourcesDetailContentSuitabilityPlacementView {
     final resourceName = this.resourceName;
     final targetUrl = this.targetUrl;
     return {
-      'displayName': ?displayName,
-      'placement': ?placement,
-      'placementType': ?placementType,
-      'resourceName': ?resourceName,
-      'targetUrl': ?targetUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (placement != null) 'placement': placement,
+      if (placementType != null) 'placementType': placementType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetUrl != null) 'targetUrl': targetUrl,
     };
   }
 }
@@ -52854,12 +52806,12 @@ class GoogleAdsSearchads360V23ResourcesDetailPlacementView {
     final resourceName = this.resourceName;
     final targetUrl = this.targetUrl;
     return {
-      'displayName': ?displayName,
-      'groupPlacementTargetUrl': ?groupPlacementTargetUrl,
-      'placement': ?placement,
-      'placementType': ?placementType,
-      'resourceName': ?resourceName,
-      'targetUrl': ?targetUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (groupPlacementTargetUrl != null) 'groupPlacementTargetUrl': groupPlacementTargetUrl,
+      if (placement != null) 'placement': placement,
+      if (placementType != null) 'placementType': placementType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetUrl != null) 'targetUrl': targetUrl,
     };
   }
 }
@@ -52937,12 +52889,12 @@ class GoogleAdsSearchads360V23ResourcesDetailedDemographic {
     final parent = this.parent;
     final resourceName = this.resourceName;
     return {
-      'availabilities': ?availabilities,
-      'id': ?id,
-      'launchedToAll': ?launchedToAll,
-      'name': ?name,
-      'parent': ?parent,
-      'resourceName': ?resourceName,
+      if (availabilities != null) 'availabilities': availabilities,
+      if (id != null) 'id': id,
+      if (launchedToAll != null) 'launchedToAll': launchedToAll,
+      if (name != null) 'name': name,
+      if (parent != null) 'parent': parent,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -52975,7 +52927,7 @@ class GoogleAdsSearchads360V23ResourcesDisplayKeywordView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -53053,9 +53005,9 @@ class GoogleAdsSearchads360V23ResourcesDistanceView {
     final metricSystem = this.metricSystem;
     final resourceName = this.resourceName;
     return {
-      'distanceBucket': ?distanceBucket,
-      'metricSystem': ?metricSystem,
-      'resourceName': ?resourceName,
+      if (distanceBucket != null) 'distanceBucket': distanceBucket,
+      if (metricSystem != null) 'metricSystem': metricSystem,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -53097,9 +53049,9 @@ class GoogleAdsSearchads360V23ResourcesDoubleClickCampaignManagerSetting {
     final networkId = this.networkId;
     final timeZone = this.timeZone;
     return {
-      'advertiserId': ?advertiserId,
-      'networkId': ?networkId,
-      'timeZone': ?timeZone,
+      if (advertiserId != null) 'advertiserId': advertiserId,
+      if (networkId != null) 'networkId': networkId,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -53195,14 +53147,14 @@ class GoogleAdsSearchads360V23ResourcesDynamicSearchAdsSearchTermView {
     final resourceName = this.resourceName;
     final searchTerm = this.searchTerm;
     return {
-      'hasMatchingKeyword': ?hasMatchingKeyword,
-      'hasNegativeKeyword': ?hasNegativeKeyword,
-      'hasNegativeUrl': ?hasNegativeUrl,
-      'headline': ?headline,
-      'landingPage': ?landingPage,
-      'pageUrl': ?pageUrl,
-      'resourceName': ?resourceName,
-      'searchTerm': ?searchTerm,
+      if (hasMatchingKeyword != null) 'hasMatchingKeyword': hasMatchingKeyword,
+      if (hasNegativeKeyword != null) 'hasNegativeKeyword': hasNegativeKeyword,
+      if (hasNegativeUrl != null) 'hasNegativeUrl': hasNegativeUrl,
+      if (headline != null) 'headline': headline,
+      if (landingPage != null) 'landingPage': landingPage,
+      if (pageUrl != null) 'pageUrl': pageUrl,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchTerm != null) 'searchTerm': searchTerm,
     };
   }
 }
@@ -53238,8 +53190,8 @@ class GoogleAdsSearchads360V23ResourcesExpandedLandingPageView {
     final expandedFinalUrl = this.expandedFinalUrl;
     final resourceName = this.resourceName;
     return {
-      'expandedFinalUrl': ?expandedFinalUrl,
-      'resourceName': ?resourceName,
+      if (expandedFinalUrl != null) 'expandedFinalUrl': expandedFinalUrl,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -53422,19 +53374,19 @@ class GoogleAdsSearchads360V23ResourcesExperiment {
     final syncEnabled = this.syncEnabled;
     final type = this.type;
     return {
-      'description': ?description,
-      'endDate': ?endDate,
-      'experimentId': ?experimentId,
-      'goals': ?goals,
-      'longRunningOperation': ?longRunningOperation,
-      'name': ?name,
-      'promoteStatus': ?promoteStatus,
-      'resourceName': ?resourceName,
-      'startDate': ?startDate,
-      'status': ?status,
-      'suffix': ?suffix,
-      'syncEnabled': ?syncEnabled,
-      'type': ?type,
+      if (description != null) 'description': description,
+      if (endDate != null) 'endDate': endDate,
+      if (experimentId != null) 'experimentId': experimentId,
+      if (goals != null) 'goals': goals,
+      if (longRunningOperation != null) 'longRunningOperation': longRunningOperation,
+      if (name != null) 'name': name,
+      if (promoteStatus != null) 'promoteStatus': promoteStatus,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (startDate != null) 'startDate': startDate,
+      if (status != null) 'status': status,
+      if (suffix != null) 'suffix': suffix,
+      if (syncEnabled != null) 'syncEnabled': syncEnabled,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -53535,14 +53487,14 @@ class GoogleAdsSearchads360V23ResourcesExperimentArm {
     final resourceName = this.resourceName;
     final trafficSplit = this.trafficSplit;
     return {
-      'assetGroups': ?assetGroups,
-      'campaigns': ?campaigns,
-      'control': ?control,
-      'experiment': ?experiment,
-      'inDesignCampaigns': ?inDesignCampaigns,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'trafficSplit': ?trafficSplit,
+      if (assetGroups != null) 'assetGroups': assetGroups,
+      if (campaigns != null) 'campaigns': campaigns,
+      if (control != null) 'control': control,
+      if (experiment != null) 'experiment': experiment,
+      if (inDesignCampaigns != null) 'inDesignCampaigns': inDesignCampaigns,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (trafficSplit != null) 'trafficSplit': trafficSplit,
     };
   }
 }
@@ -53577,8 +53529,8 @@ class GoogleAdsSearchads360V23ResourcesFellowship {
     final completionYear = this.completionYear;
     final institutionName = this.institutionName;
     return {
-      'completionYear': ?completionYear,
-      'institutionName': ?institutionName,
+      if (completionYear != null) 'completionYear': completionYear,
+      if (institutionName != null) 'institutionName': institutionName,
     };
   }
 }
@@ -53713,14 +53665,14 @@ class GoogleAdsSearchads360V23ResourcesFinalUrlExpansionAssetView {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'adGroup': ?adGroup,
-      'asset': ?asset,
-      'assetGroup': ?assetGroup,
-      'campaign': ?campaign,
-      'fieldType': ?fieldType,
-      'finalUrl': ?finalUrl,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (asset != null) 'asset': asset,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (campaign != null) 'campaign': campaign,
+      if (fieldType != null) 'fieldType': fieldType,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -53750,7 +53702,7 @@ class GoogleAdsSearchads360V23ResourcesGenderView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -53843,14 +53795,14 @@ class GoogleAdsSearchads360V23ResourcesGeoTargetConstant {
     final status = this.status;
     final targetType = this.targetType;
     return {
-      'canonicalName': ?canonicalName,
-      'countryCode': ?countryCode,
-      'id': ?id,
-      'name': ?name,
-      'parentGeoTarget': ?parentGeoTarget,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'targetType': ?targetType,
+      if (canonicalName != null) 'canonicalName': canonicalName,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (parentGeoTarget != null) 'parentGeoTarget': parentGeoTarget,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (targetType != null) 'targetType': targetType,
     };
   }
 }
@@ -53904,9 +53856,9 @@ class GoogleAdsSearchads360V23ResourcesGeographicView {
     final locationType = this.locationType;
     final resourceName = this.resourceName;
     return {
-      'countryCriterionId': ?countryCriterionId,
-      'locationType': ?locationType,
-      'resourceName': ?resourceName,
+      if (countryCriterionId != null) 'countryCriterionId': countryCriterionId,
+      if (locationType != null) 'locationType': locationType,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -53993,12 +53945,12 @@ class GoogleAdsSearchads360V23ResourcesGoal {
     final resourceName = this.resourceName;
     final retentionGoalSettings = this.retentionGoalSettings;
     return {
-      'goalId': ?goalId,
-      'goalType': ?goalType,
-      'optimizationEligibility': ?optimizationEligibility,
-      'ownerCustomer': ?ownerCustomer,
-      'resourceName': ?resourceName,
-      'retentionGoalSettings': ?retentionGoalSettings,
+      if (goalId != null) 'goalId': goalId,
+      if (goalType != null) 'goalType': goalType,
+      if (optimizationEligibility != null) 'optimizationEligibility': optimizationEligibility,
+      if (ownerCustomer != null) 'ownerCustomer': ownerCustomer,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (retentionGoalSettings != null) 'retentionGoalSettings': retentionGoalSettings,
     };
   }
 }
@@ -54020,7 +53972,7 @@ class GoogleAdsSearchads360V23ResourcesGoogleAdsIdentifier {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customer = this.customer;
-    return {'customer': ?customer};
+    return {if (customer != null) 'customer': customer};
   }
 }
 
@@ -54079,9 +54031,9 @@ class GoogleAdsSearchads360V23ResourcesGranularInsuranceStatus {
     final geoCriterionId = this.geoCriterionId;
     final verificationStatus = this.verificationStatus;
     return {
-      'categoryId': ?categoryId,
-      'geoCriterionId': ?geoCriterionId,
-      'verificationStatus': ?verificationStatus,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (geoCriterionId != null) 'geoCriterionId': geoCriterionId,
+      if (verificationStatus != null) 'verificationStatus': verificationStatus,
     };
   }
 }
@@ -54141,9 +54093,9 @@ class GoogleAdsSearchads360V23ResourcesGranularLicenseStatus {
     final geoCriterionId = this.geoCriterionId;
     final verificationStatus = this.verificationStatus;
     return {
-      'categoryId': ?categoryId,
-      'geoCriterionId': ?geoCriterionId,
-      'verificationStatus': ?verificationStatus,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (geoCriterionId != null) 'geoCriterionId': geoCriterionId,
+      if (verificationStatus != null) 'verificationStatus': verificationStatus,
     };
   }
 }
@@ -54223,11 +54175,11 @@ class GoogleAdsSearchads360V23ResourcesGroupContentSuitabilityPlacementView {
     final resourceName = this.resourceName;
     final targetUrl = this.targetUrl;
     return {
-      'displayName': ?displayName,
-      'placement': ?placement,
-      'placementType': ?placementType,
-      'resourceName': ?resourceName,
-      'targetUrl': ?targetUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (placement != null) 'placement': placement,
+      if (placementType != null) 'placementType': placementType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetUrl != null) 'targetUrl': targetUrl,
     };
   }
 }
@@ -54311,11 +54263,11 @@ class GoogleAdsSearchads360V23ResourcesGroupPlacementView {
     final resourceName = this.resourceName;
     final targetUrl = this.targetUrl;
     return {
-      'displayName': ?displayName,
-      'placement': ?placement,
-      'placementType': ?placementType,
-      'resourceName': ?resourceName,
-      'targetUrl': ?targetUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (placement != null) 'placement': placement,
+      if (placementType != null) 'placementType': placementType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetUrl != null) 'targetUrl': targetUrl,
     };
   }
 }
@@ -54339,7 +54291,7 @@ class GoogleAdsSearchads360V23ResourcesHotelCenterLinkInvitationIdentifier {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hotelCenterId = this.hotelCenterId;
-    return {'hotelCenterId': ?hotelCenterId};
+    return {if (hotelCenterId != null) 'hotelCenterId': hotelCenterId};
   }
 }
 
@@ -54360,7 +54312,7 @@ class GoogleAdsSearchads360V23ResourcesHotelGroupView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -54381,7 +54333,7 @@ class GoogleAdsSearchads360V23ResourcesHotelPerformanceView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -54536,17 +54488,17 @@ class GoogleAdsSearchads360V23ResourcesHotelReconciliation {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'billed': ?billed,
-      'campaign': ?campaign,
-      'checkInDate': ?checkInDate,
-      'checkOutDate': ?checkOutDate,
-      'commissionId': ?commissionId,
-      'hotelCenterId': ?hotelCenterId,
-      'hotelId': ?hotelId,
-      'orderId': ?orderId,
-      'reconciledValueMicros': ?reconciledValueMicros,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (billed != null) 'billed': billed,
+      if (campaign != null) 'campaign': campaign,
+      if (checkInDate != null) 'checkInDate': checkInDate,
+      if (checkOutDate != null) 'checkOutDate': checkOutDate,
+      if (commissionId != null) 'commissionId': commissionId,
+      if (hotelCenterId != null) 'hotelCenterId': hotelCenterId,
+      if (hotelId != null) 'hotelId': hotelId,
+      if (orderId != null) 'orderId': orderId,
+      if (reconciledValueMicros != null) 'reconciledValueMicros': reconciledValueMicros,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -54568,7 +54520,7 @@ class GoogleAdsSearchads360V23ResourcesIncomeRangeView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -54656,10 +54608,10 @@ class GoogleAdsSearchads360V23ResourcesInsuranceVerificationArtifact {
     final insuranceDocumentReadonly = this.insuranceDocumentReadonly;
     final rejectionReason = this.rejectionReason;
     return {
-      'amountMicros': ?amountMicros,
-      'expirationDateTime': ?expirationDateTime,
-      'insuranceDocumentReadonly': ?insuranceDocumentReadonly,
-      'rejectionReason': ?rejectionReason,
+      if (amountMicros != null) 'amountMicros': amountMicros,
+      if (expirationDateTime != null) 'expirationDateTime': expirationDateTime,
+      if (insuranceDocumentReadonly != null) 'insuranceDocumentReadonly': insuranceDocumentReadonly,
+      if (rejectionReason != null) 'rejectionReason': rejectionReason,
     };
   }
 }
@@ -54987,34 +54939,33 @@ class GoogleAdsSearchads360V23ResourcesInvoice {
     final totalAmountMicros = this.totalAmountMicros;
     final type = this.type;
     return {
-      'accountBudgetSummaries': ?accountBudgetSummaries,
-      'accountSummaries': ?accountSummaries,
-      'adjustmentsSubtotalAmountMicros': ?adjustmentsSubtotalAmountMicros,
-      'adjustmentsTaxAmountMicros': ?adjustmentsTaxAmountMicros,
-      'adjustmentsTotalAmountMicros': ?adjustmentsTotalAmountMicros,
-      'billingSetup': ?billingSetup,
-      'correctedInvoice': ?correctedInvoice,
-      'currencyCode': ?currencyCode,
-      'dueDate': ?dueDate,
-      'exportChargeSubtotalAmountMicros': ?exportChargeSubtotalAmountMicros,
-      'exportChargeTaxAmountMicros': ?exportChargeTaxAmountMicros,
-      'exportChargeTotalAmountMicros': ?exportChargeTotalAmountMicros,
-      'id': ?id,
-      'issueDate': ?issueDate,
-      'paymentsAccountId': ?paymentsAccountId,
-      'paymentsProfileId': ?paymentsProfileId,
-      'pdfUrl': ?pdfUrl,
-      'regulatoryCostsSubtotalAmountMicros':
-          ?regulatoryCostsSubtotalAmountMicros,
-      'regulatoryCostsTaxAmountMicros': ?regulatoryCostsTaxAmountMicros,
-      'regulatoryCostsTotalAmountMicros': ?regulatoryCostsTotalAmountMicros,
-      'replacedInvoices': ?replacedInvoices,
-      'resourceName': ?resourceName,
-      'serviceDateRange': ?serviceDateRange,
-      'subtotalAmountMicros': ?subtotalAmountMicros,
-      'taxAmountMicros': ?taxAmountMicros,
-      'totalAmountMicros': ?totalAmountMicros,
-      'type': ?type,
+      if (accountBudgetSummaries != null) 'accountBudgetSummaries': accountBudgetSummaries,
+      if (accountSummaries != null) 'accountSummaries': accountSummaries,
+      if (adjustmentsSubtotalAmountMicros != null) 'adjustmentsSubtotalAmountMicros': adjustmentsSubtotalAmountMicros,
+      if (adjustmentsTaxAmountMicros != null) 'adjustmentsTaxAmountMicros': adjustmentsTaxAmountMicros,
+      if (adjustmentsTotalAmountMicros != null) 'adjustmentsTotalAmountMicros': adjustmentsTotalAmountMicros,
+      if (billingSetup != null) 'billingSetup': billingSetup,
+      if (correctedInvoice != null) 'correctedInvoice': correctedInvoice,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (dueDate != null) 'dueDate': dueDate,
+      if (exportChargeSubtotalAmountMicros != null) 'exportChargeSubtotalAmountMicros': exportChargeSubtotalAmountMicros,
+      if (exportChargeTaxAmountMicros != null) 'exportChargeTaxAmountMicros': exportChargeTaxAmountMicros,
+      if (exportChargeTotalAmountMicros != null) 'exportChargeTotalAmountMicros': exportChargeTotalAmountMicros,
+      if (id != null) 'id': id,
+      if (issueDate != null) 'issueDate': issueDate,
+      if (paymentsAccountId != null) 'paymentsAccountId': paymentsAccountId,
+      if (paymentsProfileId != null) 'paymentsProfileId': paymentsProfileId,
+      if (pdfUrl != null) 'pdfUrl': pdfUrl,
+      if (regulatoryCostsSubtotalAmountMicros != null) 'regulatoryCostsSubtotalAmountMicros': regulatoryCostsSubtotalAmountMicros,
+      if (regulatoryCostsTaxAmountMicros != null) 'regulatoryCostsTaxAmountMicros': regulatoryCostsTaxAmountMicros,
+      if (regulatoryCostsTotalAmountMicros != null) 'regulatoryCostsTotalAmountMicros': regulatoryCostsTotalAmountMicros,
+      if (replacedInvoices != null) 'replacedInvoices': replacedInvoices,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (serviceDateRange != null) 'serviceDateRange': serviceDateRange,
+      if (subtotalAmountMicros != null) 'subtotalAmountMicros': subtotalAmountMicros,
+      if (taxAmountMicros != null) 'taxAmountMicros': taxAmountMicros,
+      if (totalAmountMicros != null) 'totalAmountMicros': totalAmountMicros,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -55071,10 +55022,10 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlan {
     final name = this.name;
     final resourceName = this.resourceName;
     return {
-      'forecastPeriod': ?forecastPeriod,
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
+      if (forecastPeriod != null) 'forecastPeriod': forecastPeriod,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -55135,11 +55086,11 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroup {
     final name = this.name;
     final resourceName = this.resourceName;
     return {
-      'cpcBidMicros': ?cpcBidMicros,
-      'id': ?id,
-      'keywordPlanCampaign': ?keywordPlanCampaign,
-      'name': ?name,
-      'resourceName': ?resourceName,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (id != null) 'id': id,
+      if (keywordPlanCampaign != null) 'keywordPlanCampaign': keywordPlanCampaign,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -55220,13 +55171,13 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlanAdGroupKeyword {
     final resourceName = this.resourceName;
     final text = this.text;
     return {
-      'cpcBidMicros': ?cpcBidMicros,
-      'id': ?id,
-      'keywordPlanAdGroup': ?keywordPlanAdGroup,
-      'matchType': ?matchType,
-      'negative': ?negative,
-      'resourceName': ?resourceName,
-      'text': ?text,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (id != null) 'id': id,
+      if (keywordPlanAdGroup != null) 'keywordPlanAdGroup': keywordPlanAdGroup,
+      if (matchType != null) 'matchType': matchType,
+      if (negative != null) 'negative': negative,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -55327,14 +55278,14 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlanCampaign {
     final name = this.name;
     final resourceName = this.resourceName;
     return {
-      'cpcBidMicros': ?cpcBidMicros,
-      'geoTargets': ?geoTargets,
-      'id': ?id,
-      'keywordPlan': ?keywordPlan,
-      'keywordPlanNetwork': ?keywordPlanNetwork,
-      'languageConstants': ?languageConstants,
-      'name': ?name,
-      'resourceName': ?resourceName,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (geoTargets != null) 'geoTargets': geoTargets,
+      if (id != null) 'id': id,
+      if (keywordPlan != null) 'keywordPlan': keywordPlan,
+      if (keywordPlanNetwork != null) 'keywordPlanNetwork': keywordPlanNetwork,
+      if (languageConstants != null) 'languageConstants': languageConstants,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -55407,12 +55358,12 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlanCampaignKeyword {
     final resourceName = this.resourceName;
     final text = this.text;
     return {
-      'id': ?id,
-      'keywordPlanCampaign': ?keywordPlanCampaign,
-      'matchType': ?matchType,
-      'negative': ?negative,
-      'resourceName': ?resourceName,
-      'text': ?text,
+      if (id != null) 'id': id,
+      if (keywordPlanCampaign != null) 'keywordPlanCampaign': keywordPlanCampaign,
+      if (matchType != null) 'matchType': matchType,
+      if (negative != null) 'negative': negative,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -55456,7 +55407,7 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlanForecastPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final dateInterval = this.dateInterval;
     final dateRange = this.dateRange;
-    return {'dateInterval': ?dateInterval, 'dateRange': ?dateRange};
+    return {if (dateInterval != null) 'dateInterval': dateInterval, if (dateRange != null) 'dateRange': dateRange};
   }
 }
 
@@ -55476,7 +55427,7 @@ class GoogleAdsSearchads360V23ResourcesKeywordPlanGeoTarget {
 
   core.Map<core.String, core.dynamic> toJson() {
     final geoTargetConstant = this.geoTargetConstant;
-    return {'geoTargetConstant': ?geoTargetConstant};
+    return {if (geoTargetConstant != null) 'geoTargetConstant': geoTargetConstant};
   }
 }
 
@@ -55532,10 +55483,10 @@ class GoogleAdsSearchads360V23ResourcesKeywordThemeConstant {
     final languageCode = this.languageCode;
     final resourceName = this.resourceName;
     return {
-      'countryCode': ?countryCode,
-      'displayName': ?displayName,
-      'languageCode': ?languageCode,
-      'resourceName': ?resourceName,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (displayName != null) 'displayName': displayName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -55557,7 +55508,7 @@ class GoogleAdsSearchads360V23ResourcesKeywordView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -55628,11 +55579,11 @@ class GoogleAdsSearchads360V23ResourcesLabel {
     final status = this.status;
     final textLabel = this.textLabel;
     return {
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'textLabel': ?textLabel,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (textLabel != null) 'textLabel': textLabel,
     };
   }
 }
@@ -55668,8 +55619,8 @@ class GoogleAdsSearchads360V23ResourcesLandingPageView {
     final resourceName = this.resourceName;
     final unexpandedFinalUrl = this.unexpandedFinalUrl;
     return {
-      'resourceName': ?resourceName,
-      'unexpandedFinalUrl': ?unexpandedFinalUrl,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (unexpandedFinalUrl != null) 'unexpandedFinalUrl': unexpandedFinalUrl,
     };
   }
 }
@@ -55729,11 +55680,11 @@ class GoogleAdsSearchads360V23ResourcesLanguageConstant {
     final resourceName = this.resourceName;
     final targetable = this.targetable;
     return {
-      'code': ?code,
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'targetable': ?targetable,
+      if (code != null) 'code': code,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetable != null) 'targetable': targetable,
     };
   }
 }
@@ -55853,16 +55804,16 @@ class GoogleAdsSearchads360V23ResourcesLeadFormSubmissionData {
     final resourceName = this.resourceName;
     final submissionDateTime = this.submissionDateTime;
     return {
-      'adGroup': ?adGroup,
-      'adGroupAd': ?adGroupAd,
-      'asset': ?asset,
-      'campaign': ?campaign,
-      'customLeadFormSubmissionFields': ?customLeadFormSubmissionFields,
-      'gclid': ?gclid,
-      'id': ?id,
-      'leadFormSubmissionFields': ?leadFormSubmissionFields,
-      'resourceName': ?resourceName,
-      'submissionDateTime': ?submissionDateTime,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (asset != null) 'asset': asset,
+      if (campaign != null) 'campaign': campaign,
+      if (customLeadFormSubmissionFields != null) 'customLeadFormSubmissionFields': customLeadFormSubmissionFields,
+      if (gclid != null) 'gclid': gclid,
+      if (id != null) 'id': id,
+      if (leadFormSubmissionFields != null) 'leadFormSubmissionFields': leadFormSubmissionFields,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (submissionDateTime != null) 'submissionDateTime': submissionDateTime,
     };
   }
 }
@@ -56298,7 +56249,7 @@ class GoogleAdsSearchads360V23ResourcesLeadFormSubmissionField {
   core.Map<core.String, core.dynamic> toJson() {
     final fieldType = this.fieldType;
     final fieldValue = this.fieldValue;
-    return {'fieldType': ?fieldType, 'fieldValue': ?fieldValue};
+    return {if (fieldType != null) 'fieldType': fieldType, if (fieldValue != null) 'fieldValue': fieldValue};
   }
 }
 
@@ -56395,13 +56346,13 @@ class GoogleAdsSearchads360V23ResourcesLicenseVerificationArtifact {
     final licenseeLastName = this.licenseeLastName;
     final rejectionReason = this.rejectionReason;
     return {
-      'expirationDateTime': ?expirationDateTime,
-      'licenseDocumentReadonly': ?licenseDocumentReadonly,
-      'licenseNumber': ?licenseNumber,
-      'licenseType': ?licenseType,
-      'licenseeFirstName': ?licenseeFirstName,
-      'licenseeLastName': ?licenseeLastName,
-      'rejectionReason': ?rejectionReason,
+      if (expirationDateTime != null) 'expirationDateTime': expirationDateTime,
+      if (licenseDocumentReadonly != null) 'licenseDocumentReadonly': licenseDocumentReadonly,
+      if (licenseNumber != null) 'licenseNumber': licenseNumber,
+      if (licenseType != null) 'licenseType': licenseType,
+      if (licenseeFirstName != null) 'licenseeFirstName': licenseeFirstName,
+      if (licenseeLastName != null) 'licenseeLastName': licenseeLastName,
+      if (rejectionReason != null) 'rejectionReason': rejectionReason,
     };
   }
 }
@@ -56477,12 +56428,12 @@ class GoogleAdsSearchads360V23ResourcesLifeEvent {
     final parent = this.parent;
     final resourceName = this.resourceName;
     return {
-      'availabilities': ?availabilities,
-      'id': ?id,
-      'launchedToAll': ?launchedToAll,
-      'name': ?name,
-      'parent': ?parent,
-      'resourceName': ?resourceName,
+      if (availabilities != null) 'availabilities': availabilities,
+      if (id != null) 'id': id,
+      if (launchedToAll != null) 'launchedToAll': launchedToAll,
+      if (name != null) 'name': name,
+      if (parent != null) 'parent': parent,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -56588,14 +56539,14 @@ class GoogleAdsSearchads360V23ResourcesListingGroupFilterDimension {
     final productType = this.productType;
     final webpage = this.webpage;
     return {
-      'productBrand': ?productBrand,
-      'productCategory': ?productCategory,
-      'productChannel': ?productChannel,
-      'productCondition': ?productCondition,
-      'productCustomAttribute': ?productCustomAttribute,
-      'productItemId': ?productItemId,
-      'productType': ?productType,
-      'webpage': ?webpage,
+      if (productBrand != null) 'productBrand': productBrand,
+      if (productCategory != null) 'productCategory': productCategory,
+      if (productChannel != null) 'productChannel': productChannel,
+      if (productCondition != null) 'productCondition': productCondition,
+      if (productCustomAttribute != null) 'productCustomAttribute': productCustomAttribute,
+      if (productItemId != null) 'productItemId': productItemId,
+      if (productType != null) 'productType': productType,
+      if (webpage != null) 'webpage': webpage,
     };
   }
 }
@@ -56628,7 +56579,7 @@ class GoogleAdsSearchads360V23ResourcesListingGroupFilterDimensionPath {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dimensions = this.dimensions;
-    return {'dimensions': ?dimensions};
+    return {if (dimensions != null) 'dimensions': dimensions};
   }
 }
 
@@ -56828,23 +56779,23 @@ class GoogleAdsSearchads360V23ResourcesLocalServicesEmployee {
     final universityDegrees = this.universityDegrees;
     final yearStartedPracticing = this.yearStartedPracticing;
     return {
-      'categoryIds': ?categoryIds,
-      'creationDateTime': ?creationDateTime,
-      'emailAddress': ?emailAddress,
-      'fellowships': ?fellowships,
-      'firstName': ?firstName,
-      'id': ?id,
-      'jobTitle': ?jobTitle,
-      'languagesSpoken': ?languagesSpoken,
-      'lastName': ?lastName,
-      'middleName': ?middleName,
-      'nationalProviderIdNumber': ?nationalProviderIdNumber,
-      'residencies': ?residencies,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
-      'universityDegrees': ?universityDegrees,
-      'yearStartedPracticing': ?yearStartedPracticing,
+      if (categoryIds != null) 'categoryIds': categoryIds,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (fellowships != null) 'fellowships': fellowships,
+      if (firstName != null) 'firstName': firstName,
+      if (id != null) 'id': id,
+      if (jobTitle != null) 'jobTitle': jobTitle,
+      if (languagesSpoken != null) 'languagesSpoken': languagesSpoken,
+      if (lastName != null) 'lastName': lastName,
+      if (middleName != null) 'middleName': middleName,
+      if (nationalProviderIdNumber != null) 'nationalProviderIdNumber': nationalProviderIdNumber,
+      if (residencies != null) 'residencies': residencies,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
+      if (universityDegrees != null) 'universityDegrees': universityDegrees,
+      if (yearStartedPracticing != null) 'yearStartedPracticing': yearStartedPracticing,
     };
   }
 }
@@ -57016,19 +56967,19 @@ class GoogleAdsSearchads360V23ResourcesLocalServicesLead {
     final resourceName = this.resourceName;
     final serviceId = this.serviceId;
     return {
-      'categoryId': ?categoryId,
-      'contactDetails': ?contactDetails,
-      'creationDateTime': ?creationDateTime,
-      'creditDetails': ?creditDetails,
-      'id': ?id,
-      'leadCharged': ?leadCharged,
-      'leadFeedbackSubmitted': ?leadFeedbackSubmitted,
-      'leadStatus': ?leadStatus,
-      'leadType': ?leadType,
-      'locale': ?locale,
-      'note': ?note,
-      'resourceName': ?resourceName,
-      'serviceId': ?serviceId,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (contactDetails != null) 'contactDetails': contactDetails,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (creditDetails != null) 'creditDetails': creditDetails,
+      if (id != null) 'id': id,
+      if (leadCharged != null) 'leadCharged': leadCharged,
+      if (leadFeedbackSubmitted != null) 'leadFeedbackSubmitted': leadFeedbackSubmitted,
+      if (leadStatus != null) 'leadStatus': leadStatus,
+      if (leadType != null) 'leadType': leadType,
+      if (locale != null) 'locale': locale,
+      if (note != null) 'note': note,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (serviceId != null) 'serviceId': serviceId,
     };
   }
 }
@@ -57146,14 +57097,14 @@ class GoogleAdsSearchads360V23ResourcesLocalServicesLeadConversation {
     final phoneCallDetails = this.phoneCallDetails;
     final resourceName = this.resourceName;
     return {
-      'conversationChannel': ?conversationChannel,
-      'eventDateTime': ?eventDateTime,
-      'id': ?id,
-      'lead': ?lead,
-      'messageDetails': ?messageDetails,
-      'participantType': ?participantType,
-      'phoneCallDetails': ?phoneCallDetails,
-      'resourceName': ?resourceName,
+      if (conversationChannel != null) 'conversationChannel': conversationChannel,
+      if (eventDateTime != null) 'eventDateTime': eventDateTime,
+      if (id != null) 'id': id,
+      if (lead != null) 'lead': lead,
+      if (messageDetails != null) 'messageDetails': messageDetails,
+      if (participantType != null) 'participantType': participantType,
+      if (phoneCallDetails != null) 'phoneCallDetails': phoneCallDetails,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -57203,8 +57154,8 @@ class GoogleAdsSearchads360V23ResourcesLocalServicesSettings {
     final granularInsuranceStatuses = this.granularInsuranceStatuses;
     final granularLicenseStatuses = this.granularLicenseStatuses;
     return {
-      'granularInsuranceStatuses': ?granularInsuranceStatuses,
-      'granularLicenseStatuses': ?granularLicenseStatuses,
+      if (granularInsuranceStatuses != null) 'granularInsuranceStatuses': granularInsuranceStatuses,
+      if (granularLicenseStatuses != null) 'granularLicenseStatuses': granularLicenseStatuses,
     };
   }
 }
@@ -57348,17 +57299,15 @@ class GoogleAdsSearchads360V23ResourcesLocalServicesVerificationArtifact {
     final resourceName = this.resourceName;
     final status = this.status;
     return {
-      'artifactType': ?artifactType,
-      'backgroundCheckVerificationArtifact':
-          ?backgroundCheckVerificationArtifact,
-      'businessRegistrationCheckVerificationArtifact':
-          ?businessRegistrationCheckVerificationArtifact,
-      'creationDateTime': ?creationDateTime,
-      'id': ?id,
-      'insuranceVerificationArtifact': ?insuranceVerificationArtifact,
-      'licenseVerificationArtifact': ?licenseVerificationArtifact,
-      'resourceName': ?resourceName,
-      'status': ?status,
+      if (artifactType != null) 'artifactType': artifactType,
+      if (backgroundCheckVerificationArtifact != null) 'backgroundCheckVerificationArtifact': backgroundCheckVerificationArtifact,
+      if (businessRegistrationCheckVerificationArtifact != null) 'businessRegistrationCheckVerificationArtifact': businessRegistrationCheckVerificationArtifact,
+      if (creationDateTime != null) 'creationDateTime': creationDateTime,
+      if (id != null) 'id': id,
+      if (insuranceVerificationArtifact != null) 'insuranceVerificationArtifact': insuranceVerificationArtifact,
+      if (licenseVerificationArtifact != null) 'licenseVerificationArtifact': licenseVerificationArtifact,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -57381,7 +57330,7 @@ class GoogleAdsSearchads360V23ResourcesLocationInterestView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -57403,7 +57352,7 @@ class GoogleAdsSearchads360V23ResourcesLocationView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -57425,7 +57374,7 @@ class GoogleAdsSearchads360V23ResourcesManagedPlacementView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -57454,7 +57403,7 @@ class GoogleAdsSearchads360V23ResourcesMatchedLocationInterestView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -57472,7 +57421,7 @@ class GoogleAdsSearchads360V23ResourcesMediaAudio {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adDurationMillis = this.adDurationMillis;
-    return {'adDurationMillis': ?adDurationMillis};
+    return {if (adDurationMillis != null) 'adDurationMillis': adDurationMillis};
   }
 }
 
@@ -57510,7 +57459,7 @@ class GoogleAdsSearchads360V23ResourcesMediaBundle {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final url = this.url;
-    return {'data': ?data, 'url': ?url};
+    return {if (data != null) 'data': data, if (url != null) 'url': url};
   }
 }
 
@@ -57664,17 +57613,17 @@ class GoogleAdsSearchads360V23ResourcesMediaFile {
     final type = this.type;
     final video = this.video;
     return {
-      'audio': ?audio,
-      'fileSize': ?fileSize,
-      'id': ?id,
-      'image': ?image,
-      'mediaBundle': ?mediaBundle,
-      'mimeType': ?mimeType,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'sourceUrl': ?sourceUrl,
-      'type': ?type,
-      'video': ?video,
+      if (audio != null) 'audio': audio,
+      if (fileSize != null) 'fileSize': fileSize,
+      if (id != null) 'id': id,
+      if (image != null) 'image': image,
+      if (mediaBundle != null) 'mediaBundle': mediaBundle,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sourceUrl != null) 'sourceUrl': sourceUrl,
+      if (type != null) 'type': type,
+      if (video != null) 'video': video,
     };
   }
 }
@@ -57722,9 +57671,9 @@ class GoogleAdsSearchads360V23ResourcesMediaImage {
     final fullSizeImageUrl = this.fullSizeImageUrl;
     final previewSizeImageUrl = this.previewSizeImageUrl;
     return {
-      'data': ?data,
-      'fullSizeImageUrl': ?fullSizeImageUrl,
-      'previewSizeImageUrl': ?previewSizeImageUrl,
+      if (data != null) 'data': data,
+      if (fullSizeImageUrl != null) 'fullSizeImageUrl': fullSizeImageUrl,
+      if (previewSizeImageUrl != null) 'previewSizeImageUrl': previewSizeImageUrl,
     };
   }
 }
@@ -57778,10 +57727,10 @@ class GoogleAdsSearchads360V23ResourcesMediaVideo {
     final isciCode = this.isciCode;
     final youtubeVideoId = this.youtubeVideoId;
     return {
-      'adDurationMillis': ?adDurationMillis,
-      'advertisingIdCode': ?advertisingIdCode,
-      'isciCode': ?isciCode,
-      'youtubeVideoId': ?youtubeVideoId,
+      if (adDurationMillis != null) 'adDurationMillis': adDurationMillis,
+      if (advertisingIdCode != null) 'advertisingIdCode': advertisingIdCode,
+      if (isciCode != null) 'isciCode': isciCode,
+      if (youtubeVideoId != null) 'youtubeVideoId': youtubeVideoId,
     };
   }
 }
@@ -57807,7 +57756,7 @@ class GoogleAdsSearchads360V23ResourcesMerchantCenterIdentifier {
 
   core.Map<core.String, core.dynamic> toJson() {
     final merchantCenterId = this.merchantCenterId;
-    return {'merchantCenterId': ?merchantCenterId};
+    return {if (merchantCenterId != null) 'merchantCenterId': merchantCenterId};
   }
 }
 
@@ -57830,7 +57779,7 @@ class GoogleAdsSearchads360V23ResourcesMerchantCenterLinkInvitationIdentifier {
 
   core.Map<core.String, core.dynamic> toJson() {
     final merchantCenterId = this.merchantCenterId;
-    return {'merchantCenterId': ?merchantCenterId};
+    return {if (merchantCenterId != null) 'merchantCenterId': merchantCenterId};
   }
 }
 
@@ -57865,7 +57814,7 @@ class GoogleAdsSearchads360V23ResourcesMessageDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final attachmentUrls = this.attachmentUrls;
     final text = this.text;
-    return {'attachmentUrls': ?attachmentUrls, 'text': ?text};
+    return {if (attachmentUrls != null) 'attachmentUrls': attachmentUrls, if (text != null) 'text': text};
   }
 }
 
@@ -57907,7 +57856,7 @@ class GoogleAdsSearchads360V23ResourcesMobileAppCategoryConstant {
     final id = this.id;
     final name = this.name;
     final resourceName = this.resourceName;
-    return {'id': ?id, 'name': ?name, 'resourceName': ?resourceName};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -57979,12 +57928,12 @@ class GoogleAdsSearchads360V23ResourcesMobileDeviceConstant {
     final resourceName = this.resourceName;
     final type = this.type;
     return {
-      'id': ?id,
-      'manufacturerName': ?manufacturerName,
-      'name': ?name,
-      'operatingSystemName': ?operatingSystemName,
-      'resourceName': ?resourceName,
-      'type': ?type,
+      if (id != null) 'id': id,
+      if (manufacturerName != null) 'manufacturerName': manufacturerName,
+      if (name != null) 'name': name,
+      if (operatingSystemName != null) 'operatingSystemName': operatingSystemName,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -58018,7 +57967,7 @@ class GoogleAdsSearchads360V23ResourcesNote {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final editDateTime = this.editDateTime;
-    return {'description': ?description, 'editDateTime': ?editDateTime};
+    return {if (description != null) 'description': description, if (editDateTime != null) 'editDateTime': editDateTime};
   }
 }
 
@@ -58053,7 +58002,7 @@ class GoogleAdsSearchads360V23ResourcesOfflineConversionAlert {
   core.Map<core.String, core.dynamic> toJson() {
     final error = this.error;
     final errorPercentage = this.errorPercentage;
-    return {'error': ?error, 'errorPercentage': ?errorPercentage};
+    return {if (error != null) 'error': error, if (errorPercentage != null) 'errorPercentage': errorPercentage};
   }
 }
 
@@ -58445,16 +58394,16 @@ class GoogleAdsSearchads360V23ResourcesOfflineConversionError {
     final stringFormatError = this.stringFormatError;
     final stringLengthError = this.stringLengthError;
     return {
-      'collectionSizeError': ?collectionSizeError,
-      'conversionAdjustmentUploadError': ?conversionAdjustmentUploadError,
-      'conversionUploadError': ?conversionUploadError,
-      'dateError': ?dateError,
-      'distinctError': ?distinctError,
-      'fieldError': ?fieldError,
-      'mutateError': ?mutateError,
-      'notAllowlistedError': ?notAllowlistedError,
-      'stringFormatError': ?stringFormatError,
-      'stringLengthError': ?stringLengthError,
+      if (collectionSizeError != null) 'collectionSizeError': collectionSizeError,
+      if (conversionAdjustmentUploadError != null) 'conversionAdjustmentUploadError': conversionAdjustmentUploadError,
+      if (conversionUploadError != null) 'conversionUploadError': conversionUploadError,
+      if (dateError != null) 'dateError': dateError,
+      if (distinctError != null) 'distinctError': distinctError,
+      if (fieldError != null) 'fieldError': fieldError,
+      if (mutateError != null) 'mutateError': mutateError,
+      if (notAllowlistedError != null) 'notAllowlistedError': notAllowlistedError,
+      if (stringFormatError != null) 'stringFormatError': stringFormatError,
+      if (stringLengthError != null) 'stringLengthError': stringLengthError,
     };
   }
 }
@@ -58511,11 +58460,11 @@ class GoogleAdsSearchads360V23ResourcesOfflineConversionSummary {
     final successfulCount = this.successfulCount;
     final uploadDate = this.uploadDate;
     return {
-      'failedCount': ?failedCount,
-      'jobId': ?jobId,
-      'pendingCount': ?pendingCount,
-      'successfulCount': ?successfulCount,
-      'uploadDate': ?uploadDate,
+      if (failedCount != null) 'failedCount': failedCount,
+      if (jobId != null) 'jobId': jobId,
+      if (pendingCount != null) 'pendingCount': pendingCount,
+      if (successfulCount != null) 'successfulCount': successfulCount,
+      if (uploadDate != null) 'uploadDate': uploadDate,
     };
   }
 }
@@ -58682,18 +58631,18 @@ class GoogleAdsSearchads360V23ResourcesOfflineConversionUploadClientSummary {
     final successfulEventCount = this.successfulEventCount;
     final totalEventCount = this.totalEventCount;
     return {
-      'alerts': ?alerts,
-      'client': ?client,
-      'dailySummaries': ?dailySummaries,
-      'jobSummaries': ?jobSummaries,
-      'lastUploadDateTime': ?lastUploadDateTime,
-      'pendingEventCount': ?pendingEventCount,
-      'pendingRate': ?pendingRate,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'successRate': ?successRate,
-      'successfulEventCount': ?successfulEventCount,
-      'totalEventCount': ?totalEventCount,
+      if (alerts != null) 'alerts': alerts,
+      if (client != null) 'client': client,
+      if (dailySummaries != null) 'dailySummaries': dailySummaries,
+      if (jobSummaries != null) 'jobSummaries': jobSummaries,
+      if (lastUploadDateTime != null) 'lastUploadDateTime': lastUploadDateTime,
+      if (pendingEventCount != null) 'pendingEventCount': pendingEventCount,
+      if (pendingRate != null) 'pendingRate': pendingRate,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (successRate != null) 'successRate': successRate,
+      if (successfulEventCount != null) 'successfulEventCount': successfulEventCount,
+      if (totalEventCount != null) 'totalEventCount': totalEventCount,
     };
   }
 }
@@ -58861,18 +58810,18 @@ class GoogleAdsSearchads360V23ResourcesOfflineConversionUploadConversionActionSu
     final successfulEventCount = this.successfulEventCount;
     final totalEventCount = this.totalEventCount;
     return {
-      'alerts': ?alerts,
-      'client': ?client,
-      'conversionActionId': ?conversionActionId,
-      'conversionActionName': ?conversionActionName,
-      'dailySummaries': ?dailySummaries,
-      'jobSummaries': ?jobSummaries,
-      'lastUploadDateTime': ?lastUploadDateTime,
-      'pendingEventCount': ?pendingEventCount,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'successfulEventCount': ?successfulEventCount,
-      'totalEventCount': ?totalEventCount,
+      if (alerts != null) 'alerts': alerts,
+      if (client != null) 'client': client,
+      if (conversionActionId != null) 'conversionActionId': conversionActionId,
+      if (conversionActionName != null) 'conversionActionName': conversionActionName,
+      if (dailySummaries != null) 'dailySummaries': dailySummaries,
+      if (jobSummaries != null) 'jobSummaries': jobSummaries,
+      if (lastUploadDateTime != null) 'lastUploadDateTime': lastUploadDateTime,
+      if (pendingEventCount != null) 'pendingEventCount': pendingEventCount,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (successfulEventCount != null) 'successfulEventCount': successfulEventCount,
+      if (totalEventCount != null) 'totalEventCount': totalEventCount,
     };
   }
 }
@@ -59028,15 +58977,15 @@ class GoogleAdsSearchads360V23ResourcesOfflineUserDataJob {
     final storeSalesMetadata = this.storeSalesMetadata;
     final type = this.type;
     return {
-      'customerMatchUserListMetadata': ?customerMatchUserListMetadata,
-      'externalId': ?externalId,
-      'failureReason': ?failureReason,
-      'id': ?id,
-      'operationMetadata': ?operationMetadata,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'storeSalesMetadata': ?storeSalesMetadata,
-      'type': ?type,
+      if (customerMatchUserListMetadata != null) 'customerMatchUserListMetadata': customerMatchUserListMetadata,
+      if (externalId != null) 'externalId': externalId,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (id != null) 'id': id,
+      if (operationMetadata != null) 'operationMetadata': operationMetadata,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (storeSalesMetadata != null) 'storeSalesMetadata': storeSalesMetadata,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -59083,7 +59032,7 @@ class GoogleAdsSearchads360V23ResourcesOfflineUserDataJobMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final matchRateRange = this.matchRateRange;
-    return {'matchRateRange': ?matchRateRange};
+    return {if (matchRateRange != null) 'matchRateRange': matchRateRange};
   }
 }
 
@@ -59162,12 +59111,12 @@ class GoogleAdsSearchads360V23ResourcesOperatingSystemVersionConstant {
     final osMinorVersion = this.osMinorVersion;
     final resourceName = this.resourceName;
     return {
-      'id': ?id,
-      'name': ?name,
-      'operatorType': ?operatorType,
-      'osMajorVersion': ?osMajorVersion,
-      'osMinorVersion': ?osMinorVersion,
-      'resourceName': ?resourceName,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (operatorType != null) 'operatorType': operatorType,
+      if (osMajorVersion != null) 'osMajorVersion': osMajorVersion,
+      if (osMinorVersion != null) 'osMinorVersion': osMinorVersion,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -59204,7 +59153,7 @@ class GoogleAdsSearchads360V23ResourcesPaidOrganicSearchTermView {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
     final searchTerm = this.searchTerm;
-    return {'resourceName': ?resourceName, 'searchTerm': ?searchTerm};
+    return {if (resourceName != null) 'resourceName': resourceName, if (searchTerm != null) 'searchTerm': searchTerm};
   }
 }
 
@@ -59225,7 +59174,7 @@ class GoogleAdsSearchads360V23ResourcesParentalStatusView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -59305,13 +59254,13 @@ class GoogleAdsSearchads360V23ResourcesPaymentsAccount {
     final resourceName = this.resourceName;
     final secondaryPaymentsProfileId = this.secondaryPaymentsProfileId;
     return {
-      'currencyCode': ?currencyCode,
-      'name': ?name,
-      'payingManagerCustomer': ?payingManagerCustomer,
-      'paymentsAccountId': ?paymentsAccountId,
-      'paymentsProfileId': ?paymentsProfileId,
-      'resourceName': ?resourceName,
-      'secondaryPaymentsProfileId': ?secondaryPaymentsProfileId,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (name != null) 'name': name,
+      if (payingManagerCustomer != null) 'payingManagerCustomer': payingManagerCustomer,
+      if (paymentsAccountId != null) 'paymentsAccountId': paymentsAccountId,
+      if (paymentsProfileId != null) 'paymentsProfileId': paymentsProfileId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (secondaryPaymentsProfileId != null) 'secondaryPaymentsProfileId': secondaryPaymentsProfileId,
     };
   }
 }
@@ -59413,16 +59362,16 @@ class GoogleAdsSearchads360V23ResourcesPerStoreView {
     final province = this.province;
     final resourceName = this.resourceName;
     return {
-      'address1': ?address1,
-      'address2': ?address2,
-      'businessName': ?businessName,
-      'city': ?city,
-      'countryCode': ?countryCode,
-      'phoneNumber': ?phoneNumber,
-      'placeId': ?placeId,
-      'postalCode': ?postalCode,
-      'province': ?province,
-      'resourceName': ?resourceName,
+      if (address1 != null) 'address1': address1,
+      if (address2 != null) 'address2': address2,
+      if (businessName != null) 'businessName': businessName,
+      if (city != null) 'city': city,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (placeId != null) 'placeId': placeId,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (province != null) 'province': province,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -59504,11 +59453,11 @@ class GoogleAdsSearchads360V23ResourcesPerformanceMaxPlacementView {
     final resourceName = this.resourceName;
     final targetUrl = this.targetUrl;
     return {
-      'displayName': ?displayName,
-      'placement': ?placement,
-      'placementType': ?placementType,
-      'resourceName': ?resourceName,
-      'targetUrl': ?targetUrl,
+      if (displayName != null) 'displayName': displayName,
+      if (placement != null) 'placement': placement,
+      if (placementType != null) 'placementType': placementType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetUrl != null) 'targetUrl': targetUrl,
     };
   }
 }
@@ -59540,8 +59489,8 @@ class GoogleAdsSearchads360V23ResourcesPhoneCallDetails {
     final callDurationMillis = this.callDurationMillis;
     final callRecordingUrl = this.callRecordingUrl;
     return {
-      'callDurationMillis': ?callDurationMillis,
-      'callRecordingUrl': ?callRecordingUrl,
+      if (callDurationMillis != null) 'callDurationMillis': callDurationMillis,
+      if (callRecordingUrl != null) 'callRecordingUrl': callRecordingUrl,
     };
   }
 }
@@ -59638,12 +59587,12 @@ class GoogleAdsSearchads360V23ResourcesProductCategoryConstant {
     final resourceName = this.resourceName;
     final state = this.state;
     return {
-      'categoryId': ?categoryId,
-      'level': ?level,
-      'localizations': ?localizations,
-      'productCategoryConstantParent': ?productCategoryConstantParent,
-      'resourceName': ?resourceName,
-      'state': ?state,
+      if (categoryId != null) 'categoryId': categoryId,
+      if (level != null) 'level': level,
+      if (localizations != null) 'localizations': localizations,
+      if (productCategoryConstantParent != null) 'productCategoryConstantParent': productCategoryConstantParent,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -59665,7 +59614,7 @@ class GoogleAdsSearchads360V23ResourcesProductGroupView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -59768,13 +59717,13 @@ class GoogleAdsSearchads360V23ResourcesProductLink {
     final resourceName = this.resourceName;
     final type = this.type;
     return {
-      'advertisingPartner': ?advertisingPartner,
-      'dataPartner': ?dataPartner,
-      'googleAds': ?googleAds,
-      'merchantCenter': ?merchantCenter,
-      'productLinkId': ?productLinkId,
-      'resourceName': ?resourceName,
-      'type': ?type,
+      if (advertisingPartner != null) 'advertisingPartner': advertisingPartner,
+      if (dataPartner != null) 'dataPartner': dataPartner,
+      if (googleAds != null) 'googleAds': googleAds,
+      if (merchantCenter != null) 'merchantCenter': merchantCenter,
+      if (productLinkId != null) 'productLinkId': productLinkId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -59901,13 +59850,13 @@ class GoogleAdsSearchads360V23ResourcesProductLinkInvitation {
     final status = this.status;
     final type = this.type;
     return {
-      'advertisingPartner': ?advertisingPartner,
-      'hotelCenter': ?hotelCenter,
-      'merchantCenter': ?merchantCenter,
-      'productLinkInvitationId': ?productLinkInvitationId,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
+      if (advertisingPartner != null) 'advertisingPartner': advertisingPartner,
+      if (hotelCenter != null) 'hotelCenter': hotelCenter,
+      if (merchantCenter != null) 'merchantCenter': merchantCenter,
+      if (productLinkInvitationId != null) 'productLinkInvitationId': productLinkInvitationId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -59957,10 +59906,10 @@ class GoogleAdsSearchads360V23ResourcesQualifyingQuestion {
     final resourceName = this.resourceName;
     final text = this.text;
     return {
-      'locale': ?locale,
-      'qualifyingQuestionId': ?qualifyingQuestionId,
-      'resourceName': ?resourceName,
-      'text': ?text,
+      if (locale != null) 'locale': locale,
+      if (qualifyingQuestionId != null) 'qualifyingQuestionId': qualifyingQuestionId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -61050,94 +60999,68 @@ class GoogleAdsSearchads360V23ResourcesRecommendation {
     final useBroadMatchKeywordRecommendation =
         this.useBroadMatchKeywordRecommendation;
     return {
-      'adGroup': ?adGroup,
-      'callAssetRecommendation': ?callAssetRecommendation,
-      'calloutAssetRecommendation': ?calloutAssetRecommendation,
-      'campaign': ?campaign,
-      'campaignBudget': ?campaignBudget,
-      'campaignBudgetRecommendation': ?campaignBudgetRecommendation,
-      'campaigns': ?campaigns,
-      'customAudienceOptInRecommendation': ?customAudienceOptInRecommendation,
-      'dismissed': ?dismissed,
-      'displayExpansionOptInRecommendation':
-          ?displayExpansionOptInRecommendation,
-      'dynamicImageExtensionOptInRecommendation':
-          ?dynamicImageExtensionOptInRecommendation,
-      'enhancedCpcOptInRecommendation': ?enhancedCpcOptInRecommendation,
-      'forecastingCampaignBudgetRecommendation':
-          ?forecastingCampaignBudgetRecommendation,
-      'forecastingSetTargetCpaRecommendation':
-          ?forecastingSetTargetCpaRecommendation,
-      'forecastingSetTargetRoasRecommendation':
-          ?forecastingSetTargetRoasRecommendation,
-      'impact': ?impact,
-      'improveDemandGenAdStrengthRecommendation':
-          ?improveDemandGenAdStrengthRecommendation,
-      'improveGoogleTagCoverageRecommendation':
-          ?improveGoogleTagCoverageRecommendation,
-      'improvePerformanceMaxAdStrengthRecommendation':
-          ?improvePerformanceMaxAdStrengthRecommendation,
-      'keywordMatchTypeRecommendation': ?keywordMatchTypeRecommendation,
-      'keywordRecommendation': ?keywordRecommendation,
-      'leadFormAssetRecommendation': ?leadFormAssetRecommendation,
-      'lowerTargetRoasRecommendation': ?lowerTargetRoasRecommendation,
-      'marginalRoiCampaignBudgetRecommendation':
-          ?marginalRoiCampaignBudgetRecommendation,
-      'maximizeClicksOptInRecommendation': ?maximizeClicksOptInRecommendation,
-      'maximizeConversionValueOptInRecommendation':
-          ?maximizeConversionValueOptInRecommendation,
-      'maximizeConversionsOptInRecommendation':
-          ?maximizeConversionsOptInRecommendation,
-      'migrateDynamicSearchAdsCampaignToPerformanceMaxRecommendation':
-          ?migrateDynamicSearchAdsCampaignToPerformanceMaxRecommendation,
-      'moveUnusedBudgetRecommendation': ?moveUnusedBudgetRecommendation,
-      'optimizeAdRotationRecommendation': ?optimizeAdRotationRecommendation,
-      'performanceMaxFinalUrlOptInRecommendation':
-          ?performanceMaxFinalUrlOptInRecommendation,
-      'performanceMaxOptInRecommendation': ?performanceMaxOptInRecommendation,
-      'raiseTargetCpaBidTooLowRecommendation':
-          ?raiseTargetCpaBidTooLowRecommendation,
-      'raiseTargetCpaRecommendation': ?raiseTargetCpaRecommendation,
-      'refreshCustomerMatchListRecommendation':
-          ?refreshCustomerMatchListRecommendation,
-      'resourceName': ?resourceName,
-      'responsiveSearchAdAssetRecommendation':
-          ?responsiveSearchAdAssetRecommendation,
-      'responsiveSearchAdImproveAdStrengthRecommendation':
-          ?responsiveSearchAdImproveAdStrengthRecommendation,
-      'responsiveSearchAdRecommendation': ?responsiveSearchAdRecommendation,
-      'searchPartnersOptInRecommendation': ?searchPartnersOptInRecommendation,
-      'setTargetCpaRecommendation': ?setTargetCpaRecommendation,
-      'setTargetRoasRecommendation': ?setTargetRoasRecommendation,
-      'shoppingAddAgeGroupRecommendation': ?shoppingAddAgeGroupRecommendation,
-      'shoppingAddColorRecommendation': ?shoppingAddColorRecommendation,
-      'shoppingAddGenderRecommendation': ?shoppingAddGenderRecommendation,
-      'shoppingAddGtinRecommendation': ?shoppingAddGtinRecommendation,
-      'shoppingAddMoreIdentifiersRecommendation':
-          ?shoppingAddMoreIdentifiersRecommendation,
-      'shoppingAddProductsToCampaignRecommendation':
-          ?shoppingAddProductsToCampaignRecommendation,
-      'shoppingAddSizeRecommendation': ?shoppingAddSizeRecommendation,
-      'shoppingFixDisapprovedProductsRecommendation':
-          ?shoppingFixDisapprovedProductsRecommendation,
-      'shoppingFixMerchantCenterAccountSuspensionWarningRecommendation':
-          ?shoppingFixMerchantCenterAccountSuspensionWarningRecommendation,
-      'shoppingFixSuspendedMerchantCenterAccountRecommendation':
-          ?shoppingFixSuspendedMerchantCenterAccountRecommendation,
-      'shoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation':
-          ?shoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation,
-      'shoppingTargetAllOffersRecommendation':
-          ?shoppingTargetAllOffersRecommendation,
-      'sitelinkAssetRecommendation': ?sitelinkAssetRecommendation,
-      'targetCpaOptInRecommendation': ?targetCpaOptInRecommendation,
-      'targetRoasOptInRecommendation': ?targetRoasOptInRecommendation,
-      'textAdRecommendation': ?textAdRecommendation,
-      'type': ?type,
-      'upgradeLocalCampaignToPerformanceMaxRecommendation':
-          ?upgradeLocalCampaignToPerformanceMaxRecommendation,
-      'upgradeSmartShoppingCampaignToPerformanceMaxRecommendation':
-          ?upgradeSmartShoppingCampaignToPerformanceMaxRecommendation,
-      'useBroadMatchKeywordRecommendation': ?useBroadMatchKeywordRecommendation,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (callAssetRecommendation != null) 'callAssetRecommendation': callAssetRecommendation,
+      if (calloutAssetRecommendation != null) 'calloutAssetRecommendation': calloutAssetRecommendation,
+      if (campaign != null) 'campaign': campaign,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (campaignBudgetRecommendation != null) 'campaignBudgetRecommendation': campaignBudgetRecommendation,
+      if (campaigns != null) 'campaigns': campaigns,
+      if (customAudienceOptInRecommendation != null) 'customAudienceOptInRecommendation': customAudienceOptInRecommendation,
+      if (dismissed != null) 'dismissed': dismissed,
+      if (displayExpansionOptInRecommendation != null) 'displayExpansionOptInRecommendation': displayExpansionOptInRecommendation,
+      if (dynamicImageExtensionOptInRecommendation != null) 'dynamicImageExtensionOptInRecommendation': dynamicImageExtensionOptInRecommendation,
+      if (enhancedCpcOptInRecommendation != null) 'enhancedCpcOptInRecommendation': enhancedCpcOptInRecommendation,
+      if (forecastingCampaignBudgetRecommendation != null) 'forecastingCampaignBudgetRecommendation': forecastingCampaignBudgetRecommendation,
+      if (forecastingSetTargetCpaRecommendation != null) 'forecastingSetTargetCpaRecommendation': forecastingSetTargetCpaRecommendation,
+      if (forecastingSetTargetRoasRecommendation != null) 'forecastingSetTargetRoasRecommendation': forecastingSetTargetRoasRecommendation,
+      if (impact != null) 'impact': impact,
+      if (improveDemandGenAdStrengthRecommendation != null) 'improveDemandGenAdStrengthRecommendation': improveDemandGenAdStrengthRecommendation,
+      if (improveGoogleTagCoverageRecommendation != null) 'improveGoogleTagCoverageRecommendation': improveGoogleTagCoverageRecommendation,
+      if (improvePerformanceMaxAdStrengthRecommendation != null) 'improvePerformanceMaxAdStrengthRecommendation': improvePerformanceMaxAdStrengthRecommendation,
+      if (keywordMatchTypeRecommendation != null) 'keywordMatchTypeRecommendation': keywordMatchTypeRecommendation,
+      if (keywordRecommendation != null) 'keywordRecommendation': keywordRecommendation,
+      if (leadFormAssetRecommendation != null) 'leadFormAssetRecommendation': leadFormAssetRecommendation,
+      if (lowerTargetRoasRecommendation != null) 'lowerTargetRoasRecommendation': lowerTargetRoasRecommendation,
+      if (marginalRoiCampaignBudgetRecommendation != null) 'marginalRoiCampaignBudgetRecommendation': marginalRoiCampaignBudgetRecommendation,
+      if (maximizeClicksOptInRecommendation != null) 'maximizeClicksOptInRecommendation': maximizeClicksOptInRecommendation,
+      if (maximizeConversionValueOptInRecommendation != null) 'maximizeConversionValueOptInRecommendation': maximizeConversionValueOptInRecommendation,
+      if (maximizeConversionsOptInRecommendation != null) 'maximizeConversionsOptInRecommendation': maximizeConversionsOptInRecommendation,
+      if (migrateDynamicSearchAdsCampaignToPerformanceMaxRecommendation != null) 'migrateDynamicSearchAdsCampaignToPerformanceMaxRecommendation': migrateDynamicSearchAdsCampaignToPerformanceMaxRecommendation,
+      if (moveUnusedBudgetRecommendation != null) 'moveUnusedBudgetRecommendation': moveUnusedBudgetRecommendation,
+      if (optimizeAdRotationRecommendation != null) 'optimizeAdRotationRecommendation': optimizeAdRotationRecommendation,
+      if (performanceMaxFinalUrlOptInRecommendation != null) 'performanceMaxFinalUrlOptInRecommendation': performanceMaxFinalUrlOptInRecommendation,
+      if (performanceMaxOptInRecommendation != null) 'performanceMaxOptInRecommendation': performanceMaxOptInRecommendation,
+      if (raiseTargetCpaBidTooLowRecommendation != null) 'raiseTargetCpaBidTooLowRecommendation': raiseTargetCpaBidTooLowRecommendation,
+      if (raiseTargetCpaRecommendation != null) 'raiseTargetCpaRecommendation': raiseTargetCpaRecommendation,
+      if (refreshCustomerMatchListRecommendation != null) 'refreshCustomerMatchListRecommendation': refreshCustomerMatchListRecommendation,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (responsiveSearchAdAssetRecommendation != null) 'responsiveSearchAdAssetRecommendation': responsiveSearchAdAssetRecommendation,
+      if (responsiveSearchAdImproveAdStrengthRecommendation != null) 'responsiveSearchAdImproveAdStrengthRecommendation': responsiveSearchAdImproveAdStrengthRecommendation,
+      if (responsiveSearchAdRecommendation != null) 'responsiveSearchAdRecommendation': responsiveSearchAdRecommendation,
+      if (searchPartnersOptInRecommendation != null) 'searchPartnersOptInRecommendation': searchPartnersOptInRecommendation,
+      if (setTargetCpaRecommendation != null) 'setTargetCpaRecommendation': setTargetCpaRecommendation,
+      if (setTargetRoasRecommendation != null) 'setTargetRoasRecommendation': setTargetRoasRecommendation,
+      if (shoppingAddAgeGroupRecommendation != null) 'shoppingAddAgeGroupRecommendation': shoppingAddAgeGroupRecommendation,
+      if (shoppingAddColorRecommendation != null) 'shoppingAddColorRecommendation': shoppingAddColorRecommendation,
+      if (shoppingAddGenderRecommendation != null) 'shoppingAddGenderRecommendation': shoppingAddGenderRecommendation,
+      if (shoppingAddGtinRecommendation != null) 'shoppingAddGtinRecommendation': shoppingAddGtinRecommendation,
+      if (shoppingAddMoreIdentifiersRecommendation != null) 'shoppingAddMoreIdentifiersRecommendation': shoppingAddMoreIdentifiersRecommendation,
+      if (shoppingAddProductsToCampaignRecommendation != null) 'shoppingAddProductsToCampaignRecommendation': shoppingAddProductsToCampaignRecommendation,
+      if (shoppingAddSizeRecommendation != null) 'shoppingAddSizeRecommendation': shoppingAddSizeRecommendation,
+      if (shoppingFixDisapprovedProductsRecommendation != null) 'shoppingFixDisapprovedProductsRecommendation': shoppingFixDisapprovedProductsRecommendation,
+      if (shoppingFixMerchantCenterAccountSuspensionWarningRecommendation != null) 'shoppingFixMerchantCenterAccountSuspensionWarningRecommendation': shoppingFixMerchantCenterAccountSuspensionWarningRecommendation,
+      if (shoppingFixSuspendedMerchantCenterAccountRecommendation != null) 'shoppingFixSuspendedMerchantCenterAccountRecommendation': shoppingFixSuspendedMerchantCenterAccountRecommendation,
+      if (shoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation != null) 'shoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation': shoppingMigrateRegularShoppingCampaignOffersToPerformanceMaxRecommendation,
+      if (shoppingTargetAllOffersRecommendation != null) 'shoppingTargetAllOffersRecommendation': shoppingTargetAllOffersRecommendation,
+      if (sitelinkAssetRecommendation != null) 'sitelinkAssetRecommendation': sitelinkAssetRecommendation,
+      if (targetCpaOptInRecommendation != null) 'targetCpaOptInRecommendation': targetCpaOptInRecommendation,
+      if (targetRoasOptInRecommendation != null) 'targetRoasOptInRecommendation': targetRoasOptInRecommendation,
+      if (textAdRecommendation != null) 'textAdRecommendation': textAdRecommendation,
+      if (type != null) 'type': type,
+      if (upgradeLocalCampaignToPerformanceMaxRecommendation != null) 'upgradeLocalCampaignToPerformanceMaxRecommendation': upgradeLocalCampaignToPerformanceMaxRecommendation,
+      if (upgradeSmartShoppingCampaignToPerformanceMaxRecommendation != null) 'upgradeSmartShoppingCampaignToPerformanceMaxRecommendation': upgradeSmartShoppingCampaignToPerformanceMaxRecommendation,
+      if (useBroadMatchKeywordRecommendation != null) 'useBroadMatchKeywordRecommendation': useBroadMatchKeywordRecommendation,
     };
   }
 }
@@ -61333,11 +61256,11 @@ class GoogleAdsSearchads360V23ResourcesRecommendationSubscription {
     final status = this.status;
     final type = this.type;
     return {
-      'createDateTime': ?createDateTime,
-      'modifyDateTime': ?modifyDateTime,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
+      if (createDateTime != null) 'createDateTime': createDateTime,
+      if (modifyDateTime != null) 'modifyDateTime': modifyDateTime,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -61399,10 +61322,10 @@ class GoogleAdsSearchads360V23ResourcesRemarketingAction {
     final resourceName = this.resourceName;
     final tagSnippets = this.tagSnippets;
     return {
-      'id': ?id,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'tagSnippets': ?tagSnippets,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (tagSnippets != null) 'tagSnippets': tagSnippets,
     };
   }
 }
@@ -61423,7 +61346,7 @@ class GoogleAdsSearchads360V23ResourcesRemarketingSetting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final googleGlobalSiteTag = this.googleGlobalSiteTag;
-    return {'googleGlobalSiteTag': ?googleGlobalSiteTag};
+    return {if (googleGlobalSiteTag != null) 'googleGlobalSiteTag': googleGlobalSiteTag};
   }
 }
 
@@ -61457,8 +61380,8 @@ class GoogleAdsSearchads360V23ResourcesResidency {
     final completionYear = this.completionYear;
     final institutionName = this.institutionName;
     return {
-      'completionYear': ?completionYear,
-      'institutionName': ?institutionName,
+      if (completionYear != null) 'completionYear': completionYear,
+      if (institutionName != null) 'institutionName': institutionName,
     };
   }
 }
@@ -61502,8 +61425,8 @@ class GoogleAdsSearchads360V23ResourcesSearchAds360Campaign {
     final productAttributionFilterType = this.productAttributionFilterType;
     final resourceName = this.resourceName;
     return {
-      'productAttributionFilterType': ?productAttributionFilterType,
-      'resourceName': ?resourceName,
+      if (productAttributionFilterType != null) 'productAttributionFilterType': productAttributionFilterType,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -61697,20 +61620,20 @@ class GoogleAdsSearchads360V23ResourcesSearchAds360Field {
     final sortable = this.sortable;
     final typeUrl = this.typeUrl;
     return {
-      'attributeResources': ?attributeResources,
-      'category': ?category,
-      'dataType': ?dataType,
-      'enumValues': ?enumValues,
-      'filterable': ?filterable,
-      'isRepeated': ?isRepeated,
-      'metrics': ?metrics,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'segments': ?segments,
-      'selectable': ?selectable,
-      'selectableWith': ?selectableWith,
-      'sortable': ?sortable,
-      'typeUrl': ?typeUrl,
+      if (attributeResources != null) 'attributeResources': attributeResources,
+      if (category != null) 'category': category,
+      if (dataType != null) 'dataType': dataType,
+      if (enumValues != null) 'enumValues': enumValues,
+      if (filterable != null) 'filterable': filterable,
+      if (isRepeated != null) 'isRepeated': isRepeated,
+      if (metrics != null) 'metrics': metrics,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (segments != null) 'segments': segments,
+      if (selectable != null) 'selectable': selectable,
+      if (selectableWith != null) 'selectableWith': selectableWith,
+      if (sortable != null) 'sortable': sortable,
+      if (typeUrl != null) 'typeUrl': typeUrl,
     };
   }
 }
@@ -61774,10 +61697,10 @@ class GoogleAdsSearchads360V23ResourcesSearchTermView {
     final searchTerm = this.searchTerm;
     final status = this.status;
     return {
-      'adGroup': ?adGroup,
-      'resourceName': ?resourceName,
-      'searchTerm': ?searchTerm,
-      'status': ?status,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchTerm != null) 'searchTerm': searchTerm,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -62005,20 +61928,20 @@ class GoogleAdsSearchads360V23ResourcesSharedCriterion {
     final youtubeChannel = this.youtubeChannel;
     final youtubeVideo = this.youtubeVideo;
     return {
-      'brand': ?brand,
-      'criterionId': ?criterionId,
-      'keyword': ?keyword,
-      'mobileAppCategory': ?mobileAppCategory,
-      'mobileApplication': ?mobileApplication,
-      'negative': ?negative,
-      'placement': ?placement,
-      'resourceName': ?resourceName,
-      'sharedSet': ?sharedSet,
-      'type': ?type,
-      'verticalAdsItemGroupRule': ?verticalAdsItemGroupRule,
-      'webpage': ?webpage,
-      'youtubeChannel': ?youtubeChannel,
-      'youtubeVideo': ?youtubeVideo,
+      if (brand != null) 'brand': brand,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (keyword != null) 'keyword': keyword,
+      if (mobileAppCategory != null) 'mobileAppCategory': mobileAppCategory,
+      if (mobileApplication != null) 'mobileApplication': mobileApplication,
+      if (negative != null) 'negative': negative,
+      if (placement != null) 'placement': placement,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (sharedSet != null) 'sharedSet': sharedSet,
+      if (type != null) 'type': type,
+      if (verticalAdsItemGroupRule != null) 'verticalAdsItemGroupRule': verticalAdsItemGroupRule,
+      if (webpage != null) 'webpage': webpage,
+      if (youtubeChannel != null) 'youtubeChannel': youtubeChannel,
+      if (youtubeVideo != null) 'youtubeVideo': youtubeVideo,
     };
   }
 }
@@ -62152,14 +62075,14 @@ class GoogleAdsSearchads360V23ResourcesSharedSet {
     final type = this.type;
     final verticalAdsItemVerticalType = this.verticalAdsItemVerticalType;
     return {
-      'id': ?id,
-      'memberCount': ?memberCount,
-      'name': ?name,
-      'referenceCount': ?referenceCount,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'type': ?type,
-      'verticalAdsItemVerticalType': ?verticalAdsItemVerticalType,
+      if (id != null) 'id': id,
+      if (memberCount != null) 'memberCount': memberCount,
+      if (name != null) 'name': name,
+      if (referenceCount != null) 'referenceCount': referenceCount,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
+      if (verticalAdsItemVerticalType != null) 'verticalAdsItemVerticalType': verticalAdsItemVerticalType,
     };
   }
 }
@@ -62197,7 +62120,7 @@ class GoogleAdsSearchads360V23ResourcesShoppingPerformanceView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -62599,42 +62522,42 @@ class GoogleAdsSearchads360V23ResourcesShoppingProduct {
     final targetCountries = this.targetCountries;
     final title = this.title;
     return {
-      'adGroup': ?adGroup,
-      'availability': ?availability,
-      'brand': ?brand,
-      'campaign': ?campaign,
-      'categoryLevel1': ?categoryLevel1,
-      'categoryLevel2': ?categoryLevel2,
-      'categoryLevel3': ?categoryLevel3,
-      'categoryLevel4': ?categoryLevel4,
-      'categoryLevel5': ?categoryLevel5,
-      'channel': ?channel,
-      'channelExclusivity': ?channelExclusivity,
-      'condition': ?condition,
-      'currencyCode': ?currencyCode,
-      'customAttribute0': ?customAttribute0,
-      'customAttribute1': ?customAttribute1,
-      'customAttribute2': ?customAttribute2,
-      'customAttribute3': ?customAttribute3,
-      'customAttribute4': ?customAttribute4,
-      'effectiveMaxCpcMicros': ?effectiveMaxCpcMicros,
-      'feedLabel': ?feedLabel,
-      'issues': ?issues,
-      'itemId': ?itemId,
-      'languageCode': ?languageCode,
-      'merchantCenterId': ?merchantCenterId,
-      'multiClientAccountId': ?multiClientAccountId,
-      'priceMicros': ?priceMicros,
-      'productImageUri': ?productImageUri,
-      'productTypeLevel1': ?productTypeLevel1,
-      'productTypeLevel2': ?productTypeLevel2,
-      'productTypeLevel3': ?productTypeLevel3,
-      'productTypeLevel4': ?productTypeLevel4,
-      'productTypeLevel5': ?productTypeLevel5,
-      'resourceName': ?resourceName,
-      'status': ?status,
-      'targetCountries': ?targetCountries,
-      'title': ?title,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (availability != null) 'availability': availability,
+      if (brand != null) 'brand': brand,
+      if (campaign != null) 'campaign': campaign,
+      if (categoryLevel1 != null) 'categoryLevel1': categoryLevel1,
+      if (categoryLevel2 != null) 'categoryLevel2': categoryLevel2,
+      if (categoryLevel3 != null) 'categoryLevel3': categoryLevel3,
+      if (categoryLevel4 != null) 'categoryLevel4': categoryLevel4,
+      if (categoryLevel5 != null) 'categoryLevel5': categoryLevel5,
+      if (channel != null) 'channel': channel,
+      if (channelExclusivity != null) 'channelExclusivity': channelExclusivity,
+      if (condition != null) 'condition': condition,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customAttribute0 != null) 'customAttribute0': customAttribute0,
+      if (customAttribute1 != null) 'customAttribute1': customAttribute1,
+      if (customAttribute2 != null) 'customAttribute2': customAttribute2,
+      if (customAttribute3 != null) 'customAttribute3': customAttribute3,
+      if (customAttribute4 != null) 'customAttribute4': customAttribute4,
+      if (effectiveMaxCpcMicros != null) 'effectiveMaxCpcMicros': effectiveMaxCpcMicros,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (issues != null) 'issues': issues,
+      if (itemId != null) 'itemId': itemId,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (merchantCenterId != null) 'merchantCenterId': merchantCenterId,
+      if (multiClientAccountId != null) 'multiClientAccountId': multiClientAccountId,
+      if (priceMicros != null) 'priceMicros': priceMicros,
+      if (productImageUri != null) 'productImageUri': productImageUri,
+      if (productTypeLevel1 != null) 'productTypeLevel1': productTypeLevel1,
+      if (productTypeLevel2 != null) 'productTypeLevel2': productTypeLevel2,
+      if (productTypeLevel3 != null) 'productTypeLevel3': productTypeLevel3,
+      if (productTypeLevel4 != null) 'productTypeLevel4': productTypeLevel4,
+      if (productTypeLevel5 != null) 'productTypeLevel5': productTypeLevel5,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (status != null) 'status': status,
+      if (targetCountries != null) 'targetCountries': targetCountries,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -62678,9 +62601,9 @@ class GoogleAdsSearchads360V23ResourcesSmartCampaignSearchTermView {
     final resourceName = this.resourceName;
     final searchTerm = this.searchTerm;
     return {
-      'campaign': ?campaign,
-      'resourceName': ?resourceName,
-      'searchTerm': ?searchTerm,
+      if (campaign != null) 'campaign': campaign,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchTerm != null) 'searchTerm': searchTerm,
     };
   }
 }
@@ -62777,14 +62700,14 @@ class GoogleAdsSearchads360V23ResourcesSmartCampaignSetting {
     final phoneNumber = this.phoneNumber;
     final resourceName = this.resourceName;
     return {
-      'adOptimizedBusinessProfileSetting': ?adOptimizedBusinessProfileSetting,
-      'advertisingLanguageCode': ?advertisingLanguageCode,
-      'businessName': ?businessName,
-      'businessProfileLocation': ?businessProfileLocation,
-      'campaign': ?campaign,
-      'finalUrl': ?finalUrl,
-      'phoneNumber': ?phoneNumber,
-      'resourceName': ?resourceName,
+      if (adOptimizedBusinessProfileSetting != null) 'adOptimizedBusinessProfileSetting': adOptimizedBusinessProfileSetting,
+      if (advertisingLanguageCode != null) 'advertisingLanguageCode': advertisingLanguageCode,
+      if (businessName != null) 'businessName': businessName,
+      if (businessProfileLocation != null) 'businessProfileLocation': businessProfileLocation,
+      if (campaign != null) 'campaign': campaign,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -62809,7 +62732,7 @@ class GoogleAdsSearchads360V23ResourcesTargetingExpansionView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -62848,7 +62771,7 @@ class GoogleAdsSearchads360V23ResourcesThirdPartyAppAnalyticsLink {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
     final shareableLinkId = this.shareableLinkId;
-    return {'resourceName': ?resourceName, 'shareableLinkId': ?shareableLinkId};
+    return {if (resourceName != null) 'resourceName': resourceName, if (shareableLinkId != null) 'shareableLinkId': shareableLinkId};
   }
 }
 
@@ -62912,9 +62835,9 @@ class GoogleAdsSearchads360V23ResourcesThirdPartyAppAnalyticsLinkIdentifier {
     final appId = this.appId;
     final appVendor = this.appVendor;
     return {
-      'appAnalyticsProviderId': ?appAnalyticsProviderId,
-      'appId': ?appId,
-      'appVendor': ?appVendor,
+      if (appAnalyticsProviderId != null) 'appAnalyticsProviderId': appAnalyticsProviderId,
+      if (appId != null) 'appId': appId,
+      if (appVendor != null) 'appVendor': appVendor,
     };
   }
 }
@@ -62973,10 +62896,10 @@ class GoogleAdsSearchads360V23ResourcesTopicConstant {
     final resourceName = this.resourceName;
     final topicConstantParent = this.topicConstantParent;
     return {
-      'id': ?id,
-      'path': ?path,
-      'resourceName': ?resourceName,
-      'topicConstantParent': ?topicConstantParent,
+      if (id != null) 'id': id,
+      if (path != null) 'path': path,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (topicConstantParent != null) 'topicConstantParent': topicConstantParent,
     };
   }
 }
@@ -62998,7 +62921,7 @@ class GoogleAdsSearchads360V23ResourcesTopicView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -63020,7 +62943,7 @@ class GoogleAdsSearchads360V23ResourcesTravelActivityGroupView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -63044,7 +62967,7 @@ class GoogleAdsSearchads360V23ResourcesTravelActivityPerformanceView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -63083,9 +63006,9 @@ class GoogleAdsSearchads360V23ResourcesUniversityDegree {
     final graduationYear = this.graduationYear;
     final institutionName = this.institutionName;
     return {
-      'degree': ?degree,
-      'graduationYear': ?graduationYear,
-      'institutionName': ?institutionName,
+      if (degree != null) 'degree': degree,
+      if (graduationYear != null) 'graduationYear': graduationYear,
+      if (institutionName != null) 'institutionName': institutionName,
     };
   }
 }
@@ -63180,13 +63103,13 @@ class GoogleAdsSearchads360V23ResourcesUserInterest {
     final userInterestId = this.userInterestId;
     final userInterestParent = this.userInterestParent;
     return {
-      'availabilities': ?availabilities,
-      'launchedToAll': ?launchedToAll,
-      'name': ?name,
-      'resourceName': ?resourceName,
-      'taxonomyType': ?taxonomyType,
-      'userInterestId': ?userInterestId,
-      'userInterestParent': ?userInterestParent,
+      if (availabilities != null) 'availabilities': availabilities,
+      if (launchedToAll != null) 'launchedToAll': launchedToAll,
+      if (name != null) 'name': name,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (taxonomyType != null) 'taxonomyType': taxonomyType,
+      if (userInterestId != null) 'userInterestId': userInterestId,
+      if (userInterestParent != null) 'userInterestParent': userInterestParent,
     };
   }
 }
@@ -63579,31 +63502,31 @@ class GoogleAdsSearchads360V23ResourcesUserList {
     final sizeRangeForSearch = this.sizeRangeForSearch;
     final type = this.type;
     return {
-      'accessReason': ?accessReason,
-      'accountUserListStatus': ?accountUserListStatus,
-      'basicUserList': ?basicUserList,
-      'closingReason': ?closingReason,
-      'crmBasedUserList': ?crmBasedUserList,
-      'description': ?description,
-      'eligibleForDisplay': ?eligibleForDisplay,
-      'eligibleForSearch': ?eligibleForSearch,
-      'id': ?id,
-      'integrationCode': ?integrationCode,
-      'logicalUserList': ?logicalUserList,
-      'lookalikeUserList': ?lookalikeUserList,
-      'matchRatePercentage': ?matchRatePercentage,
-      'membershipLifeSpan': ?membershipLifeSpan,
-      'membershipStatus': ?membershipStatus,
-      'name': ?name,
-      'readOnly': ?readOnly,
-      'resourceName': ?resourceName,
-      'ruleBasedUserList': ?ruleBasedUserList,
-      'similarUserList': ?similarUserList,
-      'sizeForDisplay': ?sizeForDisplay,
-      'sizeForSearch': ?sizeForSearch,
-      'sizeRangeForDisplay': ?sizeRangeForDisplay,
-      'sizeRangeForSearch': ?sizeRangeForSearch,
-      'type': ?type,
+      if (accessReason != null) 'accessReason': accessReason,
+      if (accountUserListStatus != null) 'accountUserListStatus': accountUserListStatus,
+      if (basicUserList != null) 'basicUserList': basicUserList,
+      if (closingReason != null) 'closingReason': closingReason,
+      if (crmBasedUserList != null) 'crmBasedUserList': crmBasedUserList,
+      if (description != null) 'description': description,
+      if (eligibleForDisplay != null) 'eligibleForDisplay': eligibleForDisplay,
+      if (eligibleForSearch != null) 'eligibleForSearch': eligibleForSearch,
+      if (id != null) 'id': id,
+      if (integrationCode != null) 'integrationCode': integrationCode,
+      if (logicalUserList != null) 'logicalUserList': logicalUserList,
+      if (lookalikeUserList != null) 'lookalikeUserList': lookalikeUserList,
+      if (matchRatePercentage != null) 'matchRatePercentage': matchRatePercentage,
+      if (membershipLifeSpan != null) 'membershipLifeSpan': membershipLifeSpan,
+      if (membershipStatus != null) 'membershipStatus': membershipStatus,
+      if (name != null) 'name': name,
+      if (readOnly != null) 'readOnly': readOnly,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (ruleBasedUserList != null) 'ruleBasedUserList': ruleBasedUserList,
+      if (similarUserList != null) 'similarUserList': similarUserList,
+      if (sizeForDisplay != null) 'sizeForDisplay': sizeForDisplay,
+      if (sizeForSearch != null) 'sizeForSearch': sizeForSearch,
+      if (sizeRangeForDisplay != null) 'sizeRangeForDisplay': sizeRangeForDisplay,
+      if (sizeRangeForSearch != null) 'sizeRangeForSearch': sizeRangeForSearch,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -63674,9 +63597,9 @@ class GoogleAdsSearchads360V23ResourcesUserListCustomerType {
     final resourceName = this.resourceName;
     final userList = this.userList;
     return {
-      'customerTypeCategory': ?customerTypeCategory,
-      'resourceName': ?resourceName,
-      'userList': ?userList,
+      if (customerTypeCategory != null) 'customerTypeCategory': customerTypeCategory,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (userList != null) 'userList': userList,
     };
   }
 }
@@ -63724,9 +63647,9 @@ class GoogleAdsSearchads360V23ResourcesUserLocationView {
     final resourceName = this.resourceName;
     final targetingLocation = this.targetingLocation;
     return {
-      'countryCriterionId': ?countryCriterionId,
-      'resourceName': ?resourceName,
-      'targetingLocation': ?targetingLocation,
+      if (countryCriterionId != null) 'countryCriterionId': countryCriterionId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetingLocation != null) 'targetingLocation': targetingLocation,
     };
   }
 }
@@ -63784,11 +63707,11 @@ class GoogleAdsSearchads360V23ResourcesVideo {
     final resourceName = this.resourceName;
     final title = this.title;
     return {
-      'channelId': ?channelId,
-      'durationMillis': ?durationMillis,
-      'id': ?id,
-      'resourceName': ?resourceName,
-      'title': ?title,
+      if (channelId != null) 'channelId': channelId,
+      if (durationMillis != null) 'durationMillis': durationMillis,
+      if (id != null) 'id': id,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -63816,7 +63739,7 @@ class GoogleAdsSearchads360V23ResourcesVideoCustomer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final thirdPartyIntegrationPartners = this.thirdPartyIntegrationPartners;
-    return {'thirdPartyIntegrationPartners': ?thirdPartyIntegrationPartners};
+    return {if (thirdPartyIntegrationPartners != null) 'thirdPartyIntegrationPartners': thirdPartyIntegrationPartners};
   }
 }
 
@@ -64015,20 +63938,20 @@ class GoogleAdsSearchads360V23ResourcesVisit {
     final resourceName = this.resourceName;
     final visitDateTime = this.visitDateTime;
     return {
-      'adId': ?adId,
-      'assetFieldType': ?assetFieldType,
-      'assetId': ?assetId,
-      'clickId': ?clickId,
-      'criterionId': ?criterionId,
-      'id': ?id,
-      'merchantId': ?merchantId,
-      'productChannel': ?productChannel,
-      'productCountryCode': ?productCountryCode,
-      'productId': ?productId,
-      'productLanguageCode': ?productLanguageCode,
-      'productStoreId': ?productStoreId,
-      'resourceName': ?resourceName,
-      'visitDateTime': ?visitDateTime,
+      if (adId != null) 'adId': adId,
+      if (assetFieldType != null) 'assetFieldType': assetFieldType,
+      if (assetId != null) 'assetId': assetId,
+      if (clickId != null) 'clickId': clickId,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (id != null) 'id': id,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (productChannel != null) 'productChannel': productChannel,
+      if (productCountryCode != null) 'productCountryCode': productCountryCode,
+      if (productId != null) 'productId': productId,
+      if (productLanguageCode != null) 'productLanguageCode': productLanguageCode,
+      if (productStoreId != null) 'productStoreId': productStoreId,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (visitDateTime != null) 'visitDateTime': visitDateTime,
     };
   }
 }
@@ -64050,7 +63973,7 @@ class GoogleAdsSearchads360V23ResourcesWebpageView {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -64088,7 +64011,7 @@ class GoogleAdsSearchads360V23ResourcesYoutubeVideoIdentifier {
   core.Map<core.String, core.dynamic> toJson() {
     final channelId = this.channelId;
     final videoId = this.videoId;
-    return {'channelId': ?channelId, 'videoId': ?videoId};
+    return {if (channelId != null) 'channelId': channelId, if (videoId != null) 'videoId': videoId};
   }
 }
 
@@ -64146,9 +64069,9 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationAdAssetApplyPa
     final newAssets = this.newAssets;
     final scope = this.scope;
     return {
-      'existingAssets': ?existingAssets,
-      'newAssets': ?newAssets,
-      'scope': ?scope,
+      if (existingAssets != null) 'existingAssets': existingAssets,
+      if (newAssets != null) 'newAssets': newAssets,
+      if (scope != null) 'scope': scope,
     };
   }
 }
@@ -64180,7 +64103,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallAssetParam
 
   core.Map<core.String, core.dynamic> toJson() {
     final adAssetApplyParameters = this.adAssetApplyParameters;
-    return {'adAssetApplyParameters': ?adAssetApplyParameters};
+    return {if (adAssetApplyParameters != null) 'adAssetApplyParameters': adAssetApplyParameters};
   }
 }
 
@@ -64209,7 +64132,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCallExtensionP
 
   core.Map<core.String, core.dynamic> toJson() {
     final callExtensions = this.callExtensions;
-    return {'callExtensions': ?callExtensions};
+    return {if (callExtensions != null) 'callExtensions': callExtensions};
   }
 }
 
@@ -64240,7 +64163,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutAssetPa
 
   core.Map<core.String, core.dynamic> toJson() {
     final adAssetApplyParameters = this.adAssetApplyParameters;
-    return {'adAssetApplyParameters': ?adAssetApplyParameters};
+    return {if (adAssetApplyParameters != null) 'adAssetApplyParameters': adAssetApplyParameters};
   }
 }
 
@@ -64269,7 +64192,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCalloutExtensi
 
   core.Map<core.String, core.dynamic> toJson() {
     final calloutExtensions = this.calloutExtensions;
-    return {'calloutExtensions': ?calloutExtensions};
+    return {if (calloutExtensions != null) 'calloutExtensions': calloutExtensions};
   }
 }
 
@@ -64292,7 +64215,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationCampaignBudget
 
   core.Map<core.String, core.dynamic> toJson() {
     final newBudgetAmountMicros = this.newBudgetAmountMicros;
-    return {'newBudgetAmountMicros': ?newBudgetAmountMicros};
+    return {if (newBudgetAmountMicros != null) 'newBudgetAmountMicros': newBudgetAmountMicros};
   }
 }
 
@@ -64321,8 +64244,8 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSet
     final campaignBudgetAmountMicros = this.campaignBudgetAmountMicros;
     final targetCpaMicros = this.targetCpaMicros;
     return {
-      'campaignBudgetAmountMicros': ?campaignBudgetAmountMicros,
-      'targetCpaMicros': ?targetCpaMicros,
+      if (campaignBudgetAmountMicros != null) 'campaignBudgetAmountMicros': campaignBudgetAmountMicros,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
     };
   }
 }
@@ -64356,8 +64279,8 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationForecastingSet
     final campaignBudgetAmountMicros = this.campaignBudgetAmountMicros;
     final targetRoas = this.targetRoas;
     return {
-      'campaignBudgetAmountMicros': ?campaignBudgetAmountMicros,
-      'targetRoas': ?targetRoas,
+      if (campaignBudgetAmountMicros != null) 'campaignBudgetAmountMicros': campaignBudgetAmountMicros,
+      if (targetRoas != null) 'targetRoas': targetRoas,
     };
   }
 }
@@ -64406,9 +64329,9 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationKeywordParamet
     final cpcBidMicros = this.cpcBidMicros;
     final matchType = this.matchType;
     return {
-      'adGroup': ?adGroup,
-      'cpcBidMicros': ?cpcBidMicros,
-      'matchType': ?matchType,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (cpcBidMicros != null) 'cpcBidMicros': cpcBidMicros,
+      if (matchType != null) 'matchType': matchType,
     };
   }
 }
@@ -64453,8 +64376,8 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLeadFormAssetP
     final setSubmitLeadFormAssetCampaignGoal =
         this.setSubmitLeadFormAssetCampaignGoal;
     return {
-      'adAssetApplyParameters': ?adAssetApplyParameters,
-      'setSubmitLeadFormAssetCampaignGoal': ?setSubmitLeadFormAssetCampaignGoal,
+      if (adAssetApplyParameters != null) 'adAssetApplyParameters': adAssetApplyParameters,
+      if (setSubmitLeadFormAssetCampaignGoal != null) 'setSubmitLeadFormAssetCampaignGoal': setSubmitLeadFormAssetCampaignGoal,
     };
   }
 }
@@ -64481,7 +64404,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationLowerTargetRoa
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetRoasMultiplier = this.targetRoasMultiplier;
-    return {'targetRoasMultiplier': ?targetRoasMultiplier};
+    return {if (targetRoasMultiplier != null) 'targetRoasMultiplier': targetRoasMultiplier};
   }
 }
 
@@ -64502,7 +64425,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationMoveUnusedBudg
 
   core.Map<core.String, core.dynamic> toJson() {
     final budgetMicrosToMove = this.budgetMicrosToMove;
-    return {'budgetMicrosToMove': ?budgetMicrosToMove};
+    return {if (budgetMicrosToMove != null) 'budgetMicrosToMove': budgetMicrosToMove};
   }
 }
 
@@ -64532,7 +64455,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpa
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetMultiplier = this.targetMultiplier;
-    return {'targetMultiplier': ?targetMultiplier};
+    return {if (targetMultiplier != null) 'targetMultiplier': targetMultiplier};
   }
 }
 
@@ -64558,7 +64481,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationRaiseTargetCpa
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetCpaMultiplier = this.targetCpaMultiplier;
-    return {'targetCpaMultiplier': ?targetCpaMultiplier};
+    return {if (targetCpaMultiplier != null) 'targetCpaMultiplier': targetCpaMultiplier};
   }
 }
 
@@ -64585,7 +64508,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSear
 
   core.Map<core.String, core.dynamic> toJson() {
     final updatedAd = this.updatedAd;
-    return {'updatedAd': ?updatedAd};
+    return {if (updatedAd != null) 'updatedAd': updatedAd};
   }
 }
 
@@ -64613,7 +64536,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSear
 
   core.Map<core.String, core.dynamic> toJson() {
     final updatedAd = this.updatedAd;
-    return {'updatedAd': ?updatedAd};
+    return {if (updatedAd != null) 'updatedAd': updatedAd};
   }
 }
 
@@ -64640,7 +64563,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationResponsiveSear
 
   core.Map<core.String, core.dynamic> toJson() {
     final ad = this.ad;
-    return {'ad': ?ad};
+    return {if (ad != null) 'ad': ad};
   }
 }
 
@@ -64671,7 +64594,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkAssetP
 
   core.Map<core.String, core.dynamic> toJson() {
     final adAssetApplyParameters = this.adAssetApplyParameters;
-    return {'adAssetApplyParameters': ?adAssetApplyParameters};
+    return {if (adAssetApplyParameters != null) 'adAssetApplyParameters': adAssetApplyParameters};
   }
 }
 
@@ -64701,7 +64624,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationSitelinkExtens
 
   core.Map<core.String, core.dynamic> toJson() {
     final sitelinkExtensions = this.sitelinkExtensions;
-    return {'sitelinkExtensions': ?sitelinkExtensions};
+    return {if (sitelinkExtensions != null) 'sitelinkExtensions': sitelinkExtensions};
   }
 }
 
@@ -64732,8 +64655,8 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetCpaOptIn
     final newCampaignBudgetAmountMicros = this.newCampaignBudgetAmountMicros;
     final targetCpaMicros = this.targetCpaMicros;
     return {
-      'newCampaignBudgetAmountMicros': ?newCampaignBudgetAmountMicros,
-      'targetCpaMicros': ?targetCpaMicros,
+      if (newCampaignBudgetAmountMicros != null) 'newCampaignBudgetAmountMicros': newCampaignBudgetAmountMicros,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
     };
   }
 }
@@ -64767,8 +64690,8 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTargetRoasOptI
     final newCampaignBudgetAmountMicros = this.newCampaignBudgetAmountMicros;
     final targetRoas = this.targetRoas;
     return {
-      'newCampaignBudgetAmountMicros': ?newCampaignBudgetAmountMicros,
-      'targetRoas': ?targetRoas,
+      if (newCampaignBudgetAmountMicros != null) 'newCampaignBudgetAmountMicros': newCampaignBudgetAmountMicros,
+      if (targetRoas != null) 'targetRoas': targetRoas,
     };
   }
 }
@@ -64797,7 +64720,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationTextAdParamete
 
   core.Map<core.String, core.dynamic> toJson() {
     final ad = this.ad;
-    return {'ad': ?ad};
+    return {if (ad != null) 'ad': ad};
   }
 }
 
@@ -64818,7 +64741,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperationUseBroadMatchK
 
   core.Map<core.String, core.dynamic> toJson() {
     final newBudgetAmountMicros = this.newBudgetAmountMicros;
-    return {'newBudgetAmountMicros': ?newBudgetAmountMicros};
+    return {if (newBudgetAmountMicros != null) 'newBudgetAmountMicros': newBudgetAmountMicros};
   }
 }
 
@@ -64873,9 +64796,9 @@ class GoogleAdsSearchads360V23ServicesCampaignToForecastCampaignBiddingStrategy 
     final maximizeConversionsBiddingStrategy =
         this.maximizeConversionsBiddingStrategy;
     return {
-      'manualCpcBiddingStrategy': ?manualCpcBiddingStrategy,
-      'maximizeClicksBiddingStrategy': ?maximizeClicksBiddingStrategy,
-      'maximizeConversionsBiddingStrategy': ?maximizeConversionsBiddingStrategy,
+      if (manualCpcBiddingStrategy != null) 'manualCpcBiddingStrategy': manualCpcBiddingStrategy,
+      if (maximizeClicksBiddingStrategy != null) 'maximizeClicksBiddingStrategy': maximizeClicksBiddingStrategy,
+      if (maximizeConversionsBiddingStrategy != null) 'maximizeConversionsBiddingStrategy': maximizeConversionsBiddingStrategy,
     };
   }
 }
@@ -64913,9 +64836,9 @@ class GoogleAdsSearchads360V23ServicesCartDataItem {
     final quantity = this.quantity;
     final unitPrice = this.unitPrice;
     return {
-      'productId': ?productId,
-      'quantity': ?quantity,
-      'unitPrice': ?unitPrice,
+      if (productId != null) 'productId': productId,
+      if (quantity != null) 'quantity': quantity,
+      if (unitPrice != null) 'unitPrice': unitPrice,
     };
   }
 }
@@ -64935,7 +64858,7 @@ class GoogleAdsSearchads360V23ServicesDismissRecommendationRequestDismissRecomme
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -64954,7 +64877,7 @@ class GoogleAdsSearchads360V23ServicesDismissRecommendationResponseDismissRecomm
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -65020,7 +64943,7 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAdGroupInfo 
   core.Map<core.String, core.dynamic> toJson() {
     final adGroupType = this.adGroupType;
     final keywords = this.keywords;
-    return {'adGroupType': ?adGroupType, 'keywords': ?keywords};
+    return {if (adGroupType != null) 'adGroupType': adGroupType, if (keywords != null) 'keywords': keywords};
   }
 }
 
@@ -65073,9 +64996,9 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestAssetGroupIn
     final finalUrl = this.finalUrl;
     final headline = this.headline;
     return {
-      'description': ?description,
-      'finalUrl': ?finalUrl,
-      'headline': ?headline,
+      if (description != null) 'description': description,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (headline != null) 'headline': headline,
     };
   }
 }
@@ -65194,10 +65117,10 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBiddingInfo 
     final targetImpressionShareInfo = this.targetImpressionShareInfo;
     final targetRoas = this.targetRoas;
     return {
-      'biddingStrategyType': ?biddingStrategyType,
-      'targetCpaMicros': ?targetCpaMicros,
-      'targetImpressionShareInfo': ?targetImpressionShareInfo,
-      'targetRoas': ?targetRoas,
+      if (biddingStrategyType != null) 'biddingStrategyType': biddingStrategyType,
+      if (targetCpaMicros != null) 'targetCpaMicros': targetCpaMicros,
+      if (targetImpressionShareInfo != null) 'targetImpressionShareInfo': targetImpressionShareInfo,
+      if (targetRoas != null) 'targetRoas': targetRoas,
     };
   }
 }
@@ -65222,7 +65145,7 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestBudgetInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final currentBudget = this.currentBudget;
-    return {'currentBudget': ?currentBudget};
+    return {if (currentBudget != null) 'currentBudget': currentBudget};
   }
 }
 
@@ -65254,7 +65177,7 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestSeedInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final keywordSeeds = this.keywordSeeds;
     final urlSeed = this.urlSeed;
-    return {'keywordSeeds': ?keywordSeeds, 'urlSeed': ?urlSeed};
+    return {if (keywordSeeds != null) 'keywordSeeds': keywordSeeds, if (urlSeed != null) 'urlSeed': urlSeed};
   }
 }
 
@@ -65312,9 +65235,9 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequestTargetImpres
     final maxCpcBidCeiling = this.maxCpcBidCeiling;
     final targetImpressionShareMicros = this.targetImpressionShareMicros;
     return {
-      'location': ?location,
-      'maxCpcBidCeiling': ?maxCpcBidCeiling,
-      'targetImpressionShareMicros': ?targetImpressionShareMicros,
+      if (location != null) 'location': location,
+      if (maxCpcBidCeiling != null) 'maxCpcBidCeiling': maxCpcBidCeiling,
+      if (targetImpressionShareMicros != null) 'targetImpressionShareMicros': targetImpressionShareMicros,
     };
   }
 }
@@ -65359,7 +65282,7 @@ class GoogleAdsSearchads360V23ServicesIncentiveRequirementSpend {
   core.Map<core.String, core.dynamic> toJson() {
     final awardAmount = this.awardAmount;
     final requiredAmount = this.requiredAmount;
-    return {'awardAmount': ?awardAmount, 'requiredAmount': ?requiredAmount};
+    return {if (awardAmount != null) 'awardAmount': awardAmount, if (requiredAmount != null) 'requiredAmount': requiredAmount};
   }
 }
 
@@ -65383,7 +65306,7 @@ class GoogleAdsSearchads360V23ServicesIncentiveRequirement {
 
   core.Map<core.String, core.dynamic> toJson() {
     final spend = this.spend;
-    return {'spend': ?spend};
+    return {if (spend != null) 'spend': spend};
   }
 }
 
@@ -65410,7 +65333,7 @@ class GoogleAdsSearchads360V23ServicesMetricAttributesAttribute {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -65435,7 +65358,7 @@ class GoogleAdsSearchads360V23ServicesProductFilterMarketingObjectiveList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final marketingObjectives = this.marketingObjectives;
-    return {'marketingObjectives': ?marketingObjectives};
+    return {if (marketingObjectives != null) 'marketingObjectives': marketingObjectives};
   }
 }
 
@@ -65458,7 +65381,7 @@ class GoogleAdsSearchads360V23ServicesProductFilterProductList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final productCodes = this.productCodes;
-    return {'productCodes': ?productCodes};
+    return {if (productCodes != null) 'productCodes': productCodes};
   }
 }
 
@@ -65479,7 +65402,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoBusinessContext
 
   core.Map<core.String, core.dynamic> toJson() {
     final businessName = this.businessName;
-    return {'businessName': ?businessName};
+    return {if (businessName != null) 'businessName': businessName};
   }
 }
 
@@ -65508,7 +65431,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfoLocationList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
-    return {'locations': ?locations};
+    return {if (locations != null) 'locations': locations};
   }
 }
 
@@ -65531,7 +65454,7 @@ class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsRequestGeoTargets
 
   core.Map<core.String, core.dynamic> toJson() {
     final geoTargetConstants = this.geoTargetConstants;
-    return {'geoTargetConstants': ?geoTargetConstants};
+    return {if (geoTargetConstants != null) 'geoTargetConstants': geoTargetConstants};
   }
 }
 
@@ -65554,7 +65477,7 @@ class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsRequestLocationNa
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -65587,8 +65510,8 @@ class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponseKeywordTheme {
     final freeFormKeywordTheme = this.freeFormKeywordTheme;
     final keywordThemeConstant = this.keywordThemeConstant;
     return {
-      'freeFormKeywordTheme': ?freeFormKeywordTheme,
-      'keywordThemeConstant': ?keywordThemeConstant,
+      if (freeFormKeywordTheme != null) 'freeFormKeywordTheme': freeFormKeywordTheme,
+      if (keywordThemeConstant != null) 'keywordThemeConstant': keywordThemeConstant,
     };
   }
 }
@@ -65625,7 +65548,7 @@ class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseB
   core.Map<core.String, core.dynamic> toJson() {
     final dailyAmountMicros = this.dailyAmountMicros;
     final metrics = this.metrics;
-    return {'dailyAmountMicros': ?dailyAmountMicros, 'metrics': ?metrics};
+    return {if (dailyAmountMicros != null) 'dailyAmountMicros': dailyAmountMicros, if (metrics != null) 'metrics': metrics};
   }
 }
 
@@ -65653,8 +65576,8 @@ class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponseM
     final maxDailyClicks = this.maxDailyClicks;
     final minDailyClicks = this.minDailyClicks;
     return {
-      'maxDailyClicks': ?maxDailyClicks,
-      'minDailyClicks': ?minDailyClicks,
+      if (maxDailyClicks != null) 'maxDailyClicks': maxDailyClicks,
+      if (minDailyClicks != null) 'minDailyClicks': minDailyClicks,
     };
   }
 }
@@ -65705,7 +65628,7 @@ class GoogleAdsSearchads360V23ServicesAccountBudgetProposalOperation {
     final create = this.create;
     final remove = this.remove;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'remove': ?remove, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -65744,7 +65667,7 @@ class GoogleAdsSearchads360V23ServicesAccountLinkOperation {
     final remove = this.remove;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'remove': ?remove, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (remove != null) 'remove': remove, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -65778,7 +65701,7 @@ class GoogleAdsSearchads360V23ServicesAdGroupAdLabelOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -65839,11 +65762,11 @@ class GoogleAdsSearchads360V23ServicesAdGroupAdOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'policyValidationParameter': ?policyValidationParameter,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (policyValidationParameter != null) 'policyValidationParameter': policyValidationParameter,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -65894,10 +65817,10 @@ class GoogleAdsSearchads360V23ServicesAdGroupAssetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -65932,7 +65855,7 @@ class GoogleAdsSearchads360V23ServicesAdGroupAssetSetOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -65984,10 +65907,10 @@ class GoogleAdsSearchads360V23ServicesAdGroupBidModifierOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -66022,7 +65945,7 @@ class GoogleAdsSearchads360V23ServicesAdGroupCriterionCustomizerOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -66055,7 +65978,7 @@ class GoogleAdsSearchads360V23ServicesAdGroupCriterionLabelOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -66127,11 +66050,11 @@ class GoogleAdsSearchads360V23ServicesAdGroupCriterionOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'exemptPolicyViolationKeys': ?exemptPolicyViolationKeys,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (exemptPolicyViolationKeys != null) 'exemptPolicyViolationKeys': exemptPolicyViolationKeys,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -66166,7 +66089,7 @@ class GoogleAdsSearchads360V23ServicesAdGroupCustomizerOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -66223,11 +66146,11 @@ class GoogleAdsSearchads360V23ServicesAdGroupKeywordSuggestion {
     final suggestedKeywordText = this.suggestedKeywordText;
     final suggestedMatchType = this.suggestedMatchType;
     return {
-      'keywordText': ?keywordText,
-      'suggestedAdGroup': ?suggestedAdGroup,
-      'suggestedCampaign': ?suggestedCampaign,
-      'suggestedKeywordText': ?suggestedKeywordText,
-      'suggestedMatchType': ?suggestedMatchType,
+      if (keywordText != null) 'keywordText': keywordText,
+      if (suggestedAdGroup != null) 'suggestedAdGroup': suggestedAdGroup,
+      if (suggestedCampaign != null) 'suggestedCampaign': suggestedCampaign,
+      if (suggestedKeywordText != null) 'suggestedKeywordText': suggestedKeywordText,
+      if (suggestedMatchType != null) 'suggestedMatchType': suggestedMatchType,
     };
   }
 }
@@ -66260,7 +66183,7 @@ class GoogleAdsSearchads360V23ServicesAdGroupLabelOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -66308,10 +66231,10 @@ class GoogleAdsSearchads360V23ServicesAdGroupOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -66357,9 +66280,9 @@ class GoogleAdsSearchads360V23ServicesAdOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'policyValidationParameter': ?policyValidationParameter,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (policyValidationParameter != null) 'policyValidationParameter': policyValidationParameter,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -66410,10 +66333,10 @@ class GoogleAdsSearchads360V23ServicesAdParameterOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -66464,8 +66387,8 @@ class GoogleAdsSearchads360V23ServicesAddBatchJobOperationsRequest {
     final mutateOperations = this.mutateOperations;
     final sequenceToken = this.sequenceToken;
     return {
-      'mutateOperations': ?mutateOperations,
-      'sequenceToken': ?sequenceToken,
+      if (mutateOperations != null) 'mutateOperations': mutateOperations,
+      if (sequenceToken != null) 'sequenceToken': sequenceToken,
     };
   }
 }
@@ -66498,8 +66421,8 @@ class GoogleAdsSearchads360V23ServicesAddBatchJobOperationsResponse {
     final nextSequenceToken = this.nextSequenceToken;
     final totalOperations = this.totalOperations;
     return {
-      'nextSequenceToken': ?nextSequenceToken,
-      'totalOperations': ?totalOperations,
+      if (nextSequenceToken != null) 'nextSequenceToken': nextSequenceToken,
+      if (totalOperations != null) 'totalOperations': totalOperations,
     };
   }
 }
@@ -66556,10 +66479,10 @@ class GoogleAdsSearchads360V23ServicesAddOfflineUserDataJobOperationsRequest {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
     return {
-      'enablePartialFailure': ?enablePartialFailure,
-      'enableWarnings': ?enableWarnings,
-      'operations': ?operations,
-      'validateOnly': ?validateOnly,
+      if (enablePartialFailure != null) 'enablePartialFailure': enablePartialFailure,
+      if (enableWarnings != null) 'enableWarnings': enableWarnings,
+      if (operations != null) 'operations': operations,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -66604,7 +66527,7 @@ class GoogleAdsSearchads360V23ServicesAddOfflineUserDataJobOperationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final warning = this.warning;
-    return {'partialFailureError': ?partialFailureError, 'warning': ?warning};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (warning != null) 'warning': warning};
   }
 }
 
@@ -66658,9 +66581,9 @@ class GoogleAdsSearchads360V23ServicesAdvancedProductTargeting {
     final targetFrequencySettings = this.targetFrequencySettings;
     final youtubeSelectSettings = this.youtubeSelectSettings;
     return {
-      'surfaceTargetingSettings': ?surfaceTargetingSettings,
-      'targetFrequencySettings': ?targetFrequencySettings,
-      'youtubeSelectSettings': ?youtubeSelectSettings,
+      if (surfaceTargetingSettings != null) 'surfaceTargetingSettings': surfaceTargetingSettings,
+      if (targetFrequencySettings != null) 'targetFrequencySettings': targetFrequencySettings,
+      if (youtubeSelectSettings != null) 'youtubeSelectSettings': youtubeSelectSettings,
     };
   }
 }
@@ -66690,7 +66613,7 @@ class GoogleAdsSearchads360V23ServicesAppendLeadConversationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final conversations = this.conversations;
-    return {'conversations': ?conversations};
+    return {if (conversations != null) 'conversations': conversations};
   }
 }
 
@@ -66720,7 +66643,7 @@ class GoogleAdsSearchads360V23ServicesAppendLeadConversationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final responses = this.responses;
-    return {'responses': ?responses};
+    return {if (responses != null) 'responses': responses};
   }
 }
 
@@ -66744,7 +66667,7 @@ class GoogleAdsSearchads360V23ServicesApplyIncentiveRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final countryCode = this.countryCode;
-    return {'countryCode': ?countryCode};
+    return {if (countryCode != null) 'countryCode': countryCode};
   }
 }
 
@@ -66776,7 +66699,7 @@ class GoogleAdsSearchads360V23ServicesApplyIncentiveResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final couponCode = this.couponCode;
     final creationTime = this.creationTime;
-    return {'couponCode': ?couponCode, 'creationTime': ?creationTime};
+    return {if (couponCode != null) 'couponCode': couponCode, if (creationTime != null) 'creationTime': creationTime};
   }
 }
 
@@ -67083,32 +67006,31 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationOperation {
     final textAd = this.textAd;
     final useBroadMatchKeyword = this.useBroadMatchKeyword;
     return {
-      'callAsset': ?callAsset,
-      'callExtension': ?callExtension,
-      'calloutAsset': ?calloutAsset,
-      'calloutExtension': ?calloutExtension,
-      'campaignBudget': ?campaignBudget,
-      'forecastingSetTargetCpa': ?forecastingSetTargetCpa,
-      'forecastingSetTargetRoas': ?forecastingSetTargetRoas,
-      'keyword': ?keyword,
-      'leadFormAsset': ?leadFormAsset,
-      'lowerTargetRoas': ?lowerTargetRoas,
-      'moveUnusedBudget': ?moveUnusedBudget,
-      'raiseTargetCpa': ?raiseTargetCpa,
-      'raiseTargetCpaBidTooLow': ?raiseTargetCpaBidTooLow,
-      'resourceName': ?resourceName,
-      'responsiveSearchAd': ?responsiveSearchAd,
-      'responsiveSearchAdAsset': ?responsiveSearchAdAsset,
-      'responsiveSearchAdImproveAdStrength':
-          ?responsiveSearchAdImproveAdStrength,
-      'setTargetCpa': ?setTargetCpa,
-      'setTargetRoas': ?setTargetRoas,
-      'sitelinkAsset': ?sitelinkAsset,
-      'sitelinkExtension': ?sitelinkExtension,
-      'targetCpaOptIn': ?targetCpaOptIn,
-      'targetRoasOptIn': ?targetRoasOptIn,
-      'textAd': ?textAd,
-      'useBroadMatchKeyword': ?useBroadMatchKeyword,
+      if (callAsset != null) 'callAsset': callAsset,
+      if (callExtension != null) 'callExtension': callExtension,
+      if (calloutAsset != null) 'calloutAsset': calloutAsset,
+      if (calloutExtension != null) 'calloutExtension': calloutExtension,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (forecastingSetTargetCpa != null) 'forecastingSetTargetCpa': forecastingSetTargetCpa,
+      if (forecastingSetTargetRoas != null) 'forecastingSetTargetRoas': forecastingSetTargetRoas,
+      if (keyword != null) 'keyword': keyword,
+      if (leadFormAsset != null) 'leadFormAsset': leadFormAsset,
+      if (lowerTargetRoas != null) 'lowerTargetRoas': lowerTargetRoas,
+      if (moveUnusedBudget != null) 'moveUnusedBudget': moveUnusedBudget,
+      if (raiseTargetCpa != null) 'raiseTargetCpa': raiseTargetCpa,
+      if (raiseTargetCpaBidTooLow != null) 'raiseTargetCpaBidTooLow': raiseTargetCpaBidTooLow,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (responsiveSearchAd != null) 'responsiveSearchAd': responsiveSearchAd,
+      if (responsiveSearchAdAsset != null) 'responsiveSearchAdAsset': responsiveSearchAdAsset,
+      if (responsiveSearchAdImproveAdStrength != null) 'responsiveSearchAdImproveAdStrength': responsiveSearchAdImproveAdStrength,
+      if (setTargetCpa != null) 'setTargetCpa': setTargetCpa,
+      if (setTargetRoas != null) 'setTargetRoas': setTargetRoas,
+      if (sitelinkAsset != null) 'sitelinkAsset': sitelinkAsset,
+      if (sitelinkExtension != null) 'sitelinkExtension': sitelinkExtension,
+      if (targetCpaOptIn != null) 'targetCpaOptIn': targetCpaOptIn,
+      if (targetRoasOptIn != null) 'targetRoasOptIn': targetRoasOptIn,
+      if (textAd != null) 'textAd': textAd,
+      if (useBroadMatchKeyword != null) 'useBroadMatchKeyword': useBroadMatchKeyword,
     };
   }
 }
@@ -67153,7 +67075,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final partialFailure = this.partialFailure;
-    return {'operations': ?operations, 'partialFailure': ?partialFailure};
+    return {if (operations != null) 'operations': operations, if (partialFailure != null) 'partialFailure': partialFailure};
   }
 }
 
@@ -67196,7 +67118,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -67215,7 +67137,7 @@ class GoogleAdsSearchads360V23ServicesApplyRecommendationResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -67267,10 +67189,10 @@ class GoogleAdsSearchads360V23ServicesAssetGroupAssetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -67328,10 +67250,10 @@ class GoogleAdsSearchads360V23ServicesAssetGroupListingGroupFilterOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -67381,10 +67303,10 @@ class GoogleAdsSearchads360V23ServicesAssetGroupOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -67444,9 +67366,9 @@ class GoogleAdsSearchads360V23ServicesAssetGroupSignalOperation {
     final exemptPolicyViolationKeys = this.exemptPolicyViolationKeys;
     final remove = this.remove;
     return {
-      'create': ?create,
-      'exemptPolicyViolationKeys': ?exemptPolicyViolationKeys,
-      'remove': ?remove,
+      if (create != null) 'create': create,
+      if (exemptPolicyViolationKeys != null) 'exemptPolicyViolationKeys': exemptPolicyViolationKeys,
+      if (remove != null) 'remove': remove,
     };
   }
 }
@@ -67492,7 +67414,7 @@ class GoogleAdsSearchads360V23ServicesAssetOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -67525,7 +67447,7 @@ class GoogleAdsSearchads360V23ServicesAssetSetAssetOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -67573,10 +67495,10 @@ class GoogleAdsSearchads360V23ServicesAssetSetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -67654,7 +67576,7 @@ class GoogleAdsSearchads360V23ServicesAssetsWithFieldType {
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
     final assetFieldType = this.assetFieldType;
-    return {'asset': ?asset, 'assetFieldType': ?assetFieldType};
+    return {if (asset != null) 'asset': asset, if (assetFieldType != null) 'assetFieldType': assetFieldType};
   }
 }
 
@@ -67691,7 +67613,7 @@ class GoogleAdsSearchads360V23ServicesAudienceCompositionAttribute {
   core.Map<core.String, core.dynamic> toJson() {
     final attributeMetadata = this.attributeMetadata;
     final metrics = this.metrics;
-    return {'attributeMetadata': ?attributeMetadata, 'metrics': ?metrics};
+    return {if (attributeMetadata != null) 'attributeMetadata': attributeMetadata, if (metrics != null) 'metrics': metrics};
   }
 }
 
@@ -67742,9 +67664,9 @@ class GoogleAdsSearchads360V23ServicesAudienceCompositionAttributeCluster {
     final clusterDisplayName = this.clusterDisplayName;
     final clusterMetrics = this.clusterMetrics;
     return {
-      'attributes': ?attributes,
-      'clusterDisplayName': ?clusterDisplayName,
-      'clusterMetrics': ?clusterMetrics,
+      if (attributes != null) 'attributes': attributes,
+      if (clusterDisplayName != null) 'clusterDisplayName': clusterDisplayName,
+      if (clusterMetrics != null) 'clusterMetrics': clusterMetrics,
     };
   }
 }
@@ -67790,10 +67712,10 @@ class GoogleAdsSearchads360V23ServicesAudienceCompositionMetrics {
     final index = this.index;
     final score = this.score;
     return {
-      'audienceShare': ?audienceShare,
-      'baselineAudienceShare': ?baselineAudienceShare,
-      'index': ?index,
-      'score': ?score,
+      if (audienceShare != null) 'audienceShare': audienceShare,
+      if (baselineAudienceShare != null) 'baselineAudienceShare': baselineAudienceShare,
+      if (index != null) 'index': index,
+      if (score != null) 'score': score,
     };
   }
 }
@@ -67872,9 +67794,9 @@ class GoogleAdsSearchads360V23ServicesAudienceCompositionSection {
     final dimension = this.dimension;
     final topAttributes = this.topAttributes;
     return {
-      'clusteredAttributes': ?clusteredAttributes,
-      'dimension': ?dimension,
-      'topAttributes': ?topAttributes,
+      if (clusteredAttributes != null) 'clusteredAttributes': clusteredAttributes,
+      if (dimension != null) 'dimension': dimension,
+      if (topAttributes != null) 'topAttributes': topAttributes,
     };
   }
 }
@@ -67898,7 +67820,7 @@ class GoogleAdsSearchads360V23ServicesAudienceInsightsDimensions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dimensions = this.dimensions;
-    return {'dimensions': ?dimensions};
+    return {if (dimensions != null) 'dimensions': dimensions};
   }
 }
 
@@ -67938,7 +67860,7 @@ class GoogleAdsSearchads360V23ServicesAudienceOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -67976,8 +67898,8 @@ class GoogleAdsSearchads360V23ServicesAudienceOverlapItem {
     final potentialYoutubeReachIntersection =
         this.potentialYoutubeReachIntersection;
     return {
-      'attributeMetadata': ?attributeMetadata,
-      'potentialYoutubeReachIntersection': ?potentialYoutubeReachIntersection,
+      if (attributeMetadata != null) 'attributeMetadata': attributeMetadata,
+      if (potentialYoutubeReachIntersection != null) 'potentialYoutubeReachIntersection': potentialYoutubeReachIntersection,
     };
   }
 }
@@ -68017,7 +67939,7 @@ class GoogleAdsSearchads360V23ServicesAudienceTargeting {
   core.Map<core.String, core.dynamic> toJson() {
     final userInterest = this.userInterest;
     final userLists = this.userLists;
-    return {'userInterest': ?userInterest, 'userLists': ?userLists};
+    return {if (userInterest != null) 'userInterest': userInterest, if (userLists != null) 'userLists': userLists};
   }
 }
 
@@ -68047,7 +67969,7 @@ class GoogleAdsSearchads360V23ServicesBatchJobOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -68092,9 +68014,9 @@ class GoogleAdsSearchads360V23ServicesBatchJobResult {
     final operationIndex = this.operationIndex;
     final status = this.status;
     return {
-      'mutateOperationResponse': ?mutateOperationResponse,
-      'operationIndex': ?operationIndex,
-      'status': ?status,
+      if (mutateOperationResponse != null) 'mutateOperationResponse': mutateOperationResponse,
+      if (operationIndex != null) 'operationIndex': operationIndex,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -68135,9 +68057,9 @@ class GoogleAdsSearchads360V23ServicesBenchmarksLocation {
     final locationName = this.locationName;
     final locationType = this.locationType;
     return {
-      'locationInfo': ?locationInfo,
-      'locationName': ?locationName,
-      'locationType': ?locationType,
+      if (locationInfo != null) 'locationInfo': locationInfo,
+      if (locationName != null) 'locationName': locationName,
+      if (locationType != null) 'locationType': locationType,
     };
   }
 }
@@ -68185,9 +68107,9 @@ class GoogleAdsSearchads360V23ServicesBenchmarksProductMetadata {
     final productCode = this.productCode;
     final productName = this.productName;
     return {
-      'marketingObjective': ?marketingObjective,
-      'productCode': ?productCode,
-      'productName': ?productName,
+      if (marketingObjective != null) 'marketingObjective': marketingObjective,
+      if (productCode != null) 'productCode': productCode,
+      if (productName != null) 'productName': productName,
     };
   }
 }
@@ -68207,7 +68129,7 @@ class GoogleAdsSearchads360V23ServicesBenchmarksSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final industryVerticalId = this.industryVerticalId;
-    return {'industryVerticalId': ?industryVerticalId};
+    return {if (industryVerticalId != null) 'industryVerticalId': industryVerticalId};
   }
 }
 
@@ -68245,8 +68167,8 @@ class GoogleAdsSearchads360V23ServicesBenchmarksSourceMetadata {
     final benchmarksSourceType = this.benchmarksSourceType;
     final industryVerticalInfo = this.industryVerticalInfo;
     return {
-      'benchmarksSourceType': ?benchmarksSourceType,
-      'industryVerticalInfo': ?industryVerticalInfo,
+      if (benchmarksSourceType != null) 'benchmarksSourceType': benchmarksSourceType,
+      if (industryVerticalInfo != null) 'industryVerticalInfo': industryVerticalInfo,
     };
   }
 }
@@ -68286,7 +68208,7 @@ class GoogleAdsSearchads360V23ServicesBiddableKeyword {
   core.Map<core.String, core.dynamic> toJson() {
     final keyword = this.keyword;
     final maxCpcBidMicros = this.maxCpcBidMicros;
-    return {'keyword': ?keyword, 'maxCpcBidMicros': ?maxCpcBidMicros};
+    return {if (keyword != null) 'keyword': keyword, if (maxCpcBidMicros != null) 'maxCpcBidMicros': maxCpcBidMicros};
   }
 }
 
@@ -68337,10 +68259,10 @@ class GoogleAdsSearchads360V23ServicesBiddingDataExclusionOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -68393,10 +68315,10 @@ class GoogleAdsSearchads360V23ServicesBiddingSeasonalityAdjustmentOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -68449,10 +68371,10 @@ class GoogleAdsSearchads360V23ServicesBiddingStrategyOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -68490,7 +68412,7 @@ class GoogleAdsSearchads360V23ServicesBillingSetupOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -68535,9 +68457,9 @@ class GoogleAdsSearchads360V23ServicesBrandCampaignAssets {
     final landscapeLogoAsset = this.landscapeLogoAsset;
     final logoAsset = this.logoAsset;
     return {
-      'businessNameAsset': ?businessNameAsset,
-      'landscapeLogoAsset': ?landscapeLogoAsset,
-      'logoAsset': ?logoAsset,
+      if (businessNameAsset != null) 'businessNameAsset': businessNameAsset,
+      if (landscapeLogoAsset != null) 'landscapeLogoAsset': landscapeLogoAsset,
+      if (logoAsset != null) 'logoAsset': logoAsset,
     };
   }
 }
@@ -68627,14 +68549,14 @@ class GoogleAdsSearchads360V23ServicesCallConversion {
     final currencyCode = this.currencyCode;
     final customVariables = this.customVariables;
     return {
-      'callStartDateTime': ?callStartDateTime,
-      'callerId': ?callerId,
-      'consent': ?consent,
-      'conversionAction': ?conversionAction,
-      'conversionDateTime': ?conversionDateTime,
-      'conversionValue': ?conversionValue,
-      'currencyCode': ?currencyCode,
-      'customVariables': ?customVariables,
+      if (callStartDateTime != null) 'callStartDateTime': callStartDateTime,
+      if (callerId != null) 'callerId': callerId,
+      if (consent != null) 'consent': consent,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (conversionDateTime != null) 'conversionDateTime': conversionDateTime,
+      if (conversionValue != null) 'conversionValue': conversionValue,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customVariables != null) 'customVariables': customVariables,
     };
   }
 }
@@ -68682,10 +68604,10 @@ class GoogleAdsSearchads360V23ServicesCallConversionResult {
     final conversionAction = this.conversionAction;
     final conversionDateTime = this.conversionDateTime;
     return {
-      'callStartDateTime': ?callStartDateTime,
-      'callerId': ?callerId,
-      'conversionAction': ?conversionAction,
-      'conversionDateTime': ?conversionDateTime,
+      if (callStartDateTime != null) 'callStartDateTime': callStartDateTime,
+      if (callerId != null) 'callerId': callerId,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (conversionDateTime != null) 'conversionDateTime': conversionDateTime,
     };
   }
 }
@@ -68737,10 +68659,10 @@ class GoogleAdsSearchads360V23ServicesCampaignAssetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -68775,7 +68697,7 @@ class GoogleAdsSearchads360V23ServicesCampaignAssetSetOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -68827,10 +68749,10 @@ class GoogleAdsSearchads360V23ServicesCampaignBidModifierOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -68862,8 +68784,8 @@ class GoogleAdsSearchads360V23ServicesCampaignBudgetMapping {
     final campaignBudget = this.campaignBudget;
     final experimentCampaign = this.experimentCampaign;
     return {
-      'campaignBudget': ?campaignBudget,
-      'experimentCampaign': ?experimentCampaign,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (experimentCampaign != null) 'experimentCampaign': experimentCampaign,
     };
   }
 }
@@ -68914,10 +68836,10 @@ class GoogleAdsSearchads360V23ServicesCampaignBudgetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -68950,7 +68872,7 @@ class GoogleAdsSearchads360V23ServicesCampaignConversionGoalOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -69003,10 +68925,10 @@ class GoogleAdsSearchads360V23ServicesCampaignCriterionOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -69041,7 +68963,7 @@ class GoogleAdsSearchads360V23ServicesCampaignCustomizerOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -69092,10 +69014,10 @@ class GoogleAdsSearchads360V23ServicesCampaignDraftOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -69132,7 +69054,7 @@ class GoogleAdsSearchads360V23ServicesCampaignDuration {
   core.Map<core.String, core.dynamic> toJson() {
     final dateRange = this.dateRange;
     final durationInDays = this.durationInDays;
-    return {'dateRange': ?dateRange, 'durationInDays': ?durationInDays};
+    return {if (dateRange != null) 'dateRange': dateRange, if (durationInDays != null) 'durationInDays': durationInDays};
   }
 }
 
@@ -69180,10 +69102,10 @@ class GoogleAdsSearchads360V23ServicesCampaignGoalConfigOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -69235,10 +69157,10 @@ class GoogleAdsSearchads360V23ServicesCampaignGroupOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -69273,7 +69195,7 @@ class GoogleAdsSearchads360V23ServicesCampaignLabelOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -69317,7 +69239,7 @@ class GoogleAdsSearchads360V23ServicesCampaignLifecycleGoalOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -69365,10 +69287,10 @@ class GoogleAdsSearchads360V23ServicesCampaignOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -69403,7 +69325,7 @@ class GoogleAdsSearchads360V23ServicesCampaignSharedSetOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -69508,13 +69430,13 @@ class GoogleAdsSearchads360V23ServicesCampaignToForecast {
     final languageConstants = this.languageConstants;
     final negativeKeywords = this.negativeKeywords;
     return {
-      'adGroups': ?adGroups,
-      'biddingStrategy': ?biddingStrategy,
-      'conversionRate': ?conversionRate,
-      'geoModifiers': ?geoModifiers,
-      'keywordPlanNetwork': ?keywordPlanNetwork,
-      'languageConstants': ?languageConstants,
-      'negativeKeywords': ?negativeKeywords,
+      if (adGroups != null) 'adGroups': adGroups,
+      if (biddingStrategy != null) 'biddingStrategy': biddingStrategy,
+      if (conversionRate != null) 'conversionRate': conversionRate,
+      if (geoModifiers != null) 'geoModifiers': geoModifiers,
+      if (keywordPlanNetwork != null) 'keywordPlanNetwork': keywordPlanNetwork,
+      if (languageConstants != null) 'languageConstants': languageConstants,
+      if (negativeKeywords != null) 'negativeKeywords': negativeKeywords,
     };
   }
 }
@@ -69570,11 +69492,11 @@ class GoogleAdsSearchads360V23ServicesCartData {
     final localTransactionCost = this.localTransactionCost;
     final merchantId = this.merchantId;
     return {
-      'feedCountryCode': ?feedCountryCode,
-      'feedLanguageCode': ?feedLanguageCode,
-      'items': ?items,
-      'localTransactionCost': ?localTransactionCost,
-      'merchantId': ?merchantId,
+      if (feedCountryCode != null) 'feedCountryCode': feedCountryCode,
+      if (feedLanguageCode != null) 'feedLanguageCode': feedLanguageCode,
+      if (items != null) 'items': items,
+      if (localTransactionCost != null) 'localTransactionCost': localTransactionCost,
+      if (merchantId != null) 'merchantId': merchantId,
     };
   }
 }
@@ -69795,24 +69717,24 @@ class GoogleAdsSearchads360V23ServicesClickConversion {
     final userIpAddress = this.userIpAddress;
     final wbraid = this.wbraid;
     return {
-      'cartData': ?cartData,
-      'consent': ?consent,
-      'conversionAction': ?conversionAction,
-      'conversionDateTime': ?conversionDateTime,
-      'conversionEnvironment': ?conversionEnvironment,
-      'conversionValue': ?conversionValue,
-      'currencyCode': ?currencyCode,
-      'customVariables': ?customVariables,
-      'customerType': ?customerType,
-      'externalAttributionData': ?externalAttributionData,
-      'gbraid': ?gbraid,
-      'gclid': ?gclid,
-      'orderId': ?orderId,
-      'sessionAttributesEncoded': ?sessionAttributesEncoded,
-      'sessionAttributesKeyValuePairs': ?sessionAttributesKeyValuePairs,
-      'userIdentifiers': ?userIdentifiers,
-      'userIpAddress': ?userIpAddress,
-      'wbraid': ?wbraid,
+      if (cartData != null) 'cartData': cartData,
+      if (consent != null) 'consent': consent,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (conversionDateTime != null) 'conversionDateTime': conversionDateTime,
+      if (conversionEnvironment != null) 'conversionEnvironment': conversionEnvironment,
+      if (conversionValue != null) 'conversionValue': conversionValue,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customVariables != null) 'customVariables': customVariables,
+      if (customerType != null) 'customerType': customerType,
+      if (externalAttributionData != null) 'externalAttributionData': externalAttributionData,
+      if (gbraid != null) 'gbraid': gbraid,
+      if (gclid != null) 'gclid': gclid,
+      if (orderId != null) 'orderId': orderId,
+      if (sessionAttributesEncoded != null) 'sessionAttributesEncoded': sessionAttributesEncoded,
+      if (sessionAttributesKeyValuePairs != null) 'sessionAttributesKeyValuePairs': sessionAttributesKeyValuePairs,
+      if (userIdentifiers != null) 'userIdentifiers': userIdentifiers,
+      if (userIpAddress != null) 'userIpAddress': userIpAddress,
+      if (wbraid != null) 'wbraid': wbraid,
     };
   }
 }
@@ -69876,12 +69798,12 @@ class GoogleAdsSearchads360V23ServicesClickConversionResult {
     final userIdentifiers = this.userIdentifiers;
     final wbraid = this.wbraid;
     return {
-      'conversionAction': ?conversionAction,
-      'conversionDateTime': ?conversionDateTime,
-      'gbraid': ?gbraid,
-      'gclid': ?gclid,
-      'userIdentifiers': ?userIdentifiers,
-      'wbraid': ?wbraid,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (conversionDateTime != null) 'conversionDateTime': conversionDateTime,
+      if (gbraid != null) 'gbraid': gbraid,
+      if (gclid != null) 'gclid': gclid,
+      if (userIdentifiers != null) 'userIdentifiers': userIdentifiers,
+      if (wbraid != null) 'wbraid': wbraid,
     };
   }
 }
@@ -69920,7 +69842,7 @@ class GoogleAdsSearchads360V23ServicesConfigureCampaignLifecycleGoalsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
     final validateOnly = this.validateOnly;
-    return {'operation': ?operation, 'validateOnly': ?validateOnly};
+    return {if (operation != null) 'operation': operation, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -69946,7 +69868,7 @@ class GoogleAdsSearchads360V23ServicesConfigureCampaignLifecycleGoalsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -69988,7 +69910,7 @@ class GoogleAdsSearchads360V23ServicesConfigureCustomerLifecycleGoalsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
     final validateOnly = this.validateOnly;
-    return {'operation': ?operation, 'validateOnly': ?validateOnly};
+    return {if (operation != null) 'operation': operation, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -70014,7 +69936,7 @@ class GoogleAdsSearchads360V23ServicesConfigureCustomerLifecycleGoalsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -70049,7 +69971,7 @@ class GoogleAdsSearchads360V23ServicesConversation {
   core.Map<core.String, core.dynamic> toJson() {
     final localServicesLead = this.localServicesLead;
     final text = this.text;
-    return {'localServicesLead': ?localServicesLead, 'text': ?text};
+    return {if (localServicesLead != null) 'localServicesLead': localServicesLead, if (text != null) 'text': text};
   }
 }
 
@@ -70082,8 +70004,8 @@ class GoogleAdsSearchads360V23ServicesConversationOrError {
     final localServicesLeadConversation = this.localServicesLeadConversation;
     final partialFailureError = this.partialFailureError;
     return {
-      'localServicesLeadConversation': ?localServicesLeadConversation,
-      'partialFailureError': ?partialFailureError,
+      if (localServicesLeadConversation != null) 'localServicesLeadConversation': localServicesLeadConversation,
+      if (partialFailureError != null) 'partialFailureError': partialFailureError,
     };
   }
 }
@@ -70136,10 +70058,10 @@ class GoogleAdsSearchads360V23ServicesConversionActionOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -70260,14 +70182,14 @@ class GoogleAdsSearchads360V23ServicesConversionAdjustment {
     final userAgent = this.userAgent;
     final userIdentifiers = this.userIdentifiers;
     return {
-      'adjustmentDateTime': ?adjustmentDateTime,
-      'adjustmentType': ?adjustmentType,
-      'conversionAction': ?conversionAction,
-      'gclidDateTimePair': ?gclidDateTimePair,
-      'orderId': ?orderId,
-      'restatementValue': ?restatementValue,
-      'userAgent': ?userAgent,
-      'userIdentifiers': ?userIdentifiers,
+      if (adjustmentDateTime != null) 'adjustmentDateTime': adjustmentDateTime,
+      if (adjustmentType != null) 'adjustmentType': adjustmentType,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (gclidDateTimePair != null) 'gclidDateTimePair': gclidDateTimePair,
+      if (orderId != null) 'orderId': orderId,
+      if (restatementValue != null) 'restatementValue': restatementValue,
+      if (userAgent != null) 'userAgent': userAgent,
+      if (userIdentifiers != null) 'userIdentifiers': userIdentifiers,
     };
   }
 }
@@ -70332,11 +70254,11 @@ class GoogleAdsSearchads360V23ServicesConversionAdjustmentResult {
     final gclidDateTimePair = this.gclidDateTimePair;
     final orderId = this.orderId;
     return {
-      'adjustmentDateTime': ?adjustmentDateTime,
-      'adjustmentType': ?adjustmentType,
-      'conversionAction': ?conversionAction,
-      'gclidDateTimePair': ?gclidDateTimePair,
-      'orderId': ?orderId,
+      if (adjustmentDateTime != null) 'adjustmentDateTime': adjustmentDateTime,
+      if (adjustmentType != null) 'adjustmentType': adjustmentType,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (gclidDateTimePair != null) 'gclidDateTimePair': gclidDateTimePair,
+      if (orderId != null) 'orderId': orderId,
     };
   }
 }
@@ -70364,7 +70286,7 @@ class GoogleAdsSearchads360V23ServicesConversionCustomDimensionHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -70391,7 +70313,7 @@ class GoogleAdsSearchads360V23ServicesConversionCustomMetricHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -70434,7 +70356,7 @@ class GoogleAdsSearchads360V23ServicesConversionCustomVariableOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -70466,7 +70388,7 @@ class GoogleAdsSearchads360V23ServicesConversionGoalCampaignConfigOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -70530,10 +70452,10 @@ class GoogleAdsSearchads360V23ServicesConversionRateSuggestion {
     final plannableProductCode = this.plannableProductCode;
     final surfaceTargeting = this.surfaceTargeting;
     return {
-      'conversionRate': ?conversionRate,
-      'conversionRateModel': ?conversionRateModel,
-      'plannableProductCode': ?plannableProductCode,
-      'surfaceTargeting': ?surfaceTargeting,
+      if (conversionRate != null) 'conversionRate': conversionRate,
+      if (conversionRateModel != null) 'conversionRateModel': conversionRateModel,
+      if (plannableProductCode != null) 'plannableProductCode': plannableProductCode,
+      if (surfaceTargeting != null) 'surfaceTargeting': surfaceTargeting,
     };
   }
 }
@@ -70586,10 +70508,10 @@ class GoogleAdsSearchads360V23ServicesConversionValueRuleOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -70642,10 +70564,10 @@ class GoogleAdsSearchads360V23ServicesConversionValueRuleSetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -70671,7 +70593,7 @@ class GoogleAdsSearchads360V23ServicesCreateAccountLinkRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accountLink = this.accountLink;
-    return {'accountLink': ?accountLink};
+    return {if (accountLink != null) 'accountLink': accountLink};
   }
 }
 
@@ -70692,7 +70614,7 @@ class GoogleAdsSearchads360V23ServicesCreateAccountLinkResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -70756,10 +70678,10 @@ class GoogleAdsSearchads360V23ServicesCreateCustomerClientRequest {
     final emailAddress = this.emailAddress;
     final validateOnly = this.validateOnly;
     return {
-      'accessRole': ?accessRole,
-      'customerClient': ?customerClient,
-      'emailAddress': ?emailAddress,
-      'validateOnly': ?validateOnly,
+      if (accessRole != null) 'accessRole': accessRole,
+      if (customerClient != null) 'customerClient': customerClient,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -70791,7 +70713,7 @@ class GoogleAdsSearchads360V23ServicesCreateCustomerClientResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final invitationLink = this.invitationLink;
     final resourceName = this.resourceName;
-    return {'invitationLink': ?invitationLink, 'resourceName': ?resourceName};
+    return {if (invitationLink != null) 'invitationLink': invitationLink, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -70815,7 +70737,7 @@ class GoogleAdsSearchads360V23ServicesCreateDataLinkRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataLink = this.dataLink;
-    return {'dataLink': ?dataLink};
+    return {if (dataLink != null) 'dataLink': dataLink};
   }
 }
 
@@ -70863,9 +70785,9 @@ class GoogleAdsSearchads360V23ServicesCreateOfflineUserDataJobRequest {
     final job = this.job;
     final validateOnly = this.validateOnly;
     return {
-      'enableMatchRateRangePreview': ?enableMatchRateRangePreview,
-      'job': ?job,
-      'validateOnly': ?validateOnly,
+      if (enableMatchRateRangePreview != null) 'enableMatchRateRangePreview': enableMatchRateRangePreview,
+      if (job != null) 'job': job,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -70885,7 +70807,7 @@ class GoogleAdsSearchads360V23ServicesCreateOfflineUserDataJobResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -70914,7 +70836,7 @@ class GoogleAdsSearchads360V23ServicesCreateProductLinkInvitationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final productLinkInvitation = this.productLinkInvitation;
-    return {'productLinkInvitation': ?productLinkInvitation};
+    return {if (productLinkInvitation != null) 'productLinkInvitation': productLinkInvitation};
   }
 }
 
@@ -70933,7 +70855,7 @@ class GoogleAdsSearchads360V23ServicesCreateProductLinkInvitationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -70958,7 +70880,7 @@ class GoogleAdsSearchads360V23ServicesCreateProductLinkRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final productLink = this.productLink;
-    return {'productLink': ?productLink};
+    return {if (productLink != null) 'productLink': productLink};
   }
 }
 
@@ -70979,7 +70901,7 @@ class GoogleAdsSearchads360V23ServicesCreateProductLinkResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -71010,8 +70932,8 @@ class GoogleAdsSearchads360V23ServicesCriterionBidModifier {
     final bidModifier = this.bidModifier;
     final geoTargetConstant = this.geoTargetConstant;
     return {
-      'bidModifier': ?bidModifier,
-      'geoTargetConstant': ?geoTargetConstant,
+      if (bidModifier != null) 'bidModifier': bidModifier,
+      if (geoTargetConstant != null) 'geoTargetConstant': geoTargetConstant,
     };
   }
 }
@@ -71064,10 +70986,10 @@ class GoogleAdsSearchads360V23ServicesCustomAudienceOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -71100,7 +71022,7 @@ class GoogleAdsSearchads360V23ServicesCustomColumnHeader {
     final id = this.id;
     final name = this.name;
     final referencesMetrics = this.referencesMetrics;
-    return {'id': ?id, 'name': ?name, 'referencesMetrics': ?referencesMetrics};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (referencesMetrics != null) 'referencesMetrics': referencesMetrics};
   }
 }
 
@@ -71152,10 +71074,10 @@ class GoogleAdsSearchads360V23ServicesCustomConversionGoalOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -71199,7 +71121,7 @@ class GoogleAdsSearchads360V23ServicesCustomInterestOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71235,8 +71157,8 @@ class GoogleAdsSearchads360V23ServicesCustomVariable {
     final conversionCustomVariable = this.conversionCustomVariable;
     final value = this.value;
     return {
-      'conversionCustomVariable': ?conversionCustomVariable,
-      'value': ?value,
+      if (conversionCustomVariable != null) 'conversionCustomVariable': conversionCustomVariable,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -71288,10 +71210,10 @@ class GoogleAdsSearchads360V23ServicesCustomerAssetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -71326,7 +71248,7 @@ class GoogleAdsSearchads360V23ServicesCustomerAssetSetOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -71367,7 +71289,7 @@ class GoogleAdsSearchads360V23ServicesCustomerClientLinkOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71399,7 +71321,7 @@ class GoogleAdsSearchads360V23ServicesCustomerConversionGoalOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71433,7 +71355,7 @@ class GoogleAdsSearchads360V23ServicesCustomerCustomizerOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -71467,7 +71389,7 @@ class GoogleAdsSearchads360V23ServicesCustomerLabelOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -71509,7 +71431,7 @@ class GoogleAdsSearchads360V23ServicesCustomerLifecycleGoalOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71545,7 +71467,7 @@ class GoogleAdsSearchads360V23ServicesCustomerManagerLinkOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71579,7 +71501,7 @@ class GoogleAdsSearchads360V23ServicesCustomerNegativeCriterionOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -71611,7 +71533,7 @@ class GoogleAdsSearchads360V23ServicesCustomerOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71637,7 +71559,7 @@ class GoogleAdsSearchads360V23ServicesCustomerSkAdNetworkConversionValueSchemaOp
 
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
-    return {'update': ?update};
+    return {if (update != null) 'update': update};
   }
 }
 
@@ -71671,7 +71593,7 @@ class GoogleAdsSearchads360V23ServicesCustomerUserAccessInvitationOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -71711,7 +71633,7 @@ class GoogleAdsSearchads360V23ServicesCustomerUserAccessOperation {
     final remove = this.remove;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'remove': ?remove, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (remove != null) 'remove': remove, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71751,7 +71673,7 @@ class GoogleAdsSearchads360V23ServicesCustomizerAttributeOperation {
     final create = this.create;
     final remove = this.remove;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'remove': ?remove, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -71803,9 +71725,9 @@ class GoogleAdsSearchads360V23ServicesCyoIncentives {
     final lowOffer = this.lowOffer;
     final mediumOffer = this.mediumOffer;
     return {
-      'highOffer': ?highOffer,
-      'lowOffer': ?lowOffer,
-      'mediumOffer': ?mediumOffer,
+      if (highOffer != null) 'highOffer': highOffer,
+      if (lowOffer != null) 'lowOffer': lowOffer,
+      if (mediumOffer != null) 'mediumOffer': mediumOffer,
     };
   }
 }
@@ -71862,7 +71784,7 @@ class GoogleAdsSearchads360V23ServicesDimensionOverlapResult {
   core.Map<core.String, core.dynamic> toJson() {
     final dimension = this.dimension;
     final items = this.items;
-    return {'dimension': ?dimension, 'items': ?items};
+    return {if (dimension != null) 'dimension': dimension, if (items != null) 'items': items};
   }
 }
 
@@ -71908,7 +71830,7 @@ class GoogleAdsSearchads360V23ServicesDismissRecommendationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final partialFailure = this.partialFailure;
-    return {'operations': ?operations, 'partialFailure': ?partialFailure};
+    return {if (operations != null) 'operations': operations, if (partialFailure != null) 'partialFailure': partialFailure};
   }
 }
 
@@ -71954,7 +71876,7 @@ class GoogleAdsSearchads360V23ServicesDismissRecommendationResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -72015,11 +71937,11 @@ class GoogleAdsSearchads360V23ServicesEffectiveFrequencyBreakdown {
     final onTargetReach = this.onTargetReach;
     final totalReach = this.totalReach;
     return {
-      'effectiveCoviewReach': ?effectiveCoviewReach,
-      'effectiveFrequency': ?effectiveFrequency,
-      'onTargetEffectiveCoviewReach': ?onTargetEffectiveCoviewReach,
-      'onTargetReach': ?onTargetReach,
-      'totalReach': ?totalReach,
+      if (effectiveCoviewReach != null) 'effectiveCoviewReach': effectiveCoviewReach,
+      if (effectiveFrequency != null) 'effectiveFrequency': effectiveFrequency,
+      if (onTargetEffectiveCoviewReach != null) 'onTargetEffectiveCoviewReach': onTargetEffectiveCoviewReach,
+      if (onTargetReach != null) 'onTargetReach': onTargetReach,
+      if (totalReach != null) 'totalReach': totalReach,
     };
   }
 }
@@ -72047,7 +71969,7 @@ class GoogleAdsSearchads360V23ServicesEffectiveFrequencyLimit {
     final effectiveFrequencyBreakdownLimit =
         this.effectiveFrequencyBreakdownLimit;
     return {
-      'effectiveFrequencyBreakdownLimit': ?effectiveFrequencyBreakdownLimit,
+      if (effectiveFrequencyBreakdownLimit != null) 'effectiveFrequencyBreakdownLimit': effectiveFrequencyBreakdownLimit,
     };
   }
 }
@@ -72135,13 +72057,13 @@ class GoogleAdsSearchads360V23ServicesEnableOperation {
     final fontFamily = this.fontFamily;
     final mainColor = this.mainColor;
     return {
-      'accentColor': ?accentColor,
-      'autoPopulateBrandAssets': ?autoPopulateBrandAssets,
-      'brandAssets': ?brandAssets,
-      'campaign': ?campaign,
-      'finalUriDomain': ?finalUriDomain,
-      'fontFamily': ?fontFamily,
-      'mainColor': ?mainColor,
+      if (accentColor != null) 'accentColor': accentColor,
+      if (autoPopulateBrandAssets != null) 'autoPopulateBrandAssets': autoPopulateBrandAssets,
+      if (brandAssets != null) 'brandAssets': brandAssets,
+      if (campaign != null) 'campaign': campaign,
+      if (finalUriDomain != null) 'finalUriDomain': finalUriDomain,
+      if (fontFamily != null) 'fontFamily': fontFamily,
+      if (mainColor != null) 'mainColor': mainColor,
     };
   }
 }
@@ -72174,7 +72096,7 @@ class GoogleAdsSearchads360V23ServicesEnablePMaxBrandGuidelinesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
-    return {'operations': ?operations};
+    return {if (operations != null) 'operations': operations};
   }
 }
 
@@ -72202,7 +72124,7 @@ class GoogleAdsSearchads360V23ServicesEnablePMaxBrandGuidelinesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -72233,7 +72155,7 @@ class GoogleAdsSearchads360V23ServicesEnablementResult {
   core.Map<core.String, core.dynamic> toJson() {
     final campaign = this.campaign;
     final enablementError = this.enablementError;
-    return {'campaign': ?campaign, 'enablementError': ?enablementError};
+    return {if (campaign != null) 'campaign': campaign, if (enablementError != null) 'enablementError': enablementError};
   }
 }
 
@@ -72287,10 +72209,10 @@ class GoogleAdsSearchads360V23ServicesExperimentArmOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -72341,10 +72263,10 @@ class GoogleAdsSearchads360V23ServicesExperimentOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -72376,8 +72298,8 @@ class GoogleAdsSearchads360V23ServicesExternalAttributionData {
     final externalAttributionCredit = this.externalAttributionCredit;
     final externalAttributionModel = this.externalAttributionModel;
     return {
-      'externalAttributionCredit': ?externalAttributionCredit,
-      'externalAttributionModel': ?externalAttributionModel,
+      if (externalAttributionCredit != null) 'externalAttributionCredit': externalAttributionCredit,
+      if (externalAttributionModel != null) 'externalAttributionModel': externalAttributionModel,
     };
   }
 }
@@ -72404,7 +72326,7 @@ class GoogleAdsSearchads360V23ServicesFetchIncentiveResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final incentiveOffer = this.incentiveOffer;
-    return {'incentiveOffer': ?incentiveOffer};
+    return {if (incentiveOffer != null) 'incentiveOffer': incentiveOffer};
   }
 }
 
@@ -72542,18 +72464,18 @@ class GoogleAdsSearchads360V23ServicesForecast {
     final trueviewViews = this.trueviewViews;
     final viewableImpressions = this.viewableImpressions;
     return {
-      'conversions': ?conversions,
-      'effectiveFrequencyBreakdowns': ?effectiveFrequencyBreakdowns,
-      'onTargetCoviewImpressions': ?onTargetCoviewImpressions,
-      'onTargetCoviewReach': ?onTargetCoviewReach,
-      'onTargetImpressions': ?onTargetImpressions,
-      'onTargetReach': ?onTargetReach,
-      'totalCoviewImpressions': ?totalCoviewImpressions,
-      'totalCoviewReach': ?totalCoviewReach,
-      'totalImpressions': ?totalImpressions,
-      'totalReach': ?totalReach,
-      'trueviewViews': ?trueviewViews,
-      'viewableImpressions': ?viewableImpressions,
+      if (conversions != null) 'conversions': conversions,
+      if (effectiveFrequencyBreakdowns != null) 'effectiveFrequencyBreakdowns': effectiveFrequencyBreakdowns,
+      if (onTargetCoviewImpressions != null) 'onTargetCoviewImpressions': onTargetCoviewImpressions,
+      if (onTargetCoviewReach != null) 'onTargetCoviewReach': onTargetCoviewReach,
+      if (onTargetImpressions != null) 'onTargetImpressions': onTargetImpressions,
+      if (onTargetReach != null) 'onTargetReach': onTargetReach,
+      if (totalCoviewImpressions != null) 'totalCoviewImpressions': totalCoviewImpressions,
+      if (totalCoviewReach != null) 'totalCoviewReach': totalCoviewReach,
+      if (totalImpressions != null) 'totalImpressions': totalImpressions,
+      if (totalReach != null) 'totalReach': totalReach,
+      if (trueviewViews != null) 'trueviewViews': trueviewViews,
+      if (viewableImpressions != null) 'viewableImpressions': viewableImpressions,
     };
   }
 }
@@ -72610,9 +72532,9 @@ class GoogleAdsSearchads360V23ServicesForecastAdGroup {
     final maxCpcBidMicros = this.maxCpcBidMicros;
     final negativeKeywords = this.negativeKeywords;
     return {
-      'biddableKeywords': ?biddableKeywords,
-      'maxCpcBidMicros': ?maxCpcBidMicros,
-      'negativeKeywords': ?negativeKeywords,
+      if (biddableKeywords != null) 'biddableKeywords': biddableKeywords,
+      if (maxCpcBidMicros != null) 'maxCpcBidMicros': maxCpcBidMicros,
+      if (negativeKeywords != null) 'negativeKeywords': negativeKeywords,
     };
   }
 }
@@ -72629,7 +72551,7 @@ class GoogleAdsSearchads360V23ServicesForecastMetricOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeCoview = this.includeCoview;
-    return {'includeCoview': ?includeCoview};
+    return {if (includeCoview != null) 'includeCoview': includeCoview};
   }
 }
 
@@ -72667,7 +72589,7 @@ class GoogleAdsSearchads360V23ServicesFrequencyCap {
   core.Map<core.String, core.dynamic> toJson() {
     final impressions = this.impressions;
     final timeUnit = this.timeUnit;
-    return {'impressions': ?impressions, 'timeUnit': ?timeUnit};
+    return {if (impressions != null) 'impressions': impressions, if (timeUnit != null) 'timeUnit': timeUnit};
   }
 }
 
@@ -72699,7 +72621,7 @@ class GoogleAdsSearchads360V23ServicesGclidDateTimePair {
   core.Map<core.String, core.dynamic> toJson() {
     final conversionDateTime = this.conversionDateTime;
     final gclid = this.gclid;
-    return {'conversionDateTime': ?conversionDateTime, 'gclid': ?gclid};
+    return {if (conversionDateTime != null) 'conversionDateTime': conversionDateTime, if (gclid != null) 'gclid': gclid};
   }
 }
 
@@ -72736,7 +72658,7 @@ class GoogleAdsSearchads360V23ServicesGenerateAdGroupThemesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroups = this.adGroups;
     final keywords = this.keywords;
-    return {'adGroups': ?adGroups, 'keywords': ?keywords};
+    return {if (adGroups != null) 'adGroups': adGroups, if (keywords != null) 'keywords': keywords};
   }
 }
 
@@ -72780,8 +72702,8 @@ class GoogleAdsSearchads360V23ServicesGenerateAdGroupThemesResponse {
     final adGroupKeywordSuggestions = this.adGroupKeywordSuggestions;
     final unusableAdGroups = this.unusableAdGroups;
     return {
-      'adGroupKeywordSuggestions': ?adGroupKeywordSuggestions,
-      'unusableAdGroups': ?unusableAdGroups,
+      if (adGroupKeywordSuggestions != null) 'adGroupKeywordSuggestions': adGroupKeywordSuggestions,
+      if (unusableAdGroups != null) 'unusableAdGroups': unusableAdGroups,
     };
   }
 }
@@ -72867,12 +72789,12 @@ class GoogleAdsSearchads360V23ServicesGenerateAudienceCompositionInsightsRequest
     final dimensions = this.dimensions;
     final insightsApplicationInfo = this.insightsApplicationInfo;
     return {
-      'audience': ?audience,
-      'baselineAudience': ?baselineAudience,
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'dataMonth': ?dataMonth,
-      'dimensions': ?dimensions,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
+      if (audience != null) 'audience': audience,
+      if (baselineAudience != null) 'baselineAudience': baselineAudience,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (dataMonth != null) 'dataMonth': dataMonth,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
     };
   }
 }
@@ -72906,7 +72828,7 @@ class GoogleAdsSearchads360V23ServicesGenerateAudienceCompositionInsightsRespons
 
   core.Map<core.String, core.dynamic> toJson() {
     final sections = this.sections;
-    return {'sections': ?sections};
+    return {if (sections != null) 'sections': sections};
   }
 }
 
@@ -72967,9 +72889,9 @@ class GoogleAdsSearchads360V23ServicesGenerateAudienceDefinitionRequest {
     final customerInsightsGroup = this.customerInsightsGroup;
     final insightsApplicationInfo = this.insightsApplicationInfo;
     return {
-      'audienceDescription': ?audienceDescription,
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
+      if (audienceDescription != null) 'audienceDescription': audienceDescription,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
     };
   }
 }
@@ -73019,8 +72941,8 @@ class GoogleAdsSearchads360V23ServicesGenerateAudienceDefinitionResponse {
     final highRelevanceAttributes = this.highRelevanceAttributes;
     final mediumRelevanceAttributes = this.mediumRelevanceAttributes;
     return {
-      'highRelevanceAttributes': ?highRelevanceAttributes,
-      'mediumRelevanceAttributes': ?mediumRelevanceAttributes,
+      if (highRelevanceAttributes != null) 'highRelevanceAttributes': highRelevanceAttributes,
+      if (mediumRelevanceAttributes != null) 'mediumRelevanceAttributes': mediumRelevanceAttributes,
     };
   }
 }
@@ -73102,11 +73024,11 @@ class GoogleAdsSearchads360V23ServicesGenerateAudienceOverlapInsightsRequest {
     final insightsApplicationInfo = this.insightsApplicationInfo;
     final primaryAttribute = this.primaryAttribute;
     return {
-      'countryLocation': ?countryLocation,
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'dimensions': ?dimensions,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
-      'primaryAttribute': ?primaryAttribute,
+      if (countryLocation != null) 'countryLocation': countryLocation,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
+      if (primaryAttribute != null) 'primaryAttribute': primaryAttribute,
     };
   }
 }
@@ -73151,8 +73073,8 @@ class GoogleAdsSearchads360V23ServicesGenerateAudienceOverlapInsightsResponse {
     final dimensionResults = this.dimensionResults;
     final primaryAttributeMetadata = this.primaryAttributeMetadata;
     return {
-      'dimensionResults': ?dimensionResults,
-      'primaryAttributeMetadata': ?primaryAttributeMetadata,
+      if (dimensionResults != null) 'dimensionResults': dimensionResults,
+      if (primaryAttributeMetadata != null) 'primaryAttributeMetadata': primaryAttributeMetadata,
     };
   }
 }
@@ -73252,13 +73174,13 @@ class GoogleAdsSearchads360V23ServicesGenerateBenchmarksMetricsRequest {
     final location = this.location;
     final productFilter = this.productFilter;
     return {
-      'applicationInfo': ?applicationInfo,
-      'benchmarksSource': ?benchmarksSource,
-      'currencyCode': ?currencyCode,
-      'customerBenchmarksGroup': ?customerBenchmarksGroup,
-      'dateRange': ?dateRange,
-      'location': ?location,
-      'productFilter': ?productFilter,
+      if (applicationInfo != null) 'applicationInfo': applicationInfo,
+      if (benchmarksSource != null) 'benchmarksSource': benchmarksSource,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customerBenchmarksGroup != null) 'customerBenchmarksGroup': customerBenchmarksGroup,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (location != null) 'location': location,
+      if (productFilter != null) 'productFilter': productFilter,
     };
   }
 }
@@ -73296,8 +73218,8 @@ class GoogleAdsSearchads360V23ServicesGenerateBenchmarksMetricsResponse {
     final averageBenchmarksMetrics = this.averageBenchmarksMetrics;
     final customerMetrics = this.customerMetrics;
     return {
-      'averageBenchmarksMetrics': ?averageBenchmarksMetrics,
-      'customerMetrics': ?customerMetrics,
+      if (averageBenchmarksMetrics != null) 'averageBenchmarksMetrics': averageBenchmarksMetrics,
+      if (customerMetrics != null) 'customerMetrics': customerMetrics,
     };
   }
 }
@@ -73346,9 +73268,9 @@ class GoogleAdsSearchads360V23ServicesGenerateConversionRatesRequest {
     final customerReachGroup = this.customerReachGroup;
     final reachApplicationInfo = this.reachApplicationInfo;
     return {
-      'customerId': ?customerId,
-      'customerReachGroup': ?customerReachGroup,
-      'reachApplicationInfo': ?reachApplicationInfo,
+      if (customerId != null) 'customerId': customerId,
+      if (customerReachGroup != null) 'customerReachGroup': customerReachGroup,
+      if (reachApplicationInfo != null) 'reachApplicationInfo': reachApplicationInfo,
     };
   }
 }
@@ -73383,7 +73305,7 @@ class GoogleAdsSearchads360V23ServicesGenerateConversionRatesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final conversionRateSuggestions = this.conversionRateSuggestions;
-    return {'conversionRateSuggestions': ?conversionRateSuggestions};
+    return {if (conversionRateSuggestions != null) 'conversionRateSuggestions': conversionRateSuggestions};
   }
 }
 
@@ -73450,10 +73372,10 @@ class GoogleAdsSearchads360V23ServicesGenerateInsightsFinderReportRequest {
     final insightsApplicationInfo = this.insightsApplicationInfo;
     final specificAudience = this.specificAudience;
     return {
-      'baselineAudience': ?baselineAudience,
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
-      'specificAudience': ?specificAudience,
+      if (baselineAudience != null) 'baselineAudience': baselineAudience,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
+      if (specificAudience != null) 'specificAudience': specificAudience,
     };
   }
 }
@@ -73476,7 +73398,7 @@ class GoogleAdsSearchads360V23ServicesGenerateInsightsFinderReportResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final savedReportUrl = this.savedReportUrl;
-    return {'savedReportUrl': ?savedReportUrl};
+    return {if (savedReportUrl != null) 'savedReportUrl': savedReportUrl};
   }
 }
 
@@ -73530,9 +73452,9 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordForecastMetricsRequest {
     final currencyCode = this.currencyCode;
     final forecastPeriod = this.forecastPeriod;
     return {
-      'campaign': ?campaign,
-      'currencyCode': ?currencyCode,
-      'forecastPeriod': ?forecastPeriod,
+      if (campaign != null) 'campaign': campaign,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (forecastPeriod != null) 'forecastPeriod': forecastPeriod,
     };
   }
 }
@@ -73560,7 +73482,7 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordForecastMetricsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final campaignForecastMetrics = this.campaignForecastMetrics;
-    return {'campaignForecastMetrics': ?campaignForecastMetrics};
+    return {if (campaignForecastMetrics != null) 'campaignForecastMetrics': campaignForecastMetrics};
   }
 }
 
@@ -73652,13 +73574,13 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsRequest {
     final keywords = this.keywords;
     final language = this.language;
     return {
-      'aggregateMetrics': ?aggregateMetrics,
-      'geoTargetConstants': ?geoTargetConstants,
-      'historicalMetricsOptions': ?historicalMetricsOptions,
-      'includeAdultKeywords': ?includeAdultKeywords,
-      'keywordPlanNetwork': ?keywordPlanNetwork,
-      'keywords': ?keywords,
-      'language': ?language,
+      if (aggregateMetrics != null) 'aggregateMetrics': aggregateMetrics,
+      if (geoTargetConstants != null) 'geoTargetConstants': geoTargetConstants,
+      if (historicalMetricsOptions != null) 'historicalMetricsOptions': historicalMetricsOptions,
+      if (includeAdultKeywords != null) 'includeAdultKeywords': includeAdultKeywords,
+      if (keywordPlanNetwork != null) 'keywordPlanNetwork': keywordPlanNetwork,
+      if (keywords != null) 'keywords': keywords,
+      if (language != null) 'language': language,
     };
   }
 }
@@ -73704,8 +73626,8 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResponse {
     final aggregateMetricResults = this.aggregateMetricResults;
     final results = this.results;
     return {
-      'aggregateMetricResults': ?aggregateMetricResults,
-      'results': ?results,
+      if (aggregateMetricResults != null) 'aggregateMetricResults': aggregateMetricResults,
+      if (results != null) 'results': results,
     };
   }
 }
@@ -73753,9 +73675,9 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordHistoricalMetricsResult {
     final keywordMetrics = this.keywordMetrics;
     final text = this.text;
     return {
-      'closeVariants': ?closeVariants,
-      'keywordMetrics': ?keywordMetrics,
-      'text': ?text,
+      if (closeVariants != null) 'closeVariants': closeVariants,
+      if (keywordMetrics != null) 'keywordMetrics': keywordMetrics,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -73812,10 +73734,10 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResponse {
     final results = this.results;
     final totalSize = this.totalSize;
     return {
-      'aggregateMetricResults': ?aggregateMetricResults,
-      'nextPageToken': ?nextPageToken,
-      'results': ?results,
-      'totalSize': ?totalSize,
+      if (aggregateMetricResults != null) 'aggregateMetricResults': aggregateMetricResults,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (results != null) 'results': results,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -73879,10 +73801,10 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeaResult {
     final keywordIdeaMetrics = this.keywordIdeaMetrics;
     final text = this.text;
     return {
-      'closeVariants': ?closeVariants,
-      'keywordAnnotations': ?keywordAnnotations,
-      'keywordIdeaMetrics': ?keywordIdeaMetrics,
-      'text': ?text,
+      if (closeVariants != null) 'closeVariants': closeVariants,
+      if (keywordAnnotations != null) 'keywordAnnotations': keywordAnnotations,
+      if (keywordIdeaMetrics != null) 'keywordIdeaMetrics': keywordIdeaMetrics,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -74035,19 +73957,19 @@ class GoogleAdsSearchads360V23ServicesGenerateKeywordIdeasRequest {
     final siteSeed = this.siteSeed;
     final urlSeed = this.urlSeed;
     return {
-      'aggregateMetrics': ?aggregateMetrics,
-      'geoTargetConstants': ?geoTargetConstants,
-      'historicalMetricsOptions': ?historicalMetricsOptions,
-      'includeAdultKeywords': ?includeAdultKeywords,
-      'keywordAndUrlSeed': ?keywordAndUrlSeed,
-      'keywordAnnotation': ?keywordAnnotation,
-      'keywordPlanNetwork': ?keywordPlanNetwork,
-      'keywordSeed': ?keywordSeed,
-      'language': ?language,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'siteSeed': ?siteSeed,
-      'urlSeed': ?urlSeed,
+      if (aggregateMetrics != null) 'aggregateMetrics': aggregateMetrics,
+      if (geoTargetConstants != null) 'geoTargetConstants': geoTargetConstants,
+      if (historicalMetricsOptions != null) 'historicalMetricsOptions': historicalMetricsOptions,
+      if (includeAdultKeywords != null) 'includeAdultKeywords': includeAdultKeywords,
+      if (keywordAndUrlSeed != null) 'keywordAndUrlSeed': keywordAndUrlSeed,
+      if (keywordAnnotation != null) 'keywordAnnotation': keywordAnnotation,
+      if (keywordPlanNetwork != null) 'keywordPlanNetwork': keywordPlanNetwork,
+      if (keywordSeed != null) 'keywordSeed': keywordSeed,
+      if (language != null) 'language': language,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (siteSeed != null) 'siteSeed': siteSeed,
+      if (urlSeed != null) 'urlSeed': urlSeed,
     };
   }
 }
@@ -74208,17 +74130,17 @@ class GoogleAdsSearchads360V23ServicesGenerateReachForecastRequest {
     final reachApplicationInfo = this.reachApplicationInfo;
     final targeting = this.targeting;
     return {
-      'campaignDuration': ?campaignDuration,
-      'cookieFrequencyCap': ?cookieFrequencyCap,
-      'cookieFrequencyCapSetting': ?cookieFrequencyCapSetting,
-      'currencyCode': ?currencyCode,
-      'customerReachGroup': ?customerReachGroup,
-      'effectiveFrequencyLimit': ?effectiveFrequencyLimit,
-      'forecastMetricOptions': ?forecastMetricOptions,
-      'minEffectiveFrequency': ?minEffectiveFrequency,
-      'plannedProducts': ?plannedProducts,
-      'reachApplicationInfo': ?reachApplicationInfo,
-      'targeting': ?targeting,
+      if (campaignDuration != null) 'campaignDuration': campaignDuration,
+      if (cookieFrequencyCap != null) 'cookieFrequencyCap': cookieFrequencyCap,
+      if (cookieFrequencyCapSetting != null) 'cookieFrequencyCapSetting': cookieFrequencyCapSetting,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customerReachGroup != null) 'customerReachGroup': customerReachGroup,
+      if (effectiveFrequencyLimit != null) 'effectiveFrequencyLimit': effectiveFrequencyLimit,
+      if (forecastMetricOptions != null) 'forecastMetricOptions': forecastMetricOptions,
+      if (minEffectiveFrequency != null) 'minEffectiveFrequency': minEffectiveFrequency,
+      if (plannedProducts != null) 'plannedProducts': plannedProducts,
+      if (reachApplicationInfo != null) 'reachApplicationInfo': reachApplicationInfo,
+      if (targeting != null) 'targeting': targeting,
     };
   }
 }
@@ -74257,8 +74179,8 @@ class GoogleAdsSearchads360V23ServicesGenerateReachForecastResponse {
     final onTargetAudienceMetrics = this.onTargetAudienceMetrics;
     final reachCurve = this.reachCurve;
     return {
-      'onTargetAudienceMetrics': ?onTargetAudienceMetrics,
-      'reachCurve': ?reachCurve,
+      if (onTargetAudienceMetrics != null) 'onTargetAudienceMetrics': onTargetAudienceMetrics,
+      if (reachCurve != null) 'reachCurve': reachCurve,
     };
   }
 }
@@ -74585,25 +74507,25 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsRequest {
     final targetContentNetwork = this.targetContentNetwork;
     final targetPartnerSearchNetwork = this.targetPartnerSearchNetwork;
     return {
-      'adGroupInfo': ?adGroupInfo,
-      'advertisingChannelType': ?advertisingChannelType,
-      'assetGroupInfo': ?assetGroupInfo,
-      'biddingInfo': ?biddingInfo,
-      'budgetInfo': ?budgetInfo,
-      'campaignCallAssetCount': ?campaignCallAssetCount,
-      'campaignImageAssetCount': ?campaignImageAssetCount,
-      'campaignSitelinkCount': ?campaignSitelinkCount,
-      'conversionTrackingStatus': ?conversionTrackingStatus,
-      'countryCodes': ?countryCodes,
-      'isNewCustomer': ?isNewCustomer,
-      'languageCodes': ?languageCodes,
-      'merchantCenterAccountId': ?merchantCenterAccountId,
-      'negativeLocationsIds': ?negativeLocationsIds,
-      'positiveLocationsIds': ?positiveLocationsIds,
-      'recommendationTypes': ?recommendationTypes,
-      'seedInfo': ?seedInfo,
-      'targetContentNetwork': ?targetContentNetwork,
-      'targetPartnerSearchNetwork': ?targetPartnerSearchNetwork,
+      if (adGroupInfo != null) 'adGroupInfo': adGroupInfo,
+      if (advertisingChannelType != null) 'advertisingChannelType': advertisingChannelType,
+      if (assetGroupInfo != null) 'assetGroupInfo': assetGroupInfo,
+      if (biddingInfo != null) 'biddingInfo': biddingInfo,
+      if (budgetInfo != null) 'budgetInfo': budgetInfo,
+      if (campaignCallAssetCount != null) 'campaignCallAssetCount': campaignCallAssetCount,
+      if (campaignImageAssetCount != null) 'campaignImageAssetCount': campaignImageAssetCount,
+      if (campaignSitelinkCount != null) 'campaignSitelinkCount': campaignSitelinkCount,
+      if (conversionTrackingStatus != null) 'conversionTrackingStatus': conversionTrackingStatus,
+      if (countryCodes != null) 'countryCodes': countryCodes,
+      if (isNewCustomer != null) 'isNewCustomer': isNewCustomer,
+      if (languageCodes != null) 'languageCodes': languageCodes,
+      if (merchantCenterAccountId != null) 'merchantCenterAccountId': merchantCenterAccountId,
+      if (negativeLocationsIds != null) 'negativeLocationsIds': negativeLocationsIds,
+      if (positiveLocationsIds != null) 'positiveLocationsIds': positiveLocationsIds,
+      if (recommendationTypes != null) 'recommendationTypes': recommendationTypes,
+      if (seedInfo != null) 'seedInfo': seedInfo,
+      if (targetContentNetwork != null) 'targetContentNetwork': targetContentNetwork,
+      if (targetPartnerSearchNetwork != null) 'targetPartnerSearchNetwork': targetPartnerSearchNetwork,
     };
   }
 }
@@ -74637,7 +74559,7 @@ class GoogleAdsSearchads360V23ServicesGenerateRecommendationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final recommendations = this.recommendations;
-    return {'recommendations': ?recommendations};
+    return {if (recommendations != null) 'recommendations': recommendations};
   }
 }
 
@@ -74705,10 +74627,10 @@ class GoogleAdsSearchads360V23ServicesGenerateSuggestedTargetingInsightsRequest 
     final customerInsightsGroup = this.customerInsightsGroup;
     final insightsApplicationInfo = this.insightsApplicationInfo;
     return {
-      'audienceDefinition': ?audienceDefinition,
-      'audienceDescription': ?audienceDescription,
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
+      if (audienceDefinition != null) 'audienceDefinition': audienceDefinition,
+      if (audienceDescription != null) 'audienceDescription': audienceDescription,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
     };
   }
 }
@@ -74739,7 +74661,7 @@ class GoogleAdsSearchads360V23ServicesGenerateSuggestedTargetingInsightsResponse
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestions = this.suggestions;
-    return {'suggestions': ?suggestions};
+    return {if (suggestions != null) 'suggestions': suggestions};
   }
 }
 
@@ -74795,9 +74717,9 @@ class GoogleAdsSearchads360V23ServicesGenerateTargetingSuggestionMetricsRequest 
     final customerInsightsGroup = this.customerInsightsGroup;
     final insightsApplicationInfo = this.insightsApplicationInfo;
     return {
-      'audiences': ?audiences,
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
+      if (audiences != null) 'audiences': audiences,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
     };
   }
 }
@@ -74832,7 +74754,7 @@ class GoogleAdsSearchads360V23ServicesGenerateTargetingSuggestionMetricsResponse
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestions = this.suggestions;
-    return {'suggestions': ?suggestions};
+    return {if (suggestions != null) 'suggestions': suggestions};
   }
 }
 
@@ -74898,11 +74820,11 @@ class GoogleAdsSearchads360V23ServicesGeoTargetConstantSuggestion {
     final reach = this.reach;
     final searchTerm = this.searchTerm;
     return {
-      'geoTargetConstant': ?geoTargetConstant,
-      'geoTargetConstantParents': ?geoTargetConstantParents,
-      'locale': ?locale,
-      'reach': ?reach,
-      'searchTerm': ?searchTerm,
+      if (geoTargetConstant != null) 'geoTargetConstant': geoTargetConstant,
+      if (geoTargetConstantParents != null) 'geoTargetConstantParents': geoTargetConstantParents,
+      if (locale != null) 'locale': locale,
+      if (reach != null) 'reach': reach,
+      if (searchTerm != null) 'searchTerm': searchTerm,
     };
   }
 }
@@ -74932,7 +74854,7 @@ class GoogleAdsSearchads360V23ServicesGetIdentityVerificationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final identityVerification = this.identityVerification;
-    return {'identityVerification': ?identityVerification};
+    return {if (identityVerification != null) 'identityVerification': identityVerification};
   }
 }
 
@@ -75017,12 +74939,12 @@ class GoogleAdsSearchads360V23ServicesGetSmartCampaignStatusResponse {
     final removedDetails = this.removedDetails;
     final smartCampaignStatus = this.smartCampaignStatus;
     return {
-      'eligibleDetails': ?eligibleDetails,
-      'endedDetails': ?endedDetails,
-      'notEligibleDetails': ?notEligibleDetails,
-      'pausedDetails': ?pausedDetails,
-      'removedDetails': ?removedDetails,
-      'smartCampaignStatus': ?smartCampaignStatus,
+      if (eligibleDetails != null) 'eligibleDetails': eligibleDetails,
+      if (endedDetails != null) 'endedDetails': endedDetails,
+      if (notEligibleDetails != null) 'notEligibleDetails': notEligibleDetails,
+      if (pausedDetails != null) 'pausedDetails': pausedDetails,
+      if (removedDetails != null) 'removedDetails': removedDetails,
+      if (smartCampaignStatus != null) 'smartCampaignStatus': smartCampaignStatus,
     };
   }
 }
@@ -75063,7 +74985,7 @@ class GoogleAdsSearchads360V23ServicesGoalOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -75106,8 +75028,8 @@ class GoogleAdsSearchads360V23ServicesGraduateExperimentRequest {
     final campaignBudgetMappings = this.campaignBudgetMappings;
     final validateOnly = this.validateOnly;
     return {
-      'campaignBudgetMappings': ?campaignBudgetMappings,
-      'validateOnly': ?validateOnly,
+      if (campaignBudgetMappings != null) 'campaignBudgetMappings': campaignBudgetMappings,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -75207,13 +75129,13 @@ class GoogleAdsSearchads360V23ServicesHotelAssetSuggestion {
     final status = this.status;
     final textAssets = this.textAssets;
     return {
-      'callToAction': ?callToAction,
-      'finalUrl': ?finalUrl,
-      'hotelName': ?hotelName,
-      'imageAssets': ?imageAssets,
-      'placeId': ?placeId,
-      'status': ?status,
-      'textAssets': ?textAssets,
+      if (callToAction != null) 'callToAction': callToAction,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (hotelName != null) 'hotelName': hotelName,
+      if (imageAssets != null) 'imageAssets': imageAssets,
+      if (placeId != null) 'placeId': placeId,
+      if (status != null) 'status': status,
+      if (textAssets != null) 'textAssets': textAssets,
     };
   }
 }
@@ -75289,7 +75211,7 @@ class GoogleAdsSearchads360V23ServicesHotelImageAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final assetFieldType = this.assetFieldType;
     final uri = this.uri;
-    return {'assetFieldType': ?assetFieldType, 'uri': ?uri};
+    return {if (assetFieldType != null) 'assetFieldType': assetFieldType, if (uri != null) 'uri': uri};
   }
 }
 
@@ -75364,7 +75286,7 @@ class GoogleAdsSearchads360V23ServicesHotelTextAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final assetFieldType = this.assetFieldType;
     final text = this.text;
-    return {'assetFieldType': ?assetFieldType, 'text': ?text};
+    return {if (assetFieldType != null) 'assetFieldType': assetFieldType, if (text != null) 'text': text};
   }
 }
 
@@ -75418,9 +75340,9 @@ class GoogleAdsSearchads360V23ServicesIdentityVerification {
     final verificationProgram = this.verificationProgram;
     final verificationProgress = this.verificationProgress;
     return {
-      'identityVerificationRequirement': ?identityVerificationRequirement,
-      'verificationProgram': ?verificationProgram,
-      'verificationProgress': ?verificationProgress,
+      if (identityVerificationRequirement != null) 'identityVerificationRequirement': identityVerificationRequirement,
+      if (verificationProgram != null) 'verificationProgram': verificationProgram,
+      if (verificationProgress != null) 'verificationProgress': verificationProgress,
     };
   }
 }
@@ -75467,9 +75389,9 @@ class GoogleAdsSearchads360V23ServicesIdentityVerificationProgress {
     final invitationLinkExpirationTime = this.invitationLinkExpirationTime;
     final programStatus = this.programStatus;
     return {
-      'actionUrl': ?actionUrl,
-      'invitationLinkExpirationTime': ?invitationLinkExpirationTime,
-      'programStatus': ?programStatus,
+      if (actionUrl != null) 'actionUrl': actionUrl,
+      if (invitationLinkExpirationTime != null) 'invitationLinkExpirationTime': invitationLinkExpirationTime,
+      if (programStatus != null) 'programStatus': programStatus,
     };
   }
 }
@@ -75502,8 +75424,8 @@ class GoogleAdsSearchads360V23ServicesIdentityVerificationRequirement {
         this.verificationCompletionDeadlineTime;
     final verificationStartDeadlineTime = this.verificationStartDeadlineTime;
     return {
-      'verificationCompletionDeadlineTime': ?verificationCompletionDeadlineTime,
-      'verificationStartDeadlineTime': ?verificationStartDeadlineTime,
+      if (verificationCompletionDeadlineTime != null) 'verificationCompletionDeadlineTime': verificationCompletionDeadlineTime,
+      if (verificationStartDeadlineTime != null) 'verificationStartDeadlineTime': verificationStartDeadlineTime,
     };
   }
 }
@@ -75560,10 +75482,10 @@ class GoogleAdsSearchads360V23ServicesIncentive {
     final requirement = this.requirement;
     final type = this.type;
     return {
-      'incentiveId': ?incentiveId,
-      'incentiveTermsAndConditionsUrl': ?incentiveTermsAndConditionsUrl,
-      'requirement': ?requirement,
-      'type': ?type,
+      if (incentiveId != null) 'incentiveId': incentiveId,
+      if (incentiveTermsAndConditionsUrl != null) 'incentiveTermsAndConditionsUrl': incentiveTermsAndConditionsUrl,
+      if (requirement != null) 'requirement': requirement,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -75619,9 +75541,9 @@ class GoogleAdsSearchads360V23ServicesIncentiveOffer {
     final cyoIncentives = this.cyoIncentives;
     final type = this.type;
     return {
-      'consolidatedTermsAndConditionsUrl': ?consolidatedTermsAndConditionsUrl,
-      'cyoIncentives': ?cyoIncentives,
-      'type': ?type,
+      if (consolidatedTermsAndConditionsUrl != null) 'consolidatedTermsAndConditionsUrl': consolidatedTermsAndConditionsUrl,
+      if (cyoIncentives != null) 'cyoIncentives': cyoIncentives,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -75656,9 +75578,9 @@ class GoogleAdsSearchads360V23ServicesIndustryVerticalInfo {
     final industryVerticalName = this.industryVerticalName;
     final parentIndustryVerticalId = this.parentIndustryVerticalId;
     return {
-      'industryVerticalId': ?industryVerticalId,
-      'industryVerticalName': ?industryVerticalName,
-      'parentIndustryVerticalId': ?parentIndustryVerticalId,
+      if (industryVerticalId != null) 'industryVerticalId': industryVerticalId,
+      if (industryVerticalName != null) 'industryVerticalName': industryVerticalName,
+      if (parentIndustryVerticalId != null) 'parentIndustryVerticalId': parentIndustryVerticalId,
     };
   }
 }
@@ -75803,15 +75725,15 @@ class GoogleAdsSearchads360V23ServicesInsightsAudience {
     final topicAudienceCombinations = this.topicAudienceCombinations;
     final userList = this.userList;
     return {
-      'ageRanges': ?ageRanges,
-      'countryLocations': ?countryLocations,
-      'gender': ?gender,
-      'incomeRanges': ?incomeRanges,
-      'lineups': ?lineups,
-      'parentalStatus': ?parentalStatus,
-      'subCountryLocations': ?subCountryLocations,
-      'topicAudienceCombinations': ?topicAudienceCombinations,
-      'userList': ?userList,
+      if (ageRanges != null) 'ageRanges': ageRanges,
+      if (countryLocations != null) 'countryLocations': countryLocations,
+      if (gender != null) 'gender': gender,
+      if (incomeRanges != null) 'incomeRanges': incomeRanges,
+      if (lineups != null) 'lineups': lineups,
+      if (parentalStatus != null) 'parentalStatus': parentalStatus,
+      if (subCountryLocations != null) 'subCountryLocations': subCountryLocations,
+      if (topicAudienceCombinations != null) 'topicAudienceCombinations': topicAudienceCombinations,
+      if (userList != null) 'userList': userList,
     };
   }
 }
@@ -75847,7 +75769,7 @@ class GoogleAdsSearchads360V23ServicesInsightsAudienceAttributeGroup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
-    return {'attributes': ?attributes};
+    return {if (attributes != null) 'attributes': attributes};
   }
 }
 
@@ -75903,9 +75825,9 @@ class GoogleAdsSearchads360V23ServicesInsightsAudienceDefinition {
     final baselineAudience = this.baselineAudience;
     final dataMonth = this.dataMonth;
     return {
-      'audience': ?audience,
-      'baselineAudience': ?baselineAudience,
-      'dataMonth': ?dataMonth,
+      if (audience != null) 'audience': audience,
+      if (baselineAudience != null) 'baselineAudience': baselineAudience,
+      if (dataMonth != null) 'dataMonth': dataMonth,
     };
   }
 }
@@ -75982,10 +75904,10 @@ class GoogleAdsSearchads360V23ServicesInsightsAudienceDescription {
     final countryLocations = this.countryLocations;
     final marketingObjective = this.marketingObjective;
     return {
-      'audienceDescription': ?audienceDescription,
-      'audienceDimensions': ?audienceDimensions,
-      'countryLocations': ?countryLocations,
-      'marketingObjective': ?marketingObjective,
+      if (audienceDescription != null) 'audienceDescription': audienceDescription,
+      if (audienceDimensions != null) 'audienceDimensions': audienceDimensions,
+      if (countryLocations != null) 'countryLocations': countryLocations,
+      if (marketingObjective != null) 'marketingObjective': marketingObjective,
     };
   }
 }
@@ -76011,7 +75933,7 @@ class GoogleAdsSearchads360V23ServicesKeywordAndUrlSeed {
   core.Map<core.String, core.dynamic> toJson() {
     final keywords = this.keywords;
     final url = this.url;
-    return {'keywords': ?keywords, 'url': ?url};
+    return {if (keywords != null) 'keywords': keywords, if (url != null) 'url': url};
   }
 }
 
@@ -76079,14 +76001,14 @@ class GoogleAdsSearchads360V23ServicesKeywordForecastMetrics {
     final costMicros = this.costMicros;
     final impressions = this.impressions;
     return {
-      'averageCpaMicros': ?averageCpaMicros,
-      'averageCpcMicros': ?averageCpcMicros,
-      'clickThroughRate': ?clickThroughRate,
-      'clicks': ?clicks,
-      'conversionRate': ?conversionRate,
-      'conversions': ?conversions,
-      'costMicros': ?costMicros,
-      'impressions': ?impressions,
+      if (averageCpaMicros != null) 'averageCpaMicros': averageCpaMicros,
+      if (averageCpcMicros != null) 'averageCpcMicros': averageCpcMicros,
+      if (clickThroughRate != null) 'clickThroughRate': clickThroughRate,
+      if (clicks != null) 'clicks': clicks,
+      if (conversionRate != null) 'conversionRate': conversionRate,
+      if (conversions != null) 'conversions': conversions,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (impressions != null) 'impressions': impressions,
     };
   }
 }
@@ -76141,10 +76063,10 @@ class GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupKeywordOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -76198,10 +76120,10 @@ class GoogleAdsSearchads360V23ServicesKeywordPlanAdGroupOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -76256,10 +76178,10 @@ class GoogleAdsSearchads360V23ServicesKeywordPlanCampaignKeywordOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -76313,10 +76235,10 @@ class GoogleAdsSearchads360V23ServicesKeywordPlanCampaignOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -76367,10 +76289,10 @@ class GoogleAdsSearchads360V23ServicesKeywordPlanOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -76391,7 +76313,7 @@ class GoogleAdsSearchads360V23ServicesKeywordSeed {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keywords = this.keywords;
-    return {'keywords': ?keywords};
+    return {if (keywords != null) 'keywords': keywords};
   }
 }
 
@@ -76439,10 +76361,10 @@ class GoogleAdsSearchads360V23ServicesLabelOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -76467,7 +76389,7 @@ class GoogleAdsSearchads360V23ServicesListAccessibleCustomersResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceNames = this.resourceNames;
-    return {'resourceNames': ?resourceNames};
+    return {if (resourceNames != null) 'resourceNames': resourceNames};
   }
 }
 
@@ -76566,12 +76488,12 @@ class GoogleAdsSearchads360V23ServicesListAudienceInsightsAttributesRequest {
     final queryText = this.queryText;
     final youtubeReachLocation = this.youtubeReachLocation;
     return {
-      'customerInsightsGroup': ?customerInsightsGroup,
-      'dimensions': ?dimensions,
-      'insightsApplicationInfo': ?insightsApplicationInfo,
-      'locationCountryFilters': ?locationCountryFilters,
-      'queryText': ?queryText,
-      'youtubeReachLocation': ?youtubeReachLocation,
+      if (customerInsightsGroup != null) 'customerInsightsGroup': customerInsightsGroup,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo,
+      if (locationCountryFilters != null) 'locationCountryFilters': locationCountryFilters,
+      if (queryText != null) 'queryText': queryText,
+      if (youtubeReachLocation != null) 'youtubeReachLocation': youtubeReachLocation,
     };
   }
 }
@@ -76601,7 +76523,7 @@ class GoogleAdsSearchads360V23ServicesListAudienceInsightsAttributesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
-    return {'attributes': ?attributes};
+    return {if (attributes != null) 'attributes': attributes};
   }
 }
 
@@ -76638,7 +76560,7 @@ class GoogleAdsSearchads360V23ServicesListBatchJobResultsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final results = this.results;
-    return {'nextPageToken': ?nextPageToken, 'results': ?results};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (results != null) 'results': results};
   }
 }
 
@@ -76663,7 +76585,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksAvailableDatesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final applicationInfo = this.applicationInfo;
-    return {'applicationInfo': ?applicationInfo};
+    return {if (applicationInfo != null) 'applicationInfo': applicationInfo};
   }
 }
 
@@ -76690,7 +76612,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksAvailableDatesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final supportedDates = this.supportedDates;
-    return {'supportedDates': ?supportedDates};
+    return {if (supportedDates != null) 'supportedDates': supportedDates};
   }
 }
 
@@ -76715,7 +76637,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksLocationsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final applicationInfo = this.applicationInfo;
-    return {'applicationInfo': ?applicationInfo};
+    return {if (applicationInfo != null) 'applicationInfo': applicationInfo};
   }
 }
 
@@ -76744,7 +76666,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksLocationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final benchmarksLocations = this.benchmarksLocations;
-    return {'benchmarksLocations': ?benchmarksLocations};
+    return {if (benchmarksLocations != null) 'benchmarksLocations': benchmarksLocations};
   }
 }
 
@@ -76769,7 +76691,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksProductsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final applicationInfo = this.applicationInfo;
-    return {'applicationInfo': ?applicationInfo};
+    return {if (applicationInfo != null) 'applicationInfo': applicationInfo};
   }
 }
 
@@ -76798,7 +76720,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksProductsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final benchmarksProducts = this.benchmarksProducts;
-    return {'benchmarksProducts': ?benchmarksProducts};
+    return {if (benchmarksProducts != null) 'benchmarksProducts': benchmarksProducts};
   }
 }
 
@@ -76835,8 +76757,8 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksSourcesRequest {
     final applicationInfo = this.applicationInfo;
     final benchmarksSources = this.benchmarksSources;
     return {
-      'applicationInfo': ?applicationInfo,
-      'benchmarksSources': ?benchmarksSources,
+      if (applicationInfo != null) 'applicationInfo': applicationInfo,
+      if (benchmarksSources != null) 'benchmarksSources': benchmarksSources,
     };
   }
 }
@@ -76866,7 +76788,7 @@ class GoogleAdsSearchads360V23ServicesListBenchmarksSourcesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final benchmarksSources = this.benchmarksSources;
-    return {'benchmarksSources': ?benchmarksSources};
+    return {if (benchmarksSources != null) 'benchmarksSources': benchmarksSources};
   }
 }
 
@@ -76902,7 +76824,7 @@ class GoogleAdsSearchads360V23ServicesListCampaignDraftAsyncErrorsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
     final nextPageToken = this.nextPageToken;
-    return {'errors': ?errors, 'nextPageToken': ?nextPageToken};
+    return {if (errors != null) 'errors': errors, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -76929,7 +76851,7 @@ class GoogleAdsSearchads360V23ServicesListCustomColumnsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customColumns = this.customColumns;
-    return {'customColumns': ?customColumns};
+    return {if (customColumns != null) 'customColumns': customColumns};
   }
 }
 
@@ -76965,7 +76887,7 @@ class GoogleAdsSearchads360V23ServicesListExperimentAsyncErrorsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
     final nextPageToken = this.nextPageToken;
-    return {'errors': ?errors, 'nextPageToken': ?nextPageToken};
+    return {if (errors != null) 'errors': errors, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -76994,7 +76916,7 @@ class GoogleAdsSearchads360V23ServicesListInsightsEligibleDatesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final insightsApplicationInfo = this.insightsApplicationInfo;
-    return {'insightsApplicationInfo': ?insightsApplicationInfo};
+    return {if (insightsApplicationInfo != null) 'insightsApplicationInfo': insightsApplicationInfo};
   }
 }
 
@@ -77031,7 +76953,7 @@ class GoogleAdsSearchads360V23ServicesListInsightsEligibleDatesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataMonths = this.dataMonths;
     final lastThirtyDays = this.lastThirtyDays;
-    return {'dataMonths': ?dataMonths, 'lastThirtyDays': ?lastThirtyDays};
+    return {if (dataMonths != null) 'dataMonths': dataMonths, if (lastThirtyDays != null) 'lastThirtyDays': lastThirtyDays};
   }
 }
 
@@ -77055,7 +76977,7 @@ class GoogleAdsSearchads360V23ServicesListInvoicesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final invoices = this.invoices;
-    return {'invoices': ?invoices};
+    return {if (invoices != null) 'invoices': invoices};
   }
 }
 
@@ -77083,7 +77005,7 @@ class GoogleAdsSearchads360V23ServicesListPaymentsAccountsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final paymentsAccounts = this.paymentsAccounts;
-    return {'paymentsAccounts': ?paymentsAccounts};
+    return {if (paymentsAccounts != null) 'paymentsAccounts': paymentsAccounts};
   }
 }
 
@@ -77111,7 +77033,7 @@ class GoogleAdsSearchads360V23ServicesListPlannableLocationsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reachApplicationInfo = this.reachApplicationInfo;
-    return {'reachApplicationInfo': ?reachApplicationInfo};
+    return {if (reachApplicationInfo != null) 'reachApplicationInfo': reachApplicationInfo};
   }
 }
 
@@ -77143,7 +77065,7 @@ class GoogleAdsSearchads360V23ServicesListPlannableLocationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final plannableLocations = this.plannableLocations;
-    return {'plannableLocations': ?plannableLocations};
+    return {if (plannableLocations != null) 'plannableLocations': plannableLocations};
   }
 }
 
@@ -77183,8 +77105,8 @@ class GoogleAdsSearchads360V23ServicesListPlannableProductsRequest {
     final plannableLocationId = this.plannableLocationId;
     final reachApplicationInfo = this.reachApplicationInfo;
     return {
-      'plannableLocationId': ?plannableLocationId,
-      'reachApplicationInfo': ?reachApplicationInfo,
+      if (plannableLocationId != null) 'plannableLocationId': plannableLocationId,
+      if (reachApplicationInfo != null) 'reachApplicationInfo': reachApplicationInfo,
     };
   }
 }
@@ -77214,7 +77136,7 @@ class GoogleAdsSearchads360V23ServicesListPlannableProductsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final productMetadata = this.productMetadata;
-    return {'productMetadata': ?productMetadata};
+    return {if (productMetadata != null) 'productMetadata': productMetadata};
   }
 }
 
@@ -77287,11 +77209,11 @@ class GoogleAdsSearchads360V23ServicesListPlannableUserInterestsRequest {
     final reachApplicationInfo = this.reachApplicationInfo;
     final userInterestTaxonomyTypes = this.userInterestTaxonomyTypes;
     return {
-      'customerId': ?customerId,
-      'nameQuery': ?nameQuery,
-      'pathQuery': ?pathQuery,
-      'reachApplicationInfo': ?reachApplicationInfo,
-      'userInterestTaxonomyTypes': ?userInterestTaxonomyTypes,
+      if (customerId != null) 'customerId': customerId,
+      if (nameQuery != null) 'nameQuery': nameQuery,
+      if (pathQuery != null) 'pathQuery': pathQuery,
+      if (reachApplicationInfo != null) 'reachApplicationInfo': reachApplicationInfo,
+      if (userInterestTaxonomyTypes != null) 'userInterestTaxonomyTypes': userInterestTaxonomyTypes,
     };
   }
 }
@@ -77321,7 +77243,7 @@ class GoogleAdsSearchads360V23ServicesListPlannableUserInterestsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final plannableUserInterests = this.plannableUserInterests;
-    return {'plannableUserInterests': ?plannableUserInterests};
+    return {if (plannableUserInterests != null) 'plannableUserInterests': plannableUserInterests};
   }
 }
 
@@ -77367,9 +77289,9 @@ class GoogleAdsSearchads360V23ServicesListPlannableUserListsRequest {
     final customerReachGroup = this.customerReachGroup;
     final reachApplicationInfo = this.reachApplicationInfo;
     return {
-      'customerId': ?customerId,
-      'customerReachGroup': ?customerReachGroup,
-      'reachApplicationInfo': ?reachApplicationInfo,
+      if (customerId != null) 'customerId': customerId,
+      if (customerReachGroup != null) 'customerReachGroup': customerReachGroup,
+      if (reachApplicationInfo != null) 'reachApplicationInfo': reachApplicationInfo,
     };
   }
 }
@@ -77400,7 +77322,7 @@ class GoogleAdsSearchads360V23ServicesListPlannableUserListsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final plannableUserLists = this.plannableUserLists;
-    return {'plannableUserLists': ?plannableUserLists};
+    return {if (plannableUserLists != null) 'plannableUserLists': plannableUserLists};
   }
 }
 
@@ -77435,8 +77357,8 @@ class GoogleAdsSearchads360V23ServicesManualCpcBiddingStrategy {
     final dailyBudgetMicros = this.dailyBudgetMicros;
     final maxCpcBidMicros = this.maxCpcBidMicros;
     return {
-      'dailyBudgetMicros': ?dailyBudgetMicros,
-      'maxCpcBidMicros': ?maxCpcBidMicros,
+      if (dailyBudgetMicros != null) 'dailyBudgetMicros': dailyBudgetMicros,
+      if (maxCpcBidMicros != null) 'maxCpcBidMicros': maxCpcBidMicros,
     };
   }
 }
@@ -77471,8 +77393,8 @@ class GoogleAdsSearchads360V23ServicesMaximizeClicksBiddingStrategy {
     final dailyTargetSpendMicros = this.dailyTargetSpendMicros;
     final maxCpcBidCeilingMicros = this.maxCpcBidCeilingMicros;
     return {
-      'dailyTargetSpendMicros': ?dailyTargetSpendMicros,
-      'maxCpcBidCeilingMicros': ?maxCpcBidCeilingMicros,
+      if (dailyTargetSpendMicros != null) 'dailyTargetSpendMicros': dailyTargetSpendMicros,
+      if (maxCpcBidCeilingMicros != null) 'maxCpcBidCeilingMicros': maxCpcBidCeilingMicros,
     };
   }
 }
@@ -77498,7 +77420,7 @@ class GoogleAdsSearchads360V23ServicesMaximizeConversionsBiddingStrategy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dailyTargetSpendMicros = this.dailyTargetSpendMicros;
-    return {'dailyTargetSpendMicros': ?dailyTargetSpendMicros};
+    return {if (dailyTargetSpendMicros != null) 'dailyTargetSpendMicros': dailyTargetSpendMicros};
   }
 }
 
@@ -77532,7 +77454,7 @@ class GoogleAdsSearchads360V23ServicesMetricAttributes {
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
     final name = this.name;
-    return {'attributes': ?attributes, 'name': ?name};
+    return {if (attributes != null) 'attributes': attributes, if (name != null) 'name': name};
   }
 }
 
@@ -77555,7 +77477,7 @@ class GoogleAdsSearchads360V23ServicesMetrics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final averageRateMetrics = this.averageRateMetrics;
-    return {'averageRateMetrics': ?averageRateMetrics};
+    return {if (averageRateMetrics != null) 'averageRateMetrics': averageRateMetrics};
   }
 }
 
@@ -77602,9 +77524,9 @@ class GoogleAdsSearchads360V23ServicesMoveManagerLinkRequest {
     final previousCustomerManagerLink = this.previousCustomerManagerLink;
     final validateOnly = this.validateOnly;
     return {
-      'newManager': ?newManager,
-      'previousCustomerManagerLink': ?previousCustomerManagerLink,
-      'validateOnly': ?validateOnly,
+      if (newManager != null) 'newManager': newManager,
+      if (previousCustomerManagerLink != null) 'previousCustomerManagerLink': previousCustomerManagerLink,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -77625,7 +77547,7 @@ class GoogleAdsSearchads360V23ServicesMoveManagerLinkResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -77661,7 +77583,7 @@ class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
     final validateOnly = this.validateOnly;
-    return {'operation': ?operation, 'validateOnly': ?validateOnly};
+    return {if (operation != null) 'operation': operation, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -77686,7 +77608,7 @@ class GoogleAdsSearchads360V23ServicesMutateAccountBudgetProposalResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -77736,9 +77658,9 @@ class GoogleAdsSearchads360V23ServicesMutateAccountLinkRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operation': ?operation,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operation != null) 'operation': operation,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -77779,7 +77701,7 @@ class GoogleAdsSearchads360V23ServicesMutateAccountLinkResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final result = this.result;
-    return {'partialFailureError': ?partialFailureError, 'result': ?result};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (result != null) 'result': result};
   }
 }
 
@@ -77835,9 +77757,9 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAdLabelsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -77882,7 +77804,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAdLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -77915,7 +77837,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAdResult {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroupAd = this.adGroupAd;
     final resourceName = this.resourceName;
-    return {'adGroupAd': ?adGroupAd, 'resourceName': ?resourceName};
+    return {if (adGroupAd != null) 'adGroupAd': adGroupAd, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -77980,10 +77902,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAdsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78027,7 +77949,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAdsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78061,7 +77983,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAssetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroupAsset = this.adGroupAsset;
     final resourceName = this.resourceName;
-    return {'adGroupAsset': ?adGroupAsset, 'resourceName': ?resourceName};
+    return {if (adGroupAsset != null) 'adGroupAsset': adGroupAsset, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -78095,7 +78017,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAssetSetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroupAssetSet = this.adGroupAssetSet;
     final resourceName = this.resourceName;
-    return {'adGroupAssetSet': ?adGroupAssetSet, 'resourceName': ?resourceName};
+    return {if (adGroupAssetSet != null) 'adGroupAssetSet': adGroupAssetSet, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -78161,10 +78083,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAssetSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78209,7 +78131,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAssetSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78274,10 +78196,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAssetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78321,7 +78243,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupAssetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78357,8 +78279,8 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupBidModifierResult {
     final adGroupBidModifier = this.adGroupBidModifier;
     final resourceName = this.resourceName;
     return {
-      'adGroupBidModifier': ?adGroupBidModifier,
-      'resourceName': ?resourceName,
+      if (adGroupBidModifier != null) 'adGroupBidModifier': adGroupBidModifier,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -78425,10 +78347,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupBidModifiersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78473,7 +78395,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupBidModifiersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78539,10 +78461,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriteriaRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78587,7 +78509,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriteriaResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78626,8 +78548,8 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionCustomizerResult {
     final adGroupCriterionCustomizer = this.adGroupCriterionCustomizer;
     final resourceName = this.resourceName;
     return {
-      'adGroupCriterionCustomizer': ?adGroupCriterionCustomizer,
-      'resourceName': ?resourceName,
+      if (adGroupCriterionCustomizer != null) 'adGroupCriterionCustomizer': adGroupCriterionCustomizer,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -78698,10 +78620,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionCustomizersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78748,7 +78670,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionCustomizersResponse 
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78803,9 +78725,9 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionLabelsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -78850,7 +78772,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -78886,8 +78808,8 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCriterionResult {
     final adGroupCriterion = this.adGroupCriterion;
     final resourceName = this.resourceName;
     return {
-      'adGroupCriterion': ?adGroupCriterion,
-      'resourceName': ?resourceName,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -78924,8 +78846,8 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCustomizerResult {
     final adGroupCustomizer = this.adGroupCustomizer;
     final resourceName = this.resourceName;
     return {
-      'adGroupCustomizer': ?adGroupCustomizer,
-      'resourceName': ?resourceName,
+      if (adGroupCustomizer != null) 'adGroupCustomizer': adGroupCustomizer,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -78992,10 +78914,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCustomizersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79040,7 +78962,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupCustomizersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79092,9 +79014,9 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupLabelsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79138,7 +79060,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79171,7 +79093,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupResult {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroup = this.adGroup;
     final resourceName = this.resourceName;
-    return {'adGroup': ?adGroup, 'resourceName': ?resourceName};
+    return {if (adGroup != null) 'adGroup': adGroup, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -79235,10 +79157,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79282,7 +79204,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79316,7 +79238,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdParameterResult {
   core.Map<core.String, core.dynamic> toJson() {
     final adParameter = this.adParameter;
     final resourceName = this.resourceName;
-    return {'adParameter': ?adParameter, 'resourceName': ?resourceName};
+    return {if (adParameter != null) 'adParameter': adParameter, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -79381,10 +79303,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdParametersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79428,7 +79350,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdParametersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79458,7 +79380,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdResult {
   core.Map<core.String, core.dynamic> toJson() {
     final ad = this.ad;
     final resourceName = this.resourceName;
-    return {'ad': ?ad, 'resourceName': ?resourceName};
+    return {if (ad != null) 'ad': ad, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -79521,10 +79443,10 @@ class GoogleAdsSearchads360V23ServicesMutateAdsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79567,7 +79489,7 @@ class GoogleAdsSearchads360V23ServicesMutateAdsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79620,9 +79542,9 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupAssetsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79667,7 +79589,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupAssetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79706,8 +79628,8 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupListingGroupFilterResult {
     final assetGroupListingGroupFilter = this.assetGroupListingGroupFilter;
     final resourceName = this.resourceName;
     return {
-      'assetGroupListingGroupFilter': ?assetGroupListingGroupFilter,
-      'resourceName': ?resourceName,
+      if (assetGroupListingGroupFilter != null) 'assetGroupListingGroupFilter': assetGroupListingGroupFilter,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -79771,9 +79693,9 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupListingGroupFiltersRequest
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79805,7 +79727,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupListingGroupFiltersRespons
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -79844,8 +79766,8 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupSignalResult {
     final assetGroupSignal = this.assetGroupSignal;
     final resourceName = this.resourceName;
     return {
-      'assetGroupSignal': ?assetGroupSignal,
-      'resourceName': ?resourceName,
+      if (assetGroupSignal != null) 'assetGroupSignal': assetGroupSignal,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -79912,10 +79834,10 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupSignalsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -79960,7 +79882,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupSignalsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -79998,7 +79920,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
-    return {'operations': ?operations, 'validateOnly': ?validateOnly};
+    return {if (operations != null) 'operations': operations, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -80041,7 +79963,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80074,7 +79996,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final asset = this.asset;
     final resourceName = this.resourceName;
-    return {'asset': ?asset, 'resourceName': ?resourceName};
+    return {if (asset != null) 'asset': asset, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -80108,7 +80030,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetSetAssetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final assetSetAsset = this.assetSetAsset;
     final resourceName = this.resourceName;
-    return {'assetSetAsset': ?assetSetAsset, 'resourceName': ?resourceName};
+    return {if (assetSetAsset != null) 'assetSetAsset': assetSetAsset, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -80173,10 +80095,10 @@ class GoogleAdsSearchads360V23ServicesMutateAssetSetAssetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -80220,7 +80142,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetSetAssetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80253,7 +80175,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetSetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final assetSet = this.assetSet;
     final resourceName = this.resourceName;
-    return {'assetSet': ?assetSet, 'resourceName': ?resourceName};
+    return {if (assetSet != null) 'assetSet': assetSet, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -80318,10 +80240,10 @@ class GoogleAdsSearchads360V23ServicesMutateAssetSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -80365,7 +80287,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80429,10 +80351,10 @@ class GoogleAdsSearchads360V23ServicesMutateAssetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -80475,7 +80397,7 @@ class GoogleAdsSearchads360V23ServicesMutateAssetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80508,7 +80430,7 @@ class GoogleAdsSearchads360V23ServicesMutateAudienceResult {
   core.Map<core.String, core.dynamic> toJson() {
     final audience = this.audience;
     final resourceName = this.resourceName;
-    return {'audience': ?audience, 'resourceName': ?resourceName};
+    return {if (audience != null) 'audience': audience, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -80573,10 +80495,10 @@ class GoogleAdsSearchads360V23ServicesMutateAudiencesRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -80620,7 +80542,7 @@ class GoogleAdsSearchads360V23ServicesMutateAudiencesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80644,7 +80566,7 @@ class GoogleAdsSearchads360V23ServicesMutateBatchJobRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
-    return {'operation': ?operation};
+    return {if (operation != null) 'operation': operation};
   }
 }
 
@@ -80667,7 +80589,7 @@ class GoogleAdsSearchads360V23ServicesMutateBatchJobResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -80683,7 +80605,7 @@ class GoogleAdsSearchads360V23ServicesMutateBatchJobResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -80749,10 +80671,10 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingDataExclusionsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -80797,7 +80719,7 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingDataExclusionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80833,8 +80755,8 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingDataExclusionsResult {
     final biddingDataExclusion = this.biddingDataExclusion;
     final resourceName = this.resourceName;
     return {
-      'biddingDataExclusion': ?biddingDataExclusion,
-      'resourceName': ?resourceName,
+      if (biddingDataExclusion != null) 'biddingDataExclusion': biddingDataExclusion,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -80904,10 +80826,10 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingSeasonalityAdjustmentsRequest
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -80954,7 +80876,7 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingSeasonalityAdjustmentsRespons
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -80993,8 +80915,8 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingSeasonalityAdjustmentsResult 
     final biddingSeasonalityAdjustment = this.biddingSeasonalityAdjustment;
     final resourceName = this.resourceName;
     return {
-      'biddingSeasonalityAdjustment': ?biddingSeasonalityAdjustment,
-      'resourceName': ?resourceName,
+      if (biddingSeasonalityAdjustment != null) 'biddingSeasonalityAdjustment': biddingSeasonalityAdjustment,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -81061,10 +80983,10 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingStrategiesRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -81109,7 +81031,7 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingStrategiesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -81143,7 +81065,7 @@ class GoogleAdsSearchads360V23ServicesMutateBiddingStrategyResult {
   core.Map<core.String, core.dynamic> toJson() {
     final biddingStrategy = this.biddingStrategy;
     final resourceName = this.resourceName;
-    return {'biddingStrategy': ?biddingStrategy, 'resourceName': ?resourceName};
+    return {if (biddingStrategy != null) 'biddingStrategy': biddingStrategy, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -81168,7 +81090,7 @@ class GoogleAdsSearchads360V23ServicesMutateBillingSetupRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
-    return {'operation': ?operation};
+    return {if (operation != null) 'operation': operation};
   }
 }
 
@@ -81191,7 +81113,7 @@ class GoogleAdsSearchads360V23ServicesMutateBillingSetupResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -81228,7 +81150,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignAssetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final campaignAsset = this.campaignAsset;
     final resourceName = this.resourceName;
-    return {'campaignAsset': ?campaignAsset, 'resourceName': ?resourceName};
+    return {if (campaignAsset != null) 'campaignAsset': campaignAsset, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -81264,8 +81186,8 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignAssetSetResult {
     final campaignAssetSet = this.campaignAssetSet;
     final resourceName = this.resourceName;
     return {
-      'campaignAssetSet': ?campaignAssetSet,
-      'resourceName': ?resourceName,
+      if (campaignAssetSet != null) 'campaignAssetSet': campaignAssetSet,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -81332,10 +81254,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignAssetSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -81380,7 +81302,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignAssetSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -81445,10 +81367,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignAssetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -81492,7 +81414,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignAssetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -81528,8 +81450,8 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignBidModifierResult {
     final campaignBidModifier = this.campaignBidModifier;
     final resourceName = this.resourceName;
     return {
-      'campaignBidModifier': ?campaignBidModifier,
-      'resourceName': ?resourceName,
+      if (campaignBidModifier != null) 'campaignBidModifier': campaignBidModifier,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -81596,10 +81518,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignBidModifiersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -81644,7 +81566,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignBidModifiersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -81678,7 +81600,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignBudgetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final campaignBudget = this.campaignBudget;
     final resourceName = this.resourceName;
-    return {'campaignBudget': ?campaignBudget, 'resourceName': ?resourceName};
+    return {if (campaignBudget != null) 'campaignBudget': campaignBudget, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -81744,10 +81666,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignBudgetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -81792,7 +81714,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignBudgetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -81836,7 +81758,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignConversionGoalsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
-    return {'operations': ?operations, 'validateOnly': ?validateOnly};
+    return {if (operations != null) 'operations': operations, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -81865,7 +81787,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignConversionGoalsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -81931,10 +81853,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignCriteriaRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -81979,7 +81901,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignCriteriaResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82015,8 +81937,8 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignCriterionResult {
     final campaignCriterion = this.campaignCriterion;
     final resourceName = this.resourceName;
     return {
-      'campaignCriterion': ?campaignCriterion,
-      'resourceName': ?resourceName,
+      if (campaignCriterion != null) 'campaignCriterion': campaignCriterion,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -82053,8 +81975,8 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignCustomizerResult {
     final campaignCustomizer = this.campaignCustomizer;
     final resourceName = this.resourceName;
     return {
-      'campaignCustomizer': ?campaignCustomizer,
-      'resourceName': ?resourceName,
+      if (campaignCustomizer != null) 'campaignCustomizer': campaignCustomizer,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -82121,10 +82043,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignCustomizersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82169,7 +82091,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignCustomizersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82203,7 +82125,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignDraftResult {
   core.Map<core.String, core.dynamic> toJson() {
     final campaignDraft = this.campaignDraft;
     final resourceName = this.resourceName;
-    return {'campaignDraft': ?campaignDraft, 'resourceName': ?resourceName};
+    return {if (campaignDraft != null) 'campaignDraft': campaignDraft, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -82268,10 +82190,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignDraftsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82315,7 +82237,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignDraftsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82373,9 +82295,9 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignGoalConfigsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82416,7 +82338,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignGoalConfigsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82452,7 +82374,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignGroupResult {
   core.Map<core.String, core.dynamic> toJson() {
     final campaignGroup = this.campaignGroup;
     final resourceName = this.resourceName;
-    return {'campaignGroup': ?campaignGroup, 'resourceName': ?resourceName};
+    return {if (campaignGroup != null) 'campaignGroup': campaignGroup, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -82517,10 +82439,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignGroupsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82564,7 +82486,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82616,9 +82538,9 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignLabelsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82662,7 +82584,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82695,7 +82617,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignResult {
   core.Map<core.String, core.dynamic> toJson() {
     final campaign = this.campaign;
     final resourceName = this.resourceName;
-    return {'campaign': ?campaign, 'resourceName': ?resourceName};
+    return {if (campaign != null) 'campaign': campaign, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -82731,8 +82653,8 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignSharedSetResult {
     final campaignSharedSet = this.campaignSharedSet;
     final resourceName = this.resourceName;
     return {
-      'campaignSharedSet': ?campaignSharedSet,
-      'resourceName': ?resourceName,
+      if (campaignSharedSet != null) 'campaignSharedSet': campaignSharedSet,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -82799,10 +82721,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignSharedSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82847,7 +82769,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignSharedSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82912,10 +82834,10 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -82959,7 +82881,7 @@ class GoogleAdsSearchads360V23ServicesMutateCampaignsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -82995,8 +82917,8 @@ class GoogleAdsSearchads360V23ServicesMutateConversionActionResult {
     final conversionAction = this.conversionAction;
     final resourceName = this.resourceName;
     return {
-      'conversionAction': ?conversionAction,
-      'resourceName': ?resourceName,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -83063,10 +82985,10 @@ class GoogleAdsSearchads360V23ServicesMutateConversionActionsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -83111,7 +83033,7 @@ class GoogleAdsSearchads360V23ServicesMutateConversionActionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -83149,8 +83071,8 @@ class GoogleAdsSearchads360V23ServicesMutateConversionCustomVariableResult {
     final conversionCustomVariable = this.conversionCustomVariable;
     final resourceName = this.resourceName;
     return {
-      'conversionCustomVariable': ?conversionCustomVariable,
-      'resourceName': ?resourceName,
+      if (conversionCustomVariable != null) 'conversionCustomVariable': conversionCustomVariable,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -83219,10 +83141,10 @@ class GoogleAdsSearchads360V23ServicesMutateConversionCustomVariablesRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -83270,7 +83192,7 @@ class GoogleAdsSearchads360V23ServicesMutateConversionCustomVariablesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -83309,8 +83231,8 @@ class GoogleAdsSearchads360V23ServicesMutateConversionGoalCampaignConfigResult {
     final conversionGoalCampaignConfig = this.conversionGoalCampaignConfig;
     final resourceName = this.resourceName;
     return {
-      'conversionGoalCampaignConfig': ?conversionGoalCampaignConfig,
-      'resourceName': ?resourceName,
+      if (conversionGoalCampaignConfig != null) 'conversionGoalCampaignConfig': conversionGoalCampaignConfig,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -83371,9 +83293,9 @@ class GoogleAdsSearchads360V23ServicesMutateConversionGoalCampaignConfigsRequest
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -83405,7 +83327,7 @@ class GoogleAdsSearchads360V23ServicesMutateConversionGoalCampaignConfigsRespons
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -83441,8 +83363,8 @@ class GoogleAdsSearchads360V23ServicesMutateConversionValueRuleResult {
     final conversionValueRule = this.conversionValueRule;
     final resourceName = this.resourceName;
     return {
-      'conversionValueRule': ?conversionValueRule,
-      'resourceName': ?resourceName,
+      if (conversionValueRule != null) 'conversionValueRule': conversionValueRule,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -83481,8 +83403,8 @@ class GoogleAdsSearchads360V23ServicesMutateConversionValueRuleSetResult {
     final conversionValueRuleSet = this.conversionValueRuleSet;
     final resourceName = this.resourceName;
     return {
-      'conversionValueRuleSet': ?conversionValueRuleSet,
-      'resourceName': ?resourceName,
+      if (conversionValueRuleSet != null) 'conversionValueRuleSet': conversionValueRuleSet,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -83551,10 +83473,10 @@ class GoogleAdsSearchads360V23ServicesMutateConversionValueRuleSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -83600,7 +83522,7 @@ class GoogleAdsSearchads360V23ServicesMutateConversionValueRuleSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -83666,10 +83588,10 @@ class GoogleAdsSearchads360V23ServicesMutateConversionValueRulesRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -83714,7 +83636,7 @@ class GoogleAdsSearchads360V23ServicesMutateConversionValueRulesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -83756,7 +83678,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomAudiencesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
-    return {'operations': ?operations, 'validateOnly': ?validateOnly};
+    return {if (operations != null) 'operations': operations, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -83783,7 +83705,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomAudiencesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -83819,8 +83741,8 @@ class GoogleAdsSearchads360V23ServicesMutateCustomConversionGoalResult {
     final customConversionGoal = this.customConversionGoal;
     final resourceName = this.resourceName;
     return {
-      'customConversionGoal': ?customConversionGoal,
-      'resourceName': ?resourceName,
+      if (customConversionGoal != null) 'customConversionGoal': customConversionGoal,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -83877,9 +83799,9 @@ class GoogleAdsSearchads360V23ServicesMutateCustomConversionGoalsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -83909,7 +83831,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomConversionGoalsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -83951,7 +83873,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomInterestsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
-    return {'operations': ?operations, 'validateOnly': ?validateOnly};
+    return {if (operations != null) 'operations': operations, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -83978,7 +83900,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomInterestsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -84012,7 +83934,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerAssetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final customerAsset = this.customerAsset;
     final resourceName = this.resourceName;
-    return {'customerAsset': ?customerAsset, 'resourceName': ?resourceName};
+    return {if (customerAsset != null) 'customerAsset': customerAsset, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -84048,8 +83970,8 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerAssetSetResult {
     final customerAssetSet = this.customerAssetSet;
     final resourceName = this.resourceName;
     return {
-      'customerAssetSet': ?customerAssetSet,
-      'resourceName': ?resourceName,
+      if (customerAssetSet != null) 'customerAssetSet': customerAssetSet,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -84116,10 +84038,10 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerAssetSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -84164,7 +84086,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerAssetSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -84229,10 +84151,10 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerAssetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -84276,7 +84198,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerAssetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -84311,7 +84233,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerClientLinkRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
     final validateOnly = this.validateOnly;
-    return {'operation': ?operation, 'validateOnly': ?validateOnly};
+    return {if (operation != null) 'operation': operation, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -84336,7 +84258,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerClientLinkResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -84384,7 +84306,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerConversionGoalsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
-    return {'operations': ?operations, 'validateOnly': ?validateOnly};
+    return {if (operations != null) 'operations': operations, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -84413,7 +84335,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerConversionGoalsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -84449,8 +84371,8 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerCustomizerResult {
     final customerCustomizer = this.customerCustomizer;
     final resourceName = this.resourceName;
     return {
-      'customerCustomizer': ?customerCustomizer,
-      'resourceName': ?resourceName,
+      if (customerCustomizer != null) 'customerCustomizer': customerCustomizer,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -84517,10 +84439,10 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerCustomizersRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -84565,7 +84487,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerCustomizersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -84622,9 +84544,9 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerLabelsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -84668,7 +84590,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -84707,7 +84629,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerManagerLinkRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final validateOnly = this.validateOnly;
-    return {'operations': ?operations, 'validateOnly': ?validateOnly};
+    return {if (operations != null) 'operations': operations, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -84736,7 +84658,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerManagerLinkResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -84807,10 +84729,10 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerNegativeCriteriaRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -84857,7 +84779,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerNegativeCriteriaResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -84895,8 +84817,8 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerNegativeCriteriaResult {
     final customerNegativeCriterion = this.customerNegativeCriterion;
     final resourceName = this.resourceName;
     return {
-      'customerNegativeCriterion': ?customerNegativeCriterion,
-      'resourceName': ?resourceName,
+      if (customerNegativeCriterion != null) 'customerNegativeCriterion': customerNegativeCriterion,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -84948,9 +84870,9 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operation': ?operation,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operation != null) 'operation': operation,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -84974,7 +84896,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -85007,7 +84929,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerResult {
   core.Map<core.String, core.dynamic> toJson() {
     final customer = this.customer;
     final resourceName = this.resourceName;
-    return {'customer': ?customer, 'resourceName': ?resourceName};
+    return {if (customer != null) 'customer': customer, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -85054,9 +84976,9 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerSkAdNetworkConversionValueSc
     final operation = this.operation;
     final validateOnly = this.validateOnly;
     return {
-      'enableWarnings': ?enableWarnings,
-      'operation': ?operation,
-      'validateOnly': ?validateOnly,
+      if (enableWarnings != null) 'enableWarnings': enableWarnings,
+      if (operation != null) 'operation': operation,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85095,7 +85017,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerSkAdNetworkConversionValueSc
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
     final warning = this.warning;
-    return {'result': ?result, 'warning': ?warning};
+    return {if (result != null) 'result': result, if (warning != null) 'warning': warning};
   }
 }
 
@@ -85122,7 +85044,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerSkAdNetworkConversionValueSc
   core.Map<core.String, core.dynamic> toJson() {
     final appId = this.appId;
     final resourceName = this.resourceName;
-    return {'appId': ?appId, 'resourceName': ?resourceName};
+    return {if (appId != null) 'appId': appId, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -85151,7 +85073,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationRequest 
 
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
-    return {'operation': ?operation};
+    return {if (operation != null) 'operation': operation};
   }
 }
 
@@ -85177,7 +85099,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessInvitationResponse
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -85208,7 +85130,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operation = this.operation;
-    return {'operation': ?operation};
+    return {if (operation != null) 'operation': operation};
   }
 }
 
@@ -85233,7 +85155,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomerUserAccessResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -85273,8 +85195,8 @@ class GoogleAdsSearchads360V23ServicesMutateCustomizerAttributeResult {
     final customizerAttribute = this.customizerAttribute;
     final resourceName = this.resourceName;
     return {
-      'customizerAttribute': ?customizerAttribute,
-      'resourceName': ?resourceName,
+      if (customizerAttribute != null) 'customizerAttribute': customizerAttribute,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -85341,10 +85263,10 @@ class GoogleAdsSearchads360V23ServicesMutateCustomizerAttributesRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85389,7 +85311,7 @@ class GoogleAdsSearchads360V23ServicesMutateCustomizerAttributesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -85423,7 +85345,7 @@ class GoogleAdsSearchads360V23ServicesMutateExperimentArmResult {
   core.Map<core.String, core.dynamic> toJson() {
     final experimentArm = this.experimentArm;
     final resourceName = this.resourceName;
-    return {'experimentArm': ?experimentArm, 'resourceName': ?resourceName};
+    return {if (experimentArm != null) 'experimentArm': experimentArm, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -85488,10 +85410,10 @@ class GoogleAdsSearchads360V23ServicesMutateExperimentArmsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85535,7 +85457,7 @@ class GoogleAdsSearchads360V23ServicesMutateExperimentArmsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -85587,9 +85509,9 @@ class GoogleAdsSearchads360V23ServicesMutateExperimentsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85633,7 +85555,7 @@ class GoogleAdsSearchads360V23ServicesMutateExperimentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -85687,9 +85609,9 @@ class GoogleAdsSearchads360V23ServicesMutateGoalsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85728,7 +85650,7 @@ class GoogleAdsSearchads360V23ServicesMutateGoalsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -85784,9 +85706,9 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85833,7 +85755,7 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupKeywordsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -85887,9 +85809,9 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -85937,7 +85859,7 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanAdGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -85995,9 +85917,9 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -86044,7 +85966,7 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignKeywordsResponse 
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -86098,9 +86020,9 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -86145,7 +86067,7 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlanCampaignsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -86194,9 +86116,9 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlansRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -86240,7 +86162,7 @@ class GoogleAdsSearchads360V23ServicesMutateKeywordPlansResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -86276,7 +86198,7 @@ class GoogleAdsSearchads360V23ServicesMutateLabelResult {
   core.Map<core.String, core.dynamic> toJson() {
     final label = this.label;
     final resourceName = this.resourceName;
-    return {'label': ?label, 'resourceName': ?resourceName};
+    return {if (label != null) 'label': label, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -86340,10 +86262,10 @@ class GoogleAdsSearchads360V23ServicesMutateLabelsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -86386,7 +86308,7 @@ class GoogleAdsSearchads360V23ServicesMutateLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -87195,76 +87117,70 @@ class GoogleAdsSearchads360V23ServicesMutateOperation {
     final smartCampaignSettingOperation = this.smartCampaignSettingOperation;
     final userListOperation = this.userListOperation;
     return {
-      'adGroupAdLabelOperation': ?adGroupAdLabelOperation,
-      'adGroupAdOperation': ?adGroupAdOperation,
-      'adGroupAssetOperation': ?adGroupAssetOperation,
-      'adGroupBidModifierOperation': ?adGroupBidModifierOperation,
-      'adGroupCriterionCustomizerOperation':
-          ?adGroupCriterionCustomizerOperation,
-      'adGroupCriterionLabelOperation': ?adGroupCriterionLabelOperation,
-      'adGroupCriterionOperation': ?adGroupCriterionOperation,
-      'adGroupCustomizerOperation': ?adGroupCustomizerOperation,
-      'adGroupLabelOperation': ?adGroupLabelOperation,
-      'adGroupOperation': ?adGroupOperation,
-      'adOperation': ?adOperation,
-      'adParameterOperation': ?adParameterOperation,
-      'assetGroupAssetOperation': ?assetGroupAssetOperation,
-      'assetGroupListingGroupFilterOperation':
-          ?assetGroupListingGroupFilterOperation,
-      'assetGroupOperation': ?assetGroupOperation,
-      'assetGroupSignalOperation': ?assetGroupSignalOperation,
-      'assetOperation': ?assetOperation,
-      'assetSetAssetOperation': ?assetSetAssetOperation,
-      'assetSetOperation': ?assetSetOperation,
-      'audienceOperation': ?audienceOperation,
-      'biddingDataExclusionOperation': ?biddingDataExclusionOperation,
-      'biddingSeasonalityAdjustmentOperation':
-          ?biddingSeasonalityAdjustmentOperation,
-      'biddingStrategyOperation': ?biddingStrategyOperation,
-      'campaignAssetOperation': ?campaignAssetOperation,
-      'campaignAssetSetOperation': ?campaignAssetSetOperation,
-      'campaignBidModifierOperation': ?campaignBidModifierOperation,
-      'campaignBudgetOperation': ?campaignBudgetOperation,
-      'campaignConversionGoalOperation': ?campaignConversionGoalOperation,
-      'campaignCriterionOperation': ?campaignCriterionOperation,
-      'campaignCustomizerOperation': ?campaignCustomizerOperation,
-      'campaignDraftOperation': ?campaignDraftOperation,
-      'campaignGoalConfigOperation': ?campaignGoalConfigOperation,
-      'campaignGroupOperation': ?campaignGroupOperation,
-      'campaignLabelOperation': ?campaignLabelOperation,
-      'campaignOperation': ?campaignOperation,
-      'campaignSharedSetOperation': ?campaignSharedSetOperation,
-      'conversionActionOperation': ?conversionActionOperation,
-      'conversionCustomVariableOperation': ?conversionCustomVariableOperation,
-      'conversionGoalCampaignConfigOperation':
-          ?conversionGoalCampaignConfigOperation,
-      'conversionValueRuleOperation': ?conversionValueRuleOperation,
-      'conversionValueRuleSetOperation': ?conversionValueRuleSetOperation,
-      'customConversionGoalOperation': ?customConversionGoalOperation,
-      'customerAssetOperation': ?customerAssetOperation,
-      'customerConversionGoalOperation': ?customerConversionGoalOperation,
-      'customerCustomizerOperation': ?customerCustomizerOperation,
-      'customerLabelOperation': ?customerLabelOperation,
-      'customerNegativeCriterionOperation': ?customerNegativeCriterionOperation,
-      'customerOperation': ?customerOperation,
-      'customizerAttributeOperation': ?customizerAttributeOperation,
-      'experimentArmOperation': ?experimentArmOperation,
-      'experimentOperation': ?experimentOperation,
-      'keywordPlanAdGroupKeywordOperation': ?keywordPlanAdGroupKeywordOperation,
-      'keywordPlanAdGroupOperation': ?keywordPlanAdGroupOperation,
-      'keywordPlanCampaignKeywordOperation':
-          ?keywordPlanCampaignKeywordOperation,
-      'keywordPlanCampaignOperation': ?keywordPlanCampaignOperation,
-      'keywordPlanOperation': ?keywordPlanOperation,
-      'labelOperation': ?labelOperation,
-      'recommendationSubscriptionOperation':
-          ?recommendationSubscriptionOperation,
-      'remarketingActionOperation': ?remarketingActionOperation,
-      'searchAds360CampaignOperation': ?searchAds360CampaignOperation,
-      'sharedCriterionOperation': ?sharedCriterionOperation,
-      'sharedSetOperation': ?sharedSetOperation,
-      'smartCampaignSettingOperation': ?smartCampaignSettingOperation,
-      'userListOperation': ?userListOperation,
+      if (adGroupAdLabelOperation != null) 'adGroupAdLabelOperation': adGroupAdLabelOperation,
+      if (adGroupAdOperation != null) 'adGroupAdOperation': adGroupAdOperation,
+      if (adGroupAssetOperation != null) 'adGroupAssetOperation': adGroupAssetOperation,
+      if (adGroupBidModifierOperation != null) 'adGroupBidModifierOperation': adGroupBidModifierOperation,
+      if (adGroupCriterionCustomizerOperation != null) 'adGroupCriterionCustomizerOperation': adGroupCriterionCustomizerOperation,
+      if (adGroupCriterionLabelOperation != null) 'adGroupCriterionLabelOperation': adGroupCriterionLabelOperation,
+      if (adGroupCriterionOperation != null) 'adGroupCriterionOperation': adGroupCriterionOperation,
+      if (adGroupCustomizerOperation != null) 'adGroupCustomizerOperation': adGroupCustomizerOperation,
+      if (adGroupLabelOperation != null) 'adGroupLabelOperation': adGroupLabelOperation,
+      if (adGroupOperation != null) 'adGroupOperation': adGroupOperation,
+      if (adOperation != null) 'adOperation': adOperation,
+      if (adParameterOperation != null) 'adParameterOperation': adParameterOperation,
+      if (assetGroupAssetOperation != null) 'assetGroupAssetOperation': assetGroupAssetOperation,
+      if (assetGroupListingGroupFilterOperation != null) 'assetGroupListingGroupFilterOperation': assetGroupListingGroupFilterOperation,
+      if (assetGroupOperation != null) 'assetGroupOperation': assetGroupOperation,
+      if (assetGroupSignalOperation != null) 'assetGroupSignalOperation': assetGroupSignalOperation,
+      if (assetOperation != null) 'assetOperation': assetOperation,
+      if (assetSetAssetOperation != null) 'assetSetAssetOperation': assetSetAssetOperation,
+      if (assetSetOperation != null) 'assetSetOperation': assetSetOperation,
+      if (audienceOperation != null) 'audienceOperation': audienceOperation,
+      if (biddingDataExclusionOperation != null) 'biddingDataExclusionOperation': biddingDataExclusionOperation,
+      if (biddingSeasonalityAdjustmentOperation != null) 'biddingSeasonalityAdjustmentOperation': biddingSeasonalityAdjustmentOperation,
+      if (biddingStrategyOperation != null) 'biddingStrategyOperation': biddingStrategyOperation,
+      if (campaignAssetOperation != null) 'campaignAssetOperation': campaignAssetOperation,
+      if (campaignAssetSetOperation != null) 'campaignAssetSetOperation': campaignAssetSetOperation,
+      if (campaignBidModifierOperation != null) 'campaignBidModifierOperation': campaignBidModifierOperation,
+      if (campaignBudgetOperation != null) 'campaignBudgetOperation': campaignBudgetOperation,
+      if (campaignConversionGoalOperation != null) 'campaignConversionGoalOperation': campaignConversionGoalOperation,
+      if (campaignCriterionOperation != null) 'campaignCriterionOperation': campaignCriterionOperation,
+      if (campaignCustomizerOperation != null) 'campaignCustomizerOperation': campaignCustomizerOperation,
+      if (campaignDraftOperation != null) 'campaignDraftOperation': campaignDraftOperation,
+      if (campaignGoalConfigOperation != null) 'campaignGoalConfigOperation': campaignGoalConfigOperation,
+      if (campaignGroupOperation != null) 'campaignGroupOperation': campaignGroupOperation,
+      if (campaignLabelOperation != null) 'campaignLabelOperation': campaignLabelOperation,
+      if (campaignOperation != null) 'campaignOperation': campaignOperation,
+      if (campaignSharedSetOperation != null) 'campaignSharedSetOperation': campaignSharedSetOperation,
+      if (conversionActionOperation != null) 'conversionActionOperation': conversionActionOperation,
+      if (conversionCustomVariableOperation != null) 'conversionCustomVariableOperation': conversionCustomVariableOperation,
+      if (conversionGoalCampaignConfigOperation != null) 'conversionGoalCampaignConfigOperation': conversionGoalCampaignConfigOperation,
+      if (conversionValueRuleOperation != null) 'conversionValueRuleOperation': conversionValueRuleOperation,
+      if (conversionValueRuleSetOperation != null) 'conversionValueRuleSetOperation': conversionValueRuleSetOperation,
+      if (customConversionGoalOperation != null) 'customConversionGoalOperation': customConversionGoalOperation,
+      if (customerAssetOperation != null) 'customerAssetOperation': customerAssetOperation,
+      if (customerConversionGoalOperation != null) 'customerConversionGoalOperation': customerConversionGoalOperation,
+      if (customerCustomizerOperation != null) 'customerCustomizerOperation': customerCustomizerOperation,
+      if (customerLabelOperation != null) 'customerLabelOperation': customerLabelOperation,
+      if (customerNegativeCriterionOperation != null) 'customerNegativeCriterionOperation': customerNegativeCriterionOperation,
+      if (customerOperation != null) 'customerOperation': customerOperation,
+      if (customizerAttributeOperation != null) 'customizerAttributeOperation': customizerAttributeOperation,
+      if (experimentArmOperation != null) 'experimentArmOperation': experimentArmOperation,
+      if (experimentOperation != null) 'experimentOperation': experimentOperation,
+      if (keywordPlanAdGroupKeywordOperation != null) 'keywordPlanAdGroupKeywordOperation': keywordPlanAdGroupKeywordOperation,
+      if (keywordPlanAdGroupOperation != null) 'keywordPlanAdGroupOperation': keywordPlanAdGroupOperation,
+      if (keywordPlanCampaignKeywordOperation != null) 'keywordPlanCampaignKeywordOperation': keywordPlanCampaignKeywordOperation,
+      if (keywordPlanCampaignOperation != null) 'keywordPlanCampaignOperation': keywordPlanCampaignOperation,
+      if (keywordPlanOperation != null) 'keywordPlanOperation': keywordPlanOperation,
+      if (labelOperation != null) 'labelOperation': labelOperation,
+      if (recommendationSubscriptionOperation != null) 'recommendationSubscriptionOperation': recommendationSubscriptionOperation,
+      if (remarketingActionOperation != null) 'remarketingActionOperation': remarketingActionOperation,
+      if (searchAds360CampaignOperation != null) 'searchAds360CampaignOperation': searchAds360CampaignOperation,
+      if (sharedCriterionOperation != null) 'sharedCriterionOperation': sharedCriterionOperation,
+      if (sharedSetOperation != null) 'sharedSetOperation': sharedSetOperation,
+      if (smartCampaignSettingOperation != null) 'smartCampaignSettingOperation': smartCampaignSettingOperation,
+      if (userListOperation != null) 'userListOperation': userListOperation,
     };
   }
 }
@@ -88050,70 +87966,70 @@ class GoogleAdsSearchads360V23ServicesMutateOperationResponse {
     final smartCampaignSettingResult = this.smartCampaignSettingResult;
     final userListResult = this.userListResult;
     return {
-      'adGroupAdLabelResult': ?adGroupAdLabelResult,
-      'adGroupAdResult': ?adGroupAdResult,
-      'adGroupAssetResult': ?adGroupAssetResult,
-      'adGroupBidModifierResult': ?adGroupBidModifierResult,
-      'adGroupCriterionCustomizerResult': ?adGroupCriterionCustomizerResult,
-      'adGroupCriterionLabelResult': ?adGroupCriterionLabelResult,
-      'adGroupCriterionResult': ?adGroupCriterionResult,
-      'adGroupCustomizerResult': ?adGroupCustomizerResult,
-      'adGroupLabelResult': ?adGroupLabelResult,
-      'adGroupResult': ?adGroupResult,
-      'adParameterResult': ?adParameterResult,
-      'adResult': ?adResult,
-      'assetGroupAssetResult': ?assetGroupAssetResult,
-      'assetGroupListingGroupFilterResult': ?assetGroupListingGroupFilterResult,
-      'assetGroupResult': ?assetGroupResult,
-      'assetGroupSignalResult': ?assetGroupSignalResult,
-      'assetResult': ?assetResult,
-      'assetSetAssetResult': ?assetSetAssetResult,
-      'assetSetResult': ?assetSetResult,
-      'audienceResult': ?audienceResult,
-      'biddingDataExclusionResult': ?biddingDataExclusionResult,
-      'biddingSeasonalityAdjustmentResult': ?biddingSeasonalityAdjustmentResult,
-      'biddingStrategyResult': ?biddingStrategyResult,
-      'campaignAssetResult': ?campaignAssetResult,
-      'campaignAssetSetResult': ?campaignAssetSetResult,
-      'campaignBidModifierResult': ?campaignBidModifierResult,
-      'campaignBudgetResult': ?campaignBudgetResult,
-      'campaignConversionGoalResult': ?campaignConversionGoalResult,
-      'campaignCriterionResult': ?campaignCriterionResult,
-      'campaignCustomizerResult': ?campaignCustomizerResult,
-      'campaignDraftResult': ?campaignDraftResult,
-      'campaignGoalConfigResult': ?campaignGoalConfigResult,
-      'campaignGroupResult': ?campaignGroupResult,
-      'campaignLabelResult': ?campaignLabelResult,
-      'campaignResult': ?campaignResult,
-      'campaignSharedSetResult': ?campaignSharedSetResult,
-      'conversionActionResult': ?conversionActionResult,
-      'conversionCustomVariableResult': ?conversionCustomVariableResult,
-      'conversionGoalCampaignConfigResult': ?conversionGoalCampaignConfigResult,
-      'conversionValueRuleResult': ?conversionValueRuleResult,
-      'conversionValueRuleSetResult': ?conversionValueRuleSetResult,
-      'customConversionGoalResult': ?customConversionGoalResult,
-      'customerAssetResult': ?customerAssetResult,
-      'customerConversionGoalResult': ?customerConversionGoalResult,
-      'customerCustomizerResult': ?customerCustomizerResult,
-      'customerLabelResult': ?customerLabelResult,
-      'customerNegativeCriterionResult': ?customerNegativeCriterionResult,
-      'customerResult': ?customerResult,
-      'customizerAttributeResult': ?customizerAttributeResult,
-      'experimentArmResult': ?experimentArmResult,
-      'experimentResult': ?experimentResult,
-      'keywordPlanAdGroupKeywordResult': ?keywordPlanAdGroupKeywordResult,
-      'keywordPlanAdGroupResult': ?keywordPlanAdGroupResult,
-      'keywordPlanCampaignKeywordResult': ?keywordPlanCampaignKeywordResult,
-      'keywordPlanCampaignResult': ?keywordPlanCampaignResult,
-      'keywordPlanResult': ?keywordPlanResult,
-      'labelResult': ?labelResult,
-      'recommendationSubscriptionResult': ?recommendationSubscriptionResult,
-      'remarketingActionResult': ?remarketingActionResult,
-      'searchAds360CampaignResult': ?searchAds360CampaignResult,
-      'sharedCriterionResult': ?sharedCriterionResult,
-      'sharedSetResult': ?sharedSetResult,
-      'smartCampaignSettingResult': ?smartCampaignSettingResult,
-      'userListResult': ?userListResult,
+      if (adGroupAdLabelResult != null) 'adGroupAdLabelResult': adGroupAdLabelResult,
+      if (adGroupAdResult != null) 'adGroupAdResult': adGroupAdResult,
+      if (adGroupAssetResult != null) 'adGroupAssetResult': adGroupAssetResult,
+      if (adGroupBidModifierResult != null) 'adGroupBidModifierResult': adGroupBidModifierResult,
+      if (adGroupCriterionCustomizerResult != null) 'adGroupCriterionCustomizerResult': adGroupCriterionCustomizerResult,
+      if (adGroupCriterionLabelResult != null) 'adGroupCriterionLabelResult': adGroupCriterionLabelResult,
+      if (adGroupCriterionResult != null) 'adGroupCriterionResult': adGroupCriterionResult,
+      if (adGroupCustomizerResult != null) 'adGroupCustomizerResult': adGroupCustomizerResult,
+      if (adGroupLabelResult != null) 'adGroupLabelResult': adGroupLabelResult,
+      if (adGroupResult != null) 'adGroupResult': adGroupResult,
+      if (adParameterResult != null) 'adParameterResult': adParameterResult,
+      if (adResult != null) 'adResult': adResult,
+      if (assetGroupAssetResult != null) 'assetGroupAssetResult': assetGroupAssetResult,
+      if (assetGroupListingGroupFilterResult != null) 'assetGroupListingGroupFilterResult': assetGroupListingGroupFilterResult,
+      if (assetGroupResult != null) 'assetGroupResult': assetGroupResult,
+      if (assetGroupSignalResult != null) 'assetGroupSignalResult': assetGroupSignalResult,
+      if (assetResult != null) 'assetResult': assetResult,
+      if (assetSetAssetResult != null) 'assetSetAssetResult': assetSetAssetResult,
+      if (assetSetResult != null) 'assetSetResult': assetSetResult,
+      if (audienceResult != null) 'audienceResult': audienceResult,
+      if (biddingDataExclusionResult != null) 'biddingDataExclusionResult': biddingDataExclusionResult,
+      if (biddingSeasonalityAdjustmentResult != null) 'biddingSeasonalityAdjustmentResult': biddingSeasonalityAdjustmentResult,
+      if (biddingStrategyResult != null) 'biddingStrategyResult': biddingStrategyResult,
+      if (campaignAssetResult != null) 'campaignAssetResult': campaignAssetResult,
+      if (campaignAssetSetResult != null) 'campaignAssetSetResult': campaignAssetSetResult,
+      if (campaignBidModifierResult != null) 'campaignBidModifierResult': campaignBidModifierResult,
+      if (campaignBudgetResult != null) 'campaignBudgetResult': campaignBudgetResult,
+      if (campaignConversionGoalResult != null) 'campaignConversionGoalResult': campaignConversionGoalResult,
+      if (campaignCriterionResult != null) 'campaignCriterionResult': campaignCriterionResult,
+      if (campaignCustomizerResult != null) 'campaignCustomizerResult': campaignCustomizerResult,
+      if (campaignDraftResult != null) 'campaignDraftResult': campaignDraftResult,
+      if (campaignGoalConfigResult != null) 'campaignGoalConfigResult': campaignGoalConfigResult,
+      if (campaignGroupResult != null) 'campaignGroupResult': campaignGroupResult,
+      if (campaignLabelResult != null) 'campaignLabelResult': campaignLabelResult,
+      if (campaignResult != null) 'campaignResult': campaignResult,
+      if (campaignSharedSetResult != null) 'campaignSharedSetResult': campaignSharedSetResult,
+      if (conversionActionResult != null) 'conversionActionResult': conversionActionResult,
+      if (conversionCustomVariableResult != null) 'conversionCustomVariableResult': conversionCustomVariableResult,
+      if (conversionGoalCampaignConfigResult != null) 'conversionGoalCampaignConfigResult': conversionGoalCampaignConfigResult,
+      if (conversionValueRuleResult != null) 'conversionValueRuleResult': conversionValueRuleResult,
+      if (conversionValueRuleSetResult != null) 'conversionValueRuleSetResult': conversionValueRuleSetResult,
+      if (customConversionGoalResult != null) 'customConversionGoalResult': customConversionGoalResult,
+      if (customerAssetResult != null) 'customerAssetResult': customerAssetResult,
+      if (customerConversionGoalResult != null) 'customerConversionGoalResult': customerConversionGoalResult,
+      if (customerCustomizerResult != null) 'customerCustomizerResult': customerCustomizerResult,
+      if (customerLabelResult != null) 'customerLabelResult': customerLabelResult,
+      if (customerNegativeCriterionResult != null) 'customerNegativeCriterionResult': customerNegativeCriterionResult,
+      if (customerResult != null) 'customerResult': customerResult,
+      if (customizerAttributeResult != null) 'customizerAttributeResult': customizerAttributeResult,
+      if (experimentArmResult != null) 'experimentArmResult': experimentArmResult,
+      if (experimentResult != null) 'experimentResult': experimentResult,
+      if (keywordPlanAdGroupKeywordResult != null) 'keywordPlanAdGroupKeywordResult': keywordPlanAdGroupKeywordResult,
+      if (keywordPlanAdGroupResult != null) 'keywordPlanAdGroupResult': keywordPlanAdGroupResult,
+      if (keywordPlanCampaignKeywordResult != null) 'keywordPlanCampaignKeywordResult': keywordPlanCampaignKeywordResult,
+      if (keywordPlanCampaignResult != null) 'keywordPlanCampaignResult': keywordPlanCampaignResult,
+      if (keywordPlanResult != null) 'keywordPlanResult': keywordPlanResult,
+      if (labelResult != null) 'labelResult': labelResult,
+      if (recommendationSubscriptionResult != null) 'recommendationSubscriptionResult': recommendationSubscriptionResult,
+      if (remarketingActionResult != null) 'remarketingActionResult': remarketingActionResult,
+      if (searchAds360CampaignResult != null) 'searchAds360CampaignResult': searchAds360CampaignResult,
+      if (sharedCriterionResult != null) 'sharedCriterionResult': sharedCriterionResult,
+      if (sharedSetResult != null) 'sharedSetResult': sharedSetResult,
+      if (smartCampaignSettingResult != null) 'smartCampaignSettingResult': smartCampaignSettingResult,
+      if (userListResult != null) 'userListResult': userListResult,
     };
   }
 }
@@ -88185,10 +88101,10 @@ class GoogleAdsSearchads360V23ServicesMutateRecommendationSubscriptionRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -88236,7 +88152,7 @@ class GoogleAdsSearchads360V23ServicesMutateRecommendationSubscriptionResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -88276,8 +88192,8 @@ class GoogleAdsSearchads360V23ServicesMutateRecommendationSubscriptionResult {
     final recommendationSubscription = this.recommendationSubscription;
     final resourceName = this.resourceName;
     return {
-      'recommendationSubscription': ?recommendationSubscription,
-      'resourceName': ?resourceName,
+      if (recommendationSubscription != null) 'recommendationSubscription': recommendationSubscription,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -88332,9 +88248,9 @@ class GoogleAdsSearchads360V23ServicesMutateRemarketingActionsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -88379,7 +88295,7 @@ class GoogleAdsSearchads360V23ServicesMutateRemarketingActionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -88415,8 +88331,8 @@ class GoogleAdsSearchads360V23ServicesMutateSearchAds360CampaignResult {
     final resourceName = this.resourceName;
     final searchAds360Campaign = this.searchAds360Campaign;
     return {
-      'resourceName': ?resourceName,
-      'searchAds360Campaign': ?searchAds360Campaign,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (searchAds360Campaign != null) 'searchAds360Campaign': searchAds360Campaign,
     };
   }
 }
@@ -88483,10 +88399,10 @@ class GoogleAdsSearchads360V23ServicesMutateSearchAds360CampaignsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -88516,7 +88432,7 @@ class GoogleAdsSearchads360V23ServicesMutateSearchAds360CampaignsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -88578,10 +88494,10 @@ class GoogleAdsSearchads360V23ServicesMutateSearchAds360Request {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'mutateOperations': ?mutateOperations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (mutateOperations != null) 'mutateOperations': mutateOperations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -88627,8 +88543,8 @@ class GoogleAdsSearchads360V23ServicesMutateSearchAds360Response {
     final mutateOperationResponses = this.mutateOperationResponses;
     final partialFailureError = this.partialFailureError;
     return {
-      'mutateOperationResponses': ?mutateOperationResponses,
-      'partialFailureError': ?partialFailureError,
+      if (mutateOperationResponses != null) 'mutateOperationResponses': mutateOperationResponses,
+      if (partialFailureError != null) 'partialFailureError': partialFailureError,
     };
   }
 }
@@ -88695,10 +88611,10 @@ class GoogleAdsSearchads360V23ServicesMutateSharedCriteriaRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -88743,7 +88659,7 @@ class GoogleAdsSearchads360V23ServicesMutateSharedCriteriaResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -88777,7 +88693,7 @@ class GoogleAdsSearchads360V23ServicesMutateSharedCriterionResult {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
     final sharedCriterion = this.sharedCriterion;
-    return {'resourceName': ?resourceName, 'sharedCriterion': ?sharedCriterion};
+    return {if (resourceName != null) 'resourceName': resourceName, if (sharedCriterion != null) 'sharedCriterion': sharedCriterion};
   }
 }
 
@@ -88810,7 +88726,7 @@ class GoogleAdsSearchads360V23ServicesMutateSharedSetResult {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
     final sharedSet = this.sharedSet;
-    return {'resourceName': ?resourceName, 'sharedSet': ?sharedSet};
+    return {if (resourceName != null) 'resourceName': resourceName, if (sharedSet != null) 'sharedSet': sharedSet};
   }
 }
 
@@ -88875,10 +88791,10 @@ class GoogleAdsSearchads360V23ServicesMutateSharedSetsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -88922,7 +88838,7 @@ class GoogleAdsSearchads360V23ServicesMutateSharedSetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -88958,8 +88874,8 @@ class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingResult {
     final resourceName = this.resourceName;
     final smartCampaignSetting = this.smartCampaignSetting;
     return {
-      'resourceName': ?resourceName,
-      'smartCampaignSetting': ?smartCampaignSetting,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (smartCampaignSetting != null) 'smartCampaignSetting': smartCampaignSetting,
     };
   }
 }
@@ -89026,10 +88942,10 @@ class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingsRequest {
     final responseContentType = this.responseContentType;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'responseContentType': ?responseContentType,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (responseContentType != null) 'responseContentType': responseContentType,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -89074,7 +88990,7 @@ class GoogleAdsSearchads360V23ServicesMutateSmartCampaignSettingsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -89132,9 +89048,9 @@ class GoogleAdsSearchads360V23ServicesMutateUserListCustomerTypesRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -89179,7 +89095,7 @@ class GoogleAdsSearchads360V23ServicesMutateUserListCustomerTypesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -89231,9 +89147,9 @@ class GoogleAdsSearchads360V23ServicesMutateUserListsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'operations': ?operations,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (operations != null) 'operations': operations,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -89277,7 +89193,7 @@ class GoogleAdsSearchads360V23ServicesMutateUserListsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -89324,7 +89240,7 @@ class GoogleAdsSearchads360V23ServicesOfflineUserDataJobOperation {
     final create = this.create;
     final remove = this.remove;
     final removeAll = this.removeAll;
-    return {'create': ?create, 'remove': ?remove, 'removeAll': ?removeAll};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove, if (removeAll != null) 'removeAll': removeAll};
   }
 }
 
@@ -89356,8 +89272,8 @@ class GoogleAdsSearchads360V23ServicesOnTargetAudienceMetrics {
     final censusAudienceSize = this.censusAudienceSize;
     final youtubeAudienceSize = this.youtubeAudienceSize;
     return {
-      'censusAudienceSize': ?censusAudienceSize,
-      'youtubeAudienceSize': ?youtubeAudienceSize,
+      if (censusAudienceSize != null) 'censusAudienceSize': censusAudienceSize,
+      if (youtubeAudienceSize != null) 'youtubeAudienceSize': youtubeAudienceSize,
     };
   }
 }
@@ -89409,11 +89325,11 @@ class GoogleAdsSearchads360V23ServicesPlannableLocation {
     final name = this.name;
     final parentCountryId = this.parentCountryId;
     return {
-      'countryCode': ?countryCode,
-      'id': ?id,
-      'locationType': ?locationType,
-      'name': ?name,
-      'parentCountryId': ?parentCountryId,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (id != null) 'id': id,
+      if (locationType != null) 'locationType': locationType,
+      if (name != null) 'name': name,
+      if (parentCountryId != null) 'parentCountryId': parentCountryId,
     };
   }
 }
@@ -89503,12 +89419,12 @@ class GoogleAdsSearchads360V23ServicesPlannableTargeting {
     final surfaceTargeting = this.surfaceTargeting;
     final youtubeSelectLineups = this.youtubeSelectLineups;
     return {
-      'ageRanges': ?ageRanges,
-      'devices': ?devices,
-      'genders': ?genders,
-      'networks': ?networks,
-      'surfaceTargeting': ?surfaceTargeting,
-      'youtubeSelectLineups': ?youtubeSelectLineups,
+      if (ageRanges != null) 'ageRanges': ageRanges,
+      if (devices != null) 'devices': devices,
+      if (genders != null) 'genders': genders,
+      if (networks != null) 'networks': networks,
+      if (surfaceTargeting != null) 'surfaceTargeting': surfaceTargeting,
+      if (youtubeSelectLineups != null) 'youtubeSelectLineups': youtubeSelectLineups,
     };
   }
 }
@@ -89571,10 +89487,10 @@ class GoogleAdsSearchads360V23ServicesPlannableUserInterest {
     final userInterestPath = this.userInterestPath;
     final userInterestType = this.userInterestType;
     return {
-      'userInterest': ?userInterest,
-      'userInterestDisplayName': ?userInterestDisplayName,
-      'userInterestPath': ?userInterestPath,
-      'userInterestType': ?userInterestType,
+      if (userInterest != null) 'userInterest': userInterest,
+      if (userInterestDisplayName != null) 'userInterestDisplayName': userInterestDisplayName,
+      if (userInterestPath != null) 'userInterestPath': userInterestPath,
+      if (userInterestType != null) 'userInterestType': userInterestType,
     };
   }
 }
@@ -89653,11 +89569,11 @@ class GoogleAdsSearchads360V23ServicesPlannableUserList {
     final userListInfo = this.userListInfo;
     final userListType = this.userListType;
     return {
-      'displayName': ?displayName,
-      'plannableStatus': ?plannableStatus,
-      'plannableUserListMetadata': ?plannableUserListMetadata,
-      'userListInfo': ?userListInfo,
-      'userListType': ?userListType,
+      if (displayName != null) 'displayName': displayName,
+      if (plannableStatus != null) 'plannableStatus': plannableStatus,
+      if (plannableUserListMetadata != null) 'plannableUserListMetadata': plannableUserListMetadata,
+      if (userListInfo != null) 'userListInfo': userListInfo,
+      if (userListType != null) 'userListType': userListType,
     };
   }
 }
@@ -89691,7 +89607,7 @@ class GoogleAdsSearchads360V23ServicesPlannableUserListMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userListCrmDataSourceType = this.userListCrmDataSourceType;
-    return {'userListCrmDataSourceType': ?userListCrmDataSourceType};
+    return {if (userListCrmDataSourceType != null) 'userListCrmDataSourceType': userListCrmDataSourceType};
   }
 }
 
@@ -89754,10 +89670,10 @@ class GoogleAdsSearchads360V23ServicesPlannedProduct {
     final conversionRate = this.conversionRate;
     final plannableProductCode = this.plannableProductCode;
     return {
-      'advancedProductTargeting': ?advancedProductTargeting,
-      'budgetMicros': ?budgetMicros,
-      'conversionRate': ?conversionRate,
-      'plannableProductCode': ?plannableProductCode,
+      if (advancedProductTargeting != null) 'advancedProductTargeting': advancedProductTargeting,
+      if (budgetMicros != null) 'budgetMicros': budgetMicros,
+      if (conversionRate != null) 'conversionRate': conversionRate,
+      if (plannableProductCode != null) 'plannableProductCode': plannableProductCode,
     };
   }
 }
@@ -89884,18 +89800,18 @@ class GoogleAdsSearchads360V23ServicesPlannedProductForecast {
     final trueviewViews = this.trueviewViews;
     final viewableImpressions = this.viewableImpressions;
     return {
-      'averageFrequency': ?averageFrequency,
-      'conversions': ?conversions,
-      'onTargetCoviewImpressions': ?onTargetCoviewImpressions,
-      'onTargetCoviewReach': ?onTargetCoviewReach,
-      'onTargetImpressions': ?onTargetImpressions,
-      'onTargetReach': ?onTargetReach,
-      'totalCoviewImpressions': ?totalCoviewImpressions,
-      'totalCoviewReach': ?totalCoviewReach,
-      'totalImpressions': ?totalImpressions,
-      'totalReach': ?totalReach,
-      'trueviewViews': ?trueviewViews,
-      'viewableImpressions': ?viewableImpressions,
+      if (averageFrequency != null) 'averageFrequency': averageFrequency,
+      if (conversions != null) 'conversions': conversions,
+      if (onTargetCoviewImpressions != null) 'onTargetCoviewImpressions': onTargetCoviewImpressions,
+      if (onTargetCoviewReach != null) 'onTargetCoviewReach': onTargetCoviewReach,
+      if (onTargetImpressions != null) 'onTargetImpressions': onTargetImpressions,
+      if (onTargetReach != null) 'onTargetReach': onTargetReach,
+      if (totalCoviewImpressions != null) 'totalCoviewImpressions': totalCoviewImpressions,
+      if (totalCoviewReach != null) 'totalCoviewReach': totalCoviewReach,
+      if (totalImpressions != null) 'totalImpressions': totalImpressions,
+      if (totalReach != null) 'totalReach': totalReach,
+      if (trueviewViews != null) 'trueviewViews': trueviewViews,
+      if (viewableImpressions != null) 'viewableImpressions': viewableImpressions,
     };
   }
 }
@@ -89943,9 +89859,9 @@ class GoogleAdsSearchads360V23ServicesPlannedProductReachForecast {
     final plannableProductCode = this.plannableProductCode;
     final plannedProductForecast = this.plannedProductForecast;
     return {
-      'costMicros': ?costMicros,
-      'plannableProductCode': ?plannableProductCode,
-      'plannedProductForecast': ?plannedProductForecast,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (plannableProductCode != null) 'plannableProductCode': plannableProductCode,
+      if (plannedProductForecast != null) 'plannedProductForecast': plannedProductForecast,
     };
   }
 }
@@ -89985,8 +89901,8 @@ class GoogleAdsSearchads360V23ServicesProductFilter {
     final marketingObjectiveList = this.marketingObjectiveList;
     final productList = this.productList;
     return {
-      'marketingObjectiveList': ?marketingObjectiveList,
-      'productList': ?productList,
+      if (marketingObjectiveList != null) 'marketingObjectiveList': marketingObjectiveList,
+      if (productList != null) 'productList': productList,
     };
   }
 }
@@ -90029,9 +89945,9 @@ class GoogleAdsSearchads360V23ServicesProductMetadata {
     final plannableProductName = this.plannableProductName;
     final plannableTargeting = this.plannableTargeting;
     return {
-      'plannableProductCode': ?plannableProductCode,
-      'plannableProductName': ?plannableProductName,
-      'plannableTargeting': ?plannableTargeting,
+      if (plannableProductCode != null) 'plannableProductCode': plannableProductCode,
+      if (plannableProductName != null) 'plannableProductName': plannableProductName,
+      if (plannableTargeting != null) 'plannableTargeting': plannableTargeting,
     };
   }
 }
@@ -90054,7 +89970,7 @@ class GoogleAdsSearchads360V23ServicesPromoteCampaignDraftRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final validateOnly = this.validateOnly;
-    return {'validateOnly': ?validateOnly};
+    return {if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -90111,9 +90027,9 @@ class GoogleAdsSearchads360V23ServicesProvideLeadFeedbackRequest {
     final surveyDissatisfied = this.surveyDissatisfied;
     final surveySatisfied = this.surveySatisfied;
     return {
-      'surveyAnswer': ?surveyAnswer,
-      'surveyDissatisfied': ?surveyDissatisfied,
-      'surveySatisfied': ?surveySatisfied,
+      if (surveyAnswer != null) 'surveyAnswer': surveyAnswer,
+      if (surveyDissatisfied != null) 'surveyDissatisfied': surveyDissatisfied,
+      if (surveySatisfied != null) 'surveySatisfied': surveySatisfied,
     };
   }
 }
@@ -90154,7 +90070,7 @@ class GoogleAdsSearchads360V23ServicesProvideLeadFeedbackResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final creditIssuanceDecision = this.creditIssuanceDecision;
-    return {'creditIssuanceDecision': ?creditIssuanceDecision};
+    return {if (creditIssuanceDecision != null) 'creditIssuanceDecision': creditIssuanceDecision};
   }
 }
 
@@ -90281,21 +90197,21 @@ class GoogleAdsSearchads360V23ServicesRateMetrics {
     final videoCompletionP50Rate = this.videoCompletionP50Rate;
     final videoCompletionP75Rate = this.videoCompletionP75Rate;
     return {
-      'activeViewViewability': ?activeViewViewability,
-      'averageActiveViewCpm': ?averageActiveViewCpm,
-      'averageCpc': ?averageCpc,
-      'averageCpe': ?averageCpe,
-      'averageCpi': ?averageCpi,
-      'averageCpm': ?averageCpm,
-      'clickThroughRate': ?clickThroughRate,
-      'engagementRate': ?engagementRate,
-      'interactionRate': ?interactionRate,
-      'trueviewAverageCpv': ?trueviewAverageCpv,
-      'trueviewViewRate': ?trueviewViewRate,
-      'videoCompletionP100Rate': ?videoCompletionP100Rate,
-      'videoCompletionP25Rate': ?videoCompletionP25Rate,
-      'videoCompletionP50Rate': ?videoCompletionP50Rate,
-      'videoCompletionP75Rate': ?videoCompletionP75Rate,
+      if (activeViewViewability != null) 'activeViewViewability': activeViewViewability,
+      if (averageActiveViewCpm != null) 'averageActiveViewCpm': averageActiveViewCpm,
+      if (averageCpc != null) 'averageCpc': averageCpc,
+      if (averageCpe != null) 'averageCpe': averageCpe,
+      if (averageCpi != null) 'averageCpi': averageCpi,
+      if (averageCpm != null) 'averageCpm': averageCpm,
+      if (clickThroughRate != null) 'clickThroughRate': clickThroughRate,
+      if (engagementRate != null) 'engagementRate': engagementRate,
+      if (interactionRate != null) 'interactionRate': interactionRate,
+      if (trueviewAverageCpv != null) 'trueviewAverageCpv': trueviewAverageCpv,
+      if (trueviewViewRate != null) 'trueviewViewRate': trueviewViewRate,
+      if (videoCompletionP100Rate != null) 'videoCompletionP100Rate': videoCompletionP100Rate,
+      if (videoCompletionP25Rate != null) 'videoCompletionP25Rate': videoCompletionP25Rate,
+      if (videoCompletionP50Rate != null) 'videoCompletionP50Rate': videoCompletionP50Rate,
+      if (videoCompletionP75Rate != null) 'videoCompletionP75Rate': videoCompletionP75Rate,
     };
   }
 }
@@ -90323,7 +90239,7 @@ class GoogleAdsSearchads360V23ServicesRawEventConversionDimensionHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -90350,7 +90266,7 @@ class GoogleAdsSearchads360V23ServicesRawEventConversionMetricHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -90374,7 +90290,7 @@ class GoogleAdsSearchads360V23ServicesReachCurve {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reachForecasts = this.reachForecasts;
-    return {'reachForecasts': ?reachForecasts};
+    return {if (reachForecasts != null) 'reachForecasts': reachForecasts};
   }
 }
 
@@ -90421,9 +90337,9 @@ class GoogleAdsSearchads360V23ServicesReachForecast {
     final forecast = this.forecast;
     final plannedProductReachForecasts = this.plannedProductReachForecasts;
     return {
-      'costMicros': ?costMicros,
-      'forecast': ?forecast,
-      'plannedProductReachForecasts': ?plannedProductReachForecasts,
+      if (costMicros != null) 'costMicros': costMicros,
+      if (forecast != null) 'forecast': forecast,
+      if (plannedProductReachForecasts != null) 'plannedProductReachForecasts': plannedProductReachForecasts,
     };
   }
 }
@@ -90470,7 +90386,7 @@ class GoogleAdsSearchads360V23ServicesRecommendationSubscriptionOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -90523,7 +90439,7 @@ class GoogleAdsSearchads360V23ServicesRemarketingActionOperation {
     final create = this.create;
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'create': ?create, 'update': ?update, 'updateMask': ?updateMask};
+    return {if (create != null) 'create': create, if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -90554,7 +90470,7 @@ class GoogleAdsSearchads360V23ServicesRemoveAutomaticallyCreatedAssetsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final assetsWithFieldType = this.assetsWithFieldType;
-    return {'assetsWithFieldType': ?assetsWithFieldType};
+    return {if (assetsWithFieldType != null) 'assetsWithFieldType': assetsWithFieldType};
   }
 }
 
@@ -90640,7 +90556,7 @@ class GoogleAdsSearchads360V23ServicesRemoveCampaignAutomaticallyCreatedAssetOpe
     final asset = this.asset;
     final campaign = this.campaign;
     final fieldType = this.fieldType;
-    return {'asset': ?asset, 'campaign': ?campaign, 'fieldType': ?fieldType};
+    return {if (asset != null) 'asset': asset, if (campaign != null) 'campaign': campaign, if (fieldType != null) 'fieldType': fieldType};
   }
 }
 
@@ -90686,7 +90602,7 @@ class GoogleAdsSearchads360V23ServicesRemoveCampaignAutomaticallyCreatedAssetReq
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final partialFailure = this.partialFailure;
-    return {'operations': ?operations, 'partialFailure': ?partialFailure};
+    return {if (operations != null) 'operations': operations, if (partialFailure != null) 'partialFailure': partialFailure};
   }
 }
 
@@ -90720,7 +90636,7 @@ class GoogleAdsSearchads360V23ServicesRemoveCampaignAutomaticallyCreatedAssetRes
 
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
-    return {'partialFailureError': ?partialFailureError};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError};
   }
 }
 
@@ -90738,7 +90654,7 @@ class GoogleAdsSearchads360V23ServicesRemoveDataLinkRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -90765,7 +90681,7 @@ class GoogleAdsSearchads360V23ServicesRemoveProductLinkInvitationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -90801,7 +90717,7 @@ class GoogleAdsSearchads360V23ServicesRemoveProductLinkRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
     final validateOnly = this.validateOnly;
-    return {'resourceName': ?resourceName, 'validateOnly': ?validateOnly};
+    return {if (resourceName != null) 'resourceName': resourceName, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -90841,7 +90757,7 @@ class GoogleAdsSearchads360V23ServicesRestatementValue {
   core.Map<core.String, core.dynamic> toJson() {
     final adjustedValue = this.adjustedValue;
     final currencyCode = this.currencyCode;
-    return {'adjustedValue': ?adjustedValue, 'currencyCode': ?currencyCode};
+    return {if (adjustedValue != null) 'adjustedValue': adjustedValue, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -90883,7 +90799,7 @@ class GoogleAdsSearchads360V23ServicesSearchAds360CampaignOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -92962,198 +92878,191 @@ class GoogleAdsSearchads360V23ServicesSearchAds360Row {
     final visit = this.visit;
     final webpageView = this.webpageView;
     return {
-      'accessibleBiddingStrategy': ?accessibleBiddingStrategy,
-      'accountBudget': ?accountBudget,
-      'accountBudgetProposal': ?accountBudgetProposal,
-      'accountLink': ?accountLink,
-      'ad': ?ad,
-      'adGroup': ?adGroup,
-      'adGroupAd': ?adGroupAd,
-      'adGroupAdAssetCombinationView': ?adGroupAdAssetCombinationView,
-      'adGroupAdAssetView': ?adGroupAdAssetView,
-      'adGroupAdEffectiveLabel': ?adGroupAdEffectiveLabel,
-      'adGroupAdLabel': ?adGroupAdLabel,
-      'adGroupAsset': ?adGroupAsset,
-      'adGroupAssetSet': ?adGroupAssetSet,
-      'adGroupAudienceView': ?adGroupAudienceView,
-      'adGroupBidModifier': ?adGroupBidModifier,
-      'adGroupCriterion': ?adGroupCriterion,
-      'adGroupCriterionCustomizer': ?adGroupCriterionCustomizer,
-      'adGroupCriterionEffectiveLabel': ?adGroupCriterionEffectiveLabel,
-      'adGroupCriterionLabel': ?adGroupCriterionLabel,
-      'adGroupCriterionSimulation': ?adGroupCriterionSimulation,
-      'adGroupCustomizer': ?adGroupCustomizer,
-      'adGroupEffectiveLabel': ?adGroupEffectiveLabel,
-      'adGroupLabel': ?adGroupLabel,
-      'adGroupSimulation': ?adGroupSimulation,
-      'adParameter': ?adParameter,
-      'adScheduleView': ?adScheduleView,
-      'ageRangeView': ?ageRangeView,
-      'aiMaxSearchTermAdCombinationView': ?aiMaxSearchTermAdCombinationView,
-      'androidPrivacySharedKeyGoogleAdGroup':
-          ?androidPrivacySharedKeyGoogleAdGroup,
-      'androidPrivacySharedKeyGoogleCampaign':
-          ?androidPrivacySharedKeyGoogleCampaign,
-      'androidPrivacySharedKeyGoogleNetworkType':
-          ?androidPrivacySharedKeyGoogleNetworkType,
-      'asset': ?asset,
-      'assetFieldTypeView': ?assetFieldTypeView,
-      'assetGroup': ?assetGroup,
-      'assetGroupAsset': ?assetGroupAsset,
-      'assetGroupListingGroupFilter': ?assetGroupListingGroupFilter,
-      'assetGroupProductGroupView': ?assetGroupProductGroupView,
-      'assetGroupSignal': ?assetGroupSignal,
-      'assetGroupTopCombinationView': ?assetGroupTopCombinationView,
-      'assetSet': ?assetSet,
-      'assetSetAsset': ?assetSetAsset,
-      'assetSetTypeView': ?assetSetTypeView,
-      'audience': ?audience,
-      'batchJob': ?batchJob,
-      'biddingDataExclusion': ?biddingDataExclusion,
-      'biddingSeasonalityAdjustment': ?biddingSeasonalityAdjustment,
-      'biddingStrategy': ?biddingStrategy,
-      'biddingStrategySimulation': ?biddingStrategySimulation,
-      'billingSetup': ?billingSetup,
-      'callView': ?callView,
-      'campaign': ?campaign,
-      'campaignAsset': ?campaignAsset,
-      'campaignAssetSet': ?campaignAssetSet,
-      'campaignAudienceView': ?campaignAudienceView,
-      'campaignBidModifier': ?campaignBidModifier,
-      'campaignBudget': ?campaignBudget,
-      'campaignConversionGoal': ?campaignConversionGoal,
-      'campaignCriterion': ?campaignCriterion,
-      'campaignCustomizer': ?campaignCustomizer,
-      'campaignDraft': ?campaignDraft,
-      'campaignEffectiveLabel': ?campaignEffectiveLabel,
-      'campaignGoalConfig': ?campaignGoalConfig,
-      'campaignGroup': ?campaignGroup,
-      'campaignLabel': ?campaignLabel,
-      'campaignLifecycleGoal': ?campaignLifecycleGoal,
-      'campaignSearchTermInsight': ?campaignSearchTermInsight,
-      'campaignSearchTermView': ?campaignSearchTermView,
-      'campaignSharedSet': ?campaignSharedSet,
-      'campaignSimulation': ?campaignSimulation,
-      'carrierConstant': ?carrierConstant,
-      'cartDataSalesView': ?cartDataSalesView,
-      'changeEvent': ?changeEvent,
-      'changeStatus': ?changeStatus,
-      'clickView': ?clickView,
-      'combinedAudience': ?combinedAudience,
-      'contentCriterionView': ?contentCriterionView,
-      'conversion': ?conversion,
-      'conversionAction': ?conversionAction,
-      'conversionCustomVariable': ?conversionCustomVariable,
-      'conversionGoalCampaignConfig': ?conversionGoalCampaignConfig,
-      'conversionValueRule': ?conversionValueRule,
-      'conversionValueRuleSet': ?conversionValueRuleSet,
-      'currencyConstant': ?currencyConstant,
-      'customAudience': ?customAudience,
-      'customColumns': ?customColumns,
-      'customConversionGoal': ?customConversionGoal,
-      'customInterest': ?customInterest,
-      'customer': ?customer,
-      'customerAsset': ?customerAsset,
-      'customerAssetSet': ?customerAssetSet,
-      'customerClient': ?customerClient,
-      'customerClientLink': ?customerClientLink,
-      'customerConversionGoal': ?customerConversionGoal,
-      'customerCustomizer': ?customerCustomizer,
-      'customerLabel': ?customerLabel,
-      'customerLifecycleGoal': ?customerLifecycleGoal,
-      'customerManagerLink': ?customerManagerLink,
-      'customerNegativeCriterion': ?customerNegativeCriterion,
-      'customerSearchTermInsight': ?customerSearchTermInsight,
-      'customerUserAccess': ?customerUserAccess,
-      'customerUserAccessInvitation': ?customerUserAccessInvitation,
-      'customizerAttribute': ?customizerAttribute,
-      'dataLink': ?dataLink,
-      'detailContentSuitabilityPlacementView':
-          ?detailContentSuitabilityPlacementView,
-      'detailPlacementView': ?detailPlacementView,
-      'detailedDemographic': ?detailedDemographic,
-      'displayKeywordView': ?displayKeywordView,
-      'distanceView': ?distanceView,
-      'dynamicSearchAdsSearchTermView': ?dynamicSearchAdsSearchTermView,
-      'expandedLandingPageView': ?expandedLandingPageView,
-      'experiment': ?experiment,
-      'experimentArm': ?experimentArm,
-      'finalUrlExpansionAssetView': ?finalUrlExpansionAssetView,
-      'genderView': ?genderView,
-      'geoTargetConstant': ?geoTargetConstant,
-      'geographicView': ?geographicView,
-      'goal': ?goal,
-      'groupContentSuitabilityPlacementView':
-          ?groupContentSuitabilityPlacementView,
-      'groupPlacementView': ?groupPlacementView,
-      'hotelGroupView': ?hotelGroupView,
-      'hotelPerformanceView': ?hotelPerformanceView,
-      'hotelReconciliation': ?hotelReconciliation,
-      'incomeRangeView': ?incomeRangeView,
-      'keywordPlan': ?keywordPlan,
-      'keywordPlanAdGroup': ?keywordPlanAdGroup,
-      'keywordPlanAdGroupKeyword': ?keywordPlanAdGroupKeyword,
-      'keywordPlanCampaign': ?keywordPlanCampaign,
-      'keywordPlanCampaignKeyword': ?keywordPlanCampaignKeyword,
-      'keywordThemeConstant': ?keywordThemeConstant,
-      'keywordView': ?keywordView,
-      'label': ?label,
-      'landingPageView': ?landingPageView,
-      'languageConstant': ?languageConstant,
-      'leadFormSubmissionData': ?leadFormSubmissionData,
-      'lifeEvent': ?lifeEvent,
-      'localServicesEmployee': ?localServicesEmployee,
-      'localServicesLead': ?localServicesLead,
-      'localServicesLeadConversation': ?localServicesLeadConversation,
-      'localServicesVerificationArtifact': ?localServicesVerificationArtifact,
-      'locationInterestView': ?locationInterestView,
-      'locationView': ?locationView,
-      'managedPlacementView': ?managedPlacementView,
-      'matchedLocationInterestView': ?matchedLocationInterestView,
-      'mediaFile': ?mediaFile,
-      'metrics': ?metrics,
-      'mobileAppCategoryConstant': ?mobileAppCategoryConstant,
-      'mobileDeviceConstant': ?mobileDeviceConstant,
-      'offlineConversionUploadClientSummary':
-          ?offlineConversionUploadClientSummary,
-      'offlineConversionUploadConversionActionSummary':
-          ?offlineConversionUploadConversionActionSummary,
-      'offlineUserDataJob': ?offlineUserDataJob,
-      'operatingSystemVersionConstant': ?operatingSystemVersionConstant,
-      'paidOrganicSearchTermView': ?paidOrganicSearchTermView,
-      'parentalStatusView': ?parentalStatusView,
-      'perStoreView': ?perStoreView,
-      'performanceMaxPlacementView': ?performanceMaxPlacementView,
-      'productCategoryConstant': ?productCategoryConstant,
-      'productGroupView': ?productGroupView,
-      'productLink': ?productLink,
-      'productLinkInvitation': ?productLinkInvitation,
-      'qualifyingQuestion': ?qualifyingQuestion,
-      'recommendation': ?recommendation,
-      'recommendationSubscription': ?recommendationSubscription,
-      'remarketingAction': ?remarketingAction,
-      'searchAds360Campaign': ?searchAds360Campaign,
-      'searchTermView': ?searchTermView,
-      'segments': ?segments,
-      'sharedCriterion': ?sharedCriterion,
-      'sharedSet': ?sharedSet,
-      'shoppingPerformanceView': ?shoppingPerformanceView,
-      'shoppingProduct': ?shoppingProduct,
-      'smartCampaignSearchTermView': ?smartCampaignSearchTermView,
-      'smartCampaignSetting': ?smartCampaignSetting,
-      'targetingExpansionView': ?targetingExpansionView,
-      'thirdPartyAppAnalyticsLink': ?thirdPartyAppAnalyticsLink,
-      'topicConstant': ?topicConstant,
-      'topicView': ?topicView,
-      'travelActivityGroupView': ?travelActivityGroupView,
-      'travelActivityPerformanceView': ?travelActivityPerformanceView,
-      'userInterest': ?userInterest,
-      'userList': ?userList,
-      'userListCustomerType': ?userListCustomerType,
-      'userLocationView': ?userLocationView,
-      'video': ?video,
-      'visit': ?visit,
-      'webpageView': ?webpageView,
+      if (accessibleBiddingStrategy != null) 'accessibleBiddingStrategy': accessibleBiddingStrategy,
+      if (accountBudget != null) 'accountBudget': accountBudget,
+      if (accountBudgetProposal != null) 'accountBudgetProposal': accountBudgetProposal,
+      if (accountLink != null) 'accountLink': accountLink,
+      if (ad != null) 'ad': ad,
+      if (adGroup != null) 'adGroup': adGroup,
+      if (adGroupAd != null) 'adGroupAd': adGroupAd,
+      if (adGroupAdAssetCombinationView != null) 'adGroupAdAssetCombinationView': adGroupAdAssetCombinationView,
+      if (adGroupAdAssetView != null) 'adGroupAdAssetView': adGroupAdAssetView,
+      if (adGroupAdEffectiveLabel != null) 'adGroupAdEffectiveLabel': adGroupAdEffectiveLabel,
+      if (adGroupAdLabel != null) 'adGroupAdLabel': adGroupAdLabel,
+      if (adGroupAsset != null) 'adGroupAsset': adGroupAsset,
+      if (adGroupAssetSet != null) 'adGroupAssetSet': adGroupAssetSet,
+      if (adGroupAudienceView != null) 'adGroupAudienceView': adGroupAudienceView,
+      if (adGroupBidModifier != null) 'adGroupBidModifier': adGroupBidModifier,
+      if (adGroupCriterion != null) 'adGroupCriterion': adGroupCriterion,
+      if (adGroupCriterionCustomizer != null) 'adGroupCriterionCustomizer': adGroupCriterionCustomizer,
+      if (adGroupCriterionEffectiveLabel != null) 'adGroupCriterionEffectiveLabel': adGroupCriterionEffectiveLabel,
+      if (adGroupCriterionLabel != null) 'adGroupCriterionLabel': adGroupCriterionLabel,
+      if (adGroupCriterionSimulation != null) 'adGroupCriterionSimulation': adGroupCriterionSimulation,
+      if (adGroupCustomizer != null) 'adGroupCustomizer': adGroupCustomizer,
+      if (adGroupEffectiveLabel != null) 'adGroupEffectiveLabel': adGroupEffectiveLabel,
+      if (adGroupLabel != null) 'adGroupLabel': adGroupLabel,
+      if (adGroupSimulation != null) 'adGroupSimulation': adGroupSimulation,
+      if (adParameter != null) 'adParameter': adParameter,
+      if (adScheduleView != null) 'adScheduleView': adScheduleView,
+      if (ageRangeView != null) 'ageRangeView': ageRangeView,
+      if (aiMaxSearchTermAdCombinationView != null) 'aiMaxSearchTermAdCombinationView': aiMaxSearchTermAdCombinationView,
+      if (androidPrivacySharedKeyGoogleAdGroup != null) 'androidPrivacySharedKeyGoogleAdGroup': androidPrivacySharedKeyGoogleAdGroup,
+      if (androidPrivacySharedKeyGoogleCampaign != null) 'androidPrivacySharedKeyGoogleCampaign': androidPrivacySharedKeyGoogleCampaign,
+      if (androidPrivacySharedKeyGoogleNetworkType != null) 'androidPrivacySharedKeyGoogleNetworkType': androidPrivacySharedKeyGoogleNetworkType,
+      if (asset != null) 'asset': asset,
+      if (assetFieldTypeView != null) 'assetFieldTypeView': assetFieldTypeView,
+      if (assetGroup != null) 'assetGroup': assetGroup,
+      if (assetGroupAsset != null) 'assetGroupAsset': assetGroupAsset,
+      if (assetGroupListingGroupFilter != null) 'assetGroupListingGroupFilter': assetGroupListingGroupFilter,
+      if (assetGroupProductGroupView != null) 'assetGroupProductGroupView': assetGroupProductGroupView,
+      if (assetGroupSignal != null) 'assetGroupSignal': assetGroupSignal,
+      if (assetGroupTopCombinationView != null) 'assetGroupTopCombinationView': assetGroupTopCombinationView,
+      if (assetSet != null) 'assetSet': assetSet,
+      if (assetSetAsset != null) 'assetSetAsset': assetSetAsset,
+      if (assetSetTypeView != null) 'assetSetTypeView': assetSetTypeView,
+      if (audience != null) 'audience': audience,
+      if (batchJob != null) 'batchJob': batchJob,
+      if (biddingDataExclusion != null) 'biddingDataExclusion': biddingDataExclusion,
+      if (biddingSeasonalityAdjustment != null) 'biddingSeasonalityAdjustment': biddingSeasonalityAdjustment,
+      if (biddingStrategy != null) 'biddingStrategy': biddingStrategy,
+      if (biddingStrategySimulation != null) 'biddingStrategySimulation': biddingStrategySimulation,
+      if (billingSetup != null) 'billingSetup': billingSetup,
+      if (callView != null) 'callView': callView,
+      if (campaign != null) 'campaign': campaign,
+      if (campaignAsset != null) 'campaignAsset': campaignAsset,
+      if (campaignAssetSet != null) 'campaignAssetSet': campaignAssetSet,
+      if (campaignAudienceView != null) 'campaignAudienceView': campaignAudienceView,
+      if (campaignBidModifier != null) 'campaignBidModifier': campaignBidModifier,
+      if (campaignBudget != null) 'campaignBudget': campaignBudget,
+      if (campaignConversionGoal != null) 'campaignConversionGoal': campaignConversionGoal,
+      if (campaignCriterion != null) 'campaignCriterion': campaignCriterion,
+      if (campaignCustomizer != null) 'campaignCustomizer': campaignCustomizer,
+      if (campaignDraft != null) 'campaignDraft': campaignDraft,
+      if (campaignEffectiveLabel != null) 'campaignEffectiveLabel': campaignEffectiveLabel,
+      if (campaignGoalConfig != null) 'campaignGoalConfig': campaignGoalConfig,
+      if (campaignGroup != null) 'campaignGroup': campaignGroup,
+      if (campaignLabel != null) 'campaignLabel': campaignLabel,
+      if (campaignLifecycleGoal != null) 'campaignLifecycleGoal': campaignLifecycleGoal,
+      if (campaignSearchTermInsight != null) 'campaignSearchTermInsight': campaignSearchTermInsight,
+      if (campaignSearchTermView != null) 'campaignSearchTermView': campaignSearchTermView,
+      if (campaignSharedSet != null) 'campaignSharedSet': campaignSharedSet,
+      if (campaignSimulation != null) 'campaignSimulation': campaignSimulation,
+      if (carrierConstant != null) 'carrierConstant': carrierConstant,
+      if (cartDataSalesView != null) 'cartDataSalesView': cartDataSalesView,
+      if (changeEvent != null) 'changeEvent': changeEvent,
+      if (changeStatus != null) 'changeStatus': changeStatus,
+      if (clickView != null) 'clickView': clickView,
+      if (combinedAudience != null) 'combinedAudience': combinedAudience,
+      if (contentCriterionView != null) 'contentCriterionView': contentCriterionView,
+      if (conversion != null) 'conversion': conversion,
+      if (conversionAction != null) 'conversionAction': conversionAction,
+      if (conversionCustomVariable != null) 'conversionCustomVariable': conversionCustomVariable,
+      if (conversionGoalCampaignConfig != null) 'conversionGoalCampaignConfig': conversionGoalCampaignConfig,
+      if (conversionValueRule != null) 'conversionValueRule': conversionValueRule,
+      if (conversionValueRuleSet != null) 'conversionValueRuleSet': conversionValueRuleSet,
+      if (currencyConstant != null) 'currencyConstant': currencyConstant,
+      if (customAudience != null) 'customAudience': customAudience,
+      if (customColumns != null) 'customColumns': customColumns,
+      if (customConversionGoal != null) 'customConversionGoal': customConversionGoal,
+      if (customInterest != null) 'customInterest': customInterest,
+      if (customer != null) 'customer': customer,
+      if (customerAsset != null) 'customerAsset': customerAsset,
+      if (customerAssetSet != null) 'customerAssetSet': customerAssetSet,
+      if (customerClient != null) 'customerClient': customerClient,
+      if (customerClientLink != null) 'customerClientLink': customerClientLink,
+      if (customerConversionGoal != null) 'customerConversionGoal': customerConversionGoal,
+      if (customerCustomizer != null) 'customerCustomizer': customerCustomizer,
+      if (customerLabel != null) 'customerLabel': customerLabel,
+      if (customerLifecycleGoal != null) 'customerLifecycleGoal': customerLifecycleGoal,
+      if (customerManagerLink != null) 'customerManagerLink': customerManagerLink,
+      if (customerNegativeCriterion != null) 'customerNegativeCriterion': customerNegativeCriterion,
+      if (customerSearchTermInsight != null) 'customerSearchTermInsight': customerSearchTermInsight,
+      if (customerUserAccess != null) 'customerUserAccess': customerUserAccess,
+      if (customerUserAccessInvitation != null) 'customerUserAccessInvitation': customerUserAccessInvitation,
+      if (customizerAttribute != null) 'customizerAttribute': customizerAttribute,
+      if (dataLink != null) 'dataLink': dataLink,
+      if (detailContentSuitabilityPlacementView != null) 'detailContentSuitabilityPlacementView': detailContentSuitabilityPlacementView,
+      if (detailPlacementView != null) 'detailPlacementView': detailPlacementView,
+      if (detailedDemographic != null) 'detailedDemographic': detailedDemographic,
+      if (displayKeywordView != null) 'displayKeywordView': displayKeywordView,
+      if (distanceView != null) 'distanceView': distanceView,
+      if (dynamicSearchAdsSearchTermView != null) 'dynamicSearchAdsSearchTermView': dynamicSearchAdsSearchTermView,
+      if (expandedLandingPageView != null) 'expandedLandingPageView': expandedLandingPageView,
+      if (experiment != null) 'experiment': experiment,
+      if (experimentArm != null) 'experimentArm': experimentArm,
+      if (finalUrlExpansionAssetView != null) 'finalUrlExpansionAssetView': finalUrlExpansionAssetView,
+      if (genderView != null) 'genderView': genderView,
+      if (geoTargetConstant != null) 'geoTargetConstant': geoTargetConstant,
+      if (geographicView != null) 'geographicView': geographicView,
+      if (goal != null) 'goal': goal,
+      if (groupContentSuitabilityPlacementView != null) 'groupContentSuitabilityPlacementView': groupContentSuitabilityPlacementView,
+      if (groupPlacementView != null) 'groupPlacementView': groupPlacementView,
+      if (hotelGroupView != null) 'hotelGroupView': hotelGroupView,
+      if (hotelPerformanceView != null) 'hotelPerformanceView': hotelPerformanceView,
+      if (hotelReconciliation != null) 'hotelReconciliation': hotelReconciliation,
+      if (incomeRangeView != null) 'incomeRangeView': incomeRangeView,
+      if (keywordPlan != null) 'keywordPlan': keywordPlan,
+      if (keywordPlanAdGroup != null) 'keywordPlanAdGroup': keywordPlanAdGroup,
+      if (keywordPlanAdGroupKeyword != null) 'keywordPlanAdGroupKeyword': keywordPlanAdGroupKeyword,
+      if (keywordPlanCampaign != null) 'keywordPlanCampaign': keywordPlanCampaign,
+      if (keywordPlanCampaignKeyword != null) 'keywordPlanCampaignKeyword': keywordPlanCampaignKeyword,
+      if (keywordThemeConstant != null) 'keywordThemeConstant': keywordThemeConstant,
+      if (keywordView != null) 'keywordView': keywordView,
+      if (label != null) 'label': label,
+      if (landingPageView != null) 'landingPageView': landingPageView,
+      if (languageConstant != null) 'languageConstant': languageConstant,
+      if (leadFormSubmissionData != null) 'leadFormSubmissionData': leadFormSubmissionData,
+      if (lifeEvent != null) 'lifeEvent': lifeEvent,
+      if (localServicesEmployee != null) 'localServicesEmployee': localServicesEmployee,
+      if (localServicesLead != null) 'localServicesLead': localServicesLead,
+      if (localServicesLeadConversation != null) 'localServicesLeadConversation': localServicesLeadConversation,
+      if (localServicesVerificationArtifact != null) 'localServicesVerificationArtifact': localServicesVerificationArtifact,
+      if (locationInterestView != null) 'locationInterestView': locationInterestView,
+      if (locationView != null) 'locationView': locationView,
+      if (managedPlacementView != null) 'managedPlacementView': managedPlacementView,
+      if (matchedLocationInterestView != null) 'matchedLocationInterestView': matchedLocationInterestView,
+      if (mediaFile != null) 'mediaFile': mediaFile,
+      if (metrics != null) 'metrics': metrics,
+      if (mobileAppCategoryConstant != null) 'mobileAppCategoryConstant': mobileAppCategoryConstant,
+      if (mobileDeviceConstant != null) 'mobileDeviceConstant': mobileDeviceConstant,
+      if (offlineConversionUploadClientSummary != null) 'offlineConversionUploadClientSummary': offlineConversionUploadClientSummary,
+      if (offlineConversionUploadConversionActionSummary != null) 'offlineConversionUploadConversionActionSummary': offlineConversionUploadConversionActionSummary,
+      if (offlineUserDataJob != null) 'offlineUserDataJob': offlineUserDataJob,
+      if (operatingSystemVersionConstant != null) 'operatingSystemVersionConstant': operatingSystemVersionConstant,
+      if (paidOrganicSearchTermView != null) 'paidOrganicSearchTermView': paidOrganicSearchTermView,
+      if (parentalStatusView != null) 'parentalStatusView': parentalStatusView,
+      if (perStoreView != null) 'perStoreView': perStoreView,
+      if (performanceMaxPlacementView != null) 'performanceMaxPlacementView': performanceMaxPlacementView,
+      if (productCategoryConstant != null) 'productCategoryConstant': productCategoryConstant,
+      if (productGroupView != null) 'productGroupView': productGroupView,
+      if (productLink != null) 'productLink': productLink,
+      if (productLinkInvitation != null) 'productLinkInvitation': productLinkInvitation,
+      if (qualifyingQuestion != null) 'qualifyingQuestion': qualifyingQuestion,
+      if (recommendation != null) 'recommendation': recommendation,
+      if (recommendationSubscription != null) 'recommendationSubscription': recommendationSubscription,
+      if (remarketingAction != null) 'remarketingAction': remarketingAction,
+      if (searchAds360Campaign != null) 'searchAds360Campaign': searchAds360Campaign,
+      if (searchTermView != null) 'searchTermView': searchTermView,
+      if (segments != null) 'segments': segments,
+      if (sharedCriterion != null) 'sharedCriterion': sharedCriterion,
+      if (sharedSet != null) 'sharedSet': sharedSet,
+      if (shoppingPerformanceView != null) 'shoppingPerformanceView': shoppingPerformanceView,
+      if (shoppingProduct != null) 'shoppingProduct': shoppingProduct,
+      if (smartCampaignSearchTermView != null) 'smartCampaignSearchTermView': smartCampaignSearchTermView,
+      if (smartCampaignSetting != null) 'smartCampaignSetting': smartCampaignSetting,
+      if (targetingExpansionView != null) 'targetingExpansionView': targetingExpansionView,
+      if (thirdPartyAppAnalyticsLink != null) 'thirdPartyAppAnalyticsLink': thirdPartyAppAnalyticsLink,
+      if (topicConstant != null) 'topicConstant': topicConstant,
+      if (topicView != null) 'topicView': topicView,
+      if (travelActivityGroupView != null) 'travelActivityGroupView': travelActivityGroupView,
+      if (travelActivityPerformanceView != null) 'travelActivityPerformanceView': travelActivityPerformanceView,
+      if (userInterest != null) 'userInterest': userInterest,
+      if (userList != null) 'userList': userList,
+      if (userListCustomerType != null) 'userListCustomerType': userListCustomerType,
+      if (userLocationView != null) 'userLocationView': userLocationView,
+      if (video != null) 'video': video,
+      if (visit != null) 'visit': visit,
+      if (webpageView != null) 'webpageView': webpageView,
     };
   }
 }
@@ -93196,7 +93105,7 @@ class GoogleAdsSearchads360V23ServicesSearchSearchAds360FieldsRequest {
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
     final query = this.query;
-    return {'pageSize': ?pageSize, 'pageToken': ?pageToken, 'query': ?query};
+    return {if (pageSize != null) 'pageSize': pageSize, if (pageToken != null) 'pageToken': pageToken, if (query != null) 'query': query};
   }
 }
 
@@ -93240,9 +93149,9 @@ class GoogleAdsSearchads360V23ServicesSearchSearchAds360FieldsResponse {
     final results = this.results;
     final totalResultsCount = this.totalResultsCount;
     return {
-      'nextPageToken': ?nextPageToken,
-      'results': ?results,
-      'totalResultsCount': ?totalResultsCount,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (results != null) 'results': results,
+      if (totalResultsCount != null) 'totalResultsCount': totalResultsCount,
     };
   }
 }
@@ -93303,11 +93212,11 @@ class GoogleAdsSearchads360V23ServicesSearchSearchAds360Request {
     final searchSettings = this.searchSettings;
     final validateOnly = this.validateOnly;
     return {
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'query': ?query,
-      'searchSettings': ?searchSettings,
-      'validateOnly': ?validateOnly,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (query != null) 'query': query,
+      if (searchSettings != null) 'searchSettings': searchSettings,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -93468,18 +93377,18 @@ class GoogleAdsSearchads360V23ServicesSearchSearchAds360Response {
     final summaryRow = this.summaryRow;
     final totalResultsCount = this.totalResultsCount;
     return {
-      'conversionCustomDimensionHeaders': ?conversionCustomDimensionHeaders,
-      'conversionCustomMetricHeaders': ?conversionCustomMetricHeaders,
-      'customColumnHeaders': ?customColumnHeaders,
-      'fieldMask': ?fieldMask,
-      'metricAttributes': ?metricAttributes,
-      'nextPageToken': ?nextPageToken,
-      'queryResourceConsumption': ?queryResourceConsumption,
-      'rawEventConversionDimensionHeaders': ?rawEventConversionDimensionHeaders,
-      'rawEventConversionMetricHeaders': ?rawEventConversionMetricHeaders,
-      'results': ?results,
-      'summaryRow': ?summaryRow,
-      'totalResultsCount': ?totalResultsCount,
+      if (conversionCustomDimensionHeaders != null) 'conversionCustomDimensionHeaders': conversionCustomDimensionHeaders,
+      if (conversionCustomMetricHeaders != null) 'conversionCustomMetricHeaders': conversionCustomMetricHeaders,
+      if (customColumnHeaders != null) 'customColumnHeaders': customColumnHeaders,
+      if (fieldMask != null) 'fieldMask': fieldMask,
+      if (metricAttributes != null) 'metricAttributes': metricAttributes,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (queryResourceConsumption != null) 'queryResourceConsumption': queryResourceConsumption,
+      if (rawEventConversionDimensionHeaders != null) 'rawEventConversionDimensionHeaders': rawEventConversionDimensionHeaders,
+      if (rawEventConversionMetricHeaders != null) 'rawEventConversionMetricHeaders': rawEventConversionMetricHeaders,
+      if (results != null) 'results': results,
+      if (summaryRow != null) 'summaryRow': summaryRow,
+      if (totalResultsCount != null) 'totalResultsCount': totalResultsCount,
     };
   }
 }
@@ -93521,9 +93430,9 @@ class GoogleAdsSearchads360V23ServicesSearchSettings {
     final returnSummaryRow = this.returnSummaryRow;
     final returnTotalResultsCount = this.returnTotalResultsCount;
     return {
-      'omitResults': ?omitResults,
-      'returnSummaryRow': ?returnSummaryRow,
-      'returnTotalResultsCount': ?returnTotalResultsCount,
+      if (omitResults != null) 'omitResults': omitResults,
+      if (returnSummaryRow != null) 'returnSummaryRow': returnSummaryRow,
+      if (returnTotalResultsCount != null) 'returnTotalResultsCount': returnTotalResultsCount,
     };
   }
 }
@@ -93556,8 +93465,8 @@ class GoogleAdsSearchads360V23ServicesSessionAttributeKeyValuePair {
     final sessionAttributeKey = this.sessionAttributeKey;
     final sessionAttributeValue = this.sessionAttributeValue;
     return {
-      'sessionAttributeKey': ?sessionAttributeKey,
-      'sessionAttributeValue': ?sessionAttributeValue,
+      if (sessionAttributeKey != null) 'sessionAttributeKey': sessionAttributeKey,
+      if (sessionAttributeValue != null) 'sessionAttributeValue': sessionAttributeValue,
     };
   }
 }
@@ -93590,7 +93499,7 @@ class GoogleAdsSearchads360V23ServicesSessionAttributesKeyValuePairs {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keyValuePairs = this.keyValuePairs;
-    return {'keyValuePairs': ?keyValuePairs};
+    return {if (keyValuePairs != null) 'keyValuePairs': keyValuePairs};
   }
 }
 
@@ -93624,7 +93533,7 @@ class GoogleAdsSearchads360V23ServicesSharedCriterionOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -93673,10 +93582,10 @@ class GoogleAdsSearchads360V23ServicesSharedSetOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -93696,7 +93605,7 @@ class GoogleAdsSearchads360V23ServicesSiteSeed {
 
   core.Map<core.String, core.dynamic> toJson() {
     final site = this.site;
-    return {'site': ?site};
+    return {if (site != null) 'site': site};
   }
 }
 
@@ -93731,8 +93640,8 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignEligibleDetails {
     final endDateTime = this.endDateTime;
     final lastImpressionDateTime = this.lastImpressionDateTime;
     return {
-      'endDateTime': ?endDateTime,
-      'lastImpressionDateTime': ?lastImpressionDateTime,
+      if (endDateTime != null) 'endDateTime': endDateTime,
+      if (lastImpressionDateTime != null) 'lastImpressionDateTime': lastImpressionDateTime,
     };
   }
 }
@@ -93753,7 +93662,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignEndedDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final endDateTime = this.endDateTime;
-    return {'endDateTime': ?endDateTime};
+    return {if (endDateTime != null) 'endDateTime': endDateTime};
   }
 }
 
@@ -93785,7 +93694,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignNotEligibleDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final notEligibleReason = this.notEligibleReason;
-    return {'notEligibleReason': ?notEligibleReason};
+    return {if (notEligibleReason != null) 'notEligibleReason': notEligibleReason};
   }
 }
 
@@ -93807,7 +93716,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignPausedDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pausedDateTime = this.pausedDateTime;
-    return {'pausedDateTime': ?pausedDateTime};
+    return {if (pausedDateTime != null) 'pausedDateTime': pausedDateTime};
   }
 }
 
@@ -93829,7 +93738,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignRemovedDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final removedDateTime = this.removedDateTime;
-    return {'removedDateTime': ?removedDateTime};
+    return {if (removedDateTime != null) 'removedDateTime': removedDateTime};
   }
 }
 
@@ -93861,7 +93770,7 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignSettingOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final update = this.update;
     final updateMask = this.updateMask;
-    return {'update': ?update, 'updateMask': ?updateMask};
+    return {if (update != null) 'update': update, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -93981,14 +93890,14 @@ class GoogleAdsSearchads360V23ServicesSmartCampaignSuggestionInfo {
     final locationList = this.locationList;
     final proximity = this.proximity;
     return {
-      'adSchedules': ?adSchedules,
-      'businessContext': ?businessContext,
-      'businessProfileLocation': ?businessProfileLocation,
-      'finalUrl': ?finalUrl,
-      'keywordThemes': ?keywordThemes,
-      'languageCode': ?languageCode,
-      'locationList': ?locationList,
-      'proximity': ?proximity,
+      if (adSchedules != null) 'adSchedules': adSchedules,
+      if (businessContext != null) 'businessContext': businessContext,
+      if (businessProfileLocation != null) 'businessProfileLocation': businessProfileLocation,
+      if (finalUrl != null) 'finalUrl': finalUrl,
+      if (keywordThemes != null) 'keywordThemes': keywordThemes,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (locationList != null) 'locationList': locationList,
+      if (proximity != null) 'proximity': proximity,
     };
   }
 }
@@ -94015,7 +93924,7 @@ class GoogleAdsSearchads360V23ServicesStartIdentityVerificationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final verificationProgram = this.verificationProgram;
-    return {'verificationProgram': ?verificationProgram};
+    return {if (verificationProgram != null) 'verificationProgram': verificationProgram};
   }
 }
 
@@ -94070,10 +93979,10 @@ class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsRequest {
     final locale = this.locale;
     final locationNames = this.locationNames;
     return {
-      'countryCode': ?countryCode,
-      'geoTargets': ?geoTargets,
-      'locale': ?locale,
-      'locationNames': ?locationNames,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (geoTargets != null) 'geoTargets': geoTargets,
+      if (locale != null) 'locale': locale,
+      if (locationNames != null) 'locationNames': locationNames,
     };
   }
 }
@@ -94104,7 +94013,7 @@ class GoogleAdsSearchads360V23ServicesSuggestGeoTargetConstantsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final geoTargetConstantSuggestions = this.geoTargetConstantSuggestions;
-    return {'geoTargetConstantSuggestions': ?geoTargetConstantSuggestions};
+    return {if (geoTargetConstantSuggestions != null) 'geoTargetConstantSuggestions': geoTargetConstantSuggestions};
   }
 }
 
@@ -94145,9 +94054,9 @@ class GoogleAdsSearchads360V23ServicesSuggestKeywordThemeConstantsRequest {
     final languageCode = this.languageCode;
     final queryText = this.queryText;
     return {
-      'countryCode': ?countryCode,
-      'languageCode': ?languageCode,
-      'queryText': ?queryText,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (queryText != null) 'queryText': queryText,
     };
   }
 }
@@ -94178,7 +94087,7 @@ class GoogleAdsSearchads360V23ServicesSuggestKeywordThemeConstantsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keywordThemeConstants = this.keywordThemeConstants;
-    return {'keywordThemeConstants': ?keywordThemeConstants};
+    return {if (keywordThemeConstants != null) 'keywordThemeConstants': keywordThemeConstants};
   }
 }
 
@@ -94209,7 +94118,7 @@ class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestionInfo = this.suggestionInfo;
-    return {'suggestionInfo': ?suggestionInfo};
+    return {if (suggestionInfo != null) 'suggestionInfo': suggestionInfo};
   }
 }
 
@@ -94240,7 +94149,7 @@ class GoogleAdsSearchads360V23ServicesSuggestKeywordThemesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keywordThemes = this.keywordThemes;
-    return {'keywordThemes': ?keywordThemes};
+    return {if (keywordThemes != null) 'keywordThemes': keywordThemes};
   }
 }
 
@@ -94271,7 +94180,7 @@ class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignAdRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestionInfo = this.suggestionInfo;
-    return {'suggestionInfo': ?suggestionInfo};
+    return {if (suggestionInfo != null) 'suggestionInfo': suggestionInfo};
   }
 }
 
@@ -94296,7 +94205,7 @@ class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignAdResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adInfo = this.adInfo;
-    return {'adInfo': ?adInfo};
+    return {if (adInfo != null) 'adInfo': adInfo};
   }
 }
 
@@ -94332,7 +94241,7 @@ class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final campaign = this.campaign;
     final suggestionInfo = this.suggestionInfo;
-    return {'campaign': ?campaign, 'suggestionInfo': ?suggestionInfo};
+    return {if (campaign != null) 'campaign': campaign, if (suggestionInfo != null) 'suggestionInfo': suggestionInfo};
   }
 }
 
@@ -94390,7 +94299,7 @@ class GoogleAdsSearchads360V23ServicesSuggestSmartCampaignBudgetOptionsResponse 
     final high = this.high;
     final low = this.low;
     final recommended = this.recommended;
-    return {'high': ?high, 'low': ?low, 'recommended': ?recommended};
+    return {if (high != null) 'high': high, if (low != null) 'low': low, if (recommended != null) 'recommended': recommended};
   }
 }
 
@@ -94428,7 +94337,7 @@ class GoogleAdsSearchads360V23ServicesSuggestTravelAssetsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final languageOption = this.languageOption;
     final placeIds = this.placeIds;
-    return {'languageOption': ?languageOption, 'placeIds': ?placeIds};
+    return {if (languageOption != null) 'languageOption': languageOption, if (placeIds != null) 'placeIds': placeIds};
   }
 }
 
@@ -94457,7 +94366,7 @@ class GoogleAdsSearchads360V23ServicesSuggestTravelAssetsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hotelAssetSuggestions = this.hotelAssetSuggestions;
-    return {'hotelAssetSuggestions': ?hotelAssetSuggestions};
+    return {if (hotelAssetSuggestions != null) 'hotelAssetSuggestions': hotelAssetSuggestions};
   }
 }
 
@@ -94480,7 +94389,7 @@ class GoogleAdsSearchads360V23ServicesSurfaceTargeting {
 
   core.Map<core.String, core.dynamic> toJson() {
     final surfaces = this.surfaces;
-    return {'surfaces': ?surfaces};
+    return {if (surfaces != null) 'surfaces': surfaces};
   }
 }
 
@@ -94522,8 +94431,8 @@ class GoogleAdsSearchads360V23ServicesSurfaceTargetingCombinations {
     final availableTargetingCombinations = this.availableTargetingCombinations;
     final defaultTargeting = this.defaultTargeting;
     return {
-      'availableTargetingCombinations': ?availableTargetingCombinations,
-      'defaultTargeting': ?defaultTargeting,
+      if (availableTargetingCombinations != null) 'availableTargetingCombinations': availableTargetingCombinations,
+      if (defaultTargeting != null) 'defaultTargeting': defaultTargeting,
     };
   }
 }
@@ -94575,8 +94484,8 @@ class GoogleAdsSearchads360V23ServicesSurveyDissatisfied {
     final otherReasonComment = this.otherReasonComment;
     final surveyDissatisfiedReason = this.surveyDissatisfiedReason;
     return {
-      'otherReasonComment': ?otherReasonComment,
-      'surveyDissatisfiedReason': ?surveyDissatisfiedReason,
+      if (otherReasonComment != null) 'otherReasonComment': otherReasonComment,
+      if (surveyDissatisfiedReason != null) 'surveyDissatisfiedReason': surveyDissatisfiedReason,
     };
   }
 }
@@ -94623,8 +94532,8 @@ class GoogleAdsSearchads360V23ServicesSurveySatisfied {
     final otherReasonComment = this.otherReasonComment;
     final surveySatisfiedReason = this.surveySatisfiedReason;
     return {
-      'otherReasonComment': ?otherReasonComment,
-      'surveySatisfiedReason': ?surveySatisfiedReason,
+      if (otherReasonComment != null) 'otherReasonComment': otherReasonComment,
+      if (surveySatisfiedReason != null) 'surveySatisfiedReason': surveySatisfiedReason,
     };
   }
 }
@@ -94662,7 +94571,7 @@ class GoogleAdsSearchads360V23ServicesTargetFrequencySettings {
   core.Map<core.String, core.dynamic> toJson() {
     final targetFrequency = this.targetFrequency;
     final timeUnit = this.timeUnit;
-    return {'targetFrequency': ?targetFrequency, 'timeUnit': ?timeUnit};
+    return {if (targetFrequency != null) 'targetFrequency': targetFrequency, if (timeUnit != null) 'timeUnit': timeUnit};
   }
 }
 
@@ -94800,13 +94709,13 @@ class GoogleAdsSearchads360V23ServicesTargeting {
     final plannableLocationId = this.plannableLocationId;
     final plannableLocationIds = this.plannableLocationIds;
     return {
-      'ageRange': ?ageRange,
-      'audienceTargeting': ?audienceTargeting,
-      'devices': ?devices,
-      'genders': ?genders,
-      'network': ?network,
-      'plannableLocationId': ?plannableLocationId,
-      'plannableLocationIds': ?plannableLocationIds,
+      if (ageRange != null) 'ageRange': ageRange,
+      if (audienceTargeting != null) 'audienceTargeting': audienceTargeting,
+      if (devices != null) 'devices': devices,
+      if (genders != null) 'genders': genders,
+      if (network != null) 'network': network,
+      if (plannableLocationId != null) 'plannableLocationId': plannableLocationId,
+      if (plannableLocationIds != null) 'plannableLocationIds': plannableLocationIds,
     };
   }
 }
@@ -94915,14 +94824,14 @@ class GoogleAdsSearchads360V23ServicesTargetingSuggestionMetrics {
     final potentialYoutubeReach = this.potentialYoutubeReach;
     final userInterests = this.userInterests;
     return {
-      'ageRanges': ?ageRanges,
-      'coverage': ?coverage,
-      'gender': ?gender,
-      'index': ?index,
-      'locations': ?locations,
-      'parentalStatus': ?parentalStatus,
-      'potentialYoutubeReach': ?potentialYoutubeReach,
-      'userInterests': ?userInterests,
+      if (ageRanges != null) 'ageRanges': ageRanges,
+      if (coverage != null) 'coverage': coverage,
+      if (gender != null) 'gender': gender,
+      if (index != null) 'index': index,
+      if (locations != null) 'locations': locations,
+      if (parentalStatus != null) 'parentalStatus': parentalStatus,
+      if (potentialYoutubeReach != null) 'potentialYoutubeReach': potentialYoutubeReach,
+      if (userInterests != null) 'userInterests': userInterests,
     };
   }
 }
@@ -94957,7 +94866,7 @@ class GoogleAdsSearchads360V23ServicesUnusableAdGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final adGroup = this.adGroup;
     final campaign = this.campaign;
-    return {'adGroup': ?adGroup, 'campaign': ?campaign};
+    return {if (adGroup != null) 'adGroup': adGroup, if (campaign != null) 'campaign': campaign};
   }
 }
 
@@ -94998,7 +94907,7 @@ class GoogleAdsSearchads360V23ServicesUpdateDataLinkRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dataLinkStatus = this.dataLinkStatus;
     final resourceName = this.resourceName;
-    return {'dataLinkStatus': ?dataLinkStatus, 'resourceName': ?resourceName};
+    return {if (dataLinkStatus != null) 'dataLinkStatus': dataLinkStatus, if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -95052,8 +94961,8 @@ class GoogleAdsSearchads360V23ServicesUpdateProductLinkInvitationRequest {
     final productLinkInvitationStatus = this.productLinkInvitationStatus;
     final resourceName = this.resourceName;
     return {
-      'productLinkInvitationStatus': ?productLinkInvitationStatus,
-      'resourceName': ?resourceName,
+      if (productLinkInvitationStatus != null) 'productLinkInvitationStatus': productLinkInvitationStatus,
+      if (resourceName != null) 'resourceName': resourceName,
     };
   }
 }
@@ -95073,7 +94982,7 @@ class GoogleAdsSearchads360V23ServicesUpdateProductLinkInvitationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -95124,9 +95033,9 @@ class GoogleAdsSearchads360V23ServicesUploadCallConversionsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'conversions': ?conversions,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (conversions != null) 'conversions': conversions,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -95173,7 +95082,7 @@ class GoogleAdsSearchads360V23ServicesUploadCallConversionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
-    return {'partialFailureError': ?partialFailureError, 'results': ?results};
+    return {if (partialFailureError != null) 'partialFailureError': partialFailureError, if (results != null) 'results': results};
   }
 }
 
@@ -95237,10 +95146,10 @@ class GoogleAdsSearchads360V23ServicesUploadClickConversionsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'conversions': ?conversions,
-      'jobId': ?jobId,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (conversions != null) 'conversions': conversions,
+      if (jobId != null) 'jobId': jobId,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -95294,9 +95203,9 @@ class GoogleAdsSearchads360V23ServicesUploadClickConversionsResponse {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
     return {
-      'jobId': ?jobId,
-      'partialFailureError': ?partialFailureError,
-      'results': ?results,
+      if (jobId != null) 'jobId': jobId,
+      if (partialFailureError != null) 'partialFailureError': partialFailureError,
+      if (results != null) 'results': results,
     };
   }
 }
@@ -95365,10 +95274,10 @@ class GoogleAdsSearchads360V23ServicesUploadConversionAdjustmentsRequest {
     final partialFailure = this.partialFailure;
     final validateOnly = this.validateOnly;
     return {
-      'conversionAdjustments': ?conversionAdjustments,
-      'jobId': ?jobId,
-      'partialFailure': ?partialFailure,
-      'validateOnly': ?validateOnly,
+      if (conversionAdjustments != null) 'conversionAdjustments': conversionAdjustments,
+      if (jobId != null) 'jobId': jobId,
+      if (partialFailure != null) 'partialFailure': partialFailure,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -95427,9 +95336,9 @@ class GoogleAdsSearchads360V23ServicesUploadConversionAdjustmentsResponse {
     final partialFailureError = this.partialFailureError;
     final results = this.results;
     return {
-      'jobId': ?jobId,
-      'partialFailureError': ?partialFailureError,
-      'results': ?results,
+      if (jobId != null) 'jobId': jobId,
+      if (partialFailureError != null) 'partialFailureError': partialFailureError,
+      if (results != null) 'results': results,
     };
   }
 }
@@ -95473,8 +95382,8 @@ class GoogleAdsSearchads360V23ServicesUploadUserDataRequest {
     final customerMatchUserListMetadata = this.customerMatchUserListMetadata;
     final operations = this.operations;
     return {
-      'customerMatchUserListMetadata': ?customerMatchUserListMetadata,
-      'operations': ?operations,
+      if (customerMatchUserListMetadata != null) 'customerMatchUserListMetadata': customerMatchUserListMetadata,
+      if (operations != null) 'operations': operations,
     };
   }
 }
@@ -95506,8 +95415,8 @@ class GoogleAdsSearchads360V23ServicesUploadUserDataResponse {
     final receivedOperationsCount = this.receivedOperationsCount;
     final uploadDateTime = this.uploadDateTime;
     return {
-      'receivedOperationsCount': ?receivedOperationsCount,
-      'uploadDateTime': ?uploadDateTime,
+      if (receivedOperationsCount != null) 'receivedOperationsCount': receivedOperationsCount,
+      if (uploadDateTime != null) 'uploadDateTime': uploadDateTime,
     };
   }
 }
@@ -95524,7 +95433,7 @@ class GoogleAdsSearchads360V23ServicesUrlSeed {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -95555,7 +95464,7 @@ class GoogleAdsSearchads360V23ServicesUserDataOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -95592,7 +95501,7 @@ class GoogleAdsSearchads360V23ServicesUserListCustomerTypeOperation {
   core.Map<core.String, core.dynamic> toJson() {
     final create = this.create;
     final remove = this.remove;
-    return {'create': ?create, 'remove': ?remove};
+    return {if (create != null) 'create': create, if (remove != null) 'remove': remove};
   }
 }
 
@@ -95640,10 +95549,10 @@ class GoogleAdsSearchads360V23ServicesUserListOperation {
     final update = this.update;
     final updateMask = this.updateMask;
     return {
-      'create': ?create,
-      'remove': ?remove,
-      'update': ?update,
-      'updateMask': ?updateMask,
+      if (create != null) 'create': create,
+      if (remove != null) 'remove': remove,
+      if (update != null) 'update': update,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -95670,7 +95579,7 @@ class GoogleAdsSearchads360V23ServicesYouTubeSelectLineUp {
   core.Map<core.String, core.dynamic> toJson() {
     final lineupId = this.lineupId;
     final lineupName = this.lineupName;
-    return {'lineupId': ?lineupId, 'lineupName': ?lineupName};
+    return {if (lineupId != null) 'lineupId': lineupId, if (lineupName != null) 'lineupName': lineupName};
   }
 }
 
@@ -95686,7 +95595,7 @@ class GoogleAdsSearchads360V23ServicesYouTubeSelectSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lineupId = this.lineupId;
-    return {'lineupId': ?lineupId};
+    return {if (lineupId != null) 'lineupId': lineupId};
   }
 }
 
@@ -95765,11 +95674,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }

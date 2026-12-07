@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Cluster Director API lets you deploy, manage, and monitor clusters that
@@ -111,7 +111,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -174,11 +174,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -238,9 +238,9 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/clusters';
@@ -283,8 +283,8 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -318,7 +318,7 @@ class ProjectsLocationsClustersResource {
   /// this method will complete with the same error.
   async.Future<Cluster> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -374,11 +374,11 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/clusters';
@@ -432,9 +432,9 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -491,7 +491,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -529,7 +529,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -565,7 +565,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -620,13 +620,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -667,7 +665,7 @@ class BootDisk {
   core.Map<core.String, core.dynamic> toJson() {
     final sizeGb = this.sizeGb;
     final type = this.type;
-    return {'sizeGb': ?sizeGb, 'type': ?type};
+    return {if (sizeGb != null) 'sizeGb': sizeGb, if (type != null) 'type': type};
   }
 }
 
@@ -686,7 +684,7 @@ class BucketReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bucket = this.bucket;
-    return {'bucket': ?bucket};
+    return {if (bucket != null) 'bucket': bucket};
   }
 }
 
@@ -857,17 +855,17 @@ class Cluster {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'computeResources': ?computeResources,
-      'createTime': ?createTime,
-      'description': ?description,
-      'labels': ?labels,
-      'name': ?name,
-      'networkResources': ?networkResources,
-      'orchestrator': ?orchestrator,
-      'reconciling': ?reconciling,
-      'storageResources': ?storageResources,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (computeResources != null) 'computeResources': computeResources,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (networkResources != null) 'networkResources': networkResources,
+      if (orchestrator != null) 'orchestrator': orchestrator,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (storageResources != null) 'storageResources': storageResources,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -888,7 +886,7 @@ class ComputeInstance {
 
   core.Map<core.String, core.dynamic> toJson() {
     final instance = this.instance;
-    return {'instance': ?instance};
+    return {if (instance != null) 'instance': instance};
   }
 }
 
@@ -934,9 +932,9 @@ class ComputeInstanceSlurmNodeSet {
     final labels = this.labels;
     final startupScript = this.startupScript;
     return {
-      'bootDisk': ?bootDisk,
-      'labels': ?labels,
-      'startupScript': ?startupScript,
+      if (bootDisk != null) 'bootDisk': bootDisk,
+      if (labels != null) 'labels': labels,
+      if (startupScript != null) 'startupScript': startupScript,
     };
   }
 }
@@ -963,7 +961,7 @@ class ComputeResource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final config = this.config;
-    return {'config': ?config};
+    return {if (config != null) 'config': config};
   }
 }
 
@@ -1030,10 +1028,10 @@ class ComputeResourceConfig {
     final newReservedInstances = this.newReservedInstances;
     final newSpotInstances = this.newSpotInstances;
     return {
-      'newFlexStartInstances': ?newFlexStartInstances,
-      'newOnDemandInstances': ?newOnDemandInstances,
-      'newReservedInstances': ?newReservedInstances,
-      'newSpotInstances': ?newSpotInstances,
+      if (newFlexStartInstances != null) 'newFlexStartInstances': newFlexStartInstances,
+      if (newOnDemandInstances != null) 'newOnDemandInstances': newOnDemandInstances,
+      if (newReservedInstances != null) 'newReservedInstances': newReservedInstances,
+      if (newSpotInstances != null) 'newSpotInstances': newSpotInstances,
     };
   }
 }
@@ -1062,7 +1060,7 @@ class ExistingBucketConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bucket = this.bucket;
-    return {'bucket': ?bucket};
+    return {if (bucket != null) 'bucket': bucket};
   }
 }
 
@@ -1082,7 +1080,7 @@ class ExistingFilestoreConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filestore = this.filestore;
-    return {'filestore': ?filestore};
+    return {if (filestore != null) 'filestore': filestore};
   }
 }
 
@@ -1103,7 +1101,7 @@ class ExistingLustreConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lustre = this.lustre;
-    return {'lustre': ?lustre};
+    return {if (lustre != null) 'lustre': lustre};
   }
 }
 
@@ -1133,7 +1131,7 @@ class ExistingNetworkConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final network = this.network;
     final subnetwork = this.subnetwork;
-    return {'network': ?network, 'subnetwork': ?subnetwork};
+    return {if (network != null) 'network': network, if (subnetwork != null) 'subnetwork': subnetwork};
   }
 }
 
@@ -1163,7 +1161,7 @@ class FileShareConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final capacityGb = this.capacityGb;
     final fileShare = this.fileShare;
-    return {'capacityGb': ?capacityGb, 'fileShare': ?fileShare};
+    return {if (capacityGb != null) 'capacityGb': capacityGb, if (fileShare != null) 'fileShare': fileShare};
   }
 }
 
@@ -1182,7 +1180,7 @@ class FilestoreReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filestore = this.filestore;
-    return {'filestore': ?filestore};
+    return {if (filestore != null) 'filestore': filestore};
   }
 }
 
@@ -1214,7 +1212,7 @@ class GcsAutoclassConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final terminalStorageClass = this.terminalStorageClass;
-    return {'enabled': ?enabled, 'terminalStorageClass': ?terminalStorageClass};
+    return {if (enabled != null) 'enabled': enabled, if (terminalStorageClass != null) 'terminalStorageClass': terminalStorageClass};
   }
 }
 
@@ -1232,7 +1230,7 @@ class GcsHierarchicalNamespaceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -1271,9 +1269,9 @@ class ListClustersResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'clusters': ?clusters,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (clusters != null) 'clusters': clusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1303,7 +1301,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1349,9 +1347,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1375,7 +1373,7 @@ class LustreReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final lustre = this.lustre;
-    return {'lustre': ?lustre};
+    return {if (lustre != null) 'lustre': lustre};
   }
 }
 
@@ -1405,7 +1403,7 @@ class NetworkReference {
   core.Map<core.String, core.dynamic> toJson() {
     final network = this.network;
     final subnetwork = this.subnetwork;
-    return {'network': ?network, 'subnetwork': ?subnetwork};
+    return {if (network != null) 'network': network, if (subnetwork != null) 'subnetwork': subnetwork};
   }
 }
 
@@ -1446,7 +1444,7 @@ class NetworkResource {
   core.Map<core.String, core.dynamic> toJson() {
     final config = this.config;
     final network = this.network;
-    return {'config': ?config, 'network': ?network};
+    return {if (config != null) 'config': config, if (network != null) 'network': network};
   }
 }
 
@@ -1484,7 +1482,7 @@ class NetworkResourceConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final existingNetwork = this.existingNetwork;
     final newNetwork = this.newNetwork;
-    return {'existingNetwork': ?existingNetwork, 'newNetwork': ?newNetwork};
+    return {if (existingNetwork != null) 'existingNetwork': existingNetwork, if (newNetwork != null) 'newNetwork': newNetwork};
   }
 }
 
@@ -1553,10 +1551,10 @@ class NewBucketConfig {
     final hierarchicalNamespace = this.hierarchicalNamespace;
     final storageClass = this.storageClass;
     return {
-      'autoclass': ?autoclass,
-      'bucket': ?bucket,
-      'hierarchicalNamespace': ?hierarchicalNamespace,
-      'storageClass': ?storageClass,
+      if (autoclass != null) 'autoclass': autoclass,
+      if (bucket != null) 'bucket': bucket,
+      if (hierarchicalNamespace != null) 'hierarchicalNamespace': hierarchicalNamespace,
+      if (storageClass != null) 'storageClass': storageClass,
     };
   }
 }
@@ -1636,11 +1634,11 @@ class NewFilestoreConfig {
     final protocol = this.protocol;
     final tier = this.tier;
     return {
-      'description': ?description,
-      'fileShares': ?fileShares,
-      'filestore': ?filestore,
-      'protocol': ?protocol,
-      'tier': ?tier,
+      if (description != null) 'description': description,
+      if (fileShares != null) 'fileShares': fileShares,
+      if (filestore != null) 'filestore': filestore,
+      if (protocol != null) 'protocol': protocol,
+      if (tier != null) 'tier': tier,
     };
   }
 }
@@ -1685,9 +1683,9 @@ class NewFlexStartInstancesConfig {
     final maxDuration = this.maxDuration;
     final zone = this.zone;
     return {
-      'machineType': ?machineType,
-      'maxDuration': ?maxDuration,
-      'zone': ?zone,
+      if (machineType != null) 'machineType': machineType,
+      if (maxDuration != null) 'maxDuration': maxDuration,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -1759,11 +1757,11 @@ class NewLustreConfig {
     final lustre = this.lustre;
     final perUnitStorageThroughput = this.perUnitStorageThroughput;
     return {
-      'capacityGb': ?capacityGb,
-      'description': ?description,
-      'filesystem': ?filesystem,
-      'lustre': ?lustre,
-      'perUnitStorageThroughput': ?perUnitStorageThroughput,
+      if (capacityGb != null) 'capacityGb': capacityGb,
+      if (description != null) 'description': description,
+      if (filesystem != null) 'filesystem': filesystem,
+      if (lustre != null) 'lustre': lustre,
+      if (perUnitStorageThroughput != null) 'perUnitStorageThroughput': perUnitStorageThroughput,
     };
   }
 }
@@ -1795,7 +1793,7 @@ class NewNetworkConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final network = this.network;
-    return {'description': ?description, 'network': ?network};
+    return {if (description != null) 'description': description, if (network != null) 'network': network};
   }
 }
 
@@ -1828,7 +1826,7 @@ class NewOnDemandInstancesConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final machineType = this.machineType;
     final zone = this.zone;
-    return {'machineType': ?machineType, 'zone': ?zone};
+    return {if (machineType != null) 'machineType': machineType, if (zone != null) 'zone': zone};
   }
 }
 
@@ -1849,7 +1847,7 @@ class NewReservedInstancesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reservation = this.reservation;
-    return {'reservation': ?reservation};
+    return {if (reservation != null) 'reservation': reservation};
   }
 }
 
@@ -1897,9 +1895,9 @@ class NewSpotInstancesConfig {
     final terminationAction = this.terminationAction;
     final zone = this.zone;
     return {
-      'machineType': ?machineType,
-      'terminationAction': ?terminationAction,
-      'zone': ?zone,
+      if (machineType != null) 'machineType': machineType,
+      if (terminationAction != null) 'terminationAction': terminationAction,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -1973,11 +1971,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -2004,7 +2002,7 @@ class Orchestrator {
 
   core.Map<core.String, core.dynamic> toJson() {
     final slurm = this.slurm;
-    return {'slurm': ?slurm};
+    return {if (slurm != null) 'slurm': slurm};
   }
 }
 
@@ -2136,16 +2134,16 @@ class SlurmLoginNodes {
     final storageConfigs = this.storageConfigs;
     final zone = this.zone;
     return {
-      'bootDisk': ?bootDisk,
-      'count': ?count,
-      'enableOsLogin': ?enableOsLogin,
-      'enablePublicIps': ?enablePublicIps,
-      'instances': ?instances,
-      'labels': ?labels,
-      'machineType': ?machineType,
-      'startupScript': ?startupScript,
-      'storageConfigs': ?storageConfigs,
-      'zone': ?zone,
+      if (bootDisk != null) 'bootDisk': bootDisk,
+      if (count != null) 'count': count,
+      if (enableOsLogin != null) 'enableOsLogin': enableOsLogin,
+      if (enablePublicIps != null) 'enablePublicIps': enablePublicIps,
+      if (instances != null) 'instances': instances,
+      if (labels != null) 'labels': labels,
+      if (machineType != null) 'machineType': machineType,
+      if (startupScript != null) 'startupScript': startupScript,
+      if (storageConfigs != null) 'storageConfigs': storageConfigs,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -2239,12 +2237,12 @@ class SlurmNodeSet {
     final staticNodeCount = this.staticNodeCount;
     final storageConfigs = this.storageConfigs;
     return {
-      'computeId': ?computeId,
-      'computeInstance': ?computeInstance,
-      'id': ?id,
-      'maxDynamicNodeCount': ?maxDynamicNodeCount,
-      'staticNodeCount': ?staticNodeCount,
-      'storageConfigs': ?storageConfigs,
+      if (computeId != null) 'computeId': computeId,
+      if (computeInstance != null) 'computeInstance': computeInstance,
+      if (id != null) 'id': id,
+      if (maxDynamicNodeCount != null) 'maxDynamicNodeCount': maxDynamicNodeCount,
+      if (staticNodeCount != null) 'staticNodeCount': staticNodeCount,
+      if (storageConfigs != null) 'storageConfigs': storageConfigs,
     };
   }
 }
@@ -2348,12 +2346,12 @@ class SlurmOrchestrator {
     final partitions = this.partitions;
     final prologBashScripts = this.prologBashScripts;
     return {
-      'defaultPartition': ?defaultPartition,
-      'epilogBashScripts': ?epilogBashScripts,
-      'loginNodes': ?loginNodes,
-      'nodeSets': ?nodeSets,
-      'partitions': ?partitions,
-      'prologBashScripts': ?prologBashScripts,
+      if (defaultPartition != null) 'defaultPartition': defaultPartition,
+      if (epilogBashScripts != null) 'epilogBashScripts': epilogBashScripts,
+      if (loginNodes != null) 'loginNodes': loginNodes,
+      if (nodeSets != null) 'nodeSets': nodeSets,
+      if (partitions != null) 'partitions': partitions,
+      if (prologBashScripts != null) 'prologBashScripts': prologBashScripts,
     };
   }
 }
@@ -2392,7 +2390,7 @@ class SlurmPartition {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final nodeSetIds = this.nodeSetIds;
-    return {'id': ?id, 'nodeSetIds': ?nodeSetIds};
+    return {if (id != null) 'id': id, if (nodeSetIds != null) 'nodeSetIds': nodeSetIds};
   }
 }
 
@@ -2430,7 +2428,7 @@ class StorageConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final localMount = this.localMount;
-    return {'id': ?id, 'localMount': ?localMount};
+    return {if (id != null) 'id': id, if (localMount != null) 'localMount': localMount};
   }
 }
 
@@ -2503,10 +2501,10 @@ class StorageResource {
     final filestore = this.filestore;
     final lustre = this.lustre;
     return {
-      'bucket': ?bucket,
-      'config': ?config,
-      'filestore': ?filestore,
-      'lustre': ?lustre,
+      if (bucket != null) 'bucket': bucket,
+      if (config != null) 'config': config,
+      if (filestore != null) 'filestore': filestore,
+      if (lustre != null) 'lustre': lustre,
     };
   }
 }
@@ -2600,12 +2598,12 @@ class StorageResourceConfig {
     final newFilestore = this.newFilestore;
     final newLustre = this.newLustre;
     return {
-      'existingBucket': ?existingBucket,
-      'existingFilestore': ?existingFilestore,
-      'existingLustre': ?existingLustre,
-      'newBucket': ?newBucket,
-      'newFilestore': ?newFilestore,
-      'newLustre': ?newLustre,
+      if (existingBucket != null) 'existingBucket': existingBucket,
+      if (existingFilestore != null) 'existingFilestore': existingFilestore,
+      if (existingLustre != null) 'existingLustre': existingLustre,
+      if (newBucket != null) 'newBucket': newBucket,
+      if (newFilestore != null) 'newFilestore': newFilestore,
+      if (newLustre != null) 'newLustre': newLustre,
     };
   }
 }

@@ -7,8 +7,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:googleapis_auth/googleapis_auth.dart';
-import 'package:googleapis_auth/src/adc_utils.dart'
+import 'package:googleapis_auth_compat/googleapis_auth.dart';
+import 'package:googleapis_auth_compat/src/adc_utils.dart'
     show fromApplicationsCredentialsFile;
 import 'package:http/http.dart';
 import 'package:test/test.dart';
@@ -35,10 +35,11 @@ Map<String, Object?> externalAccountJson(
   'type': 'external_account',
   'audience': audience,
   'subject_token_type': 'urn:ietf:params:oauth:token-type:jwt',
-  'token_url': ?tokenUrl,
-  'service_account_impersonation_url': ?impersonationUrl,
-  'universe_domain': ?universeDomain,
-  'quota_project_id': ?quotaProjectId,
+  if (tokenUrl != null) 'token_url': tokenUrl,
+  if (impersonationUrl != null)
+    'service_account_impersonation_url': impersonationUrl,
+  if (universeDomain != null) 'universe_domain': universeDomain,
+  if (quotaProjectId != null) 'quota_project_id': quotaProjectId,
   'credential_source': {'file': subjectTokenPath},
   ...overrides,
 };

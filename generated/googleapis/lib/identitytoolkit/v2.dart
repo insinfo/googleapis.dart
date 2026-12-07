@@ -47,13 +47,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Identity Toolkit API lets you use open standards to verify a
@@ -124,7 +124,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts:revokeToken';
@@ -171,7 +171,7 @@ class AccountsMfaEnrollmentResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts/mfaEnrollment:finalize';
@@ -211,7 +211,7 @@ class AccountsMfaEnrollmentResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts/mfaEnrollment:start';
@@ -249,7 +249,7 @@ class AccountsMfaEnrollmentResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts/mfaEnrollment:withdraw';
@@ -293,7 +293,7 @@ class AccountsMfaSignInResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts/mfaSignIn:finalize';
@@ -331,7 +331,7 @@ class AccountsMfaSignInResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts/mfaSignIn:start';
@@ -383,9 +383,9 @@ class DefaultSupportedIdpsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/defaultSupportedIdps';
@@ -439,7 +439,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -487,8 +487,8 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -545,8 +545,8 @@ class ProjectsDefaultSupportedIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'idpId': ?idpId == null ? null : [idpId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (idpId != null) 'idpId': [idpId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -588,7 +588,7 @@ class ProjectsDefaultSupportedIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -629,7 +629,7 @@ class ProjectsDefaultSupportedIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -679,9 +679,9 @@ class ProjectsDefaultSupportedIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -733,8 +733,8 @@ class ProjectsDefaultSupportedIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -793,7 +793,7 @@ class ProjectsIdentityPlatformResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -849,10 +849,8 @@ class ProjectsInboundSamlConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'inboundSamlConfigId': ?inboundSamlConfigId == null
-          ? null
-          : [inboundSamlConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (inboundSamlConfigId != null) 'inboundSamlConfigId': [inboundSamlConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/inboundSamlConfigs';
@@ -891,7 +889,7 @@ class ProjectsInboundSamlConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -929,7 +927,7 @@ class ProjectsInboundSamlConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -976,9 +974,9 @@ class ProjectsInboundSamlConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/inboundSamlConfigs';
@@ -1026,8 +1024,8 @@ class ProjectsInboundSamlConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1080,8 +1078,8 @@ class ProjectsOauthIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'oauthIdpConfigId': ?oauthIdpConfigId == null ? null : [oauthIdpConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (oauthIdpConfigId != null) 'oauthIdpConfigId': [oauthIdpConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/oauthIdpConfigs';
@@ -1120,7 +1118,7 @@ class ProjectsOauthIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1158,7 +1156,7 @@ class ProjectsOauthIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1205,9 +1203,9 @@ class ProjectsOauthIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/oauthIdpConfigs';
@@ -1255,8 +1253,8 @@ class ProjectsOauthIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1315,7 +1313,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/tenants';
@@ -1355,7 +1353,7 @@ class ProjectsTenantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1394,7 +1392,7 @@ class ProjectsTenantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1442,7 +1440,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1490,9 +1488,9 @@ class ProjectsTenantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/tenants';
@@ -1542,8 +1540,8 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1591,7 +1589,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1639,7 +1637,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1697,8 +1695,8 @@ class ProjectsTenantsDefaultSupportedIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'idpId': ?idpId == null ? null : [idpId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (idpId != null) 'idpId': [idpId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1740,7 +1738,7 @@ class ProjectsTenantsDefaultSupportedIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1781,7 +1779,7 @@ class ProjectsTenantsDefaultSupportedIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1831,9 +1829,9 @@ class ProjectsTenantsDefaultSupportedIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1885,8 +1883,8 @@ class ProjectsTenantsDefaultSupportedIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1939,10 +1937,8 @@ class ProjectsTenantsInboundSamlConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'inboundSamlConfigId': ?inboundSamlConfigId == null
-          ? null
-          : [inboundSamlConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (inboundSamlConfigId != null) 'inboundSamlConfigId': [inboundSamlConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/inboundSamlConfigs';
@@ -1982,7 +1978,7 @@ class ProjectsTenantsInboundSamlConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2021,7 +2017,7 @@ class ProjectsTenantsInboundSamlConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2068,9 +2064,9 @@ class ProjectsTenantsInboundSamlConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/inboundSamlConfigs';
@@ -2119,8 +2115,8 @@ class ProjectsTenantsInboundSamlConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2173,8 +2169,8 @@ class ProjectsTenantsOauthIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'oauthIdpConfigId': ?oauthIdpConfigId == null ? null : [oauthIdpConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (oauthIdpConfigId != null) 'oauthIdpConfigId': [oauthIdpConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/oauthIdpConfigs';
@@ -2214,7 +2210,7 @@ class ProjectsTenantsOauthIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2253,7 +2249,7 @@ class ProjectsTenantsOauthIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2300,9 +2296,9 @@ class ProjectsTenantsOauthIdpConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/oauthIdpConfigs';
@@ -2351,8 +2347,8 @@ class ProjectsTenantsOauthIdpConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2395,8 +2391,8 @@ class V2Resource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'tenantId': ?tenantId == null ? null : [tenantId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (tenantId != null) 'tenantId': [tenantId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/passwordPolicy';
@@ -2448,10 +2444,10 @@ class V2Resource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clientType': ?clientType == null ? null : [clientType],
-      'tenantId': ?tenantId == null ? null : [tenantId],
-      'version': ?version == null ? null : [version],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clientType != null) 'clientType': [clientType],
+      if (tenantId != null) 'tenantId': [tenantId],
+      if (version != null) 'version': [version],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/recaptchaConfig';
@@ -2486,7 +2482,7 @@ class GoogleCloudIdentitytoolkitAdminV2AllowByDefault {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disallowedRegions = this.disallowedRegions;
-    return {'disallowedRegions': ?disallowedRegions};
+    return {if (disallowedRegions != null) 'disallowedRegions': disallowedRegions};
   }
 }
 
@@ -2509,7 +2505,7 @@ class GoogleCloudIdentitytoolkitAdminV2AllowlistOnly {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedRegions = this.allowedRegions;
-    return {'allowedRegions': ?allowedRegions};
+    return {if (allowedRegions != null) 'allowedRegions': allowedRegions};
   }
 }
 
@@ -2525,7 +2521,7 @@ class GoogleCloudIdentitytoolkitAdminV2Anonymous {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -2557,7 +2553,7 @@ class GoogleCloudIdentitytoolkitAdminV2AppleSignInConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final bundleIds = this.bundleIds;
     final codeFlowConfig = this.codeFlowConfig;
-    return {'bundleIds': ?bundleIds, 'codeFlowConfig': ?codeFlowConfig};
+    return {if (bundleIds != null) 'bundleIds': bundleIds, if (codeFlowConfig != null) 'codeFlowConfig': codeFlowConfig};
   }
 }
 
@@ -2604,8 +2600,8 @@ class GoogleCloudIdentitytoolkitAdminV2BlockingFunctionsConfig {
     final forwardInboundCredentials = this.forwardInboundCredentials;
     final triggers = this.triggers;
     return {
-      'forwardInboundCredentials': ?forwardInboundCredentials,
-      'triggers': ?triggers,
+      if (forwardInboundCredentials != null) 'forwardInboundCredentials': forwardInboundCredentials,
+      if (triggers != null) 'triggers': triggers,
     };
   }
 }
@@ -2649,9 +2645,9 @@ class GoogleCloudIdentitytoolkitAdminV2ClientConfig {
     final firebaseSubdomain = this.firebaseSubdomain;
     final permissions = this.permissions;
     return {
-      'apiKey': ?apiKey,
-      'firebaseSubdomain': ?firebaseSubdomain,
-      'permissions': ?permissions,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (firebaseSubdomain != null) 'firebaseSubdomain': firebaseSubdomain,
+      if (permissions != null) 'permissions': permissions,
     };
   }
 }
@@ -2677,7 +2673,7 @@ class GoogleCloudIdentitytoolkitAdminV2ClientPermissionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -2713,7 +2709,7 @@ class GoogleCloudIdentitytoolkitAdminV2CodeFlowConfig {
     final keyId = this.keyId;
     final privateKey = this.privateKey;
     final teamId = this.teamId;
-    return {'keyId': ?keyId, 'privateKey': ?privateKey, 'teamId': ?teamId};
+    return {if (keyId != null) 'keyId': keyId, if (privateKey != null) 'privateKey': privateKey, if (teamId != null) 'teamId': teamId};
   }
 }
 
@@ -2910,24 +2906,24 @@ class GoogleCloudIdentitytoolkitAdminV2Config {
     final smsRegionConfig = this.smsRegionConfig;
     final subtype = this.subtype;
     return {
-      'authorizedDomains': ?authorizedDomains,
-      'autodeleteAnonymousUsers': ?autodeleteAnonymousUsers,
-      'blockingFunctions': ?blockingFunctions,
-      'client': ?client,
-      'defaultHostingSite': ?defaultHostingSite,
-      'emailPrivacyConfig': ?emailPrivacyConfig,
-      'mfa': ?mfa,
-      'mobileLinksConfig': ?mobileLinksConfig,
-      'monitoring': ?monitoring,
-      'multiTenant': ?multiTenant,
-      'name': ?name,
-      'notification': ?notification,
-      'passwordPolicyConfig': ?passwordPolicyConfig,
-      'quota': ?quota,
-      'recaptchaConfig': ?recaptchaConfig,
-      'signIn': ?signIn,
-      'smsRegionConfig': ?smsRegionConfig,
-      'subtype': ?subtype,
+      if (authorizedDomains != null) 'authorizedDomains': authorizedDomains,
+      if (autodeleteAnonymousUsers != null) 'autodeleteAnonymousUsers': autodeleteAnonymousUsers,
+      if (blockingFunctions != null) 'blockingFunctions': blockingFunctions,
+      if (client != null) 'client': client,
+      if (defaultHostingSite != null) 'defaultHostingSite': defaultHostingSite,
+      if (emailPrivacyConfig != null) 'emailPrivacyConfig': emailPrivacyConfig,
+      if (mfa != null) 'mfa': mfa,
+      if (mobileLinksConfig != null) 'mobileLinksConfig': mobileLinksConfig,
+      if (monitoring != null) 'monitoring': monitoring,
+      if (multiTenant != null) 'multiTenant': multiTenant,
+      if (name != null) 'name': name,
+      if (notification != null) 'notification': notification,
+      if (passwordPolicyConfig != null) 'passwordPolicyConfig': passwordPolicyConfig,
+      if (quota != null) 'quota': quota,
+      if (recaptchaConfig != null) 'recaptchaConfig': recaptchaConfig,
+      if (signIn != null) 'signIn': signIn,
+      if (smsRegionConfig != null) 'smsRegionConfig': smsRegionConfig,
+      if (subtype != null) 'subtype': subtype,
     };
   }
 }
@@ -2958,7 +2954,7 @@ class GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdp {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final idpId = this.idpId;
-    return {'description': ?description, 'idpId': ?idpId};
+    return {if (description != null) 'description': description, if (idpId != null) 'idpId': idpId};
   }
 }
 
@@ -3011,11 +3007,11 @@ class GoogleCloudIdentitytoolkitAdminV2DefaultSupportedIdpConfig {
     final enabled = this.enabled;
     final name = this.name;
     return {
-      'appleSignInConfig': ?appleSignInConfig,
-      'clientId': ?clientId,
-      'clientSecret': ?clientSecret,
-      'enabled': ?enabled,
-      'name': ?name,
+      if (appleSignInConfig != null) 'appleSignInConfig': appleSignInConfig,
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (enabled != null) 'enabled': enabled,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -3082,11 +3078,11 @@ class GoogleCloudIdentitytoolkitAdminV2DnsInfo {
     final pendingCustomDomain = this.pendingCustomDomain;
     final useCustomDomain = this.useCustomDomain;
     return {
-      'customDomain': ?customDomain,
-      'customDomainState': ?customDomainState,
-      'domainVerificationRequestTime': ?domainVerificationRequestTime,
-      'pendingCustomDomain': ?pendingCustomDomain,
-      'useCustomDomain': ?useCustomDomain,
+      if (customDomain != null) 'customDomain': customDomain,
+      if (customDomainState != null) 'customDomainState': customDomainState,
+      if (domainVerificationRequestTime != null) 'domainVerificationRequestTime': domainVerificationRequestTime,
+      if (pendingCustomDomain != null) 'pendingCustomDomain': pendingCustomDomain,
+      if (useCustomDomain != null) 'useCustomDomain': useCustomDomain,
     };
   }
 }
@@ -3114,7 +3110,7 @@ class GoogleCloudIdentitytoolkitAdminV2Email {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final passwordRequired = this.passwordRequired;
-    return {'enabled': ?enabled, 'passwordRequired': ?passwordRequired};
+    return {if (enabled != null) 'enabled': enabled, if (passwordRequired != null) 'passwordRequired': passwordRequired};
   }
 }
 
@@ -3146,7 +3142,7 @@ class GoogleCloudIdentitytoolkitAdminV2EmailPrivacyConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableImprovedEmailPrivacy = this.enableImprovedEmailPrivacy;
-    return {'enableImprovedEmailPrivacy': ?enableImprovedEmailPrivacy};
+    return {if (enableImprovedEmailPrivacy != null) 'enableImprovedEmailPrivacy': enableImprovedEmailPrivacy};
   }
 }
 
@@ -3216,13 +3212,13 @@ class GoogleCloudIdentitytoolkitAdminV2EmailTemplate {
     final senderLocalPart = this.senderLocalPart;
     final subject = this.subject;
     return {
-      'body': ?body,
-      'bodyFormat': ?bodyFormat,
-      'customized': ?customized,
-      'replyTo': ?replyTo,
-      'senderDisplayName': ?senderDisplayName,
-      'senderLocalPart': ?senderLocalPart,
-      'subject': ?subject,
+      if (body != null) 'body': body,
+      if (bodyFormat != null) 'bodyFormat': bodyFormat,
+      if (customized != null) 'customized': customized,
+      if (replyTo != null) 'replyTo': replyTo,
+      if (senderDisplayName != null) 'senderDisplayName': senderDisplayName,
+      if (senderLocalPart != null) 'senderLocalPart': senderLocalPart,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -3257,9 +3253,9 @@ class GoogleCloudIdentitytoolkitAdminV2ForwardInboundCredentials {
     final idToken = this.idToken;
     final refreshToken = this.refreshToken;
     return {
-      'accessToken': ?accessToken,
-      'idToken': ?idToken,
-      'refreshToken': ?refreshToken,
+      if (accessToken != null) 'accessToken': accessToken,
+      if (idToken != null) 'idToken': idToken,
+      if (refreshToken != null) 'refreshToken': refreshToken,
     };
   }
 }
@@ -3338,11 +3334,11 @@ class GoogleCloudIdentitytoolkitAdminV2HashConfig {
     final saltSeparator = this.saltSeparator;
     final signerKey = this.signerKey;
     return {
-      'algorithm': ?algorithm,
-      'memoryCost': ?memoryCost,
-      'rounds': ?rounds,
-      'saltSeparator': ?saltSeparator,
-      'signerKey': ?signerKey,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (memoryCost != null) 'memoryCost': memoryCost,
+      if (rounds != null) 'rounds': rounds,
+      if (saltSeparator != null) 'saltSeparator': saltSeparator,
+      if (signerKey != null) 'signerKey': signerKey,
     };
   }
 }
@@ -3360,7 +3356,7 @@ class GoogleCloudIdentitytoolkitAdminV2IdpCertificate {
 
   core.Map<core.String, core.dynamic> toJson() {
     final x509Certificate = this.x509Certificate;
-    return {'x509Certificate': ?x509Certificate};
+    return {if (x509Certificate != null) 'x509Certificate': x509Certificate};
   }
 }
 
@@ -3407,10 +3403,10 @@ class GoogleCloudIdentitytoolkitAdminV2IdpConfig {
     final signRequest = this.signRequest;
     final ssoUrl = this.ssoUrl;
     return {
-      'idpCertificates': ?idpCertificates,
-      'idpEntityId': ?idpEntityId,
-      'signRequest': ?signRequest,
-      'ssoUrl': ?ssoUrl,
+      if (idpCertificates != null) 'idpCertificates': idpCertificates,
+      if (idpEntityId != null) 'idpEntityId': idpEntityId,
+      if (signRequest != null) 'signRequest': signRequest,
+      if (ssoUrl != null) 'ssoUrl': ssoUrl,
     };
   }
 }
@@ -3471,11 +3467,11 @@ class GoogleCloudIdentitytoolkitAdminV2InboundSamlConfig {
     final name = this.name;
     final spConfig = this.spConfig;
     return {
-      'displayName': ?displayName,
-      'enabled': ?enabled,
-      'idpConfig': ?idpConfig,
-      'name': ?name,
-      'spConfig': ?spConfig,
+      if (displayName != null) 'displayName': displayName,
+      if (enabled != null) 'enabled': enabled,
+      if (idpConfig != null) 'idpConfig': idpConfig,
+      if (name != null) 'name': name,
+      if (spConfig != null) 'spConfig': spConfig,
     };
   }
 }
@@ -3497,7 +3493,7 @@ class GoogleCloudIdentitytoolkitAdminV2Inheritance {
 
   core.Map<core.String, core.dynamic> toJson() {
     final emailSendingConfig = this.emailSendingConfig;
-    return {'emailSendingConfig': ?emailSendingConfig};
+    return {if (emailSendingConfig != null) 'emailSendingConfig': emailSendingConfig};
   }
 }
 
@@ -3545,8 +3541,8 @@ class GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpConfigsResponse {
     final defaultSupportedIdpConfigs = this.defaultSupportedIdpConfigs;
     final nextPageToken = this.nextPageToken;
     return {
-      'defaultSupportedIdpConfigs': ?defaultSupportedIdpConfigs,
-      'nextPageToken': ?nextPageToken,
+      if (defaultSupportedIdpConfigs != null) 'defaultSupportedIdpConfigs': defaultSupportedIdpConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3584,8 +3580,8 @@ class GoogleCloudIdentitytoolkitAdminV2ListDefaultSupportedIdpsResponse {
     final defaultSupportedIdps = this.defaultSupportedIdps;
     final nextPageToken = this.nextPageToken;
     return {
-      'defaultSupportedIdps': ?defaultSupportedIdps,
-      'nextPageToken': ?nextPageToken,
+      if (defaultSupportedIdps != null) 'defaultSupportedIdps': defaultSupportedIdps,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3623,8 +3619,8 @@ class GoogleCloudIdentitytoolkitAdminV2ListInboundSamlConfigsResponse {
     final inboundSamlConfigs = this.inboundSamlConfigs;
     final nextPageToken = this.nextPageToken;
     return {
-      'inboundSamlConfigs': ?inboundSamlConfigs,
-      'nextPageToken': ?nextPageToken,
+      if (inboundSamlConfigs != null) 'inboundSamlConfigs': inboundSamlConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3661,8 +3657,8 @@ class GoogleCloudIdentitytoolkitAdminV2ListOAuthIdpConfigsResponse {
     final nextPageToken = this.nextPageToken;
     final oauthIdpConfigs = this.oauthIdpConfigs;
     return {
-      'nextPageToken': ?nextPageToken,
-      'oauthIdpConfigs': ?oauthIdpConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (oauthIdpConfigs != null) 'oauthIdpConfigs': oauthIdpConfigs,
     };
   }
 }
@@ -3695,7 +3691,7 @@ class GoogleCloudIdentitytoolkitAdminV2ListTenantsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final tenants = this.tenants;
-    return {'nextPageToken': ?nextPageToken, 'tenants': ?tenants};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (tenants != null) 'tenants': tenants};
   }
 }
 
@@ -3718,7 +3714,7 @@ class GoogleCloudIdentitytoolkitAdminV2MobileLinksConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final domain = this.domain;
-    return {'domain': ?domain};
+    return {if (domain != null) 'domain': domain};
   }
 }
 
@@ -3741,7 +3737,7 @@ class GoogleCloudIdentitytoolkitAdminV2MonitoringConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestLogging = this.requestLogging;
-    return {'requestLogging': ?requestLogging};
+    return {if (requestLogging != null) 'requestLogging': requestLogging};
   }
 }
 
@@ -3794,9 +3790,9 @@ class GoogleCloudIdentitytoolkitAdminV2MultiFactorAuthConfig {
     final providerConfigs = this.providerConfigs;
     final state = this.state;
     return {
-      'enabledProviders': ?enabledProviders,
-      'providerConfigs': ?providerConfigs,
-      'state': ?state,
+      if (enabledProviders != null) 'enabledProviders': enabledProviders,
+      if (providerConfigs != null) 'providerConfigs': providerConfigs,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -3830,8 +3826,8 @@ class GoogleCloudIdentitytoolkitAdminV2MultiTenantConfig {
     final allowTenants = this.allowTenants;
     final defaultTenantLocation = this.defaultTenantLocation;
     return {
-      'allowTenants': ?allowTenants,
-      'defaultTenantLocation': ?defaultTenantLocation,
+      if (allowTenants != null) 'allowTenants': allowTenants,
+      if (defaultTenantLocation != null) 'defaultTenantLocation': defaultTenantLocation,
     };
   }
 }
@@ -3873,9 +3869,9 @@ class GoogleCloudIdentitytoolkitAdminV2NotificationConfig {
     final sendEmail = this.sendEmail;
     final sendSms = this.sendSms;
     return {
-      'defaultLocale': ?defaultLocale,
-      'sendEmail': ?sendEmail,
-      'sendSms': ?sendSms,
+      if (defaultLocale != null) 'defaultLocale': defaultLocale,
+      if (sendEmail != null) 'sendEmail': sendEmail,
+      if (sendSms != null) 'sendSms': sendSms,
     };
   }
 }
@@ -3944,13 +3940,13 @@ class GoogleCloudIdentitytoolkitAdminV2OAuthIdpConfig {
     final name = this.name;
     final responseType = this.responseType;
     return {
-      'clientId': ?clientId,
-      'clientSecret': ?clientSecret,
-      'displayName': ?displayName,
-      'enabled': ?enabled,
-      'issuer': ?issuer,
-      'name': ?name,
-      'responseType': ?responseType,
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (displayName != null) 'displayName': displayName,
+      if (enabled != null) 'enabled': enabled,
+      if (issuer != null) 'issuer': issuer,
+      if (name != null) 'name': name,
+      if (responseType != null) 'responseType': responseType,
     };
   }
 }
@@ -3994,7 +3990,7 @@ class GoogleCloudIdentitytoolkitAdminV2OAuthResponseType {
     final code = this.code;
     final idToken = this.idToken;
     final token = this.token;
-    return {'code': ?code, 'idToken': ?idToken, 'token': ?token};
+    return {if (code != null) 'code': code, if (idToken != null) 'idToken': idToken, if (token != null) 'token': token};
   }
 }
 
@@ -4052,10 +4048,10 @@ class GoogleCloudIdentitytoolkitAdminV2PasswordPolicyConfig {
     final passwordPolicyEnforcementState = this.passwordPolicyEnforcementState;
     final passwordPolicyVersions = this.passwordPolicyVersions;
     return {
-      'forceUpgradeOnSignin': ?forceUpgradeOnSignin,
-      'lastUpdateTime': ?lastUpdateTime,
-      'passwordPolicyEnforcementState': ?passwordPolicyEnforcementState,
-      'passwordPolicyVersions': ?passwordPolicyVersions,
+      if (forceUpgradeOnSignin != null) 'forceUpgradeOnSignin': forceUpgradeOnSignin,
+      if (lastUpdateTime != null) 'lastUpdateTime': lastUpdateTime,
+      if (passwordPolicyEnforcementState != null) 'passwordPolicyEnforcementState': passwordPolicyEnforcementState,
+      if (passwordPolicyVersions != null) 'passwordPolicyVersions': passwordPolicyVersions,
     };
   }
 }
@@ -4091,8 +4087,8 @@ class GoogleCloudIdentitytoolkitAdminV2PasswordPolicyVersion {
     final customStrengthOptions = this.customStrengthOptions;
     final schemaVersion = this.schemaVersion;
     return {
-      'customStrengthOptions': ?customStrengthOptions,
-      'schemaVersion': ?schemaVersion,
+      if (customStrengthOptions != null) 'customStrengthOptions': customStrengthOptions,
+      if (schemaVersion != null) 'schemaVersion': schemaVersion,
     };
   }
 }
@@ -4125,7 +4121,7 @@ class GoogleCloudIdentitytoolkitAdminV2PhoneNumber {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final testPhoneNumbers = this.testPhoneNumbers;
-    return {'enabled': ?enabled, 'testPhoneNumbers': ?testPhoneNumbers};
+    return {if (enabled != null) 'enabled': enabled, if (testPhoneNumbers != null) 'testPhoneNumbers': testPhoneNumbers};
   }
 }
 
@@ -4164,7 +4160,7 @@ class GoogleCloudIdentitytoolkitAdminV2ProviderConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
     final totpProviderConfig = this.totpProviderConfig;
-    return {'state': ?state, 'totpProviderConfig': ?totpProviderConfig};
+    return {if (state != null) 'state': state, if (totpProviderConfig != null) 'totpProviderConfig': totpProviderConfig};
   }
 }
 
@@ -4189,7 +4185,7 @@ class GoogleCloudIdentitytoolkitAdminV2QuotaConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final signUpQuotaConfig = this.signUpQuotaConfig;
-    return {'signUpQuotaConfig': ?signUpQuotaConfig};
+    return {if (signUpQuotaConfig != null) 'signUpQuotaConfig': signUpQuotaConfig};
   }
 }
 
@@ -4312,14 +4308,14 @@ class GoogleCloudIdentitytoolkitAdminV2RecaptchaConfig {
     final useSmsBotScore = this.useSmsBotScore;
     final useSmsTollFraudProtection = this.useSmsTollFraudProtection;
     return {
-      'emailPasswordEnforcementState': ?emailPasswordEnforcementState,
-      'managedRules': ?managedRules,
-      'phoneEnforcementState': ?phoneEnforcementState,
-      'recaptchaKeys': ?recaptchaKeys,
-      'tollFraudManagedRules': ?tollFraudManagedRules,
-      'useAccountDefender': ?useAccountDefender,
-      'useSmsBotScore': ?useSmsBotScore,
-      'useSmsTollFraudProtection': ?useSmsTollFraudProtection,
+      if (emailPasswordEnforcementState != null) 'emailPasswordEnforcementState': emailPasswordEnforcementState,
+      if (managedRules != null) 'managedRules': managedRules,
+      if (phoneEnforcementState != null) 'phoneEnforcementState': phoneEnforcementState,
+      if (recaptchaKeys != null) 'recaptchaKeys': recaptchaKeys,
+      if (tollFraudManagedRules != null) 'tollFraudManagedRules': tollFraudManagedRules,
+      if (useAccountDefender != null) 'useAccountDefender': useAccountDefender,
+      if (useSmsBotScore != null) 'useSmsBotScore': useSmsBotScore,
+      if (useSmsTollFraudProtection != null) 'useSmsTollFraudProtection': useSmsTollFraudProtection,
     };
   }
 }
@@ -4351,7 +4347,7 @@ class GoogleCloudIdentitytoolkitAdminV2RecaptchaKey {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final type = this.type;
-    return {'key': ?key, 'type': ?type};
+    return {if (key != null) 'key': key, if (type != null) 'type': type};
   }
 }
 
@@ -4391,7 +4387,7 @@ class GoogleCloudIdentitytoolkitAdminV2RecaptchaManagedRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final endScore = this.endScore;
-    return {'action': ?action, 'endScore': ?endScore};
+    return {if (action != null) 'action': action, if (endScore != null) 'endScore': endScore};
   }
 }
 
@@ -4432,7 +4428,7 @@ class GoogleCloudIdentitytoolkitAdminV2RecaptchaTollFraudManagedRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final startScore = this.startScore;
-    return {'action': ?action, 'startScore': ?startScore};
+    return {if (action != null) 'action': action, if (startScore != null) 'startScore': startScore};
   }
 }
 
@@ -4449,7 +4445,7 @@ class GoogleCloudIdentitytoolkitAdminV2RequestLogging {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -4560,15 +4556,15 @@ class GoogleCloudIdentitytoolkitAdminV2SendEmail {
     final smtp = this.smtp;
     final verifyEmailTemplate = this.verifyEmailTemplate;
     return {
-      'callbackUri': ?callbackUri,
-      'changeEmailTemplate': ?changeEmailTemplate,
-      'dnsInfo': ?dnsInfo,
-      'legacyResetPasswordTemplate': ?legacyResetPasswordTemplate,
-      'method': ?method,
-      'resetPasswordTemplate': ?resetPasswordTemplate,
-      'revertSecondFactorAdditionTemplate': ?revertSecondFactorAdditionTemplate,
-      'smtp': ?smtp,
-      'verifyEmailTemplate': ?verifyEmailTemplate,
+      if (callbackUri != null) 'callbackUri': callbackUri,
+      if (changeEmailTemplate != null) 'changeEmailTemplate': changeEmailTemplate,
+      if (dnsInfo != null) 'dnsInfo': dnsInfo,
+      if (legacyResetPasswordTemplate != null) 'legacyResetPasswordTemplate': legacyResetPasswordTemplate,
+      if (method != null) 'method': method,
+      if (resetPasswordTemplate != null) 'resetPasswordTemplate': resetPasswordTemplate,
+      if (revertSecondFactorAdditionTemplate != null) 'revertSecondFactorAdditionTemplate': revertSecondFactorAdditionTemplate,
+      if (smtp != null) 'smtp': smtp,
+      if (verifyEmailTemplate != null) 'verifyEmailTemplate': verifyEmailTemplate,
     };
   }
 }
@@ -4601,7 +4597,7 @@ class GoogleCloudIdentitytoolkitAdminV2SendSms {
   core.Map<core.String, core.dynamic> toJson() {
     final smsTemplate = this.smsTemplate;
     final useDeviceLocale = this.useDeviceLocale;
-    return {'smsTemplate': ?smsTemplate, 'useDeviceLocale': ?useDeviceLocale};
+    return {if (smsTemplate != null) 'smsTemplate': smsTemplate, if (useDeviceLocale != null) 'useDeviceLocale': useDeviceLocale};
   }
 }
 
@@ -4666,11 +4662,11 @@ class GoogleCloudIdentitytoolkitAdminV2SignInConfig {
     final hashConfig = this.hashConfig;
     final phoneNumber = this.phoneNumber;
     return {
-      'allowDuplicateEmails': ?allowDuplicateEmails,
-      'anonymous': ?anonymous,
-      'email': ?email,
-      'hashConfig': ?hashConfig,
-      'phoneNumber': ?phoneNumber,
+      if (allowDuplicateEmails != null) 'allowDuplicateEmails': allowDuplicateEmails,
+      if (anonymous != null) 'anonymous': anonymous,
+      if (email != null) 'email': email,
+      if (hashConfig != null) 'hashConfig': hashConfig,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }
@@ -4710,7 +4706,7 @@ class GoogleCloudIdentitytoolkitAdminV2SmsRegionConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final allowByDefault = this.allowByDefault;
     final allowlistOnly = this.allowlistOnly;
-    return {'allowByDefault': ?allowByDefault, 'allowlistOnly': ?allowlistOnly};
+    return {if (allowByDefault != null) 'allowByDefault': allowByDefault, if (allowlistOnly != null) 'allowlistOnly': allowlistOnly};
   }
 }
 
@@ -4733,7 +4729,7 @@ class GoogleCloudIdentitytoolkitAdminV2SmsTemplate {
 
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
-    return {'content': ?content};
+    return {if (content != null) 'content': content};
   }
 }
 
@@ -4788,12 +4784,12 @@ class GoogleCloudIdentitytoolkitAdminV2Smtp {
     final senderEmail = this.senderEmail;
     final username = this.username;
     return {
-      'host': ?host,
-      'password': ?password,
-      'port': ?port,
-      'securityMode': ?securityMode,
-      'senderEmail': ?senderEmail,
-      'username': ?username,
+      if (host != null) 'host': host,
+      if (password != null) 'password': password,
+      if (port != null) 'port': port,
+      if (securityMode != null) 'securityMode': securityMode,
+      if (senderEmail != null) 'senderEmail': senderEmail,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -4821,7 +4817,7 @@ class GoogleCloudIdentitytoolkitAdminV2SpCertificate {
   core.Map<core.String, core.dynamic> toJson() {
     final expiresAt = this.expiresAt;
     final x509Certificate = this.x509Certificate;
-    return {'expiresAt': ?expiresAt, 'x509Certificate': ?x509Certificate};
+    return {if (expiresAt != null) 'expiresAt': expiresAt, if (x509Certificate != null) 'x509Certificate': x509Certificate};
   }
 }
 
@@ -4866,9 +4862,9 @@ class GoogleCloudIdentitytoolkitAdminV2SpConfig {
     final spCertificates = this.spCertificates;
     final spEntityId = this.spEntityId;
     return {
-      'callbackUri': ?callbackUri,
-      'spCertificates': ?spCertificates,
-      'spEntityId': ?spEntityId,
+      if (callbackUri != null) 'callbackUri': callbackUri,
+      if (spCertificates != null) 'spCertificates': spCertificates,
+      if (spEntityId != null) 'spEntityId': spEntityId,
     };
   }
 }
@@ -4902,9 +4898,9 @@ class GoogleCloudIdentitytoolkitAdminV2TemporaryQuota {
     final quotaDuration = this.quotaDuration;
     final startTime = this.startTime;
     return {
-      'quota': ?quota,
-      'quotaDuration': ?quotaDuration,
-      'startTime': ?startTime,
+      if (quota != null) 'quota': quota,
+      if (quotaDuration != null) 'quotaDuration': quotaDuration,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -5102,24 +5098,24 @@ class GoogleCloudIdentitytoolkitAdminV2Tenant {
     final smsRegionConfig = this.smsRegionConfig;
     final testPhoneNumbers = this.testPhoneNumbers;
     return {
-      'allowPasswordSignup': ?allowPasswordSignup,
-      'autodeleteAnonymousUsers': ?autodeleteAnonymousUsers,
-      'client': ?client,
-      'disableAuth': ?disableAuth,
-      'displayName': ?displayName,
-      'emailPrivacyConfig': ?emailPrivacyConfig,
-      'enableAnonymousUser': ?enableAnonymousUser,
-      'enableEmailLinkSignin': ?enableEmailLinkSignin,
-      'hashConfig': ?hashConfig,
-      'inheritance': ?inheritance,
-      'mfaConfig': ?mfaConfig,
-      'mobileLinksConfig': ?mobileLinksConfig,
-      'monitoring': ?monitoring,
-      'name': ?name,
-      'passwordPolicyConfig': ?passwordPolicyConfig,
-      'recaptchaConfig': ?recaptchaConfig,
-      'smsRegionConfig': ?smsRegionConfig,
-      'testPhoneNumbers': ?testPhoneNumbers,
+      if (allowPasswordSignup != null) 'allowPasswordSignup': allowPasswordSignup,
+      if (autodeleteAnonymousUsers != null) 'autodeleteAnonymousUsers': autodeleteAnonymousUsers,
+      if (client != null) 'client': client,
+      if (disableAuth != null) 'disableAuth': disableAuth,
+      if (displayName != null) 'displayName': displayName,
+      if (emailPrivacyConfig != null) 'emailPrivacyConfig': emailPrivacyConfig,
+      if (enableAnonymousUser != null) 'enableAnonymousUser': enableAnonymousUser,
+      if (enableEmailLinkSignin != null) 'enableEmailLinkSignin': enableEmailLinkSignin,
+      if (hashConfig != null) 'hashConfig': hashConfig,
+      if (inheritance != null) 'inheritance': inheritance,
+      if (mfaConfig != null) 'mfaConfig': mfaConfig,
+      if (mobileLinksConfig != null) 'mobileLinksConfig': mobileLinksConfig,
+      if (monitoring != null) 'monitoring': monitoring,
+      if (name != null) 'name': name,
+      if (passwordPolicyConfig != null) 'passwordPolicyConfig': passwordPolicyConfig,
+      if (recaptchaConfig != null) 'recaptchaConfig': recaptchaConfig,
+      if (smsRegionConfig != null) 'smsRegionConfig': smsRegionConfig,
+      if (testPhoneNumbers != null) 'testPhoneNumbers': testPhoneNumbers,
     };
   }
 }
@@ -5140,7 +5136,7 @@ class GoogleCloudIdentitytoolkitAdminV2TotpMfaProviderConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adjacentIntervals = this.adjacentIntervals;
-    return {'adjacentIntervals': ?adjacentIntervals};
+    return {if (adjacentIntervals != null) 'adjacentIntervals': adjacentIntervals};
   }
 }
 
@@ -5163,7 +5159,7 @@ class GoogleCloudIdentitytoolkitAdminV2Trigger {
   core.Map<core.String, core.dynamic> toJson() {
     final functionUri = this.functionUri;
     final updateTime = this.updateTime;
-    return {'functionUri': ?functionUri, 'updateTime': ?updateTime};
+    return {if (functionUri != null) 'functionUri': functionUri, if (updateTime != null) 'updateTime': updateTime};
   }
 }
 
@@ -5234,11 +5230,11 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentRequest {
     final tenantId = this.tenantId;
     final totpVerificationInfo = this.totpVerificationInfo;
     return {
-      'displayName': ?displayName,
-      'idToken': ?idToken,
-      'phoneVerificationInfo': ?phoneVerificationInfo,
-      'tenantId': ?tenantId,
-      'totpVerificationInfo': ?totpVerificationInfo,
+      if (displayName != null) 'displayName': displayName,
+      if (idToken != null) 'idToken': idToken,
+      if (phoneVerificationInfo != null) 'phoneVerificationInfo': phoneVerificationInfo,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (totpVerificationInfo != null) 'totpVerificationInfo': totpVerificationInfo,
     };
   }
 }
@@ -5288,10 +5284,10 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaEnrollmentResponse {
     final refreshToken = this.refreshToken;
     final totpAuthInfo = this.totpAuthInfo;
     return {
-      'idToken': ?idToken,
-      'phoneAuthInfo': ?phoneAuthInfo,
-      'refreshToken': ?refreshToken,
-      'totpAuthInfo': ?totpAuthInfo,
+      if (idToken != null) 'idToken': idToken,
+      if (phoneAuthInfo != null) 'phoneAuthInfo': phoneAuthInfo,
+      if (refreshToken != null) 'refreshToken': refreshToken,
+      if (totpAuthInfo != null) 'totpAuthInfo': totpAuthInfo,
     };
   }
 }
@@ -5335,10 +5331,10 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaPhoneRequestInfo {
     final phoneNumber = this.phoneNumber;
     final sessionInfo = this.sessionInfo;
     return {
-      'androidVerificationProof': ?androidVerificationProof,
-      'code': ?code,
-      'phoneNumber': ?phoneNumber,
-      'sessionInfo': ?sessionInfo,
+      if (androidVerificationProof != null) 'androidVerificationProof': androidVerificationProof,
+      if (code != null) 'code': code,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (sessionInfo != null) 'sessionInfo': sessionInfo,
     };
   }
 }
@@ -5380,9 +5376,9 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaPhoneResponseInfo {
         this.androidVerificationProofExpireTime;
     final phoneNumber = this.phoneNumber;
     return {
-      'androidVerificationProof': ?androidVerificationProof,
-      'androidVerificationProofExpireTime': ?androidVerificationProofExpireTime,
-      'phoneNumber': ?phoneNumber,
+      if (androidVerificationProof != null) 'androidVerificationProof': androidVerificationProof,
+      if (androidVerificationProofExpireTime != null) 'androidVerificationProofExpireTime': androidVerificationProofExpireTime,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }
@@ -5444,11 +5440,11 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaSignInRequest {
     final tenantId = this.tenantId;
     final totpVerificationInfo = this.totpVerificationInfo;
     return {
-      'mfaEnrollmentId': ?mfaEnrollmentId,
-      'mfaPendingCredential': ?mfaPendingCredential,
-      'phoneVerificationInfo': ?phoneVerificationInfo,
-      'tenantId': ?tenantId,
-      'totpVerificationInfo': ?totpVerificationInfo,
+      if (mfaEnrollmentId != null) 'mfaEnrollmentId': mfaEnrollmentId,
+      if (mfaPendingCredential != null) 'mfaPendingCredential': mfaPendingCredential,
+      if (phoneVerificationInfo != null) 'phoneVerificationInfo': phoneVerificationInfo,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (totpVerificationInfo != null) 'totpVerificationInfo': totpVerificationInfo,
     };
   }
 }
@@ -5486,9 +5482,9 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaSignInResponse {
     final phoneAuthInfo = this.phoneAuthInfo;
     final refreshToken = this.refreshToken;
     return {
-      'idToken': ?idToken,
-      'phoneAuthInfo': ?phoneAuthInfo,
-      'refreshToken': ?refreshToken,
+      if (idToken != null) 'idToken': idToken,
+      if (phoneAuthInfo != null) 'phoneAuthInfo': phoneAuthInfo,
+      if (refreshToken != null) 'refreshToken': refreshToken,
     };
   }
 }
@@ -5516,7 +5512,7 @@ class GoogleCloudIdentitytoolkitV2FinalizeMfaTotpEnrollmentRequestInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final sessionInfo = this.sessionInfo;
     final verificationCode = this.verificationCode;
-    return {'sessionInfo': ?sessionInfo, 'verificationCode': ?verificationCode};
+    return {if (sessionInfo != null) 'sessionInfo': sessionInfo, if (verificationCode != null) 'verificationCode': verificationCode};
   }
 }
 
@@ -5536,7 +5532,7 @@ class GoogleCloudIdentitytoolkitV2MfaTotpSignInRequestInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final verificationCode = this.verificationCode;
-    return {'verificationCode': ?verificationCode};
+    return {if (verificationCode != null) 'verificationCode': verificationCode};
   }
 }
 
@@ -5601,11 +5597,11 @@ class GoogleCloudIdentitytoolkitV2PasswordPolicy {
     final forceUpgradeOnSignin = this.forceUpgradeOnSignin;
     final schemaVersion = this.schemaVersion;
     return {
-      'allowedNonAlphanumericCharacters': ?allowedNonAlphanumericCharacters,
-      'customStrengthOptions': ?customStrengthOptions,
-      'enforcementState': ?enforcementState,
-      'forceUpgradeOnSignin': ?forceUpgradeOnSignin,
-      'schemaVersion': ?schemaVersion,
+      if (allowedNonAlphanumericCharacters != null) 'allowedNonAlphanumericCharacters': allowedNonAlphanumericCharacters,
+      if (customStrengthOptions != null) 'customStrengthOptions': customStrengthOptions,
+      if (enforcementState != null) 'enforcementState': enforcementState,
+      if (forceUpgradeOnSignin != null) 'forceUpgradeOnSignin': forceUpgradeOnSignin,
+      if (schemaVersion != null) 'schemaVersion': schemaVersion,
     };
   }
 }
@@ -5661,10 +5657,10 @@ class GoogleCloudIdentitytoolkitV2RecaptchaConfig {
     final useSmsBotScore = this.useSmsBotScore;
     final useSmsTollFraudProtection = this.useSmsTollFraudProtection;
     return {
-      'recaptchaEnforcementState': ?recaptchaEnforcementState,
-      'recaptchaKey': ?recaptchaKey,
-      'useSmsBotScore': ?useSmsBotScore,
-      'useSmsTollFraudProtection': ?useSmsTollFraudProtection,
+      if (recaptchaEnforcementState != null) 'recaptchaEnforcementState': recaptchaEnforcementState,
+      if (recaptchaKey != null) 'recaptchaKey': recaptchaKey,
+      if (useSmsBotScore != null) 'useSmsBotScore': useSmsBotScore,
+      if (useSmsTollFraudProtection != null) 'useSmsTollFraudProtection': useSmsTollFraudProtection,
     };
   }
 }
@@ -5701,7 +5697,7 @@ class GoogleCloudIdentitytoolkitV2RecaptchaEnforcementState {
   core.Map<core.String, core.dynamic> toJson() {
     final enforcementState = this.enforcementState;
     final provider = this.provider;
-    return {'enforcementState': ?enforcementState, 'provider': ?provider};
+    return {if (enforcementState != null) 'enforcementState': enforcementState, if (provider != null) 'provider': provider};
   }
 }
 
@@ -5781,12 +5777,12 @@ class GoogleCloudIdentitytoolkitV2RevokeTokenRequest {
     final token = this.token;
     final tokenType = this.tokenType;
     return {
-      'idToken': ?idToken,
-      'providerId': ?providerId,
-      'redirectUri': ?redirectUri,
-      'tenantId': ?tenantId,
-      'token': ?token,
-      'tokenType': ?tokenType,
+      if (idToken != null) 'idToken': idToken,
+      if (providerId != null) 'providerId': providerId,
+      if (redirectUri != null) 'redirectUri': redirectUri,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (token != null) 'token': token,
+      if (tokenType != null) 'tokenType': tokenType,
     };
   }
 }
@@ -5847,10 +5843,10 @@ class GoogleCloudIdentitytoolkitV2StartMfaEnrollmentRequest {
     final tenantId = this.tenantId;
     final totpEnrollmentInfo = this.totpEnrollmentInfo;
     return {
-      'idToken': ?idToken,
-      'phoneEnrollmentInfo': ?phoneEnrollmentInfo,
-      'tenantId': ?tenantId,
-      'totpEnrollmentInfo': ?totpEnrollmentInfo,
+      if (idToken != null) 'idToken': idToken,
+      if (phoneEnrollmentInfo != null) 'phoneEnrollmentInfo': phoneEnrollmentInfo,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (totpEnrollmentInfo != null) 'totpEnrollmentInfo': totpEnrollmentInfo,
     };
   }
 }
@@ -5889,8 +5885,8 @@ class GoogleCloudIdentitytoolkitV2StartMfaEnrollmentResponse {
     final phoneSessionInfo = this.phoneSessionInfo;
     final totpSessionInfo = this.totpSessionInfo;
     return {
-      'phoneSessionInfo': ?phoneSessionInfo,
-      'totpSessionInfo': ?totpSessionInfo,
+      if (phoneSessionInfo != null) 'phoneSessionInfo': phoneSessionInfo,
+      if (totpSessionInfo != null) 'totpSessionInfo': totpSessionInfo,
     };
   }
 }
@@ -6007,16 +6003,16 @@ class GoogleCloudIdentitytoolkitV2StartMfaPhoneRequestInfo {
     final recaptchaVersion = this.recaptchaVersion;
     final safetyNetToken = this.safetyNetToken;
     return {
-      'autoRetrievalInfo': ?autoRetrievalInfo,
-      'captchaResponse': ?captchaResponse,
-      'clientType': ?clientType,
-      'iosReceipt': ?iosReceipt,
-      'iosSecret': ?iosSecret,
-      'phoneNumber': ?phoneNumber,
-      'playIntegrityToken': ?playIntegrityToken,
-      'recaptchaToken': ?recaptchaToken,
-      'recaptchaVersion': ?recaptchaVersion,
-      'safetyNetToken': ?safetyNetToken,
+      if (autoRetrievalInfo != null) 'autoRetrievalInfo': autoRetrievalInfo,
+      if (captchaResponse != null) 'captchaResponse': captchaResponse,
+      if (clientType != null) 'clientType': clientType,
+      if (iosReceipt != null) 'iosReceipt': iosReceipt,
+      if (iosSecret != null) 'iosSecret': iosSecret,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (playIntegrityToken != null) 'playIntegrityToken': playIntegrityToken,
+      if (recaptchaToken != null) 'recaptchaToken': recaptchaToken,
+      if (recaptchaVersion != null) 'recaptchaVersion': recaptchaVersion,
+      if (safetyNetToken != null) 'safetyNetToken': safetyNetToken,
     };
   }
 }
@@ -6033,7 +6029,7 @@ class GoogleCloudIdentitytoolkitV2StartMfaPhoneResponseInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sessionInfo = this.sessionInfo;
-    return {'sessionInfo': ?sessionInfo};
+    return {if (sessionInfo != null) 'sessionInfo': sessionInfo};
   }
 }
 
@@ -6083,10 +6079,10 @@ class GoogleCloudIdentitytoolkitV2StartMfaSignInRequest {
     final phoneSignInInfo = this.phoneSignInInfo;
     final tenantId = this.tenantId;
     return {
-      'mfaEnrollmentId': ?mfaEnrollmentId,
-      'mfaPendingCredential': ?mfaPendingCredential,
-      'phoneSignInInfo': ?phoneSignInInfo,
-      'tenantId': ?tenantId,
+      if (mfaEnrollmentId != null) 'mfaEnrollmentId': mfaEnrollmentId,
+      if (mfaPendingCredential != null) 'mfaPendingCredential': mfaPendingCredential,
+      if (phoneSignInInfo != null) 'phoneSignInInfo': phoneSignInInfo,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -6115,7 +6111,7 @@ class GoogleCloudIdentitytoolkitV2StartMfaSignInResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final phoneResponseInfo = this.phoneResponseInfo;
-    return {'phoneResponseInfo': ?phoneResponseInfo};
+    return {if (phoneResponseInfo != null) 'phoneResponseInfo': phoneResponseInfo};
   }
 }
 
@@ -6175,12 +6171,12 @@ class GoogleCloudIdentitytoolkitV2StartMfaTotpEnrollmentResponseInfo {
     final sharedSecretKey = this.sharedSecretKey;
     final verificationCodeLength = this.verificationCodeLength;
     return {
-      'finalizeEnrollmentTime': ?finalizeEnrollmentTime,
-      'hashingAlgorithm': ?hashingAlgorithm,
-      'periodSec': ?periodSec,
-      'sessionInfo': ?sessionInfo,
-      'sharedSecretKey': ?sharedSecretKey,
-      'verificationCodeLength': ?verificationCodeLength,
+      if (finalizeEnrollmentTime != null) 'finalizeEnrollmentTime': finalizeEnrollmentTime,
+      if (hashingAlgorithm != null) 'hashingAlgorithm': hashingAlgorithm,
+      if (periodSec != null) 'periodSec': periodSec,
+      if (sessionInfo != null) 'sessionInfo': sessionInfo,
+      if (sharedSecretKey != null) 'sharedSecretKey': sharedSecretKey,
+      if (verificationCodeLength != null) 'verificationCodeLength': verificationCodeLength,
     };
   }
 }
@@ -6221,9 +6217,9 @@ class GoogleCloudIdentitytoolkitV2WithdrawMfaRequest {
     final mfaEnrollmentId = this.mfaEnrollmentId;
     final tenantId = this.tenantId;
     return {
-      'idToken': ?idToken,
-      'mfaEnrollmentId': ?mfaEnrollmentId,
-      'tenantId': ?tenantId,
+      if (idToken != null) 'idToken': idToken,
+      if (mfaEnrollmentId != null) 'mfaEnrollmentId': mfaEnrollmentId,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -6250,7 +6246,7 @@ class GoogleCloudIdentitytoolkitV2WithdrawMfaResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final idToken = this.idToken;
     final refreshToken = this.refreshToken;
-    return {'idToken': ?idToken, 'refreshToken': ?refreshToken};
+    return {if (idToken != null) 'idToken': idToken, if (refreshToken != null) 'refreshToken': refreshToken};
   }
 }
 
@@ -6298,7 +6294,7 @@ class GoogleIamV1AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -6409,7 +6405,7 @@ class GoogleIamV1Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -6432,7 +6428,7 @@ class GoogleIamV1GetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -6560,10 +6556,10 @@ class GoogleIamV1Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -6598,7 +6594,7 @@ class GoogleIamV1SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 

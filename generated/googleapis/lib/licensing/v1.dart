@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Enterprise License Manager API lets you manage Google Workspace
@@ -106,7 +106,7 @@ class LicenseAssignmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -158,7 +158,7 @@ class LicenseAssignmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -209,7 +209,7 @@ class LicenseAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -270,9 +270,9 @@ class LicenseAssignmentsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'customerId': [customerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -334,9 +334,9 @@ class LicenseAssignmentsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'customerId': [customerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -395,7 +395,7 @@ class LicenseAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -454,7 +454,7 @@ class LicenseAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -557,14 +557,14 @@ class LicenseAssignment {
     final skuName = this.skuName;
     final userId = this.userId;
     return {
-      'etags': ?etags,
-      'kind': ?kind,
-      'productId': ?productId,
-      'productName': ?productName,
-      'selfLink': ?selfLink,
-      'skuId': ?skuId,
-      'skuName': ?skuName,
-      'userId': ?userId,
+      if (etags != null) 'etags': etags,
+      if (kind != null) 'kind': kind,
+      if (productId != null) 'productId': productId,
+      if (productName != null) 'productName': productName,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (skuId != null) 'skuId': skuId,
+      if (skuName != null) 'skuName': skuName,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -581,7 +581,7 @@ class LicenseAssignmentInsert {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userId = this.userId;
-    return {'userId': ?userId};
+    return {if (userId != null) 'userId': userId};
   }
 }
 
@@ -624,10 +624,10 @@ class LicenseAssignmentList {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }

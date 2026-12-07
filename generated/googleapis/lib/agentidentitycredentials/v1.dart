@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Agent Identity Credentials API retrieves and finalizes authorization
@@ -135,7 +135,7 @@ class ProjectsLocationsAuthProvidersCredentialsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -189,7 +189,7 @@ class ProjectsLocationsAuthProvidersCredentialsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -258,9 +258,9 @@ class GoogleCloudAgentidentitycredentialsV1FinalizeCredentialsRequest {
     final userId = this.userId;
     final userIdValidationState = this.userIdValidationState;
     return {
-      'consentNonce': ?consentNonce,
-      'userId': ?userId,
-      'userIdValidationState': ?userIdValidationState,
+      if (consentNonce != null) 'consentNonce': consentNonce,
+      if (userId != null) 'userId': userId,
+      if (userIdValidationState != null) 'userIdValidationState': userIdValidationState,
     };
   }
 }
@@ -330,10 +330,10 @@ class GoogleCloudAgentidentitycredentialsV1RetrieveCredentialsRequest {
     final scopes = this.scopes;
     final userId = this.userId;
     return {
-      'continueUri': ?continueUri,
-      'forceRefreshToken': ?forceRefreshToken,
-      'scopes': ?scopes,
-      'userId': ?userId,
+      if (continueUri != null) 'continueUri': continueUri,
+      if (forceRefreshToken != null) 'forceRefreshToken': forceRefreshToken,
+      if (scopes != null) 'scopes': scopes,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -393,10 +393,10 @@ class GoogleCloudAgentidentitycredentialsV1RetrieveCredentialsResponse {
     final success = this.success;
     final uriConsentRequired = this.uriConsentRequired;
     return {
-      'consentRejected': ?consentRejected,
-      'pending': ?pending,
-      'success': ?success,
-      'uriConsentRequired': ?uriConsentRequired,
+      if (consentRejected != null) 'consentRejected': consentRejected,
+      if (pending != null) 'pending': pending,
+      if (success != null) 'success': success,
+      if (uriConsentRequired != null) 'uriConsentRequired': uriConsentRequired,
     };
   }
 }
@@ -456,10 +456,10 @@ class GoogleCloudAgentidentitycredentialsV1Success {
     final scopes = this.scopes;
     final token = this.token;
     return {
-      'expireTime': ?expireTime,
-      'header': ?header,
-      'scopes': ?scopes,
-      'token': ?token,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (header != null) 'header': header,
+      if (scopes != null) 'scopes': scopes,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -511,9 +511,9 @@ class GoogleCloudAgentidentitycredentialsV1UriConsentRequired {
     final consentNonce = this.consentNonce;
     final uid = this.uid;
     return {
-      'authorizationUri': ?authorizationUri,
-      'consentNonce': ?consentNonce,
-      'uid': ?uid,
+      if (authorizationUri != null) 'authorizationUri': authorizationUri,
+      if (consentNonce != null) 'consentNonce': consentNonce,
+      if (uid != null) 'uid': uid,
     };
   }
 }

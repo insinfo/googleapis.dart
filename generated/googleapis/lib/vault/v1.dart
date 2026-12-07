@@ -44,13 +44,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Retention and eDiscovery for Google Workspace.
@@ -121,7 +121,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -165,7 +165,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId') + ':close';
@@ -206,7 +206,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId') + ':count';
@@ -242,7 +242,7 @@ class MattersResource {
   async.Future<Matter> create(Matter request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/matters';
@@ -279,7 +279,7 @@ class MattersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId');
@@ -325,8 +325,8 @@ class MattersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId');
@@ -385,11 +385,11 @@ class MattersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'state': ?state == null ? null : [state],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (state != null) 'state': [state],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/matters';
@@ -429,7 +429,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -473,7 +473,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -517,7 +517,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -561,7 +561,7 @@ class MattersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId');
@@ -606,7 +606,7 @@ class MattersExportsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -645,7 +645,7 @@ class MattersExportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -686,7 +686,7 @@ class MattersExportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -730,9 +730,9 @@ class MattersExportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -788,7 +788,7 @@ class MattersHoldsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -834,7 +834,7 @@ class MattersHoldsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId') + '/holds';
@@ -876,7 +876,7 @@ class MattersHoldsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -926,8 +926,8 @@ class MattersHoldsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -983,10 +983,10 @@ class MattersHoldsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/matters/' + commons.escapeVariable('$matterId') + '/holds';
@@ -1031,7 +1031,7 @@ class MattersHoldsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1085,7 +1085,7 @@ class MattersHoldsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1142,7 +1142,7 @@ class MattersHoldsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1190,7 +1190,7 @@ class MattersHoldsAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1238,7 +1238,7 @@ class MattersHoldsAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1290,7 +1290,7 @@ class MattersSavedQueriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1331,7 +1331,7 @@ class MattersSavedQueriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1372,7 +1372,7 @@ class MattersSavedQueriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1419,9 +1419,9 @@ class MattersSavedQueriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1478,7 +1478,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -1515,7 +1515,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1550,7 +1550,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1605,13 +1605,11 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1643,7 +1641,7 @@ class AccountInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final emails = this.emails;
-    return {'emails': ?emails};
+    return {if (emails != null) 'emails': emails};
   }
 }
 
@@ -1676,7 +1674,7 @@ class AddHeldAccountResult {
   core.Map<core.String, core.dynamic> toJson() {
     final account = this.account;
     final status = this.status;
-    return {'account': ?account, 'status': ?status};
+    return {if (account != null) 'account': account, if (status != null) 'status': status};
   }
 }
 
@@ -1708,7 +1706,7 @@ class AddHeldAccountsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final accountIds = this.accountIds;
     final emails = this.emails;
-    return {'accountIds': ?accountIds, 'emails': ?emails};
+    return {if (accountIds != null) 'accountIds': accountIds, if (emails != null) 'emails': emails};
   }
 }
 
@@ -1732,7 +1730,7 @@ class AddHeldAccountsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final responses = this.responses;
-    return {'responses': ?responses};
+    return {if (responses != null) 'responses': responses};
   }
 }
 
@@ -1778,9 +1776,9 @@ class AddMatterPermissionsRequest {
     final matterPermission = this.matterPermission;
     final sendEmails = this.sendEmails;
     return {
-      'ccMe': ?ccMe,
-      'matterPermission': ?matterPermission,
-      'sendEmails': ?sendEmails,
+      if (ccMe != null) 'ccMe': ccMe,
+      if (matterPermission != null) 'matterPermission': matterPermission,
+      if (sendEmails != null) 'sendEmails': sendEmails,
     };
   }
 }
@@ -1856,11 +1854,11 @@ class CalendarOptions {
     final responseStatuses = this.responseStatuses;
     final versionDate = this.versionDate;
     return {
-      'locationQuery': ?locationQuery,
-      'minusWords': ?minusWords,
-      'peopleQuery': ?peopleQuery,
-      'responseStatuses': ?responseStatuses,
-      'versionDate': ?versionDate,
+      if (locationQuery != null) 'locationQuery': locationQuery,
+      if (minusWords != null) 'minusWords': minusWords,
+      if (peopleQuery != null) 'peopleQuery': peopleQuery,
+      if (responseStatuses != null) 'responseStatuses': responseStatuses,
+      if (versionDate != null) 'versionDate': versionDate,
     };
   }
 }
@@ -1889,7 +1887,7 @@ class CloseMatterResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final matter = this.matter;
-    return {'matter': ?matter};
+    return {if (matter != null) 'matter': matter};
   }
 }
 
@@ -1934,10 +1932,10 @@ class CloudStorageFile {
     final objectName = this.objectName;
     final size = this.size;
     return {
-      'bucketName': ?bucketName,
-      'md5Hash': ?md5Hash,
-      'objectName': ?objectName,
-      'size': ?size,
+      if (bucketName != null) 'bucketName': bucketName,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (objectName != null) 'objectName': objectName,
+      if (size != null) 'size': size,
     };
   }
 }
@@ -1964,7 +1962,7 @@ class CloudStorageSink {
 
   core.Map<core.String, core.dynamic> toJson() {
     final files = this.files;
-    return {'files': ?files};
+    return {if (files != null) 'files': files};
   }
 }
 
@@ -2064,13 +2062,13 @@ class CorpusQuery {
     final mailQuery = this.mailQuery;
     final voiceQuery = this.voiceQuery;
     return {
-      'calendarQuery': ?calendarQuery,
-      'driveQuery': ?driveQuery,
-      'geminiQuery': ?geminiQuery,
-      'groupsQuery': ?groupsQuery,
-      'hangoutsChatQuery': ?hangoutsChatQuery,
-      'mailQuery': ?mailQuery,
-      'voiceQuery': ?voiceQuery,
+      if (calendarQuery != null) 'calendarQuery': calendarQuery,
+      if (driveQuery != null) 'driveQuery': driveQuery,
+      if (geminiQuery != null) 'geminiQuery': geminiQuery,
+      if (groupsQuery != null) 'groupsQuery': groupsQuery,
+      if (hangoutsChatQuery != null) 'hangoutsChatQuery': hangoutsChatQuery,
+      if (mailQuery != null) 'mailQuery': mailQuery,
+      if (voiceQuery != null) 'voiceQuery': voiceQuery,
     };
   }
 }
@@ -2105,7 +2103,7 @@ class CountArtifactsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final query = this.query;
     final view = this.view;
-    return {'query': ?query, 'view': ?view};
+    return {if (query != null) 'query': query, if (view != null) 'view': view};
   }
 }
 
@@ -2127,7 +2125,7 @@ class DriveDocumentIds {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ids = this.ids;
-    return {'ids': ?ids};
+    return {if (ids != null) 'ids': ids};
   }
 }
 
@@ -2149,7 +2147,7 @@ class DriveDocumentInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documentIds = this.documentIds;
-    return {'documentIds': ?documentIds};
+    return {if (documentIds != null) 'documentIds': documentIds};
   }
 }
 
@@ -2167,7 +2165,7 @@ class DriveExportOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeAccessInfo = this.includeAccessInfo;
-    return {'includeAccessInfo': ?includeAccessInfo};
+    return {if (includeAccessInfo != null) 'includeAccessInfo': includeAccessInfo};
   }
 }
 
@@ -2252,11 +2250,11 @@ class DriveOptions {
     final sharedDrivesOption = this.sharedDrivesOption;
     final versionDate = this.versionDate;
     return {
-      'clientSideEncryptedOption': ?clientSideEncryptedOption,
-      'includeSharedDrives': ?includeSharedDrives,
-      'includeTeamDrives': ?includeTeamDrives,
-      'sharedDrivesOption': ?sharedDrivesOption,
-      'versionDate': ?versionDate,
+      if (clientSideEncryptedOption != null) 'clientSideEncryptedOption': clientSideEncryptedOption,
+      if (includeSharedDrives != null) 'includeSharedDrives': includeSharedDrives,
+      if (includeTeamDrives != null) 'includeTeamDrives': includeTeamDrives,
+      if (sharedDrivesOption != null) 'sharedDrivesOption': sharedDrivesOption,
+      if (versionDate != null) 'versionDate': versionDate,
     };
   }
 }
@@ -2399,17 +2397,17 @@ class Export {
     final stats = this.stats;
     final status = this.status;
     return {
-      'cloudStorageSink': ?cloudStorageSink,
-      'createTime': ?createTime,
-      'exportOptions': ?exportOptions,
-      'id': ?id,
-      'matterId': ?matterId,
-      'name': ?name,
-      'parentExportId': ?parentExportId,
-      'query': ?query,
-      'requester': ?requester,
-      'stats': ?stats,
-      'status': ?status,
+      if (cloudStorageSink != null) 'cloudStorageSink': cloudStorageSink,
+      if (createTime != null) 'createTime': createTime,
+      if (exportOptions != null) 'exportOptions': exportOptions,
+      if (id != null) 'id': id,
+      if (matterId != null) 'matterId': matterId,
+      if (name != null) 'name': name,
+      if (parentExportId != null) 'parentExportId': parentExportId,
+      if (query != null) 'query': query,
+      if (requester != null) 'requester': requester,
+      if (stats != null) 'stats': stats,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -2519,15 +2517,15 @@ class ExportOptions {
     final region = this.region;
     final voiceOptions = this.voiceOptions;
     return {
-      'calendarOptions': ?calendarOptions,
-      'driveOptions': ?driveOptions,
-      'geminiInWorkspaceOptions': ?geminiInWorkspaceOptions,
-      'geminiOptions': ?geminiOptions,
-      'groupsOptions': ?groupsOptions,
-      'hangoutsChatOptions': ?hangoutsChatOptions,
-      'mailOptions': ?mailOptions,
-      'region': ?region,
-      'voiceOptions': ?voiceOptions,
+      if (calendarOptions != null) 'calendarOptions': calendarOptions,
+      if (driveOptions != null) 'driveOptions': driveOptions,
+      if (geminiInWorkspaceOptions != null) 'geminiInWorkspaceOptions': geminiInWorkspaceOptions,
+      if (geminiOptions != null) 'geminiOptions': geminiOptions,
+      if (groupsOptions != null) 'groupsOptions': groupsOptions,
+      if (hangoutsChatOptions != null) 'hangoutsChatOptions': hangoutsChatOptions,
+      if (mailOptions != null) 'mailOptions': mailOptions,
+      if (region != null) 'region': region,
+      if (voiceOptions != null) 'voiceOptions': voiceOptions,
     };
   }
 }
@@ -2561,9 +2559,9 @@ class ExportStats {
     final sizeInBytes = this.sizeInBytes;
     final totalArtifactCount = this.totalArtifactCount;
     return {
-      'exportedArtifactCount': ?exportedArtifactCount,
-      'sizeInBytes': ?sizeInBytes,
-      'totalArtifactCount': ?totalArtifactCount,
+      if (exportedArtifactCount != null) 'exportedArtifactCount': exportedArtifactCount,
+      if (sizeInBytes != null) 'sizeInBytes': sizeInBytes,
+      if (totalArtifactCount != null) 'totalArtifactCount': totalArtifactCount,
     };
   }
 }
@@ -2605,7 +2603,7 @@ class HangoutsChatInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final roomId = this.roomId;
-    return {'roomId': ?roomId};
+    return {if (roomId != null) 'roomId': roomId};
   }
 }
 
@@ -2622,7 +2620,7 @@ class HangoutsChatOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeRooms = this.includeRooms;
-    return {'includeRooms': ?includeRooms};
+    return {if (includeRooms != null) 'includeRooms': includeRooms};
   }
 }
 
@@ -2684,11 +2682,11 @@ class HeldAccount {
     final holdTime = this.holdTime;
     final lastName = this.lastName;
     return {
-      'accountId': ?accountId,
-      'email': ?email,
-      'firstName': ?firstName,
-      'holdTime': ?holdTime,
-      'lastName': ?lastName,
+      if (accountId != null) 'accountId': accountId,
+      if (email != null) 'email': email,
+      if (firstName != null) 'firstName': firstName,
+      if (holdTime != null) 'holdTime': holdTime,
+      if (lastName != null) 'lastName': lastName,
     };
   }
 }
@@ -2719,8 +2717,8 @@ class HeldDriveQuery {
     final includeSharedDriveFiles = this.includeSharedDriveFiles;
     final includeTeamDriveFiles = this.includeTeamDriveFiles;
     return {
-      'includeSharedDriveFiles': ?includeSharedDriveFiles,
-      'includeTeamDriveFiles': ?includeTeamDriveFiles,
+      if (includeSharedDriveFiles != null) 'includeSharedDriveFiles': includeSharedDriveFiles,
+      if (includeTeamDriveFiles != null) 'includeTeamDriveFiles': includeTeamDriveFiles,
     };
   }
 }
@@ -2744,7 +2742,7 @@ class HeldHangoutsChatQuery {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeRooms = this.includeRooms;
-    return {'includeRooms': ?includeRooms};
+    return {if (includeRooms != null) 'includeRooms': includeRooms};
   }
 }
 
@@ -2775,7 +2773,7 @@ class HeldOrgUnit {
   core.Map<core.String, core.dynamic> toJson() {
     final holdTime = this.holdTime;
     final orgUnitId = this.orgUnitId;
-    return {'holdTime': ?holdTime, 'orgUnitId': ?orgUnitId};
+    return {if (holdTime != null) 'holdTime': holdTime, if (orgUnitId != null) 'orgUnitId': orgUnitId};
   }
 }
 
@@ -2797,7 +2795,7 @@ class HeldVoiceQuery {
 
   core.Map<core.String, core.dynamic> toJson() {
     final coveredData = this.coveredData;
-    return {'coveredData': ?coveredData};
+    return {if (coveredData != null) 'coveredData': coveredData};
   }
 }
 
@@ -2895,13 +2893,13 @@ class Hold {
     final query = this.query;
     final updateTime = this.updateTime;
     return {
-      'accounts': ?accounts,
-      'corpus': ?corpus,
-      'holdId': ?holdId,
-      'name': ?name,
-      'orgUnit': ?orgUnit,
-      'query': ?query,
-      'updateTime': ?updateTime,
+      if (accounts != null) 'accounts': accounts,
+      if (corpus != null) 'corpus': corpus,
+      if (holdId != null) 'holdId': holdId,
+      if (name != null) 'name': name,
+      if (orgUnit != null) 'orgUnit': orgUnit,
+      if (query != null) 'query': query,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2930,7 +2928,7 @@ class ListExportsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final exports = this.exports;
     final nextPageToken = this.nextPageToken;
-    return {'exports': ?exports, 'nextPageToken': ?nextPageToken};
+    return {if (exports != null) 'exports': exports, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2954,7 +2952,7 @@ class ListHeldAccountsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
-    return {'accounts': ?accounts};
+    return {if (accounts != null) 'accounts': accounts};
   }
 }
 
@@ -2984,7 +2982,7 @@ class ListHoldsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final holds = this.holds;
     final nextPageToken = this.nextPageToken;
-    return {'holds': ?holds, 'nextPageToken': ?nextPageToken};
+    return {if (holds != null) 'holds': holds, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3012,7 +3010,7 @@ class ListMattersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final matters = this.matters;
     final nextPageToken = this.nextPageToken;
-    return {'matters': ?matters, 'nextPageToken': ?nextPageToken};
+    return {if (matters != null) 'matters': matters, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3058,9 +3056,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -3092,7 +3090,7 @@ class ListSavedQueriesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final savedQueries = this.savedQueries;
-    return {'nextPageToken': ?nextPageToken, 'savedQueries': ?savedQueries};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (savedQueries != null) 'savedQueries': savedQueries};
   }
 }
 
@@ -3143,10 +3141,10 @@ class MailExportOptions {
     final showConfidentialModeContent = this.showConfidentialModeContent;
     final useNewExport = this.useNewExport;
     return {
-      'exportFormat': ?exportFormat,
-      'exportLinkedDriveFiles': ?exportLinkedDriveFiles,
-      'showConfidentialModeContent': ?showConfidentialModeContent,
-      'useNewExport': ?useNewExport,
+      if (exportFormat != null) 'exportFormat': exportFormat,
+      if (exportLinkedDriveFiles != null) 'exportLinkedDriveFiles': exportLinkedDriveFiles,
+      if (showConfidentialModeContent != null) 'showConfidentialModeContent': showConfidentialModeContent,
+      if (useNewExport != null) 'useNewExport': useNewExport,
     };
   }
 }
@@ -3185,8 +3183,8 @@ class MailOptions {
     final clientSideEncryptedOption = this.clientSideEncryptedOption;
     final excludeDrafts = this.excludeDrafts;
     return {
-      'clientSideEncryptedOption': ?clientSideEncryptedOption,
-      'excludeDrafts': ?excludeDrafts,
+      if (clientSideEncryptedOption != null) 'clientSideEncryptedOption': clientSideEncryptedOption,
+      if (excludeDrafts != null) 'excludeDrafts': excludeDrafts,
     };
   }
 }
@@ -3268,12 +3266,12 @@ class Matter {
     final name = this.name;
     final state = this.state;
     return {
-      'description': ?description,
-      'matterId': ?matterId,
-      'matterPermissions': ?matterPermissions,
-      'matterRegion': ?matterRegion,
-      'name': ?name,
-      'state': ?state,
+      if (description != null) 'description': description,
+      if (matterId != null) 'matterId': matterId,
+      if (matterPermissions != null) 'matterPermissions': matterPermissions,
+      if (matterRegion != null) 'matterRegion': matterRegion,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -3306,7 +3304,7 @@ class MatterPermission {
   core.Map<core.String, core.dynamic> toJson() {
     final accountId = this.accountId;
     final role = this.role;
-    return {'accountId': ?accountId, 'role': ?role};
+    return {if (accountId != null) 'accountId': accountId, if (role != null) 'role': role};
   }
 }
 
@@ -3379,11 +3377,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -3401,7 +3399,7 @@ class OrgUnitInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final orgUnitId = this.orgUnitId;
-    return {'orgUnitId': ?orgUnitId};
+    return {if (orgUnitId != null) 'orgUnitId': orgUnitId};
   }
 }
 
@@ -3693,28 +3691,28 @@ class Query {
     final timeZone = this.timeZone;
     final voiceOptions = this.voiceOptions;
     return {
-      'accountInfo': ?accountInfo,
-      'calendarOptions': ?calendarOptions,
-      'corpus': ?corpus,
-      'dataScope': ?dataScope,
-      'driveDocumentInfo': ?driveDocumentInfo,
-      'driveOptions': ?driveOptions,
-      'endTime': ?endTime,
-      'geminiInWorkspaceOptions': ?geminiInWorkspaceOptions,
-      'geminiOptions': ?geminiOptions,
-      'hangoutsChatInfo': ?hangoutsChatInfo,
-      'hangoutsChatOptions': ?hangoutsChatOptions,
-      'mailOptions': ?mailOptions,
-      'method': ?method,
-      'orgUnitInfo': ?orgUnitInfo,
-      'searchMethod': ?searchMethod,
-      'sharedDriveInfo': ?sharedDriveInfo,
-      'sitesUrlInfo': ?sitesUrlInfo,
-      'startTime': ?startTime,
-      'teamDriveInfo': ?teamDriveInfo,
-      'terms': ?terms,
-      'timeZone': ?timeZone,
-      'voiceOptions': ?voiceOptions,
+      if (accountInfo != null) 'accountInfo': accountInfo,
+      if (calendarOptions != null) 'calendarOptions': calendarOptions,
+      if (corpus != null) 'corpus': corpus,
+      if (dataScope != null) 'dataScope': dataScope,
+      if (driveDocumentInfo != null) 'driveDocumentInfo': driveDocumentInfo,
+      if (driveOptions != null) 'driveOptions': driveOptions,
+      if (endTime != null) 'endTime': endTime,
+      if (geminiInWorkspaceOptions != null) 'geminiInWorkspaceOptions': geminiInWorkspaceOptions,
+      if (geminiOptions != null) 'geminiOptions': geminiOptions,
+      if (hangoutsChatInfo != null) 'hangoutsChatInfo': hangoutsChatInfo,
+      if (hangoutsChatOptions != null) 'hangoutsChatOptions': hangoutsChatOptions,
+      if (mailOptions != null) 'mailOptions': mailOptions,
+      if (method != null) 'method': method,
+      if (orgUnitInfo != null) 'orgUnitInfo': orgUnitInfo,
+      if (searchMethod != null) 'searchMethod': searchMethod,
+      if (sharedDriveInfo != null) 'sharedDriveInfo': sharedDriveInfo,
+      if (sitesUrlInfo != null) 'sitesUrlInfo': sitesUrlInfo,
+      if (startTime != null) 'startTime': startTime,
+      if (teamDriveInfo != null) 'teamDriveInfo': teamDriveInfo,
+      if (terms != null) 'terms': terms,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (voiceOptions != null) 'voiceOptions': voiceOptions,
     };
   }
 }
@@ -3735,7 +3733,7 @@ class RemoveHeldAccountsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accountIds = this.accountIds;
-    return {'accountIds': ?accountIds};
+    return {if (accountIds != null) 'accountIds': accountIds};
   }
 }
 
@@ -3760,7 +3758,7 @@ class RemoveHeldAccountsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final statuses = this.statuses;
-    return {'statuses': ?statuses};
+    return {if (statuses != null) 'statuses': statuses};
   }
 }
 
@@ -3776,7 +3774,7 @@ class RemoveMatterPermissionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accountId = this.accountId;
-    return {'accountId': ?accountId};
+    return {if (accountId != null) 'accountId': accountId};
   }
 }
 
@@ -3801,7 +3799,7 @@ class ReopenMatterResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final matter = this.matter;
-    return {'matter': ?matter};
+    return {if (matter != null) 'matter': matter};
   }
 }
 
@@ -3863,11 +3861,11 @@ class SavedQuery {
     final query = this.query;
     final savedQueryId = this.savedQueryId;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'matterId': ?matterId,
-      'query': ?query,
-      'savedQueryId': ?savedQueryId,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (matterId != null) 'matterId': matterId,
+      if (query != null) 'query': query,
+      if (savedQueryId != null) 'savedQueryId': savedQueryId,
     };
   }
 }
@@ -3889,7 +3887,7 @@ class SharedDriveInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sharedDriveIds = this.sharedDriveIds;
-    return {'sharedDriveIds': ?sharedDriveIds};
+    return {if (sharedDriveIds != null) 'sharedDriveIds': sharedDriveIds};
   }
 }
 
@@ -3909,7 +3907,7 @@ class SitesUrlInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final urls = this.urls;
-    return {'urls': ?urls};
+    return {if (urls != null) 'urls': urls};
   }
 }
 
@@ -3942,7 +3940,7 @@ class TeamDriveInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final teamDriveIds = this.teamDriveIds;
-    return {'teamDriveIds': ?teamDriveIds};
+    return {if (teamDriveIds != null) 'teamDriveIds': teamDriveIds};
   }
 }
 
@@ -3968,7 +3966,7 @@ class UserInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final email = this.email;
-    return {'displayName': ?displayName, 'email': ?email};
+    return {if (displayName != null) 'displayName': displayName, if (email != null) 'email': email};
   }
 }
 
@@ -3991,6 +3989,6 @@ class VoiceOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final coveredData = this.coveredData;
-    return {'coveredData': ?coveredData};
+    return {if (coveredData != null) 'coveredData': coveredData};
   }
 }

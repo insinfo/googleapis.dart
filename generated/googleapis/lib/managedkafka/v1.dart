@@ -65,13 +65,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manage Apache Kafka clusters and resources.
@@ -139,7 +139,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -202,11 +202,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -281,9 +281,9 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/clusters';
@@ -333,8 +333,8 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -382,8 +382,8 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -436,11 +436,11 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/clusters';
@@ -503,9 +503,9 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -559,7 +559,7 @@ class ProjectsLocationsClustersAclsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$acl') + ':addAclEntry';
@@ -619,8 +619,8 @@ class ProjectsLocationsClustersAclsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'aclId': ?aclId == null ? null : [aclId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (aclId != null) 'aclId': [aclId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/acls';
@@ -657,7 +657,7 @@ class ProjectsLocationsClustersAclsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -693,7 +693,7 @@ class ProjectsLocationsClustersAclsResource {
   /// this method will complete with the same error.
   async.Future<Acl> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -742,9 +742,9 @@ class ProjectsLocationsClustersAclsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/acls';
@@ -805,8 +805,8 @@ class ProjectsLocationsClustersAclsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -854,7 +854,7 @@ class ProjectsLocationsClustersAclsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$acl') + ':removeAclEntry';
@@ -898,7 +898,7 @@ class ProjectsLocationsClustersConsumerGroupsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -936,7 +936,7 @@ class ProjectsLocationsClustersConsumerGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1002,11 +1002,11 @@ class ProjectsLocationsClustersConsumerGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/consumerGroups';
@@ -1057,8 +1057,8 @@ class ProjectsLocationsClustersConsumerGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1115,8 +1115,8 @@ class ProjectsLocationsClustersTopicsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'topicId': ?topicId == null ? null : [topicId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (topicId != null) 'topicId': [topicId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/topics';
@@ -1151,7 +1151,7 @@ class ProjectsLocationsClustersTopicsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1186,7 +1186,7 @@ class ProjectsLocationsClustersTopicsResource {
   /// this method will complete with the same error.
   async.Future<Topic> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1235,9 +1235,9 @@ class ProjectsLocationsClustersTopicsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/topics';
@@ -1288,8 +1288,8 @@ class ProjectsLocationsClustersTopicsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1361,9 +1361,9 @@ class ProjectsLocationsConnectClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'connectClusterId': ?connectClusterId == null ? null : [connectClusterId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (connectClusterId != null) 'connectClusterId': [connectClusterId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectClusters';
@@ -1415,8 +1415,8 @@ class ProjectsLocationsConnectClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1454,7 +1454,7 @@ class ProjectsLocationsConnectClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1510,11 +1510,11 @@ class ProjectsLocationsConnectClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectClusters';
@@ -1578,9 +1578,9 @@ class ProjectsLocationsConnectClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1638,8 +1638,8 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'connectorId': ?connectorId == null ? null : [connectorId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (connectorId != null) 'connectorId': [connectorId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectors';
@@ -1674,7 +1674,7 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1709,7 +1709,7 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   /// this method will complete with the same error.
   async.Future<Connector> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1758,9 +1758,9 @@ class ProjectsLocationsConnectClustersConnectorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connectors';
@@ -1810,8 +1810,8 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1853,7 +1853,7 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':pause';
@@ -1897,7 +1897,7 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':restart';
@@ -1941,7 +1941,7 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':resume';
@@ -1985,7 +1985,7 @@ class ProjectsLocationsConnectClustersConnectorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':stop';
@@ -2044,7 +2044,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -2082,7 +2082,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2118,7 +2118,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2173,13 +2173,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2241,7 +2239,7 @@ class ProjectsLocationsSchemaRegistriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemaRegistries';
@@ -2279,7 +2277,7 @@ class ProjectsLocationsSchemaRegistriesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2317,7 +2315,7 @@ class ProjectsLocationsSchemaRegistriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2368,8 +2366,8 @@ class ProjectsLocationsSchemaRegistriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemaRegistries';
@@ -2426,7 +2424,7 @@ class ProjectsLocationsSchemaRegistriesCompatibilityResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2474,7 +2472,7 @@ class ProjectsLocationsSchemaRegistriesConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2521,10 +2519,8 @@ class ProjectsLocationsSchemaRegistriesConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'defaultToGlobal': ?defaultToGlobal == null
-          ? null
-          : ['${defaultToGlobal}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (defaultToGlobal != null) 'defaultToGlobal': ['${defaultToGlobal}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2573,7 +2569,7 @@ class ProjectsLocationsSchemaRegistriesConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2631,7 +2627,7 @@ class ProjectsLocationsSchemaRegistriesContextsResource {
   /// this method will complete with the same error.
   async.Future<Context> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2668,7 +2664,7 @@ class ProjectsLocationsSchemaRegistriesContextsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/contexts';
@@ -2723,7 +2719,7 @@ class ProjectsLocationsSchemaRegistriesContextsCompatibilityResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2772,7 +2768,7 @@ class ProjectsLocationsSchemaRegistriesContextsConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2819,10 +2815,8 @@ class ProjectsLocationsSchemaRegistriesContextsConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'defaultToGlobal': ?defaultToGlobal == null
-          ? null
-          : ['${defaultToGlobal}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (defaultToGlobal != null) 'defaultToGlobal': ['${defaultToGlobal}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2871,7 +2865,7 @@ class ProjectsLocationsSchemaRegistriesContextsConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2922,7 +2916,7 @@ class ProjectsLocationsSchemaRegistriesContextsModeResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2961,7 +2955,7 @@ class ProjectsLocationsSchemaRegistriesContextsModeResource {
   /// this method will complete with the same error.
   async.Future<SchemaMode> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3007,7 +3001,7 @@ class ProjectsLocationsSchemaRegistriesContextsModeResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3073,8 +3067,8 @@ class ProjectsLocationsSchemaRegistriesContextsSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3118,8 +3112,8 @@ class ProjectsLocationsSchemaRegistriesContextsSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/schema';
@@ -3176,9 +3170,9 @@ class ProjectsLocationsSchemaRegistriesContextsSchemasSubjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/subjects';
@@ -3226,7 +3220,7 @@ class ProjectsLocationsSchemaRegistriesContextsSchemasTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemas/types';
@@ -3286,9 +3280,9 @@ class ProjectsLocationsSchemaRegistriesContextsSchemasVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -3351,8 +3345,8 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'permanent': ?permanent == null ? null : ['${permanent}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (permanent != null) 'permanent': ['${permanent}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3404,9 +3398,9 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'subjectPrefix': ?subjectPrefix == null ? null : [subjectPrefix],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if (subjectPrefix != null) 'subjectPrefix': [subjectPrefix],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/subjects';
@@ -3449,7 +3443,7 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent');
@@ -3510,7 +3504,7 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -3563,8 +3557,8 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'permanent': ?permanent == null ? null : ['${permanent}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (permanent != null) 'permanent': ['${permanent}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3610,8 +3604,8 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3661,8 +3655,8 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/schema';
@@ -3708,8 +3702,8 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -3757,7 +3751,7 @@ class ProjectsLocationsSchemaRegistriesContextsSubjectsVersionsReferencedbyResou
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/referencedby';
@@ -3804,7 +3798,7 @@ class ProjectsLocationsSchemaRegistriesModeResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3843,7 +3837,7 @@ class ProjectsLocationsSchemaRegistriesModeResource {
   /// this method will complete with the same error.
   async.Future<SchemaMode> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3889,7 +3883,7 @@ class ProjectsLocationsSchemaRegistriesModeResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3948,8 +3942,8 @@ class ProjectsLocationsSchemaRegistriesSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3993,8 +3987,8 @@ class ProjectsLocationsSchemaRegistriesSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/schema';
@@ -4051,9 +4045,9 @@ class ProjectsLocationsSchemaRegistriesSchemasSubjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/subjects';
@@ -4101,7 +4095,7 @@ class ProjectsLocationsSchemaRegistriesSchemasTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemas/types';
@@ -4161,9 +4155,9 @@ class ProjectsLocationsSchemaRegistriesSchemasVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'subject': ?subject == null ? null : [subject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if (subject != null) 'subject': [subject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -4222,8 +4216,8 @@ class ProjectsLocationsSchemaRegistriesSubjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'permanent': ?permanent == null ? null : ['${permanent}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (permanent != null) 'permanent': ['${permanent}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4275,9 +4269,9 @@ class ProjectsLocationsSchemaRegistriesSubjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'subjectPrefix': ?subjectPrefix == null ? null : [subjectPrefix],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if (subjectPrefix != null) 'subjectPrefix': [subjectPrefix],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/subjects';
@@ -4320,7 +4314,7 @@ class ProjectsLocationsSchemaRegistriesSubjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent');
@@ -4381,7 +4375,7 @@ class ProjectsLocationsSchemaRegistriesSubjectsVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -4434,8 +4428,8 @@ class ProjectsLocationsSchemaRegistriesSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'permanent': ?permanent == null ? null : ['${permanent}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (permanent != null) 'permanent': ['${permanent}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4481,8 +4475,8 @@ class ProjectsLocationsSchemaRegistriesSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4532,8 +4526,8 @@ class ProjectsLocationsSchemaRegistriesSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/schema';
@@ -4579,8 +4573,8 @@ class ProjectsLocationsSchemaRegistriesSubjectsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleted': ?deleted == null ? null : ['${deleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleted != null) 'deleted': ['${deleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -4628,7 +4622,7 @@ class ProjectsLocationsSchemaRegistriesSubjectsVersionsReferencedbyResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/referencedby';
@@ -4680,8 +4674,8 @@ class AccessConfig {
     final networkConfigs = this.networkConfigs;
     final publicClusterConfig = this.publicClusterConfig;
     return {
-      'networkConfigs': ?networkConfigs,
-      'publicClusterConfig': ?publicClusterConfig,
+      if (networkConfigs != null) 'networkConfigs': networkConfigs,
+      if (publicClusterConfig != null) 'publicClusterConfig': publicClusterConfig,
     };
   }
 }
@@ -4781,12 +4775,12 @@ class Acl {
     final resourceName = this.resourceName;
     final resourceType = this.resourceType;
     return {
-      'aclEntries': ?aclEntries,
-      'etag': ?etag,
-      'name': ?name,
-      'patternType': ?patternType,
-      'resourceName': ?resourceName,
-      'resourceType': ?resourceType,
+      if (aclEntries != null) 'aclEntries': aclEntries,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (patternType != null) 'patternType': patternType,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (resourceType != null) 'resourceType': resourceType,
     };
   }
 }
@@ -4845,10 +4839,10 @@ class AclEntry {
     final permissionType = this.permissionType;
     final principal = this.principal;
     return {
-      'host': ?host,
-      'operation': ?operation,
-      'permissionType': ?permissionType,
-      'principal': ?principal,
+      if (host != null) 'host': host,
+      if (operation != null) 'operation': operation,
+      if (permissionType != null) 'permissionType': permissionType,
+      if (principal != null) 'principal': principal,
     };
   }
 }
@@ -4874,7 +4868,7 @@ class AddAclEntryResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final acl = this.acl;
     final aclCreated = this.aclCreated;
-    return {'acl': ?acl, 'aclCreated': ?aclCreated};
+    return {if (acl != null) 'acl': acl, if (aclCreated != null) 'aclCreated': aclCreated};
   }
 }
 
@@ -4896,7 +4890,7 @@ class BrokerCapacityConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final diskSizeGib = this.diskSizeGib;
-    return {'diskSizeGib': ?diskSizeGib};
+    return {if (diskSizeGib != null) 'diskSizeGib': diskSizeGib};
   }
 }
 
@@ -4930,7 +4924,7 @@ class BrokerDetails {
     final brokerIndex = this.brokerIndex;
     final nodeId = this.nodeId;
     final rack = this.rack;
-    return {'brokerIndex': ?brokerIndex, 'nodeId': ?nodeId, 'rack': ?rack};
+    return {if (brokerIndex != null) 'brokerIndex': brokerIndex, if (nodeId != null) 'nodeId': nodeId, if (rack != null) 'rack': rack};
   }
 }
 
@@ -4965,7 +4959,7 @@ class CapacityConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final memoryBytes = this.memoryBytes;
     final vcpuCount = this.vcpuCount;
-    return {'memoryBytes': ?memoryBytes, 'vcpuCount': ?vcpuCount};
+    return {if (memoryBytes != null) 'memoryBytes': memoryBytes, if (vcpuCount != null) 'vcpuCount': vcpuCount};
   }
 }
 
@@ -4987,7 +4981,7 @@ class CertificateAuthorityServiceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final caPool = this.caPool;
-    return {'caPool': ?caPool};
+    return {if (caPool != null) 'caPool': caPool};
   }
 }
 
@@ -5048,10 +5042,10 @@ class CheckCompatibilityRequest {
     final schemaType = this.schemaType;
     final verbose = this.verbose;
     return {
-      'references': ?references,
-      'schema': ?schema,
-      'schemaType': ?schemaType,
-      'verbose': ?verbose,
+      if (references != null) 'references': references,
+      if (schema != null) 'schema': schema,
+      if (schemaType != null) 'schemaType': schemaType,
+      if (verbose != null) 'verbose': verbose,
     };
   }
 }
@@ -5079,7 +5073,7 @@ class CheckCompatibilityResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final isCompatible = this.isCompatible;
     final messages = this.messages;
-    return {'is_compatible': ?isCompatible, 'messages': ?messages};
+    return {if (isCompatible != null) 'is_compatible': isCompatible, if (messages != null) 'messages': messages};
   }
 }
 
@@ -5307,24 +5301,24 @@ class Cluster {
     final updateOptions = this.updateOptions;
     final updateTime = this.updateTime;
     return {
-      'bootstrapAddress': ?bootstrapAddress,
-      'brokerCapacityConfig': ?brokerCapacityConfig,
-      'brokerDetails': ?brokerDetails,
-      'capacityConfig': ?capacityConfig,
-      'createTime': ?createTime,
-      'effectiveCapacityConfig': ?effectiveCapacityConfig,
-      'gcpConfig': ?gcpConfig,
-      'kafkaVersion': ?kafkaVersion,
-      'labels': ?labels,
-      'name': ?name,
-      'publicClusterDetails': ?publicClusterDetails,
-      'rebalanceConfig': ?rebalanceConfig,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'state': ?state,
-      'tlsConfig': ?tlsConfig,
-      'updateOptions': ?updateOptions,
-      'updateTime': ?updateTime,
+      if (bootstrapAddress != null) 'bootstrapAddress': bootstrapAddress,
+      if (brokerCapacityConfig != null) 'brokerCapacityConfig': brokerCapacityConfig,
+      if (brokerDetails != null) 'brokerDetails': brokerDetails,
+      if (capacityConfig != null) 'capacityConfig': capacityConfig,
+      if (createTime != null) 'createTime': createTime,
+      if (effectiveCapacityConfig != null) 'effectiveCapacityConfig': effectiveCapacityConfig,
+      if (gcpConfig != null) 'gcpConfig': gcpConfig,
+      if (kafkaVersion != null) 'kafkaVersion': kafkaVersion,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (publicClusterDetails != null) 'publicClusterDetails': publicClusterDetails,
+      if (rebalanceConfig != null) 'rebalanceConfig': rebalanceConfig,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (state != null) 'state': state,
+      if (tlsConfig != null) 'tlsConfig': tlsConfig,
+      if (updateOptions != null) 'updateOptions': updateOptions,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5354,7 +5348,7 @@ class ConnectAccessConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final networkConfigs = this.networkConfigs;
-    return {'networkConfigs': ?networkConfigs};
+    return {if (networkConfigs != null) 'networkConfigs': networkConfigs};
   }
 }
 
@@ -5483,17 +5477,17 @@ class ConnectCluster {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'capacityConfig': ?capacityConfig,
-      'config': ?config,
-      'createTime': ?createTime,
-      'gcpConfig': ?gcpConfig,
-      'kafkaCluster': ?kafkaCluster,
-      'labels': ?labels,
-      'name': ?name,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (capacityConfig != null) 'capacityConfig': capacityConfig,
+      if (config != null) 'config': config,
+      if (createTime != null) 'createTime': createTime,
+      if (gcpConfig != null) 'gcpConfig': gcpConfig,
+      if (kafkaCluster != null) 'kafkaCluster': kafkaCluster,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5532,7 +5526,7 @@ class ConnectGcpConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final accessConfig = this.accessConfig;
     final secretPaths = this.secretPaths;
-    return {'accessConfig': ?accessConfig, 'secretPaths': ?secretPaths};
+    return {if (accessConfig != null) 'accessConfig': accessConfig, if (secretPaths != null) 'secretPaths': secretPaths};
   }
 }
 
@@ -5598,9 +5592,9 @@ class ConnectNetworkConfig {
     final dnsDomainNames = this.dnsDomainNames;
     final primarySubnet = this.primarySubnet;
     return {
-      'additionalSubnets': ?additionalSubnets,
-      'dnsDomainNames': ?dnsDomainNames,
-      'primarySubnet': ?primarySubnet,
+      if (additionalSubnets != null) 'additionalSubnets': additionalSubnets,
+      if (dnsDomainNames != null) 'dnsDomainNames': dnsDomainNames,
+      if (primarySubnet != null) 'primarySubnet': primarySubnet,
     };
   }
 }
@@ -5662,10 +5656,10 @@ class Connector {
     final state = this.state;
     final taskRestartPolicy = this.taskRestartPolicy;
     return {
-      'configs': ?configs,
-      'name': ?name,
-      'state': ?state,
-      'taskRestartPolicy': ?taskRestartPolicy,
+      if (configs != null) 'configs': configs,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (taskRestartPolicy != null) 'taskRestartPolicy': taskRestartPolicy,
     };
   }
 }
@@ -5705,7 +5699,7 @@ class ConsumerGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final topics = this.topics;
-    return {'name': ?name, 'topics': ?topics};
+    return {if (name != null) 'name': name, if (topics != null) 'topics': topics};
   }
 }
 
@@ -5733,7 +5727,7 @@ class ConsumerPartitionMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
     final offset = this.offset;
-    return {'metadata': ?metadata, 'offset': ?offset};
+    return {if (metadata != null) 'metadata': metadata, if (offset != null) 'offset': offset};
   }
 }
 
@@ -5762,7 +5756,7 @@ class ConsumerTopicMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final partitions = this.partitions;
-    return {'partitions': ?partitions};
+    return {if (partitions != null) 'partitions': partitions};
   }
 }
 
@@ -5797,7 +5791,7 @@ class Context {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final subjects = this.subjects;
-    return {'name': ?name, 'subjects': ?subjects};
+    return {if (name != null) 'name': name, if (subjects != null) 'subjects': subjects};
   }
 }
 
@@ -5835,8 +5829,8 @@ class CreateSchemaRegistryRequest {
     final schemaRegistry = this.schemaRegistry;
     final schemaRegistryId = this.schemaRegistryId;
     return {
-      'schemaRegistry': ?schemaRegistry,
-      'schemaRegistryId': ?schemaRegistryId,
+      if (schemaRegistry != null) 'schemaRegistry': schemaRegistry,
+      if (schemaRegistryId != null) 'schemaRegistryId': schemaRegistryId,
     };
   }
 }
@@ -5924,12 +5918,12 @@ class CreateVersionRequest {
     final schemaType = this.schemaType;
     final version = this.version;
     return {
-      'id': ?id,
-      'normalize': ?normalize,
-      'references': ?references,
-      'schema': ?schema,
-      'schemaType': ?schemaType,
-      'version': ?version,
+      if (id != null) 'id': id,
+      if (normalize != null) 'normalize': normalize,
+      if (references != null) 'references': references,
+      if (schema != null) 'schema': schema,
+      if (schemaType != null) 'schemaType': schemaType,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -5946,7 +5940,7 @@ class CreateVersionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -5975,8 +5969,8 @@ class EffectiveCapacityConfig {
     final brokerCount = this.brokerCount;
     final brokerDiskSizeGib = this.brokerDiskSizeGib;
     return {
-      'brokerCount': ?brokerCount,
-      'brokerDiskSizeGib': ?brokerDiskSizeGib,
+      if (brokerCount != null) 'brokerCount': brokerCount,
+      if (brokerDiskSizeGib != null) 'brokerDiskSizeGib': brokerDiskSizeGib,
     };
   }
 }
@@ -6021,7 +6015,7 @@ class GcpConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final accessConfig = this.accessConfig;
     final kmsKey = this.kmsKey;
-    return {'accessConfig': ?accessConfig, 'kmsKey': ?kmsKey};
+    return {if (accessConfig != null) 'accessConfig': accessConfig, if (kmsKey != null) 'kmsKey': kmsKey};
   }
 }
 
@@ -6074,7 +6068,7 @@ class ListAclsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final acls = this.acls;
     final nextPageToken = this.nextPageToken;
-    return {'acls': ?acls, 'nextPageToken': ?nextPageToken};
+    return {if (acls != null) 'acls': acls, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6114,9 +6108,9 @@ class ListClustersResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'clusters': ?clusters,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (clusters != null) 'clusters': clusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -6161,9 +6155,9 @@ class ListConnectClustersResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'connectClusters': ?connectClusters,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (connectClusters != null) 'connectClusters': connectClusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -6196,7 +6190,7 @@ class ListConnectorsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final connectors = this.connectors;
     final nextPageToken = this.nextPageToken;
-    return {'connectors': ?connectors, 'nextPageToken': ?nextPageToken};
+    return {if (connectors != null) 'connectors': connectors, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6230,7 +6224,7 @@ class ListConsumerGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final consumerGroups = this.consumerGroups;
     final nextPageToken = this.nextPageToken;
-    return {'consumerGroups': ?consumerGroups, 'nextPageToken': ?nextPageToken};
+    return {if (consumerGroups != null) 'consumerGroups': consumerGroups, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6259,7 +6253,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6305,9 +6299,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -6332,7 +6326,7 @@ class ListSchemaRegistriesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final schemaRegistries = this.schemaRegistries;
-    return {'schemaRegistries': ?schemaRegistries};
+    return {if (schemaRegistries != null) 'schemaRegistries': schemaRegistries};
   }
 }
 
@@ -6365,7 +6359,7 @@ class ListTopicsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final topics = this.topics;
-    return {'nextPageToken': ?nextPageToken, 'topics': ?topics};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (topics != null) 'topics': topics};
   }
 }
 
@@ -6439,11 +6433,11 @@ class LookupVersionRequest {
     final schema = this.schema;
     final schemaType = this.schemaType;
     return {
-      'deleted': ?deleted,
-      'normalize': ?normalize,
-      'references': ?references,
-      'schema': ?schema,
-      'schemaType': ?schemaType,
+      if (deleted != null) 'deleted': deleted,
+      if (normalize != null) 'normalize': normalize,
+      if (references != null) 'references': references,
+      if (schema != null) 'schema': schema,
+      if (schemaType != null) 'schemaType': schemaType,
     };
   }
 }
@@ -6470,7 +6464,7 @@ class NetworkConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final subnet = this.subnet;
-    return {'subnet': ?subnet};
+    return {if (subnet != null) 'subnet': subnet};
   }
 }
 
@@ -6543,11 +6537,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -6582,7 +6576,7 @@ class PublicClusterConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedSourceIpRanges = this.allowedSourceIpRanges;
-    return {'allowedSourceIpRanges': ?allowedSourceIpRanges};
+    return {if (allowedSourceIpRanges != null) 'allowedSourceIpRanges': allowedSourceIpRanges};
   }
 }
 
@@ -6624,8 +6618,8 @@ class PublicClusterDetails {
     final discoveryDnsRecords = this.discoveryDnsRecords;
     final externalIpAddresses = this.externalIpAddresses;
     return {
-      'discoveryDnsRecords': ?discoveryDnsRecords,
-      'externalIpAddresses': ?externalIpAddresses,
+      if (discoveryDnsRecords != null) 'discoveryDnsRecords': discoveryDnsRecords,
+      if (externalIpAddresses != null) 'externalIpAddresses': externalIpAddresses,
     };
   }
 }
@@ -6651,7 +6645,7 @@ class RebalanceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -6679,7 +6673,7 @@ class RemoveAclEntryResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final acl = this.acl;
     final aclDeleted = this.aclDeleted;
-    return {'acl': ?acl, 'aclDeleted': ?aclDeleted};
+    return {if (acl != null) 'acl': acl, if (aclDeleted != null) 'aclDeleted': aclDeleted};
   }
 }
 
@@ -6735,9 +6729,9 @@ class Schema {
     final schema = this.schema;
     final schemaType = this.schemaType;
     return {
-      'references': ?references,
-      'schema': ?schema,
-      'schemaType': ?schemaType,
+      if (references != null) 'references': references,
+      if (schema != null) 'schema': schema,
+      if (schemaType != null) 'schemaType': schemaType,
     };
   }
 }
@@ -6793,9 +6787,9 @@ class SchemaConfig {
     final compatibility = this.compatibility;
     final normalize = this.normalize;
     return {
-      'alias': ?alias,
-      'compatibility': ?compatibility,
-      'normalize': ?normalize,
+      if (alias != null) 'alias': alias,
+      if (compatibility != null) 'compatibility': compatibility,
+      if (normalize != null) 'normalize': normalize,
     };
   }
 }
@@ -6830,7 +6824,7 @@ class SchemaMode {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -6864,7 +6858,7 @@ class SchemaReference {
     final name = this.name;
     final subject = this.subject;
     final version = this.version;
-    return {'name': ?name, 'subject': ?subject, 'version': ?version};
+    return {if (name != null) 'name': name, if (subject != null) 'subject': subject, if (version != null) 'version': version};
   }
 }
 
@@ -6896,7 +6890,7 @@ class SchemaRegistry {
   core.Map<core.String, core.dynamic> toJson() {
     final contexts = this.contexts;
     final name = this.name;
-    return {'contexts': ?contexts, 'name': ?name};
+    return {if (contexts != null) 'contexts': contexts, if (name != null) 'name': name};
   }
 }
 
@@ -6970,12 +6964,12 @@ class SchemaVersion {
     final subject = this.subject;
     final version = this.version;
     return {
-      'id': ?id,
-      'references': ?references,
-      'schema': ?schema,
-      'schemaType': ?schemaType,
-      'subject': ?subject,
-      'version': ?version,
+      if (id != null) 'id': id,
+      if (references != null) 'references': references,
+      if (schema != null) 'schema': schema,
+      if (schemaType != null) 'schemaType': schemaType,
+      if (subject != null) 'subject': subject,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -7045,9 +7039,9 @@ class TaskRetryPolicy {
     final minimumBackoff = this.minimumBackoff;
     final taskRetryDisabled = this.taskRetryDisabled;
     return {
-      'maximumBackoff': ?maximumBackoff,
-      'minimumBackoff': ?minimumBackoff,
-      'taskRetryDisabled': ?taskRetryDisabled,
+      if (maximumBackoff != null) 'maximumBackoff': maximumBackoff,
+      if (minimumBackoff != null) 'minimumBackoff': minimumBackoff,
+      if (taskRetryDisabled != null) 'taskRetryDisabled': taskRetryDisabled,
     };
   }
 }
@@ -7091,8 +7085,8 @@ class TlsConfig {
     final sslPrincipalMappingRules = this.sslPrincipalMappingRules;
     final trustConfig = this.trustConfig;
     return {
-      'sslPrincipalMappingRules': ?sslPrincipalMappingRules,
-      'trustConfig': ?trustConfig,
+      if (sslPrincipalMappingRules != null) 'sslPrincipalMappingRules': sslPrincipalMappingRules,
+      if (trustConfig != null) 'trustConfig': trustConfig,
     };
   }
 }
@@ -7148,10 +7142,10 @@ class Topic {
     final partitionCount = this.partitionCount;
     final replicationFactor = this.replicationFactor;
     return {
-      'configs': ?configs,
-      'name': ?name,
-      'partitionCount': ?partitionCount,
-      'replicationFactor': ?replicationFactor,
+      if (configs != null) 'configs': configs,
+      if (name != null) 'name': name,
+      if (partitionCount != null) 'partitionCount': partitionCount,
+      if (replicationFactor != null) 'replicationFactor': replicationFactor,
     };
   }
 }
@@ -7180,7 +7174,7 @@ class TrustConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final casConfigs = this.casConfigs;
-    return {'casConfigs': ?casConfigs};
+    return {if (casConfigs != null) 'casConfigs': casConfigs};
   }
 }
 
@@ -7214,8 +7208,7 @@ class UpdateOptions {
     final allowBrokerDownscaleOnClusterUpscale =
         this.allowBrokerDownscaleOnClusterUpscale;
     return {
-      'allowBrokerDownscaleOnClusterUpscale':
-          ?allowBrokerDownscaleOnClusterUpscale,
+      if (allowBrokerDownscaleOnClusterUpscale != null) 'allowBrokerDownscaleOnClusterUpscale': allowBrokerDownscaleOnClusterUpscale,
     };
   }
 }
@@ -7263,7 +7256,7 @@ class UpdateSchemaConfigRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final compatibility = this.compatibility;
     final normalize = this.normalize;
-    return {'compatibility': ?compatibility, 'normalize': ?normalize};
+    return {if (compatibility != null) 'compatibility': compatibility, if (normalize != null) 'normalize': normalize};
   }
 }
 
@@ -7288,6 +7281,6 @@ class UpdateSchemaModeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }

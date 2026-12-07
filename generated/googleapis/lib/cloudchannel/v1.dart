@@ -50,13 +50,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Cloud Channel API enables Google Cloud partners to have a single unified
@@ -143,7 +143,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -211,10 +211,10 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'integrator': ?integrator == null ? null : [integrator],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (integrator != null) 'integrator': [integrator],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$account') + ':listSubscribers';
@@ -269,7 +269,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -324,7 +324,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -379,7 +379,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$account') + ':register';
@@ -436,7 +436,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$account') + ':unregister';
@@ -509,7 +509,7 @@ class AccountsChannelPartnerLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -568,8 +568,8 @@ class AccountsChannelPartnerLinksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -633,10 +633,10 @@ class AccountsChannelPartnerLinksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -694,7 +694,7 @@ class AccountsChannelPartnerLinksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -772,7 +772,7 @@ class AccountsChannelPartnerLinksChannelPartnerRepricingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -823,7 +823,7 @@ class AccountsChannelPartnerLinksChannelPartnerRepricingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -871,7 +871,7 @@ class AccountsChannelPartnerLinksChannelPartnerRepricingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -947,10 +947,10 @@ class AccountsChannelPartnerLinksChannelPartnerRepricingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1014,7 +1014,7 @@ class AccountsChannelPartnerLinksChannelPartnerRepricingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1072,7 +1072,7 @@ class AccountsChannelPartnerLinksCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers';
@@ -1117,7 +1117,7 @@ class AccountsChannelPartnerLinksCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1162,7 +1162,7 @@ class AccountsChannelPartnerLinksCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1217,7 +1217,7 @@ class AccountsChannelPartnerLinksCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers:import';
@@ -1278,10 +1278,10 @@ class AccountsChannelPartnerLinksCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers';
@@ -1333,8 +1333,8 @@ class AccountsChannelPartnerLinksCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1397,7 +1397,7 @@ class AccountsCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers';
@@ -1441,7 +1441,7 @@ class AccountsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1485,7 +1485,7 @@ class AccountsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1540,7 +1540,7 @@ class AccountsCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers:import';
@@ -1601,10 +1601,10 @@ class AccountsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customers';
@@ -1690,28 +1690,15 @@ class AccountsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'changeOfferPurchase.billingAccount':
-          ?changeOfferPurchase_billingAccount == null
-          ? null
-          : [changeOfferPurchase_billingAccount],
-      'changeOfferPurchase.entitlement':
-          ?changeOfferPurchase_entitlement == null
-          ? null
-          : [changeOfferPurchase_entitlement],
-      'changeOfferPurchase.newSku': ?changeOfferPurchase_newSku == null
-          ? null
-          : [changeOfferPurchase_newSku],
-      'createEntitlementPurchase.billingAccount':
-          ?createEntitlementPurchase_billingAccount == null
-          ? null
-          : [createEntitlementPurchase_billingAccount],
-      'createEntitlementPurchase.sku': ?createEntitlementPurchase_sku == null
-          ? null
-          : [createEntitlementPurchase_sku],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (changeOfferPurchase_billingAccount != null) 'changeOfferPurchase.billingAccount': [changeOfferPurchase_billingAccount],
+      if (changeOfferPurchase_entitlement != null) 'changeOfferPurchase.entitlement': [changeOfferPurchase_entitlement],
+      if (changeOfferPurchase_newSku != null) 'changeOfferPurchase.newSku': [changeOfferPurchase_newSku],
+      if (createEntitlementPurchase_billingAccount != null) 'createEntitlementPurchase.billingAccount': [createEntitlementPurchase_billingAccount],
+      if (createEntitlementPurchase_sku != null) 'createEntitlementPurchase.sku': [createEntitlementPurchase_sku],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1788,21 +1775,13 @@ class AccountsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'changeOfferPurchase.changeType': ?changeOfferPurchase_changeType == null
-          ? null
-          : [changeOfferPurchase_changeType],
-      'changeOfferPurchase.entitlement':
-          ?changeOfferPurchase_entitlement == null
-          ? null
-          : [changeOfferPurchase_entitlement],
-      'createEntitlementPurchase.product':
-          ?createEntitlementPurchase_product == null
-          ? null
-          : [createEntitlementPurchase_product],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (changeOfferPurchase_changeType != null) 'changeOfferPurchase.changeType': [changeOfferPurchase_changeType],
+      if (changeOfferPurchase_entitlement != null) 'changeOfferPurchase.entitlement': [changeOfferPurchase_entitlement],
+      if (createEntitlementPurchase_product != null) 'createEntitlementPurchase.product': [createEntitlementPurchase_product],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1854,8 +1833,8 @@ class AccountsCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1913,7 +1892,7 @@ class AccountsCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1967,8 +1946,8 @@ class AccountsCustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'skus': ?skus,
-      'fields': ?$fields == null ? null : [$fields],
+      if (skus != null) 'skus': skus,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2034,7 +2013,7 @@ class AccountsCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2097,7 +2076,7 @@ class AccountsCustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2177,7 +2156,7 @@ class AccountsCustomersCustomerRepricingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2227,7 +2206,7 @@ class AccountsCustomersCustomerRepricingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2275,7 +2254,7 @@ class AccountsCustomersCustomerRepricingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2347,10 +2326,10 @@ class AccountsCustomersCustomerRepricingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2411,7 +2390,7 @@ class AccountsCustomersCustomerRepricingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2480,7 +2459,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':activate';
@@ -2542,7 +2521,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -2599,7 +2578,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':changeOffer';
@@ -2658,7 +2637,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':changeParameters';
@@ -2717,7 +2696,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2786,7 +2765,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/entitlements';
@@ -2832,7 +2811,7 @@ class AccountsCustomersEntitlementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2885,9 +2864,9 @@ class AccountsCustomersEntitlementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/entitlements';
@@ -2956,10 +2935,10 @@ class AccountsCustomersEntitlementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3005,7 +2984,7 @@ class AccountsCustomersEntitlementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$entitlement') + ':lookupOffer';
@@ -3063,7 +3042,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':startPaidService';
@@ -3120,7 +3099,7 @@ class AccountsCustomersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':suspend';
@@ -3194,14 +3173,12 @@ class AccountsOffersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showFutureOffers': ?showFutureOffers == null
-          ? null
-          : ['${showFutureOffers}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showFutureOffers != null) 'showFutureOffers': ['${showFutureOffers}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/offers';
@@ -3261,7 +3238,7 @@ class AccountsReportJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3333,10 +3310,10 @@ class AccountsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reports';
@@ -3398,7 +3375,7 @@ class AccountsReportsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':run';
@@ -3468,9 +3445,9 @@ class AccountsSkuGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/skuGroups';
@@ -3536,9 +3513,9 @@ class AccountsSkuGroupsBillableSkusResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/billableSkus';
@@ -3608,10 +3585,10 @@ class IntegratorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'account': ?account == null ? null : [account],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (account != null) 'account': [account],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3666,7 +3643,7 @@ class IntegratorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3725,7 +3702,7 @@ class IntegratorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3783,7 +3760,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -3825,7 +3802,7 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3865,7 +3842,7 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3922,13 +3899,11 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3990,11 +3965,11 @@ class ProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'account': ?account == null ? null : [account],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (account != null) 'account': [account],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/products';
@@ -4060,11 +4035,11 @@ class ProductsSkusResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'account': ?account == null ? null : [account],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (account != null) 'account': [account],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/skus';
@@ -4108,9 +4083,9 @@ class GoogleCloudChannelV1AdminUser {
     final familyName = this.familyName;
     final givenName = this.givenName;
     return {
-      'email': ?email,
-      'familyName': ?familyName,
-      'givenName': ?givenName,
+      if (email != null) 'email': email,
+      if (familyName != null) 'familyName': familyName,
+      if (givenName != null) 'givenName': givenName,
     };
   }
 }
@@ -4127,7 +4102,7 @@ class GoogleCloudChannelV1AssociationInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final baseEntitlement = this.baseEntitlement;
-    return {'baseEntitlement': ?baseEntitlement};
+    return {if (baseEntitlement != null) 'baseEntitlement': baseEntitlement};
   }
 }
 
@@ -4170,10 +4145,10 @@ class GoogleCloudChannelV1BillableSku {
     final sku = this.sku;
     final skuDisplayName = this.skuDisplayName;
     return {
-      'service': ?service,
-      'serviceDisplayName': ?serviceDisplayName,
-      'sku': ?sku,
-      'skuDisplayName': ?skuDisplayName,
+      if (service != null) 'service': service,
+      if (serviceDisplayName != null) 'serviceDisplayName': serviceDisplayName,
+      if (sku != null) 'sku': sku,
+      if (skuDisplayName != null) 'skuDisplayName': skuDisplayName,
     };
   }
 }
@@ -4229,11 +4204,11 @@ class GoogleCloudChannelV1BillingAccount {
     final name = this.name;
     final regionCode = this.regionCode;
     return {
-      'createTime': ?createTime,
-      'currencyCode': ?currencyCode,
-      'displayName': ?displayName,
-      'name': ?name,
-      'regionCode': ?regionCode,
+      if (createTime != null) 'createTime': createTime,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -4256,7 +4231,7 @@ class GoogleCloudChannelV1BillingAccountPurchaseInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final billingAccount = this.billingAccount;
-    return {'billingAccount': ?billingAccount};
+    return {if (billingAccount != null) 'billingAccount': billingAccount};
   }
 }
 
@@ -4349,12 +4324,12 @@ class GoogleCloudChannelV1ChangeOfferRequest {
     final purchaseOrderId = this.purchaseOrderId;
     final requestId = this.requestId;
     return {
-      'billingAccount': ?billingAccount,
-      'offer': ?offer,
-      'parameters': ?parameters,
-      'priceReferenceId': ?priceReferenceId,
-      'purchaseOrderId': ?purchaseOrderId,
-      'requestId': ?requestId,
+      if (billingAccount != null) 'billingAccount': billingAccount,
+      if (offer != null) 'offer': offer,
+      if (parameters != null) 'parameters': parameters,
+      if (priceReferenceId != null) 'priceReferenceId': priceReferenceId,
+      if (purchaseOrderId != null) 'purchaseOrderId': purchaseOrderId,
+      if (requestId != null) 'requestId': requestId,
     };
   }
 }
@@ -4412,9 +4387,9 @@ class GoogleCloudChannelV1ChangeParametersRequest {
     final purchaseOrderId = this.purchaseOrderId;
     final requestId = this.requestId;
     return {
-      'parameters': ?parameters,
-      'purchaseOrderId': ?purchaseOrderId,
-      'requestId': ?requestId,
+      if (parameters != null) 'parameters': parameters,
+      if (purchaseOrderId != null) 'purchaseOrderId': purchaseOrderId,
+      if (requestId != null) 'requestId': requestId,
     };
   }
 }
@@ -4457,7 +4432,7 @@ class GoogleCloudChannelV1ChangeRenewalSettingsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final renewalSettings = this.renewalSettings;
     final requestId = this.requestId;
-    return {'renewalSettings': ?renewalSettings, 'requestId': ?requestId};
+    return {if (renewalSettings != null) 'renewalSettings': renewalSettings, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -4556,14 +4531,14 @@ class GoogleCloudChannelV1ChannelPartnerLink {
     final resellerCloudIdentityId = this.resellerCloudIdentityId;
     final updateTime = this.updateTime;
     return {
-      'channelPartnerCloudIdentityInfo': ?channelPartnerCloudIdentityInfo,
-      'createTime': ?createTime,
-      'inviteLinkUri': ?inviteLinkUri,
-      'linkState': ?linkState,
-      'name': ?name,
-      'publicId': ?publicId,
-      'resellerCloudIdentityId': ?resellerCloudIdentityId,
-      'updateTime': ?updateTime,
+      if (channelPartnerCloudIdentityInfo != null) 'channelPartnerCloudIdentityInfo': channelPartnerCloudIdentityInfo,
+      if (createTime != null) 'createTime': createTime,
+      if (inviteLinkUri != null) 'inviteLinkUri': inviteLinkUri,
+      if (linkState != null) 'linkState': linkState,
+      if (name != null) 'name': name,
+      if (publicId != null) 'publicId': publicId,
+      if (resellerCloudIdentityId != null) 'resellerCloudIdentityId': resellerCloudIdentityId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4615,9 +4590,9 @@ class GoogleCloudChannelV1ChannelPartnerRepricingConfig {
     final repricingConfig = this.repricingConfig;
     final updateTime = this.updateTime;
     return {
-      'name': ?name,
-      'repricingConfig': ?repricingConfig,
-      'updateTime': ?updateTime,
+      if (name != null) 'name': name,
+      if (repricingConfig != null) 'repricingConfig': repricingConfig,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4652,7 +4627,7 @@ class GoogleCloudChannelV1CheckCloudIdentityAccountsExistRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final domain = this.domain;
     final primaryAdminEmail = this.primaryAdminEmail;
-    return {'domain': ?domain, 'primaryAdminEmail': ?primaryAdminEmail};
+    return {if (domain != null) 'domain': domain, if (primaryAdminEmail != null) 'primaryAdminEmail': primaryAdminEmail};
   }
 }
 
@@ -4681,7 +4656,7 @@ class GoogleCloudChannelV1CheckCloudIdentityAccountsExistResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cloudIdentityAccounts = this.cloudIdentityAccounts;
-    return {'cloudIdentityAccounts': ?cloudIdentityAccounts};
+    return {if (cloudIdentityAccounts != null) 'cloudIdentityAccounts': cloudIdentityAccounts};
   }
 }
 
@@ -4747,12 +4722,12 @@ class GoogleCloudChannelV1CloudIdentityCustomerAccount {
     final existing = this.existing;
     final owned = this.owned;
     return {
-      'channelPartnerCloudIdentityId': ?channelPartnerCloudIdentityId,
-      'customerCloudIdentityId': ?customerCloudIdentityId,
-      'customerName': ?customerName,
-      'customerType': ?customerType,
-      'existing': ?existing,
-      'owned': ?owned,
+      if (channelPartnerCloudIdentityId != null) 'channelPartnerCloudIdentityId': channelPartnerCloudIdentityId,
+      if (customerCloudIdentityId != null) 'customerCloudIdentityId': customerCloudIdentityId,
+      if (customerName != null) 'customerName': customerName,
+      if (customerType != null) 'customerType': customerType,
+      if (existing != null) 'existing': existing,
+      if (owned != null) 'owned': owned,
     };
   }
 }
@@ -4836,14 +4811,14 @@ class GoogleCloudChannelV1CloudIdentityInfo {
     final phoneNumber = this.phoneNumber;
     final primaryDomain = this.primaryDomain;
     return {
-      'adminConsoleUri': ?adminConsoleUri,
-      'alternateEmail': ?alternateEmail,
-      'customerType': ?customerType,
-      'eduData': ?eduData,
-      'isDomainVerified': ?isDomainVerified,
-      'languageCode': ?languageCode,
-      'phoneNumber': ?phoneNumber,
-      'primaryDomain': ?primaryDomain,
+      if (adminConsoleUri != null) 'adminConsoleUri': adminConsoleUri,
+      if (alternateEmail != null) 'alternateEmail': alternateEmail,
+      if (customerType != null) 'customerType': customerType,
+      if (eduData != null) 'eduData': eduData,
+      if (isDomainVerified != null) 'isDomainVerified': isDomainVerified,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (primaryDomain != null) 'primaryDomain': primaryDomain,
     };
   }
 }
@@ -4888,9 +4863,9 @@ class GoogleCloudChannelV1Column {
     final dataType = this.dataType;
     final displayName = this.displayName;
     return {
-      'columnId': ?columnId,
-      'dataType': ?dataType,
-      'displayName': ?displayName,
+      if (columnId != null) 'columnId': columnId,
+      if (dataType != null) 'dataType': dataType,
+      if (displayName != null) 'displayName': displayName,
     };
   }
 }
@@ -4934,9 +4909,9 @@ class GoogleCloudChannelV1CommitmentSettings {
     final renewalSettings = this.renewalSettings;
     final startTime = this.startTime;
     return {
-      'endTime': ?endTime,
-      'renewalSettings': ?renewalSettings,
-      'startTime': ?startTime,
+      if (endTime != null) 'endTime': endTime,
+      if (renewalSettings != null) 'renewalSettings': renewalSettings,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -4994,9 +4969,9 @@ class GoogleCloudChannelV1ConditionalOverride {
     final rebillingBasis = this.rebillingBasis;
     final repricingCondition = this.repricingCondition;
     return {
-      'adjustment': ?adjustment,
-      'rebillingBasis': ?rebillingBasis,
-      'repricingCondition': ?repricingCondition,
+      if (adjustment != null) 'adjustment': adjustment,
+      if (rebillingBasis != null) 'rebillingBasis': rebillingBasis,
+      if (repricingCondition != null) 'repricingCondition': repricingCondition,
     };
   }
 }
@@ -5020,7 +4995,7 @@ class GoogleCloudChannelV1Constraints {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customerConstraints = this.customerConstraints;
-    return {'customerConstraints': ?customerConstraints};
+    return {if (customerConstraints != null) 'customerConstraints': customerConstraints};
   }
 }
 
@@ -5084,12 +5059,12 @@ class GoogleCloudChannelV1ContactInfo {
     final phone = this.phone;
     final title = this.title;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'firstName': ?firstName,
-      'lastName': ?lastName,
-      'phone': ?phone,
-      'title': ?title,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (firstName != null) 'firstName': firstName,
+      if (lastName != null) 'lastName': lastName,
+      if (phone != null) 'phone': phone,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -5132,7 +5107,7 @@ class GoogleCloudChannelV1CreateEntitlementRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final entitlement = this.entitlement;
     final requestId = this.requestId;
-    return {'entitlement': ?entitlement, 'requestId': ?requestId};
+    return {if (entitlement != null) 'entitlement': entitlement, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -5307,20 +5282,20 @@ class GoogleCloudChannelV1Customer {
     final primaryContactInfo = this.primaryContactInfo;
     final updateTime = this.updateTime;
     return {
-      'alternateEmail': ?alternateEmail,
-      'channelPartnerId': ?channelPartnerId,
-      'cloudIdentityId': ?cloudIdentityId,
-      'cloudIdentityInfo': ?cloudIdentityInfo,
-      'correlationId': ?correlationId,
-      'createTime': ?createTime,
-      'customerAttestationState': ?customerAttestationState,
-      'domain': ?domain,
-      'languageCode': ?languageCode,
-      'name': ?name,
-      'orgDisplayName': ?orgDisplayName,
-      'orgPostalAddress': ?orgPostalAddress,
-      'primaryContactInfo': ?primaryContactInfo,
-      'updateTime': ?updateTime,
+      if (alternateEmail != null) 'alternateEmail': alternateEmail,
+      if (channelPartnerId != null) 'channelPartnerId': channelPartnerId,
+      if (cloudIdentityId != null) 'cloudIdentityId': cloudIdentityId,
+      if (cloudIdentityInfo != null) 'cloudIdentityInfo': cloudIdentityInfo,
+      if (correlationId != null) 'correlationId': correlationId,
+      if (createTime != null) 'createTime': createTime,
+      if (customerAttestationState != null) 'customerAttestationState': customerAttestationState,
+      if (domain != null) 'domain': domain,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (name != null) 'name': name,
+      if (orgDisplayName != null) 'orgDisplayName': orgDisplayName,
+      if (orgPostalAddress != null) 'orgPostalAddress': orgPostalAddress,
+      if (primaryContactInfo != null) 'primaryContactInfo': primaryContactInfo,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5362,9 +5337,9 @@ class GoogleCloudChannelV1CustomerConstraints {
     final allowedRegions = this.allowedRegions;
     final promotionalOrderTypes = this.promotionalOrderTypes;
     return {
-      'allowedCustomerTypes': ?allowedCustomerTypes,
-      'allowedRegions': ?allowedRegions,
-      'promotionalOrderTypes': ?promotionalOrderTypes,
+      if (allowedCustomerTypes != null) 'allowedCustomerTypes': allowedCustomerTypes,
+      if (allowedRegions != null) 'allowedRegions': allowedRegions,
+      if (promotionalOrderTypes != null) 'promotionalOrderTypes': promotionalOrderTypes,
     };
   }
 }
@@ -5415,9 +5390,9 @@ class GoogleCloudChannelV1CustomerRepricingConfig {
     final repricingConfig = this.repricingConfig;
     final updateTime = this.updateTime;
     return {
-      'name': ?name,
-      'repricingConfig': ?repricingConfig,
-      'updateTime': ?updateTime,
+      if (name != null) 'name': name,
+      if (repricingConfig != null) 'repricingConfig': repricingConfig,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5492,10 +5467,10 @@ class GoogleCloudChannelV1DateRange {
     final usageEndDateTime = this.usageEndDateTime;
     final usageStartDateTime = this.usageStartDateTime;
     return {
-      'invoiceEndDate': ?invoiceEndDate,
-      'invoiceStartDate': ?invoiceStartDate,
-      'usageEndDateTime': ?usageEndDateTime,
-      'usageStartDateTime': ?usageStartDateTime,
+      if (invoiceEndDate != null) 'invoiceEndDate': invoiceEndDate,
+      if (invoiceStartDate != null) 'invoiceStartDate': invoiceStartDate,
+      if (usageEndDateTime != null) 'usageEndDateTime': usageEndDateTime,
+      if (usageStartDateTime != null) 'usageStartDateTime': usageStartDateTime,
     };
   }
 }
@@ -5544,9 +5519,9 @@ class GoogleCloudChannelV1DiscountComponent {
     final discountPercentage = this.discountPercentage;
     final discountType = this.discountType;
     return {
-      'discountAbsolute': ?discountAbsolute,
-      'discountPercentage': ?discountPercentage,
-      'discountType': ?discountType,
+      if (discountAbsolute != null) 'discountAbsolute': discountAbsolute,
+      if (discountPercentage != null) 'discountPercentage': discountPercentage,
+      if (discountType != null) 'discountType': discountType,
     };
   }
 }
@@ -5593,9 +5568,9 @@ class GoogleCloudChannelV1EduData {
     final instituteType = this.instituteType;
     final website = this.website;
     return {
-      'instituteSize': ?instituteSize,
-      'instituteType': ?instituteType,
-      'website': ?website,
+      if (instituteSize != null) 'instituteSize': instituteSize,
+      if (instituteType != null) 'instituteType': instituteType,
+      if (website != null) 'website': website,
     };
   }
 }
@@ -5772,20 +5747,20 @@ class GoogleCloudChannelV1Entitlement {
     final trialSettings = this.trialSettings;
     final updateTime = this.updateTime;
     return {
-      'associationInfo': ?associationInfo,
-      'billingAccount': ?billingAccount,
-      'commitmentSettings': ?commitmentSettings,
-      'createTime': ?createTime,
-      'name': ?name,
-      'offer': ?offer,
-      'parameters': ?parameters,
-      'priceReferenceId': ?priceReferenceId,
-      'provisionedService': ?provisionedService,
-      'provisioningState': ?provisioningState,
-      'purchaseOrderId': ?purchaseOrderId,
-      'suspensionReasons': ?suspensionReasons,
-      'trialSettings': ?trialSettings,
-      'updateTime': ?updateTime,
+      if (associationInfo != null) 'associationInfo': associationInfo,
+      if (billingAccount != null) 'billingAccount': billingAccount,
+      if (commitmentSettings != null) 'commitmentSettings': commitmentSettings,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (offer != null) 'offer': offer,
+      if (parameters != null) 'parameters': parameters,
+      if (priceReferenceId != null) 'priceReferenceId': priceReferenceId,
+      if (provisionedService != null) 'provisionedService': provisionedService,
+      if (provisioningState != null) 'provisioningState': provisioningState,
+      if (purchaseOrderId != null) 'purchaseOrderId': purchaseOrderId,
+      if (suspensionReasons != null) 'suspensionReasons': suspensionReasons,
+      if (trialSettings != null) 'trialSettings': trialSettings,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5951,18 +5926,18 @@ class GoogleCloudChannelV1EntitlementChange {
     final provisionedService = this.provisionedService;
     final suspensionReason = this.suspensionReason;
     return {
-      'activationReason': ?activationReason,
-      'cancellationReason': ?cancellationReason,
-      'changeType': ?changeType,
-      'createTime': ?createTime,
-      'entitlement': ?entitlement,
-      'offer': ?offer,
-      'operator': ?operator,
-      'operatorType': ?operatorType,
-      'otherChangeReason': ?otherChangeReason,
-      'parameters': ?parameters,
-      'provisionedService': ?provisionedService,
-      'suspensionReason': ?suspensionReason,
+      if (activationReason != null) 'activationReason': activationReason,
+      if (cancellationReason != null) 'cancellationReason': cancellationReason,
+      if (changeType != null) 'changeType': changeType,
+      if (createTime != null) 'createTime': createTime,
+      if (entitlement != null) 'entitlement': entitlement,
+      if (offer != null) 'offer': offer,
+      if (operator != null) 'operator': operator,
+      if (operatorType != null) 'operatorType': operatorType,
+      if (otherChangeReason != null) 'otherChangeReason': otherChangeReason,
+      if (parameters != null) 'parameters': parameters,
+      if (provisionedService != null) 'provisionedService': provisionedService,
+      if (suspensionReason != null) 'suspensionReason': suspensionReason,
     };
   }
 }
@@ -6013,9 +5988,9 @@ class GoogleCloudChannelV1FetchReportResultsRequest {
     final pageToken = this.pageToken;
     final partitionKeys = this.partitionKeys;
     return {
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'partitionKeys': ?partitionKeys,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (partitionKeys != null) 'partitionKeys': partitionKeys,
     };
   }
 }
@@ -6066,9 +6041,9 @@ class GoogleCloudChannelV1FetchReportResultsResponse {
     final reportMetadata = this.reportMetadata;
     final rows = this.rows;
     return {
-      'nextPageToken': ?nextPageToken,
-      'reportMetadata': ?reportMetadata,
-      'rows': ?rows,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (reportMetadata != null) 'reportMetadata': reportMetadata,
+      if (rows != null) 'rows': rows,
     };
   }
 }
@@ -6155,13 +6130,13 @@ class GoogleCloudChannelV1ImportCustomerRequest {
     final overwriteIfExists = this.overwriteIfExists;
     final primaryAdminEmail = this.primaryAdminEmail;
     return {
-      'authToken': ?authToken,
-      'channelPartnerId': ?channelPartnerId,
-      'cloudIdentityId': ?cloudIdentityId,
-      'customer': ?customer,
-      'domain': ?domain,
-      'overwriteIfExists': ?overwriteIfExists,
-      'primaryAdminEmail': ?primaryAdminEmail,
+      if (authToken != null) 'authToken': authToken,
+      if (channelPartnerId != null) 'channelPartnerId': channelPartnerId,
+      if (cloudIdentityId != null) 'cloudIdentityId': cloudIdentityId,
+      if (customer != null) 'customer': customer,
+      if (domain != null) 'domain': domain,
+      if (overwriteIfExists != null) 'overwriteIfExists': overwriteIfExists,
+      if (primaryAdminEmail != null) 'primaryAdminEmail': primaryAdminEmail,
     };
   }
 }
@@ -6197,8 +6172,8 @@ class GoogleCloudChannelV1ListChannelPartnerLinksResponse {
     final channelPartnerLinks = this.channelPartnerLinks;
     final nextPageToken = this.nextPageToken;
     return {
-      'channelPartnerLinks': ?channelPartnerLinks,
-      'nextPageToken': ?nextPageToken,
+      if (channelPartnerLinks != null) 'channelPartnerLinks': channelPartnerLinks,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6239,8 +6214,8 @@ class GoogleCloudChannelV1ListChannelPartnerRepricingConfigsResponse {
     final channelPartnerRepricingConfigs = this.channelPartnerRepricingConfigs;
     final nextPageToken = this.nextPageToken;
     return {
-      'channelPartnerRepricingConfigs': ?channelPartnerRepricingConfigs,
-      'nextPageToken': ?nextPageToken,
+      if (channelPartnerRepricingConfigs != null) 'channelPartnerRepricingConfigs': channelPartnerRepricingConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6281,8 +6256,8 @@ class GoogleCloudChannelV1ListCustomerRepricingConfigsResponse {
     final customerRepricingConfigs = this.customerRepricingConfigs;
     final nextPageToken = this.nextPageToken;
     return {
-      'customerRepricingConfigs': ?customerRepricingConfigs,
-      'nextPageToken': ?nextPageToken,
+      if (customerRepricingConfigs != null) 'customerRepricingConfigs': customerRepricingConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6317,7 +6292,7 @@ class GoogleCloudChannelV1ListCustomersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final customers = this.customers;
     final nextPageToken = this.nextPageToken;
-    return {'customers': ?customers, 'nextPageToken': ?nextPageToken};
+    return {if (customers != null) 'customers': customers, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6350,8 +6325,8 @@ class GoogleCloudChannelV1ListEntitlementChangesResponse {
     final entitlementChanges = this.entitlementChanges;
     final nextPageToken = this.nextPageToken;
     return {
-      'entitlementChanges': ?entitlementChanges,
-      'nextPageToken': ?nextPageToken,
+      if (entitlementChanges != null) 'entitlementChanges': entitlementChanges,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6386,7 +6361,7 @@ class GoogleCloudChannelV1ListEntitlementsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final entitlements = this.entitlements;
     final nextPageToken = this.nextPageToken;
-    return {'entitlements': ?entitlements, 'nextPageToken': ?nextPageToken};
+    return {if (entitlements != null) 'entitlements': entitlements, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6418,7 +6393,7 @@ class GoogleCloudChannelV1ListOffersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final offers = this.offers;
-    return {'nextPageToken': ?nextPageToken, 'offers': ?offers};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (offers != null) 'offers': offers};
   }
 }
 
@@ -6447,7 +6422,7 @@ class GoogleCloudChannelV1ListProductsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final products = this.products;
-    return {'nextPageToken': ?nextPageToken, 'products': ?products};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (products != null) 'products': products};
   }
 }
 
@@ -6480,8 +6455,8 @@ class GoogleCloudChannelV1ListPurchasableOffersResponse {
     final nextPageToken = this.nextPageToken;
     final purchasableOffers = this.purchasableOffers;
     return {
-      'nextPageToken': ?nextPageToken,
-      'purchasableOffers': ?purchasableOffers,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (purchasableOffers != null) 'purchasableOffers': purchasableOffers,
     };
   }
 }
@@ -6515,8 +6490,8 @@ class GoogleCloudChannelV1ListPurchasableSkusResponse {
     final nextPageToken = this.nextPageToken;
     final purchasableSkus = this.purchasableSkus;
     return {
-      'nextPageToken': ?nextPageToken,
-      'purchasableSkus': ?purchasableSkus,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (purchasableSkus != null) 'purchasableSkus': purchasableSkus,
     };
   }
 }
@@ -6547,7 +6522,7 @@ class GoogleCloudChannelV1ListReportsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reports = this.reports;
-    return {'nextPageToken': ?nextPageToken, 'reports': ?reports};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reports != null) 'reports': reports};
   }
 }
 
@@ -6581,7 +6556,7 @@ class GoogleCloudChannelV1ListSkuGroupBillableSkusResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final billableSkus = this.billableSkus;
     final nextPageToken = this.nextPageToken;
-    return {'billableSkus': ?billableSkus, 'nextPageToken': ?nextPageToken};
+    return {if (billableSkus != null) 'billableSkus': billableSkus, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6615,7 +6590,7 @@ class GoogleCloudChannelV1ListSkuGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final skuGroups = this.skuGroups;
-    return {'nextPageToken': ?nextPageToken, 'skuGroups': ?skuGroups};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (skuGroups != null) 'skuGroups': skuGroups};
   }
 }
 
@@ -6644,7 +6619,7 @@ class GoogleCloudChannelV1ListSkusResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final skus = this.skus;
-    return {'nextPageToken': ?nextPageToken, 'skus': ?skus};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (skus != null) 'skus': skus};
   }
 }
 
@@ -6681,9 +6656,9 @@ class GoogleCloudChannelV1ListSubscribersResponse {
     final serviceAccounts = this.serviceAccounts;
     final topic = this.topic;
     return {
-      'nextPageToken': ?nextPageToken,
-      'serviceAccounts': ?serviceAccounts,
-      'topic': ?topic,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (serviceAccounts != null) 'serviceAccounts': serviceAccounts,
+      if (topic != null) 'topic': topic,
     };
   }
 }
@@ -6762,13 +6737,13 @@ class GoogleCloudChannelV1ListTransferableOffersRequest {
     final pageToken = this.pageToken;
     final sku = this.sku;
     return {
-      'billingAccount': ?billingAccount,
-      'cloudIdentityId': ?cloudIdentityId,
-      'customerName': ?customerName,
-      'languageCode': ?languageCode,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'sku': ?sku,
+      if (billingAccount != null) 'billingAccount': billingAccount,
+      if (cloudIdentityId != null) 'cloudIdentityId': cloudIdentityId,
+      if (customerName != null) 'customerName': customerName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (sku != null) 'sku': sku,
     };
   }
 }
@@ -6804,8 +6779,8 @@ class GoogleCloudChannelV1ListTransferableOffersResponse {
     final nextPageToken = this.nextPageToken;
     final transferableOffers = this.transferableOffers;
     return {
-      'nextPageToken': ?nextPageToken,
-      'transferableOffers': ?transferableOffers,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (transferableOffers != null) 'transferableOffers': transferableOffers,
     };
   }
 }
@@ -6878,12 +6853,12 @@ class GoogleCloudChannelV1ListTransferableSkusRequest {
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
     return {
-      'authToken': ?authToken,
-      'cloudIdentityId': ?cloudIdentityId,
-      'customerName': ?customerName,
-      'languageCode': ?languageCode,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
+      if (authToken != null) 'authToken': authToken,
+      if (cloudIdentityId != null) 'cloudIdentityId': cloudIdentityId,
+      if (customerName != null) 'customerName': customerName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
     };
   }
 }
@@ -6919,8 +6894,8 @@ class GoogleCloudChannelV1ListTransferableSkusResponse {
     final nextPageToken = this.nextPageToken;
     final transferableSkus = this.transferableSkus;
     return {
-      'nextPageToken': ?nextPageToken,
-      'transferableSkus': ?transferableSkus,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (transferableSkus != null) 'transferableSkus': transferableSkus,
     };
   }
 }
@@ -6960,9 +6935,9 @@ class GoogleCloudChannelV1MarketingInfo {
     final description = this.description;
     final displayName = this.displayName;
     return {
-      'defaultLogo': ?defaultLogo,
-      'description': ?description,
-      'displayName': ?displayName,
+      if (defaultLogo != null) 'defaultLogo': defaultLogo,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
     };
   }
 }
@@ -6994,7 +6969,7 @@ class GoogleCloudChannelV1Media {
     final content = this.content;
     final title = this.title;
     final type = this.type;
-    return {'content': ?content, 'title': ?title, 'type': ?type};
+    return {if (content != null) 'content': content, if (title != null) 'title': title, if (type != null) 'type': type};
   }
 }
 
@@ -7104,16 +7079,16 @@ class GoogleCloudChannelV1Offer {
     final sku = this.sku;
     final startTime = this.startTime;
     return {
-      'constraints': ?constraints,
-      'dealCode': ?dealCode,
-      'endTime': ?endTime,
-      'marketingInfo': ?marketingInfo,
-      'name': ?name,
-      'parameterDefinitions': ?parameterDefinitions,
-      'plan': ?plan,
-      'priceByResources': ?priceByResources,
-      'sku': ?sku,
-      'startTime': ?startTime,
+      if (constraints != null) 'constraints': constraints,
+      if (dealCode != null) 'dealCode': dealCode,
+      if (endTime != null) 'endTime': endTime,
+      if (marketingInfo != null) 'marketingInfo': marketingInfo,
+      if (name != null) 'name': name,
+      if (parameterDefinitions != null) 'parameterDefinitions': parameterDefinitions,
+      if (plan != null) 'plan': plan,
+      if (priceByResources != null) 'priceByResources': priceByResources,
+      if (sku != null) 'sku': sku,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -7151,7 +7126,7 @@ class GoogleCloudChannelV1Parameter {
     final editable = this.editable;
     final name = this.name;
     final value = this.value;
-    return {'editable': ?editable, 'name': ?name, 'value': ?value};
+    return {if (editable != null) 'editable': editable, if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -7236,12 +7211,12 @@ class GoogleCloudChannelV1ParameterDefinition {
     final optional = this.optional;
     final parameterType = this.parameterType;
     return {
-      'allowedValues': ?allowedValues,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-      'name': ?name,
-      'optional': ?optional,
-      'parameterType': ?parameterType,
+      if (allowedValues != null) 'allowedValues': allowedValues,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
+      if (name != null) 'name': name,
+      if (optional != null) 'optional': optional,
+      if (parameterType != null) 'parameterType': parameterType,
     };
   }
 }
@@ -7267,7 +7242,7 @@ class GoogleCloudChannelV1PercentageAdjustment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final percentage = this.percentage;
-    return {'percentage': ?percentage};
+    return {if (percentage != null) 'percentage': percentage};
   }
 }
 
@@ -7295,7 +7270,7 @@ class GoogleCloudChannelV1Period {
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
     final periodType = this.periodType;
-    return {'duration': ?duration, 'periodType': ?periodType};
+    return {if (duration != null) 'duration': duration, if (periodType != null) 'periodType': periodType};
   }
 }
 
@@ -7370,11 +7345,11 @@ class GoogleCloudChannelV1Plan {
     final paymentType = this.paymentType;
     final trialPeriod = this.trialPeriod;
     return {
-      'billingAccount': ?billingAccount,
-      'paymentCycle': ?paymentCycle,
-      'paymentPlan': ?paymentPlan,
-      'paymentType': ?paymentType,
-      'trialPeriod': ?trialPeriod,
+      if (billingAccount != null) 'billingAccount': billingAccount,
+      if (paymentCycle != null) 'paymentCycle': paymentCycle,
+      if (paymentPlan != null) 'paymentPlan': paymentPlan,
+      if (paymentType != null) 'paymentType': paymentType,
+      if (trialPeriod != null) 'trialPeriod': trialPeriod,
     };
   }
 }
@@ -7451,12 +7426,12 @@ class GoogleCloudChannelV1Price {
     final externalPriceUri = this.externalPriceUri;
     final pricePeriod = this.pricePeriod;
     return {
-      'basePrice': ?basePrice,
-      'discount': ?discount,
-      'discountComponents': ?discountComponents,
-      'effectivePrice': ?effectivePrice,
-      'externalPriceUri': ?externalPriceUri,
-      'pricePeriod': ?pricePeriod,
+      if (basePrice != null) 'basePrice': basePrice,
+      if (discount != null) 'discount': discount,
+      if (discountComponents != null) 'discountComponents': discountComponents,
+      if (effectivePrice != null) 'effectivePrice': effectivePrice,
+      if (externalPriceUri != null) 'externalPriceUri': externalPriceUri,
+      if (pricePeriod != null) 'pricePeriod': pricePeriod,
     };
   }
 }
@@ -7519,9 +7494,9 @@ class GoogleCloudChannelV1PriceByResource {
     final pricePhases = this.pricePhases;
     final resourceType = this.resourceType;
     return {
-      'price': ?price,
-      'pricePhases': ?pricePhases,
-      'resourceType': ?resourceType,
+      if (price != null) 'price': price,
+      if (pricePhases != null) 'pricePhases': pricePhases,
+      if (resourceType != null) 'resourceType': resourceType,
     };
   }
 }
@@ -7587,11 +7562,11 @@ class GoogleCloudChannelV1PricePhase {
     final price = this.price;
     final priceTiers = this.priceTiers;
     return {
-      'firstPeriod': ?firstPeriod,
-      'lastPeriod': ?lastPeriod,
-      'periodType': ?periodType,
-      'price': ?price,
-      'priceTiers': ?priceTiers,
+      if (firstPeriod != null) 'firstPeriod': firstPeriod,
+      if (lastPeriod != null) 'lastPeriod': lastPeriod,
+      if (periodType != null) 'periodType': periodType,
+      if (price != null) 'price': price,
+      if (priceTiers != null) 'priceTiers': priceTiers,
     };
   }
 }
@@ -7634,9 +7609,9 @@ class GoogleCloudChannelV1PriceTier {
     final lastResource = this.lastResource;
     final price = this.price;
     return {
-      'firstResource': ?firstResource,
-      'lastResource': ?lastResource,
-      'price': ?price,
+      if (firstResource != null) 'firstResource': firstResource,
+      if (lastResource != null) 'lastResource': lastResource,
+      if (price != null) 'price': price,
     };
   }
 }
@@ -7668,7 +7643,7 @@ class GoogleCloudChannelV1Product {
   core.Map<core.String, core.dynamic> toJson() {
     final marketingInfo = this.marketingInfo;
     final name = this.name;
-    return {'marketingInfo': ?marketingInfo, 'name': ?name};
+    return {if (marketingInfo != null) 'marketingInfo': marketingInfo, if (name != null) 'name': name};
   }
 }
 
@@ -7710,9 +7685,9 @@ class GoogleCloudChannelV1ProvisionCloudIdentityRequest {
     final user = this.user;
     final validateOnly = this.validateOnly;
     return {
-      'cloudIdentityInfo': ?cloudIdentityInfo,
-      'user': ?user,
-      'validateOnly': ?validateOnly,
+      if (cloudIdentityInfo != null) 'cloudIdentityInfo': cloudIdentityInfo,
+      if (user != null) 'user': user,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -7756,9 +7731,9 @@ class GoogleCloudChannelV1ProvisionedService {
     final provisioningId = this.provisioningId;
     final skuId = this.skuId;
     return {
-      'productId': ?productId,
-      'provisioningId': ?provisioningId,
-      'skuId': ?skuId,
+      if (productId != null) 'productId': productId,
+      if (provisioningId != null) 'provisioningId': provisioningId,
+      if (skuId != null) 'skuId': skuId,
     };
   }
 }
@@ -7794,7 +7769,7 @@ class GoogleCloudChannelV1PurchasableOffer {
   core.Map<core.String, core.dynamic> toJson() {
     final offer = this.offer;
     final priceReferenceId = this.priceReferenceId;
-    return {'offer': ?offer, 'priceReferenceId': ?priceReferenceId};
+    return {if (offer != null) 'offer': offer, if (priceReferenceId != null) 'priceReferenceId': priceReferenceId};
   }
 }
 
@@ -7818,7 +7793,7 @@ class GoogleCloudChannelV1PurchasableSku {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sku = this.sku;
-    return {'sku': ?sku};
+    return {if (sku != null) 'sku': sku};
   }
 }
 
@@ -7849,7 +7824,7 @@ class GoogleCloudChannelV1QueryEligibleBillingAccountsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final skuPurchaseGroups = this.skuPurchaseGroups;
-    return {'skuPurchaseGroups': ?skuPurchaseGroups};
+    return {if (skuPurchaseGroups != null) 'skuPurchaseGroups': skuPurchaseGroups};
   }
 }
 
@@ -7894,9 +7869,9 @@ class GoogleCloudChannelV1RegisterSubscriberRequest {
     final integrator = this.integrator;
     final serviceAccount = this.serviceAccount;
     return {
-      'account': ?account,
-      'integrator': ?integrator,
-      'serviceAccount': ?serviceAccount,
+      if (account != null) 'account': account,
+      if (integrator != null) 'integrator': integrator,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
     };
   }
 }
@@ -7913,7 +7888,7 @@ class GoogleCloudChannelV1RegisterSubscriberResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topic = this.topic;
-    return {'topic': ?topic};
+    return {if (topic != null) 'topic': topic};
   }
 }
 
@@ -7965,10 +7940,10 @@ class GoogleCloudChannelV1RenewalSettings {
     final paymentPlan = this.paymentPlan;
     final resizeUnitCount = this.resizeUnitCount;
     return {
-      'enableRenewal': ?enableRenewal,
-      'paymentCycle': ?paymentCycle,
-      'paymentPlan': ?paymentPlan,
-      'resizeUnitCount': ?resizeUnitCount,
+      if (enableRenewal != null) 'enableRenewal': enableRenewal,
+      if (paymentCycle != null) 'paymentCycle': paymentCycle,
+      if (paymentPlan != null) 'paymentPlan': paymentPlan,
+      if (resizeUnitCount != null) 'resizeUnitCount': resizeUnitCount,
     };
   }
 }
@@ -8026,10 +8001,10 @@ class GoogleCloudChannelV1Report {
     final displayName = this.displayName;
     final name = this.name;
     return {
-      'columns': ?columns,
-      'description': ?description,
-      'displayName': ?displayName,
-      'name': ?name,
+      if (columns != null) 'columns': columns,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -8089,10 +8064,10 @@ class GoogleCloudChannelV1ReportResultsMetadata {
     final report = this.report;
     final rowCount = this.rowCount;
     return {
-      'dateRange': ?dateRange,
-      'precedingDateRange': ?precedingDateRange,
-      'report': ?report,
-      'rowCount': ?rowCount,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (precedingDateRange != null) 'precedingDateRange': precedingDateRange,
+      if (report != null) 'report': report,
+      if (rowCount != null) 'rowCount': rowCount,
     };
   }
 }
@@ -8163,12 +8138,12 @@ class GoogleCloudChannelV1ReportValue {
     final moneyValue = this.moneyValue;
     final stringValue = this.stringValue;
     return {
-      'dateTimeValue': ?dateTimeValue,
-      'dateValue': ?dateValue,
-      'decimalValue': ?decimalValue,
-      'intValue': ?intValue,
-      'moneyValue': ?moneyValue,
-      'stringValue': ?stringValue,
+      if (dateTimeValue != null) 'dateTimeValue': dateTimeValue,
+      if (dateValue != null) 'dateValue': dateValue,
+      if (decimalValue != null) 'decimalValue': decimalValue,
+      if (intValue != null) 'intValue': intValue,
+      if (moneyValue != null) 'moneyValue': moneyValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -8192,7 +8167,7 @@ class GoogleCloudChannelV1RepricingAdjustment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final percentageAdjustment = this.percentageAdjustment;
-    return {'percentageAdjustment': ?percentageAdjustment};
+    return {if (percentageAdjustment != null) 'percentageAdjustment': percentageAdjustment};
   }
 }
 
@@ -8216,7 +8191,7 @@ class GoogleCloudChannelV1RepricingCondition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final skuGroupCondition = this.skuGroupCondition;
-    return {'skuGroupCondition': ?skuGroupCondition};
+    return {if (skuGroupCondition != null) 'skuGroupCondition': skuGroupCondition};
   }
 }
 
@@ -8333,12 +8308,12 @@ class GoogleCloudChannelV1RepricingConfig {
     final entitlementGranularity = this.entitlementGranularity;
     final rebillingBasis = this.rebillingBasis;
     return {
-      'adjustment': ?adjustment,
-      'channelPartnerGranularity': ?channelPartnerGranularity,
-      'conditionalOverrides': ?conditionalOverrides,
-      'effectiveInvoiceMonth': ?effectiveInvoiceMonth,
-      'entitlementGranularity': ?entitlementGranularity,
-      'rebillingBasis': ?rebillingBasis,
+      if (adjustment != null) 'adjustment': adjustment,
+      if (channelPartnerGranularity != null) 'channelPartnerGranularity': channelPartnerGranularity,
+      if (conditionalOverrides != null) 'conditionalOverrides': conditionalOverrides,
+      if (effectiveInvoiceMonth != null) 'effectiveInvoiceMonth': effectiveInvoiceMonth,
+      if (entitlementGranularity != null) 'entitlementGranularity': entitlementGranularity,
+      if (rebillingBasis != null) 'rebillingBasis': rebillingBasis,
     };
   }
 }
@@ -8367,7 +8342,7 @@ class GoogleCloudChannelV1RepricingConfigEntitlementGranularity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entitlement = this.entitlement;
-    return {'entitlement': ?entitlement};
+    return {if (entitlement != null) 'entitlement': entitlement};
   }
 }
 
@@ -8398,7 +8373,7 @@ class GoogleCloudChannelV1Row {
   core.Map<core.String, core.dynamic> toJson() {
     final partitionKey = this.partitionKey;
     final values = this.values;
-    return {'partitionKey': ?partitionKey, 'values': ?values};
+    return {if (partitionKey != null) 'partitionKey': partitionKey, if (values != null) 'values': values};
   }
 }
 
@@ -8451,9 +8426,9 @@ class GoogleCloudChannelV1RunReportJobRequest {
     final filter = this.filter;
     final languageCode = this.languageCode;
     return {
-      'dateRange': ?dateRange,
-      'filter': ?filter,
-      'languageCode': ?languageCode,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (filter != null) 'filter': filter,
+      if (languageCode != null) 'languageCode': languageCode,
     };
   }
 }
@@ -8497,9 +8472,9 @@ class GoogleCloudChannelV1Sku {
     final name = this.name;
     final product = this.product;
     return {
-      'marketingInfo': ?marketingInfo,
-      'name': ?name,
-      'product': ?product,
+      if (marketingInfo != null) 'marketingInfo': marketingInfo,
+      if (name != null) 'name': name,
+      if (product != null) 'product': product,
     };
   }
 }
@@ -8526,7 +8501,7 @@ class GoogleCloudChannelV1SkuGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final name = this.name;
-    return {'displayName': ?displayName, 'name': ?name};
+    return {if (displayName != null) 'displayName': displayName, if (name != null) 'name': name};
   }
 }
 
@@ -8547,7 +8522,7 @@ class GoogleCloudChannelV1SkuGroupCondition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final skuGroup = this.skuGroup;
-    return {'skuGroup': ?skuGroup};
+    return {if (skuGroup != null) 'skuGroup': skuGroup};
   }
 }
 
@@ -8588,8 +8563,8 @@ class GoogleCloudChannelV1SkuPurchaseGroup {
     final billingAccountPurchaseInfos = this.billingAccountPurchaseInfos;
     final skus = this.skus;
     return {
-      'billingAccountPurchaseInfos': ?billingAccountPurchaseInfos,
-      'skus': ?skus,
+      if (billingAccountPurchaseInfos != null) 'billingAccountPurchaseInfos': billingAccountPurchaseInfos,
+      if (skus != null) 'skus': skus,
     };
   }
 }
@@ -8638,9 +8613,9 @@ class GoogleCloudChannelV1TransferEligibility {
     final ineligibilityReason = this.ineligibilityReason;
     final isEligible = this.isEligible;
     return {
-      'description': ?description,
-      'ineligibilityReason': ?ineligibilityReason,
-      'isEligible': ?isEligible,
+      if (description != null) 'description': description,
+      if (ineligibilityReason != null) 'ineligibilityReason': ineligibilityReason,
+      if (isEligible != null) 'isEligible': isEligible,
     };
   }
 }
@@ -8697,9 +8672,9 @@ class GoogleCloudChannelV1TransferEntitlementsRequest {
     final entitlements = this.entitlements;
     final requestId = this.requestId;
     return {
-      'authToken': ?authToken,
-      'entitlements': ?entitlements,
-      'requestId': ?requestId,
+      if (authToken != null) 'authToken': authToken,
+      if (entitlements != null) 'entitlements': entitlements,
+      if (requestId != null) 'requestId': requestId,
     };
   }
 }
@@ -8745,7 +8720,7 @@ class GoogleCloudChannelV1TransferEntitlementsToGoogleRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final entitlements = this.entitlements;
     final requestId = this.requestId;
-    return {'entitlements': ?entitlements, 'requestId': ?requestId};
+    return {if (entitlements != null) 'entitlements': entitlements, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -8780,7 +8755,7 @@ class GoogleCloudChannelV1TransferableOffer {
   core.Map<core.String, core.dynamic> toJson() {
     final offer = this.offer;
     final priceReferenceId = this.priceReferenceId;
-    return {'offer': ?offer, 'priceReferenceId': ?priceReferenceId};
+    return {if (offer != null) 'offer': offer, if (priceReferenceId != null) 'priceReferenceId': priceReferenceId};
   }
 }
 
@@ -8831,9 +8806,9 @@ class GoogleCloudChannelV1TransferableSku {
     final sku = this.sku;
     final transferEligibility = this.transferEligibility;
     return {
-      'legacySku': ?legacySku,
-      'sku': ?sku,
-      'transferEligibility': ?transferEligibility,
+      if (legacySku != null) 'legacySku': legacySku,
+      if (sku != null) 'sku': sku,
+      if (transferEligibility != null) 'transferEligibility': transferEligibility,
     };
   }
 }
@@ -8863,7 +8838,7 @@ class GoogleCloudChannelV1TrialSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final trial = this.trial;
-    return {'endTime': ?endTime, 'trial': ?trial};
+    return {if (endTime != null) 'endTime': endTime, if (trial != null) 'trial': trial};
   }
 }
 
@@ -8908,9 +8883,9 @@ class GoogleCloudChannelV1UnregisterSubscriberRequest {
     final integrator = this.integrator;
     final serviceAccount = this.serviceAccount;
     return {
-      'account': ?account,
-      'integrator': ?integrator,
-      'serviceAccount': ?serviceAccount,
+      if (account != null) 'account': account,
+      if (integrator != null) 'integrator': integrator,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
     };
   }
 }
@@ -8927,7 +8902,7 @@ class GoogleCloudChannelV1UnregisterSubscriberResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topic = this.topic;
-    return {'topic': ?topic};
+    return {if (topic != null) 'topic': topic};
   }
 }
 
@@ -8968,8 +8943,8 @@ class GoogleCloudChannelV1UpdateChannelPartnerLinkRequest {
     final channelPartnerLink = this.channelPartnerLink;
     final updateMask = this.updateMask;
     return {
-      'channelPartnerLink': ?channelPartnerLink,
-      'updateMask': ?updateMask,
+      if (channelPartnerLink != null) 'channelPartnerLink': channelPartnerLink,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -9020,11 +8995,11 @@ class GoogleCloudChannelV1Value {
     final protoValue = this.protoValue;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'doubleValue': ?doubleValue,
-      'int64Value': ?int64Value,
-      'protoValue': ?protoValue,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (int64Value != null) 'int64Value': int64Value,
+      if (protoValue != null) 'protoValue': protoValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -9074,9 +9049,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -9156,11 +9131,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -9312,15 +9287,15 @@ class GoogleTypeDateTime {
     final utcOffset = this.utcOffset;
     final year = this.year;
     return {
-      'day': ?day,
-      'hours': ?hours,
-      'minutes': ?minutes,
-      'month': ?month,
-      'nanos': ?nanos,
-      'seconds': ?seconds,
-      'timeZone': ?timeZone,
-      'utcOffset': ?utcOffset,
-      'year': ?year,
+      if (day != null) 'day': day,
+      if (hours != null) 'hours': hours,
+      if (minutes != null) 'minutes': minutes,
+      if (month != null) 'month': month,
+      if (nanos != null) 'nanos': nanos,
+      if (seconds != null) 'seconds': seconds,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (utcOffset != null) 'utcOffset': utcOffset,
+      if (year != null) 'year': year,
     };
   }
 }

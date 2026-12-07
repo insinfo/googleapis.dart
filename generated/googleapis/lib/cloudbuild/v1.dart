@@ -49,13 +49,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http_1;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Creates and manages builds on Google Cloud Platform.
@@ -120,8 +120,8 @@ class GithubDotComWebhookResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'webhookKey': ?webhookKey == null ? null : [webhookKey],
-      'fields': ?$fields == null ? null : [$fields],
+      if (webhookKey != null) 'webhookKey': [webhookKey],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/githubDotComWebhook:receive';
@@ -173,8 +173,8 @@ class LocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'webhookKey': ?webhookKey == null ? null : [webhookKey],
-      'fields': ?$fields == null ? null : [$fields],
+      if (webhookKey != null) 'webhookKey': [webhookKey],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$location') + '/regionalWebhook';
@@ -229,7 +229,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -265,7 +265,7 @@ class OperationsResource {
   /// call, this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -332,7 +332,7 @@ class ProjectsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -379,7 +379,7 @@ class ProjectsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -434,8 +434,8 @@ class ProjectsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -484,8 +484,8 @@ class ProjectsBuildsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -546,11 +546,11 @@ class ProjectsBuildsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -615,7 +615,7 @@ class ProjectsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -679,9 +679,9 @@ class ProjectsGithubEnterpriseConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'gheConfigId': ?gheConfigId == null ? null : [gheConfigId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (gheConfigId != null) 'gheConfigId': [gheConfigId],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -728,9 +728,9 @@ class ProjectsGithubEnterpriseConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'configId': ?configId == null ? null : [configId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (configId != null) 'configId': [configId],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -774,9 +774,9 @@ class ProjectsGithubEnterpriseConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'configId': ?configId == null ? null : [configId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (configId != null) 'configId': [configId],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -817,8 +817,8 @@ class ProjectsGithubEnterpriseConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -869,8 +869,8 @@ class ProjectsGithubEnterpriseConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -928,7 +928,7 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -994,10 +994,8 @@ class ProjectsLocationsBitbucketServerConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'bitbucketServerConfigId': ?bitbucketServerConfigId == null
-          ? null
-          : [bitbucketServerConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (bitbucketServerConfigId != null) 'bitbucketServerConfigId': [bitbucketServerConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1037,7 +1035,7 @@ class ProjectsLocationsBitbucketServerConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1075,7 +1073,7 @@ class ProjectsLocationsBitbucketServerConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1127,9 +1125,9 @@ class ProjectsLocationsBitbucketServerConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1179,8 +1177,8 @@ class ProjectsLocationsBitbucketServerConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1226,7 +1224,7 @@ class ProjectsLocationsBitbucketServerConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1280,7 +1278,7 @@ class ProjectsLocationsBitbucketServerConfigsConnectedRepositoriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1342,9 +1340,9 @@ class ProjectsLocationsBitbucketServerConfigsReposResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/repos';
@@ -1402,7 +1400,7 @@ class ProjectsLocationsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -1449,7 +1447,7 @@ class ProjectsLocationsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -1500,8 +1498,8 @@ class ProjectsLocationsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/builds';
@@ -1551,9 +1549,9 @@ class ProjectsLocationsBuildsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1611,11 +1609,11 @@ class ProjectsLocationsBuildsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/builds';
@@ -1679,7 +1677,7 @@ class ProjectsLocationsBuildsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':retry';
@@ -1738,9 +1736,9 @@ class ProjectsLocationsGithubEnterpriseConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'gheConfigId': ?gheConfigId == null ? null : [gheConfigId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (gheConfigId != null) 'gheConfigId': [gheConfigId],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1787,9 +1785,9 @@ class ProjectsLocationsGithubEnterpriseConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'configId': ?configId == null ? null : [configId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (configId != null) 'configId': [configId],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1833,9 +1831,9 @@ class ProjectsLocationsGithubEnterpriseConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'configId': ?configId == null ? null : [configId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (configId != null) 'configId': [configId],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1876,8 +1874,8 @@ class ProjectsLocationsGithubEnterpriseConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1928,8 +1926,8 @@ class ProjectsLocationsGithubEnterpriseConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1986,7 +1984,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -2023,7 +2021,7 @@ class ProjectsLocationsOperationsResource {
   /// call, this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2079,8 +2077,8 @@ class ProjectsLocationsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/triggers';
@@ -2131,9 +2129,9 @@ class ProjectsLocationsTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'triggerId': ?triggerId == null ? null : [triggerId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (triggerId != null) 'triggerId': [triggerId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2182,9 +2180,9 @@ class ProjectsLocationsTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'triggerId': ?triggerId == null ? null : [triggerId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (triggerId != null) 'triggerId': [triggerId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2236,10 +2234,10 @@ class ProjectsLocationsTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/triggers';
@@ -2299,10 +2297,10 @@ class ProjectsLocationsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'triggerId': ?triggerId == null ? null : [triggerId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (triggerId != null) 'triggerId': [triggerId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resourceName');
@@ -2352,7 +2350,7 @@ class ProjectsLocationsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':run';
@@ -2405,10 +2403,10 @@ class ProjectsLocationsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'secret': ?secret == null ? null : [secret],
-      'trigger': ?trigger == null ? null : [trigger],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (secret != null) 'secret': [secret],
+      if (trigger != null) 'trigger': [trigger],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':webhook';
@@ -2467,9 +2465,9 @@ class ProjectsLocationsWorkerPoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'workerPoolId': ?workerPoolId == null ? null : [workerPoolId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if (workerPoolId != null) 'workerPoolId': [workerPoolId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/workerPools';
@@ -2519,10 +2517,10 @@ class ProjectsLocationsWorkerPoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2556,7 +2554,7 @@ class ProjectsLocationsWorkerPoolsResource {
   /// call, this method will complete with the same error.
   async.Future<WorkerPool> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2603,9 +2601,9 @@ class ProjectsLocationsWorkerPoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/workerPools';
@@ -2659,9 +2657,9 @@ class ProjectsLocationsWorkerPoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2716,8 +2714,8 @@ class ProjectsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2767,8 +2765,8 @@ class ProjectsTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2819,8 +2817,8 @@ class ProjectsTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2875,10 +2873,10 @@ class ProjectsTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2932,8 +2930,8 @@ class ProjectsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2991,8 +2989,8 @@ class ProjectsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3048,9 +3046,9 @@ class ProjectsTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'secret': ?secret == null ? null : [secret],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if (secret != null) 'secret': [secret],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3104,8 +3102,8 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'webhookKey': ?webhookKey == null ? null : [webhookKey],
-      'fields': ?$fields == null ? null : [$fields],
+      if (webhookKey != null) 'webhookKey': [webhookKey],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/webhook';
@@ -3135,7 +3133,7 @@ class ApprovalConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final approvalRequired = this.approvalRequired;
-    return {'approvalRequired': ?approvalRequired};
+    return {if (approvalRequired != null) 'approvalRequired': approvalRequired};
   }
 }
 
@@ -3200,11 +3198,11 @@ class ApprovalResult {
     final decision = this.decision;
     final url = this.url;
     return {
-      'approvalTime': ?approvalTime,
-      'approverAccount': ?approverAccount,
-      'comment': ?comment,
-      'decision': ?decision,
-      'url': ?url,
+      if (approvalTime != null) 'approvalTime': approvalTime,
+      if (approverAccount != null) 'approverAccount': approverAccount,
+      if (comment != null) 'comment': comment,
+      if (decision != null) 'decision': decision,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -3227,7 +3225,7 @@ class ApproveBuildRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final approvalResult = this.approvalResult;
-    return {'approvalResult': ?approvalResult};
+    return {if (approvalResult != null) 'approvalResult': approvalResult};
   }
 }
 
@@ -3270,7 +3268,7 @@ class ArtifactObjects {
     final location = this.location;
     final paths = this.paths;
     final timing = this.timing;
-    return {'location': ?location, 'paths': ?paths, 'timing': ?timing};
+    return {if (location != null) 'location': location, if (paths != null) 'paths': paths, if (timing != null) 'timing': timing};
   }
 }
 
@@ -3421,14 +3419,14 @@ class Artifacts {
     final oci = this.oci;
     final pythonPackages = this.pythonPackages;
     return {
-      'genericArtifacts': ?genericArtifacts,
-      'goModules': ?goModules,
-      'images': ?images,
-      'mavenArtifacts': ?mavenArtifacts,
-      'npmPackages': ?npmPackages,
-      'objects': ?objects,
-      'oci': ?oci,
-      'pythonPackages': ?pythonPackages,
+      if (genericArtifacts != null) 'genericArtifacts': genericArtifacts,
+      if (goModules != null) 'goModules': goModules,
+      if (images != null) 'images': images,
+      if (mavenArtifacts != null) 'mavenArtifacts': mavenArtifacts,
+      if (npmPackages != null) 'npmPackages': npmPackages,
+      if (objects != null) 'objects': objects,
+      if (oci != null) 'oci': oci,
+      if (pythonPackages != null) 'pythonPackages': pythonPackages,
     };
   }
 }
@@ -3458,7 +3456,7 @@ class BatchCreateBitbucketServerConnectedRepositoriesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -3595,17 +3593,17 @@ class BitbucketServerConfig {
     final username = this.username;
     final webhookKey = this.webhookKey;
     return {
-      'apiKey': ?apiKey,
-      'connectedRepositories': ?connectedRepositories,
-      'createTime': ?createTime,
-      'hostUri': ?hostUri,
-      'name': ?name,
-      'peeredNetwork': ?peeredNetwork,
-      'peeredNetworkIpRange': ?peeredNetworkIpRange,
-      'secrets': ?secrets,
-      'sslCa': ?sslCa,
-      'username': ?username,
-      'webhookKey': ?webhookKey,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (connectedRepositories != null) 'connectedRepositories': connectedRepositories,
+      if (createTime != null) 'createTime': createTime,
+      if (hostUri != null) 'hostUri': hostUri,
+      if (name != null) 'name': name,
+      if (peeredNetwork != null) 'peeredNetwork': peeredNetwork,
+      if (peeredNetworkIpRange != null) 'peeredNetworkIpRange': peeredNetworkIpRange,
+      if (secrets != null) 'secrets': secrets,
+      if (sslCa != null) 'sslCa': sslCa,
+      if (username != null) 'username': username,
+      if (webhookKey != null) 'webhookKey': webhookKey,
     };
   }
 }
@@ -3648,7 +3646,7 @@ class BitbucketServerConnectedRepository {
     final parent = this.parent;
     final repo = this.repo;
     final status = this.status;
-    return {'parent': ?parent, 'repo': ?repo, 'status': ?status};
+    return {if (parent != null) 'parent': parent, if (repo != null) 'repo': repo, if (status != null) 'status': status};
   }
 }
 
@@ -3698,11 +3696,11 @@ class BitbucketServerRepository {
     final name = this.name;
     final repoId = this.repoId;
     return {
-      'browseUri': ?browseUri,
-      'description': ?description,
-      'displayName': ?displayName,
-      'name': ?name,
-      'repoId': ?repoId,
+      if (browseUri != null) 'browseUri': browseUri,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (repoId != null) 'repoId': repoId,
     };
   }
 }
@@ -3742,9 +3740,9 @@ class BitbucketServerRepositoryId {
     final repoSlug = this.repoSlug;
     final webhookId = this.webhookId;
     return {
-      'projectKey': ?projectKey,
-      'repoSlug': ?repoSlug,
-      'webhookId': ?webhookId,
+      if (projectKey != null) 'projectKey': projectKey,
+      if (repoSlug != null) 'repoSlug': repoSlug,
+      if (webhookId != null) 'webhookId': webhookId,
     };
   }
 }
@@ -3791,9 +3789,9 @@ class BitbucketServerSecrets {
     final readAccessTokenVersionName = this.readAccessTokenVersionName;
     final webhookSecretVersionName = this.webhookSecretVersionName;
     return {
-      'adminAccessTokenVersionName': ?adminAccessTokenVersionName,
-      'readAccessTokenVersionName': ?readAccessTokenVersionName,
-      'webhookSecretVersionName': ?webhookSecretVersionName,
+      if (adminAccessTokenVersionName != null) 'adminAccessTokenVersionName': adminAccessTokenVersionName,
+      if (readAccessTokenVersionName != null) 'readAccessTokenVersionName': readAccessTokenVersionName,
+      if (webhookSecretVersionName != null) 'webhookSecretVersionName': webhookSecretVersionName,
     };
   }
 }
@@ -3877,12 +3875,12 @@ class BitbucketServerTriggerConfig {
     final push = this.push;
     final repoSlug = this.repoSlug;
     return {
-      'bitbucketServerConfig': ?bitbucketServerConfig,
-      'bitbucketServerConfigResource': ?bitbucketServerConfigResource,
-      'projectKey': ?projectKey,
-      'pullRequest': ?pullRequest,
-      'push': ?push,
-      'repoSlug': ?repoSlug,
+      if (bitbucketServerConfig != null) 'bitbucketServerConfig': bitbucketServerConfig,
+      if (bitbucketServerConfigResource != null) 'bitbucketServerConfigResource': bitbucketServerConfigResource,
+      if (projectKey != null) 'projectKey': projectKey,
+      if (pullRequest != null) 'pullRequest': pullRequest,
+      if (push != null) 'push': push,
+      if (repoSlug != null) 'repoSlug': repoSlug,
     };
   }
 }
@@ -4263,37 +4261,37 @@ class Build {
     final timing = this.timing;
     final warnings = this.warnings;
     return {
-      'approval': ?approval,
-      'artifacts': ?artifacts,
-      'availableSecrets': ?availableSecrets,
-      'buildTriggerId': ?buildTriggerId,
-      'createTime': ?createTime,
-      'dependencies': ?dependencies,
-      'failureInfo': ?failureInfo,
-      'finishTime': ?finishTime,
-      'gitConfig': ?gitConfig,
-      'id': ?id,
-      'images': ?images,
-      'logUrl': ?logUrl,
-      'logsBucket': ?logsBucket,
-      'name': ?name,
-      'options': ?options,
-      'projectId': ?projectId,
-      'queueTtl': ?queueTtl,
-      'results': ?results,
-      'secrets': ?secrets,
-      'serviceAccount': ?serviceAccount,
-      'source': ?source,
-      'sourceProvenance': ?sourceProvenance,
-      'startTime': ?startTime,
-      'status': ?status,
-      'statusDetail': ?statusDetail,
-      'steps': ?steps,
-      'substitutions': ?substitutions,
-      'tags': ?tags,
-      'timeout': ?timeout,
-      'timing': ?timing,
-      'warnings': ?warnings,
+      if (approval != null) 'approval': approval,
+      if (artifacts != null) 'artifacts': artifacts,
+      if (availableSecrets != null) 'availableSecrets': availableSecrets,
+      if (buildTriggerId != null) 'buildTriggerId': buildTriggerId,
+      if (createTime != null) 'createTime': createTime,
+      if (dependencies != null) 'dependencies': dependencies,
+      if (failureInfo != null) 'failureInfo': failureInfo,
+      if (finishTime != null) 'finishTime': finishTime,
+      if (gitConfig != null) 'gitConfig': gitConfig,
+      if (id != null) 'id': id,
+      if (images != null) 'images': images,
+      if (logUrl != null) 'logUrl': logUrl,
+      if (logsBucket != null) 'logsBucket': logsBucket,
+      if (name != null) 'name': name,
+      if (options != null) 'options': options,
+      if (projectId != null) 'projectId': projectId,
+      if (queueTtl != null) 'queueTtl': queueTtl,
+      if (results != null) 'results': results,
+      if (secrets != null) 'secrets': secrets,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (source != null) 'source': source,
+      if (sourceProvenance != null) 'sourceProvenance': sourceProvenance,
+      if (startTime != null) 'startTime': startTime,
+      if (status != null) 'status': status,
+      if (statusDetail != null) 'statusDetail': statusDetail,
+      if (steps != null) 'steps': steps,
+      if (substitutions != null) 'substitutions': substitutions,
+      if (tags != null) 'tags': tags,
+      if (timeout != null) 'timeout': timeout,
+      if (timing != null) 'timing': timing,
+      if (warnings != null) 'warnings': warnings,
     };
   }
 }
@@ -4342,7 +4340,7 @@ class BuildApproval {
     final config = this.config;
     final result = this.result;
     final state = this.state;
-    return {'config': ?config, 'result': ?result, 'state': ?state};
+    return {if (config != null) 'config': config, if (result != null) 'result': result, if (state != null) 'state': state};
   }
 }
 
@@ -4598,26 +4596,26 @@ class BuildOptions {
     final workerPool = this.workerPool;
     final workerRelease = this.workerRelease;
     return {
-      'automapSubstitutions': ?automapSubstitutions,
-      'defaultLogsBucketBehavior': ?defaultLogsBucketBehavior,
-      'diskSizeGb': ?diskSizeGb,
-      'dynamicSubstitutions': ?dynamicSubstitutions,
-      'enableStructuredLogging': ?enableStructuredLogging,
-      'env': ?env,
-      'logStreamingOption': ?logStreamingOption,
-      'logging': ?logging,
-      'machineType': ?machineType,
-      'pool': ?pool,
-      'pubsubTopic': ?pubsubTopic,
-      'rankedMachineSeries': ?rankedMachineSeries,
-      'requestedVerifyOption': ?requestedVerifyOption,
-      'resolvedWorkerRelease': ?resolvedWorkerRelease,
-      'secretEnv': ?secretEnv,
-      'sourceProvenanceHash': ?sourceProvenanceHash,
-      'substitutionOption': ?substitutionOption,
-      'volumes': ?volumes,
-      'workerPool': ?workerPool,
-      'workerRelease': ?workerRelease,
+      if (automapSubstitutions != null) 'automapSubstitutions': automapSubstitutions,
+      if (defaultLogsBucketBehavior != null) 'defaultLogsBucketBehavior': defaultLogsBucketBehavior,
+      if (diskSizeGb != null) 'diskSizeGb': diskSizeGb,
+      if (dynamicSubstitutions != null) 'dynamicSubstitutions': dynamicSubstitutions,
+      if (enableStructuredLogging != null) 'enableStructuredLogging': enableStructuredLogging,
+      if (env != null) 'env': env,
+      if (logStreamingOption != null) 'logStreamingOption': logStreamingOption,
+      if (logging != null) 'logging': logging,
+      if (machineType != null) 'machineType': machineType,
+      if (pool != null) 'pool': pool,
+      if (pubsubTopic != null) 'pubsubTopic': pubsubTopic,
+      if (rankedMachineSeries != null) 'rankedMachineSeries': rankedMachineSeries,
+      if (requestedVerifyOption != null) 'requestedVerifyOption': requestedVerifyOption,
+      if (resolvedWorkerRelease != null) 'resolvedWorkerRelease': resolvedWorkerRelease,
+      if (secretEnv != null) 'secretEnv': secretEnv,
+      if (sourceProvenanceHash != null) 'sourceProvenanceHash': sourceProvenanceHash,
+      if (substitutionOption != null) 'substitutionOption': substitutionOption,
+      if (volumes != null) 'volumes': volumes,
+      if (workerPool != null) 'workerPool': workerPool,
+      if (workerRelease != null) 'workerRelease': workerRelease,
     };
   }
 }
@@ -4681,11 +4679,11 @@ class BuildResourceUsage {
     final peakMemoryUtilization = this.peakMemoryUtilization;
     final totalCpuDuration = this.totalCpuDuration;
     return {
-      'averageCpuUtilization': ?averageCpuUtilization,
-      'averageMemoryUtilization': ?averageMemoryUtilization,
-      'peakCpuUtilization': ?peakCpuUtilization,
-      'peakMemoryUtilization': ?peakMemoryUtilization,
-      'totalCpuDuration': ?totalCpuDuration,
+      if (averageCpuUtilization != null) 'averageCpuUtilization': averageCpuUtilization,
+      if (averageMemoryUtilization != null) 'averageMemoryUtilization': averageMemoryUtilization,
+      if (peakCpuUtilization != null) 'peakCpuUtilization': peakCpuUtilization,
+      if (peakMemoryUtilization != null) 'peakMemoryUtilization': peakMemoryUtilization,
+      if (totalCpuDuration != null) 'totalCpuDuration': totalCpuDuration,
     };
   }
 }
@@ -4930,25 +4928,25 @@ class BuildStep {
     final volumes = this.volumes;
     final waitFor = this.waitFor;
     return {
-      'allowExitCodes': ?allowExitCodes,
-      'allowFailure': ?allowFailure,
-      'args': ?args,
-      'automapSubstitutions': ?automapSubstitutions,
-      'dir': ?dir,
-      'entrypoint': ?entrypoint,
-      'env': ?env,
-      'exitCode': ?exitCode,
-      'id': ?id,
-      'name': ?name,
-      'pullTiming': ?pullTiming,
-      'results': ?results,
-      'script': ?script,
-      'secretEnv': ?secretEnv,
-      'status': ?status,
-      'timeout': ?timeout,
-      'timing': ?timing,
-      'volumes': ?volumes,
-      'waitFor': ?waitFor,
+      if (allowExitCodes != null) 'allowExitCodes': allowExitCodes,
+      if (allowFailure != null) 'allowFailure': allowFailure,
+      if (args != null) 'args': args,
+      if (automapSubstitutions != null) 'automapSubstitutions': automapSubstitutions,
+      if (dir != null) 'dir': dir,
+      if (entrypoint != null) 'entrypoint': entrypoint,
+      if (env != null) 'env': env,
+      if (exitCode != null) 'exitCode': exitCode,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (pullTiming != null) 'pullTiming': pullTiming,
+      if (results != null) 'results': results,
+      if (script != null) 'script': script,
+      if (secretEnv != null) 'secretEnv': secretEnv,
+      if (status != null) 'status': status,
+      if (timeout != null) 'timeout': timeout,
+      if (timing != null) 'timing': timing,
+      if (volumes != null) 'volumes': volumes,
+      if (waitFor != null) 'waitFor': waitFor,
     };
   }
 }
@@ -4968,7 +4966,7 @@ class BuildStepResults {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -5281,33 +5279,33 @@ class BuildTrigger {
     final triggerTemplate = this.triggerTemplate;
     final webhookConfig = this.webhookConfig;
     return {
-      'approvalConfig': ?approvalConfig,
-      'autodetect': ?autodetect,
-      'bitbucketServerTriggerConfig': ?bitbucketServerTriggerConfig,
-      'build': ?build,
-      'createTime': ?createTime,
-      'description': ?description,
-      'developerConnectEventConfig': ?developerConnectEventConfig,
-      'disabled': ?disabled,
-      'eventType': ?eventType,
-      'filename': ?filename,
-      'filter': ?filter,
-      'gitFileSource': ?gitFileSource,
-      'github': ?github,
-      'id': ?id,
-      'ignoredFiles': ?ignoredFiles,
-      'includeBuildLogs': ?includeBuildLogs,
-      'includedFiles': ?includedFiles,
-      'name': ?name,
-      'pubsubConfig': ?pubsubConfig,
-      'repositoryEventConfig': ?repositoryEventConfig,
-      'resourceName': ?resourceName,
-      'serviceAccount': ?serviceAccount,
-      'sourceToBuild': ?sourceToBuild,
-      'substitutions': ?substitutions,
-      'tags': ?tags,
-      'triggerTemplate': ?triggerTemplate,
-      'webhookConfig': ?webhookConfig,
+      if (approvalConfig != null) 'approvalConfig': approvalConfig,
+      if (autodetect != null) 'autodetect': autodetect,
+      if (bitbucketServerTriggerConfig != null) 'bitbucketServerTriggerConfig': bitbucketServerTriggerConfig,
+      if (build != null) 'build': build,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (developerConnectEventConfig != null) 'developerConnectEventConfig': developerConnectEventConfig,
+      if (disabled != null) 'disabled': disabled,
+      if (eventType != null) 'eventType': eventType,
+      if (filename != null) 'filename': filename,
+      if (filter != null) 'filter': filter,
+      if (gitFileSource != null) 'gitFileSource': gitFileSource,
+      if (github != null) 'github': github,
+      if (id != null) 'id': id,
+      if (ignoredFiles != null) 'ignoredFiles': ignoredFiles,
+      if (includeBuildLogs != null) 'includeBuildLogs': includeBuildLogs,
+      if (includedFiles != null) 'includedFiles': includedFiles,
+      if (name != null) 'name': name,
+      if (pubsubConfig != null) 'pubsubConfig': pubsubConfig,
+      if (repositoryEventConfig != null) 'repositoryEventConfig': repositoryEventConfig,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (sourceToBuild != null) 'sourceToBuild': sourceToBuild,
+      if (substitutions != null) 'substitutions': substitutions,
+      if (tags != null) 'tags': tags,
+      if (triggerTemplate != null) 'triggerTemplate': triggerTemplate,
+      if (webhookConfig != null) 'webhookConfig': webhookConfig,
     };
   }
 }
@@ -5373,11 +5371,11 @@ class BuiltImage {
     final ociMediaType = this.ociMediaType;
     final pushTiming = this.pushTiming;
     return {
-      'artifactRegistryPackage': ?artifactRegistryPackage,
-      'digest': ?digest,
-      'name': ?name,
-      'ociMediaType': ?ociMediaType,
-      'pushTiming': ?pushTiming,
+      if (artifactRegistryPackage != null) 'artifactRegistryPackage': artifactRegistryPackage,
+      if (digest != null) 'digest': digest,
+      if (name != null) 'name': name,
+      if (ociMediaType != null) 'ociMediaType': ociMediaType,
+      if (pushTiming != null) 'pushTiming': pushTiming,
     };
   }
 }
@@ -5412,7 +5410,7 @@ class CancelBuildRequest {
     final id = this.id;
     final name = this.name;
     final projectId = this.projectId;
-    return {'id': ?id, 'name': ?name, 'projectId': ?projectId};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -5451,7 +5449,7 @@ class ConnectedRepository {
     final dir = this.dir;
     final repository = this.repository;
     final revision = this.revision;
-    return {'dir': ?dir, 'repository': ?repository, 'revision': ?revision};
+    return {if (dir != null) 'dir': dir, if (repository != null) 'repository': repository, if (revision != null) 'revision': revision};
   }
 }
 
@@ -5492,8 +5490,8 @@ class CreateBitbucketServerConnectedRepositoryRequest {
         this.bitbucketServerConnectedRepository;
     final parent = this.parent;
     return {
-      'bitbucketServerConnectedRepository': ?bitbucketServerConnectedRepository,
-      'parent': ?parent,
+      if (bitbucketServerConnectedRepository != null) 'bitbucketServerConnectedRepository': bitbucketServerConnectedRepository,
+      if (parent != null) 'parent': parent,
     };
   }
 }
@@ -5529,7 +5527,7 @@ class DefaultServiceAccount {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final serviceAccountEmail = this.serviceAccountEmail;
-    return {'name': ?name, 'serviceAccountEmail': ?serviceAccountEmail};
+    return {if (name != null) 'name': name, if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail};
   }
 }
 
@@ -5568,9 +5566,9 @@ class Dependency {
     final genericArtifact = this.genericArtifact;
     final gitSource = this.gitSource;
     return {
-      'empty': ?empty,
-      'genericArtifact': ?genericArtifact,
-      'gitSource': ?gitSource,
+      if (empty != null) 'empty': empty,
+      if (genericArtifact != null) 'genericArtifact': genericArtifact,
+      if (gitSource != null) 'gitSource': gitSource,
     };
   }
 }
@@ -5636,10 +5634,10 @@ class DeveloperConnectEventConfig {
     final pullRequest = this.pullRequest;
     final push = this.push;
     return {
-      'gitRepositoryLink': ?gitRepositoryLink,
-      'gitRepositoryLinkType': ?gitRepositoryLinkType,
-      'pullRequest': ?pullRequest,
-      'push': ?push,
+      if (gitRepositoryLink != null) 'gitRepositoryLink': gitRepositoryLink,
+      if (gitRepositoryLinkType != null) 'gitRepositoryLinkType': gitRepositoryLinkType,
+      if (pullRequest != null) 'pullRequest': pullRequest,
+      if (push != null) 'push': push,
     };
   }
 }
@@ -5679,7 +5677,7 @@ class FailureInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final detail = this.detail;
     final type = this.type;
-    return {'detail': ?detail, 'type': ?type};
+    return {if (detail != null) 'detail': detail, if (type != null) 'type': type};
   }
 }
 
@@ -5703,7 +5701,7 @@ class FileHashes {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fileHash = this.fileHash;
-    return {'fileHash': ?fileHash};
+    return {if (fileHash != null) 'fileHash': fileHash};
   }
 }
 
@@ -5733,7 +5731,7 @@ class GenericArtifact {
   core.Map<core.String, core.dynamic> toJson() {
     final folder = this.folder;
     final registryPath = this.registryPath;
-    return {'folder': ?folder, 'registryPath': ?registryPath};
+    return {if (folder != null) 'folder': folder, if (registryPath != null) 'registryPath': registryPath};
   }
 }
 
@@ -5764,7 +5762,7 @@ class GenericArtifactDependency {
   core.Map<core.String, core.dynamic> toJson() {
     final destPath = this.destPath;
     final resource = this.resource;
-    return {'destPath': ?destPath, 'resource': ?resource};
+    return {if (destPath != null) 'destPath': destPath, if (resource != null) 'resource': resource};
   }
 }
 
@@ -5786,7 +5784,7 @@ class GitConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final http = this.http;
-    return {'http': ?http};
+    return {if (http != null) 'http': http};
   }
 }
 
@@ -5874,13 +5872,13 @@ class GitFileSource {
     final revision = this.revision;
     final uri = this.uri;
     return {
-      'bitbucketServerConfig': ?bitbucketServerConfig,
-      'githubEnterpriseConfig': ?githubEnterpriseConfig,
-      'path': ?path,
-      'repoType': ?repoType,
-      'repository': ?repository,
-      'revision': ?revision,
-      'uri': ?uri,
+      if (bitbucketServerConfig != null) 'bitbucketServerConfig': bitbucketServerConfig,
+      if (githubEnterpriseConfig != null) 'githubEnterpriseConfig': githubEnterpriseConfig,
+      if (path != null) 'path': path,
+      if (repoType != null) 'repoType': repoType,
+      if (repository != null) 'repository': repository,
+      if (revision != null) 'revision': revision,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -5980,15 +5978,15 @@ class GitHubEnterpriseConfig {
     final sslCa = this.sslCa;
     final webhookKey = this.webhookKey;
     return {
-      'appId': ?appId,
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'hostUrl': ?hostUrl,
-      'name': ?name,
-      'peeredNetwork': ?peeredNetwork,
-      'secrets': ?secrets,
-      'sslCa': ?sslCa,
-      'webhookKey': ?webhookKey,
+      if (appId != null) 'appId': appId,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (hostUrl != null) 'hostUrl': hostUrl,
+      if (name != null) 'name': name,
+      if (peeredNetwork != null) 'peeredNetwork': peeredNetwork,
+      if (secrets != null) 'secrets': secrets,
+      if (sslCa != null) 'sslCa': sslCa,
+      if (webhookKey != null) 'webhookKey': webhookKey,
     };
   }
 }
@@ -6070,14 +6068,14 @@ class GitHubEnterpriseSecrets {
     final webhookSecretName = this.webhookSecretName;
     final webhookSecretVersionName = this.webhookSecretVersionName;
     return {
-      'oauthClientIdName': ?oauthClientIdName,
-      'oauthClientIdVersionName': ?oauthClientIdVersionName,
-      'oauthSecretName': ?oauthSecretName,
-      'oauthSecretVersionName': ?oauthSecretVersionName,
-      'privateKeyName': ?privateKeyName,
-      'privateKeyVersionName': ?privateKeyVersionName,
-      'webhookSecretName': ?webhookSecretName,
-      'webhookSecretVersionName': ?webhookSecretVersionName,
+      if (oauthClientIdName != null) 'oauthClientIdName': oauthClientIdName,
+      if (oauthClientIdVersionName != null) 'oauthClientIdVersionName': oauthClientIdVersionName,
+      if (oauthSecretName != null) 'oauthSecretName': oauthSecretName,
+      if (oauthSecretVersionName != null) 'oauthSecretVersionName': oauthSecretVersionName,
+      if (privateKeyName != null) 'privateKeyName': privateKeyName,
+      if (privateKeyVersionName != null) 'privateKeyVersionName': privateKeyVersionName,
+      if (webhookSecretName != null) 'webhookSecretName': webhookSecretName,
+      if (webhookSecretVersionName != null) 'webhookSecretVersionName': webhookSecretVersionName,
     };
   }
 }
@@ -6153,12 +6151,12 @@ class GitHubEventsConfig {
     final pullRequest = this.pullRequest;
     final push = this.push;
     return {
-      'enterpriseConfigResourceName': ?enterpriseConfigResourceName,
-      'installationId': ?installationId,
-      'name': ?name,
-      'owner': ?owner,
-      'pullRequest': ?pullRequest,
-      'push': ?push,
+      if (enterpriseConfigResourceName != null) 'enterpriseConfigResourceName': enterpriseConfigResourceName,
+      if (installationId != null) 'installationId': installationId,
+      if (name != null) 'name': name,
+      if (owner != null) 'owner': owner,
+      if (pullRequest != null) 'pullRequest': pullRequest,
+      if (push != null) 'push': push,
     };
   }
 }
@@ -6234,12 +6232,12 @@ class GitRepoSource {
     final repository = this.repository;
     final uri = this.uri;
     return {
-      'bitbucketServerConfig': ?bitbucketServerConfig,
-      'githubEnterpriseConfig': ?githubEnterpriseConfig,
-      'ref': ?ref,
-      'repoType': ?repoType,
-      'repository': ?repository,
-      'uri': ?uri,
+      if (bitbucketServerConfig != null) 'bitbucketServerConfig': bitbucketServerConfig,
+      if (githubEnterpriseConfig != null) 'githubEnterpriseConfig': githubEnterpriseConfig,
+      if (ref != null) 'ref': ref,
+      if (repoType != null) 'repoType': repoType,
+      if (repository != null) 'repository': repository,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -6288,7 +6286,7 @@ class GitSource {
     final dir = this.dir;
     final revision = this.revision;
     final url = this.url;
-    return {'dir': ?dir, 'revision': ?revision, 'url': ?url};
+    return {if (dir != null) 'dir': dir, if (revision != null) 'revision': revision, if (url != null) 'url': url};
   }
 }
 
@@ -6360,12 +6358,12 @@ class GitSourceDependency {
     final repository = this.repository;
     final revision = this.revision;
     return {
-      'depth': ?depth,
-      'destPath': ?destPath,
-      'fetchTags': ?fetchTags,
-      'recurseSubmodules': ?recurseSubmodules,
-      'repository': ?repository,
-      'revision': ?revision,
+      if (depth != null) 'depth': depth,
+      if (destPath != null) 'destPath': destPath,
+      if (fetchTags != null) 'fetchTags': fetchTags,
+      if (recurseSubmodules != null) 'recurseSubmodules': recurseSubmodules,
+      if (repository != null) 'repository': repository,
+      if (revision != null) 'revision': revision,
     };
   }
 }
@@ -6390,7 +6388,7 @@ class GitSourceRepository {
   core.Map<core.String, core.dynamic> toJson() {
     final developerConnect = this.developerConnect;
     final url = this.url;
-    return {'developerConnect': ?developerConnect, 'url': ?url};
+    return {if (developerConnect != null) 'developerConnect': developerConnect, if (url != null) 'url': url};
   }
 }
 
@@ -6472,12 +6470,12 @@ class GoModule {
     final repositoryProjectId = this.repositoryProjectId;
     final sourcePath = this.sourcePath;
     return {
-      'modulePath': ?modulePath,
-      'moduleVersion': ?moduleVersion,
-      'repositoryLocation': ?repositoryLocation,
-      'repositoryName': ?repositoryName,
-      'repositoryProjectId': ?repositoryProjectId,
-      'sourcePath': ?sourcePath,
+      if (modulePath != null) 'modulePath': modulePath,
+      if (moduleVersion != null) 'moduleVersion': moduleVersion,
+      if (repositoryLocation != null) 'repositoryLocation': repositoryLocation,
+      if (repositoryName != null) 'repositoryName': repositoryName,
+      if (repositoryProjectId != null) 'repositoryProjectId': repositoryProjectId,
+      if (sourcePath != null) 'sourcePath': sourcePath,
     };
   }
 }
@@ -6517,7 +6515,7 @@ class Hash {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final value = this.value;
-    return {'type': ?type, 'value': ?value};
+    return {if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -6560,7 +6558,7 @@ class HttpConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final proxySecretVersionName = this.proxySecretVersionName;
-    return {'proxySecretVersionName': ?proxySecretVersionName};
+    return {if (proxySecretVersionName != null) 'proxySecretVersionName': proxySecretVersionName};
   }
 }
 
@@ -6593,7 +6591,7 @@ class InlineSecret {
   core.Map<core.String, core.dynamic> toJson() {
     final envMap = this.envMap;
     final kmsKeyName = this.kmsKeyName;
-    return {'envMap': ?envMap, 'kmsKeyName': ?kmsKeyName};
+    return {if (envMap != null) 'envMap': envMap, if (kmsKeyName != null) 'kmsKeyName': kmsKeyName};
   }
 }
 
@@ -6628,8 +6626,8 @@ class ListBitbucketServerConfigsResponse {
     final bitbucketServerConfigs = this.bitbucketServerConfigs;
     final nextPageToken = this.nextPageToken;
     return {
-      'bitbucketServerConfigs': ?bitbucketServerConfigs,
-      'nextPageToken': ?nextPageToken,
+      if (bitbucketServerConfigs != null) 'bitbucketServerConfigs': bitbucketServerConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6667,8 +6665,8 @@ class ListBitbucketServerRepositoriesResponse {
     final bitbucketServerRepositories = this.bitbucketServerRepositories;
     final nextPageToken = this.nextPageToken;
     return {
-      'bitbucketServerRepositories': ?bitbucketServerRepositories,
-      'nextPageToken': ?nextPageToken,
+      if (bitbucketServerRepositories != null) 'bitbucketServerRepositories': bitbucketServerRepositories,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6698,7 +6696,7 @@ class ListBuildTriggersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final triggers = this.triggers;
-    return {'nextPageToken': ?nextPageToken, 'triggers': ?triggers};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (triggers != null) 'triggers': triggers};
   }
 }
 
@@ -6728,7 +6726,7 @@ class ListBuildsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final builds = this.builds;
     final nextPageToken = this.nextPageToken;
-    return {'builds': ?builds, 'nextPageToken': ?nextPageToken};
+    return {if (builds != null) 'builds': builds, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6752,7 +6750,7 @@ class ListGithubEnterpriseConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configs = this.configs;
-    return {'configs': ?configs};
+    return {if (configs != null) 'configs': configs};
   }
 }
 
@@ -6784,7 +6782,7 @@ class ListWorkerPoolsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final workerPools = this.workerPools;
-    return {'nextPageToken': ?nextPageToken, 'workerPools': ?workerPools};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (workerPools != null) 'workerPools': workerPools};
   }
 }
 
@@ -6855,12 +6853,12 @@ class MavenArtifact {
     final repository = this.repository;
     final version = this.version;
     return {
-      'artifactId': ?artifactId,
-      'deployFolder': ?deployFolder,
-      'groupId': ?groupId,
-      'path': ?path,
-      'repository': ?repository,
-      'version': ?version,
+      if (artifactId != null) 'artifactId': artifactId,
+      if (deployFolder != null) 'deployFolder': deployFolder,
+      if (groupId != null) 'groupId': groupId,
+      if (path != null) 'path': path,
+      if (repository != null) 'repository': repository,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -6919,9 +6917,9 @@ class NetworkConfig {
     final peeredNetwork = this.peeredNetwork;
     final peeredNetworkIpRange = this.peeredNetworkIpRange;
     return {
-      'egressOption': ?egressOption,
-      'peeredNetwork': ?peeredNetwork,
-      'peeredNetworkIpRange': ?peeredNetworkIpRange,
+      if (egressOption != null) 'egressOption': egressOption,
+      if (peeredNetwork != null) 'peeredNetwork': peeredNetwork,
+      if (peeredNetworkIpRange != null) 'peeredNetworkIpRange': peeredNetworkIpRange,
     };
   }
 }
@@ -6954,7 +6952,7 @@ class NpmPackage {
   core.Map<core.String, core.dynamic> toJson() {
     final packagePath = this.packagePath;
     final repository = this.repository;
-    return {'packagePath': ?packagePath, 'repository': ?repository};
+    return {if (packagePath != null) 'packagePath': packagePath, if (repository != null) 'repository': repository};
   }
 }
 
@@ -6997,7 +6995,7 @@ class Oci {
     final file = this.file;
     final registryPath = this.registryPath;
     final tags = this.tags;
-    return {'file': ?file, 'registryPath': ?registryPath, 'tags': ?tags};
+    return {if (file != null) 'file': file, if (registryPath != null) 'registryPath': registryPath, if (tags != null) 'tags': tags};
   }
 }
 
@@ -7070,11 +7068,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -7122,9 +7120,9 @@ class PoolOption {
     final resolvedWorkerRelease = this.resolvedWorkerRelease;
     final workerRelease = this.workerRelease;
     return {
-      'name': ?name,
-      'resolvedWorkerRelease': ?resolvedWorkerRelease,
-      'workerRelease': ?workerRelease,
+      if (name != null) 'name': name,
+      if (resolvedWorkerRelease != null) 'resolvedWorkerRelease': resolvedWorkerRelease,
+      if (workerRelease != null) 'workerRelease': workerRelease,
     };
   }
 }
@@ -7173,9 +7171,9 @@ class PrivatePoolV1Config {
     final privateServiceConnect = this.privateServiceConnect;
     final workerConfig = this.workerConfig;
     return {
-      'networkConfig': ?networkConfig,
-      'privateServiceConnect': ?privateServiceConnect,
-      'workerConfig': ?workerConfig,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (privateServiceConnect != null) 'privateServiceConnect': privateServiceConnect,
+      if (workerConfig != null) 'workerConfig': workerConfig,
     };
   }
 }
@@ -7234,9 +7232,9 @@ class PrivateServiceConnect {
     final publicIpAddressDisabled = this.publicIpAddressDisabled;
     final routeAllTraffic = this.routeAllTraffic;
     return {
-      'networkAttachment': ?networkAttachment,
-      'publicIpAddressDisabled': ?publicIpAddressDisabled,
-      'routeAllTraffic': ?routeAllTraffic,
+      if (networkAttachment != null) 'networkAttachment': networkAttachment,
+      if (publicIpAddressDisabled != null) 'publicIpAddressDisabled': publicIpAddressDisabled,
+      if (routeAllTraffic != null) 'routeAllTraffic': routeAllTraffic,
     };
   }
 }
@@ -7295,10 +7293,10 @@ class PubsubConfig {
     final subscription = this.subscription;
     final topic = this.topic;
     return {
-      'serviceAccountEmail': ?serviceAccountEmail,
-      'state': ?state,
-      'subscription': ?subscription,
-      'topic': ?topic,
+      if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail,
+      if (state != null) 'state': state,
+      if (subscription != null) 'subscription': subscription,
+      if (topic != null) 'topic': topic,
     };
   }
 }
@@ -7354,9 +7352,9 @@ class PullRequestFilter {
     final commentControl = this.commentControl;
     final invertRegex = this.invertRegex;
     return {
-      'branch': ?branch,
-      'commentControl': ?commentControl,
-      'invertRegex': ?invertRegex,
+      if (branch != null) 'branch': branch,
+      if (commentControl != null) 'commentControl': commentControl,
+      if (invertRegex != null) 'invertRegex': invertRegex,
     };
   }
 }
@@ -7392,7 +7390,7 @@ class PushFilter {
     final branch = this.branch;
     final invertRegex = this.invertRegex;
     final tag = this.tag;
-    return {'branch': ?branch, 'invertRegex': ?invertRegex, 'tag': ?tag};
+    return {if (branch != null) 'branch': branch, if (invertRegex != null) 'invertRegex': invertRegex, if (tag != null) 'tag': tag};
   }
 }
 
@@ -7427,7 +7425,7 @@ class PythonPackage {
   core.Map<core.String, core.dynamic> toJson() {
     final paths = this.paths;
     final repository = this.repository;
-    return {'paths': ?paths, 'repository': ?repository};
+    return {if (paths != null) 'paths': paths, if (repository != null) 'repository': repository};
   }
 }
 
@@ -7455,7 +7453,7 @@ class RemoveBitbucketServerConnectedRepositoryRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final connectedRepository = this.connectedRepository;
-    return {'connectedRepository': ?connectedRepository};
+    return {if (connectedRepository != null) 'connectedRepository': connectedRepository};
   }
 }
 
@@ -7544,14 +7542,14 @@ class RepoSource {
     final substitutions = this.substitutions;
     final tagName = this.tagName;
     return {
-      'branchName': ?branchName,
-      'commitSha': ?commitSha,
-      'dir': ?dir,
-      'invertRegex': ?invertRegex,
-      'projectId': ?projectId,
-      'repoName': ?repoName,
-      'substitutions': ?substitutions,
-      'tagName': ?tagName,
+      if (branchName != null) 'branchName': branchName,
+      if (commitSha != null) 'commitSha': commitSha,
+      if (dir != null) 'dir': dir,
+      if (invertRegex != null) 'invertRegex': invertRegex,
+      if (projectId != null) 'projectId': projectId,
+      if (repoName != null) 'repoName': repoName,
+      if (substitutions != null) 'substitutions': substitutions,
+      if (tagName != null) 'tagName': tagName,
     };
   }
 }
@@ -7610,10 +7608,10 @@ class RepositoryEventConfig {
     final repository = this.repository;
     final repositoryType = this.repositoryType;
     return {
-      'pullRequest': ?pullRequest,
-      'push': ?push,
-      'repository': ?repository,
-      'repositoryType': ?repositoryType,
+      if (pullRequest != null) 'pullRequest': pullRequest,
+      if (push != null) 'push': push,
+      if (repository != null) 'repository': repository,
+      if (repositoryType != null) 'repositoryType': repositoryType,
     };
   }
 }
@@ -7784,19 +7782,19 @@ class Results {
     final pythonPackages = this.pythonPackages;
     final resourceUsage = this.resourceUsage;
     return {
-      'artifactManifest': ?artifactManifest,
-      'artifactTiming': ?artifactTiming,
-      'buildStepImages': ?buildStepImages,
-      'buildStepOutputs': ?buildStepOutputs,
-      'buildStepResults': ?buildStepResults,
-      'genericArtifacts': ?genericArtifacts,
-      'goModules': ?goModules,
-      'images': ?images,
-      'mavenArtifacts': ?mavenArtifacts,
-      'npmPackages': ?npmPackages,
-      'numArtifacts': ?numArtifacts,
-      'pythonPackages': ?pythonPackages,
-      'resourceUsage': ?resourceUsage,
+      if (artifactManifest != null) 'artifactManifest': artifactManifest,
+      if (artifactTiming != null) 'artifactTiming': artifactTiming,
+      if (buildStepImages != null) 'buildStepImages': buildStepImages,
+      if (buildStepOutputs != null) 'buildStepOutputs': buildStepOutputs,
+      if (buildStepResults != null) 'buildStepResults': buildStepResults,
+      if (genericArtifacts != null) 'genericArtifacts': genericArtifacts,
+      if (goModules != null) 'goModules': goModules,
+      if (images != null) 'images': images,
+      if (mavenArtifacts != null) 'mavenArtifacts': mavenArtifacts,
+      if (npmPackages != null) 'npmPackages': npmPackages,
+      if (numArtifacts != null) 'numArtifacts': numArtifacts,
+      if (pythonPackages != null) 'pythonPackages': pythonPackages,
+      if (resourceUsage != null) 'resourceUsage': resourceUsage,
     };
   }
 }
@@ -7831,7 +7829,7 @@ class RetryBuildRequest {
     final id = this.id;
     final name = this.name;
     final projectId = this.projectId;
-    return {'id': ?id, 'name': ?name, 'projectId': ?projectId};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -7870,9 +7868,9 @@ class RunBuildTriggerRequest {
     final source = this.source;
     final triggerId = this.triggerId;
     return {
-      'projectId': ?projectId,
-      'source': ?source,
-      'triggerId': ?triggerId,
+      if (projectId != null) 'projectId': projectId,
+      if (source != null) 'source': source,
+      if (triggerId != null) 'triggerId': triggerId,
     };
   }
 }
@@ -7907,7 +7905,7 @@ class Secret {
   core.Map<core.String, core.dynamic> toJson() {
     final kmsKeyName = this.kmsKeyName;
     final secretEnv = this.secretEnv;
-    return {'kmsKeyName': ?kmsKeyName, 'secretEnv': ?secretEnv};
+    return {if (kmsKeyName != null) 'kmsKeyName': kmsKeyName, if (secretEnv != null) 'secretEnv': secretEnv};
   }
 }
 
@@ -7935,7 +7933,7 @@ class SecretManagerSecret {
   core.Map<core.String, core.dynamic> toJson() {
     final env = this.env;
     final versionName = this.versionName;
-    return {'env': ?env, 'versionName': ?versionName};
+    return {if (env != null) 'env': env, if (versionName != null) 'versionName': versionName};
   }
 }
 
@@ -7971,7 +7969,7 @@ class Secrets {
   core.Map<core.String, core.dynamic> toJson() {
     final inline = this.inline;
     final secretManager = this.secretManager;
-    return {'inline': ?inline, 'secretManager': ?secretManager};
+    return {if (inline != null) 'inline': inline, if (secretManager != null) 'secretManager': secretManager};
   }
 }
 
@@ -8056,12 +8054,12 @@ class Source {
     final storageSource = this.storageSource;
     final storageSourceManifest = this.storageSourceManifest;
     return {
-      'connectedRepository': ?connectedRepository,
-      'developerConnectConfig': ?developerConnectConfig,
-      'gitSource': ?gitSource,
-      'repoSource': ?repoSource,
-      'storageSource': ?storageSource,
-      'storageSourceManifest': ?storageSourceManifest,
+      if (connectedRepository != null) 'connectedRepository': connectedRepository,
+      if (developerConnectConfig != null) 'developerConnectConfig': developerConnectConfig,
+      if (gitSource != null) 'gitSource': gitSource,
+      if (repoSource != null) 'repoSource': repoSource,
+      if (storageSource != null) 'storageSource': storageSource,
+      if (storageSourceManifest != null) 'storageSourceManifest': storageSourceManifest,
     };
   }
 }
@@ -8172,12 +8170,12 @@ class SourceProvenance {
     final resolvedStorageSource = this.resolvedStorageSource;
     final resolvedStorageSourceManifest = this.resolvedStorageSourceManifest;
     return {
-      'fileHashes': ?fileHashes,
-      'resolvedConnectedRepository': ?resolvedConnectedRepository,
-      'resolvedGitSource': ?resolvedGitSource,
-      'resolvedRepoSource': ?resolvedRepoSource,
-      'resolvedStorageSource': ?resolvedStorageSource,
-      'resolvedStorageSourceManifest': ?resolvedStorageSourceManifest,
+      if (fileHashes != null) 'fileHashes': fileHashes,
+      if (resolvedConnectedRepository != null) 'resolvedConnectedRepository': resolvedConnectedRepository,
+      if (resolvedGitSource != null) 'resolvedGitSource': resolvedGitSource,
+      if (resolvedRepoSource != null) 'resolvedRepoSource': resolvedRepoSource,
+      if (resolvedStorageSource != null) 'resolvedStorageSource': resolvedStorageSource,
+      if (resolvedStorageSourceManifest != null) 'resolvedStorageSourceManifest': resolvedStorageSourceManifest,
     };
   }
 }
@@ -8222,9 +8220,9 @@ class StepResult {
     final attestationType = this.attestationType;
     final name = this.name;
     return {
-      'attestationContent': ?attestationContent,
-      'attestationType': ?attestationType,
-      'name': ?name,
+      if (attestationContent != null) 'attestationContent': attestationContent,
+      if (attestationType != null) 'attestationType': attestationType,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -8281,10 +8279,10 @@ class StorageSource {
     final object = this.object;
     final sourceFetcher = this.sourceFetcher;
     return {
-      'bucket': ?bucket,
-      'generation': ?generation,
-      'object': ?object,
-      'sourceFetcher': ?sourceFetcher,
+      if (bucket != null) 'bucket': bucket,
+      if (generation != null) 'generation': generation,
+      if (object != null) 'object': object,
+      if (sourceFetcher != null) 'sourceFetcher': sourceFetcher,
     };
   }
 }
@@ -8325,7 +8323,7 @@ class StorageSourceManifest {
     final bucket = this.bucket;
     final generation = this.generation;
     final object = this.object;
-    return {'bucket': ?bucket, 'generation': ?generation, 'object': ?object};
+    return {if (bucket != null) 'bucket': bucket, if (generation != null) 'generation': generation, if (object != null) 'object': object};
   }
 }
 
@@ -8348,7 +8346,7 @@ class TimeSpan {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -8424,11 +8422,11 @@ class UploadedGenericArtifact {
     final pushTiming = this.pushTiming;
     final uri = this.uri;
     return {
-      'artifactFingerprint': ?artifactFingerprint,
-      'artifactRegistryPackage': ?artifactRegistryPackage,
-      'fileHashes': ?fileHashes,
-      'pushTiming': ?pushTiming,
-      'uri': ?uri,
+      if (artifactFingerprint != null) 'artifactFingerprint': artifactFingerprint,
+      if (artifactRegistryPackage != null) 'artifactRegistryPackage': artifactRegistryPackage,
+      if (fileHashes != null) 'fileHashes': fileHashes,
+      if (pushTiming != null) 'pushTiming': pushTiming,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -8482,10 +8480,10 @@ class UploadedGoModule {
     final pushTiming = this.pushTiming;
     final uri = this.uri;
     return {
-      'artifactRegistryPackage': ?artifactRegistryPackage,
-      'fileHashes': ?fileHashes,
-      'pushTiming': ?pushTiming,
-      'uri': ?uri,
+      if (artifactRegistryPackage != null) 'artifactRegistryPackage': artifactRegistryPackage,
+      if (fileHashes != null) 'fileHashes': fileHashes,
+      if (pushTiming != null) 'pushTiming': pushTiming,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -8538,10 +8536,10 @@ class UploadedMavenArtifact {
     final pushTiming = this.pushTiming;
     final uri = this.uri;
     return {
-      'artifactRegistryPackage': ?artifactRegistryPackage,
-      'fileHashes': ?fileHashes,
-      'pushTiming': ?pushTiming,
-      'uri': ?uri,
+      if (artifactRegistryPackage != null) 'artifactRegistryPackage': artifactRegistryPackage,
+      if (fileHashes != null) 'fileHashes': fileHashes,
+      if (pushTiming != null) 'pushTiming': pushTiming,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -8594,10 +8592,10 @@ class UploadedNpmPackage {
     final pushTiming = this.pushTiming;
     final uri = this.uri;
     return {
-      'artifactRegistryPackage': ?artifactRegistryPackage,
-      'fileHashes': ?fileHashes,
-      'pushTiming': ?pushTiming,
-      'uri': ?uri,
+      if (artifactRegistryPackage != null) 'artifactRegistryPackage': artifactRegistryPackage,
+      if (fileHashes != null) 'fileHashes': fileHashes,
+      if (pushTiming != null) 'pushTiming': pushTiming,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -8650,10 +8648,10 @@ class UploadedPythonPackage {
     final pushTiming = this.pushTiming;
     final uri = this.uri;
     return {
-      'artifactRegistryPackage': ?artifactRegistryPackage,
-      'fileHashes': ?fileHashes,
-      'pushTiming': ?pushTiming,
-      'uri': ?uri,
+      if (artifactRegistryPackage != null) 'artifactRegistryPackage': artifactRegistryPackage,
+      if (fileHashes != null) 'fileHashes': fileHashes,
+      if (pushTiming != null) 'pushTiming': pushTiming,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -8685,7 +8683,7 @@ class Volume {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final path = this.path;
-    return {'name': ?name, 'path': ?path};
+    return {if (name != null) 'name': name, if (path != null) 'path': path};
   }
 }
 
@@ -8714,7 +8712,7 @@ class Warning {
   core.Map<core.String, core.dynamic> toJson() {
     final priority = this.priority;
     final text = this.text;
-    return {'priority': ?priority, 'text': ?text};
+    return {if (priority != null) 'priority': priority, if (text != null) 'text': text};
   }
 }
 
@@ -8746,7 +8744,7 @@ class WebhookConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final secret = this.secret;
     final state = this.state;
-    return {'secret': ?secret, 'state': ?state};
+    return {if (secret != null) 'secret': secret, if (state != null) 'state': state};
   }
 }
 
@@ -8819,11 +8817,11 @@ class WorkerConfig {
     final rankedMachineSeries = this.rankedMachineSeries;
     final workerRelease = this.workerRelease;
     return {
-      'diskSizeGb': ?diskSizeGb,
-      'enableNestedVirtualization': ?enableNestedVirtualization,
-      'machineType': ?machineType,
-      'rankedMachineSeries': ?rankedMachineSeries,
-      'workerRelease': ?workerRelease,
+      if (diskSizeGb != null) 'diskSizeGb': diskSizeGb,
+      if (enableNestedVirtualization != null) 'enableNestedVirtualization': enableNestedVirtualization,
+      if (machineType != null) 'machineType': machineType,
+      if (rankedMachineSeries != null) 'rankedMachineSeries': rankedMachineSeries,
+      if (workerRelease != null) 'workerRelease': workerRelease,
     };
   }
 }
@@ -8951,16 +8949,16 @@ class WorkerPool {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'annotations': ?annotations,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'name': ?name,
-      'privatePoolV1Config': ?privatePoolV1Config,
-      'state': ?state,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (annotations != null) 'annotations': annotations,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (privatePoolV1Config != null) 'privatePoolV1Config': privatePoolV1Config,
+      if (state != null) 'state': state,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }

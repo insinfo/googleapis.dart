@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Publishes 360 photos to Google Maps, along with position, orientation, and
@@ -114,7 +114,7 @@ class PhotoResource {
   async.Future<Photo> create(Photo request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photo';
@@ -154,7 +154,7 @@ class PhotoResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/photo/' + commons.escapeVariable('$photoId');
@@ -210,9 +210,9 @@ class PhotoResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/photo/' + commons.escapeVariable('$photoId');
@@ -259,7 +259,7 @@ class PhotoResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photo:startUpload';
@@ -321,8 +321,8 @@ class PhotoResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/photo/' + commons.escapeVariable('$id');
@@ -380,8 +380,8 @@ class PhotoSequenceResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'inputType': ?inputType == null ? null : [inputType],
-      'fields': ?$fields == null ? null : [$fields],
+      if (inputType != null) 'inputType': [inputType],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photoSequence';
@@ -422,7 +422,7 @@ class PhotoSequenceResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/photoSequence/' + commons.escapeVariable('$sequenceId');
@@ -482,9 +482,9 @@ class PhotoSequenceResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/photoSequence/' + commons.escapeVariable('$sequenceId');
@@ -523,7 +523,7 @@ class PhotoSequenceResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photoSequence:startUpload';
@@ -584,10 +584,10 @@ class PhotoSequencesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photoSequences';
@@ -637,7 +637,7 @@ class PhotosResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photos:batchDelete';
@@ -697,10 +697,10 @@ class PhotosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'photoIds': ?photoIds,
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (photoIds != null) 'photoIds': photoIds,
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photos:batchGet';
@@ -750,7 +750,7 @@ class PhotosResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photos:batchUpdate';
@@ -820,12 +820,12 @@ class PhotosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/photos';
@@ -862,7 +862,7 @@ class BatchDeletePhotosRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final photoIds = this.photoIds;
-    return {'photoIds': ?photoIds};
+    return {if (photoIds != null) 'photoIds': photoIds};
   }
 }
 
@@ -886,7 +886,7 @@ class BatchDeletePhotosResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
-    return {'status': ?status};
+    return {if (status != null) 'status': status};
   }
 }
 
@@ -911,7 +911,7 @@ class BatchGetPhotosResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -939,7 +939,7 @@ class BatchUpdatePhotosRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final updatePhotoRequests = this.updatePhotoRequests;
-    return {'updatePhotoRequests': ?updatePhotoRequests};
+    return {if (updatePhotoRequests != null) 'updatePhotoRequests': updatePhotoRequests};
   }
 }
 
@@ -964,7 +964,7 @@ class BatchUpdatePhotosResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -989,7 +989,7 @@ class Connection {
 
   core.Map<core.String, core.dynamic> toJson() {
     final target = this.target;
-    return {'target': ?target};
+    return {if (target != null) 'target': target};
   }
 }
 
@@ -1023,7 +1023,7 @@ class GpsDataGapFailureDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final gapDuration = this.gapDuration;
     final gapStartTime = this.gapStartTime;
-    return {'gapDuration': ?gapDuration, 'gapStartTime': ?gapStartTime};
+    return {if (gapDuration != null) 'gapDuration': gapDuration, if (gapStartTime != null) 'gapStartTime': gapStartTime};
   }
 }
 
@@ -1072,7 +1072,7 @@ class Imu {
     final accelMpsps = this.accelMpsps;
     final gyroRps = this.gyroRps;
     final magUt = this.magUt;
-    return {'accelMpsps': ?accelMpsps, 'gyroRps': ?gyroRps, 'magUt': ?magUt};
+    return {if (accelMpsps != null) 'accelMpsps': accelMpsps, if (gyroRps != null) 'gyroRps': gyroRps, if (magUt != null) 'magUt': magUt};
   }
 }
 
@@ -1098,7 +1098,7 @@ class ImuDataGapFailureDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final gapDuration = this.gapDuration;
     final gapStartTime = this.gapStartTime;
-    return {'gapDuration': ?gapDuration, 'gapStartTime': ?gapStartTime};
+    return {if (gapDuration != null) 'gapDuration': gapDuration, if (gapStartTime != null) 'gapStartTime': gapStartTime};
   }
 }
 
@@ -1114,7 +1114,7 @@ class InsufficientGpsFailureDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gpsPointsFound = this.gpsPointsFound;
-    return {'gpsPointsFound': ?gpsPointsFound};
+    return {if (gpsPointsFound != null) 'gpsPointsFound': gpsPointsFound};
   }
 }
 
@@ -1152,7 +1152,7 @@ class LatLngBounds {
   core.Map<core.String, core.dynamic> toJson() {
     final northeast = this.northeast;
     final southwest = this.southwest;
-    return {'northeast': ?northeast, 'southwest': ?southwest};
+    return {if (northeast != null) 'northeast': northeast, if (southwest != null) 'southwest': southwest};
   }
 }
 
@@ -1186,7 +1186,7 @@ class Level {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final number = this.number;
-    return {'name': ?name, 'number': ?number};
+    return {if (name != null) 'name': name, if (number != null) 'number': number};
   }
 }
 
@@ -1224,7 +1224,7 @@ class ListPhotoSequencesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final photoSequences = this.photoSequences;
-    return {'nextPageToken': ?nextPageToken, 'photoSequences': ?photoSequences};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (photoSequences != null) 'photoSequences': photoSequences};
   }
 }
 
@@ -1255,7 +1255,7 @@ class ListPhotosResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final photos = this.photos;
-    return {'nextPageToken': ?nextPageToken, 'photos': ?photos};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (photos != null) 'photos': photos};
   }
 }
 
@@ -1288,7 +1288,7 @@ class Measurement3d {
     final x = this.x;
     final y = this.y;
     final z = this.z;
-    return {'captureTime': ?captureTime, 'x': ?x, 'y': ?y, 'z': ?z};
+    return {if (captureTime != null) 'captureTime': captureTime, if (x != null) 'x': x, if (y != null) 'y': y, if (z != null) 'z': z};
   }
 }
 
@@ -1327,10 +1327,10 @@ class NoOverlapGpsFailureDetails {
     final videoEndTime = this.videoEndTime;
     final videoStartTime = this.videoStartTime;
     return {
-      'gpsEndTime': ?gpsEndTime,
-      'gpsStartTime': ?gpsStartTime,
-      'videoEndTime': ?videoEndTime,
-      'videoStartTime': ?videoStartTime,
+      if (gpsEndTime != null) 'gpsEndTime': gpsEndTime,
+      if (gpsStartTime != null) 'gpsStartTime': gpsStartTime,
+      if (videoEndTime != null) 'videoEndTime': videoEndTime,
+      if (videoStartTime != null) 'videoStartTime': videoStartTime,
     };
   }
 }
@@ -1350,7 +1350,7 @@ class NotOutdoorsFailureDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final startTime = this.startTime;
-    return {'startTime': ?startTime};
+    return {if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -1423,11 +1423,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1599,19 +1599,19 @@ class Photo {
     final uploadTime = this.uploadTime;
     final viewCount = this.viewCount;
     return {
-      'captureTime': ?captureTime,
-      'connections': ?connections,
-      'downloadUrl': ?downloadUrl,
-      'mapsPublishStatus': ?mapsPublishStatus,
-      'photoId': ?photoId,
-      'places': ?places,
-      'pose': ?pose,
-      'shareLink': ?shareLink,
-      'thumbnailUrl': ?thumbnailUrl,
-      'transferStatus': ?transferStatus,
-      'uploadReference': ?uploadReference,
-      'uploadTime': ?uploadTime,
-      'viewCount': ?viewCount,
+      if (captureTime != null) 'captureTime': captureTime,
+      if (connections != null) 'connections': connections,
+      if (downloadUrl != null) 'downloadUrl': downloadUrl,
+      if (mapsPublishStatus != null) 'mapsPublishStatus': mapsPublishStatus,
+      if (photoId != null) 'photoId': photoId,
+      if (places != null) 'places': places,
+      if (pose != null) 'pose': pose,
+      if (shareLink != null) 'shareLink': shareLink,
+      if (thumbnailUrl != null) 'thumbnailUrl': thumbnailUrl,
+      if (transferStatus != null) 'transferStatus': transferStatus,
+      if (uploadReference != null) 'uploadReference': uploadReference,
+      if (uploadTime != null) 'uploadTime': uploadTime,
+      if (viewCount != null) 'viewCount': viewCount,
     };
   }
 }
@@ -1627,7 +1627,7 @@ class PhotoId {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -1660,7 +1660,7 @@ class PhotoResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final photo = this.photo;
     final status = this.status;
-    return {'photo': ?photo, 'status': ?status};
+    return {if (photo != null) 'photo': photo, if (status != null) 'status': status};
   }
 }
 
@@ -1895,21 +1895,21 @@ class PhotoSequence {
     final uploadTime = this.uploadTime;
     final viewCount = this.viewCount;
     return {
-      'captureTimeOverride': ?captureTimeOverride,
-      'distanceMeters': ?distanceMeters,
-      'failureDetails': ?failureDetails,
-      'failureReason': ?failureReason,
-      'filename': ?filename,
-      'gpsSource': ?gpsSource,
-      'id': ?id,
-      'imu': ?imu,
-      'photos': ?photos,
-      'processingState': ?processingState,
-      'rawGpsTimeline': ?rawGpsTimeline,
-      'sequenceBounds': ?sequenceBounds,
-      'uploadReference': ?uploadReference,
-      'uploadTime': ?uploadTime,
-      'viewCount': ?viewCount,
+      if (captureTimeOverride != null) 'captureTimeOverride': captureTimeOverride,
+      if (distanceMeters != null) 'distanceMeters': distanceMeters,
+      if (failureDetails != null) 'failureDetails': failureDetails,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (filename != null) 'filename': filename,
+      if (gpsSource != null) 'gpsSource': gpsSource,
+      if (id != null) 'id': id,
+      if (imu != null) 'imu': imu,
+      if (photos != null) 'photos': photos,
+      if (processingState != null) 'processingState': processingState,
+      if (rawGpsTimeline != null) 'rawGpsTimeline': rawGpsTimeline,
+      if (sequenceBounds != null) 'sequenceBounds': sequenceBounds,
+      if (uploadReference != null) 'uploadReference': uploadReference,
+      if (uploadTime != null) 'uploadTime': uploadTime,
+      if (viewCount != null) 'viewCount': viewCount,
     };
   }
 }
@@ -1946,7 +1946,7 @@ class Place {
     final languageCode = this.languageCode;
     final name = this.name;
     final placeId = this.placeId;
-    return {'languageCode': ?languageCode, 'name': ?name, 'placeId': ?placeId};
+    return {if (languageCode != null) 'languageCode': languageCode, if (name != null) 'name': name, if (placeId != null) 'placeId': placeId};
   }
 }
 
@@ -2044,14 +2044,14 @@ class Pose {
     final pitch = this.pitch;
     final roll = this.roll;
     return {
-      'accuracyMeters': ?accuracyMeters,
-      'altitude': ?altitude,
-      'gpsRecordTimestampUnixEpoch': ?gpsRecordTimestampUnixEpoch,
-      'heading': ?heading,
-      'latLngPair': ?latLngPair,
-      'level': ?level,
-      'pitch': ?pitch,
-      'roll': ?roll,
+      if (accuracyMeters != null) 'accuracyMeters': accuracyMeters,
+      if (altitude != null) 'altitude': altitude,
+      if (gpsRecordTimestampUnixEpoch != null) 'gpsRecordTimestampUnixEpoch': gpsRecordTimestampUnixEpoch,
+      if (heading != null) 'heading': heading,
+      if (latLngPair != null) 'latLngPair': latLngPair,
+      if (level != null) 'level': level,
+      if (pitch != null) 'pitch': pitch,
+      if (roll != null) 'roll': roll,
     };
   }
 }
@@ -2126,11 +2126,11 @@ class ProcessingFailureDetails {
     final noOverlapGpsDetails = this.noOverlapGpsDetails;
     final notOutdoorsDetails = this.notOutdoorsDetails;
     return {
-      'gpsDataGapDetails': ?gpsDataGapDetails,
-      'imuDataGapDetails': ?imuDataGapDetails,
-      'insufficientGpsDetails': ?insufficientGpsDetails,
-      'noOverlapGpsDetails': ?noOverlapGpsDetails,
-      'notOutdoorsDetails': ?notOutdoorsDetails,
+      if (gpsDataGapDetails != null) 'gpsDataGapDetails': gpsDataGapDetails,
+      if (imuDataGapDetails != null) 'imuDataGapDetails': imuDataGapDetails,
+      if (insufficientGpsDetails != null) 'insufficientGpsDetails': insufficientGpsDetails,
+      if (noOverlapGpsDetails != null) 'noOverlapGpsDetails': noOverlapGpsDetails,
+      if (notOutdoorsDetails != null) 'notOutdoorsDetails': notOutdoorsDetails,
     };
   }
 }
@@ -2184,7 +2184,7 @@ class UpdatePhotoRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final photo = this.photo;
     final updateMask = this.updateMask;
-    return {'photo': ?photo, 'updateMask': ?updateMask};
+    return {if (photo != null) 'photo': photo, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2203,6 +2203,6 @@ class UploadRef {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uploadUrl = this.uploadUrl;
-    return {'uploadUrl': ?uploadUrl};
+    return {if (uploadUrl != null) 'uploadUrl': uploadUrl};
   }
 }

@@ -41,13 +41,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Create and manage meetings in Google Meet.
@@ -122,7 +122,7 @@ class ConferenceRecordsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -177,10 +177,10 @@ class ConferenceRecordsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/conferenceRecords';
@@ -232,7 +232,7 @@ class ConferenceRecordsParticipantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -291,10 +291,10 @@ class ConferenceRecordsParticipantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/participants';
@@ -343,7 +343,7 @@ class ConferenceRecordsParticipantsParticipantSessionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -404,10 +404,10 @@ class ConferenceRecordsParticipantsParticipantSessionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -452,7 +452,7 @@ class ConferenceRecordsRecordingsResource {
   /// this method will complete with the same error.
   async.Future<Recording> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -500,9 +500,9 @@ class ConferenceRecordsRecordingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/recordings';
@@ -547,7 +547,7 @@ class ConferenceRecordsSmartNotesResource {
   /// this method will complete with the same error.
   async.Future<SmartNote> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -595,9 +595,9 @@ class ConferenceRecordsSmartNotesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/smartNotes';
@@ -644,7 +644,7 @@ class ConferenceRecordsTranscriptsResource {
   /// this method will complete with the same error.
   async.Future<Transcript> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -694,9 +694,9 @@ class ConferenceRecordsTranscriptsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/transcripts';
@@ -748,7 +748,7 @@ class ConferenceRecordsTranscriptsEntriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -803,9 +803,9 @@ class ConferenceRecordsTranscriptsEntriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/entries';
@@ -850,7 +850,7 @@ class SpacesResource {
   async.Future<Space> create(Space request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/spaces';
@@ -897,7 +897,7 @@ class SpacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':endActiveConference';
@@ -947,7 +947,7 @@ class SpacesResource {
   /// this method will complete with the same error.
   async.Future<Space> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1000,8 +1000,8 @@ class SpacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1051,7 +1051,7 @@ class SpacesMembersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1101,7 +1101,7 @@ class SpacesMembersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/members';
@@ -1137,7 +1137,7 @@ class SpacesMembersResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1176,7 +1176,7 @@ class SpacesMembersResource {
   /// this method will complete with the same error.
   async.Future<Member> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1227,9 +1227,9 @@ class SpacesMembersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/members';
@@ -1284,8 +1284,8 @@ class SpacesMembersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1318,7 +1318,7 @@ class ActiveConference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final conferenceRecord = this.conferenceRecord;
-    return {'conferenceRecord': ?conferenceRecord};
+    return {if (conferenceRecord != null) 'conferenceRecord': conferenceRecord};
   }
 }
 
@@ -1336,7 +1336,7 @@ class AnonymousUser {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -1384,9 +1384,9 @@ class ArtifactConfig {
     final smartNotesConfig = this.smartNotesConfig;
     final transcriptionConfig = this.transcriptionConfig;
     return {
-      'recordingConfig': ?recordingConfig,
-      'smartNotesConfig': ?smartNotesConfig,
-      'transcriptionConfig': ?transcriptionConfig,
+      if (recordingConfig != null) 'recordingConfig': recordingConfig,
+      if (smartNotesConfig != null) 'smartNotesConfig': smartNotesConfig,
+      if (transcriptionConfig != null) 'transcriptionConfig': transcriptionConfig,
     };
   }
 }
@@ -1432,7 +1432,7 @@ class BatchUpdateMembersRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final updateMask = this.updateMask;
-    return {'requests': ?requests, 'updateMask': ?updateMask};
+    return {if (requests != null) 'requests': requests, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -1455,7 +1455,7 @@ class BatchUpdateMembersResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final members = this.members;
-    return {'members': ?members};
+    return {if (members != null) 'members': members};
   }
 }
 
@@ -1519,11 +1519,11 @@ class ConferenceRecord {
     final space = this.space;
     final startTime = this.startTime;
     return {
-      'endTime': ?endTime,
-      'expireTime': ?expireTime,
-      'name': ?name,
-      'space': ?space,
-      'startTime': ?startTime,
+      if (endTime != null) 'endTime': endTime,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (name != null) 'name': name,
+      if (space != null) 'space': space,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -1559,7 +1559,7 @@ class DocsDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
     final exportUri = this.exportUri;
-    return {'document': ?document, 'exportUri': ?exportUri};
+    return {if (document != null) 'document': document, if (exportUri != null) 'exportUri': exportUri};
   }
 }
 
@@ -1593,7 +1593,7 @@ class DriveDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final exportUri = this.exportUri;
     final file = this.file;
-    return {'exportUri': ?exportUri, 'file': ?file};
+    return {if (exportUri != null) 'exportUri': exportUri, if (file != null) 'file': file};
   }
 }
 
@@ -1635,7 +1635,7 @@ class GatewaySipAccess {
   core.Map<core.String, core.dynamic> toJson() {
     final sipAccessCode = this.sipAccessCode;
     final uri = this.uri;
-    return {'sipAccessCode': ?sipAccessCode, 'uri': ?uri};
+    return {if (sipAccessCode != null) 'sipAccessCode': sipAccessCode, if (uri != null) 'uri': uri};
   }
 }
 
@@ -1668,8 +1668,8 @@ class ListConferenceRecordsResponse {
     final conferenceRecords = this.conferenceRecords;
     final nextPageToken = this.nextPageToken;
     return {
-      'conferenceRecords': ?conferenceRecords,
-      'nextPageToken': ?nextPageToken,
+      if (conferenceRecords != null) 'conferenceRecords': conferenceRecords,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1701,7 +1701,7 @@ class ListMembersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final members = this.members;
     final nextPageToken = this.nextPageToken;
-    return {'members': ?members, 'nextPageToken': ?nextPageToken};
+    return {if (members != null) 'members': members, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1737,8 +1737,8 @@ class ListParticipantSessionsResponse {
     final nextPageToken = this.nextPageToken;
     final participantSessions = this.participantSessions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'participantSessions': ?participantSessions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (participantSessions != null) 'participantSessions': participantSessions,
     };
   }
 }
@@ -1786,9 +1786,9 @@ class ListParticipantsResponse {
     final participants = this.participants;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'participants': ?participants,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (participants != null) 'participants': participants,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -1821,7 +1821,7 @@ class ListRecordingsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final recordings = this.recordings;
-    return {'nextPageToken': ?nextPageToken, 'recordings': ?recordings};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (recordings != null) 'recordings': recordings};
   }
 }
 
@@ -1853,7 +1853,7 @@ class ListSmartNotesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final smartNotes = this.smartNotes;
-    return {'nextPageToken': ?nextPageToken, 'smartNotes': ?smartNotes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (smartNotes != null) 'smartNotes': smartNotes};
   }
 }
 
@@ -1886,8 +1886,8 @@ class ListTranscriptEntriesResponse {
     final nextPageToken = this.nextPageToken;
     final transcriptEntries = this.transcriptEntries;
     return {
-      'nextPageToken': ?nextPageToken,
-      'transcriptEntries': ?transcriptEntries,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (transcriptEntries != null) 'transcriptEntries': transcriptEntries,
     };
   }
 }
@@ -1920,7 +1920,7 @@ class ListTranscriptsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final transcripts = this.transcripts;
-    return {'nextPageToken': ?nextPageToken, 'transcripts': ?transcripts};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (transcripts != null) 'transcripts': transcripts};
   }
 }
 
@@ -1961,7 +1961,7 @@ class Member {
     final email = this.email;
     final name = this.name;
     final role = this.role;
-    return {'email': ?email, 'name': ?name, 'role': ?role};
+    return {if (email != null) 'email': email, if (name != null) 'name': name, if (role != null) 'role': role};
   }
 }
 
@@ -2021,10 +2021,10 @@ class ModerationRestrictions {
     final presentRestriction = this.presentRestriction;
     final reactionRestriction = this.reactionRestriction;
     return {
-      'chatRestriction': ?chatRestriction,
-      'defaultJoinAsViewerType': ?defaultJoinAsViewerType,
-      'presentRestriction': ?presentRestriction,
-      'reactionRestriction': ?reactionRestriction,
+      if (chatRestriction != null) 'chatRestriction': chatRestriction,
+      if (defaultJoinAsViewerType != null) 'defaultJoinAsViewerType': defaultJoinAsViewerType,
+      if (presentRestriction != null) 'presentRestriction': presentRestriction,
+      if (reactionRestriction != null) 'reactionRestriction': reactionRestriction,
     };
   }
 }
@@ -2098,12 +2098,12 @@ class Participant {
     final phoneUser = this.phoneUser;
     final signedinUser = this.signedinUser;
     return {
-      'anonymousUser': ?anonymousUser,
-      'earliestStartTime': ?earliestStartTime,
-      'latestEndTime': ?latestEndTime,
-      'name': ?name,
-      'phoneUser': ?phoneUser,
-      'signedinUser': ?signedinUser,
+      if (anonymousUser != null) 'anonymousUser': anonymousUser,
+      if (earliestStartTime != null) 'earliestStartTime': earliestStartTime,
+      if (latestEndTime != null) 'latestEndTime': latestEndTime,
+      if (name != null) 'name': name,
+      if (phoneUser != null) 'phoneUser': phoneUser,
+      if (signedinUser != null) 'signedinUser': signedinUser,
     };
   }
 }
@@ -2146,7 +2146,7 @@ class ParticipantSession {
     final endTime = this.endTime;
     final name = this.name;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'name': ?name, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (name != null) 'name': name, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -2192,10 +2192,10 @@ class PhoneAccess {
     final pin = this.pin;
     final regionCode = this.regionCode;
     return {
-      'languageCode': ?languageCode,
-      'phoneNumber': ?phoneNumber,
-      'pin': ?pin,
-      'regionCode': ?regionCode,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (pin != null) 'pin': pin,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -2215,7 +2215,7 @@ class PhoneUser {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -2288,11 +2288,11 @@ class Recording {
     final startTime = this.startTime;
     final state = this.state;
     return {
-      'driveDestination': ?driveDestination,
-      'endTime': ?endTime,
-      'name': ?name,
-      'startTime': ?startTime,
-      'state': ?state,
+      if (driveDestination != null) 'driveDestination': driveDestination,
+      if (endTime != null) 'endTime': endTime,
+      if (name != null) 'name': name,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2318,7 +2318,7 @@ class RecordingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final autoRecordingGeneration = this.autoRecordingGeneration;
-    return {'autoRecordingGeneration': ?autoRecordingGeneration};
+    return {if (autoRecordingGeneration != null) 'autoRecordingGeneration': autoRecordingGeneration};
   }
 }
 
@@ -2353,7 +2353,7 @@ class SignedinUser {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final user = this.user;
-    return {'displayName': ?displayName, 'user': ?user};
+    return {if (displayName != null) 'displayName': displayName, if (user != null) 'user': user};
   }
 }
 
@@ -2426,11 +2426,11 @@ class SmartNote {
     final startTime = this.startTime;
     final state = this.state;
     return {
-      'docsDestination': ?docsDestination,
-      'endTime': ?endTime,
-      'name': ?name,
-      'startTime': ?startTime,
-      'state': ?state,
+      if (docsDestination != null) 'docsDestination': docsDestination,
+      if (endTime != null) 'endTime': endTime,
+      if (name != null) 'name': name,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2460,7 +2460,7 @@ class SmartNotesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final autoSmartNotesGeneration = this.autoSmartNotesGeneration;
-    return {'autoSmartNotesGeneration': ?autoSmartNotesGeneration};
+    return {if (autoSmartNotesGeneration != null) 'autoSmartNotesGeneration': autoSmartNotesGeneration};
   }
 }
 
@@ -2566,13 +2566,13 @@ class Space {
     final name = this.name;
     final phoneAccess = this.phoneAccess;
     return {
-      'activeConference': ?activeConference,
-      'config': ?config,
-      'gatewaySipAccess': ?gatewaySipAccess,
-      'meetingCode': ?meetingCode,
-      'meetingUri': ?meetingUri,
-      'name': ?name,
-      'phoneAccess': ?phoneAccess,
+      if (activeConference != null) 'activeConference': activeConference,
+      if (config != null) 'config': config,
+      if (gatewaySipAccess != null) 'gatewaySipAccess': gatewaySipAccess,
+      if (meetingCode != null) 'meetingCode': meetingCode,
+      if (meetingUri != null) 'meetingUri': meetingUri,
+      if (name != null) 'name': name,
+      if (phoneAccess != null) 'phoneAccess': phoneAccess,
     };
   }
 }
@@ -2676,12 +2676,12 @@ class SpaceConfig {
     final moderation = this.moderation;
     final moderationRestrictions = this.moderationRestrictions;
     return {
-      'accessType': ?accessType,
-      'artifactConfig': ?artifactConfig,
-      'attendanceReportGenerationType': ?attendanceReportGenerationType,
-      'entryPointAccess': ?entryPointAccess,
-      'moderation': ?moderation,
-      'moderationRestrictions': ?moderationRestrictions,
+      if (accessType != null) 'accessType': accessType,
+      if (artifactConfig != null) 'artifactConfig': artifactConfig,
+      if (attendanceReportGenerationType != null) 'attendanceReportGenerationType': attendanceReportGenerationType,
+      if (entryPointAccess != null) 'entryPointAccess': entryPointAccess,
+      if (moderation != null) 'moderation': moderation,
+      if (moderationRestrictions != null) 'moderationRestrictions': moderationRestrictions,
     };
   }
 }
@@ -2754,11 +2754,11 @@ class Transcript {
     final startTime = this.startTime;
     final state = this.state;
     return {
-      'docsDestination': ?docsDestination,
-      'endTime': ?endTime,
-      'name': ?name,
-      'startTime': ?startTime,
-      'state': ?state,
+      if (docsDestination != null) 'docsDestination': docsDestination,
+      if (endTime != null) 'endTime': endTime,
+      if (name != null) 'name': name,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2829,12 +2829,12 @@ class TranscriptEntry {
     final startTime = this.startTime;
     final text = this.text;
     return {
-      'endTime': ?endTime,
-      'languageCode': ?languageCode,
-      'name': ?name,
-      'participant': ?participant,
-      'startTime': ?startTime,
-      'text': ?text,
+      if (endTime != null) 'endTime': endTime,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (name != null) 'name': name,
+      if (participant != null) 'participant': participant,
+      if (startTime != null) 'startTime': startTime,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -2860,7 +2860,7 @@ class TranscriptionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final autoTranscriptionGeneration = this.autoTranscriptionGeneration;
-    return {'autoTranscriptionGeneration': ?autoTranscriptionGeneration};
+    return {if (autoTranscriptionGeneration != null) 'autoTranscriptionGeneration': autoTranscriptionGeneration};
   }
 }
 
@@ -2901,6 +2901,6 @@ class UpdateMemberRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final member = this.member;
     final updateMask = this.updateMask;
-    return {'member': ?member, 'updateMask': ?updateMask};
+    return {if (member != null) 'member': member, if (updateMask != null) 'updateMask': updateMask};
   }
 }

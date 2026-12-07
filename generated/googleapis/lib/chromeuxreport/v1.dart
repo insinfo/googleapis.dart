@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Chrome UX Report API lets you view real user experience data for
@@ -94,7 +94,7 @@ class RecordsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/records:queryHistoryRecord';
@@ -135,7 +135,7 @@ class RecordsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/records:queryRecord';
@@ -193,7 +193,7 @@ class Bin {
     final density = this.density;
     final end = this.end;
     final start = this.start;
-    return {'density': ?density, 'end': ?end, 'start': ?start};
+    return {if (density != null) 'density': density, if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -225,7 +225,7 @@ class CollectionPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final firstDate = this.firstDate;
     final lastDate = this.lastDate;
-    return {'firstDate': ?firstDate, 'lastDate': ?lastDate};
+    return {if (firstDate != null) 'firstDate': firstDate, if (lastDate != null) 'lastDate': lastDate};
   }
 }
 
@@ -259,7 +259,7 @@ class FractionTimeseries {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fractions = this.fractions;
-    return {'fractions': ?fractions};
+    return {if (fractions != null) 'fractions': fractions};
   }
 }
 
@@ -304,7 +304,7 @@ class HistoryKey {
     final formFactor = this.formFactor;
     final origin = this.origin;
     final url = this.url;
-    return {'formFactor': ?formFactor, 'origin': ?origin, 'url': ?url};
+    return {if (formFactor != null) 'formFactor': formFactor, if (origin != null) 'origin': origin, if (url != null) 'url': url};
   }
 }
 
@@ -367,9 +367,9 @@ class HistoryRecord {
     final key = this.key;
     final metrics = this.metrics;
     return {
-      'collectionPeriods': ?collectionPeriods,
-      'key': ?key,
-      'metrics': ?metrics,
+      if (collectionPeriods != null) 'collectionPeriods': collectionPeriods,
+      if (key != null) 'key': key,
+      if (metrics != null) 'metrics': metrics,
     };
   }
 }
@@ -427,10 +427,10 @@ class Key {
     final origin = this.origin;
     final url = this.url;
     return {
-      'effectiveConnectionType': ?effectiveConnectionType,
-      'formFactor': ?formFactor,
-      'origin': ?origin,
-      'url': ?url,
+      if (effectiveConnectionType != null) 'effectiveConnectionType': effectiveConnectionType,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (origin != null) 'origin': origin,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -483,9 +483,9 @@ class Metric {
     final histogram = this.histogram;
     final percentiles = this.percentiles;
     return {
-      'fractions': ?fractions,
-      'histogram': ?histogram,
-      'percentiles': ?percentiles,
+      if (fractions != null) 'fractions': fractions,
+      if (histogram != null) 'histogram': histogram,
+      if (percentiles != null) 'percentiles': percentiles,
     };
   }
 }
@@ -550,9 +550,9 @@ class MetricTimeseries {
     final histogramTimeseries = this.histogramTimeseries;
     final percentilesTimeseries = this.percentilesTimeseries;
     return {
-      'fractionTimeseries': ?fractionTimeseries,
-      'histogramTimeseries': ?histogramTimeseries,
-      'percentilesTimeseries': ?percentilesTimeseries,
+      if (fractionTimeseries != null) 'fractionTimeseries': fractionTimeseries,
+      if (histogramTimeseries != null) 'histogramTimeseries': histogramTimeseries,
+      if (percentilesTimeseries != null) 'percentilesTimeseries': percentilesTimeseries,
     };
   }
 }
@@ -575,7 +575,7 @@ class Percentiles {
 
   core.Map<core.String, core.dynamic> toJson() {
     final p75 = this.p75;
-    return {'p75': ?p75};
+    return {if (p75 != null) 'p75': p75};
   }
 }
 
@@ -650,11 +650,11 @@ class QueryHistoryRequest {
     final origin = this.origin;
     final url = this.url;
     return {
-      'collectionPeriodCount': ?collectionPeriodCount,
-      'formFactor': ?formFactor,
-      'metrics': ?metrics,
-      'origin': ?origin,
-      'url': ?url,
+      if (collectionPeriodCount != null) 'collectionPeriodCount': collectionPeriodCount,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (metrics != null) 'metrics': metrics,
+      if (origin != null) 'origin': origin,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -694,8 +694,8 @@ class QueryHistoryResponse {
     final record = this.record;
     final urlNormalizationDetails = this.urlNormalizationDetails;
     return {
-      'record': ?record,
-      'urlNormalizationDetails': ?urlNormalizationDetails,
+      if (record != null) 'record': record,
+      if (urlNormalizationDetails != null) 'urlNormalizationDetails': urlNormalizationDetails,
     };
   }
 }
@@ -775,11 +775,11 @@ class QueryRequest {
     final origin = this.origin;
     final url = this.url;
     return {
-      'effectiveConnectionType': ?effectiveConnectionType,
-      'formFactor': ?formFactor,
-      'metrics': ?metrics,
-      'origin': ?origin,
-      'url': ?url,
+      if (effectiveConnectionType != null) 'effectiveConnectionType': effectiveConnectionType,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (metrics != null) 'metrics': metrics,
+      if (origin != null) 'origin': origin,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -819,8 +819,8 @@ class QueryResponse {
     final record = this.record;
     final urlNormalizationDetails = this.urlNormalizationDetails;
     return {
-      'record': ?record,
-      'urlNormalizationDetails': ?urlNormalizationDetails,
+      if (record != null) 'record': record,
+      if (urlNormalizationDetails != null) 'urlNormalizationDetails': urlNormalizationDetails,
     };
   }
 }
@@ -875,9 +875,9 @@ class Record {
     final key = this.key;
     final metrics = this.metrics;
     return {
-      'collectionPeriod': ?collectionPeriod,
-      'key': ?key,
-      'metrics': ?metrics,
+      if (collectionPeriod != null) 'collectionPeriod': collectionPeriod,
+      if (key != null) 'key': key,
+      if (metrics != null) 'metrics': metrics,
     };
   }
 }
@@ -932,7 +932,7 @@ class TimeseriesBin {
     final densities = this.densities;
     final end = this.end;
     final start = this.start;
-    return {'densities': ?densities, 'end': ?end, 'start': ?start};
+    return {if (densities != null) 'densities': densities, if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -959,7 +959,7 @@ class TimeseriesPercentiles {
 
   core.Map<core.String, core.dynamic> toJson() {
     final p75s = this.p75s;
-    return {'p75s': ?p75s};
+    return {if (p75s != null) 'p75s': p75s};
   }
 }
 
@@ -989,6 +989,6 @@ class UrlNormalization {
   core.Map<core.String, core.dynamic> toJson() {
     final normalizedUrl = this.normalizedUrl;
     final originalUrl = this.originalUrl;
-    return {'normalizedUrl': ?normalizedUrl, 'originalUrl': ?originalUrl};
+    return {if (normalizedUrl != null) 'normalizedUrl': normalizedUrl, if (originalUrl != null) 'originalUrl': originalUrl};
   }
 }

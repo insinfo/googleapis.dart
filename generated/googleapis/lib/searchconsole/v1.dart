@@ -41,12 +41,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Search Console API provides access to both Search Console data (verified
@@ -118,7 +118,7 @@ class SearchanalyticsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -170,7 +170,7 @@ class SitemapsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -213,7 +213,7 @@ class SitemapsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -260,8 +260,8 @@ class SitemapsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'sitemapIndex': ?sitemapIndex == null ? null : [sitemapIndex],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sitemapIndex != null) 'sitemapIndex': [sitemapIndex],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -303,7 +303,7 @@ class SitemapsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -342,7 +342,7 @@ class SitesResource {
   /// this method will complete with the same error.
   async.Future<void> add(core.String siteUrl, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webmasters/v3/sites/' + commons.escapeVariable('$siteUrl');
@@ -372,7 +372,7 @@ class SitesResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String siteUrl, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webmasters/v3/sites/' + commons.escapeVariable('$siteUrl');
@@ -404,7 +404,7 @@ class SitesResource {
   /// this method will complete with the same error.
   async.Future<WmxSite> get(core.String siteUrl, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'webmasters/v3/sites/' + commons.escapeVariable('$siteUrl');
@@ -433,7 +433,7 @@ class SitesResource {
   /// this method will complete with the same error.
   async.Future<SitesListResponse> list({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'webmasters/v3/sites';
@@ -485,7 +485,7 @@ class UrlInspectionIndexResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/urlInspection/index:inspect';
@@ -539,7 +539,7 @@ class UrlTestingToolsMobileFriendlyTestResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/urlTestingTools/mobileFriendlyTest:run';
@@ -671,14 +671,14 @@ class AmpInspectionResult {
     final robotsTxtState = this.robotsTxtState;
     final verdict = this.verdict;
     return {
-      'ampIndexStatusVerdict': ?ampIndexStatusVerdict,
-      'ampUrl': ?ampUrl,
-      'indexingState': ?indexingState,
-      'issues': ?issues,
-      'lastCrawlTime': ?lastCrawlTime,
-      'pageFetchState': ?pageFetchState,
-      'robotsTxtState': ?robotsTxtState,
-      'verdict': ?verdict,
+      if (ampIndexStatusVerdict != null) 'ampIndexStatusVerdict': ampIndexStatusVerdict,
+      if (ampUrl != null) 'ampUrl': ampUrl,
+      if (indexingState != null) 'indexingState': indexingState,
+      if (issues != null) 'issues': issues,
+      if (lastCrawlTime != null) 'lastCrawlTime': lastCrawlTime,
+      if (pageFetchState != null) 'pageFetchState': pageFetchState,
+      if (robotsTxtState != null) 'robotsTxtState': robotsTxtState,
+      if (verdict != null) 'verdict': verdict,
     };
   }
 }
@@ -706,7 +706,7 @@ class AmpIssue {
   core.Map<core.String, core.dynamic> toJson() {
     final issueMessage = this.issueMessage;
     final severity = this.severity;
-    return {'issueMessage': ?issueMessage, 'severity': ?severity};
+    return {if (issueMessage != null) 'issueMessage': issueMessage, if (severity != null) 'severity': severity};
   }
 }
 
@@ -743,11 +743,11 @@ class ApiDataRow {
     final keys = this.keys;
     final position = this.position;
     return {
-      'clicks': ?clicks,
-      'ctr': ?ctr,
-      'impressions': ?impressions,
-      'keys': ?keys,
-      'position': ?position,
+      if (clicks != null) 'clicks': clicks,
+      if (ctr != null) 'ctr': ctr,
+      if (impressions != null) 'impressions': impressions,
+      if (keys != null) 'keys': keys,
+      if (position != null) 'position': position,
     };
   }
 }
@@ -794,9 +794,9 @@ class ApiDimensionFilter {
     final expression = this.expression;
     final operator = this.operator;
     return {
-      'dimension': ?dimension,
-      'expression': ?expression,
-      'operator': ?operator,
+      if (dimension != null) 'dimension': dimension,
+      if (expression != null) 'expression': expression,
+      if (operator != null) 'operator': operator,
     };
   }
 }
@@ -836,7 +836,7 @@ class ApiDimensionFilterGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final filters = this.filters;
     final groupType = this.groupType;
-    return {'filters': ?filters, 'groupType': ?groupType};
+    return {if (filters != null) 'filters': filters, if (groupType != null) 'groupType': groupType};
   }
 }
 
@@ -852,7 +852,7 @@ class BlockedResource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -880,7 +880,7 @@ class DetectedItems {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final richResultType = this.richResultType;
-    return {'items': ?items, 'richResultType': ?richResultType};
+    return {if (items != null) 'items': items, if (richResultType != null) 'richResultType': richResultType};
   }
 }
 
@@ -914,7 +914,7 @@ class Image {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final mimeType = this.mimeType;
-    return {'data': ?data, 'mimeType': ?mimeType};
+    return {if (data != null) 'data': data, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -1061,17 +1061,17 @@ class IndexStatusInspectionResult {
     final userCanonical = this.userCanonical;
     final verdict = this.verdict;
     return {
-      'coverageState': ?coverageState,
-      'crawledAs': ?crawledAs,
-      'googleCanonical': ?googleCanonical,
-      'indexingState': ?indexingState,
-      'lastCrawlTime': ?lastCrawlTime,
-      'pageFetchState': ?pageFetchState,
-      'referringUrls': ?referringUrls,
-      'robotsTxtState': ?robotsTxtState,
-      'sitemap': ?sitemap,
-      'userCanonical': ?userCanonical,
-      'verdict': ?verdict,
+      if (coverageState != null) 'coverageState': coverageState,
+      if (crawledAs != null) 'crawledAs': crawledAs,
+      if (googleCanonical != null) 'googleCanonical': googleCanonical,
+      if (indexingState != null) 'indexingState': indexingState,
+      if (lastCrawlTime != null) 'lastCrawlTime': lastCrawlTime,
+      if (pageFetchState != null) 'pageFetchState': pageFetchState,
+      if (referringUrls != null) 'referringUrls': referringUrls,
+      if (robotsTxtState != null) 'robotsTxtState': robotsTxtState,
+      if (sitemap != null) 'sitemap': sitemap,
+      if (userCanonical != null) 'userCanonical': userCanonical,
+      if (verdict != null) 'verdict': verdict,
     };
   }
 }
@@ -1116,9 +1116,9 @@ class InspectUrlIndexRequest {
     final languageCode = this.languageCode;
     final siteUrl = this.siteUrl;
     return {
-      'inspectionUrl': ?inspectionUrl,
-      'languageCode': ?languageCode,
-      'siteUrl': ?siteUrl,
+      if (inspectionUrl != null) 'inspectionUrl': inspectionUrl,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (siteUrl != null) 'siteUrl': siteUrl,
     };
   }
 }
@@ -1142,7 +1142,7 @@ class InspectUrlIndexResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inspectionResult = this.inspectionResult;
-    return {'inspectionResult': ?inspectionResult};
+    return {if (inspectionResult != null) 'inspectionResult': inspectionResult};
   }
 }
 
@@ -1171,7 +1171,7 @@ class Item {
   core.Map<core.String, core.dynamic> toJson() {
     final issues = this.issues;
     final name = this.name;
-    return {'issues': ?issues, 'name': ?name};
+    return {if (issues != null) 'issues': issues, if (name != null) 'name': name};
   }
 }
 
@@ -1217,8 +1217,8 @@ class Metadata {
     final firstIncompleteDate = this.firstIncompleteDate;
     final firstIncompleteHour = this.firstIncompleteHour;
     return {
-      'firstIncompleteDate': ?firstIncompleteDate,
-      'firstIncompleteHour': ?firstIncompleteHour,
+      if (firstIncompleteDate != null) 'firstIncompleteDate': firstIncompleteDate,
+      if (firstIncompleteHour != null) 'firstIncompleteHour': firstIncompleteHour,
     };
   }
 }
@@ -1253,7 +1253,7 @@ class MobileFriendlyIssue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rule = this.rule;
-    return {'rule': ?rule};
+    return {if (rule != null) 'rule': rule};
   }
 }
 
@@ -1290,7 +1290,7 @@ class MobileUsabilityInspectionResult {
   core.Map<core.String, core.dynamic> toJson() {
     final issues = this.issues;
     final verdict = this.verdict;
-    return {'issues': ?issues, 'verdict': ?verdict};
+    return {if (issues != null) 'issues': issues, if (verdict != null) 'verdict': verdict};
   }
 }
 
@@ -1341,9 +1341,9 @@ class MobileUsabilityIssue {
     final message = this.message;
     final severity = this.severity;
     return {
-      'issueType': ?issueType,
-      'message': ?message,
-      'severity': ?severity,
+      if (issueType != null) 'issueType': issueType,
+      if (message != null) 'message': message,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -1366,7 +1366,7 @@ class ResourceIssue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final blockedResource = this.blockedResource;
-    return {'blockedResource': ?blockedResource};
+    return {if (blockedResource != null) 'blockedResource': blockedResource};
   }
 }
 
@@ -1407,7 +1407,7 @@ class RichResultsInspectionResult {
   core.Map<core.String, core.dynamic> toJson() {
     final detectedItems = this.detectedItems;
     final verdict = this.verdict;
-    return {'detectedItems': ?detectedItems, 'verdict': ?verdict};
+    return {if (detectedItems != null) 'detectedItems': detectedItems, if (verdict != null) 'verdict': verdict};
   }
 }
 
@@ -1438,7 +1438,7 @@ class RichResultsIssue {
   core.Map<core.String, core.dynamic> toJson() {
     final issueMessage = this.issueMessage;
     final severity = this.severity;
-    return {'issueMessage': ?issueMessage, 'severity': ?severity};
+    return {if (issueMessage != null) 'issueMessage': issueMessage, if (severity != null) 'severity': severity};
   }
 }
 
@@ -1463,7 +1463,7 @@ class RunMobileFriendlyTestRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requestScreenshot = this.requestScreenshot;
     final url = this.url;
-    return {'requestScreenshot': ?requestScreenshot, 'url': ?url};
+    return {if (requestScreenshot != null) 'requestScreenshot': requestScreenshot, if (url != null) 'url': url};
   }
 }
 
@@ -1534,11 +1534,11 @@ class RunMobileFriendlyTestResponse {
     final screenshot = this.screenshot;
     final testStatus = this.testStatus;
     return {
-      'mobileFriendliness': ?mobileFriendliness,
-      'mobileFriendlyIssues': ?mobileFriendlyIssues,
-      'resourceIssues': ?resourceIssues,
-      'screenshot': ?screenshot,
-      'testStatus': ?testStatus,
+      if (mobileFriendliness != null) 'mobileFriendliness': mobileFriendliness,
+      if (mobileFriendlyIssues != null) 'mobileFriendlyIssues': mobileFriendlyIssues,
+      if (resourceIssues != null) 'resourceIssues': resourceIssues,
+      if (screenshot != null) 'screenshot': screenshot,
+      if (testStatus != null) 'testStatus': testStatus,
     };
   }
 }
@@ -1688,16 +1688,16 @@ class SearchAnalyticsQueryRequest {
     final startRow = this.startRow;
     final type = this.type;
     return {
-      'aggregationType': ?aggregationType,
-      'dataState': ?dataState,
-      'dimensionFilterGroups': ?dimensionFilterGroups,
-      'dimensions': ?dimensions,
-      'endDate': ?endDate,
-      'rowLimit': ?rowLimit,
-      'searchType': ?searchType,
-      'startDate': ?startDate,
-      'startRow': ?startRow,
-      'type': ?type,
+      if (aggregationType != null) 'aggregationType': aggregationType,
+      if (dataState != null) 'dataState': dataState,
+      if (dimensionFilterGroups != null) 'dimensionFilterGroups': dimensionFilterGroups,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (endDate != null) 'endDate': endDate,
+      if (rowLimit != null) 'rowLimit': rowLimit,
+      if (searchType != null) 'searchType': searchType,
+      if (startDate != null) 'startDate': startDate,
+      if (startRow != null) 'startRow': startRow,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1753,9 +1753,9 @@ class SearchAnalyticsQueryResponse {
     final responseAggregationType = this.responseAggregationType;
     final rows = this.rows;
     return {
-      'metadata': ?metadata,
-      'responseAggregationType': ?responseAggregationType,
-      'rows': ?rows,
+      if (metadata != null) 'metadata': metadata,
+      if (responseAggregationType != null) 'responseAggregationType': responseAggregationType,
+      if (rows != null) 'rows': rows,
     };
   }
 }
@@ -1781,7 +1781,7 @@ class SitemapsListResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sitemap = this.sitemap;
-    return {'sitemap': ?sitemap};
+    return {if (sitemap != null) 'sitemap': sitemap};
   }
 }
 
@@ -1808,7 +1808,7 @@ class SitesListResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final siteEntry = this.siteEntry;
-    return {'siteEntry': ?siteEntry};
+    return {if (siteEntry != null) 'siteEntry': siteEntry};
   }
 }
 
@@ -1842,7 +1842,7 @@ class TestStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final status = this.status;
-    return {'details': ?details, 'status': ?status};
+    return {if (details != null) 'details': details, if (status != null) 'status': status};
   }
 }
 
@@ -1913,11 +1913,11 @@ class UrlInspectionResult {
     final mobileUsabilityResult = this.mobileUsabilityResult;
     final richResultsResult = this.richResultsResult;
     return {
-      'ampResult': ?ampResult,
-      'indexStatusResult': ?indexStatusResult,
-      'inspectionResultLink': ?inspectionResultLink,
-      'mobileUsabilityResult': ?mobileUsabilityResult,
-      'richResultsResult': ?richResultsResult,
+      if (ampResult != null) 'ampResult': ampResult,
+      if (indexStatusResult != null) 'indexStatusResult': indexStatusResult,
+      if (inspectionResultLink != null) 'inspectionResultLink': inspectionResultLink,
+      if (mobileUsabilityResult != null) 'mobileUsabilityResult': mobileUsabilityResult,
+      if (richResultsResult != null) 'richResultsResult': richResultsResult,
     };
   }
 }
@@ -1952,7 +1952,7 @@ class WmxSite {
   core.Map<core.String, core.dynamic> toJson() {
     final permissionLevel = this.permissionLevel;
     final siteUrl = this.siteUrl;
-    return {'permissionLevel': ?permissionLevel, 'siteUrl': ?siteUrl};
+    return {if (permissionLevel != null) 'permissionLevel': permissionLevel, if (siteUrl != null) 'siteUrl': siteUrl};
   }
 }
 
@@ -2047,15 +2047,15 @@ class WmxSitemap {
     final type = this.type;
     final warnings = this.warnings;
     return {
-      'contents': ?contents,
-      'errors': ?errors,
-      'isPending': ?isPending,
-      'isSitemapsIndex': ?isSitemapsIndex,
-      'lastDownloaded': ?lastDownloaded,
-      'lastSubmitted': ?lastSubmitted,
-      'path': ?path,
-      'type': ?type,
-      'warnings': ?warnings,
+      if (contents != null) 'contents': contents,
+      if (errors != null) 'errors': errors,
+      if (isPending != null) 'isPending': isPending,
+      if (isSitemapsIndex != null) 'isSitemapsIndex': isSitemapsIndex,
+      if (lastDownloaded != null) 'lastDownloaded': lastDownloaded,
+      if (lastSubmitted != null) 'lastSubmitted': lastSubmitted,
+      if (path != null) 'path': path,
+      if (type != null) 'type': type,
+      if (warnings != null) 'warnings': warnings,
     };
   }
 }
@@ -2099,6 +2099,6 @@ class WmxSitemapContent {
     final indexed = this.indexed;
     final submitted = this.submitted;
     final type = this.type;
-    return {'indexed': ?indexed, 'submitted': ?submitted, 'type': ?type};
+    return {if (indexed != null) 'indexed': indexed, if (submitted != null) 'submitted': submitted, if (type != null) 'type': type};
   }
 }

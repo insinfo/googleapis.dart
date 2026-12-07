@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -110,10 +110,8 @@ class AccountsOrderTrackingSignalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orderTrackingSignalId': ?orderTrackingSignalId == null
-          ? null
-          : [orderTrackingSignalId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orderTrackingSignalId != null) 'orderTrackingSignalId': [orderTrackingSignalId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -251,15 +249,15 @@ class DateTime {
     final utcOffset = this.utcOffset;
     final year = this.year;
     return {
-      'day': ?day,
-      'hours': ?hours,
-      'minutes': ?minutes,
-      'month': ?month,
-      'nanos': ?nanos,
-      'seconds': ?seconds,
-      'timeZone': ?timeZone,
-      'utcOffset': ?utcOffset,
-      'year': ?year,
+      if (day != null) 'day': day,
+      if (hours != null) 'hours': hours,
+      if (minutes != null) 'minutes': minutes,
+      if (month != null) 'month': month,
+      if (nanos != null) 'nanos': nanos,
+      if (seconds != null) 'seconds': seconds,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (utcOffset != null) 'utcOffset': utcOffset,
+      if (year != null) 'year': year,
     };
   }
 }
@@ -334,13 +332,13 @@ class LineItemDetails {
     final productTitle = this.productTitle;
     final quantity = this.quantity;
     return {
-      'brand': ?brand,
-      'gtins': ?gtins,
-      'lineItemId': ?lineItemId,
-      'mpn': ?mpn,
-      'productId': ?productId,
-      'productTitle': ?productTitle,
-      'quantity': ?quantity,
+      if (brand != null) 'brand': brand,
+      if (gtins != null) 'gtins': gtins,
+      if (lineItemId != null) 'lineItemId': lineItemId,
+      if (mpn != null) 'mpn': mpn,
+      if (productId != null) 'productId': productId,
+      if (productTitle != null) 'productTitle': productTitle,
+      if (quantity != null) 'quantity': quantity,
     };
   }
 }
@@ -483,16 +481,16 @@ class OrderTrackingSignal {
     final shipmentLineItemMapping = this.shipmentLineItemMapping;
     final shippingInfo = this.shippingInfo;
     return {
-      'customerShippingFee': ?customerShippingFee,
-      'deliveryPostalCode': ?deliveryPostalCode,
-      'deliveryRegionCode': ?deliveryRegionCode,
-      'lineItems': ?lineItems,
-      'merchantId': ?merchantId,
-      'orderCreatedTime': ?orderCreatedTime,
-      'orderId': ?orderId,
-      'orderTrackingSignalId': ?orderTrackingSignalId,
-      'shipmentLineItemMapping': ?shipmentLineItemMapping,
-      'shippingInfo': ?shippingInfo,
+      if (customerShippingFee != null) 'customerShippingFee': customerShippingFee,
+      if (deliveryPostalCode != null) 'deliveryPostalCode': deliveryPostalCode,
+      if (deliveryRegionCode != null) 'deliveryRegionCode': deliveryRegionCode,
+      if (lineItems != null) 'lineItems': lineItems,
+      if (merchantId != null) 'merchantId': merchantId,
+      if (orderCreatedTime != null) 'orderCreatedTime': orderCreatedTime,
+      if (orderId != null) 'orderId': orderId,
+      if (orderTrackingSignalId != null) 'orderTrackingSignalId': orderTrackingSignalId,
+      if (shipmentLineItemMapping != null) 'shipmentLineItemMapping': shipmentLineItemMapping,
+      if (shippingInfo != null) 'shippingInfo': shippingInfo,
     };
   }
 }
@@ -535,9 +533,9 @@ class ShipmentLineItemMapping {
     final quantity = this.quantity;
     final shipmentId = this.shipmentId;
     return {
-      'lineItemId': ?lineItemId,
-      'quantity': ?quantity,
-      'shipmentId': ?shipmentId,
+      if (lineItemId != null) 'lineItemId': lineItemId,
+      if (quantity != null) 'quantity': quantity,
+      if (shipmentId != null) 'shipmentId': shipmentId,
     };
   }
 }
@@ -698,17 +696,17 @@ class ShippingInfo {
     final shippingStatus = this.shippingStatus;
     final trackingId = this.trackingId;
     return {
-      'actualDeliveryTime': ?actualDeliveryTime,
-      'carrier': ?carrier,
-      'carrierService': ?carrierService,
-      'earliestDeliveryPromiseTime': ?earliestDeliveryPromiseTime,
-      'latestDeliveryPromiseTime': ?latestDeliveryPromiseTime,
-      'originPostalCode': ?originPostalCode,
-      'originRegionCode': ?originRegionCode,
-      'shipmentId': ?shipmentId,
-      'shippedTime': ?shippedTime,
-      'shippingStatus': ?shippingStatus,
-      'trackingId': ?trackingId,
+      if (actualDeliveryTime != null) 'actualDeliveryTime': actualDeliveryTime,
+      if (carrier != null) 'carrier': carrier,
+      if (carrierService != null) 'carrierService': carrierService,
+      if (earliestDeliveryPromiseTime != null) 'earliestDeliveryPromiseTime': earliestDeliveryPromiseTime,
+      if (latestDeliveryPromiseTime != null) 'latestDeliveryPromiseTime': latestDeliveryPromiseTime,
+      if (originPostalCode != null) 'originPostalCode': originPostalCode,
+      if (originRegionCode != null) 'originRegionCode': originRegionCode,
+      if (shipmentId != null) 'shipmentId': shipmentId,
+      if (shippedTime != null) 'shippedTime': shippedTime,
+      if (shippingStatus != null) 'shippingStatus': shippingStatus,
+      if (trackingId != null) 'trackingId': trackingId,
     };
   }
 }

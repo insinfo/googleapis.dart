@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -148,12 +148,12 @@ class ConversionResource {
       'rowCount': ['${rowCount}'],
       'startDate': ['${startDate}'],
       'startRow': ['${startRow}'],
-      'adGroupId': ?adGroupId == null ? null : [adGroupId],
-      'adId': ?adId == null ? null : [adId],
-      'campaignId': ?campaignId == null ? null : [campaignId],
-      'criterionId': ?criterionId == null ? null : [criterionId],
-      'customerId': ?customerId == null ? null : [customerId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (adGroupId != null) 'adGroupId': [adGroupId],
+      if (adId != null) 'adId': [adId],
+      if (campaignId != null) 'campaignId': [campaignId],
+      if (criterionId != null) 'criterionId': [criterionId],
+      if (customerId != null) 'customerId': [customerId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -240,14 +240,14 @@ class ConversionResource {
       'rowCount': ['${rowCount}'],
       'startDate': ['${startDate}'],
       'startRow': ['${startRow}'],
-      'adGroupId': ?adGroupId == null ? null : [adGroupId],
-      'adId': ?adId == null ? null : [adId],
-      'advertiserId': ?advertiserId == null ? null : [advertiserId],
-      'agencyId': ?agencyId == null ? null : [agencyId],
-      'campaignId': ?campaignId == null ? null : [campaignId],
-      'criterionId': ?criterionId == null ? null : [criterionId],
-      'engineAccountId': ?engineAccountId == null ? null : [engineAccountId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (adGroupId != null) 'adGroupId': [adGroupId],
+      if (adId != null) 'adId': [adId],
+      if (advertiserId != null) 'advertiserId': [advertiserId],
+      if (agencyId != null) 'agencyId': [agencyId],
+      if (campaignId != null) 'campaignId': [campaignId],
+      if (criterionId != null) 'criterionId': [criterionId],
+      if (engineAccountId != null) 'engineAccountId': [engineAccountId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -287,7 +287,7 @@ class ConversionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'doubleclicksearch/v2/conversion';
@@ -325,7 +325,7 @@ class ConversionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'doubleclicksearch/v2/conversion';
@@ -364,7 +364,7 @@ class ConversionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'doubleclicksearch/v2/conversion/updateAvailability';
@@ -408,7 +408,7 @@ class ReportsResource {
   }) async {
     final body_ = convert.json.encode(request_1);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'doubleclicksearch/v2/reports/generate';
@@ -440,7 +440,7 @@ class ReportsResource {
   /// this method will complete with the same error.
   async.Future<Report> get(core.String reportId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -481,7 +481,7 @@ class ReportsResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -541,7 +541,7 @@ class ReportsResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -588,7 +588,7 @@ class ReportsResource {
   }) async {
     final body_ = convert.json.encode(request_1);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'doubleclicksearch/v2/reports';
@@ -632,7 +632,7 @@ class SavedColumnsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -709,13 +709,13 @@ class Availability {
     final segmentationName = this.segmentationName;
     final segmentationType = this.segmentationType;
     return {
-      'advertiserId': ?advertiserId,
-      'agencyId': ?agencyId,
-      'availabilityTimestamp': ?availabilityTimestamp,
-      'customerId': ?customerId,
-      'segmentationId': ?segmentationId,
-      'segmentationName': ?segmentationName,
-      'segmentationType': ?segmentationType,
+      if (advertiserId != null) 'advertiserId': advertiserId,
+      if (agencyId != null) 'agencyId': agencyId,
+      if (availabilityTimestamp != null) 'availabilityTimestamp': availabilityTimestamp,
+      if (customerId != null) 'customerId': customerId,
+      if (segmentationId != null) 'segmentationId': segmentationId,
+      if (segmentationName != null) 'segmentationName': segmentationName,
+      if (segmentationType != null) 'segmentationType': segmentationType,
     };
   }
 }
@@ -1002,41 +1002,41 @@ class Conversion {
     final storeId = this.storeId;
     final type = this.type;
     return {
-      'adGroupId': ?adGroupId,
-      'adId': ?adId,
-      'adUserDataConsent': ?adUserDataConsent,
-      'advertiserId': ?advertiserId,
-      'agencyId': ?agencyId,
-      'attributionModel': ?attributionModel,
-      'campaignId': ?campaignId,
-      'channel': ?channel,
-      'clickId': ?clickId,
-      'conversionId': ?conversionId,
-      'conversionModifiedTimestamp': ?conversionModifiedTimestamp,
-      'conversionTimestamp': ?conversionTimestamp,
-      'countMillis': ?countMillis,
-      'criterionId': ?criterionId,
-      'currencyCode': ?currencyCode,
-      'customDimension': ?customDimension,
-      'customMetric': ?customMetric,
-      'customerId': ?customerId,
-      'deviceType': ?deviceType,
-      'dsConversionId': ?dsConversionId,
-      'engineAccountId': ?engineAccountId,
-      'floodlightOrderId': ?floodlightOrderId,
-      'inventoryAccountId': ?inventoryAccountId,
-      'productCountry': ?productCountry,
-      'productGroupId': ?productGroupId,
-      'productId': ?productId,
-      'productLanguage': ?productLanguage,
-      'quantityMillis': ?quantityMillis,
-      'revenueMicros': ?revenueMicros,
-      'segmentationId': ?segmentationId,
-      'segmentationName': ?segmentationName,
-      'segmentationType': ?segmentationType,
-      'state': ?state,
-      'storeId': ?storeId,
-      'type': ?type,
+      if (adGroupId != null) 'adGroupId': adGroupId,
+      if (adId != null) 'adId': adId,
+      if (adUserDataConsent != null) 'adUserDataConsent': adUserDataConsent,
+      if (advertiserId != null) 'advertiserId': advertiserId,
+      if (agencyId != null) 'agencyId': agencyId,
+      if (attributionModel != null) 'attributionModel': attributionModel,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (channel != null) 'channel': channel,
+      if (clickId != null) 'clickId': clickId,
+      if (conversionId != null) 'conversionId': conversionId,
+      if (conversionModifiedTimestamp != null) 'conversionModifiedTimestamp': conversionModifiedTimestamp,
+      if (conversionTimestamp != null) 'conversionTimestamp': conversionTimestamp,
+      if (countMillis != null) 'countMillis': countMillis,
+      if (criterionId != null) 'criterionId': criterionId,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (customDimension != null) 'customDimension': customDimension,
+      if (customMetric != null) 'customMetric': customMetric,
+      if (customerId != null) 'customerId': customerId,
+      if (deviceType != null) 'deviceType': deviceType,
+      if (dsConversionId != null) 'dsConversionId': dsConversionId,
+      if (engineAccountId != null) 'engineAccountId': engineAccountId,
+      if (floodlightOrderId != null) 'floodlightOrderId': floodlightOrderId,
+      if (inventoryAccountId != null) 'inventoryAccountId': inventoryAccountId,
+      if (productCountry != null) 'productCountry': productCountry,
+      if (productGroupId != null) 'productGroupId': productGroupId,
+      if (productId != null) 'productId': productId,
+      if (productLanguage != null) 'productLanguage': productLanguage,
+      if (quantityMillis != null) 'quantityMillis': quantityMillis,
+      if (revenueMicros != null) 'revenueMicros': revenueMicros,
+      if (segmentationId != null) 'segmentationId': segmentationId,
+      if (segmentationName != null) 'segmentationName': segmentationName,
+      if (segmentationType != null) 'segmentationType': segmentationType,
+      if (state != null) 'state': state,
+      if (storeId != null) 'storeId': storeId,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1068,7 +1068,7 @@ class ConversionList {
   core.Map<core.String, core.dynamic> toJson() {
     final conversion = this.conversion;
     final kind = this.kind;
-    return {'conversion': ?conversion, 'kind': ?kind};
+    return {if (conversion != null) 'conversion': conversion, if (kind != null) 'kind': kind};
   }
 }
 
@@ -1091,7 +1091,7 @@ class CustomDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -1114,7 +1114,7 @@ class CustomMetric {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -1140,7 +1140,7 @@ class ReportFiles {
   core.Map<core.String, core.dynamic> toJson() {
     final byteCount = this.byteCount;
     final url = this.url;
-    return {'byteCount': ?byteCount, 'url': ?url};
+    return {if (byteCount != null) 'byteCount': byteCount, if (url != null) 'url': url};
   }
 }
 
@@ -1247,15 +1247,15 @@ class Report {
     final statisticsCurrencyCode = this.statisticsCurrencyCode;
     final statisticsTimeZone = this.statisticsTimeZone;
     return {
-      'files': ?files,
-      'id': ?id,
-      'isReportReady': ?isReportReady,
-      'kind': ?kind,
-      'request': ?request,
-      'rowCount': ?rowCount,
-      'rows': ?rows,
-      'statisticsCurrencyCode': ?statisticsCurrencyCode,
-      'statisticsTimeZone': ?statisticsTimeZone,
+      if (files != null) 'files': files,
+      if (id != null) 'id': id,
+      if (isReportReady != null) 'isReportReady': isReportReady,
+      if (kind != null) 'kind': kind,
+      if (request != null) 'request': request,
+      if (rowCount != null) 'rowCount': rowCount,
+      if (rows != null) 'rows': rows,
+      if (statisticsCurrencyCode != null) 'statisticsCurrencyCode': statisticsCurrencyCode,
+      if (statisticsTimeZone != null) 'statisticsTimeZone': statisticsTimeZone,
     };
   }
 }
@@ -1365,16 +1365,16 @@ class ReportApiColumnSpec {
     final savedColumnName = this.savedColumnName;
     final startDate = this.startDate;
     return {
-      'columnName': ?columnName,
-      'customDimensionName': ?customDimensionName,
-      'customMetricName': ?customMetricName,
-      'endDate': ?endDate,
-      'groupByColumn': ?groupByColumn,
-      'headerText': ?headerText,
-      'platformSource': ?platformSource,
-      'productReportPerspective': ?productReportPerspective,
-      'savedColumnName': ?savedColumnName,
-      'startDate': ?startDate,
+      if (columnName != null) 'columnName': columnName,
+      if (customDimensionName != null) 'customDimensionName': customDimensionName,
+      if (customMetricName != null) 'customMetricName': customMetricName,
+      if (endDate != null) 'endDate': endDate,
+      if (groupByColumn != null) 'groupByColumn': groupByColumn,
+      if (headerText != null) 'headerText': headerText,
+      if (platformSource != null) 'platformSource': platformSource,
+      if (productReportPerspective != null) 'productReportPerspective': productReportPerspective,
+      if (savedColumnName != null) 'savedColumnName': savedColumnName,
+      if (startDate != null) 'startDate': startDate,
     };
   }
 }
@@ -1416,7 +1416,7 @@ class ReportRequestFilters {
     final column = this.column;
     final operator = this.operator;
     final values = this.values;
-    return {'column': ?column, 'operator': ?operator, 'values': ?values};
+    return {if (column != null) 'column': column, if (operator != null) 'operator': operator, if (values != null) 'values': values};
   }
 }
 
@@ -1444,7 +1444,7 @@ class ReportRequestOrderBy {
   core.Map<core.String, core.dynamic> toJson() {
     final column = this.column;
     final sortOrder = this.sortOrder;
-    return {'column': ?column, 'sortOrder': ?sortOrder};
+    return {if (column != null) 'column': column, if (sortOrder != null) 'sortOrder': sortOrder};
   }
 }
 
@@ -1505,13 +1505,13 @@ class ReportRequestReportScope {
     final engineAccountId = this.engineAccountId;
     final keywordId = this.keywordId;
     return {
-      'adGroupId': ?adGroupId,
-      'adId': ?adId,
-      'advertiserId': ?advertiserId,
-      'agencyId': ?agencyId,
-      'campaignId': ?campaignId,
-      'engineAccountId': ?engineAccountId,
-      'keywordId': ?keywordId,
+      if (adGroupId != null) 'adGroupId': adGroupId,
+      if (adId != null) 'adId': adId,
+      if (advertiserId != null) 'advertiserId': advertiserId,
+      if (agencyId != null) 'agencyId': agencyId,
+      if (campaignId != null) 'campaignId': campaignId,
+      if (engineAccountId != null) 'engineAccountId': engineAccountId,
+      if (keywordId != null) 'keywordId': keywordId,
     };
   }
 }
@@ -1559,10 +1559,10 @@ class ReportRequestTimeRange {
     final endDate = this.endDate;
     final startDate = this.startDate;
     return {
-      'changedAttributesSinceTimestamp': ?changedAttributesSinceTimestamp,
-      'changedMetricsSinceTimestamp': ?changedMetricsSinceTimestamp,
-      'endDate': ?endDate,
-      'startDate': ?startDate,
+      if (changedAttributesSinceTimestamp != null) 'changedAttributesSinceTimestamp': changedAttributesSinceTimestamp,
+      if (changedMetricsSinceTimestamp != null) 'changedMetricsSinceTimestamp': changedMetricsSinceTimestamp,
+      if (endDate != null) 'endDate': endDate,
+      if (startDate != null) 'startDate': startDate,
     };
   }
 }
@@ -1733,20 +1733,20 @@ class ReportRequest {
     final timeRange = this.timeRange;
     final verifySingleTimeZone = this.verifySingleTimeZone;
     return {
-      'columns': ?columns,
-      'downloadFormat': ?downloadFormat,
-      'filters': ?filters,
-      'includeDeletedEntities': ?includeDeletedEntities,
-      'includeRemovedEntities': ?includeRemovedEntities,
-      'maxRowsPerFile': ?maxRowsPerFile,
-      'orderBy': ?orderBy,
-      'reportScope': ?reportScope,
-      'reportType': ?reportType,
-      'rowCount': ?rowCount,
-      'startRow': ?startRow,
-      'statisticsCurrency': ?statisticsCurrency,
-      'timeRange': ?timeRange,
-      'verifySingleTimeZone': ?verifySingleTimeZone,
+      if (columns != null) 'columns': columns,
+      if (downloadFormat != null) 'downloadFormat': downloadFormat,
+      if (filters != null) 'filters': filters,
+      if (includeDeletedEntities != null) 'includeDeletedEntities': includeDeletedEntities,
+      if (includeRemovedEntities != null) 'includeRemovedEntities': includeRemovedEntities,
+      if (maxRowsPerFile != null) 'maxRowsPerFile': maxRowsPerFile,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (reportScope != null) 'reportScope': reportScope,
+      if (reportType != null) 'reportType': reportType,
+      if (rowCount != null) 'rowCount': rowCount,
+      if (startRow != null) 'startRow': startRow,
+      if (statisticsCurrency != null) 'statisticsCurrency': statisticsCurrency,
+      if (timeRange != null) 'timeRange': timeRange,
+      if (verifySingleTimeZone != null) 'verifySingleTimeZone': verifySingleTimeZone,
     };
   }
 }
@@ -1783,7 +1783,7 @@ class SavedColumn {
     final kind = this.kind;
     final savedColumnName = this.savedColumnName;
     final type = this.type;
-    return {'kind': ?kind, 'savedColumnName': ?savedColumnName, 'type': ?type};
+    return {if (kind != null) 'kind': kind, if (savedColumnName != null) 'savedColumnName': savedColumnName, if (type != null) 'type': type};
   }
 }
 
@@ -1818,7 +1818,7 @@ class SavedColumnList {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -1842,7 +1842,7 @@ class UpdateAvailabilityRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final availabilities = this.availabilities;
-    return {'availabilities': ?availabilities};
+    return {if (availabilities != null) 'availabilities': availabilities};
   }
 }
 
@@ -1866,6 +1866,6 @@ class UpdateAvailabilityResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final availabilities = this.availabilities;
-    return {'availabilities': ?availabilities};
+    return {if (availabilities != null) 'availabilities': availabilities};
   }
 }

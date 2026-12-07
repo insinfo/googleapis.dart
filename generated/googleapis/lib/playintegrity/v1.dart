@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Play Integrity API helps you check that you're interacting with your
@@ -110,7 +110,7 @@ class DeviceRecallResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -160,7 +160,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -204,7 +204,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -248,7 +248,7 @@ class AccountActivity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final activityLevel = this.activityLevel;
-    return {'activityLevel': ?activityLevel};
+    return {if (activityLevel != null) 'activityLevel': activityLevel};
   }
 }
 
@@ -291,8 +291,8 @@ class AccountDetails {
     final accountActivity = this.accountActivity;
     final appLicensingVerdict = this.appLicensingVerdict;
     return {
-      'accountActivity': ?accountActivity,
-      'appLicensingVerdict': ?appLicensingVerdict,
+      if (accountActivity != null) 'accountActivity': accountActivity,
+      if (appLicensingVerdict != null) 'appLicensingVerdict': appLicensingVerdict,
     };
   }
 }
@@ -314,7 +314,7 @@ class AppAccessRiskVerdict {
 
   core.Map<core.String, core.dynamic> toJson() {
     final appsDetected = this.appsDetected;
-    return {'appsDetected': ?appsDetected};
+    return {if (appsDetected != null) 'appsDetected': appsDetected};
   }
 }
 
@@ -375,10 +375,10 @@ class AppIntegrity {
     final packageName = this.packageName;
     final versionCode = this.versionCode;
     return {
-      'appRecognitionVerdict': ?appRecognitionVerdict,
-      'certificateSha256Digest': ?certificateSha256Digest,
-      'packageName': ?packageName,
-      'versionCode': ?versionCode,
+      if (appRecognitionVerdict != null) 'appRecognitionVerdict': appRecognitionVerdict,
+      if (certificateSha256Digest != null) 'certificateSha256Digest': certificateSha256Digest,
+      if (packageName != null) 'packageName': packageName,
+      if (versionCode != null) 'versionCode': versionCode,
     };
   }
 }
@@ -405,7 +405,7 @@ class DecodeIntegrityTokenResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tokenPayloadExternal = this.tokenPayloadExternal;
-    return {'tokenPayloadExternal': ?tokenPayloadExternal};
+    return {if (tokenPayloadExternal != null) 'tokenPayloadExternal': tokenPayloadExternal};
   }
 }
 
@@ -431,7 +431,7 @@ class DecodePcIntegrityTokenResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tokenPayloadExternal = this.tokenPayloadExternal;
-    return {'tokenPayloadExternal': ?tokenPayloadExternal};
+    return {if (tokenPayloadExternal != null) 'tokenPayloadExternal': tokenPayloadExternal};
   }
 }
 
@@ -453,7 +453,7 @@ class DeviceAttributes {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sdkVersion = this.sdkVersion;
-    return {'sdkVersion': ?sdkVersion};
+    return {if (sdkVersion != null) 'sdkVersion': sdkVersion};
   }
 }
 
@@ -523,11 +523,11 @@ class DeviceIntegrity {
     final legacyDeviceRecognitionVerdict = this.legacyDeviceRecognitionVerdict;
     final recentDeviceActivity = this.recentDeviceActivity;
     return {
-      'deviceAttributes': ?deviceAttributes,
-      'deviceRecall': ?deviceRecall,
-      'deviceRecognitionVerdict': ?deviceRecognitionVerdict,
-      'legacyDeviceRecognitionVerdict': ?legacyDeviceRecognitionVerdict,
-      'recentDeviceActivity': ?recentDeviceActivity,
+      if (deviceAttributes != null) 'deviceAttributes': deviceAttributes,
+      if (deviceRecall != null) 'deviceRecall': deviceRecall,
+      if (deviceRecognitionVerdict != null) 'deviceRecognitionVerdict': deviceRecognitionVerdict,
+      if (legacyDeviceRecognitionVerdict != null) 'legacyDeviceRecognitionVerdict': legacyDeviceRecognitionVerdict,
+      if (recentDeviceActivity != null) 'recentDeviceActivity': recentDeviceActivity,
     };
   }
 }
@@ -563,7 +563,7 @@ class DeviceRecall {
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
     final writeDates = this.writeDates;
-    return {'values': ?values, 'writeDates': ?writeDates};
+    return {if (values != null) 'values': values, if (writeDates != null) 'writeDates': writeDates};
   }
 }
 
@@ -616,9 +616,9 @@ class EnvironmentDetails {
     final locationSpoofingRiskVerdict = this.locationSpoofingRiskVerdict;
     final playProtectVerdict = this.playProtectVerdict;
     return {
-      'appAccessRiskVerdict': ?appAccessRiskVerdict,
-      'locationSpoofingRiskVerdict': ?locationSpoofingRiskVerdict,
-      'playProtectVerdict': ?playProtectVerdict,
+      if (appAccessRiskVerdict != null) 'appAccessRiskVerdict': appAccessRiskVerdict,
+      if (locationSpoofingRiskVerdict != null) 'locationSpoofingRiskVerdict': locationSpoofingRiskVerdict,
+      if (playProtectVerdict != null) 'playProtectVerdict': playProtectVerdict,
     };
   }
 }
@@ -645,7 +645,7 @@ class PcAccountDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final appLicensingVerdict = this.appLicensingVerdict;
-    return {'appLicensingVerdict': ?appLicensingVerdict};
+    return {if (appLicensingVerdict != null) 'appLicensingVerdict': appLicensingVerdict};
   }
 }
 
@@ -666,7 +666,7 @@ class PcDeviceIntegrity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceRecognitionVerdict = this.deviceRecognitionVerdict;
-    return {'deviceRecognitionVerdict': ?deviceRecognitionVerdict};
+    return {if (deviceRecognitionVerdict != null) 'deviceRecognitionVerdict': deviceRecognitionVerdict};
   }
 }
 
@@ -705,9 +705,9 @@ class PcRequestDetails {
     final requestPackageName = this.requestPackageName;
     final requestTime = this.requestTime;
     return {
-      'requestHash': ?requestHash,
-      'requestPackageName': ?requestPackageName,
-      'requestTime': ?requestTime,
+      if (requestHash != null) 'requestHash': requestHash,
+      if (requestPackageName != null) 'requestPackageName': requestPackageName,
+      if (requestTime != null) 'requestTime': requestTime,
     };
   }
 }
@@ -725,7 +725,7 @@ class PcTestingDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final isTestingResponse = this.isTestingResponse;
-    return {'isTestingResponse': ?isTestingResponse};
+    return {if (isTestingResponse != null) 'isTestingResponse': isTestingResponse};
   }
 }
 
@@ -785,10 +785,10 @@ class PcTokenPayloadExternal {
     final requestDetails = this.requestDetails;
     final testingDetails = this.testingDetails;
     return {
-      'accountDetails': ?accountDetails,
-      'deviceIntegrity': ?deviceIntegrity,
-      'requestDetails': ?requestDetails,
-      'testingDetails': ?testingDetails,
+      if (accountDetails != null) 'accountDetails': accountDetails,
+      if (deviceIntegrity != null) 'deviceIntegrity': deviceIntegrity,
+      if (requestDetails != null) 'requestDetails': requestDetails,
+      if (testingDetails != null) 'testingDetails': testingDetails,
     };
   }
 }
@@ -821,7 +821,7 @@ class RecentDeviceActivity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceActivityLevel = this.deviceActivityLevel;
-    return {'deviceActivityLevel': ?deviceActivityLevel};
+    return {if (deviceActivityLevel != null) 'deviceActivityLevel': deviceActivityLevel};
   }
 }
 
@@ -867,10 +867,10 @@ class RequestDetails {
     final requestPackageName = this.requestPackageName;
     final timestampMillis = this.timestampMillis;
     return {
-      'nonce': ?nonce,
-      'requestHash': ?requestHash,
-      'requestPackageName': ?requestPackageName,
-      'timestampMillis': ?timestampMillis,
+      if (nonce != null) 'nonce': nonce,
+      if (requestHash != null) 'requestHash': requestHash,
+      if (requestPackageName != null) 'requestPackageName': requestPackageName,
+      if (timestampMillis != null) 'timestampMillis': timestampMillis,
     };
   }
 }
@@ -890,7 +890,7 @@ class TestingDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final isTestingResponse = this.isTestingResponse;
-    return {'isTestingResponse': ?isTestingResponse};
+    return {if (isTestingResponse != null) 'isTestingResponse': isTestingResponse};
   }
 }
 
@@ -976,12 +976,12 @@ class TokenPayloadExternal {
     final requestDetails = this.requestDetails;
     final testingDetails = this.testingDetails;
     return {
-      'accountDetails': ?accountDetails,
-      'appIntegrity': ?appIntegrity,
-      'deviceIntegrity': ?deviceIntegrity,
-      'environmentDetails': ?environmentDetails,
-      'requestDetails': ?requestDetails,
-      'testingDetails': ?testingDetails,
+      if (accountDetails != null) 'accountDetails': accountDetails,
+      if (appIntegrity != null) 'appIntegrity': appIntegrity,
+      if (deviceIntegrity != null) 'deviceIntegrity': deviceIntegrity,
+      if (environmentDetails != null) 'environmentDetails': environmentDetails,
+      if (requestDetails != null) 'requestDetails': requestDetails,
+      if (testingDetails != null) 'testingDetails': testingDetails,
     };
   }
 }
@@ -1017,9 +1017,9 @@ class Values {
     final bitSecond = this.bitSecond;
     final bitThird = this.bitThird;
     return {
-      'bitFirst': ?bitFirst,
-      'bitSecond': ?bitSecond,
-      'bitThird': ?bitThird,
+      if (bitFirst != null) 'bitFirst': bitFirst,
+      if (bitSecond != null) 'bitSecond': bitSecond,
+      if (bitThird != null) 'bitThird': bitThird,
     };
   }
 }
@@ -1061,9 +1061,9 @@ class WriteDates {
     final yyyymmSecond = this.yyyymmSecond;
     final yyyymmThird = this.yyyymmThird;
     return {
-      'yyyymmFirst': ?yyyymmFirst,
-      'yyyymmSecond': ?yyyymmSecond,
-      'yyyymmThird': ?yyyymmThird,
+      if (yyyymmFirst != null) 'yyyymmFirst': yyyymmFirst,
+      if (yyyymmSecond != null) 'yyyymmSecond': yyyymmSecond,
+      if (yyyymmThird != null) 'yyyymmThird': yyyymmThird,
     };
   }
 }
@@ -1095,7 +1095,7 @@ class WriteDeviceRecallRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final integrityToken = this.integrityToken;
     final newValues = this.newValues;
-    return {'integrityToken': ?integrityToken, 'newValues': ?newValues};
+    return {if (integrityToken != null) 'integrityToken': integrityToken, if (newValues != null) 'newValues': newValues};
   }
 }
 

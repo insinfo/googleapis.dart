@@ -46,13 +46,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -163,7 +163,7 @@ class AboutResource {
   /// this method will complete with the same error.
   async.Future<About> get({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'about';
@@ -209,7 +209,7 @@ class AccessproposalsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -261,9 +261,9 @@ class AccessproposalsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -308,7 +308,7 @@ class AccessproposalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -368,7 +368,7 @@ class ApprovalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -421,7 +421,7 @@ class ApprovalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -473,7 +473,7 @@ class ApprovalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -526,7 +526,7 @@ class ApprovalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -572,7 +572,7 @@ class ApprovalsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -627,9 +627,9 @@ class ApprovalsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/approvals';
@@ -681,7 +681,7 @@ class ApprovalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -728,7 +728,7 @@ class ApprovalsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -770,7 +770,7 @@ class AppsResource {
   /// this method will complete with the same error.
   async.Future<App> get(core.String appId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'apps/' + commons.escapeVariable('$appId');
@@ -823,14 +823,10 @@ class AppsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'appFilterExtensions': ?appFilterExtensions == null
-          ? null
-          : [appFilterExtensions],
-      'appFilterMimeTypes': ?appFilterMimeTypes == null
-          ? null
-          : [appFilterMimeTypes],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (appFilterExtensions != null) 'appFilterExtensions': [appFilterExtensions],
+      if (appFilterMimeTypes != null) 'appFilterMimeTypes': [appFilterMimeTypes],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apps';
@@ -884,15 +880,11 @@ class ChangesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'driveId': ?driveId == null ? null : [driveId],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'teamDriveId': ?teamDriveId == null ? null : [teamDriveId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (driveId != null) 'driveId': [driveId],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (teamDriveId != null) 'teamDriveId': [teamDriveId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'changes/startPageToken';
@@ -993,34 +985,20 @@ class ChangesResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'pageToken': [pageToken],
-      'driveId': ?driveId == null ? null : [driveId],
-      'includeCorpusRemovals': ?includeCorpusRemovals == null
-          ? null
-          : ['${includeCorpusRemovals}'],
-      'includeItemsFromAllDrives': ?includeItemsFromAllDrives == null
-          ? null
-          : ['${includeItemsFromAllDrives}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'includeRemoved': ?includeRemoved == null ? null : ['${includeRemoved}'],
-      'includeTeamDriveItems': ?includeTeamDriveItems == null
-          ? null
-          : ['${includeTeamDriveItems}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'restrictToMyDrive': ?restrictToMyDrive == null
-          ? null
-          : ['${restrictToMyDrive}'],
-      'spaces': ?spaces == null ? null : [spaces],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'teamDriveId': ?teamDriveId == null ? null : [teamDriveId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (driveId != null) 'driveId': [driveId],
+      if (includeCorpusRemovals != null) 'includeCorpusRemovals': ['${includeCorpusRemovals}'],
+      if (includeItemsFromAllDrives != null) 'includeItemsFromAllDrives': ['${includeItemsFromAllDrives}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (includeRemoved != null) 'includeRemoved': ['${includeRemoved}'],
+      if (includeTeamDriveItems != null) 'includeTeamDriveItems': ['${includeTeamDriveItems}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (restrictToMyDrive != null) 'restrictToMyDrive': ['${restrictToMyDrive}'],
+      if (spaces != null) 'spaces': [spaces],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (teamDriveId != null) 'teamDriveId': [teamDriveId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'changes';
@@ -1125,34 +1103,20 @@ class ChangesResource {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
       'pageToken': [pageToken],
-      'driveId': ?driveId == null ? null : [driveId],
-      'includeCorpusRemovals': ?includeCorpusRemovals == null
-          ? null
-          : ['${includeCorpusRemovals}'],
-      'includeItemsFromAllDrives': ?includeItemsFromAllDrives == null
-          ? null
-          : ['${includeItemsFromAllDrives}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'includeRemoved': ?includeRemoved == null ? null : ['${includeRemoved}'],
-      'includeTeamDriveItems': ?includeTeamDriveItems == null
-          ? null
-          : ['${includeTeamDriveItems}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'restrictToMyDrive': ?restrictToMyDrive == null
-          ? null
-          : ['${restrictToMyDrive}'],
-      'spaces': ?spaces == null ? null : [spaces],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'teamDriveId': ?teamDriveId == null ? null : [teamDriveId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (driveId != null) 'driveId': [driveId],
+      if (includeCorpusRemovals != null) 'includeCorpusRemovals': ['${includeCorpusRemovals}'],
+      if (includeItemsFromAllDrives != null) 'includeItemsFromAllDrives': ['${includeItemsFromAllDrives}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (includeRemoved != null) 'includeRemoved': ['${includeRemoved}'],
+      if (includeTeamDriveItems != null) 'includeTeamDriveItems': ['${includeTeamDriveItems}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (restrictToMyDrive != null) 'restrictToMyDrive': ['${restrictToMyDrive}'],
+      if (spaces != null) 'spaces': [spaces],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (teamDriveId != null) 'teamDriveId': [teamDriveId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'changes/watch';
@@ -1192,7 +1156,7 @@ class ChannelsResource {
   async.Future<void> stop(Channel request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'channels/stop';
@@ -1243,7 +1207,7 @@ class CommentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/comments';
@@ -1282,7 +1246,7 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1333,8 +1297,8 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeDeleted': ?includeDeleted == null ? null : ['${includeDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeDeleted != null) 'includeDeleted': ['${includeDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1398,13 +1362,11 @@ class CommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeDeleted': ?includeDeleted == null ? null : ['${includeDeleted}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startModifiedTime': ?startModifiedTime == null
-          ? null
-          : [startModifiedTime],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeDeleted != null) 'includeDeleted': ['${includeDeleted}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startModifiedTime != null) 'startModifiedTime': [startModifiedTime],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/comments';
@@ -1453,7 +1415,7 @@ class CommentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1510,7 +1472,7 @@ class DrivesResource {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
       'requestId': [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'drives';
@@ -1557,13 +1519,9 @@ class DrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowItemDeletion': ?allowItemDeletion == null
-          ? null
-          : ['${allowItemDeletion}'],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowItemDeletion != null) 'allowItemDeletion': ['${allowItemDeletion}'],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'drives/' + commons.escapeVariable('$driveId');
@@ -1605,10 +1563,8 @@ class DrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'drives/' + commons.escapeVariable('$driveId');
@@ -1642,7 +1598,7 @@ class DrivesResource {
   /// this method will complete with the same error.
   async.Future<Drive> hide(core.String driveId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'drives/' + commons.escapeVariable('$driveId') + '/hide';
@@ -1696,13 +1652,11 @@ class DrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'q': ?q == null ? null : [q],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (q != null) 'q': [q],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'drives';
@@ -1739,7 +1693,7 @@ class DrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'drives/' + commons.escapeVariable('$driveId') + '/unhide';
@@ -1785,10 +1739,8 @@ class DrivesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'drives/' + commons.escapeVariable('$driveId');
@@ -1877,28 +1829,16 @@ class FilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'copyComments': ?copyComments == null ? null : ['${copyComments}'],
-      'enforceSingleParent': ?enforceSingleParent == null
-          ? null
-          : ['${enforceSingleParent}'],
-      'ignoreDefaultVisibility': ?ignoreDefaultVisibility == null
-          ? null
-          : ['${ignoreDefaultVisibility}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'keepRevisionForever': ?keepRevisionForever == null
-          ? null
-          : ['${keepRevisionForever}'],
-      'ocrLanguage': ?ocrLanguage == null ? null : [ocrLanguage],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (copyComments != null) 'copyComments': ['${copyComments}'],
+      if (enforceSingleParent != null) 'enforceSingleParent': ['${enforceSingleParent}'],
+      if (ignoreDefaultVisibility != null) 'ignoreDefaultVisibility': ['${ignoreDefaultVisibility}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (keepRevisionForever != null) 'keepRevisionForever': ['${keepRevisionForever}'],
+      if (ocrLanguage != null) 'ocrLanguage': [ocrLanguage],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/copy';
@@ -2004,30 +1944,16 @@ class FilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'enforceSingleParent': ?enforceSingleParent == null
-          ? null
-          : ['${enforceSingleParent}'],
-      'ignoreDefaultVisibility': ?ignoreDefaultVisibility == null
-          ? null
-          : ['${ignoreDefaultVisibility}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'keepRevisionForever': ?keepRevisionForever == null
-          ? null
-          : ['${keepRevisionForever}'],
-      'ocrLanguage': ?ocrLanguage == null ? null : [ocrLanguage],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'useContentAsIndexableText': ?useContentAsIndexableText == null
-          ? null
-          : ['${useContentAsIndexableText}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enforceSingleParent != null) 'enforceSingleParent': ['${enforceSingleParent}'],
+      if (ignoreDefaultVisibility != null) 'ignoreDefaultVisibility': ['${ignoreDefaultVisibility}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (keepRevisionForever != null) 'keepRevisionForever': ['${keepRevisionForever}'],
+      if (ocrLanguage != null) 'ocrLanguage': [ocrLanguage],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (useContentAsIndexableText != null) 'useContentAsIndexableText': ['${useContentAsIndexableText}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -2088,16 +2014,10 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'enforceSingleParent': ?enforceSingleParent == null
-          ? null
-          : ['${enforceSingleParent}'],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enforceSingleParent != null) 'enforceSingleParent': ['${enforceSingleParent}'],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId');
@@ -2149,9 +2069,9 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'mimeType': ?mimeType == null ? null : [mimeType],
-      'revisionId': ?revisionId == null ? null : [revisionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (mimeType != null) 'mimeType': [mimeType],
+      if (revisionId != null) 'revisionId': [revisionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/download';
@@ -2191,11 +2111,9 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'driveId': ?driveId == null ? null : [driveId],
-      'enforceSingleParent': ?enforceSingleParent == null
-          ? null
-          : ['${enforceSingleParent}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (driveId != null) 'driveId': [driveId],
+      if (enforceSingleParent != null) 'enforceSingleParent': ['${enforceSingleParent}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'files/trash';
@@ -2244,7 +2162,7 @@ class FilesResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'mimeType': [mimeType],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/export';
@@ -2291,9 +2209,9 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fileId': ?fileId == null ? null : [fileId],
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fileId != null) 'fileId': [fileId],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'files/generateCseToken';
@@ -2346,10 +2264,10 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'count': ?count == null ? null : ['${count}'],
-      'space': ?space == null ? null : [space],
-      'type': ?type == null ? null : [type],
-      'fields': ?$fields == null ? null : [$fields],
+      if (count != null) 'count': ['${count}'],
+      if (space != null) 'space': [space],
+      if (type != null) 'type': [type],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'files/generateIds';
@@ -2425,20 +2343,12 @@ class FilesResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'acknowledgeAbuse': ?acknowledgeAbuse == null
-          ? null
-          : ['${acknowledgeAbuse}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (acknowledgeAbuse != null) 'acknowledgeAbuse': ['${acknowledgeAbuse}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId');
@@ -2567,32 +2477,22 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'corpora': ?corpora == null ? null : [corpora],
-      'corpus': ?corpus == null ? null : [corpus],
-      'driveId': ?driveId == null ? null : [driveId],
-      'includeItemsFromAllDrives': ?includeItemsFromAllDrives == null
-          ? null
-          : ['${includeItemsFromAllDrives}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'includeTeamDriveItems': ?includeTeamDriveItems == null
-          ? null
-          : ['${includeTeamDriveItems}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'q': ?q == null ? null : [q],
-      'spaces': ?spaces == null ? null : [spaces],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'teamDriveId': ?teamDriveId == null ? null : [teamDriveId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (corpora != null) 'corpora': [corpora],
+      if (corpus != null) 'corpus': [corpus],
+      if (driveId != null) 'driveId': [driveId],
+      if (includeItemsFromAllDrives != null) 'includeItemsFromAllDrives': ['${includeItemsFromAllDrives}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (includeTeamDriveItems != null) 'includeTeamDriveItems': ['${includeTeamDriveItems}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (q != null) 'q': [q],
+      if (spaces != null) 'spaces': [spaces],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (teamDriveId != null) 'teamDriveId': [teamDriveId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'files';
@@ -2639,9 +2539,9 @@ class FilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/listLabels';
@@ -2683,7 +2583,7 @@ class FilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/modifyLabels';
@@ -2784,29 +2684,17 @@ class FilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'addParents': ?addParents == null ? null : [addParents],
-      'enforceSingleParent': ?enforceSingleParent == null
-          ? null
-          : ['${enforceSingleParent}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'keepRevisionForever': ?keepRevisionForever == null
-          ? null
-          : ['${keepRevisionForever}'],
-      'ocrLanguage': ?ocrLanguage == null ? null : [ocrLanguage],
-      'removeParents': ?removeParents == null ? null : [removeParents],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'useContentAsIndexableText': ?useContentAsIndexableText == null
-          ? null
-          : ['${useContentAsIndexableText}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (addParents != null) 'addParents': [addParents],
+      if (enforceSingleParent != null) 'enforceSingleParent': ['${enforceSingleParent}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (keepRevisionForever != null) 'keepRevisionForever': ['${keepRevisionForever}'],
+      if (ocrLanguage != null) 'ocrLanguage': [ocrLanguage],
+      if (removeParents != null) 'removeParents': [removeParents],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (useContentAsIndexableText != null) 'useContentAsIndexableText': ['${useContentAsIndexableText}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -2880,20 +2768,12 @@ class FilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'acknowledgeAbuse': ?acknowledgeAbuse == null
-          ? null
-          : ['${acknowledgeAbuse}'],
-      'includeLabels': ?includeLabels == null ? null : [includeLabels],
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (acknowledgeAbuse != null) 'acknowledgeAbuse': ['${acknowledgeAbuse}'],
+      if (includeLabels != null) 'includeLabels': [includeLabels],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/watch';
@@ -2934,7 +2814,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'operations/' + commons.escapeVariable('$name');
@@ -3029,32 +2909,16 @@ class PermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'emailMessage': ?emailMessage == null ? null : [emailMessage],
-      'enforceExpansiveAccess': ?enforceExpansiveAccess == null
-          ? null
-          : ['${enforceExpansiveAccess}'],
-      'enforceSingleParent': ?enforceSingleParent == null
-          ? null
-          : ['${enforceSingleParent}'],
-      'moveToNewOwnersRoot': ?moveToNewOwnersRoot == null
-          ? null
-          : ['${moveToNewOwnersRoot}'],
-      'sendNotificationEmail': ?sendNotificationEmail == null
-          ? null
-          : ['${sendNotificationEmail}'],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'transferOwnership': ?transferOwnership == null
-          ? null
-          : ['${transferOwnership}'],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (emailMessage != null) 'emailMessage': [emailMessage],
+      if (enforceExpansiveAccess != null) 'enforceExpansiveAccess': ['${enforceExpansiveAccess}'],
+      if (enforceSingleParent != null) 'enforceSingleParent': ['${enforceSingleParent}'],
+      if (moveToNewOwnersRoot != null) 'moveToNewOwnersRoot': ['${moveToNewOwnersRoot}'],
+      if (sendNotificationEmail != null) 'sendNotificationEmail': ['${sendNotificationEmail}'],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (transferOwnership != null) 'transferOwnership': ['${transferOwnership}'],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/permissions';
@@ -3117,19 +2981,11 @@ class PermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'enforceExpansiveAccess': ?enforceExpansiveAccess == null
-          ? null
-          : ['${enforceExpansiveAccess}'],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enforceExpansiveAccess != null) 'enforceExpansiveAccess': ['${enforceExpansiveAccess}'],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3188,16 +3044,10 @@ class PermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3272,21 +3122,13 @@ class PermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includePermissionsForView': ?includePermissionsForView == null
-          ? null
-          : [includePermissionsForView],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includePermissionsForView != null) 'includePermissionsForView': [includePermissionsForView],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/permissions';
@@ -3363,25 +3205,13 @@ class PermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'enforceExpansiveAccess': ?enforceExpansiveAccess == null
-          ? null
-          : ['${enforceExpansiveAccess}'],
-      'removeExpiration': ?removeExpiration == null
-          ? null
-          : ['${removeExpiration}'],
-      'supportsAllDrives': ?supportsAllDrives == null
-          ? null
-          : ['${supportsAllDrives}'],
-      'supportsTeamDrives': ?supportsTeamDrives == null
-          ? null
-          : ['${supportsTeamDrives}'],
-      'transferOwnership': ?transferOwnership == null
-          ? null
-          : ['${transferOwnership}'],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enforceExpansiveAccess != null) 'enforceExpansiveAccess': ['${enforceExpansiveAccess}'],
+      if (removeExpiration != null) 'removeExpiration': ['${removeExpiration}'],
+      if (supportsAllDrives != null) 'supportsAllDrives': ['${supportsAllDrives}'],
+      if (supportsTeamDrives != null) 'supportsTeamDrives': ['${supportsTeamDrives}'],
+      if (transferOwnership != null) 'transferOwnership': ['${transferOwnership}'],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3438,7 +3268,7 @@ class RepliesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3485,7 +3315,7 @@ class RepliesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3538,8 +3368,8 @@ class RepliesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeDeleted': ?includeDeleted == null ? null : ['${includeDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeDeleted != null) 'includeDeleted': ['${includeDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3601,10 +3431,10 @@ class RepliesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeDeleted': ?includeDeleted == null ? null : ['${includeDeleted}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeDeleted != null) 'includeDeleted': ['${includeDeleted}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3656,7 +3486,7 @@ class RepliesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3710,7 +3540,7 @@ class RevisionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3769,10 +3599,8 @@ class RevisionsResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'acknowledgeAbuse': ?acknowledgeAbuse == null
-          ? null
-          : ['${acknowledgeAbuse}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (acknowledgeAbuse != null) 'acknowledgeAbuse': ['${acknowledgeAbuse}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3839,9 +3667,9 @@ class RevisionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'files/' + commons.escapeVariable('$fileId') + '/revisions';
@@ -3887,7 +3715,7 @@ class RevisionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3941,7 +3769,7 @@ class TeamdrivesResource {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
       'requestId': [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'teamdrives';
@@ -3974,7 +3802,7 @@ class TeamdrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'teamdrives/' + commons.escapeVariable('$teamDriveId');
@@ -4013,10 +3841,8 @@ class TeamdrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'teamdrives/' + commons.escapeVariable('$teamDriveId');
@@ -4062,13 +3888,11 @@ class TeamdrivesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'q': ?q == null ? null : [q],
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (q != null) 'q': [q],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'teamdrives';
@@ -4113,10 +3937,8 @@ class TeamdrivesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useDomainAdminAccess': ?useDomainAdminAccess == null
-          ? null
-          : ['${useDomainAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useDomainAdminAccess != null) 'useDomainAdminAccess': ['${useDomainAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'teamdrives/' + commons.escapeVariable('$teamDriveId');
@@ -4155,9 +3977,9 @@ class AboutDriveThemes {
     final colorRgb = this.colorRgb;
     final id = this.id;
     return {
-      'backgroundImageLink': ?backgroundImageLink,
-      'colorRgb': ?colorRgb,
-      'id': ?id,
+      if (backgroundImageLink != null) 'backgroundImageLink': backgroundImageLink,
+      if (colorRgb != null) 'colorRgb': colorRgb,
+      if (id != null) 'id': id,
     };
   }
 }
@@ -4209,10 +4031,10 @@ class AboutStorageQuota {
     final usageInDrive = this.usageInDrive;
     final usageInDriveTrash = this.usageInDriveTrash;
     return {
-      'limit': ?limit,
-      'usage': ?usage,
-      'usageInDrive': ?usageInDrive,
-      'usageInDriveTrash': ?usageInDriveTrash,
+      if (limit != null) 'limit': limit,
+      if (usage != null) 'usage': usage,
+      if (usageInDrive != null) 'usageInDrive': usageInDrive,
+      if (usageInDriveTrash != null) 'usageInDriveTrash': usageInDriveTrash,
     };
   }
 }
@@ -4250,9 +4072,9 @@ class AboutTeamDriveThemes {
     final colorRgb = this.colorRgb;
     final id = this.id;
     return {
-      'backgroundImageLink': ?backgroundImageLink,
-      'colorRgb': ?colorRgb,
-      'id': ?id,
+      if (backgroundImageLink != null) 'backgroundImageLink': backgroundImageLink,
+      if (colorRgb != null) 'colorRgb': colorRgb,
+      if (id != null) 'id': id,
     };
   }
 }
@@ -4401,19 +4223,19 @@ class About {
     final teamDriveThemes = this.teamDriveThemes;
     final user = this.user;
     return {
-      'appInstalled': ?appInstalled,
-      'canCreateDrives': ?canCreateDrives,
-      'canCreateTeamDrives': ?canCreateTeamDrives,
-      'driveThemes': ?driveThemes,
-      'exportFormats': ?exportFormats,
-      'folderColorPalette': ?folderColorPalette,
-      'importFormats': ?importFormats,
-      'kind': ?kind,
-      'maxImportSizes': ?maxImportSizes,
-      'maxUploadSize': ?maxUploadSize,
-      'storageQuota': ?storageQuota,
-      'teamDriveThemes': ?teamDriveThemes,
-      'user': ?user,
+      if (appInstalled != null) 'appInstalled': appInstalled,
+      if (canCreateDrives != null) 'canCreateDrives': canCreateDrives,
+      if (canCreateTeamDrives != null) 'canCreateTeamDrives': canCreateTeamDrives,
+      if (driveThemes != null) 'driveThemes': driveThemes,
+      if (exportFormats != null) 'exportFormats': exportFormats,
+      if (folderColorPalette != null) 'folderColorPalette': folderColorPalette,
+      if (importFormats != null) 'importFormats': importFormats,
+      if (kind != null) 'kind': kind,
+      if (maxImportSizes != null) 'maxImportSizes': maxImportSizes,
+      if (maxUploadSize != null) 'maxUploadSize': maxUploadSize,
+      if (storageQuota != null) 'storageQuota': storageQuota,
+      if (teamDriveThemes != null) 'teamDriveThemes': teamDriveThemes,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -4480,13 +4302,13 @@ class AccessProposal {
     final requesterEmailAddress = this.requesterEmailAddress;
     final rolesAndViews = this.rolesAndViews;
     return {
-      'createTime': ?createTime,
-      'fileId': ?fileId,
-      'proposalId': ?proposalId,
-      'recipientEmailAddress': ?recipientEmailAddress,
-      'requestMessage': ?requestMessage,
-      'requesterEmailAddress': ?requesterEmailAddress,
-      'rolesAndViews': ?rolesAndViews,
+      if (createTime != null) 'createTime': createTime,
+      if (fileId != null) 'fileId': fileId,
+      if (proposalId != null) 'proposalId': proposalId,
+      if (recipientEmailAddress != null) 'recipientEmailAddress': recipientEmailAddress,
+      if (requestMessage != null) 'requestMessage': requestMessage,
+      if (requesterEmailAddress != null) 'requesterEmailAddress': requesterEmailAddress,
+      if (rolesAndViews != null) 'rolesAndViews': rolesAndViews,
     };
   }
 }
@@ -4518,7 +4340,7 @@ class AccessProposalRoleAndView {
   core.Map<core.String, core.dynamic> toJson() {
     final role = this.role;
     final view = this.view;
-    return {'role': ?role, 'view': ?view};
+    return {if (role != null) 'role': role, if (view != null) 'view': view};
   }
 }
 
@@ -4536,7 +4358,7 @@ class AddReviewer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final addedReviewerEmail = this.addedReviewerEmail;
-    return {'addedReviewerEmail': ?addedReviewerEmail};
+    return {if (addedReviewerEmail != null) 'addedReviewerEmail': addedReviewerEmail};
   }
 }
 
@@ -4730,30 +4552,30 @@ class App {
     final supportsOfflineCreate = this.supportsOfflineCreate;
     final useByDefault = this.useByDefault;
     return {
-      'authorized': ?authorized,
-      'createInFolderTemplate': ?createInFolderTemplate,
-      'createUrl': ?createUrl,
-      'hasDriveWideScope': ?hasDriveWideScope,
-      'icons': ?icons,
-      'id': ?id,
-      'installed': ?installed,
-      'kind': ?kind,
-      'longDescription': ?longDescription,
-      'name': ?name,
-      'objectType': ?objectType,
-      'openUrlTemplate': ?openUrlTemplate,
-      'primaryFileExtensions': ?primaryFileExtensions,
-      'primaryMimeTypes': ?primaryMimeTypes,
-      'productId': ?productId,
-      'productUrl': ?productUrl,
-      'secondaryFileExtensions': ?secondaryFileExtensions,
-      'secondaryMimeTypes': ?secondaryMimeTypes,
-      'shortDescription': ?shortDescription,
-      'supportsCreate': ?supportsCreate,
-      'supportsImport': ?supportsImport,
-      'supportsMultiOpen': ?supportsMultiOpen,
-      'supportsOfflineCreate': ?supportsOfflineCreate,
-      'useByDefault': ?useByDefault,
+      if (authorized != null) 'authorized': authorized,
+      if (createInFolderTemplate != null) 'createInFolderTemplate': createInFolderTemplate,
+      if (createUrl != null) 'createUrl': createUrl,
+      if (hasDriveWideScope != null) 'hasDriveWideScope': hasDriveWideScope,
+      if (icons != null) 'icons': icons,
+      if (id != null) 'id': id,
+      if (installed != null) 'installed': installed,
+      if (kind != null) 'kind': kind,
+      if (longDescription != null) 'longDescription': longDescription,
+      if (name != null) 'name': name,
+      if (objectType != null) 'objectType': objectType,
+      if (openUrlTemplate != null) 'openUrlTemplate': openUrlTemplate,
+      if (primaryFileExtensions != null) 'primaryFileExtensions': primaryFileExtensions,
+      if (primaryMimeTypes != null) 'primaryMimeTypes': primaryMimeTypes,
+      if (productId != null) 'productId': productId,
+      if (productUrl != null) 'productUrl': productUrl,
+      if (secondaryFileExtensions != null) 'secondaryFileExtensions': secondaryFileExtensions,
+      if (secondaryMimeTypes != null) 'secondaryMimeTypes': secondaryMimeTypes,
+      if (shortDescription != null) 'shortDescription': shortDescription,
+      if (supportsCreate != null) 'supportsCreate': supportsCreate,
+      if (supportsImport != null) 'supportsImport': supportsImport,
+      if (supportsMultiOpen != null) 'supportsMultiOpen': supportsMultiOpen,
+      if (supportsOfflineCreate != null) 'supportsOfflineCreate': supportsOfflineCreate,
+      if (useByDefault != null) 'useByDefault': useByDefault,
     };
   }
 }
@@ -4787,7 +4609,7 @@ class AppIcons {
     final category = this.category;
     final iconUrl = this.iconUrl;
     final size = this.size;
-    return {'category': ?category, 'iconUrl': ?iconUrl, 'size': ?size};
+    return {if (category != null) 'category': category, if (iconUrl != null) 'iconUrl': iconUrl, if (size != null) 'size': size};
   }
 }
 
@@ -4835,10 +4657,10 @@ class AppList {
     final kind = this.kind;
     final selfLink = this.selfLink;
     return {
-      'defaultAppIds': ?defaultAppIds,
-      'items': ?items,
-      'kind': ?kind,
-      'selfLink': ?selfLink,
+      if (defaultAppIds != null) 'defaultAppIds': defaultAppIds,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (selfLink != null) 'selfLink': selfLink,
     };
   }
 }
@@ -4950,17 +4772,17 @@ class Approval {
     final status = this.status;
     final targetFileId = this.targetFileId;
     return {
-      'approvalId': ?approvalId,
-      'completeTime': ?completeTime,
-      'createTime': ?createTime,
-      'dueTime': ?dueTime,
-      'fileContentChangeBehavior': ?fileContentChangeBehavior,
-      'initiator': ?initiator,
-      'kind': ?kind,
-      'modifyTime': ?modifyTime,
-      'reviewerResponses': ?reviewerResponses,
-      'status': ?status,
-      'targetFileId': ?targetFileId,
+      if (approvalId != null) 'approvalId': approvalId,
+      if (completeTime != null) 'completeTime': completeTime,
+      if (createTime != null) 'createTime': createTime,
+      if (dueTime != null) 'dueTime': dueTime,
+      if (fileContentChangeBehavior != null) 'fileContentChangeBehavior': fileContentChangeBehavior,
+      if (initiator != null) 'initiator': initiator,
+      if (kind != null) 'kind': kind,
+      if (modifyTime != null) 'modifyTime': modifyTime,
+      if (reviewerResponses != null) 'reviewerResponses': reviewerResponses,
+      if (status != null) 'status': status,
+      if (targetFileId != null) 'targetFileId': targetFileId,
     };
   }
 }
@@ -5002,7 +4824,7 @@ class ApprovalList {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -5026,7 +4848,7 @@ class CancelApprovalRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
-    return {'message': ?message};
+    return {if (message != null) 'message': message};
   }
 }
 
@@ -5141,17 +4963,17 @@ class Change {
     final time = this.time;
     final type = this.type;
     return {
-      'changeType': ?changeType,
-      'drive': ?drive,
-      'driveId': ?driveId,
-      'file': ?file,
-      'fileId': ?fileId,
-      'kind': ?kind,
-      'removed': ?removed,
-      'teamDrive': ?teamDrive,
-      'teamDriveId': ?teamDriveId,
-      'time': ?time?.toUtc().toIso8601String(),
-      'type': ?type,
+      if (changeType != null) 'changeType': changeType,
+      if (drive != null) 'drive': drive,
+      if (driveId != null) 'driveId': driveId,
+      if (file != null) 'file': file,
+      if (fileId != null) 'fileId': fileId,
+      if (kind != null) 'kind': kind,
+      if (removed != null) 'removed': removed,
+      if (teamDrive != null) 'teamDrive': teamDrive,
+      if (teamDriveId != null) 'teamDriveId': teamDriveId,
+      if (time?.toUtc().toIso8601String() case final v?) 'time': v,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5207,10 +5029,10 @@ class ChangeList {
     final newStartPageToken = this.newStartPageToken;
     final nextPageToken = this.nextPageToken;
     return {
-      'changes': ?changes,
-      'kind': ?kind,
-      'newStartPageToken': ?newStartPageToken,
-      'nextPageToken': ?nextPageToken,
+      if (changes != null) 'changes': changes,
+      if (kind != null) 'kind': kind,
+      if (newStartPageToken != null) 'newStartPageToken': newStartPageToken,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -5303,16 +5125,16 @@ class Channel {
     final token = this.token;
     final type = this.type;
     return {
-      'address': ?address,
-      'expiration': ?expiration,
-      'id': ?id,
-      'kind': ?kind,
-      'params': ?params,
-      'payload': ?payload,
-      'resourceId': ?resourceId,
-      'resourceUri': ?resourceUri,
-      'token': ?token,
-      'type': ?type,
+      if (address != null) 'address': address,
+      if (expiration != null) 'expiration': expiration,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (params != null) 'params': params,
+      if (payload != null) 'payload': payload,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (resourceUri != null) 'resourceUri': resourceUri,
+      if (token != null) 'token': token,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5344,8 +5166,8 @@ class ClientEncryptionDetails {
     final decryptionMetadata = this.decryptionMetadata;
     final encryptionState = this.encryptionState;
     return {
-      'decryptionMetadata': ?decryptionMetadata,
-      'encryptionState': ?encryptionState,
+      if (decryptionMetadata != null) 'decryptionMetadata': decryptionMetadata,
+      if (encryptionState != null) 'encryptionState': encryptionState,
     };
   }
 }
@@ -5375,7 +5197,7 @@ class CommentQuotedFileContent {
   core.Map<core.String, core.dynamic> toJson() {
     final mimeType = this.mimeType;
     final value = this.value;
-    return {'mimeType': ?mimeType, 'value': ?value};
+    return {if (mimeType != null) 'mimeType': mimeType, if (value != null) 'value': value};
   }
 }
 
@@ -5537,20 +5359,20 @@ class Comment {
     final replies = this.replies;
     final resolved = this.resolved;
     return {
-      'anchor': ?anchor,
-      'assigneeEmailAddress': ?assigneeEmailAddress,
-      'author': ?author,
-      'content': ?content,
-      'createdTime': ?createdTime?.toUtc().toIso8601String(),
-      'deleted': ?deleted,
-      'htmlContent': ?htmlContent,
-      'id': ?id,
-      'kind': ?kind,
-      'mentionedEmailAddresses': ?mentionedEmailAddresses,
-      'modifiedTime': ?modifiedTime?.toUtc().toIso8601String(),
-      'quotedFileContent': ?quotedFileContent,
-      'replies': ?replies,
-      'resolved': ?resolved,
+      if (anchor != null) 'anchor': anchor,
+      if (assigneeEmailAddress != null) 'assigneeEmailAddress': assigneeEmailAddress,
+      if (author != null) 'author': author,
+      if (content != null) 'content': content,
+      if (createdTime?.toUtc().toIso8601String() case final v?) 'createdTime': v,
+      if (deleted != null) 'deleted': deleted,
+      if (htmlContent != null) 'htmlContent': htmlContent,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (mentionedEmailAddresses != null) 'mentionedEmailAddresses': mentionedEmailAddresses,
+      if (modifiedTime?.toUtc().toIso8601String() case final v?) 'modifiedTime': v,
+      if (quotedFileContent != null) 'quotedFileContent': quotedFileContent,
+      if (replies != null) 'replies': replies,
+      if (resolved != null) 'resolved': resolved,
     };
   }
 }
@@ -5572,7 +5394,7 @@ class CommentApprovalRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
-    return {'message': ?message};
+    return {if (message != null) 'message': message};
   }
 }
 
@@ -5618,9 +5440,9 @@ class CommentList {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'comments': ?comments,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (comments != null) 'comments': comments,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -5710,13 +5532,13 @@ class ContentRestriction {
     final systemRestricted = this.systemRestricted;
     final type = this.type;
     return {
-      'ownerRestricted': ?ownerRestricted,
-      'readOnly': ?readOnly,
-      'reason': ?reason,
-      'restrictingUser': ?restrictingUser,
-      'restrictionTime': ?restrictionTime?.toUtc().toIso8601String(),
-      'systemRestricted': ?systemRestricted,
-      'type': ?type,
+      if (ownerRestricted != null) 'ownerRestricted': ownerRestricted,
+      if (readOnly != null) 'readOnly': readOnly,
+      if (reason != null) 'reason': reason,
+      if (restrictingUser != null) 'restrictingUser': restrictingUser,
+      if (restrictionTime?.toUtc().toIso8601String() case final v?) 'restrictionTime': v,
+      if (systemRestricted != null) 'systemRestricted': systemRestricted,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5789,13 +5611,13 @@ class DecryptionMetadata {
     final keyFormat = this.keyFormat;
     final wrappedKey = this.wrappedKey;
     return {
-      'aes256GcmChunkSize': ?aes256GcmChunkSize,
-      'encryptionResourceKeyHash': ?encryptionResourceKeyHash,
-      'jwt': ?jwt,
-      'kaclsId': ?kaclsId,
-      'kaclsName': ?kaclsName,
-      'keyFormat': ?keyFormat,
-      'wrappedKey': ?wrappedKey,
+      if (aes256GcmChunkSize != null) 'aes256GcmChunkSize': aes256GcmChunkSize,
+      if (encryptionResourceKeyHash != null) 'encryptionResourceKeyHash': encryptionResourceKeyHash,
+      if (jwt != null) 'jwt': jwt,
+      if (kaclsId != null) 'kaclsId': kaclsId,
+      if (kaclsName != null) 'kaclsName': kaclsName,
+      if (keyFormat != null) 'keyFormat': keyFormat,
+      if (wrappedKey != null) 'wrappedKey': wrappedKey,
     };
   }
 }
@@ -5822,8 +5644,8 @@ class DownloadRestriction {
     final restrictedForReaders = this.restrictedForReaders;
     final restrictedForWriters = this.restrictedForWriters;
     return {
-      'restrictedForReaders': ?restrictedForReaders,
-      'restrictedForWriters': ?restrictedForWriters,
+      if (restrictedForReaders != null) 'restrictedForReaders': restrictedForReaders,
+      if (restrictedForWriters != null) 'restrictedForWriters': restrictedForWriters,
     };
   }
 }
@@ -5870,9 +5692,8 @@ class DownloadRestrictionsMetadata {
         this.effectiveDownloadRestrictionWithContext;
     final itemDownloadRestriction = this.itemDownloadRestriction;
     return {
-      'effectiveDownloadRestrictionWithContext':
-          ?effectiveDownloadRestrictionWithContext,
-      'itemDownloadRestriction': ?itemDownloadRestriction,
+      if (effectiveDownloadRestrictionWithContext != null) 'effectiveDownloadRestrictionWithContext': effectiveDownloadRestrictionWithContext,
+      if (itemDownloadRestriction != null) 'itemDownloadRestriction': itemDownloadRestriction,
     };
   }
 }
@@ -5932,10 +5753,10 @@ class DriveBackgroundImageFile {
     final xCoordinate = this.xCoordinate;
     final yCoordinate = this.yCoordinate;
     return {
-      'id': ?id,
-      'width': ?width,
-      'xCoordinate': ?xCoordinate,
-      'yCoordinate': ?yCoordinate,
+      if (id != null) 'id': id,
+      if (width != null) 'width': width,
+      if (xCoordinate != null) 'xCoordinate': xCoordinate,
+      if (yCoordinate != null) 'yCoordinate': yCoordinate,
     };
   }
 }
@@ -6149,31 +5970,27 @@ class DriveCapabilities {
     final canShare = this.canShare;
     final canTrashChildren = this.canTrashChildren;
     return {
-      'canAddChildren': ?canAddChildren,
-      'canChangeCopyRequiresWriterPermissionRestriction':
-          ?canChangeCopyRequiresWriterPermissionRestriction,
-      'canChangeDomainUsersOnlyRestriction':
-          ?canChangeDomainUsersOnlyRestriction,
-      'canChangeDownloadRestriction': ?canChangeDownloadRestriction,
-      'canChangeDriveBackground': ?canChangeDriveBackground,
-      'canChangeDriveMembersOnlyRestriction':
-          ?canChangeDriveMembersOnlyRestriction,
-      'canChangeSharingFoldersRequiresOrganizerPermissionRestriction':
-          ?canChangeSharingFoldersRequiresOrganizerPermissionRestriction,
-      'canComment': ?canComment,
-      'canCopy': ?canCopy,
-      'canDeleteChildren': ?canDeleteChildren,
-      'canDeleteDrive': ?canDeleteDrive,
-      'canDownload': ?canDownload,
-      'canEdit': ?canEdit,
-      'canListChildren': ?canListChildren,
-      'canManageMembers': ?canManageMembers,
-      'canReadRevisions': ?canReadRevisions,
-      'canRename': ?canRename,
-      'canRenameDrive': ?canRenameDrive,
-      'canResetDriveRestrictions': ?canResetDriveRestrictions,
-      'canShare': ?canShare,
-      'canTrashChildren': ?canTrashChildren,
+      if (canAddChildren != null) 'canAddChildren': canAddChildren,
+      if (canChangeCopyRequiresWriterPermissionRestriction != null) 'canChangeCopyRequiresWriterPermissionRestriction': canChangeCopyRequiresWriterPermissionRestriction,
+      if (canChangeDomainUsersOnlyRestriction != null) 'canChangeDomainUsersOnlyRestriction': canChangeDomainUsersOnlyRestriction,
+      if (canChangeDownloadRestriction != null) 'canChangeDownloadRestriction': canChangeDownloadRestriction,
+      if (canChangeDriveBackground != null) 'canChangeDriveBackground': canChangeDriveBackground,
+      if (canChangeDriveMembersOnlyRestriction != null) 'canChangeDriveMembersOnlyRestriction': canChangeDriveMembersOnlyRestriction,
+      if (canChangeSharingFoldersRequiresOrganizerPermissionRestriction != null) 'canChangeSharingFoldersRequiresOrganizerPermissionRestriction': canChangeSharingFoldersRequiresOrganizerPermissionRestriction,
+      if (canComment != null) 'canComment': canComment,
+      if (canCopy != null) 'canCopy': canCopy,
+      if (canDeleteChildren != null) 'canDeleteChildren': canDeleteChildren,
+      if (canDeleteDrive != null) 'canDeleteDrive': canDeleteDrive,
+      if (canDownload != null) 'canDownload': canDownload,
+      if (canEdit != null) 'canEdit': canEdit,
+      if (canListChildren != null) 'canListChildren': canListChildren,
+      if (canManageMembers != null) 'canManageMembers': canManageMembers,
+      if (canReadRevisions != null) 'canReadRevisions': canReadRevisions,
+      if (canRename != null) 'canRename': canRename,
+      if (canRenameDrive != null) 'canRenameDrive': canRenameDrive,
+      if (canResetDriveRestrictions != null) 'canResetDriveRestrictions': canResetDriveRestrictions,
+      if (canShare != null) 'canShare': canShare,
+      if (canTrashChildren != null) 'canTrashChildren': canTrashChildren,
     };
   }
 }
@@ -6252,13 +6069,12 @@ class DriveRestrictions {
     final sharingFoldersRequiresOrganizerPermission =
         this.sharingFoldersRequiresOrganizerPermission;
     return {
-      'adminManagedRestrictions': ?adminManagedRestrictions,
-      'copyRequiresWriterPermission': ?copyRequiresWriterPermission,
-      'domainUsersOnly': ?domainUsersOnly,
-      'downloadRestriction': ?downloadRestriction,
-      'driveMembersOnly': ?driveMembersOnly,
-      'sharingFoldersRequiresOrganizerPermission':
-          ?sharingFoldersRequiresOrganizerPermission,
+      if (adminManagedRestrictions != null) 'adminManagedRestrictions': adminManagedRestrictions,
+      if (copyRequiresWriterPermission != null) 'copyRequiresWriterPermission': copyRequiresWriterPermission,
+      if (domainUsersOnly != null) 'domainUsersOnly': domainUsersOnly,
+      if (downloadRestriction != null) 'downloadRestriction': downloadRestriction,
+      if (driveMembersOnly != null) 'driveMembersOnly': driveMembersOnly,
+      if (sharingFoldersRequiresOrganizerPermission != null) 'sharingFoldersRequiresOrganizerPermission': sharingFoldersRequiresOrganizerPermission,
     };
   }
 }
@@ -6399,18 +6215,18 @@ class Drive {
     final restrictions = this.restrictions;
     final themeId = this.themeId;
     return {
-      'backgroundImageFile': ?backgroundImageFile,
-      'backgroundImageLink': ?backgroundImageLink,
-      'capabilities': ?capabilities,
-      'colorRgb': ?colorRgb,
-      'createdTime': ?createdTime?.toUtc().toIso8601String(),
-      'hidden': ?hidden,
-      'id': ?id,
-      'kind': ?kind,
-      'name': ?name,
-      'orgUnitId': ?orgUnitId,
-      'restrictions': ?restrictions,
-      'themeId': ?themeId,
+      if (backgroundImageFile != null) 'backgroundImageFile': backgroundImageFile,
+      if (backgroundImageLink != null) 'backgroundImageLink': backgroundImageLink,
+      if (capabilities != null) 'capabilities': capabilities,
+      if (colorRgb != null) 'colorRgb': colorRgb,
+      if (createdTime?.toUtc().toIso8601String() case final v?) 'createdTime': v,
+      if (hidden != null) 'hidden': hidden,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (restrictions != null) 'restrictions': restrictions,
+      if (themeId != null) 'themeId': themeId,
     };
   }
 }
@@ -6455,7 +6271,7 @@ class DriveList {
     final drives = this.drives;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'drives': ?drives, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (drives != null) 'drives': drives, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6948,53 +6764,52 @@ class FileCapabilities {
     final canTrashChildren = this.canTrashChildren;
     final canUntrash = this.canUntrash;
     return {
-      'canAcceptOwnership': ?canAcceptOwnership,
-      'canAccessViaGenAi': ?canAccessViaGenAi,
-      'canAddChildren': ?canAddChildren,
-      'canAddFolderFromAnotherDrive': ?canAddFolderFromAnotherDrive,
-      'canAddMyDriveParent': ?canAddMyDriveParent,
-      'canChangeCopyRequiresWriterPermission':
-          ?canChangeCopyRequiresWriterPermission,
-      'canChangeItemDownloadRestriction': ?canChangeItemDownloadRestriction,
-      'canChangeSecurityUpdateEnabled': ?canChangeSecurityUpdateEnabled,
-      'canChangeViewersCanCopyContent': ?canChangeViewersCanCopyContent,
-      'canComment': ?canComment,
-      'canCopy': ?canCopy,
-      'canDelete': ?canDelete,
-      'canDeleteChildren': ?canDeleteChildren,
-      'canDisableInheritedPermissions': ?canDisableInheritedPermissions,
-      'canDownload': ?canDownload,
-      'canEdit': ?canEdit,
-      'canEnableInheritedPermissions': ?canEnableInheritedPermissions,
-      'canListChildren': ?canListChildren,
-      'canModifyContent': ?canModifyContent,
-      'canModifyContentRestriction': ?canModifyContentRestriction,
-      'canModifyEditorContentRestriction': ?canModifyEditorContentRestriction,
-      'canModifyLabels': ?canModifyLabels,
-      'canModifyOwnerContentRestriction': ?canModifyOwnerContentRestriction,
-      'canMoveChildrenOutOfDrive': ?canMoveChildrenOutOfDrive,
-      'canMoveChildrenOutOfTeamDrive': ?canMoveChildrenOutOfTeamDrive,
-      'canMoveChildrenWithinDrive': ?canMoveChildrenWithinDrive,
-      'canMoveChildrenWithinTeamDrive': ?canMoveChildrenWithinTeamDrive,
-      'canMoveItemIntoTeamDrive': ?canMoveItemIntoTeamDrive,
-      'canMoveItemOutOfDrive': ?canMoveItemOutOfDrive,
-      'canMoveItemOutOfTeamDrive': ?canMoveItemOutOfTeamDrive,
-      'canMoveItemWithinDrive': ?canMoveItemWithinDrive,
-      'canMoveItemWithinTeamDrive': ?canMoveItemWithinTeamDrive,
-      'canMoveTeamDriveItem': ?canMoveTeamDriveItem,
-      'canReadDrive': ?canReadDrive,
-      'canReadLabels': ?canReadLabels,
-      'canReadRevisions': ?canReadRevisions,
-      'canReadTeamDrive': ?canReadTeamDrive,
-      'canRemoveChildren': ?canRemoveChildren,
-      'canRemoveContentRestriction': ?canRemoveContentRestriction,
-      'canRemoveMyDriveParent': ?canRemoveMyDriveParent,
-      'canRename': ?canRename,
-      'canShare': ?canShare,
-      'canStartApproval': ?canStartApproval,
-      'canTrash': ?canTrash,
-      'canTrashChildren': ?canTrashChildren,
-      'canUntrash': ?canUntrash,
+      if (canAcceptOwnership != null) 'canAcceptOwnership': canAcceptOwnership,
+      if (canAccessViaGenAi != null) 'canAccessViaGenAi': canAccessViaGenAi,
+      if (canAddChildren != null) 'canAddChildren': canAddChildren,
+      if (canAddFolderFromAnotherDrive != null) 'canAddFolderFromAnotherDrive': canAddFolderFromAnotherDrive,
+      if (canAddMyDriveParent != null) 'canAddMyDriveParent': canAddMyDriveParent,
+      if (canChangeCopyRequiresWriterPermission != null) 'canChangeCopyRequiresWriterPermission': canChangeCopyRequiresWriterPermission,
+      if (canChangeItemDownloadRestriction != null) 'canChangeItemDownloadRestriction': canChangeItemDownloadRestriction,
+      if (canChangeSecurityUpdateEnabled != null) 'canChangeSecurityUpdateEnabled': canChangeSecurityUpdateEnabled,
+      if (canChangeViewersCanCopyContent != null) 'canChangeViewersCanCopyContent': canChangeViewersCanCopyContent,
+      if (canComment != null) 'canComment': canComment,
+      if (canCopy != null) 'canCopy': canCopy,
+      if (canDelete != null) 'canDelete': canDelete,
+      if (canDeleteChildren != null) 'canDeleteChildren': canDeleteChildren,
+      if (canDisableInheritedPermissions != null) 'canDisableInheritedPermissions': canDisableInheritedPermissions,
+      if (canDownload != null) 'canDownload': canDownload,
+      if (canEdit != null) 'canEdit': canEdit,
+      if (canEnableInheritedPermissions != null) 'canEnableInheritedPermissions': canEnableInheritedPermissions,
+      if (canListChildren != null) 'canListChildren': canListChildren,
+      if (canModifyContent != null) 'canModifyContent': canModifyContent,
+      if (canModifyContentRestriction != null) 'canModifyContentRestriction': canModifyContentRestriction,
+      if (canModifyEditorContentRestriction != null) 'canModifyEditorContentRestriction': canModifyEditorContentRestriction,
+      if (canModifyLabels != null) 'canModifyLabels': canModifyLabels,
+      if (canModifyOwnerContentRestriction != null) 'canModifyOwnerContentRestriction': canModifyOwnerContentRestriction,
+      if (canMoveChildrenOutOfDrive != null) 'canMoveChildrenOutOfDrive': canMoveChildrenOutOfDrive,
+      if (canMoveChildrenOutOfTeamDrive != null) 'canMoveChildrenOutOfTeamDrive': canMoveChildrenOutOfTeamDrive,
+      if (canMoveChildrenWithinDrive != null) 'canMoveChildrenWithinDrive': canMoveChildrenWithinDrive,
+      if (canMoveChildrenWithinTeamDrive != null) 'canMoveChildrenWithinTeamDrive': canMoveChildrenWithinTeamDrive,
+      if (canMoveItemIntoTeamDrive != null) 'canMoveItemIntoTeamDrive': canMoveItemIntoTeamDrive,
+      if (canMoveItemOutOfDrive != null) 'canMoveItemOutOfDrive': canMoveItemOutOfDrive,
+      if (canMoveItemOutOfTeamDrive != null) 'canMoveItemOutOfTeamDrive': canMoveItemOutOfTeamDrive,
+      if (canMoveItemWithinDrive != null) 'canMoveItemWithinDrive': canMoveItemWithinDrive,
+      if (canMoveItemWithinTeamDrive != null) 'canMoveItemWithinTeamDrive': canMoveItemWithinTeamDrive,
+      if (canMoveTeamDriveItem != null) 'canMoveTeamDriveItem': canMoveTeamDriveItem,
+      if (canReadDrive != null) 'canReadDrive': canReadDrive,
+      if (canReadLabels != null) 'canReadLabels': canReadLabels,
+      if (canReadRevisions != null) 'canReadRevisions': canReadRevisions,
+      if (canReadTeamDrive != null) 'canReadTeamDrive': canReadTeamDrive,
+      if (canRemoveChildren != null) 'canRemoveChildren': canRemoveChildren,
+      if (canRemoveContentRestriction != null) 'canRemoveContentRestriction': canRemoveContentRestriction,
+      if (canRemoveMyDriveParent != null) 'canRemoveMyDriveParent': canRemoveMyDriveParent,
+      if (canRename != null) 'canRename': canRename,
+      if (canShare != null) 'canShare': canShare,
+      if (canStartApproval != null) 'canStartApproval': canStartApproval,
+      if (canTrash != null) 'canTrash': canTrash,
+      if (canTrashChildren != null) 'canTrashChildren': canTrashChildren,
+      if (canUntrash != null) 'canUntrash': canUntrash,
     };
   }
 }
@@ -7029,7 +6844,7 @@ class FileContentHintsThumbnail {
   core.Map<core.String, core.dynamic> toJson() {
     final image = this.image;
     final mimeType = this.mimeType;
-    return {'image': ?image, 'mimeType': ?mimeType};
+    return {if (image != null) 'image': image, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -7063,7 +6878,7 @@ class FileContentHints {
   core.Map<core.String, core.dynamic> toJson() {
     final indexableText = this.indexableText;
     final thumbnail = this.thumbnail;
-    return {'indexableText': ?indexableText, 'thumbnail': ?thumbnail};
+    return {if (indexableText != null) 'indexableText': indexableText, if (thumbnail != null) 'thumbnail': thumbnail};
   }
 }
 
@@ -7104,9 +6919,9 @@ class FileImageMediaMetadataLocation {
     final latitude = this.latitude;
     final longitude = this.longitude;
     return {
-      'altitude': ?altitude,
-      'latitude': ?latitude,
-      'longitude': ?longitude,
+      if (altitude != null) 'altitude': altitude,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
     };
   }
 }
@@ -7298,27 +7113,27 @@ class FileImageMediaMetadata {
     final whiteBalance = this.whiteBalance;
     final width = this.width;
     return {
-      'aperture': ?aperture,
-      'cameraMake': ?cameraMake,
-      'cameraModel': ?cameraModel,
-      'colorSpace': ?colorSpace,
-      'exposureBias': ?exposureBias,
-      'exposureMode': ?exposureMode,
-      'exposureTime': ?exposureTime,
-      'flashUsed': ?flashUsed,
-      'focalLength': ?focalLength,
-      'height': ?height,
-      'isoSpeed': ?isoSpeed,
-      'lens': ?lens,
-      'location': ?location,
-      'maxApertureValue': ?maxApertureValue,
-      'meteringMode': ?meteringMode,
-      'rotation': ?rotation,
-      'sensor': ?sensor,
-      'subjectDistance': ?subjectDistance,
-      'time': ?time,
-      'whiteBalance': ?whiteBalance,
-      'width': ?width,
+      if (aperture != null) 'aperture': aperture,
+      if (cameraMake != null) 'cameraMake': cameraMake,
+      if (cameraModel != null) 'cameraModel': cameraModel,
+      if (colorSpace != null) 'colorSpace': colorSpace,
+      if (exposureBias != null) 'exposureBias': exposureBias,
+      if (exposureMode != null) 'exposureMode': exposureMode,
+      if (exposureTime != null) 'exposureTime': exposureTime,
+      if (flashUsed != null) 'flashUsed': flashUsed,
+      if (focalLength != null) 'focalLength': focalLength,
+      if (height != null) 'height': height,
+      if (isoSpeed != null) 'isoSpeed': isoSpeed,
+      if (lens != null) 'lens': lens,
+      if (location != null) 'location': location,
+      if (maxApertureValue != null) 'maxApertureValue': maxApertureValue,
+      if (meteringMode != null) 'meteringMode': meteringMode,
+      if (rotation != null) 'rotation': rotation,
+      if (sensor != null) 'sensor': sensor,
+      if (subjectDistance != null) 'subjectDistance': subjectDistance,
+      if (time != null) 'time': time,
+      if (whiteBalance != null) 'whiteBalance': whiteBalance,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -7347,7 +7162,7 @@ class FileLabelInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
-    return {'labels': ?labels};
+    return {if (labels != null) 'labels': labels};
   }
 }
 
@@ -7379,8 +7194,8 @@ class FileLinkShareMetadata {
     final securityUpdateEligible = this.securityUpdateEligible;
     final securityUpdateEnabled = this.securityUpdateEnabled;
     return {
-      'securityUpdateEligible': ?securityUpdateEligible,
-      'securityUpdateEnabled': ?securityUpdateEnabled,
+      if (securityUpdateEligible != null) 'securityUpdateEligible': securityUpdateEligible,
+      if (securityUpdateEnabled != null) 'securityUpdateEnabled': securityUpdateEnabled,
     };
   }
 }
@@ -7423,9 +7238,9 @@ class FileShortcutDetails {
     final targetMimeType = this.targetMimeType;
     final targetResourceKey = this.targetResourceKey;
     return {
-      'targetId': ?targetId,
-      'targetMimeType': ?targetMimeType,
-      'targetResourceKey': ?targetResourceKey,
+      if (targetId != null) 'targetId': targetId,
+      if (targetMimeType != null) 'targetMimeType': targetMimeType,
+      if (targetResourceKey != null) 'targetResourceKey': targetResourceKey,
     };
   }
 }
@@ -7465,9 +7280,9 @@ class FileVideoMediaMetadata {
     final height = this.height;
     final width = this.width;
     return {
-      'durationMillis': ?durationMillis,
-      'height': ?height,
-      'width': ?width,
+      if (durationMillis != null) 'durationMillis': durationMillis,
+      if (height != null) 'height': height,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -8188,71 +8003,71 @@ class File {
     final webViewLink = this.webViewLink;
     final writersCanShare = this.writersCanShare;
     return {
-      'appProperties': ?appProperties,
-      'capabilities': ?capabilities,
-      'clientEncryptionDetails': ?clientEncryptionDetails,
-      'contentHints': ?contentHints,
-      'contentRestrictions': ?contentRestrictions,
-      'copyRequiresWriterPermission': ?copyRequiresWriterPermission,
-      'createdTime': ?createdTime?.toUtc().toIso8601String(),
-      'description': ?description,
-      'downloadRestrictions': ?downloadRestrictions,
-      'driveId': ?driveId,
-      'explicitlyTrashed': ?explicitlyTrashed,
-      'exportLinks': ?exportLinks,
-      'fileExtension': ?fileExtension,
-      'folderColorRgb': ?folderColorRgb,
-      'fullFileExtension': ?fullFileExtension,
-      'hasAugmentedPermissions': ?hasAugmentedPermissions,
-      'hasThumbnail': ?hasThumbnail,
-      'headRevisionId': ?headRevisionId,
-      'iconLink': ?iconLink,
-      'id': ?id,
-      'imageMediaMetadata': ?imageMediaMetadata,
-      'inheritedPermissionsDisabled': ?inheritedPermissionsDisabled,
-      'isAppAuthorized': ?isAppAuthorized,
-      'kind': ?kind,
-      'labelInfo': ?labelInfo,
-      'lastModifyingUser': ?lastModifyingUser,
-      'linkShareMetadata': ?linkShareMetadata,
-      'md5Checksum': ?md5Checksum,
-      'mimeType': ?mimeType,
-      'modifiedByMe': ?modifiedByMe,
-      'modifiedByMeTime': ?modifiedByMeTime?.toUtc().toIso8601String(),
-      'modifiedTime': ?modifiedTime?.toUtc().toIso8601String(),
-      'name': ?name,
-      'originalFilename': ?originalFilename,
-      'ownedByMe': ?ownedByMe,
-      'owners': ?owners,
-      'parents': ?parents,
-      'permissionIds': ?permissionIds,
-      'permissions': ?permissions,
-      'properties': ?properties,
-      'quotaBytesUsed': ?quotaBytesUsed,
-      'resourceKey': ?resourceKey,
-      'sha1Checksum': ?sha1Checksum,
-      'sha256Checksum': ?sha256Checksum,
-      'shared': ?shared,
-      'sharedWithMeTime': ?sharedWithMeTime?.toUtc().toIso8601String(),
-      'sharingUser': ?sharingUser,
-      'shortcutDetails': ?shortcutDetails,
-      'size': ?size,
-      'spaces': ?spaces,
-      'starred': ?starred,
-      'teamDriveId': ?teamDriveId,
-      'thumbnailLink': ?thumbnailLink,
-      'thumbnailVersion': ?thumbnailVersion,
-      'trashed': ?trashed,
-      'trashedTime': ?trashedTime?.toUtc().toIso8601String(),
-      'trashingUser': ?trashingUser,
-      'version': ?version,
-      'videoMediaMetadata': ?videoMediaMetadata,
-      'viewedByMe': ?viewedByMe,
-      'viewedByMeTime': ?viewedByMeTime?.toUtc().toIso8601String(),
-      'viewersCanCopyContent': ?viewersCanCopyContent,
-      'webContentLink': ?webContentLink,
-      'webViewLink': ?webViewLink,
-      'writersCanShare': ?writersCanShare,
+      if (appProperties != null) 'appProperties': appProperties,
+      if (capabilities != null) 'capabilities': capabilities,
+      if (clientEncryptionDetails != null) 'clientEncryptionDetails': clientEncryptionDetails,
+      if (contentHints != null) 'contentHints': contentHints,
+      if (contentRestrictions != null) 'contentRestrictions': contentRestrictions,
+      if (copyRequiresWriterPermission != null) 'copyRequiresWriterPermission': copyRequiresWriterPermission,
+      if (createdTime?.toUtc().toIso8601String() case final v?) 'createdTime': v,
+      if (description != null) 'description': description,
+      if (downloadRestrictions != null) 'downloadRestrictions': downloadRestrictions,
+      if (driveId != null) 'driveId': driveId,
+      if (explicitlyTrashed != null) 'explicitlyTrashed': explicitlyTrashed,
+      if (exportLinks != null) 'exportLinks': exportLinks,
+      if (fileExtension != null) 'fileExtension': fileExtension,
+      if (folderColorRgb != null) 'folderColorRgb': folderColorRgb,
+      if (fullFileExtension != null) 'fullFileExtension': fullFileExtension,
+      if (hasAugmentedPermissions != null) 'hasAugmentedPermissions': hasAugmentedPermissions,
+      if (hasThumbnail != null) 'hasThumbnail': hasThumbnail,
+      if (headRevisionId != null) 'headRevisionId': headRevisionId,
+      if (iconLink != null) 'iconLink': iconLink,
+      if (id != null) 'id': id,
+      if (imageMediaMetadata != null) 'imageMediaMetadata': imageMediaMetadata,
+      if (inheritedPermissionsDisabled != null) 'inheritedPermissionsDisabled': inheritedPermissionsDisabled,
+      if (isAppAuthorized != null) 'isAppAuthorized': isAppAuthorized,
+      if (kind != null) 'kind': kind,
+      if (labelInfo != null) 'labelInfo': labelInfo,
+      if (lastModifyingUser != null) 'lastModifyingUser': lastModifyingUser,
+      if (linkShareMetadata != null) 'linkShareMetadata': linkShareMetadata,
+      if (md5Checksum != null) 'md5Checksum': md5Checksum,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (modifiedByMe != null) 'modifiedByMe': modifiedByMe,
+      if (modifiedByMeTime?.toUtc().toIso8601String() case final v?) 'modifiedByMeTime': v,
+      if (modifiedTime?.toUtc().toIso8601String() case final v?) 'modifiedTime': v,
+      if (name != null) 'name': name,
+      if (originalFilename != null) 'originalFilename': originalFilename,
+      if (ownedByMe != null) 'ownedByMe': ownedByMe,
+      if (owners != null) 'owners': owners,
+      if (parents != null) 'parents': parents,
+      if (permissionIds != null) 'permissionIds': permissionIds,
+      if (permissions != null) 'permissions': permissions,
+      if (properties != null) 'properties': properties,
+      if (quotaBytesUsed != null) 'quotaBytesUsed': quotaBytesUsed,
+      if (resourceKey != null) 'resourceKey': resourceKey,
+      if (sha1Checksum != null) 'sha1Checksum': sha1Checksum,
+      if (sha256Checksum != null) 'sha256Checksum': sha256Checksum,
+      if (shared != null) 'shared': shared,
+      if (sharedWithMeTime?.toUtc().toIso8601String() case final v?) 'sharedWithMeTime': v,
+      if (sharingUser != null) 'sharingUser': sharingUser,
+      if (shortcutDetails != null) 'shortcutDetails': shortcutDetails,
+      if (size != null) 'size': size,
+      if (spaces != null) 'spaces': spaces,
+      if (starred != null) 'starred': starred,
+      if (teamDriveId != null) 'teamDriveId': teamDriveId,
+      if (thumbnailLink != null) 'thumbnailLink': thumbnailLink,
+      if (thumbnailVersion != null) 'thumbnailVersion': thumbnailVersion,
+      if (trashed != null) 'trashed': trashed,
+      if (trashedTime?.toUtc().toIso8601String() case final v?) 'trashedTime': v,
+      if (trashingUser != null) 'trashingUser': trashingUser,
+      if (version != null) 'version': version,
+      if (videoMediaMetadata != null) 'videoMediaMetadata': videoMediaMetadata,
+      if (viewedByMe != null) 'viewedByMe': viewedByMe,
+      if (viewedByMeTime?.toUtc().toIso8601String() case final v?) 'viewedByMeTime': v,
+      if (viewersCanCopyContent != null) 'viewersCanCopyContent': viewersCanCopyContent,
+      if (webContentLink != null) 'webContentLink': webContentLink,
+      if (webViewLink != null) 'webViewLink': webViewLink,
+      if (writersCanShare != null) 'writersCanShare': writersCanShare,
     };
   }
 }
@@ -8309,10 +8124,10 @@ class FileList {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'files': ?files,
-      'incompleteSearch': ?incompleteSearch,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (files != null) 'files': files,
+      if (incompleteSearch != null) 'incompleteSearch': incompleteSearch,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -8362,11 +8177,11 @@ class GenerateCseTokenResponse {
     final jwt = this.jwt;
     final kind = this.kind;
     return {
-      'currentKaclsId': ?currentKaclsId,
-      'currentKaclsName': ?currentKaclsName,
-      'fileId': ?fileId,
-      'jwt': ?jwt,
-      'kind': ?kind,
+      if (currentKaclsId != null) 'currentKaclsId': currentKaclsId,
+      if (currentKaclsName != null) 'currentKaclsName': currentKaclsName,
+      if (fileId != null) 'fileId': fileId,
+      if (jwt != null) 'jwt': jwt,
+      if (kind != null) 'kind': kind,
     };
   }
 }
@@ -8399,7 +8214,7 @@ class GeneratedIds {
     final ids = this.ids;
     final kind = this.kind;
     final space = this.space;
-    return {'ids': ?ids, 'kind': ?kind, 'space': ?space};
+    return {if (ids != null) 'ids': ids, if (kind != null) 'kind': kind, if (space != null) 'space': space};
   }
 }
 
@@ -8438,10 +8253,10 @@ class Label {
     final kind = this.kind;
     final revisionId = this.revisionId;
     return {
-      'fields': ?fields,
-      'id': ?id,
-      'kind': ?kind,
-      'revisionId': ?revisionId,
+      if (fields != null) 'fields': fields,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (revisionId != null) 'revisionId': revisionId,
     };
   }
 }
@@ -8524,19 +8339,19 @@ class LabelField {
     final user = this.user;
     final valueType = this.valueType;
     return {
-      'dateString': ?dateString
+      if (dateString
           ?.map(
             (value) =>
                 "${value.year.toString().padLeft(4, '0')}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}",
           )
-          .toList(),
-      'id': ?id,
-      'integer': ?integer,
-      'kind': ?kind,
-      'selection': ?selection,
-      'text': ?text,
-      'user': ?user,
-      'valueType': ?valueType,
+          .toList() case final v?) 'dateString': v,
+      if (id != null) 'id': id,
+      if (integer != null) 'integer': integer,
+      if (kind != null) 'kind': kind,
+      if (selection != null) 'selection': selection,
+      if (text != null) 'text': text,
+      if (user != null) 'user': user,
+      if (valueType != null) 'valueType': valueType,
     };
   }
 }
@@ -8614,19 +8429,19 @@ class LabelFieldModification {
     final setUserValues = this.setUserValues;
     final unsetValues = this.unsetValues;
     return {
-      'fieldId': ?fieldId,
-      'kind': ?kind,
-      'setDateValues': ?setDateValues
+      if (fieldId != null) 'fieldId': fieldId,
+      if (kind != null) 'kind': kind,
+      if (setDateValues
           ?.map(
             (value) =>
                 "${value.year.toString().padLeft(4, '0')}-${value.month.toString().padLeft(2, '0')}-${value.day.toString().padLeft(2, '0')}",
           )
-          .toList(),
-      'setIntegerValues': ?setIntegerValues,
-      'setSelectionValues': ?setSelectionValues,
-      'setTextValues': ?setTextValues,
-      'setUserValues': ?setUserValues,
-      'unsetValues': ?unsetValues,
+          .toList() case final v?) 'setDateValues': v,
+      if (setIntegerValues != null) 'setIntegerValues': setIntegerValues,
+      if (setSelectionValues != null) 'setSelectionValues': setSelectionValues,
+      if (setTextValues != null) 'setTextValues': setTextValues,
+      if (setUserValues != null) 'setUserValues': setUserValues,
+      if (unsetValues != null) 'unsetValues': unsetValues,
     };
   }
 }
@@ -8666,7 +8481,7 @@ class LabelList {
     final kind = this.kind;
     final labels = this.labels;
     final nextPageToken = this.nextPageToken;
-    return {'kind': ?kind, 'labels': ?labels, 'nextPageToken': ?nextPageToken};
+    return {if (kind != null) 'kind': kind, if (labels != null) 'labels': labels, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8714,10 +8529,10 @@ class LabelModification {
     final labelId = this.labelId;
     final removeLabel = this.removeLabel;
     return {
-      'fieldModifications': ?fieldModifications,
-      'kind': ?kind,
-      'labelId': ?labelId,
-      'removeLabel': ?removeLabel,
+      if (fieldModifications != null) 'fieldModifications': fieldModifications,
+      if (kind != null) 'kind': kind,
+      if (labelId != null) 'labelId': labelId,
+      if (removeLabel != null) 'removeLabel': removeLabel,
     };
   }
 }
@@ -8754,8 +8569,8 @@ class ListAccessProposalsResponse {
     final accessProposals = this.accessProposals;
     final nextPageToken = this.nextPageToken;
     return {
-      'accessProposals': ?accessProposals,
-      'nextPageToken': ?nextPageToken,
+      if (accessProposals != null) 'accessProposals': accessProposals,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -8788,7 +8603,7 @@ class ModifyLabelsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final labelModifications = this.labelModifications;
-    return {'kind': ?kind, 'labelModifications': ?labelModifications};
+    return {if (kind != null) 'kind': kind, if (labelModifications != null) 'labelModifications': labelModifications};
   }
 }
 
@@ -8818,7 +8633,7 @@ class ModifyLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final modifiedLabels = this.modifiedLabels;
-    return {'kind': ?kind, 'modifiedLabels': ?modifiedLabels};
+    return {if (kind != null) 'kind': kind, if (modifiedLabels != null) 'modifiedLabels': modifiedLabels};
   }
 }
 
@@ -8891,11 +8706,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -8952,10 +8767,10 @@ class PermissionPermissionDetails {
     final permissionType = this.permissionType;
     final role = this.role;
     return {
-      'inherited': ?inherited,
-      'inheritedFrom': ?inheritedFrom,
-      'permissionType': ?permissionType,
-      'role': ?role,
+      if (inherited != null) 'inherited': inherited,
+      if (inheritedFrom != null) 'inheritedFrom': inheritedFrom,
+      if (permissionType != null) 'permissionType': permissionType,
+      if (role != null) 'role': role,
     };
   }
 }
@@ -9015,10 +8830,10 @@ class PermissionTeamDrivePermissionDetails {
     final role = this.role;
     final teamDrivePermissionType = this.teamDrivePermissionType;
     return {
-      'inherited': ?inherited,
-      'inheritedFrom': ?inheritedFrom,
-      'role': ?role,
-      'teamDrivePermissionType': ?teamDrivePermissionType,
+      if (inherited != null) 'inherited': inherited,
+      if (inheritedFrom != null) 'inheritedFrom': inheritedFrom,
+      if (role != null) 'role': role,
+      if (teamDrivePermissionType != null) 'teamDrivePermissionType': teamDrivePermissionType,
     };
   }
 }
@@ -9223,22 +9038,22 @@ class Permission {
     final type = this.type;
     final view = this.view;
     return {
-      'allowFileDiscovery': ?allowFileDiscovery,
-      'deleted': ?deleted,
-      'displayName': ?displayName,
-      'domain': ?domain,
-      'emailAddress': ?emailAddress,
-      'expirationTime': ?expirationTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'inheritedPermissionsDisabled': ?inheritedPermissionsDisabled,
-      'kind': ?kind,
-      'pendingOwner': ?pendingOwner,
-      'permissionDetails': ?permissionDetails,
-      'photoLink': ?photoLink,
-      'role': ?role,
-      'teamDrivePermissionDetails': ?teamDrivePermissionDetails,
-      'type': ?type,
-      'view': ?view,
+      if (allowFileDiscovery != null) 'allowFileDiscovery': allowFileDiscovery,
+      if (deleted != null) 'deleted': deleted,
+      if (displayName != null) 'displayName': displayName,
+      if (domain != null) 'domain': domain,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (expirationTime?.toUtc().toIso8601String() case final v?) 'expirationTime': v,
+      if (id != null) 'id': id,
+      if (inheritedPermissionsDisabled != null) 'inheritedPermissionsDisabled': inheritedPermissionsDisabled,
+      if (kind != null) 'kind': kind,
+      if (pendingOwner != null) 'pendingOwner': pendingOwner,
+      if (permissionDetails != null) 'permissionDetails': permissionDetails,
+      if (photoLink != null) 'photoLink': photoLink,
+      if (role != null) 'role': role,
+      if (teamDrivePermissionDetails != null) 'teamDrivePermissionDetails': teamDrivePermissionDetails,
+      if (type != null) 'type': type,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -9285,9 +9100,9 @@ class PermissionList {
     final nextPageToken = this.nextPageToken;
     final permissions = this.permissions;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'permissions': ?permissions,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (permissions != null) 'permissions': permissions,
     };
   }
 }
@@ -9344,9 +9159,9 @@ class ReassignApprovalRequest {
     final message = this.message;
     final replaceReviewers = this.replaceReviewers;
     return {
-      'addReviewers': ?addReviewers,
-      'message': ?message,
-      'replaceReviewers': ?replaceReviewers,
+      if (addReviewers != null) 'addReviewers': addReviewers,
+      if (message != null) 'message': message,
+      if (replaceReviewers != null) 'replaceReviewers': replaceReviewers,
     };
   }
 }
@@ -9375,8 +9190,8 @@ class ReplaceReviewer {
     final addedReviewerEmail = this.addedReviewerEmail;
     final removedReviewerEmail = this.removedReviewerEmail;
     return {
-      'addedReviewerEmail': ?addedReviewerEmail,
-      'removedReviewerEmail': ?removedReviewerEmail,
+      if (addedReviewerEmail != null) 'addedReviewerEmail': addedReviewerEmail,
+      if (removedReviewerEmail != null) 'removedReviewerEmail': removedReviewerEmail,
     };
   }
 }
@@ -9502,17 +9317,17 @@ class Reply {
     final mentionedEmailAddresses = this.mentionedEmailAddresses;
     final modifiedTime = this.modifiedTime;
     return {
-      'action': ?action,
-      'assigneeEmailAddress': ?assigneeEmailAddress,
-      'author': ?author,
-      'content': ?content,
-      'createdTime': ?createdTime?.toUtc().toIso8601String(),
-      'deleted': ?deleted,
-      'htmlContent': ?htmlContent,
-      'id': ?id,
-      'kind': ?kind,
-      'mentionedEmailAddresses': ?mentionedEmailAddresses,
-      'modifiedTime': ?modifiedTime?.toUtc().toIso8601String(),
+      if (action != null) 'action': action,
+      if (assigneeEmailAddress != null) 'assigneeEmailAddress': assigneeEmailAddress,
+      if (author != null) 'author': author,
+      if (content != null) 'content': content,
+      if (createdTime?.toUtc().toIso8601String() case final v?) 'createdTime': v,
+      if (deleted != null) 'deleted': deleted,
+      if (htmlContent != null) 'htmlContent': htmlContent,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (mentionedEmailAddresses != null) 'mentionedEmailAddresses': mentionedEmailAddresses,
+      if (modifiedTime?.toUtc().toIso8601String() case final v?) 'modifiedTime': v,
     };
   }
 }
@@ -9558,9 +9373,9 @@ class ReplyList {
     final nextPageToken = this.nextPageToken;
     final replies = this.replies;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'replies': ?replies,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (replies != null) 'replies': replies,
     };
   }
 }
@@ -9623,10 +9438,10 @@ class ResolveAccessProposalRequest {
     final sendNotification = this.sendNotification;
     final view = this.view;
     return {
-      'action': ?action,
-      'role': ?role,
-      'sendNotification': ?sendNotification,
-      'view': ?view,
+      if (action != null) 'action': action,
+      if (role != null) 'role': role,
+      if (sendNotification != null) 'sendNotification': sendNotification,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -9664,7 +9479,7 @@ class ReviewerResponse {
     final kind = this.kind;
     final response = this.response;
     final reviewer = this.reviewer;
-    return {'kind': ?kind, 'response': ?response, 'reviewer': ?reviewer};
+    return {if (kind != null) 'kind': kind, if (response != null) 'response': response, if (reviewer != null) 'reviewer': reviewer};
   }
 }
 
@@ -9818,20 +9633,20 @@ class Revision {
     final publishedOutsideDomain = this.publishedOutsideDomain;
     final size = this.size;
     return {
-      'exportLinks': ?exportLinks,
-      'id': ?id,
-      'keepForever': ?keepForever,
-      'kind': ?kind,
-      'lastModifyingUser': ?lastModifyingUser,
-      'md5Checksum': ?md5Checksum,
-      'mimeType': ?mimeType,
-      'modifiedTime': ?modifiedTime?.toUtc().toIso8601String(),
-      'originalFilename': ?originalFilename,
-      'publishAuto': ?publishAuto,
-      'published': ?published,
-      'publishedLink': ?publishedLink,
-      'publishedOutsideDomain': ?publishedOutsideDomain,
-      'size': ?size,
+      if (exportLinks != null) 'exportLinks': exportLinks,
+      if (id != null) 'id': id,
+      if (keepForever != null) 'keepForever': keepForever,
+      if (kind != null) 'kind': kind,
+      if (lastModifyingUser != null) 'lastModifyingUser': lastModifyingUser,
+      if (md5Checksum != null) 'md5Checksum': md5Checksum,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (modifiedTime?.toUtc().toIso8601String() case final v?) 'modifiedTime': v,
+      if (originalFilename != null) 'originalFilename': originalFilename,
+      if (publishAuto != null) 'publishAuto': publishAuto,
+      if (published != null) 'published': published,
+      if (publishedLink != null) 'publishedLink': publishedLink,
+      if (publishedOutsideDomain != null) 'publishedOutsideDomain': publishedOutsideDomain,
+      if (size != null) 'size': size,
     };
   }
 }
@@ -9878,9 +9693,9 @@ class RevisionList {
     final nextPageToken = this.nextPageToken;
     final revisions = this.revisions;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'revisions': ?revisions,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (revisions != null) 'revisions': revisions,
     };
   }
 }
@@ -9948,11 +9763,11 @@ class StartApprovalRequest {
     final message = this.message;
     final reviewerEmails = this.reviewerEmails;
     return {
-      'dueTime': ?dueTime,
-      'fileContentChangeBehavior': ?fileContentChangeBehavior,
-      'lockFile': ?lockFile,
-      'message': ?message,
-      'reviewerEmails': ?reviewerEmails,
+      if (dueTime != null) 'dueTime': dueTime,
+      if (fileContentChangeBehavior != null) 'fileContentChangeBehavior': fileContentChangeBehavior,
+      if (lockFile != null) 'lockFile': lockFile,
+      if (message != null) 'message': message,
+      if (reviewerEmails != null) 'reviewerEmails': reviewerEmails,
     };
   }
 }
@@ -9979,7 +9794,7 @@ class StartPageToken {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final startPageToken = this.startPageToken;
-    return {'kind': ?kind, 'startPageToken': ?startPageToken};
+    return {if (kind != null) 'kind': kind, if (startPageToken != null) 'startPageToken': startPageToken};
   }
 }
 
@@ -10042,10 +9857,10 @@ class TeamDriveBackgroundImageFile {
     final xCoordinate = this.xCoordinate;
     final yCoordinate = this.yCoordinate;
     return {
-      'id': ?id,
-      'width': ?width,
-      'xCoordinate': ?xCoordinate,
-      'yCoordinate': ?yCoordinate,
+      if (id != null) 'id': id,
+      if (width != null) 'width': width,
+      if (xCoordinate != null) 'xCoordinate': xCoordinate,
+      if (yCoordinate != null) 'yCoordinate': yCoordinate,
     };
   }
 }
@@ -10226,32 +10041,28 @@ class TeamDriveCapabilities {
     final canShare = this.canShare;
     final canTrashChildren = this.canTrashChildren;
     return {
-      'canAddChildren': ?canAddChildren,
-      'canChangeCopyRequiresWriterPermissionRestriction':
-          ?canChangeCopyRequiresWriterPermissionRestriction,
-      'canChangeDomainUsersOnlyRestriction':
-          ?canChangeDomainUsersOnlyRestriction,
-      'canChangeDownloadRestriction': ?canChangeDownloadRestriction,
-      'canChangeSharingFoldersRequiresOrganizerPermissionRestriction':
-          ?canChangeSharingFoldersRequiresOrganizerPermissionRestriction,
-      'canChangeTeamDriveBackground': ?canChangeTeamDriveBackground,
-      'canChangeTeamMembersOnlyRestriction':
-          ?canChangeTeamMembersOnlyRestriction,
-      'canComment': ?canComment,
-      'canCopy': ?canCopy,
-      'canDeleteChildren': ?canDeleteChildren,
-      'canDeleteTeamDrive': ?canDeleteTeamDrive,
-      'canDownload': ?canDownload,
-      'canEdit': ?canEdit,
-      'canListChildren': ?canListChildren,
-      'canManageMembers': ?canManageMembers,
-      'canReadRevisions': ?canReadRevisions,
-      'canRemoveChildren': ?canRemoveChildren,
-      'canRename': ?canRename,
-      'canRenameTeamDrive': ?canRenameTeamDrive,
-      'canResetTeamDriveRestrictions': ?canResetTeamDriveRestrictions,
-      'canShare': ?canShare,
-      'canTrashChildren': ?canTrashChildren,
+      if (canAddChildren != null) 'canAddChildren': canAddChildren,
+      if (canChangeCopyRequiresWriterPermissionRestriction != null) 'canChangeCopyRequiresWriterPermissionRestriction': canChangeCopyRequiresWriterPermissionRestriction,
+      if (canChangeDomainUsersOnlyRestriction != null) 'canChangeDomainUsersOnlyRestriction': canChangeDomainUsersOnlyRestriction,
+      if (canChangeDownloadRestriction != null) 'canChangeDownloadRestriction': canChangeDownloadRestriction,
+      if (canChangeSharingFoldersRequiresOrganizerPermissionRestriction != null) 'canChangeSharingFoldersRequiresOrganizerPermissionRestriction': canChangeSharingFoldersRequiresOrganizerPermissionRestriction,
+      if (canChangeTeamDriveBackground != null) 'canChangeTeamDriveBackground': canChangeTeamDriveBackground,
+      if (canChangeTeamMembersOnlyRestriction != null) 'canChangeTeamMembersOnlyRestriction': canChangeTeamMembersOnlyRestriction,
+      if (canComment != null) 'canComment': canComment,
+      if (canCopy != null) 'canCopy': canCopy,
+      if (canDeleteChildren != null) 'canDeleteChildren': canDeleteChildren,
+      if (canDeleteTeamDrive != null) 'canDeleteTeamDrive': canDeleteTeamDrive,
+      if (canDownload != null) 'canDownload': canDownload,
+      if (canEdit != null) 'canEdit': canEdit,
+      if (canListChildren != null) 'canListChildren': canListChildren,
+      if (canManageMembers != null) 'canManageMembers': canManageMembers,
+      if (canReadRevisions != null) 'canReadRevisions': canReadRevisions,
+      if (canRemoveChildren != null) 'canRemoveChildren': canRemoveChildren,
+      if (canRename != null) 'canRename': canRename,
+      if (canRenameTeamDrive != null) 'canRenameTeamDrive': canRenameTeamDrive,
+      if (canResetTeamDriveRestrictions != null) 'canResetTeamDriveRestrictions': canResetTeamDriveRestrictions,
+      if (canShare != null) 'canShare': canShare,
+      if (canTrashChildren != null) 'canTrashChildren': canTrashChildren,
     };
   }
 }
@@ -10326,13 +10137,12 @@ class TeamDriveRestrictions {
         this.sharingFoldersRequiresOrganizerPermission;
     final teamMembersOnly = this.teamMembersOnly;
     return {
-      'adminManagedRestrictions': ?adminManagedRestrictions,
-      'copyRequiresWriterPermission': ?copyRequiresWriterPermission,
-      'domainUsersOnly': ?domainUsersOnly,
-      'downloadRestriction': ?downloadRestriction,
-      'sharingFoldersRequiresOrganizerPermission':
-          ?sharingFoldersRequiresOrganizerPermission,
-      'teamMembersOnly': ?teamMembersOnly,
+      if (adminManagedRestrictions != null) 'adminManagedRestrictions': adminManagedRestrictions,
+      if (copyRequiresWriterPermission != null) 'copyRequiresWriterPermission': copyRequiresWriterPermission,
+      if (domainUsersOnly != null) 'domainUsersOnly': domainUsersOnly,
+      if (downloadRestriction != null) 'downloadRestriction': downloadRestriction,
+      if (sharingFoldersRequiresOrganizerPermission != null) 'sharingFoldersRequiresOrganizerPermission': sharingFoldersRequiresOrganizerPermission,
+      if (teamMembersOnly != null) 'teamMembersOnly': teamMembersOnly,
     };
   }
 }
@@ -10448,17 +10258,17 @@ class TeamDrive {
     final restrictions = this.restrictions;
     final themeId = this.themeId;
     return {
-      'backgroundImageFile': ?backgroundImageFile,
-      'backgroundImageLink': ?backgroundImageLink,
-      'capabilities': ?capabilities,
-      'colorRgb': ?colorRgb,
-      'createdTime': ?createdTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'kind': ?kind,
-      'name': ?name,
-      'orgUnitId': ?orgUnitId,
-      'restrictions': ?restrictions,
-      'themeId': ?themeId,
+      if (backgroundImageFile != null) 'backgroundImageFile': backgroundImageFile,
+      if (backgroundImageLink != null) 'backgroundImageLink': backgroundImageLink,
+      if (capabilities != null) 'capabilities': capabilities,
+      if (colorRgb != null) 'colorRgb': colorRgb,
+      if (createdTime?.toUtc().toIso8601String() case final v?) 'createdTime': v,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (orgUnitId != null) 'orgUnitId': orgUnitId,
+      if (restrictions != null) 'restrictions': restrictions,
+      if (themeId != null) 'themeId': themeId,
     };
   }
 }
@@ -10505,9 +10315,9 @@ class TeamDriveList {
     final nextPageToken = this.nextPageToken;
     final teamDrives = this.teamDrives;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'teamDrives': ?teamDrives,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (teamDrives != null) 'teamDrives': teamDrives,
     };
   }
 }
@@ -10576,12 +10386,12 @@ class User {
     final permissionId = this.permissionId;
     final photoLink = this.photoLink;
     return {
-      'displayName': ?displayName,
-      'emailAddress': ?emailAddress,
-      'kind': ?kind,
-      'me': ?me,
-      'permissionId': ?permissionId,
-      'photoLink': ?photoLink,
+      if (displayName != null) 'displayName': displayName,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (kind != null) 'kind': kind,
+      if (me != null) 'me': me,
+      if (permissionId != null) 'permissionId': permissionId,
+      if (photoLink != null) 'photoLink': photoLink,
     };
   }
 }

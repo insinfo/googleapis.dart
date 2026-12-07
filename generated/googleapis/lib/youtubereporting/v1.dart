@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -119,10 +119,8 @@ class JobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/jobs';
@@ -162,10 +160,8 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/jobs/' + commons.escapeVariable('$jobId');
@@ -204,10 +200,8 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/jobs/' + commons.escapeVariable('$jobId');
@@ -258,15 +252,11 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeSystemManaged': ?includeSystemManaged == null
-          ? null
-          : ['${includeSystemManaged}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeSystemManaged != null) 'includeSystemManaged': ['${includeSystemManaged}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/jobs';
@@ -316,10 +306,8 @@ class JobsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -386,17 +374,13 @@ class JobsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'createdAfter': ?createdAfter == null ? null : [createdAfter],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startTimeAtOrAfter': ?startTimeAtOrAfter == null
-          ? null
-          : [startTimeAtOrAfter],
-      'startTimeBefore': ?startTimeBefore == null ? null : [startTimeBefore],
-      'fields': ?$fields == null ? null : [$fields],
+      if (createdAfter != null) 'createdAfter': [createdAfter],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startTimeAtOrAfter != null) 'startTimeAtOrAfter': [startTimeAtOrAfter],
+      if (startTimeBefore != null) 'startTimeBefore': [startTimeBefore],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/jobs/' + commons.escapeVariable('$jobId') + '/reports';
@@ -450,7 +434,7 @@ class MediaResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/media/' + core.Uri.encodeFull('$resourceName');
@@ -514,15 +498,11 @@ class ReportTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeSystemManaged': ?includeSystemManaged == null
-          ? null
-          : ['${includeSystemManaged}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeSystemManaged != null) 'includeSystemManaged': ['${includeSystemManaged}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/reportTypes';
@@ -638,13 +618,13 @@ class GdataBlobstore2Info {
     final uploadFragmentListCreationInfo = this.uploadFragmentListCreationInfo;
     final uploadMetadataContainer = this.uploadMetadataContainer;
     return {
-      'blobGeneration': ?blobGeneration,
-      'blobId': ?blobId,
-      'downloadExternalReadToken': ?downloadExternalReadToken,
-      'downloadReadHandle': ?downloadReadHandle,
-      'readToken': ?readToken,
-      'uploadFragmentListCreationInfo': ?uploadFragmentListCreationInfo,
-      'uploadMetadataContainer': ?uploadMetadataContainer,
+      if (blobGeneration != null) 'blobGeneration': blobGeneration,
+      if (blobId != null) 'blobId': blobId,
+      if (downloadExternalReadToken != null) 'downloadExternalReadToken': downloadExternalReadToken,
+      if (downloadReadHandle != null) 'downloadReadHandle': downloadReadHandle,
+      if (readToken != null) 'readToken': readToken,
+      if (uploadFragmentListCreationInfo != null) 'uploadFragmentListCreationInfo': uploadFragmentListCreationInfo,
+      if (uploadMetadataContainer != null) 'uploadMetadataContainer': uploadMetadataContainer,
     };
   }
 }
@@ -784,17 +764,17 @@ class GdataCompositeMedia {
     final referenceType = this.referenceType;
     final sha1Hash = this.sha1Hash;
     return {
-      'blobRef': ?blobRef,
-      'blobstore2Info': ?blobstore2Info,
-      'cosmoBinaryReference': ?cosmoBinaryReference,
-      'crc32cHash': ?crc32cHash,
-      'inline': ?inline,
-      'length': ?length,
-      'md5Hash': ?md5Hash,
-      'objectId': ?objectId,
-      'path': ?path,
-      'referenceType': ?referenceType,
-      'sha1Hash': ?sha1Hash,
+      if (blobRef != null) 'blobRef': blobRef,
+      if (blobstore2Info != null) 'blobstore2Info': blobstore2Info,
+      if (cosmoBinaryReference != null) 'cosmoBinaryReference': cosmoBinaryReference,
+      if (crc32cHash != null) 'crc32cHash': crc32cHash,
+      if (inline != null) 'inline': inline,
+      if (length != null) 'length': length,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (objectId != null) 'objectId': objectId,
+      if (path != null) 'path': path,
+      if (referenceType != null) 'referenceType': referenceType,
+      if (sha1Hash != null) 'sha1Hash': sha1Hash,
     };
   }
 }
@@ -862,13 +842,13 @@ class GdataContentTypeInfo {
     final fromUrlPath = this.fromUrlPath;
     final fusionIdDetectionMetadata = this.fusionIdDetectionMetadata;
     return {
-      'bestGuess': ?bestGuess,
-      'fromBytes': ?fromBytes,
-      'fromFileName': ?fromFileName,
-      'fromFusionId': ?fromFusionId,
-      'fromHeader': ?fromHeader,
-      'fromUrlPath': ?fromUrlPath,
-      'fusionIdDetectionMetadata': ?fusionIdDetectionMetadata,
+      if (bestGuess != null) 'bestGuess': bestGuess,
+      if (fromBytes != null) 'fromBytes': fromBytes,
+      if (fromFileName != null) 'fromFileName': fromFileName,
+      if (fromFusionId != null) 'fromFusionId': fromFusionId,
+      if (fromHeader != null) 'fromHeader': fromHeader,
+      if (fromUrlPath != null) 'fromUrlPath': fromUrlPath,
+      if (fusionIdDetectionMetadata != null) 'fusionIdDetectionMetadata': fusionIdDetectionMetadata,
     };
   }
 }
@@ -923,11 +903,11 @@ class GdataDiffChecksumsResponse {
     final objectSizeBytes = this.objectSizeBytes;
     final objectVersion = this.objectVersion;
     return {
-      'checksumsLocation': ?checksumsLocation,
-      'chunkSizeBytes': ?chunkSizeBytes,
-      'objectLocation': ?objectLocation,
-      'objectSizeBytes': ?objectSizeBytes,
-      'objectVersion': ?objectVersion,
+      if (checksumsLocation != null) 'checksumsLocation': checksumsLocation,
+      if (chunkSizeBytes != null) 'chunkSizeBytes': chunkSizeBytes,
+      if (objectLocation != null) 'objectLocation': objectLocation,
+      if (objectSizeBytes != null) 'objectSizeBytes': objectSizeBytes,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -950,7 +930,7 @@ class GdataDiffDownloadResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectLocation = this.objectLocation;
-    return {'objectLocation': ?objectLocation};
+    return {if (objectLocation != null) 'objectLocation': objectLocation};
   }
 }
 
@@ -991,9 +971,9 @@ class GdataDiffUploadRequest {
     final objectInfo = this.objectInfo;
     final objectVersion = this.objectVersion;
     return {
-      'checksumsInfo': ?checksumsInfo,
-      'objectInfo': ?objectInfo,
-      'objectVersion': ?objectVersion,
+      if (checksumsInfo != null) 'checksumsInfo': checksumsInfo,
+      if (objectInfo != null) 'objectInfo': objectInfo,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -1021,7 +1001,7 @@ class GdataDiffUploadResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final objectVersion = this.objectVersion;
     final originalObject = this.originalObject;
-    return {'objectVersion': ?objectVersion, 'originalObject': ?originalObject};
+    return {if (objectVersion != null) 'objectVersion': objectVersion, if (originalObject != null) 'originalObject': originalObject};
   }
 }
 
@@ -1045,8 +1025,8 @@ class GdataDiffVersionResponse {
     final objectSizeBytes = this.objectSizeBytes;
     final objectVersion = this.objectVersion;
     return {
-      'objectSizeBytes': ?objectSizeBytes,
-      'objectVersion': ?objectVersion,
+      if (objectSizeBytes != null) 'objectSizeBytes': objectSizeBytes,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -1071,8 +1051,8 @@ class GdataDownloadParameters {
     final allowGzipCompression = this.allowGzipCompression;
     final ignoreRange = this.ignoreRange;
     return {
-      'allowGzipCompression': ?allowGzipCompression,
-      'ignoreRange': ?ignoreRange,
+      if (allowGzipCompression != null) 'allowGzipCompression': allowGzipCompression,
+      if (ignoreRange != null) 'ignoreRange': ignoreRange,
     };
   }
 }
@@ -1424,37 +1404,37 @@ class GdataMedia {
     final timestamp = this.timestamp;
     final token = this.token;
     return {
-      'algorithm': ?algorithm,
-      'bigstoreObjectRef': ?bigstoreObjectRef,
-      'blobRef': ?blobRef,
-      'blobstore2Info': ?blobstore2Info,
-      'compositeMedia': ?compositeMedia,
-      'contentType': ?contentType,
-      'contentTypeInfo': ?contentTypeInfo,
-      'cosmoBinaryReference': ?cosmoBinaryReference,
-      'crc32cHash': ?crc32cHash,
-      'diffChecksumsResponse': ?diffChecksumsResponse,
-      'diffDownloadResponse': ?diffDownloadResponse,
-      'diffUploadRequest': ?diffUploadRequest,
-      'diffUploadResponse': ?diffUploadResponse,
-      'diffVersionResponse': ?diffVersionResponse,
-      'downloadParameters': ?downloadParameters,
-      'filename': ?filename,
-      'hash': ?hash,
-      'hashVerified': ?hashVerified,
-      'inline': ?inline,
-      'isPotentialRetry': ?isPotentialRetry,
-      'length': ?length,
-      'md5Hash': ?md5Hash,
-      'mediaId': ?mediaId,
-      'objectId': ?objectId,
-      'path': ?path,
-      'referenceType': ?referenceType,
-      'sha1Hash': ?sha1Hash,
-      'sha256Hash': ?sha256Hash,
-      'sha512Hash': ?sha512Hash,
-      'timestamp': ?timestamp,
-      'token': ?token,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (bigstoreObjectRef != null) 'bigstoreObjectRef': bigstoreObjectRef,
+      if (blobRef != null) 'blobRef': blobRef,
+      if (blobstore2Info != null) 'blobstore2Info': blobstore2Info,
+      if (compositeMedia != null) 'compositeMedia': compositeMedia,
+      if (contentType != null) 'contentType': contentType,
+      if (contentTypeInfo != null) 'contentTypeInfo': contentTypeInfo,
+      if (cosmoBinaryReference != null) 'cosmoBinaryReference': cosmoBinaryReference,
+      if (crc32cHash != null) 'crc32cHash': crc32cHash,
+      if (diffChecksumsResponse != null) 'diffChecksumsResponse': diffChecksumsResponse,
+      if (diffDownloadResponse != null) 'diffDownloadResponse': diffDownloadResponse,
+      if (diffUploadRequest != null) 'diffUploadRequest': diffUploadRequest,
+      if (diffUploadResponse != null) 'diffUploadResponse': diffUploadResponse,
+      if (diffVersionResponse != null) 'diffVersionResponse': diffVersionResponse,
+      if (downloadParameters != null) 'downloadParameters': downloadParameters,
+      if (filename != null) 'filename': filename,
+      if (hash != null) 'hash': hash,
+      if (hashVerified != null) 'hashVerified': hashVerified,
+      if (inline != null) 'inline': inline,
+      if (isPotentialRetry != null) 'isPotentialRetry': isPotentialRetry,
+      if (length != null) 'length': length,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (mediaId != null) 'mediaId': mediaId,
+      if (objectId != null) 'objectId': objectId,
+      if (path != null) 'path': path,
+      if (referenceType != null) 'referenceType': referenceType,
+      if (sha1Hash != null) 'sha1Hash': sha1Hash,
+      if (sha256Hash != null) 'sha256Hash': sha256Hash,
+      if (sha512Hash != null) 'sha512Hash': sha512Hash,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -1484,9 +1464,9 @@ class GdataObjectId {
     final generation = this.generation;
     final objectName = this.objectName;
     return {
-      'bucketName': ?bucketName,
-      'generation': ?generation,
-      'objectName': ?objectName,
+      if (bucketName != null) 'bucketName': bucketName,
+      if (generation != null) 'generation': generation,
+      if (objectName != null) 'objectName': objectName,
     };
   }
 }
@@ -1547,12 +1527,12 @@ class Job {
     final reportTypeId = this.reportTypeId;
     final systemManaged = this.systemManaged;
     return {
-      'createTime': ?createTime,
-      'expireTime': ?expireTime,
-      'id': ?id,
-      'name': ?name,
-      'reportTypeId': ?reportTypeId,
-      'systemManaged': ?systemManaged,
+      if (createTime != null) 'createTime': createTime,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (reportTypeId != null) 'reportTypeId': reportTypeId,
+      if (systemManaged != null) 'systemManaged': systemManaged,
     };
   }
 }
@@ -1584,7 +1564,7 @@ class ListJobsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final jobs = this.jobs;
     final nextPageToken = this.nextPageToken;
-    return {'jobs': ?jobs, 'nextPageToken': ?nextPageToken};
+    return {if (jobs != null) 'jobs': jobs, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1617,7 +1597,7 @@ class ListReportTypesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reportTypes = this.reportTypes;
-    return {'nextPageToken': ?nextPageToken, 'reportTypes': ?reportTypes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reportTypes != null) 'reportTypes': reportTypes};
   }
 }
 
@@ -1649,7 +1629,7 @@ class ListReportsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reports = this.reports;
-    return {'nextPageToken': ?nextPageToken, 'reports': ?reports};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reports != null) 'reports': reports};
   }
 }
 
@@ -1713,13 +1693,13 @@ class Report {
     final jobId = this.jobId;
     final startTime = this.startTime;
     return {
-      'createTime': ?createTime,
-      'downloadUrl': ?downloadUrl,
-      'endTime': ?endTime,
-      'id': ?id,
-      'jobExpireTime': ?jobExpireTime,
-      'jobId': ?jobId,
-      'startTime': ?startTime,
+      if (createTime != null) 'createTime': createTime,
+      if (downloadUrl != null) 'downloadUrl': downloadUrl,
+      if (endTime != null) 'endTime': endTime,
+      if (id != null) 'id': id,
+      if (jobExpireTime != null) 'jobExpireTime': jobExpireTime,
+      if (jobId != null) 'jobId': jobId,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -1761,10 +1741,10 @@ class ReportType {
     final name = this.name;
     final systemManaged = this.systemManaged;
     return {
-      'deprecateTime': ?deprecateTime,
-      'id': ?id,
-      'name': ?name,
-      'systemManaged': ?systemManaged,
+      if (deprecateTime != null) 'deprecateTime': deprecateTime,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (systemManaged != null) 'systemManaged': systemManaged,
     };
   }
 }

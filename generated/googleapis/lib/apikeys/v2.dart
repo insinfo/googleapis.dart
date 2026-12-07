@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages the API keys associated with developer projects.
@@ -116,8 +116,8 @@ class KeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'keyString': ?keyString == null ? null : [keyString],
-      'fields': ?$fields == null ? null : [$fields],
+      if (keyString != null) 'keyString': [keyString],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/keys:lookupKey';
@@ -160,7 +160,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -236,8 +236,8 @@ class ProjectsLocationsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'keyId': ?keyId == null ? null : [keyId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (keyId != null) 'keyId': [keyId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/keys';
@@ -293,11 +293,9 @@ class ProjectsLocationsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'checkExistingUsage': ?checkExistingUsage == null
-          ? null
-          : [checkExistingUsage],
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (checkExistingUsage != null) 'checkExistingUsage': [checkExistingUsage],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -334,7 +332,7 @@ class ProjectsLocationsKeysResource {
   /// this method will complete with the same error.
   async.Future<V2Key> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -373,7 +371,7 @@ class ProjectsLocationsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/keyString';
@@ -426,10 +424,10 @@ class ProjectsLocationsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/keys';
@@ -499,11 +497,9 @@ class ProjectsLocationsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'checkExistingUsage': ?checkExistingUsage == null
-          ? null
-          : [checkExistingUsage],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (checkExistingUsage != null) 'checkExistingUsage': [checkExistingUsage],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -547,7 +543,7 @@ class ProjectsLocationsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':undelete';
@@ -631,11 +627,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -672,7 +668,7 @@ class V2AndroidApplication {
   core.Map<core.String, core.dynamic> toJson() {
     final packageName = this.packageName;
     final sha1Fingerprint = this.sha1Fingerprint;
-    return {'packageName': ?packageName, 'sha1Fingerprint': ?sha1Fingerprint};
+    return {if (packageName != null) 'packageName': packageName, if (sha1Fingerprint != null) 'sha1Fingerprint': sha1Fingerprint};
   }
 }
 
@@ -697,7 +693,7 @@ class V2AndroidKeyRestrictions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedApplications = this.allowedApplications;
-    return {'allowedApplications': ?allowedApplications};
+    return {if (allowedApplications != null) 'allowedApplications': allowedApplications};
   }
 }
 
@@ -737,7 +733,7 @@ class V2ApiTarget {
   core.Map<core.String, core.dynamic> toJson() {
     final methods = this.methods;
     final service = this.service;
-    return {'methods': ?methods, 'service': ?service};
+    return {if (methods != null) 'methods': methods, if (service != null) 'service': service};
   }
 }
 
@@ -758,7 +754,7 @@ class V2BrowserKeyRestrictions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedReferrers = this.allowedReferrers;
-    return {'allowedReferrers': ?allowedReferrers};
+    return {if (allowedReferrers != null) 'allowedReferrers': allowedReferrers};
   }
 }
 
@@ -774,7 +770,7 @@ class V2GetKeyStringResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keyString = this.keyString;
-    return {'keyString': ?keyString};
+    return {if (keyString != null) 'keyString': keyString};
   }
 }
 
@@ -794,7 +790,7 @@ class V2IosKeyRestrictions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedBundleIds = this.allowedBundleIds;
-    return {'allowedBundleIds': ?allowedBundleIds};
+    return {if (allowedBundleIds != null) 'allowedBundleIds': allowedBundleIds};
   }
 }
 
@@ -915,17 +911,17 @@ class V2Key {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'annotations': ?annotations,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'keyString': ?keyString,
-      'name': ?name,
-      'restrictions': ?restrictions,
-      'serviceAccountEmail': ?serviceAccountEmail,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (annotations != null) 'annotations': annotations,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (keyString != null) 'keyString': keyString,
+      if (name != null) 'name': name,
+      if (restrictions != null) 'restrictions': restrictions,
+      if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -954,7 +950,7 @@ class V2ListKeysResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final keys = this.keys;
     final nextPageToken = this.nextPageToken;
-    return {'keys': ?keys, 'nextPageToken': ?nextPageToken};
+    return {if (keys != null) 'keys': keys, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -979,7 +975,7 @@ class V2LookupKeyResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final parent = this.parent;
-    return {'name': ?name, 'parent': ?parent};
+    return {if (name != null) 'name': name, if (parent != null) 'parent': parent};
   }
 }
 
@@ -1054,11 +1050,11 @@ class V2Restrictions {
     final iosKeyRestrictions = this.iosKeyRestrictions;
     final serverKeyRestrictions = this.serverKeyRestrictions;
     return {
-      'androidKeyRestrictions': ?androidKeyRestrictions,
-      'apiTargets': ?apiTargets,
-      'browserKeyRestrictions': ?browserKeyRestrictions,
-      'iosKeyRestrictions': ?iosKeyRestrictions,
-      'serverKeyRestrictions': ?serverKeyRestrictions,
+      if (androidKeyRestrictions != null) 'androidKeyRestrictions': androidKeyRestrictions,
+      if (apiTargets != null) 'apiTargets': apiTargets,
+      if (browserKeyRestrictions != null) 'browserKeyRestrictions': browserKeyRestrictions,
+      if (iosKeyRestrictions != null) 'iosKeyRestrictions': iosKeyRestrictions,
+      if (serverKeyRestrictions != null) 'serverKeyRestrictions': serverKeyRestrictions,
     };
   }
 }
@@ -1080,7 +1076,7 @@ class V2ServerKeyRestrictions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedIps = this.allowedIps;
-    return {'allowedIps': ?allowedIps};
+    return {if (allowedIps != null) 'allowedIps': allowedIps};
   }
 }
 

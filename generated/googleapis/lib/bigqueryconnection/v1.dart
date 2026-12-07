@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Allows users to manage BigQuery connections to external data sources.
@@ -128,8 +128,8 @@ class ProjectsLocationsConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'connectionId': ?connectionId == null ? null : [connectionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (connectionId != null) 'connectionId': [connectionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connections';
@@ -166,7 +166,7 @@ class ProjectsLocationsConnectionsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -200,7 +200,7 @@ class ProjectsLocationsConnectionsResource {
   /// this method will complete with the same error.
   async.Future<Connection> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -248,7 +248,7 @@ class ProjectsLocationsConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -291,9 +291,9 @@ class ProjectsLocationsConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connections';
@@ -343,8 +343,8 @@ class ProjectsLocationsConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -393,7 +393,7 @@ class ProjectsLocationsConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -442,7 +442,7 @@ class ProjectsLocationsConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -504,7 +504,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -539,7 +539,7 @@ class AwsAccessRole {
   core.Map<core.String, core.dynamic> toJson() {
     final iamRoleId = this.iamRoleId;
     final identity = this.identity;
-    return {'iamRoleId': ?iamRoleId, 'identity': ?identity};
+    return {if (iamRoleId != null) 'iamRoleId': iamRoleId, if (identity != null) 'identity': identity};
   }
 }
 
@@ -575,8 +575,8 @@ class AwsProperties {
     final accessRole = this.accessRole;
     final crossCloudCacheOptions = this.crossCloudCacheOptions;
     return {
-      'accessRole': ?accessRole,
-      'crossCloudCacheOptions': ?crossCloudCacheOptions,
+      if (accessRole != null) 'accessRole': accessRole,
+      if (crossCloudCacheOptions != null) 'crossCloudCacheOptions': crossCloudCacheOptions,
     };
   }
 }
@@ -661,14 +661,14 @@ class AzureProperties {
     final objectId = this.objectId;
     final redirectUri = this.redirectUri;
     return {
-      'application': ?application,
-      'clientId': ?clientId,
-      'crossCloudCacheOptions': ?crossCloudCacheOptions,
-      'customerTenantId': ?customerTenantId,
-      'federatedApplicationClientId': ?federatedApplicationClientId,
-      'identity': ?identity,
-      'objectId': ?objectId,
-      'redirectUri': ?redirectUri,
+      if (application != null) 'application': application,
+      if (clientId != null) 'clientId': clientId,
+      if (crossCloudCacheOptions != null) 'crossCloudCacheOptions': crossCloudCacheOptions,
+      if (customerTenantId != null) 'customerTenantId': customerTenantId,
+      if (federatedApplicationClientId != null) 'federatedApplicationClientId': federatedApplicationClientId,
+      if (identity != null) 'identity': identity,
+      if (objectId != null) 'objectId': objectId,
+      if (redirectUri != null) 'redirectUri': redirectUri,
     };
   }
 }
@@ -772,7 +772,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -798,7 +798,7 @@ class CloudResourceProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serviceAccountId = this.serviceAccountId;
-    return {'serviceAccountId': ?serviceAccountId};
+    return {if (serviceAccountId != null) 'serviceAccountId': serviceAccountId};
   }
 }
 
@@ -874,12 +874,12 @@ class CloudSpannerProperties {
     final useParallelism = this.useParallelism;
     final useServerlessAnalytics = this.useServerlessAnalytics;
     return {
-      'database': ?database,
-      'databaseRole': ?databaseRole,
-      'maxParallelism': ?maxParallelism,
-      'useDataBoost': ?useDataBoost,
-      'useParallelism': ?useParallelism,
-      'useServerlessAnalytics': ?useServerlessAnalytics,
+      if (database != null) 'database': database,
+      if (databaseRole != null) 'databaseRole': databaseRole,
+      if (maxParallelism != null) 'maxParallelism': maxParallelism,
+      if (useDataBoost != null) 'useDataBoost': useDataBoost,
+      if (useParallelism != null) 'useParallelism': useParallelism,
+      if (useServerlessAnalytics != null) 'useServerlessAnalytics': useServerlessAnalytics,
     };
   }
 }
@@ -903,7 +903,7 @@ class CloudSqlCredential {
   core.Map<core.String, core.dynamic> toJson() {
     final password = this.password;
     final username = this.username;
-    return {'password': ?password, 'username': ?username};
+    return {if (password != null) 'password': password, if (username != null) 'username': username};
   }
 }
 
@@ -964,11 +964,11 @@ class CloudSqlProperties {
     final serviceAccountId = this.serviceAccountId;
     final type = this.type;
     return {
-      'credential': ?credential,
-      'database': ?database,
-      'instanceId': ?instanceId,
-      'serviceAccountId': ?serviceAccountId,
-      'type': ?type,
+      if (credential != null) 'credential': credential,
+      if (database != null) 'database': database,
+      if (instanceId != null) 'instanceId': instanceId,
+      if (serviceAccountId != null) 'serviceAccountId': serviceAccountId,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1129,21 +1129,21 @@ class Connection {
     final salesforceDataCloud = this.salesforceDataCloud;
     final spark = this.spark;
     return {
-      'aws': ?aws,
-      'azure': ?azure,
-      'cloudResource': ?cloudResource,
-      'cloudSpanner': ?cloudSpanner,
-      'cloudSql': ?cloudSql,
-      'configuration': ?configuration,
-      'creationTime': ?creationTime,
-      'description': ?description,
-      'friendlyName': ?friendlyName,
-      'hasCredential': ?hasCredential,
-      'kmsKeyName': ?kmsKeyName,
-      'lastModifiedTime': ?lastModifiedTime,
-      'name': ?name,
-      'salesforceDataCloud': ?salesforceDataCloud,
-      'spark': ?spark,
+      if (aws != null) 'aws': aws,
+      if (azure != null) 'azure': azure,
+      if (cloudResource != null) 'cloudResource': cloudResource,
+      if (cloudSpanner != null) 'cloudSpanner': cloudSpanner,
+      if (cloudSql != null) 'cloudSql': cloudSql,
+      if (configuration != null) 'configuration': configuration,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (description != null) 'description': description,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (hasCredential != null) 'hasCredential': hasCredential,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (name != null) 'name': name,
+      if (salesforceDataCloud != null) 'salesforceDataCloud': salesforceDataCloud,
+      if (spark != null) 'spark': spark,
     };
   }
 }
@@ -1242,13 +1242,13 @@ class ConnectorConfiguration {
     final parameters = this.parameters;
     final tls = this.tls;
     return {
-      'asset': ?asset,
-      'authentication': ?authentication,
-      'connectorId': ?connectorId,
-      'endpoint': ?endpoint,
-      'network': ?network,
-      'parameters': ?parameters,
-      'tls': ?tls,
+      if (asset != null) 'asset': asset,
+      if (authentication != null) 'authentication': authentication,
+      if (connectorId != null) 'connectorId': connectorId,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (network != null) 'network': network,
+      if (parameters != null) 'parameters': parameters,
+      if (tls != null) 'tls': tls,
     };
   }
 }
@@ -1278,7 +1278,7 @@ class ConnectorConfigurationAsset {
   core.Map<core.String, core.dynamic> toJson() {
     final database = this.database;
     final googleCloudResource = this.googleCloudResource;
-    return {'database': ?database, 'googleCloudResource': ?googleCloudResource};
+    return {if (database != null) 'database': database, if (googleCloudResource != null) 'googleCloudResource': googleCloudResource};
   }
 }
 
@@ -1339,9 +1339,9 @@ class ConnectorConfigurationAuthentication {
     final serviceAccount = this.serviceAccount;
     final usernamePassword = this.usernamePassword;
     return {
-      'parameters': ?parameters,
-      'serviceAccount': ?serviceAccount,
-      'usernamePassword': ?usernamePassword,
+      if (parameters != null) 'parameters': parameters,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (usernamePassword != null) 'usernamePassword': usernamePassword,
     };
   }
 }
@@ -1360,7 +1360,7 @@ class ConnectorConfigurationEndpoint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hostPort = this.hostPort;
-    return {'hostPort': ?hostPort};
+    return {if (hostPort != null) 'hostPort': hostPort};
   }
 }
 
@@ -1383,7 +1383,7 @@ class ConnectorConfigurationNetwork {
 
   core.Map<core.String, core.dynamic> toJson() {
     final privateServiceConnect = this.privateServiceConnect;
-    return {'privateServiceConnect': ?privateServiceConnect};
+    return {if (privateServiceConnect != null) 'privateServiceConnect': privateServiceConnect};
   }
 }
 
@@ -1434,11 +1434,11 @@ class ConnectorConfigurationParameterValue {
     final secretValue = this.secretValue;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'doubleValue': ?doubleValue,
-      'int32Value': ?int32Value,
-      'secretValue': ?secretValue,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (int32Value != null) 'int32Value': int32Value,
+      if (secretValue != null) 'secretValue': secretValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -1458,7 +1458,7 @@ class ConnectorConfigurationPrivateServiceConnect {
 
   core.Map<core.String, core.dynamic> toJson() {
     final networkAttachment = this.networkAttachment;
-    return {'networkAttachment': ?networkAttachment};
+    return {if (networkAttachment != null) 'networkAttachment': networkAttachment};
   }
 }
 
@@ -1491,7 +1491,7 @@ class ConnectorConfigurationSecret {
   core.Map<core.String, core.dynamic> toJson() {
     final plaintext = this.plaintext;
     final secretType = this.secretType;
-    return {'plaintext': ?plaintext, 'secretType': ?secretType};
+    return {if (plaintext != null) 'plaintext': plaintext, if (secretType != null) 'secretType': secretType};
   }
 }
 
@@ -1542,7 +1542,7 @@ class ConnectorConfigurationTls {
     final mode = this.mode;
     final privatePki = this.privatePki;
     final webPki = this.webPki;
-    return {'mode': ?mode, 'privatePki': ?privatePki, 'webPki': ?webPki};
+    return {if (mode != null) 'mode': mode, if (privatePki != null) 'privatePki': privatePki, if (webPki != null) 'webPki': webPki};
   }
 }
 
@@ -1562,7 +1562,7 @@ class ConnectorConfigurationTlsPrivatePki {
 
   core.Map<core.String, core.dynamic> toJson() {
     final trustedCertificatesPem = this.trustedCertificatesPem;
-    return {'trustedCertificatesPem': ?trustedCertificatesPem};
+    return {if (trustedCertificatesPem != null) 'trustedCertificatesPem': trustedCertificatesPem};
   }
 }
 
@@ -1596,7 +1596,7 @@ class ConnectorConfigurationUsernamePassword {
   core.Map<core.String, core.dynamic> toJson() {
     final password = this.password;
     final username = this.username;
-    return {'password': ?password, 'username': ?username};
+    return {if (password != null) 'password': password, if (username != null) 'username': username};
   }
 }
 
@@ -1619,7 +1619,7 @@ class CrossCloudCacheOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -1670,7 +1670,7 @@ class GetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -1702,7 +1702,7 @@ class ListConnectionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final connections = this.connections;
     final nextPageToken = this.nextPageToken;
-    return {'connections': ?connections, 'nextPageToken': ?nextPageToken};
+    return {if (connections != null) 'connections': connections, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1723,7 +1723,7 @@ class MetastoreServiceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final metastoreService = this.metastoreService;
-    return {'metastoreService': ?metastoreService};
+    return {if (metastoreService != null) 'metastoreService': metastoreService};
   }
 }
 
@@ -1843,10 +1843,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1898,10 +1898,10 @@ class SalesforceDataCloudProperties {
     final instanceUri = this.instanceUri;
     final tenantId = this.tenantId;
     return {
-      'crossCloudCacheOptions': ?crossCloudCacheOptions,
-      'identity': ?identity,
-      'instanceUri': ?instanceUri,
-      'tenantId': ?tenantId,
+      if (crossCloudCacheOptions != null) 'crossCloudCacheOptions': crossCloudCacheOptions,
+      if (identity != null) 'identity': identity,
+      if (instanceUri != null) 'instanceUri': instanceUri,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -1936,7 +1936,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -1958,7 +1958,7 @@ class SparkHistoryServerConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataprocCluster = this.dataprocCluster;
-    return {'dataprocCluster': ?dataprocCluster};
+    return {if (dataprocCluster != null) 'dataprocCluster': dataprocCluster};
   }
 }
 
@@ -2015,9 +2015,9 @@ class SparkProperties {
     final serviceAccountId = this.serviceAccountId;
     final sparkHistoryServerConfig = this.sparkHistoryServerConfig;
     return {
-      'metastoreServiceConfig': ?metastoreServiceConfig,
-      'serviceAccountId': ?serviceAccountId,
-      'sparkHistoryServerConfig': ?sparkHistoryServerConfig,
+      if (metastoreServiceConfig != null) 'metastoreServiceConfig': metastoreServiceConfig,
+      if (serviceAccountId != null) 'serviceAccountId': serviceAccountId,
+      if (sparkHistoryServerConfig != null) 'sparkHistoryServerConfig': sparkHistoryServerConfig,
     };
   }
 }

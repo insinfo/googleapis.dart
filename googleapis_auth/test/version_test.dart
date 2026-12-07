@@ -10,7 +10,7 @@ library;
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:googleapis_auth/src/version.dart';
+import 'package:googleapis_auth_compat/src/version.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -18,7 +18,7 @@ void main() {
     'addXGoogApiClientHeader uses pubspec.yaml version and VM Dart version',
     () async {
       final pkgUri = await Isolate.resolvePackageUri(
-        Uri.parse('package:googleapis_auth/googleapis_auth.dart'),
+        Uri.parse('package:googleapis_auth_compat/googleapis_auth.dart'),
       );
       expect(pkgUri, isNotNull, reason: 'package URI must resolve');
 

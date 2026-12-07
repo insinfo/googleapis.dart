@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Travel Impact Model API lets you query travel carbon emission estimates.
@@ -105,7 +105,7 @@ class FlightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/flights:computeDetailedFlightEmissions';
@@ -156,7 +156,7 @@ class FlightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/flights:computeFlightEmissions';
@@ -233,7 +233,7 @@ class FlightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/flights:computeScope3FlightEmissions';
@@ -281,7 +281,7 @@ class FlightsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/flights:computeTypicalFlightEmissions';
@@ -319,7 +319,7 @@ class ComputeDetailedFlightEmissionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final flights = this.flights;
-    return {'flights': ?flights};
+    return {if (flights != null) 'flights': flights};
   }
 }
 
@@ -358,8 +358,8 @@ class ComputeDetailedFlightEmissionsResponse {
     final flightsWithDetailedEmissions = this.flightsWithDetailedEmissions;
     final modelVersion = this.modelVersion;
     return {
-      'flightsWithDetailedEmissions': ?flightsWithDetailedEmissions,
-      'modelVersion': ?modelVersion,
+      if (flightsWithDetailedEmissions != null) 'flightsWithDetailedEmissions': flightsWithDetailedEmissions,
+      if (modelVersion != null) 'modelVersion': modelVersion,
     };
   }
 }
@@ -385,7 +385,7 @@ class ComputeFlightEmissionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final flights = this.flights;
-    return {'flights': ?flights};
+    return {if (flights != null) 'flights': flights};
   }
 }
 
@@ -419,7 +419,7 @@ class ComputeFlightEmissionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final flightEmissions = this.flightEmissions;
     final modelVersion = this.modelVersion;
-    return {'flightEmissions': ?flightEmissions, 'modelVersion': ?modelVersion};
+    return {if (flightEmissions != null) 'flightEmissions': flightEmissions, if (modelVersion != null) 'modelVersion': modelVersion};
   }
 }
 
@@ -457,7 +457,7 @@ class ComputeScope3FlightEmissionsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final flights = this.flights;
     final modelVersion = this.modelVersion;
-    return {'flights': ?flights, 'modelVersion': ?modelVersion};
+    return {if (flights != null) 'flights': flights, if (modelVersion != null) 'modelVersion': modelVersion};
   }
 }
 
@@ -494,7 +494,7 @@ class ComputeScope3FlightEmissionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final flightEmissions = this.flightEmissions;
     final modelVersion = this.modelVersion;
-    return {'flightEmissions': ?flightEmissions, 'modelVersion': ?modelVersion};
+    return {if (flightEmissions != null) 'flightEmissions': flightEmissions, if (modelVersion != null) 'modelVersion': modelVersion};
   }
 }
 
@@ -521,7 +521,7 @@ class ComputeTypicalFlightEmissionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final markets = this.markets;
-    return {'markets': ?markets};
+    return {if (markets != null) 'markets': markets};
   }
 }
 
@@ -559,8 +559,8 @@ class ComputeTypicalFlightEmissionsResponse {
     final modelVersion = this.modelVersion;
     final typicalFlightEmissions = this.typicalFlightEmissions;
     return {
-      'modelVersion': ?modelVersion,
-      'typicalFlightEmissions': ?typicalFlightEmissions,
+      if (modelVersion != null) 'modelVersion': modelVersion,
+      if (typicalFlightEmissions != null) 'typicalFlightEmissions': typicalFlightEmissions,
     };
   }
 }
@@ -629,10 +629,10 @@ class EasaLabelMetadata {
     final labelVersion = this.labelVersion;
     final safDiscountPercentage = this.safDiscountPercentage;
     return {
-      'labelExpiryDate': ?labelExpiryDate,
-      'labelIssueDate': ?labelIssueDate,
-      'labelVersion': ?labelVersion,
-      'safDiscountPercentage': ?safDiscountPercentage,
+      if (labelExpiryDate != null) 'labelExpiryDate': labelExpiryDate,
+      if (labelIssueDate != null) 'labelIssueDate': labelIssueDate,
+      if (labelVersion != null) 'labelVersion': labelVersion,
+      if (safDiscountPercentage != null) 'safDiscountPercentage': safDiscountPercentage,
     };
   }
 }
@@ -680,8 +680,8 @@ class EmissionsBreakdown {
     final ttwEmissionsGramsPerPax = this.ttwEmissionsGramsPerPax;
     final wttEmissionsGramsPerPax = this.wttEmissionsGramsPerPax;
     return {
-      'ttwEmissionsGramsPerPax': ?ttwEmissionsGramsPerPax,
-      'wttEmissionsGramsPerPax': ?wttEmissionsGramsPerPax,
+      if (ttwEmissionsGramsPerPax != null) 'ttwEmissionsGramsPerPax': ttwEmissionsGramsPerPax,
+      if (wttEmissionsGramsPerPax != null) 'wttEmissionsGramsPerPax': wttEmissionsGramsPerPax,
     };
   }
 }
@@ -733,10 +733,10 @@ class EmissionsGramsPerPax {
     final first = this.first;
     final premiumEconomy = this.premiumEconomy;
     return {
-      'business': ?business,
-      'economy': ?economy,
-      'first': ?first,
-      'premiumEconomy': ?premiumEconomy,
+      if (business != null) 'business': business,
+      if (economy != null) 'economy': economy,
+      if (first != null) 'first': first,
+      if (premiumEconomy != null) 'premiumEconomy': premiumEconomy,
     };
   }
 }
@@ -794,9 +794,9 @@ class EmissionsMetadata {
     final timWebsiteEmissionsCalculatorUrl =
         this.timWebsiteEmissionsCalculatorUrl;
     return {
-      'easaLabelMetadata': ?easaLabelMetadata,
-      'emissionsProvenance': ?emissionsProvenance,
-      'timWebsiteEmissionsCalculatorUrl': ?timWebsiteEmissionsCalculatorUrl,
+      if (easaLabelMetadata != null) 'easaLabelMetadata': easaLabelMetadata,
+      if (emissionsProvenance != null) 'emissionsProvenance': emissionsProvenance,
+      if (timWebsiteEmissionsCalculatorUrl != null) 'timWebsiteEmissionsCalculatorUrl': timWebsiteEmissionsCalculatorUrl,
     };
   }
 }
@@ -834,7 +834,7 @@ class EmissionsProvenance {
 
   core.Map<core.String, core.dynamic> toJson() {
     final provenanceEntries = this.provenanceEntries;
-    return {'provenanceEntries': ?provenanceEntries};
+    return {if (provenanceEntries != null) 'provenanceEntries': provenanceEntries};
   }
 }
 
@@ -1043,19 +1043,19 @@ class EmissionsProvenanceEntry {
     final source = this.source;
     final sourceVersion = this.sourceVersion;
     return {
-      'cargoMassFractionData': ?cargoMassFractionData,
-      'cargoMassFractionT100Strategy': ?cargoMassFractionT100Strategy,
-      'dataCategory': ?dataCategory,
-      'distanceAdjustmentStrategy': ?distanceAdjustmentStrategy,
-      'estimatedFlightDistanceKm': ?estimatedFlightDistanceKm,
-      'fuelBurnEeaStrategy': ?fuelBurnEeaStrategy,
-      'loadFactorsChAviationStrategy': ?loadFactorsChAviationStrategy,
-      'loadFactorsData': ?loadFactorsData,
-      'loadFactorsT100Strategy': ?loadFactorsT100Strategy,
-      'provenanceEntryType': ?provenanceEntryType,
-      'seatAreaRatioIataStrategy': ?seatAreaRatioIataStrategy,
-      'source': ?source,
-      'sourceVersion': ?sourceVersion,
+      if (cargoMassFractionData != null) 'cargoMassFractionData': cargoMassFractionData,
+      if (cargoMassFractionT100Strategy != null) 'cargoMassFractionT100Strategy': cargoMassFractionT100Strategy,
+      if (dataCategory != null) 'dataCategory': dataCategory,
+      if (distanceAdjustmentStrategy != null) 'distanceAdjustmentStrategy': distanceAdjustmentStrategy,
+      if (estimatedFlightDistanceKm != null) 'estimatedFlightDistanceKm': estimatedFlightDistanceKm,
+      if (fuelBurnEeaStrategy != null) 'fuelBurnEeaStrategy': fuelBurnEeaStrategy,
+      if (loadFactorsChAviationStrategy != null) 'loadFactorsChAviationStrategy': loadFactorsChAviationStrategy,
+      if (loadFactorsData != null) 'loadFactorsData': loadFactorsData,
+      if (loadFactorsT100Strategy != null) 'loadFactorsT100Strategy': loadFactorsT100Strategy,
+      if (provenanceEntryType != null) 'provenanceEntryType': provenanceEntryType,
+      if (seatAreaRatioIataStrategy != null) 'seatAreaRatioIataStrategy': seatAreaRatioIataStrategy,
+      if (source != null) 'source': source,
+      if (sourceVersion != null) 'sourceVersion': sourceVersion,
     };
   }
 }
@@ -1118,11 +1118,11 @@ class Flight {
     final operatingCarrierCode = this.operatingCarrierCode;
     final origin = this.origin;
     return {
-      'departureDate': ?departureDate,
-      'destination': ?destination,
-      'flightNumber': ?flightNumber,
-      'operatingCarrierCode': ?operatingCarrierCode,
-      'origin': ?origin,
+      if (departureDate != null) 'departureDate': departureDate,
+      if (destination != null) 'destination': destination,
+      if (flightNumber != null) 'flightNumber': flightNumber,
+      if (operatingCarrierCode != null) 'operatingCarrierCode': operatingCarrierCode,
+      if (origin != null) 'origin': origin,
     };
   }
 }
@@ -1201,10 +1201,10 @@ class FlightEmissionsDetails {
     final emissionsGramsPerPax = this.emissionsGramsPerPax;
     final source = this.source;
     return {
-      'contrailsImpactBucket': ?contrailsImpactBucket,
-      'emissionsBreakdown': ?emissionsBreakdown,
-      'emissionsGramsPerPax': ?emissionsGramsPerPax,
-      'source': ?source,
+      if (contrailsImpactBucket != null) 'contrailsImpactBucket': contrailsImpactBucket,
+      if (emissionsBreakdown != null) 'emissionsBreakdown': emissionsBreakdown,
+      if (emissionsGramsPerPax != null) 'emissionsGramsPerPax': emissionsGramsPerPax,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -1260,9 +1260,9 @@ class FlightWithDetailedEmissions {
     final flight = this.flight;
     final flightEmissionsDetails = this.flightEmissionsDetails;
     return {
-      'emissionsMetadata': ?emissionsMetadata,
-      'flight': ?flight,
-      'flightEmissionsDetails': ?flightEmissionsDetails,
+      if (emissionsMetadata != null) 'emissionsMetadata': emissionsMetadata,
+      if (flight != null) 'flight': flight,
+      if (flightEmissionsDetails != null) 'flightEmissionsDetails': flightEmissionsDetails,
     };
   }
 }
@@ -1351,11 +1351,11 @@ class FlightWithEmissions {
     final flight = this.flight;
     final source = this.source;
     return {
-      'contrailsImpactBucket': ?contrailsImpactBucket,
-      'easaLabelMetadata': ?easaLabelMetadata,
-      'emissionsGramsPerPax': ?emissionsGramsPerPax,
-      'flight': ?flight,
-      'source': ?source,
+      if (contrailsImpactBucket != null) 'contrailsImpactBucket': contrailsImpactBucket,
+      if (easaLabelMetadata != null) 'easaLabelMetadata': easaLabelMetadata,
+      if (emissionsGramsPerPax != null) 'emissionsGramsPerPax': emissionsGramsPerPax,
+      if (flight != null) 'flight': flight,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -1383,7 +1383,7 @@ class Market {
   core.Map<core.String, core.dynamic> toJson() {
     final destination = this.destination;
     final origin = this.origin;
-    return {'destination': ?destination, 'origin': ?origin};
+    return {if (destination != null) 'destination': destination, if (origin != null) 'origin': origin};
   }
 }
 
@@ -1427,7 +1427,7 @@ class ModelVersion {
     final major = this.major;
     final minor = this.minor;
     final patch = this.patch;
-    return {'dated': ?dated, 'major': ?major, 'minor': ?minor, 'patch': ?patch};
+    return {if (dated != null) 'dated': dated, if (major != null) 'major': major, if (minor != null) 'minor': minor, if (patch != null) 'patch': patch};
   }
 }
 
@@ -1513,12 +1513,12 @@ class Scope3FlightEmissions {
     final wttEmissionsGramsPerPax = this.wttEmissionsGramsPerPax;
     final wtwEmissionsGramsPerPax = this.wtwEmissionsGramsPerPax;
     return {
-      'flight': ?flight,
-      'modelVersion': ?modelVersion,
-      'source': ?source,
-      'ttwEmissionsGramsPerPax': ?ttwEmissionsGramsPerPax,
-      'wttEmissionsGramsPerPax': ?wttEmissionsGramsPerPax,
-      'wtwEmissionsGramsPerPax': ?wtwEmissionsGramsPerPax,
+      if (flight != null) 'flight': flight,
+      if (modelVersion != null) 'modelVersion': modelVersion,
+      if (source != null) 'source': source,
+      if (ttwEmissionsGramsPerPax != null) 'ttwEmissionsGramsPerPax': ttwEmissionsGramsPerPax,
+      if (wttEmissionsGramsPerPax != null) 'wttEmissionsGramsPerPax': wttEmissionsGramsPerPax,
+      if (wtwEmissionsGramsPerPax != null) 'wtwEmissionsGramsPerPax': wtwEmissionsGramsPerPax,
     };
   }
 }
@@ -1641,13 +1641,13 @@ class Scope3FlightSegment {
     final flightNumber = this.flightNumber;
     final origin = this.origin;
     return {
-      'cabinClass': ?cabinClass,
-      'carrierCode': ?carrierCode,
-      'departureDate': ?departureDate,
-      'destination': ?destination,
-      'distanceKm': ?distanceKm,
-      'flightNumber': ?flightNumber,
-      'origin': ?origin,
+      if (cabinClass != null) 'cabinClass': cabinClass,
+      if (carrierCode != null) 'carrierCode': carrierCode,
+      if (departureDate != null) 'departureDate': departureDate,
+      if (destination != null) 'destination': destination,
+      if (distanceKm != null) 'distanceKm': distanceKm,
+      if (flightNumber != null) 'flightNumber': flightNumber,
+      if (origin != null) 'origin': origin,
     };
   }
 }
@@ -1689,6 +1689,6 @@ class TypicalFlightEmissions {
   core.Map<core.String, core.dynamic> toJson() {
     final emissionsGramsPerPax = this.emissionsGramsPerPax;
     final market = this.market;
-    return {'emissionsGramsPerPax': ?emissionsGramsPerPax, 'market': ?market};
+    return {if (emissionsGramsPerPax != null) 'emissionsGramsPerPax': emissionsGramsPerPax, if (market != null) 'market': market};
   }
 }

@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// readerrevenuesubscriptionlinking.googleapis.com API.
@@ -112,8 +112,8 @@ class PublicationsReadersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -150,7 +150,7 @@ class PublicationsReadersResource {
   /// this method will complete with the same error.
   async.Future<Reader> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -190,7 +190,7 @@ class PublicationsReadersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -241,8 +241,8 @@ class PublicationsReadersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -317,10 +317,10 @@ class Entitlement {
     final productId = this.productId;
     final subscriptionToken = this.subscriptionToken;
     return {
-      'detail': ?detail,
-      'expireTime': ?expireTime,
-      'productId': ?productId,
-      'subscriptionToken': ?subscriptionToken,
+      if (detail != null) 'detail': detail,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (productId != null) 'productId': productId,
+      if (subscriptionToken != null) 'subscriptionToken': subscriptionToken,
     };
   }
 }
@@ -380,11 +380,11 @@ class Reader {
     final ppid = this.ppid;
     final publicationId = this.publicationId;
     return {
-      'createTime': ?createTime,
-      'name': ?name,
-      'originatingPublicationId': ?originatingPublicationId,
-      'ppid': ?ppid,
-      'publicationId': ?publicationId,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (originatingPublicationId != null) 'originatingPublicationId': originatingPublicationId,
+      if (ppid != null) 'ppid': ppid,
+      if (publicationId != null) 'publicationId': publicationId,
     };
   }
 }
@@ -416,6 +416,6 @@ class ReaderEntitlements {
   core.Map<core.String, core.dynamic> toJson() {
     final entitlements = this.entitlements;
     final name = this.name;
-    return {'entitlements': ?entitlements, 'name': ?name};
+    return {if (entitlements != null) 'entitlements': entitlements, if (name != null) 'name': name};
   }
 }

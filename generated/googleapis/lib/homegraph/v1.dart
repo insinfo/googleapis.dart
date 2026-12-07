@@ -33,13 +33,13 @@ import 'dart:async' as async_1;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class HomeGraphServiceApi {
@@ -100,8 +100,8 @@ class AgentUsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$agentUserId');
@@ -147,7 +147,7 @@ class DevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/devices:query';
@@ -197,7 +197,7 @@ class DevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/devices:reportStateAndNotification';
@@ -241,7 +241,7 @@ class DevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/devices:requestSync';
@@ -283,7 +283,7 @@ class DevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/devices:sync';
@@ -312,7 +312,7 @@ class AgentDeviceId {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -335,7 +335,7 @@ class AgentOtherDeviceId {
   core.Map<core.String, core.dynamic> toJson() {
     final agentId = this.agentId;
     final deviceId = this.deviceId;
-    return {'agentId': ?agentId, 'deviceId': ?deviceId};
+    return {if (agentId != null) 'agentId': agentId, if (deviceId != null) 'deviceId': deviceId};
   }
 }
 
@@ -396,10 +396,10 @@ class Component {
     final id = this.id;
     final traitData = this.traitData;
     return {
-      'childComponents': ?childComponents,
-      'deviceTypes': ?deviceTypes,
-      'id': ?id,
-      'traitData': ?traitData,
+      if (childComponents != null) 'childComponents': childComponents,
+      if (deviceTypes != null) 'deviceTypes': deviceTypes,
+      if (id != null) 'id': id,
+      if (traitData != null) 'traitData': traitData,
     };
   }
 }
@@ -433,7 +433,7 @@ class ComponentTraitUpdates {
   core.Map<core.String, core.dynamic> toJson() {
     final componentId = this.componentId;
     final traitData = this.traitData;
-    return {'componentId': ?componentId, 'traitData': ?traitData};
+    return {if (componentId != null) 'componentId': componentId, if (traitData != null) 'traitData': traitData};
   }
 }
 
@@ -573,18 +573,18 @@ class Device {
     final type = this.type;
     final willReportState = this.willReportState;
     return {
-      'attributes': ?attributes,
-      'customData': ?customData,
-      'deviceInfo': ?deviceInfo,
-      'id': ?id,
-      'name': ?name,
-      'notificationSupportedByAgent': ?notificationSupportedByAgent,
-      'otherDeviceIds': ?otherDeviceIds,
-      'roomHint': ?roomHint,
-      'structureHint': ?structureHint,
-      'traits': ?traits,
-      'type': ?type,
-      'willReportState': ?willReportState,
+      if (attributes != null) 'attributes': attributes,
+      if (customData != null) 'customData': customData,
+      if (deviceInfo != null) 'deviceInfo': deviceInfo,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (notificationSupportedByAgent != null) 'notificationSupportedByAgent': notificationSupportedByAgent,
+      if (otherDeviceIds != null) 'otherDeviceIds': otherDeviceIds,
+      if (roomHint != null) 'roomHint': roomHint,
+      if (structureHint != null) 'structureHint': structureHint,
+      if (traits != null) 'traits': traits,
+      if (type != null) 'type': type,
+      if (willReportState != null) 'willReportState': willReportState,
     };
   }
 }
@@ -619,10 +619,10 @@ class DeviceInfo {
     final model = this.model;
     final swVersion = this.swVersion;
     return {
-      'hwVersion': ?hwVersion,
-      'manufacturer': ?manufacturer,
-      'model': ?model,
-      'swVersion': ?swVersion,
+      if (hwVersion != null) 'hwVersion': hwVersion,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (model != null) 'model': model,
+      if (swVersion != null) 'swVersion': swVersion,
     };
   }
 }
@@ -645,7 +645,7 @@ class DeviceMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final traitCommitTimestamps = this.traitCommitTimestamps;
-    return {'traitCommitTimestamps': ?traitCommitTimestamps};
+    return {if (traitCommitTimestamps != null) 'traitCommitTimestamps': traitCommitTimestamps};
   }
 }
 
@@ -683,9 +683,9 @@ class DeviceNames {
     final name = this.name;
     final nicknames = this.nicknames;
     return {
-      'defaultNames': ?defaultNames,
-      'name': ?name,
-      'nicknames': ?nicknames,
+      if (defaultNames != null) 'defaultNames': defaultNames,
+      if (name != null) 'name': name,
+      if (nicknames != null) 'nicknames': nicknames,
     };
   }
 }
@@ -745,10 +745,10 @@ class EventData {
     final eventTime = this.eventTime;
     final jsonTraitEvent = this.jsonTraitEvent;
     return {
-      'event': ?event,
-      'eventId': ?eventId,
-      'eventTime': ?eventTime,
-      'jsonTraitEvent': ?jsonTraitEvent,
+      if (event != null) 'event': event,
+      if (eventId != null) 'eventId': eventId,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (jsonTraitEvent != null) 'jsonTraitEvent': jsonTraitEvent,
     };
   }
 }
@@ -785,7 +785,7 @@ class Events {
   core.Map<core.String, core.dynamic> toJson() {
     final componentId = this.componentId;
     final events = this.events;
-    return {'componentId': ?componentId, 'events': ?events};
+    return {if (componentId != null) 'componentId': componentId, if (events != null) 'events': events};
   }
 }
 
@@ -817,7 +817,7 @@ class HomeEvents {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceId = this.deviceId;
     final events = this.events;
-    return {'deviceId': ?deviceId, 'events': ?events};
+    return {if (deviceId != null) 'deviceId': deviceId, if (events != null) 'events': events};
   }
 }
 
@@ -839,7 +839,7 @@ class HomeTraitPayload {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rootComponent = this.rootComponent;
-    return {'rootComponent': ?rootComponent};
+    return {if (rootComponent != null) 'rootComponent': rootComponent};
   }
 }
 
@@ -872,7 +872,7 @@ class HomeTraitUpdates {
   core.Map<core.String, core.dynamic> toJson() {
     final components = this.components;
     final deviceId = this.deviceId;
-    return {'components': ?components, 'deviceId': ?deviceId};
+    return {if (components != null) 'components': components, if (deviceId != null) 'deviceId': deviceId};
   }
 }
 
@@ -918,7 +918,7 @@ class JsonTrait {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final id = this.id;
-    return {'data': ?data, 'id': ?id};
+    return {if (data != null) 'data': data, if (id != null) 'id': id};
   }
 }
 
@@ -955,7 +955,7 @@ class JsonTraitEvent {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final id = this.id;
-    return {'data': ?data, 'id': ?id};
+    return {if (data != null) 'data': data, if (id != null) 'id': id};
   }
 }
 
@@ -1033,11 +1033,11 @@ class QueryRequest {
     final inputs = this.inputs;
     final requestId = this.requestId;
     return {
-      'agentUserId': ?agentUserId,
-      'deviceView': ?deviceView,
-      'includeDeviceMetadata': ?includeDeviceMetadata,
-      'inputs': ?inputs,
-      'requestId': ?requestId,
+      if (agentUserId != null) 'agentUserId': agentUserId,
+      if (deviceView != null) 'deviceView': deviceView,
+      if (includeDeviceMetadata != null) 'includeDeviceMetadata': includeDeviceMetadata,
+      if (inputs != null) 'inputs': inputs,
+      if (requestId != null) 'requestId': requestId,
     };
   }
 }
@@ -1060,7 +1060,7 @@ class QueryRequestInput {
 
   core.Map<core.String, core.dynamic> toJson() {
     final payload = this.payload;
-    return {'payload': ?payload};
+    return {if (payload != null) 'payload': payload};
   }
 }
 
@@ -1084,7 +1084,7 @@ class QueryRequestPayload {
 
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
-    return {'devices': ?devices};
+    return {if (devices != null) 'devices': devices};
   }
 }
 
@@ -1122,7 +1122,7 @@ class QueryResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final payload = this.payload;
     final requestId = this.requestId;
-    return {'payload': ?payload, 'requestId': ?requestId};
+    return {if (payload != null) 'payload': payload, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -1191,9 +1191,9 @@ class QueryResponsePayload {
     final devices = this.devices;
     final homeTraitPayload = this.homeTraitPayload;
     return {
-      'deviceMetadata': ?deviceMetadata,
-      'devices': ?devices,
-      'homeTraitPayload': ?homeTraitPayload,
+      if (deviceMetadata != null) 'deviceMetadata': deviceMetadata,
+      if (devices != null) 'devices': devices,
+      if (homeTraitPayload != null) 'homeTraitPayload': homeTraitPayload,
     };
   }
 }
@@ -1265,10 +1265,10 @@ class ReportStateAndNotificationDevice {
     final notifications = this.notifications;
     final states = this.states;
     return {
-      'homeEvents': ?homeEvents,
-      'homeTraits': ?homeTraits,
-      'notifications': ?notifications,
-      'states': ?states,
+      if (homeEvents != null) 'homeEvents': homeEvents,
+      if (homeTraits != null) 'homeTraits': homeTraits,
+      if (notifications != null) 'notifications': notifications,
+      if (states != null) 'states': states,
     };
   }
 }
@@ -1344,11 +1344,11 @@ class ReportStateAndNotificationRequest {
     final payload = this.payload;
     final requestId = this.requestId;
     return {
-      'agentUserId': ?agentUserId,
-      'eventId': ?eventId,
-      'followUpToken': ?followUpToken,
-      'payload': ?payload,
-      'requestId': ?requestId,
+      if (agentUserId != null) 'agentUserId': agentUserId,
+      if (eventId != null) 'eventId': eventId,
+      if (followUpToken != null) 'followUpToken': followUpToken,
+      if (payload != null) 'payload': payload,
+      if (requestId != null) 'requestId': requestId,
     };
   }
 }
@@ -1386,7 +1386,7 @@ class ReportStateAndNotificationResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceResults = this.deviceResults;
     final requestId = this.requestId;
-    return {'deviceResults': ?deviceResults, 'requestId': ?requestId};
+    return {if (deviceResults != null) 'deviceResults': deviceResults, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -1419,7 +1419,7 @@ class RequestSyncDevicesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final agentUserId = this.agentUserId;
     final async = this.async;
-    return {'agentUserId': ?agentUserId, 'async': ?async};
+    return {if (agentUserId != null) 'agentUserId': agentUserId, if (async != null) 'async': async};
   }
 }
 
@@ -1443,7 +1443,7 @@ class Result {
 
   core.Map<core.String, core.dynamic> toJson() {
     final homeTraitCommitTime = this.homeTraitCommitTime;
-    return {'homeTraitCommitTime': ?homeTraitCommitTime};
+    return {if (homeTraitCommitTime != null) 'homeTraitCommitTime': homeTraitCommitTime};
   }
 }
 
@@ -1465,7 +1465,7 @@ class StateAndNotificationPayload {
 
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
-    return {'devices': ?devices};
+    return {if (devices != null) 'devices': devices};
   }
 }
 
@@ -1491,7 +1491,7 @@ class SyncRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final agentUserId = this.agentUserId;
     final requestId = this.requestId;
-    return {'agentUserId': ?agentUserId, 'requestId': ?requestId};
+    return {if (agentUserId != null) 'agentUserId': agentUserId, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -1533,7 +1533,7 @@ class SyncResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final payload = this.payload;
     final requestId = this.requestId;
-    return {'payload': ?payload, 'requestId': ?requestId};
+    return {if (payload != null) 'payload': payload, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -1561,7 +1561,7 @@ class SyncResponsePayload {
   core.Map<core.String, core.dynamic> toJson() {
     final agentUserId = this.agentUserId;
     final devices = this.devices;
-    return {'agentUserId': ?agentUserId, 'devices': ?devices};
+    return {if (agentUserId != null) 'agentUserId': agentUserId, if (devices != null) 'devices': devices};
   }
 }
 
@@ -1614,10 +1614,10 @@ class TraitData {
     final providerUpdateTime = this.providerUpdateTime;
     final trait = this.trait;
     return {
-      'commitTime': ?commitTime,
-      'jsonTrait': ?jsonTrait,
-      'providerUpdateTime': ?providerUpdateTime,
-      'trait': ?trait,
+      if (commitTime != null) 'commitTime': commitTime,
+      if (jsonTrait != null) 'jsonTrait': jsonTrait,
+      if (providerUpdateTime != null) 'providerUpdateTime': providerUpdateTime,
+      if (trait != null) 'trait': trait,
     };
   }
 }

@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Workspace Events API lets you subscribe to events and manage
@@ -224,7 +224,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -287,8 +287,8 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/subscriptions';
@@ -341,10 +341,10 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -383,7 +383,7 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -453,10 +453,10 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/subscriptions';
@@ -529,9 +529,9 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -593,7 +593,7 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':reactivate';
@@ -630,7 +630,7 @@ class DriveOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeDescendants = this.includeDescendants;
-    return {'includeDescendants': ?includeDescendants};
+    return {if (includeDescendants != null) 'includeDescendants': includeDescendants};
   }
 }
 
@@ -661,7 +661,7 @@ class ListSubscriptionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final subscriptions = this.subscriptions;
-    return {'nextPageToken': ?nextPageToken, 'subscriptions': ?subscriptions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (subscriptions != null) 'subscriptions': subscriptions};
   }
 }
 
@@ -690,7 +690,7 @@ class NotificationEndpoint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pubsubTopic = this.pubsubTopic;
-    return {'pubsubTopic': ?pubsubTopic};
+    return {if (pubsubTopic != null) 'pubsubTopic': pubsubTopic};
   }
 }
 
@@ -763,11 +763,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -810,7 +810,7 @@ class PayloadOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final fieldMask = this.fieldMask;
     final includeResource = this.includeResource;
-    return {'fieldMask': ?fieldMask, 'includeResource': ?includeResource};
+    return {if (fieldMask != null) 'fieldMask': fieldMask, if (includeResource != null) 'includeResource': includeResource};
   }
 }
 
@@ -1081,24 +1081,24 @@ class Subscription {
     final updateTime = this.updateTime;
     final userAuthority = this.userAuthority;
     return {
-      'authority': ?authority,
-      'createTime': ?createTime,
-      'driveOptions': ?driveOptions,
-      'etag': ?etag,
-      'eventTypes': ?eventTypes,
-      'expireTime': ?expireTime,
-      'name': ?name,
-      'notificationEndpoint': ?notificationEndpoint,
-      'payloadOptions': ?payloadOptions,
-      'reconciling': ?reconciling,
-      'serviceAccountAuthority': ?serviceAccountAuthority,
-      'state': ?state,
-      'suspensionReason': ?suspensionReason,
-      'targetResource': ?targetResource,
-      'ttl': ?ttl,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'userAuthority': ?userAuthority,
+      if (authority != null) 'authority': authority,
+      if (createTime != null) 'createTime': createTime,
+      if (driveOptions != null) 'driveOptions': driveOptions,
+      if (etag != null) 'etag': etag,
+      if (eventTypes != null) 'eventTypes': eventTypes,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (name != null) 'name': name,
+      if (notificationEndpoint != null) 'notificationEndpoint': notificationEndpoint,
+      if (payloadOptions != null) 'payloadOptions': payloadOptions,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (serviceAccountAuthority != null) 'serviceAccountAuthority': serviceAccountAuthority,
+      if (state != null) 'state': state,
+      if (suspensionReason != null) 'suspensionReason': suspensionReason,
+      if (targetResource != null) 'targetResource': targetResource,
+      if (ttl != null) 'ttl': ttl,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (userAuthority != null) 'userAuthority': userAuthority,
     };
   }
 }

@@ -6,8 +6,8 @@
 
 import 'dart:convert';
 
-import 'package:googleapis_auth/googleapis_auth.dart';
-import 'package:googleapis_auth/src/impersonated_auth_client.dart';
+import 'package:googleapis_auth_compat/googleapis_auth.dart';
+import 'package:googleapis_auth_compat/src/impersonated_auth_client.dart';
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 

@@ -45,13 +45,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Builds and manages container-based applications, powered by the open source
@@ -154,10 +154,10 @@ class ProjectsAggregatedUsableSubnetworksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -220,9 +220,9 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/serverConfig';
@@ -274,7 +274,7 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -320,7 +320,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -364,7 +364,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':completeIpRotation';
@@ -414,7 +414,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/clusters';
@@ -473,10 +473,10 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -517,8 +517,8 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'version': ?version == null ? null : [version],
-      'fields': ?$fields == null ? null : [$fields],
+      if (version != null) 'version': [version],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -573,10 +573,10 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -614,7 +614,7 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/jwks';
@@ -665,9 +665,9 @@ class ProjectsLocationsClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/clusters';
@@ -711,7 +711,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setAddons';
@@ -754,7 +754,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setLegacyAbac';
@@ -804,7 +804,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setLocations';
@@ -847,7 +847,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setLogging';
@@ -890,7 +890,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setMaintenancePolicy';
@@ -935,7 +935,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setMasterAuth';
@@ -978,7 +978,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setMonitoring';
@@ -1021,7 +1021,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setNetworkPolicy';
@@ -1064,7 +1064,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setResourceLabels';
@@ -1107,7 +1107,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':startIpRotation';
@@ -1149,7 +1149,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1191,7 +1191,7 @@ class ProjectsLocationsClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':updateMaster';
@@ -1242,7 +1242,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':completeUpgrade';
@@ -1285,7 +1285,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/nodePools';
@@ -1343,11 +1343,11 @@ class ProjectsLocationsClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'nodePoolId': ?nodePoolId == null ? null : [nodePoolId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (nodePoolId != null) 'nodePoolId': [nodePoolId],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1389,8 +1389,8 @@ class ProjectsLocationsClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'version': ?version == null ? null : [version],
-      'fields': ?$fields == null ? null : [$fields],
+      if (version != null) 'version': [version],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1450,11 +1450,11 @@ class ProjectsLocationsClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'nodePoolId': ?nodePoolId == null ? null : [nodePoolId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (nodePoolId != null) 'nodePoolId': [nodePoolId],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1507,10 +1507,10 @@ class ProjectsLocationsClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'clusterId': ?clusterId == null ? null : [clusterId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (clusterId != null) 'clusterId': [clusterId],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/nodePools';
@@ -1556,7 +1556,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':rollback';
@@ -1599,7 +1599,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setAutoscaling';
@@ -1642,7 +1642,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setManagement';
@@ -1688,7 +1688,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setSize';
@@ -1731,7 +1731,7 @@ class ProjectsLocationsClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1781,7 +1781,7 @@ class ProjectsLocationsClustersWellKnownResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1835,7 +1835,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -1889,10 +1889,10 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'operationId': ?operationId == null ? null : [operationId],
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (operationId != null) 'operationId': [operationId],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1940,9 +1940,9 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/operations';
@@ -2001,8 +2001,8 @@ class ProjectsZonesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2069,7 +2069,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2120,7 +2120,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2172,7 +2172,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2235,7 +2235,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2297,8 +2297,8 @@ class ProjectsZonesClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2345,8 +2345,8 @@ class ProjectsZonesClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'version': ?version == null ? null : [version],
-      'fields': ?$fields == null ? null : [$fields],
+      if (version != null) 'version': [version],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2399,8 +2399,8 @@ class ProjectsZonesClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2456,7 +2456,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2512,8 +2512,8 @@ class ProjectsZonesClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2577,7 +2577,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2635,7 +2635,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2693,7 +2693,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2751,7 +2751,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2809,7 +2809,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2864,7 +2864,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2925,7 +2925,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2983,7 +2983,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3041,7 +3041,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3099,7 +3099,7 @@ class ProjectsZonesClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3167,7 +3167,7 @@ class ProjectsZonesClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3227,7 +3227,7 @@ class ProjectsZonesClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3290,8 +3290,8 @@ class ProjectsZonesClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3341,8 +3341,8 @@ class ProjectsZonesClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'version': ?version == null ? null : [version],
-      'fields': ?$fields == null ? null : [$fields],
+      if (version != null) 'version': [version],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3400,8 +3400,8 @@ class ProjectsZonesClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3460,8 +3460,8 @@ class ProjectsZonesClustersNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3526,7 +3526,7 @@ class ProjectsZonesClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3590,7 +3590,7 @@ class ProjectsZonesClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3657,7 +3657,7 @@ class ProjectsZonesClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3721,7 +3721,7 @@ class ProjectsZonesClustersNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3788,7 +3788,7 @@ class ProjectsZonesOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3847,8 +3847,8 @@ class ProjectsZonesOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3901,8 +3901,8 @@ class ProjectsZonesOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3981,11 +3981,11 @@ class AcceleratorConfig {
     final gpuPartitionSize = this.gpuPartitionSize;
     final gpuSharingConfig = this.gpuSharingConfig;
     return {
-      'acceleratorCount': ?acceleratorCount,
-      'acceleratorType': ?acceleratorType,
-      'gpuDriverInstallationConfig': ?gpuDriverInstallationConfig,
-      'gpuPartitionSize': ?gpuPartitionSize,
-      'gpuSharingConfig': ?gpuSharingConfig,
+      if (acceleratorCount != null) 'acceleratorCount': acceleratorCount,
+      if (acceleratorType != null) 'acceleratorType': acceleratorType,
+      if (gpuDriverInstallationConfig != null) 'gpuDriverInstallationConfig': gpuDriverInstallationConfig,
+      if (gpuPartitionSize != null) 'gpuPartitionSize': gpuPartitionSize,
+      if (gpuSharingConfig != null) 'gpuSharingConfig': gpuSharingConfig,
     };
   }
 }
@@ -4003,7 +4003,7 @@ class AccurateTimeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enablePtpKvmTimeSync = this.enablePtpKvmTimeSync;
-    return {'enablePtpKvmTimeSync': ?enablePtpKvmTimeSync};
+    return {if (enablePtpKvmTimeSync != null) 'enablePtpKvmTimeSync': enablePtpKvmTimeSync};
   }
 }
 
@@ -4052,9 +4052,9 @@ class AdditionalIPRangesConfig {
     final status = this.status;
     final subnetwork = this.subnetwork;
     return {
-      'podIpv4RangeNames': ?podIpv4RangeNames,
-      'status': ?status,
-      'subnetwork': ?subnetwork,
+      if (podIpv4RangeNames != null) 'podIpv4RangeNames': podIpv4RangeNames,
+      if (status != null) 'status': status,
+      if (subnetwork != null) 'subnetwork': subnetwork,
     };
   }
 }
@@ -4079,7 +4079,7 @@ class AdditionalNodeNetworkConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final network = this.network;
     final subnetwork = this.subnetwork;
-    return {'network': ?network, 'subnetwork': ?subnetwork};
+    return {if (network != null) 'network': network, if (subnetwork != null) 'subnetwork': subnetwork};
   }
 }
 
@@ -4125,10 +4125,10 @@ class AdditionalPodNetworkConfig {
     final secondaryPodRange = this.secondaryPodRange;
     final subnetwork = this.subnetwork;
     return {
-      'maxPodsPerNode': ?maxPodsPerNode,
-      'networkAttachment': ?networkAttachment,
-      'secondaryPodRange': ?secondaryPodRange,
-      'subnetwork': ?subnetwork,
+      if (maxPodsPerNode != null) 'maxPodsPerNode': maxPodsPerNode,
+      if (networkAttachment != null) 'networkAttachment': networkAttachment,
+      if (secondaryPodRange != null) 'secondaryPodRange': secondaryPodRange,
+      if (subnetwork != null) 'subnetwork': subnetwork,
     };
   }
 }
@@ -4164,7 +4164,7 @@ class AdditionalPodRangesConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final podRangeInfo = this.podRangeInfo;
     final podRangeNames = this.podRangeNames;
-    return {'podRangeInfo': ?podRangeInfo, 'podRangeNames': ?podRangeNames};
+    return {if (podRangeInfo != null) 'podRangeInfo': podRangeInfo, if (podRangeNames != null) 'podRangeNames': podRangeNames};
   }
 }
 
@@ -4459,28 +4459,28 @@ class AddonsConfig {
     final statefulHaConfig = this.statefulHaConfig;
     final wizSensorConfig = this.wizSensorConfig;
     return {
-      'agentSandboxConfig': ?agentSandboxConfig,
-      'cloudRunConfig': ?cloudRunConfig,
-      'configConnectorConfig': ?configConnectorConfig,
-      'dnsCacheConfig': ?dnsCacheConfig,
-      'gcePersistentDiskCsiDriverConfig': ?gcePersistentDiskCsiDriverConfig,
-      'gcpFilestoreCsiDriverConfig': ?gcpFilestoreCsiDriverConfig,
-      'gcsFuseCsiDriverConfig': ?gcsFuseCsiDriverConfig,
-      'gkeBackupAgentConfig': ?gkeBackupAgentConfig,
-      'highScaleCheckpointingConfig': ?highScaleCheckpointingConfig,
-      'horizontalPodAutoscaling': ?horizontalPodAutoscaling,
-      'httpLoadBalancing': ?httpLoadBalancing,
-      'kubernetesDashboard': ?kubernetesDashboard,
-      'lustreCsiDriverConfig': ?lustreCsiDriverConfig,
-      'networkPolicyConfig': ?networkPolicyConfig,
-      'nodeReadinessConfig': ?nodeReadinessConfig,
-      'parallelstoreCsiDriverConfig': ?parallelstoreCsiDriverConfig,
-      'podSnapshotConfig': ?podSnapshotConfig,
-      'rayOperatorConfig': ?rayOperatorConfig,
-      'sliceControllerConfig': ?sliceControllerConfig,
-      'slurmOperatorConfig': ?slurmOperatorConfig,
-      'statefulHaConfig': ?statefulHaConfig,
-      'wizSensorConfig': ?wizSensorConfig,
+      if (agentSandboxConfig != null) 'agentSandboxConfig': agentSandboxConfig,
+      if (cloudRunConfig != null) 'cloudRunConfig': cloudRunConfig,
+      if (configConnectorConfig != null) 'configConnectorConfig': configConnectorConfig,
+      if (dnsCacheConfig != null) 'dnsCacheConfig': dnsCacheConfig,
+      if (gcePersistentDiskCsiDriverConfig != null) 'gcePersistentDiskCsiDriverConfig': gcePersistentDiskCsiDriverConfig,
+      if (gcpFilestoreCsiDriverConfig != null) 'gcpFilestoreCsiDriverConfig': gcpFilestoreCsiDriverConfig,
+      if (gcsFuseCsiDriverConfig != null) 'gcsFuseCsiDriverConfig': gcsFuseCsiDriverConfig,
+      if (gkeBackupAgentConfig != null) 'gkeBackupAgentConfig': gkeBackupAgentConfig,
+      if (highScaleCheckpointingConfig != null) 'highScaleCheckpointingConfig': highScaleCheckpointingConfig,
+      if (horizontalPodAutoscaling != null) 'horizontalPodAutoscaling': horizontalPodAutoscaling,
+      if (httpLoadBalancing != null) 'httpLoadBalancing': httpLoadBalancing,
+      if (kubernetesDashboard != null) 'kubernetesDashboard': kubernetesDashboard,
+      if (lustreCsiDriverConfig != null) 'lustreCsiDriverConfig': lustreCsiDriverConfig,
+      if (networkPolicyConfig != null) 'networkPolicyConfig': networkPolicyConfig,
+      if (nodeReadinessConfig != null) 'nodeReadinessConfig': nodeReadinessConfig,
+      if (parallelstoreCsiDriverConfig != null) 'parallelstoreCsiDriverConfig': parallelstoreCsiDriverConfig,
+      if (podSnapshotConfig != null) 'podSnapshotConfig': podSnapshotConfig,
+      if (rayOperatorConfig != null) 'rayOperatorConfig': rayOperatorConfig,
+      if (sliceControllerConfig != null) 'sliceControllerConfig': sliceControllerConfig,
+      if (slurmOperatorConfig != null) 'slurmOperatorConfig': slurmOperatorConfig,
+      if (statefulHaConfig != null) 'statefulHaConfig': statefulHaConfig,
+      if (wizSensorConfig != null) 'wizSensorConfig': wizSensorConfig,
     };
   }
 }
@@ -4520,9 +4520,9 @@ class AdvancedDatapathObservabilityConfig {
     final enableRelay = this.enableRelay;
     final relayMode = this.relayMode;
     return {
-      'enableMetrics': ?enableMetrics,
-      'enableRelay': ?enableRelay,
-      'relayMode': ?relayMode,
+      if (enableMetrics != null) 'enableMetrics': enableMetrics,
+      if (enableRelay != null) 'enableRelay': enableRelay,
+      if (relayMode != null) 'relayMode': relayMode,
     };
   }
 }
@@ -4570,9 +4570,9 @@ class AdvancedMachineFeatures {
     final performanceMonitoringUnit = this.performanceMonitoringUnit;
     final threadsPerCore = this.threadsPerCore;
     return {
-      'enableNestedVirtualization': ?enableNestedVirtualization,
-      'performanceMonitoringUnit': ?performanceMonitoringUnit,
-      'threadsPerCore': ?threadsPerCore,
+      if (enableNestedVirtualization != null) 'enableNestedVirtualization': enableNestedVirtualization,
+      if (performanceMonitoringUnit != null) 'performanceMonitoringUnit': performanceMonitoringUnit,
+      if (threadsPerCore != null) 'threadsPerCore': threadsPerCore,
     };
   }
 }
@@ -4591,7 +4591,7 @@ class AgentSandboxConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -4610,7 +4610,7 @@ class AmbientNetworkingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -4632,7 +4632,7 @@ class AnonymousAuthenticationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -4658,7 +4658,7 @@ class AuthenticatorGroupsConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final securityGroup = this.securityGroup;
-    return {'enabled': ?enabled, 'securityGroup': ?securityGroup};
+    return {if (enabled != null) 'enabled': enabled, if (securityGroup != null) 'securityGroup': securityGroup};
   }
 }
 
@@ -4674,7 +4674,7 @@ class AutoIpamConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -4695,7 +4695,7 @@ class AutoMonitoringConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scope = this.scope;
-    return {'scope': ?scope};
+    return {if (scope != null) 'scope': scope};
   }
 }
 
@@ -4727,8 +4727,8 @@ class AutoUpgradeOptions {
     final autoUpgradeStartTime = this.autoUpgradeStartTime;
     final description = this.description;
     return {
-      'autoUpgradeStartTime': ?autoUpgradeStartTime,
-      'description': ?description,
+      if (autoUpgradeStartTime != null) 'autoUpgradeStartTime': autoUpgradeStartTime,
+      if (description != null) 'description': description,
     };
   }
 }
@@ -4786,10 +4786,10 @@ class Autopilot {
     final privilegedAdmissionConfig = this.privilegedAdmissionConfig;
     final workloadPolicyConfig = this.workloadPolicyConfig;
     return {
-      'clusterPolicyConfig': ?clusterPolicyConfig,
-      'enabled': ?enabled,
-      'privilegedAdmissionConfig': ?privilegedAdmissionConfig,
-      'workloadPolicyConfig': ?workloadPolicyConfig,
+      if (clusterPolicyConfig != null) 'clusterPolicyConfig': clusterPolicyConfig,
+      if (enabled != null) 'enabled': enabled,
+      if (privilegedAdmissionConfig != null) 'privilegedAdmissionConfig': privilegedAdmissionConfig,
+      if (workloadPolicyConfig != null) 'workloadPolicyConfig': workloadPolicyConfig,
     };
   }
 }
@@ -4853,12 +4853,12 @@ class AutopilotCompatibilityIssue {
     final lastObservation = this.lastObservation;
     final subjects = this.subjects;
     return {
-      'constraintType': ?constraintType,
-      'description': ?description,
-      'documentationUrl': ?documentationUrl,
-      'incompatibilityType': ?incompatibilityType,
-      'lastObservation': ?lastObservation,
-      'subjects': ?subjects,
+      if (constraintType != null) 'constraintType': constraintType,
+      if (description != null) 'description': description,
+      if (documentationUrl != null) 'documentationUrl': documentationUrl,
+      if (incompatibilityType != null) 'incompatibilityType': incompatibilityType,
+      if (lastObservation != null) 'lastObservation': lastObservation,
+      if (subjects != null) 'subjects': subjects,
     };
   }
 }
@@ -4876,7 +4876,7 @@ class AutopilotConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -5006,17 +5006,17 @@ class AutoprovisioningNodePoolDefaults {
     final shieldedInstanceConfig = this.shieldedInstanceConfig;
     final upgradeSettings = this.upgradeSettings;
     return {
-      'bootDiskKmsKey': ?bootDiskKmsKey,
-      'diskSizeGb': ?diskSizeGb,
-      'diskType': ?diskType,
-      'imageType': ?imageType,
-      'insecureKubeletReadonlyPortEnabled': ?insecureKubeletReadonlyPortEnabled,
-      'management': ?management,
-      'minCpuPlatform': ?minCpuPlatform,
-      'oauthScopes': ?oauthScopes,
-      'serviceAccount': ?serviceAccount,
-      'shieldedInstanceConfig': ?shieldedInstanceConfig,
-      'upgradeSettings': ?upgradeSettings,
+      if (bootDiskKmsKey != null) 'bootDiskKmsKey': bootDiskKmsKey,
+      if (diskSizeGb != null) 'diskSizeGb': diskSizeGb,
+      if (diskType != null) 'diskType': diskType,
+      if (imageType != null) 'imageType': imageType,
+      if (insecureKubeletReadonlyPortEnabled != null) 'insecureKubeletReadonlyPortEnabled': insecureKubeletReadonlyPortEnabled,
+      if (management != null) 'management': management,
+      if (minCpuPlatform != null) 'minCpuPlatform': minCpuPlatform,
+      if (oauthScopes != null) 'oauthScopes': oauthScopes,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (shieldedInstanceConfig != null) 'shieldedInstanceConfig': shieldedInstanceConfig,
+      if (upgradeSettings != null) 'upgradeSettings': upgradeSettings,
     };
   }
 }
@@ -5060,8 +5060,8 @@ class AutoprovisioningRestrictionConfig {
     final authorizedServiceAccounts = this.authorizedServiceAccounts;
     final serviceAccountPermissionCheck = this.serviceAccountPermissionCheck;
     return {
-      'authorizedServiceAccounts': ?authorizedServiceAccounts,
-      'serviceAccountPermissionCheck': ?serviceAccountPermissionCheck,
+      if (authorizedServiceAccounts != null) 'authorizedServiceAccounts': authorizedServiceAccounts,
+      if (serviceAccountPermissionCheck != null) 'serviceAccountPermissionCheck': serviceAccountPermissionCheck,
     };
   }
 }
@@ -5083,7 +5083,7 @@ class AutoscaledRolloutPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final waitForDrainDuration = this.waitForDrainDuration;
-    return {'waitForDrainDuration': ?waitForDrainDuration};
+    return {if (waitForDrainDuration != null) 'waitForDrainDuration': waitForDrainDuration};
   }
 }
 
@@ -5110,7 +5110,7 @@ class BestEffortProvisioning {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final minProvisionNodes = this.minProvisionNodes;
-    return {'enabled': ?enabled, 'minProvisionNodes': ?minProvisionNodes};
+    return {if (enabled != null) 'enabled': enabled, if (minProvisionNodes != null) 'minProvisionNodes': minProvisionNodes};
   }
 }
 
@@ -5126,7 +5126,7 @@ class BigQueryDestination {
 
   core.Map<core.String, core.dynamic> toJson() {
     final datasetId = this.datasetId;
-    return {'datasetId': ?datasetId};
+    return {if (datasetId != null) 'datasetId': datasetId};
   }
 }
 
@@ -5164,7 +5164,7 @@ class BinaryAuthorization {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final evaluationMode = this.evaluationMode;
-    return {'enabled': ?enabled, 'evaluationMode': ?evaluationMode};
+    return {if (enabled != null) 'enabled': enabled, if (evaluationMode != null) 'evaluationMode': evaluationMode};
   }
 }
 
@@ -5229,11 +5229,11 @@ class BlueGreenInfo {
     final greenPoolVersion = this.greenPoolVersion;
     final phase = this.phase;
     return {
-      'blueInstanceGroupUrls': ?blueInstanceGroupUrls,
-      'bluePoolDeletionStartTime': ?bluePoolDeletionStartTime,
-      'greenInstanceGroupUrls': ?greenInstanceGroupUrls,
-      'greenPoolVersion': ?greenPoolVersion,
-      'phase': ?phase,
+      if (blueInstanceGroupUrls != null) 'blueInstanceGroupUrls': blueInstanceGroupUrls,
+      if (bluePoolDeletionStartTime != null) 'bluePoolDeletionStartTime': bluePoolDeletionStartTime,
+      if (greenInstanceGroupUrls != null) 'greenInstanceGroupUrls': greenInstanceGroupUrls,
+      if (greenPoolVersion != null) 'greenPoolVersion': greenPoolVersion,
+      if (phase != null) 'phase': phase,
     };
   }
 }
@@ -5279,9 +5279,9 @@ class BlueGreenSettings {
     final nodePoolSoakDuration = this.nodePoolSoakDuration;
     final standardRolloutPolicy = this.standardRolloutPolicy;
     return {
-      'autoscaledRolloutPolicy': ?autoscaledRolloutPolicy,
-      'nodePoolSoakDuration': ?nodePoolSoakDuration,
-      'standardRolloutPolicy': ?standardRolloutPolicy,
+      if (autoscaledRolloutPolicy != null) 'autoscaledRolloutPolicy': autoscaledRolloutPolicy,
+      if (nodePoolSoakDuration != null) 'nodePoolSoakDuration': nodePoolSoakDuration,
+      if (standardRolloutPolicy != null) 'standardRolloutPolicy': standardRolloutPolicy,
     };
   }
 }
@@ -5325,10 +5325,10 @@ class BootDisk {
     final provisionedThroughput = this.provisionedThroughput;
     final sizeGb = this.sizeGb;
     return {
-      'diskType': ?diskType,
-      'provisionedIops': ?provisionedIops,
-      'provisionedThroughput': ?provisionedThroughput,
-      'sizeGb': ?sizeGb,
+      if (diskType != null) 'diskType': diskType,
+      if (provisionedIops != null) 'provisionedIops': provisionedIops,
+      if (provisionedThroughput != null) 'provisionedThroughput': provisionedThroughput,
+      if (sizeGb != null) 'sizeGb': sizeGb,
     };
   }
 }
@@ -5353,7 +5353,7 @@ class BootDiskProfile {
   core.Map<core.String, core.dynamic> toJson() {
     final swapSizeGib = this.swapSizeGib;
     final swapSizePercent = this.swapSizePercent;
-    return {'swapSizeGib': ?swapSizeGib, 'swapSizePercent': ?swapSizePercent};
+    return {if (swapSizeGib != null) 'swapSizeGib': swapSizeGib, if (swapSizePercent != null) 'swapSizePercent': swapSizePercent};
   }
 }
 
@@ -5418,10 +5418,10 @@ class CancelOperationRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'name': ?name,
-      'operationId': ?operationId,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (name != null) 'name': name,
+      if (operationId != null) 'operationId': operationId,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -5462,8 +5462,8 @@ class CertificateAuthorityDomainConfig {
     final gcpSecretManagerCertificateConfig =
         this.gcpSecretManagerCertificateConfig;
     return {
-      'fqdns': ?fqdns,
-      'gcpSecretManagerCertificateConfig': ?gcpSecretManagerCertificateConfig,
+      if (fqdns != null) 'fqdns': fqdns,
+      if (gcpSecretManagerCertificateConfig != null) 'gcpSecretManagerCertificateConfig': gcpSecretManagerCertificateConfig,
     };
   }
 }
@@ -5490,7 +5490,7 @@ class CertificateConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcpSecretManagerSecretUri = this.gcpSecretManagerSecretUri;
-    return {'gcpSecretManagerSecretUri': ?gcpSecretManagerSecretUri};
+    return {if (gcpSecretManagerSecretUri != null) 'gcpSecretManagerSecretUri': gcpSecretManagerSecretUri};
   }
 }
 
@@ -5524,7 +5524,7 @@ class CertificateConfigPair {
   core.Map<core.String, core.dynamic> toJson() {
     final cert = this.cert;
     final key = this.key;
-    return {'cert': ?cert, 'key': ?key};
+    return {if (cert != null) 'cert': cert, if (key != null) 'key': key};
   }
 }
 
@@ -5553,7 +5553,7 @@ class CheckAutopilotCompatibilityResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final issues = this.issues;
     final summary = this.summary;
-    return {'issues': ?issues, 'summary': ?summary};
+    return {if (issues != null) 'issues': issues, if (summary != null) 'summary': summary};
   }
 }
 
@@ -5576,7 +5576,7 @@ class CidrBlock {
   core.Map<core.String, core.dynamic> toJson() {
     final cidrBlock = this.cidrBlock;
     final displayName = this.displayName;
-    return {'cidrBlock': ?cidrBlock, 'displayName': ?displayName};
+    return {if (cidrBlock != null) 'cidrBlock': cidrBlock, if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -5594,7 +5594,7 @@ class ClientCertificateConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final issueClientCertificate = this.issueClientCertificate;
-    return {'issueClientCertificate': ?issueClientCertificate};
+    return {if (issueClientCertificate != null) 'issueClientCertificate': issueClientCertificate};
   }
 }
 
@@ -5624,7 +5624,7 @@ class CloudRunConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
     final loadBalancerType = this.loadBalancerType;
-    return {'disabled': ?disabled, 'loadBalancerType': ?loadBalancerType};
+    return {if (disabled != null) 'disabled': disabled, if (loadBalancerType != null) 'loadBalancerType': loadBalancerType};
   }
 }
 
@@ -6695,94 +6695,93 @@ class Cluster {
     final workloadIdentityConfig = this.workloadIdentityConfig;
     final zone = this.zone;
     return {
-      'addonsConfig': ?addonsConfig,
-      'alphaClusterFeatureGates': ?alphaClusterFeatureGates,
-      'anonymousAuthenticationConfig': ?anonymousAuthenticationConfig,
-      'authenticatorGroupsConfig': ?authenticatorGroupsConfig,
-      'autopilot': ?autopilot,
-      'autoscaling': ?autoscaling,
-      'binaryAuthorization': ?binaryAuthorization,
-      'clusterIpv4Cidr': ?clusterIpv4Cidr,
-      'compliancePostureConfig': ?compliancePostureConfig,
-      'conditions': ?conditions,
-      'confidentialNodes': ?confidentialNodes,
-      'controlPlaneEgress': ?controlPlaneEgress,
-      'controlPlaneEndpointsConfig': ?controlPlaneEndpointsConfig,
-      'costManagementConfig': ?costManagementConfig,
-      'createTime': ?createTime,
-      'currentEmulatedVersion': ?currentEmulatedVersion,
-      'currentMasterVersion': ?currentMasterVersion,
-      'currentNodeCount': ?currentNodeCount,
-      'currentNodeVersion': ?currentNodeVersion,
-      'databaseEncryption': ?databaseEncryption,
-      'defaultMaxPodsConstraint': ?defaultMaxPodsConstraint,
-      'description': ?description,
-      'enableK8sBetaApis': ?enableK8sBetaApis,
-      'enableKubernetesAlpha': ?enableKubernetesAlpha,
-      'enableTpu': ?enableTpu,
-      'endpoint': ?endpoint,
-      'enterpriseConfig': ?enterpriseConfig,
-      'etag': ?etag,
-      'expireTime': ?expireTime,
-      'fleet': ?fleet,
-      'gkeAutoUpgradeConfig': ?gkeAutoUpgradeConfig,
-      'id': ?id,
-      'identityServiceConfig': ?identityServiceConfig,
-      'initialClusterVersion': ?initialClusterVersion,
-      'initialNodeCount': ?initialNodeCount,
-      'instanceGroupUrls': ?instanceGroupUrls,
-      'ipAllocationPolicy': ?ipAllocationPolicy,
-      'labelFingerprint': ?labelFingerprint,
-      'legacyAbac': ?legacyAbac,
-      'location': ?location,
-      'locations': ?locations,
-      'loggingConfig': ?loggingConfig,
-      'loggingService': ?loggingService,
-      'maintenancePolicy': ?maintenancePolicy,
-      'managedMachineLearningDiagnosticsConfig':
-          ?managedMachineLearningDiagnosticsConfig,
-      'managedOpentelemetryConfig': ?managedOpentelemetryConfig,
-      'masterAuth': ?masterAuth,
-      'masterAuthorizedNetworksConfig': ?masterAuthorizedNetworksConfig,
-      'meshCertificates': ?meshCertificates,
-      'monitoringConfig': ?monitoringConfig,
-      'monitoringService': ?monitoringService,
-      'name': ?name,
-      'network': ?network,
-      'networkConfig': ?networkConfig,
-      'networkPolicy': ?networkPolicy,
-      'nodeConfig': ?nodeConfig,
-      'nodeCreationConfig': ?nodeCreationConfig,
-      'nodeIpv4CidrSize': ?nodeIpv4CidrSize,
-      'nodePoolAutoConfig': ?nodePoolAutoConfig,
-      'nodePoolDefaults': ?nodePoolDefaults,
-      'nodePools': ?nodePools,
-      'notificationConfig': ?notificationConfig,
-      'parentProductConfig': ?parentProductConfig,
-      'podAutoscaling': ?podAutoscaling,
-      'privateClusterConfig': ?privateClusterConfig,
-      'rbacBindingConfig': ?rbacBindingConfig,
-      'releaseChannel': ?releaseChannel,
-      'resourceLabels': ?resourceLabels,
-      'resourceUsageExportConfig': ?resourceUsageExportConfig,
-      'rollbackSafeUpgrade': ?rollbackSafeUpgrade,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'scheduleUpgradeConfig': ?scheduleUpgradeConfig,
-      'secretManagerConfig': ?secretManagerConfig,
-      'secretSyncConfig': ?secretSyncConfig,
-      'securityPostureConfig': ?securityPostureConfig,
-      'selfLink': ?selfLink,
-      'servicesIpv4Cidr': ?servicesIpv4Cidr,
-      'shieldedNodes': ?shieldedNodes,
-      'status': ?status,
-      'statusMessage': ?statusMessage,
-      'subnetwork': ?subnetwork,
-      'tpuIpv4CidrBlock': ?tpuIpv4CidrBlock,
-      'userManagedKeysConfig': ?userManagedKeysConfig,
-      'verticalPodAutoscaling': ?verticalPodAutoscaling,
-      'workloadIdentityConfig': ?workloadIdentityConfig,
-      'zone': ?zone,
+      if (addonsConfig != null) 'addonsConfig': addonsConfig,
+      if (alphaClusterFeatureGates != null) 'alphaClusterFeatureGates': alphaClusterFeatureGates,
+      if (anonymousAuthenticationConfig != null) 'anonymousAuthenticationConfig': anonymousAuthenticationConfig,
+      if (authenticatorGroupsConfig != null) 'authenticatorGroupsConfig': authenticatorGroupsConfig,
+      if (autopilot != null) 'autopilot': autopilot,
+      if (autoscaling != null) 'autoscaling': autoscaling,
+      if (binaryAuthorization != null) 'binaryAuthorization': binaryAuthorization,
+      if (clusterIpv4Cidr != null) 'clusterIpv4Cidr': clusterIpv4Cidr,
+      if (compliancePostureConfig != null) 'compliancePostureConfig': compliancePostureConfig,
+      if (conditions != null) 'conditions': conditions,
+      if (confidentialNodes != null) 'confidentialNodes': confidentialNodes,
+      if (controlPlaneEgress != null) 'controlPlaneEgress': controlPlaneEgress,
+      if (controlPlaneEndpointsConfig != null) 'controlPlaneEndpointsConfig': controlPlaneEndpointsConfig,
+      if (costManagementConfig != null) 'costManagementConfig': costManagementConfig,
+      if (createTime != null) 'createTime': createTime,
+      if (currentEmulatedVersion != null) 'currentEmulatedVersion': currentEmulatedVersion,
+      if (currentMasterVersion != null) 'currentMasterVersion': currentMasterVersion,
+      if (currentNodeCount != null) 'currentNodeCount': currentNodeCount,
+      if (currentNodeVersion != null) 'currentNodeVersion': currentNodeVersion,
+      if (databaseEncryption != null) 'databaseEncryption': databaseEncryption,
+      if (defaultMaxPodsConstraint != null) 'defaultMaxPodsConstraint': defaultMaxPodsConstraint,
+      if (description != null) 'description': description,
+      if (enableK8sBetaApis != null) 'enableK8sBetaApis': enableK8sBetaApis,
+      if (enableKubernetesAlpha != null) 'enableKubernetesAlpha': enableKubernetesAlpha,
+      if (enableTpu != null) 'enableTpu': enableTpu,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (enterpriseConfig != null) 'enterpriseConfig': enterpriseConfig,
+      if (etag != null) 'etag': etag,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (fleet != null) 'fleet': fleet,
+      if (gkeAutoUpgradeConfig != null) 'gkeAutoUpgradeConfig': gkeAutoUpgradeConfig,
+      if (id != null) 'id': id,
+      if (identityServiceConfig != null) 'identityServiceConfig': identityServiceConfig,
+      if (initialClusterVersion != null) 'initialClusterVersion': initialClusterVersion,
+      if (initialNodeCount != null) 'initialNodeCount': initialNodeCount,
+      if (instanceGroupUrls != null) 'instanceGroupUrls': instanceGroupUrls,
+      if (ipAllocationPolicy != null) 'ipAllocationPolicy': ipAllocationPolicy,
+      if (labelFingerprint != null) 'labelFingerprint': labelFingerprint,
+      if (legacyAbac != null) 'legacyAbac': legacyAbac,
+      if (location != null) 'location': location,
+      if (locations != null) 'locations': locations,
+      if (loggingConfig != null) 'loggingConfig': loggingConfig,
+      if (loggingService != null) 'loggingService': loggingService,
+      if (maintenancePolicy != null) 'maintenancePolicy': maintenancePolicy,
+      if (managedMachineLearningDiagnosticsConfig != null) 'managedMachineLearningDiagnosticsConfig': managedMachineLearningDiagnosticsConfig,
+      if (managedOpentelemetryConfig != null) 'managedOpentelemetryConfig': managedOpentelemetryConfig,
+      if (masterAuth != null) 'masterAuth': masterAuth,
+      if (masterAuthorizedNetworksConfig != null) 'masterAuthorizedNetworksConfig': masterAuthorizedNetworksConfig,
+      if (meshCertificates != null) 'meshCertificates': meshCertificates,
+      if (monitoringConfig != null) 'monitoringConfig': monitoringConfig,
+      if (monitoringService != null) 'monitoringService': monitoringService,
+      if (name != null) 'name': name,
+      if (network != null) 'network': network,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (networkPolicy != null) 'networkPolicy': networkPolicy,
+      if (nodeConfig != null) 'nodeConfig': nodeConfig,
+      if (nodeCreationConfig != null) 'nodeCreationConfig': nodeCreationConfig,
+      if (nodeIpv4CidrSize != null) 'nodeIpv4CidrSize': nodeIpv4CidrSize,
+      if (nodePoolAutoConfig != null) 'nodePoolAutoConfig': nodePoolAutoConfig,
+      if (nodePoolDefaults != null) 'nodePoolDefaults': nodePoolDefaults,
+      if (nodePools != null) 'nodePools': nodePools,
+      if (notificationConfig != null) 'notificationConfig': notificationConfig,
+      if (parentProductConfig != null) 'parentProductConfig': parentProductConfig,
+      if (podAutoscaling != null) 'podAutoscaling': podAutoscaling,
+      if (privateClusterConfig != null) 'privateClusterConfig': privateClusterConfig,
+      if (rbacBindingConfig != null) 'rbacBindingConfig': rbacBindingConfig,
+      if (releaseChannel != null) 'releaseChannel': releaseChannel,
+      if (resourceLabels != null) 'resourceLabels': resourceLabels,
+      if (resourceUsageExportConfig != null) 'resourceUsageExportConfig': resourceUsageExportConfig,
+      if (rollbackSafeUpgrade != null) 'rollbackSafeUpgrade': rollbackSafeUpgrade,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (scheduleUpgradeConfig != null) 'scheduleUpgradeConfig': scheduleUpgradeConfig,
+      if (secretManagerConfig != null) 'secretManagerConfig': secretManagerConfig,
+      if (secretSyncConfig != null) 'secretSyncConfig': secretSyncConfig,
+      if (securityPostureConfig != null) 'securityPostureConfig': securityPostureConfig,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (servicesIpv4Cidr != null) 'servicesIpv4Cidr': servicesIpv4Cidr,
+      if (shieldedNodes != null) 'shieldedNodes': shieldedNodes,
+      if (status != null) 'status': status,
+      if (statusMessage != null) 'statusMessage': statusMessage,
+      if (subnetwork != null) 'subnetwork': subnetwork,
+      if (tpuIpv4CidrBlock != null) 'tpuIpv4CidrBlock': tpuIpv4CidrBlock,
+      if (userManagedKeysConfig != null) 'userManagedKeysConfig': userManagedKeysConfig,
+      if (verticalPodAutoscaling != null) 'verticalPodAutoscaling': verticalPodAutoscaling,
+      if (workloadIdentityConfig != null) 'workloadIdentityConfig': workloadIdentityConfig,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -6894,14 +6893,14 @@ class ClusterAutoscaling {
     final enableNodeAutoprovisioning = this.enableNodeAutoprovisioning;
     final resourceLimits = this.resourceLimits;
     return {
-      'autopilotGeneralProfile': ?autopilotGeneralProfile,
-      'autoprovisioningLocations': ?autoprovisioningLocations,
-      'autoprovisioningNodePoolDefaults': ?autoprovisioningNodePoolDefaults,
-      'autoprovisioningRestrictionConfig': ?autoprovisioningRestrictionConfig,
-      'autoscalingProfile': ?autoscalingProfile,
-      'defaultComputeClassConfig': ?defaultComputeClassConfig,
-      'enableNodeAutoprovisioning': ?enableNodeAutoprovisioning,
-      'resourceLimits': ?resourceLimits,
+      if (autopilotGeneralProfile != null) 'autopilotGeneralProfile': autopilotGeneralProfile,
+      if (autoprovisioningLocations != null) 'autoprovisioningLocations': autoprovisioningLocations,
+      if (autoprovisioningNodePoolDefaults != null) 'autoprovisioningNodePoolDefaults': autoprovisioningNodePoolDefaults,
+      if (autoprovisioningRestrictionConfig != null) 'autoprovisioningRestrictionConfig': autoprovisioningRestrictionConfig,
+      if (autoscalingProfile != null) 'autoscalingProfile': autoscalingProfile,
+      if (defaultComputeClassConfig != null) 'defaultComputeClassConfig': defaultComputeClassConfig,
+      if (enableNodeAutoprovisioning != null) 'enableNodeAutoprovisioning': enableNodeAutoprovisioning,
+      if (resourceLimits != null) 'resourceLimits': resourceLimits,
     };
   }
 }
@@ -6924,7 +6923,7 @@ class ClusterNetworkPerformanceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final totalEgressBandwidthTier = this.totalEgressBandwidthTier;
-    return {'totalEgressBandwidthTier': ?totalEgressBandwidthTier};
+    return {if (totalEgressBandwidthTier != null) 'totalEgressBandwidthTier': totalEgressBandwidthTier};
   }
 }
 
@@ -6965,10 +6964,10 @@ class ClusterPolicyConfig {
     final noSystemMutation = this.noSystemMutation;
     final noUnsafeWebhooks = this.noUnsafeWebhooks;
     return {
-      'noStandardNodePools': ?noStandardNodePools,
-      'noSystemImpersonation': ?noSystemImpersonation,
-      'noSystemMutation': ?noSystemMutation,
-      'noUnsafeWebhooks': ?noUnsafeWebhooks,
+      if (noStandardNodePools != null) 'noStandardNodePools': noStandardNodePools,
+      if (noSystemImpersonation != null) 'noSystemImpersonation': noSystemImpersonation,
+      if (noSystemMutation != null) 'noSystemMutation': noSystemMutation,
+      if (noUnsafeWebhooks != null) 'noUnsafeWebhooks': noUnsafeWebhooks,
     };
   }
 }
@@ -8051,102 +8050,91 @@ class ClusterUpdate {
         this.removedAdditionalPodRangesConfig;
     final userManagedKeysConfig = this.userManagedKeysConfig;
     return {
-      'additionalPodRangesConfig': ?additionalPodRangesConfig,
-      'desiredAdditionalIpRangesConfig': ?desiredAdditionalIpRangesConfig,
-      'desiredAddonsConfig': ?desiredAddonsConfig,
-      'desiredAmbientNetworkingConfig': ?desiredAmbientNetworkingConfig,
-      'desiredAnonymousAuthenticationConfig':
-          ?desiredAnonymousAuthenticationConfig,
-      'desiredAuthenticatorGroupsConfig': ?desiredAuthenticatorGroupsConfig,
-      'desiredAutoIpamConfig': ?desiredAutoIpamConfig,
-      'desiredAutopilotClusterPolicyConfig':
-          ?desiredAutopilotClusterPolicyConfig,
-      'desiredAutopilotWorkloadPolicyConfig':
-          ?desiredAutopilotWorkloadPolicyConfig,
-      'desiredBinaryAuthorization': ?desiredBinaryAuthorization,
-      'desiredClusterAutoscaling': ?desiredClusterAutoscaling,
-      'desiredCompliancePostureConfig': ?desiredCompliancePostureConfig,
-      'desiredContainerdConfig': ?desiredContainerdConfig,
-      'desiredControlPlaneEgress': ?desiredControlPlaneEgress,
-      'desiredControlPlaneEndpointsConfig': ?desiredControlPlaneEndpointsConfig,
-      'desiredCostManagementConfig': ?desiredCostManagementConfig,
-      'desiredDatabaseEncryption': ?desiredDatabaseEncryption,
-      'desiredDatapathProvider': ?desiredDatapathProvider,
-      'desiredDefaultEnablePrivateNodes': ?desiredDefaultEnablePrivateNodes,
-      'desiredDefaultSnatStatus': ?desiredDefaultSnatStatus,
-      'desiredDisableL4LbFirewallReconciliation':
-          ?desiredDisableL4LbFirewallReconciliation,
-      'desiredDnsConfig': ?desiredDnsConfig,
-      'desiredEmulatedVersion': ?desiredEmulatedVersion,
-      'desiredEnableCiliumClusterwideNetworkPolicy':
-          ?desiredEnableCiliumClusterwideNetworkPolicy,
-      'desiredEnableFqdnNetworkPolicy': ?desiredEnableFqdnNetworkPolicy,
-      'desiredEnableMultiNetworking': ?desiredEnableMultiNetworking,
-      'desiredEnablePrivateEndpoint': ?desiredEnablePrivateEndpoint,
-      'desiredEnterpriseConfig': ?desiredEnterpriseConfig,
-      'desiredFleet': ?desiredFleet,
-      'desiredGatewayApiConfig': ?desiredGatewayApiConfig,
-      'desiredGcfsConfig': ?desiredGcfsConfig,
-      'desiredIdentityServiceConfig': ?desiredIdentityServiceConfig,
-      'desiredImage': ?desiredImage,
-      'desiredImageProject': ?desiredImageProject,
-      'desiredImageType': ?desiredImageType,
-      'desiredInTransitEncryptionConfig': ?desiredInTransitEncryptionConfig,
-      'desiredIntraNodeVisibilityConfig': ?desiredIntraNodeVisibilityConfig,
-      'desiredK8sBetaApis': ?desiredK8sBetaApis,
-      'desiredL4ilbSubsettingConfig': ?desiredL4ilbSubsettingConfig,
-      'desiredLocations': ?desiredLocations,
-      'desiredLoggingConfig': ?desiredLoggingConfig,
-      'desiredLoggingService': ?desiredLoggingService,
-      'desiredManagedMachineLearningDiagnosticsConfig':
-          ?desiredManagedMachineLearningDiagnosticsConfig,
-      'desiredManagedOpentelemetryConfig': ?desiredManagedOpentelemetryConfig,
-      'desiredMasterAuthorizedNetworksConfig':
-          ?desiredMasterAuthorizedNetworksConfig,
-      'desiredMasterVersion': ?desiredMasterVersion,
-      'desiredMeshCertificates': ?desiredMeshCertificates,
-      'desiredMonitoringConfig': ?desiredMonitoringConfig,
-      'desiredMonitoringService': ?desiredMonitoringService,
-      'desiredNetworkPerformanceConfig': ?desiredNetworkPerformanceConfig,
-      'desiredNetworkTierConfig': ?desiredNetworkTierConfig,
-      'desiredNodeCreationConfig': ?desiredNodeCreationConfig,
-      'desiredNodeKubeletConfig': ?desiredNodeKubeletConfig,
-      'desiredNodePoolAutoConfigKubeletConfig':
-          ?desiredNodePoolAutoConfigKubeletConfig,
-      'desiredNodePoolAutoConfigLinuxNodeConfig':
-          ?desiredNodePoolAutoConfigLinuxNodeConfig,
-      'desiredNodePoolAutoConfigNetworkTags':
-          ?desiredNodePoolAutoConfigNetworkTags,
-      'desiredNodePoolAutoConfigResourceManagerTags':
-          ?desiredNodePoolAutoConfigResourceManagerTags,
-      'desiredNodePoolAutoscaling': ?desiredNodePoolAutoscaling,
-      'desiredNodePoolId': ?desiredNodePoolId,
-      'desiredNodePoolLoggingConfig': ?desiredNodePoolLoggingConfig,
-      'desiredNodeVersion': ?desiredNodeVersion,
-      'desiredNotificationConfig': ?desiredNotificationConfig,
-      'desiredParentProductConfig': ?desiredParentProductConfig,
-      'desiredPodAutoscaling': ?desiredPodAutoscaling,
-      'desiredPrivateClusterConfig': ?desiredPrivateClusterConfig,
-      'desiredPrivateIpv6GoogleAccess': ?desiredPrivateIpv6GoogleAccess,
-      'desiredPrivilegedAdmissionConfig': ?desiredPrivilegedAdmissionConfig,
-      'desiredRbacBindingConfig': ?desiredRbacBindingConfig,
-      'desiredReleaseChannel': ?desiredReleaseChannel,
-      'desiredResourceUsageExportConfig': ?desiredResourceUsageExportConfig,
-      'desiredRollbackSafeUpgrade': ?desiredRollbackSafeUpgrade,
-      'desiredSecretManagerConfig': ?desiredSecretManagerConfig,
-      'desiredSecretSyncConfig': ?desiredSecretSyncConfig,
-      'desiredSecurityPostureConfig': ?desiredSecurityPostureConfig,
-      'desiredServiceExternalIpsConfig': ?desiredServiceExternalIpsConfig,
-      'desiredShieldedNodes': ?desiredShieldedNodes,
-      'desiredStackType': ?desiredStackType,
-      'desiredUserManagedKeysConfig': ?desiredUserManagedKeysConfig,
-      'desiredVerticalPodAutoscaling': ?desiredVerticalPodAutoscaling,
-      'desiredWorkloadIdentityConfig': ?desiredWorkloadIdentityConfig,
-      'enableK8sBetaApis': ?enableK8sBetaApis,
-      'etag': ?etag,
-      'gkeAutoUpgradeConfig': ?gkeAutoUpgradeConfig,
-      'removedAdditionalPodRangesConfig': ?removedAdditionalPodRangesConfig,
-      'userManagedKeysConfig': ?userManagedKeysConfig,
+      if (additionalPodRangesConfig != null) 'additionalPodRangesConfig': additionalPodRangesConfig,
+      if (desiredAdditionalIpRangesConfig != null) 'desiredAdditionalIpRangesConfig': desiredAdditionalIpRangesConfig,
+      if (desiredAddonsConfig != null) 'desiredAddonsConfig': desiredAddonsConfig,
+      if (desiredAmbientNetworkingConfig != null) 'desiredAmbientNetworkingConfig': desiredAmbientNetworkingConfig,
+      if (desiredAnonymousAuthenticationConfig != null) 'desiredAnonymousAuthenticationConfig': desiredAnonymousAuthenticationConfig,
+      if (desiredAuthenticatorGroupsConfig != null) 'desiredAuthenticatorGroupsConfig': desiredAuthenticatorGroupsConfig,
+      if (desiredAutoIpamConfig != null) 'desiredAutoIpamConfig': desiredAutoIpamConfig,
+      if (desiredAutopilotClusterPolicyConfig != null) 'desiredAutopilotClusterPolicyConfig': desiredAutopilotClusterPolicyConfig,
+      if (desiredAutopilotWorkloadPolicyConfig != null) 'desiredAutopilotWorkloadPolicyConfig': desiredAutopilotWorkloadPolicyConfig,
+      if (desiredBinaryAuthorization != null) 'desiredBinaryAuthorization': desiredBinaryAuthorization,
+      if (desiredClusterAutoscaling != null) 'desiredClusterAutoscaling': desiredClusterAutoscaling,
+      if (desiredCompliancePostureConfig != null) 'desiredCompliancePostureConfig': desiredCompliancePostureConfig,
+      if (desiredContainerdConfig != null) 'desiredContainerdConfig': desiredContainerdConfig,
+      if (desiredControlPlaneEgress != null) 'desiredControlPlaneEgress': desiredControlPlaneEgress,
+      if (desiredControlPlaneEndpointsConfig != null) 'desiredControlPlaneEndpointsConfig': desiredControlPlaneEndpointsConfig,
+      if (desiredCostManagementConfig != null) 'desiredCostManagementConfig': desiredCostManagementConfig,
+      if (desiredDatabaseEncryption != null) 'desiredDatabaseEncryption': desiredDatabaseEncryption,
+      if (desiredDatapathProvider != null) 'desiredDatapathProvider': desiredDatapathProvider,
+      if (desiredDefaultEnablePrivateNodes != null) 'desiredDefaultEnablePrivateNodes': desiredDefaultEnablePrivateNodes,
+      if (desiredDefaultSnatStatus != null) 'desiredDefaultSnatStatus': desiredDefaultSnatStatus,
+      if (desiredDisableL4LbFirewallReconciliation != null) 'desiredDisableL4LbFirewallReconciliation': desiredDisableL4LbFirewallReconciliation,
+      if (desiredDnsConfig != null) 'desiredDnsConfig': desiredDnsConfig,
+      if (desiredEmulatedVersion != null) 'desiredEmulatedVersion': desiredEmulatedVersion,
+      if (desiredEnableCiliumClusterwideNetworkPolicy != null) 'desiredEnableCiliumClusterwideNetworkPolicy': desiredEnableCiliumClusterwideNetworkPolicy,
+      if (desiredEnableFqdnNetworkPolicy != null) 'desiredEnableFqdnNetworkPolicy': desiredEnableFqdnNetworkPolicy,
+      if (desiredEnableMultiNetworking != null) 'desiredEnableMultiNetworking': desiredEnableMultiNetworking,
+      if (desiredEnablePrivateEndpoint != null) 'desiredEnablePrivateEndpoint': desiredEnablePrivateEndpoint,
+      if (desiredEnterpriseConfig != null) 'desiredEnterpriseConfig': desiredEnterpriseConfig,
+      if (desiredFleet != null) 'desiredFleet': desiredFleet,
+      if (desiredGatewayApiConfig != null) 'desiredGatewayApiConfig': desiredGatewayApiConfig,
+      if (desiredGcfsConfig != null) 'desiredGcfsConfig': desiredGcfsConfig,
+      if (desiredIdentityServiceConfig != null) 'desiredIdentityServiceConfig': desiredIdentityServiceConfig,
+      if (desiredImage != null) 'desiredImage': desiredImage,
+      if (desiredImageProject != null) 'desiredImageProject': desiredImageProject,
+      if (desiredImageType != null) 'desiredImageType': desiredImageType,
+      if (desiredInTransitEncryptionConfig != null) 'desiredInTransitEncryptionConfig': desiredInTransitEncryptionConfig,
+      if (desiredIntraNodeVisibilityConfig != null) 'desiredIntraNodeVisibilityConfig': desiredIntraNodeVisibilityConfig,
+      if (desiredK8sBetaApis != null) 'desiredK8sBetaApis': desiredK8sBetaApis,
+      if (desiredL4ilbSubsettingConfig != null) 'desiredL4ilbSubsettingConfig': desiredL4ilbSubsettingConfig,
+      if (desiredLocations != null) 'desiredLocations': desiredLocations,
+      if (desiredLoggingConfig != null) 'desiredLoggingConfig': desiredLoggingConfig,
+      if (desiredLoggingService != null) 'desiredLoggingService': desiredLoggingService,
+      if (desiredManagedMachineLearningDiagnosticsConfig != null) 'desiredManagedMachineLearningDiagnosticsConfig': desiredManagedMachineLearningDiagnosticsConfig,
+      if (desiredManagedOpentelemetryConfig != null) 'desiredManagedOpentelemetryConfig': desiredManagedOpentelemetryConfig,
+      if (desiredMasterAuthorizedNetworksConfig != null) 'desiredMasterAuthorizedNetworksConfig': desiredMasterAuthorizedNetworksConfig,
+      if (desiredMasterVersion != null) 'desiredMasterVersion': desiredMasterVersion,
+      if (desiredMeshCertificates != null) 'desiredMeshCertificates': desiredMeshCertificates,
+      if (desiredMonitoringConfig != null) 'desiredMonitoringConfig': desiredMonitoringConfig,
+      if (desiredMonitoringService != null) 'desiredMonitoringService': desiredMonitoringService,
+      if (desiredNetworkPerformanceConfig != null) 'desiredNetworkPerformanceConfig': desiredNetworkPerformanceConfig,
+      if (desiredNetworkTierConfig != null) 'desiredNetworkTierConfig': desiredNetworkTierConfig,
+      if (desiredNodeCreationConfig != null) 'desiredNodeCreationConfig': desiredNodeCreationConfig,
+      if (desiredNodeKubeletConfig != null) 'desiredNodeKubeletConfig': desiredNodeKubeletConfig,
+      if (desiredNodePoolAutoConfigKubeletConfig != null) 'desiredNodePoolAutoConfigKubeletConfig': desiredNodePoolAutoConfigKubeletConfig,
+      if (desiredNodePoolAutoConfigLinuxNodeConfig != null) 'desiredNodePoolAutoConfigLinuxNodeConfig': desiredNodePoolAutoConfigLinuxNodeConfig,
+      if (desiredNodePoolAutoConfigNetworkTags != null) 'desiredNodePoolAutoConfigNetworkTags': desiredNodePoolAutoConfigNetworkTags,
+      if (desiredNodePoolAutoConfigResourceManagerTags != null) 'desiredNodePoolAutoConfigResourceManagerTags': desiredNodePoolAutoConfigResourceManagerTags,
+      if (desiredNodePoolAutoscaling != null) 'desiredNodePoolAutoscaling': desiredNodePoolAutoscaling,
+      if (desiredNodePoolId != null) 'desiredNodePoolId': desiredNodePoolId,
+      if (desiredNodePoolLoggingConfig != null) 'desiredNodePoolLoggingConfig': desiredNodePoolLoggingConfig,
+      if (desiredNodeVersion != null) 'desiredNodeVersion': desiredNodeVersion,
+      if (desiredNotificationConfig != null) 'desiredNotificationConfig': desiredNotificationConfig,
+      if (desiredParentProductConfig != null) 'desiredParentProductConfig': desiredParentProductConfig,
+      if (desiredPodAutoscaling != null) 'desiredPodAutoscaling': desiredPodAutoscaling,
+      if (desiredPrivateClusterConfig != null) 'desiredPrivateClusterConfig': desiredPrivateClusterConfig,
+      if (desiredPrivateIpv6GoogleAccess != null) 'desiredPrivateIpv6GoogleAccess': desiredPrivateIpv6GoogleAccess,
+      if (desiredPrivilegedAdmissionConfig != null) 'desiredPrivilegedAdmissionConfig': desiredPrivilegedAdmissionConfig,
+      if (desiredRbacBindingConfig != null) 'desiredRbacBindingConfig': desiredRbacBindingConfig,
+      if (desiredReleaseChannel != null) 'desiredReleaseChannel': desiredReleaseChannel,
+      if (desiredResourceUsageExportConfig != null) 'desiredResourceUsageExportConfig': desiredResourceUsageExportConfig,
+      if (desiredRollbackSafeUpgrade != null) 'desiredRollbackSafeUpgrade': desiredRollbackSafeUpgrade,
+      if (desiredSecretManagerConfig != null) 'desiredSecretManagerConfig': desiredSecretManagerConfig,
+      if (desiredSecretSyncConfig != null) 'desiredSecretSyncConfig': desiredSecretSyncConfig,
+      if (desiredSecurityPostureConfig != null) 'desiredSecurityPostureConfig': desiredSecurityPostureConfig,
+      if (desiredServiceExternalIpsConfig != null) 'desiredServiceExternalIpsConfig': desiredServiceExternalIpsConfig,
+      if (desiredShieldedNodes != null) 'desiredShieldedNodes': desiredShieldedNodes,
+      if (desiredStackType != null) 'desiredStackType': desiredStackType,
+      if (desiredUserManagedKeysConfig != null) 'desiredUserManagedKeysConfig': desiredUserManagedKeysConfig,
+      if (desiredVerticalPodAutoscaling != null) 'desiredVerticalPodAutoscaling': desiredVerticalPodAutoscaling,
+      if (desiredWorkloadIdentityConfig != null) 'desiredWorkloadIdentityConfig': desiredWorkloadIdentityConfig,
+      if (enableK8sBetaApis != null) 'enableK8sBetaApis': enableK8sBetaApis,
+      if (etag != null) 'etag': etag,
+      if (gkeAutoUpgradeConfig != null) 'gkeAutoUpgradeConfig': gkeAutoUpgradeConfig,
+      if (removedAdditionalPodRangesConfig != null) 'removedAdditionalPodRangesConfig': removedAdditionalPodRangesConfig,
+      if (userManagedKeysConfig != null) 'userManagedKeysConfig': userManagedKeysConfig,
     };
   }
 }
@@ -8230,14 +8218,14 @@ class ClusterUpgradeInfo {
     final rollbackSafeUpgradeStatus = this.rollbackSafeUpgradeStatus;
     final upgradeDetails = this.upgradeDetails;
     return {
-      'autoUpgradeStatus': ?autoUpgradeStatus,
-      'endOfExtendedSupportTimestamp': ?endOfExtendedSupportTimestamp,
-      'endOfStandardSupportTimestamp': ?endOfStandardSupportTimestamp,
-      'minorTargetVersion': ?minorTargetVersion,
-      'patchTargetVersion': ?patchTargetVersion,
-      'pausedReason': ?pausedReason,
-      'rollbackSafeUpgradeStatus': ?rollbackSafeUpgradeStatus,
-      'upgradeDetails': ?upgradeDetails,
+      if (autoUpgradeStatus != null) 'autoUpgradeStatus': autoUpgradeStatus,
+      if (endOfExtendedSupportTimestamp != null) 'endOfExtendedSupportTimestamp': endOfExtendedSupportTimestamp,
+      if (endOfStandardSupportTimestamp != null) 'endOfStandardSupportTimestamp': endOfStandardSupportTimestamp,
+      if (minorTargetVersion != null) 'minorTargetVersion': minorTargetVersion,
+      if (patchTargetVersion != null) 'patchTargetVersion': patchTargetVersion,
+      if (pausedReason != null) 'pausedReason': pausedReason,
+      if (rollbackSafeUpgradeStatus != null) 'rollbackSafeUpgradeStatus': rollbackSafeUpgradeStatus,
+      if (upgradeDetails != null) 'upgradeDetails': upgradeDetails,
     };
   }
 }
@@ -8257,7 +8245,7 @@ class CompleteControlPlaneUpgradeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final version = this.version;
-    return {'version': ?version};
+    return {if (version != null) 'version': version};
   }
 }
 
@@ -8323,10 +8311,10 @@ class CompleteIPRotationRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -8369,7 +8357,7 @@ class CompliancePostureConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final complianceStandards = this.complianceStandards;
     final mode = this.mode;
-    return {'complianceStandards': ?complianceStandards, 'mode': ?mode};
+    return {if (complianceStandards != null) 'complianceStandards': complianceStandards, if (mode != null) 'mode': mode};
   }
 }
 
@@ -8385,7 +8373,7 @@ class ComplianceStandard {
 
   core.Map<core.String, core.dynamic> toJson() {
     final standard = this.standard;
-    return {'standard': ?standard};
+    return {if (standard != null) 'standard': standard};
   }
 }
 
@@ -8417,8 +8405,8 @@ class ConfidentialNodes {
     final confidentialInstanceType = this.confidentialInstanceType;
     final enabled = this.enabled;
     return {
-      'confidentialInstanceType': ?confidentialInstanceType,
-      'enabled': ?enabled,
+      if (confidentialInstanceType != null) 'confidentialInstanceType': confidentialInstanceType,
+      if (enabled != null) 'enabled': enabled,
     };
   }
 }
@@ -8435,7 +8423,7 @@ class ConfigConnectorConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -8454,7 +8442,7 @@ class ConsumptionMeteringConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -8509,9 +8497,9 @@ class ContainerdConfig {
     final registryHosts = this.registryHosts;
     final writableCgroups = this.writableCgroups;
     return {
-      'privateRegistryAccessConfig': ?privateRegistryAccessConfig,
-      'registryHosts': ?registryHosts,
-      'writableCgroups': ?writableCgroups,
+      if (privateRegistryAccessConfig != null) 'privateRegistryAccessConfig': privateRegistryAccessConfig,
+      if (registryHosts != null) 'registryHosts': registryHosts,
+      if (writableCgroups != null) 'writableCgroups': writableCgroups,
     };
   }
 }
@@ -8535,7 +8523,7 @@ class ControlPlaneEgress {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -8569,8 +8557,8 @@ class ControlPlaneEndpointsConfig {
     final dnsEndpointConfig = this.dnsEndpointConfig;
     final ipEndpointsConfig = this.ipEndpointsConfig;
     return {
-      'dnsEndpointConfig': ?dnsEndpointConfig,
-      'ipEndpointsConfig': ?ipEndpointsConfig,
+      if (dnsEndpointConfig != null) 'dnsEndpointConfig': dnsEndpointConfig,
+      if (ipEndpointsConfig != null) 'ipEndpointsConfig': ipEndpointsConfig,
     };
   }
 }
@@ -8587,7 +8575,7 @@ class CostManagementConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -8617,7 +8605,7 @@ class CrashLoopBackOffConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxContainerRestartPeriod = this.maxContainerRestartPeriod;
-    return {'maxContainerRestartPeriod': ?maxContainerRestartPeriod};
+    return {if (maxContainerRestartPeriod != null) 'maxContainerRestartPeriod': maxContainerRestartPeriod};
   }
 }
 
@@ -8677,10 +8665,10 @@ class CreateClusterRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'cluster': ?cluster,
-      'parent': ?parent,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (cluster != null) 'cluster': cluster,
+      if (parent != null) 'parent': parent,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -8759,11 +8747,11 @@ class CreateNodePoolRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'nodePool': ?nodePool,
-      'parent': ?parent,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (nodePool != null) 'nodePool': nodePool,
+      if (parent != null) 'parent': parent,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -8787,7 +8775,7 @@ class CustomImageConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final image = this.image;
     final imageProject = this.imageProject;
-    return {'image': ?image, 'imageProject': ?imageProject};
+    return {if (image != null) 'image': image, if (imageProject != null) 'imageProject': imageProject};
   }
 }
 
@@ -8805,7 +8793,7 @@ class CustomImageInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final upgradeMessage = this.upgradeMessage;
-    return {'upgradeMessage': ?upgradeMessage};
+    return {if (upgradeMessage != null) 'upgradeMessage': upgradeMessage};
   }
 }
 
@@ -8829,7 +8817,7 @@ class CustomNodeInit {
 
   core.Map<core.String, core.dynamic> toJson() {
     final initScript = this.initScript;
-    return {'initScript': ?initScript};
+    return {if (initScript != null) 'initScript': initScript};
   }
 }
 
@@ -8882,10 +8870,10 @@ class DNSConfig {
     final clusterDnsDomain = this.clusterDnsDomain;
     final clusterDnsScope = this.clusterDnsScope;
     return {
-      'additiveVpcScopeDnsDomain': ?additiveVpcScopeDnsDomain,
-      'clusterDns': ?clusterDns,
-      'clusterDnsDomain': ?clusterDnsDomain,
-      'clusterDnsScope': ?clusterDnsScope,
+      if (additiveVpcScopeDnsDomain != null) 'additiveVpcScopeDnsDomain': additiveVpcScopeDnsDomain,
+      if (clusterDns != null) 'clusterDns': clusterDns,
+      if (clusterDnsDomain != null) 'clusterDnsDomain': clusterDnsDomain,
+      if (clusterDnsScope != null) 'clusterDnsScope': clusterDnsScope,
     };
   }
 }
@@ -8934,10 +8922,10 @@ class DNSEndpointConfig {
     final enableK8sTokensViaDns = this.enableK8sTokensViaDns;
     final endpoint = this.endpoint;
     return {
-      'allowExternalTraffic': ?allowExternalTraffic,
-      'enableK8sCertsViaDns': ?enableK8sCertsViaDns,
-      'enableK8sTokensViaDns': ?enableK8sTokensViaDns,
-      'endpoint': ?endpoint,
+      if (allowExternalTraffic != null) 'allowExternalTraffic': allowExternalTraffic,
+      if (enableK8sCertsViaDns != null) 'enableK8sCertsViaDns': enableK8sCertsViaDns,
+      if (enableK8sTokensViaDns != null) 'enableK8sTokensViaDns': enableK8sTokensViaDns,
+      if (endpoint != null) 'endpoint': endpoint,
     };
   }
 }
@@ -8970,7 +8958,7 @@ class DailyMaintenanceWindow {
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
     final startTime = this.startTime;
-    return {'duration': ?duration, 'startTime': ?startTime};
+    return {if (duration != null) 'duration': duration, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -9064,11 +9052,11 @@ class DatabaseEncryption {
     final lastOperationErrors = this.lastOperationErrors;
     final state = this.state;
     return {
-      'currentState': ?currentState,
-      'decryptionKeys': ?decryptionKeys,
-      'keyName': ?keyName,
-      'lastOperationErrors': ?lastOperationErrors,
-      'state': ?state,
+      if (currentState != null) 'currentState': currentState,
+      if (decryptionKeys != null) 'decryptionKeys': decryptionKeys,
+      if (keyName != null) 'keyName': keyName,
+      if (lastOperationErrors != null) 'lastOperationErrors': lastOperationErrors,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -9091,7 +9079,7 @@ class DataplaneV2Config {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scalabilityMode = this.scalabilityMode;
-    return {'scalabilityMode': ?scalabilityMode};
+    return {if (scalabilityMode != null) 'scalabilityMode': scalabilityMode};
   }
 }
 
@@ -9119,7 +9107,7 @@ class DedicatedLocalSsdProfile {
 
   core.Map<core.String, core.dynamic> toJson() {
     final diskCount = this.diskCount;
-    return {'diskCount': ?diskCount};
+    return {if (diskCount != null) 'diskCount': diskCount};
   }
 }
 
@@ -9135,7 +9123,7 @@ class DefaultComputeClassConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9152,7 +9140,7 @@ class DefaultSnatStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
-    return {'disabled': ?disabled};
+    return {if (disabled != null) 'disabled': disabled};
   }
 }
 
@@ -9179,7 +9167,7 @@ class DesiredAdditionalIPRangesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final additionalIpRangesConfigs = this.additionalIpRangesConfigs;
-    return {'additionalIpRangesConfigs': ?additionalIpRangesConfigs};
+    return {if (additionalIpRangesConfigs != null) 'additionalIpRangesConfigs': additionalIpRangesConfigs};
   }
 }
 
@@ -9203,7 +9191,7 @@ class DesiredEnterpriseConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final desiredTier = this.desiredTier;
-    return {'desiredTier': ?desiredTier};
+    return {if (desiredTier != null) 'desiredTier': desiredTier};
   }
 }
 
@@ -9240,8 +9228,8 @@ class DiskIoScheduler {
     final nodeAttachedDiskIoScheduler = this.nodeAttachedDiskIoScheduler;
     final nodeSystemIoScheduler = this.nodeSystemIoScheduler;
     return {
-      'nodeAttachedDiskIoScheduler': ?nodeAttachedDiskIoScheduler,
-      'nodeSystemIoScheduler': ?nodeSystemIoScheduler,
+      if (nodeAttachedDiskIoScheduler != null) 'nodeAttachedDiskIoScheduler': nodeAttachedDiskIoScheduler,
+      if (nodeSystemIoScheduler != null) 'nodeSystemIoScheduler': nodeSystemIoScheduler,
     };
   }
 }
@@ -9295,10 +9283,10 @@ class DisruptionBudget {
     final minorVersionDisruptionInterval = this.minorVersionDisruptionInterval;
     final patchVersionDisruptionInterval = this.patchVersionDisruptionInterval;
     return {
-      'lastDisruptionTime': ?lastDisruptionTime,
-      'lastMinorVersionDisruptionTime': ?lastMinorVersionDisruptionTime,
-      'minorVersionDisruptionInterval': ?minorVersionDisruptionInterval,
-      'patchVersionDisruptionInterval': ?patchVersionDisruptionInterval,
+      if (lastDisruptionTime != null) 'lastDisruptionTime': lastDisruptionTime,
+      if (lastMinorVersionDisruptionTime != null) 'lastMinorVersionDisruptionTime': lastMinorVersionDisruptionTime,
+      if (minorVersionDisruptionInterval != null) 'minorVersionDisruptionInterval': minorVersionDisruptionInterval,
+      if (patchVersionDisruptionInterval != null) 'patchVersionDisruptionInterval': patchVersionDisruptionInterval,
     };
   }
 }
@@ -9315,7 +9303,7 @@ class DnsCacheConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9343,7 +9331,7 @@ class EncryptionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
-    return {'disabled': ?disabled};
+    return {if (disabled != null) 'disabled': disabled};
   }
 }
 
@@ -9381,7 +9369,7 @@ class EnterpriseConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final clusterTier = this.clusterTier;
     final desiredTier = this.desiredTier;
-    return {'clusterTier': ?clusterTier, 'desiredTier': ?desiredTier};
+    return {if (clusterTier != null) 'clusterTier': clusterTier, if (desiredTier != null) 'desiredTier': desiredTier};
   }
 }
 
@@ -9405,7 +9393,7 @@ class EphemeralLocalSsdProfile {
   core.Map<core.String, core.dynamic> toJson() {
     final swapSizeGib = this.swapSizeGib;
     final swapSizePercent = this.swapSizePercent;
-    return {'swapSizeGib': ?swapSizeGib, 'swapSizePercent': ?swapSizePercent};
+    return {if (swapSizeGib != null) 'swapSizeGib': swapSizeGib, if (swapSizePercent != null) 'swapSizePercent': swapSizePercent};
   }
 }
 
@@ -9455,9 +9443,9 @@ class EphemeralStorageLocalSsdConfig {
     final ephemeralCapacityGb = this.ephemeralCapacityGb;
     final localSsdCount = this.localSsdCount;
     return {
-      'dataCacheCount': ?dataCacheCount,
-      'ephemeralCapacityGb': ?ephemeralCapacityGb,
-      'localSsdCount': ?localSsdCount,
+      if (dataCacheCount != null) 'dataCacheCount': dataCacheCount,
+      if (ephemeralCapacityGb != null) 'ephemeralCapacityGb': ephemeralCapacityGb,
+      if (localSsdCount != null) 'localSsdCount': localSsdCount,
     };
   }
 }
@@ -9481,7 +9469,7 @@ class EtcHostsEntry {
   core.Map<core.String, core.dynamic> toJson() {
     final host = this.host;
     final ip = this.ip;
-    return {'host': ?host, 'ip': ?ip};
+    return {if (host != null) 'host': host, if (ip != null) 'ip': ip};
   }
 }
 
@@ -9562,12 +9550,12 @@ class EvictionGracePeriod {
     final nodefsInodesFree = this.nodefsInodesFree;
     final pidAvailable = this.pidAvailable;
     return {
-      'imagefsAvailable': ?imagefsAvailable,
-      'imagefsInodesFree': ?imagefsInodesFree,
-      'memoryAvailable': ?memoryAvailable,
-      'nodefsAvailable': ?nodefsAvailable,
-      'nodefsInodesFree': ?nodefsInodesFree,
-      'pidAvailable': ?pidAvailable,
+      if (imagefsAvailable != null) 'imagefsAvailable': imagefsAvailable,
+      if (imagefsInodesFree != null) 'imagefsInodesFree': imagefsInodesFree,
+      if (memoryAvailable != null) 'memoryAvailable': memoryAvailable,
+      if (nodefsAvailable != null) 'nodefsAvailable': nodefsAvailable,
+      if (nodefsInodesFree != null) 'nodefsInodesFree': nodefsInodesFree,
+      if (pidAvailable != null) 'pidAvailable': pidAvailable,
     };
   }
 }
@@ -9656,12 +9644,12 @@ class EvictionMinimumReclaim {
     final nodefsInodesFree = this.nodefsInodesFree;
     final pidAvailable = this.pidAvailable;
     return {
-      'imagefsAvailable': ?imagefsAvailable,
-      'imagefsInodesFree': ?imagefsInodesFree,
-      'memoryAvailable': ?memoryAvailable,
-      'nodefsAvailable': ?nodefsAvailable,
-      'nodefsInodesFree': ?nodefsInodesFree,
-      'pidAvailable': ?pidAvailable,
+      if (imagefsAvailable != null) 'imagefsAvailable': imagefsAvailable,
+      if (imagefsInodesFree != null) 'imagefsInodesFree': imagefsInodesFree,
+      if (memoryAvailable != null) 'memoryAvailable': memoryAvailable,
+      if (nodefsAvailable != null) 'nodefsAvailable': nodefsAvailable,
+      if (nodefsInodesFree != null) 'nodefsInodesFree': nodefsInodesFree,
+      if (pidAvailable != null) 'pidAvailable': pidAvailable,
     };
   }
 }
@@ -9769,12 +9757,12 @@ class EvictionSignals {
     final nodefsInodesFree = this.nodefsInodesFree;
     final pidAvailable = this.pidAvailable;
     return {
-      'imagefsAvailable': ?imagefsAvailable,
-      'imagefsInodesFree': ?imagefsInodesFree,
-      'memoryAvailable': ?memoryAvailable,
-      'nodefsAvailable': ?nodefsAvailable,
-      'nodefsInodesFree': ?nodefsInodesFree,
-      'pidAvailable': ?pidAvailable,
+      if (imagefsAvailable != null) 'imagefsAvailable': imagefsAvailable,
+      if (imagefsInodesFree != null) 'imagefsInodesFree': imagefsInodesFree,
+      if (memoryAvailable != null) 'memoryAvailable': memoryAvailable,
+      if (nodefsAvailable != null) 'nodefsAvailable': nodefsAvailable,
+      if (nodefsInodesFree != null) 'nodefsInodesFree': nodefsInodesFree,
+      if (pidAvailable != null) 'pidAvailable': pidAvailable,
     };
   }
 }
@@ -9815,7 +9803,7 @@ class ExclusionUntilEndOfSupport {
     final enabled = this.enabled;
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'enabled': ?enabled, 'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (enabled != null) 'enabled': enabled, if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -9831,7 +9819,7 @@ class FastSocket {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9855,7 +9843,7 @@ class Filter {
 
   core.Map<core.String, core.dynamic> toJson() {
     final eventType = this.eventType;
-    return {'eventType': ?eventType};
+    return {if (eventType != null) 'eventType': eventType};
   }
 }
 
@@ -9907,10 +9895,10 @@ class Fleet {
     final preRegistered = this.preRegistered;
     final project = this.project;
     return {
-      'membership': ?membership,
-      'membershipType': ?membershipType,
-      'preRegistered': ?preRegistered,
-      'project': ?project,
+      if (membership != null) 'membership': membership,
+      if (membershipType != null) 'membershipType': membershipType,
+      if (preRegistered != null) 'preRegistered': preRegistered,
+      if (project != null) 'project': project,
     };
   }
 }
@@ -9931,7 +9919,7 @@ class GCPSecretManagerCertificateConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final secretUri = this.secretUri;
-    return {'secretUri': ?secretUri};
+    return {if (secretUri != null) 'secretUri': secretUri};
   }
 }
 
@@ -9951,7 +9939,7 @@ class GPUDirectConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gpuDirectStrategy = this.gpuDirectStrategy;
-    return {'gpuDirectStrategy': ?gpuDirectStrategy};
+    return {if (gpuDirectStrategy != null) 'gpuDirectStrategy': gpuDirectStrategy};
   }
 }
 
@@ -9990,8 +9978,8 @@ class GPUDriverInstallationConfig {
     final gpuDriverVersion = this.gpuDriverVersion;
     final specificVersion = this.specificVersion;
     return {
-      'gpuDriverVersion': ?gpuDriverVersion,
-      'specificVersion': ?specificVersion,
+      if (gpuDriverVersion != null) 'gpuDriverVersion': gpuDriverVersion,
+      if (specificVersion != null) 'specificVersion': specificVersion,
     };
   }
 }
@@ -10021,8 +10009,8 @@ class GPUSharingConfig {
     final gpuSharingStrategy = this.gpuSharingStrategy;
     final maxSharedClientsPerGpu = this.maxSharedClientsPerGpu;
     return {
-      'gpuSharingStrategy': ?gpuSharingStrategy,
-      'maxSharedClientsPerGpu': ?maxSharedClientsPerGpu,
+      if (gpuSharingStrategy != null) 'gpuSharingStrategy': gpuSharingStrategy,
+      if (maxSharedClientsPerGpu != null) 'maxSharedClientsPerGpu': maxSharedClientsPerGpu,
     };
   }
 }
@@ -10046,7 +10034,7 @@ class GatewayAPIConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final channel = this.channel;
-    return {'channel': ?channel};
+    return {if (channel != null) 'channel': channel};
   }
 }
 
@@ -10062,7 +10050,7 @@ class GcePersistentDiskCsiDriverConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10079,7 +10067,7 @@ class GcfsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10095,7 +10083,7 @@ class GcpFilestoreCsiDriverConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10111,7 +10099,7 @@ class GcsFuseCsiDriverConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10145,7 +10133,7 @@ class GetJSONWebKeysResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cacheHeader = this.cacheHeader;
     final keys = this.keys;
-    return {'cacheHeader': ?cacheHeader, 'keys': ?keys};
+    return {if (cacheHeader != null) 'cacheHeader': cacheHeader, if (keys != null) 'keys': keys};
   }
 }
 
@@ -10228,15 +10216,14 @@ class GetOpenIDConfigResponse {
     final responseTypesSupported = this.responseTypesSupported;
     final subjectTypesSupported = this.subjectTypesSupported;
     return {
-      'cacheHeader': ?cacheHeader,
-      'claims_supported': ?claimsSupported,
-      'grant_types': ?grantTypes,
-      'id_token_signing_alg_values_supported':
-          ?idTokenSigningAlgValuesSupported,
-      'issuer': ?issuer,
-      'jwks_uri': ?jwksUri,
-      'response_types_supported': ?responseTypesSupported,
-      'subject_types_supported': ?subjectTypesSupported,
+      if (cacheHeader != null) 'cacheHeader': cacheHeader,
+      if (claimsSupported != null) 'claims_supported': claimsSupported,
+      if (grantTypes != null) 'grant_types': grantTypes,
+      if (idTokenSigningAlgValuesSupported != null) 'id_token_signing_alg_values_supported': idTokenSigningAlgValuesSupported,
+      if (issuer != null) 'issuer': issuer,
+      if (jwksUri != null) 'jwks_uri': jwksUri,
+      if (responseTypesSupported != null) 'response_types_supported': responseTypesSupported,
+      if (subjectTypesSupported != null) 'subject_types_supported': subjectTypesSupported,
     };
   }
 }
@@ -10259,7 +10246,7 @@ class GkeAutoUpgradeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final patchMode = this.patchMode;
-    return {'patchMode': ?patchMode};
+    return {if (patchMode != null) 'patchMode': patchMode};
   }
 }
 
@@ -10275,7 +10262,7 @@ class GkeBackupAgentConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10291,7 +10278,7 @@ class HighScaleCheckpointingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10312,7 +10299,7 @@ class HorizontalPodAutoscaling {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
-    return {'disabled': ?disabled};
+    return {if (disabled != null) 'disabled': disabled};
   }
 }
 
@@ -10407,13 +10394,13 @@ class HostConfig {
     final host = this.host;
     final overridePath = this.overridePath;
     return {
-      'ca': ?ca,
-      'capabilities': ?capabilities,
-      'client': ?client,
-      'dialTimeout': ?dialTimeout,
-      'header': ?header,
-      'host': ?host,
-      'overridePath': ?overridePath,
+      if (ca != null) 'ca': ca,
+      if (capabilities != null) 'capabilities': capabilities,
+      if (client != null) 'client': client,
+      if (dialTimeout != null) 'dialTimeout': dialTimeout,
+      if (header != null) 'header': header,
+      if (host != null) 'host': host,
+      if (overridePath != null) 'overridePath': overridePath,
     };
   }
 }
@@ -10442,7 +10429,7 @@ class HttpCacheControlResponseHeader {
     final age = this.age;
     final directive = this.directive;
     final expires = this.expires;
-    return {'age': ?age, 'directive': ?directive, 'expires': ?expires};
+    return {if (age != null) 'age': age, if (directive != null) 'directive': directive, if (expires != null) 'expires': expires};
   }
 }
 
@@ -10462,7 +10449,7 @@ class HttpLoadBalancing {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
-    return {'disabled': ?disabled};
+    return {if (disabled != null) 'disabled': disabled};
   }
 }
 
@@ -10490,8 +10477,8 @@ class HugepagesConfig {
     final hugepageSize1g = this.hugepageSize1g;
     final hugepageSize2m = this.hugepageSize2m;
     return {
-      'hugepageSize1g': ?hugepageSize1g,
-      'hugepageSize2m': ?hugepageSize2m,
+      if (hugepageSize1g != null) 'hugepageSize1g': hugepageSize1g,
+      if (hugepageSize2m != null) 'hugepageSize2m': hugepageSize2m,
     };
   }
 }
@@ -10509,7 +10496,7 @@ class ILBSubsettingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10806,29 +10793,29 @@ class IPAllocationPolicy {
     final useIpAliases = this.useIpAliases;
     final useRoutes = this.useRoutes;
     return {
-      'additionalIpRangesConfigs': ?additionalIpRangesConfigs,
-      'additionalPodRangesConfig': ?additionalPodRangesConfig,
-      'autoIpamConfig': ?autoIpamConfig,
-      'clusterIpv4Cidr': ?clusterIpv4Cidr,
-      'clusterIpv4CidrBlock': ?clusterIpv4CidrBlock,
-      'clusterSecondaryRangeName': ?clusterSecondaryRangeName,
-      'createSubnetwork': ?createSubnetwork,
-      'defaultPodIpv4RangeUtilization': ?defaultPodIpv4RangeUtilization,
-      'ipv6AccessType': ?ipv6AccessType,
-      'networkTierConfig': ?networkTierConfig,
-      'nodeIpv4Cidr': ?nodeIpv4Cidr,
-      'nodeIpv4CidrBlock': ?nodeIpv4CidrBlock,
-      'podCidrOverprovisionConfig': ?podCidrOverprovisionConfig,
-      'servicesIpv4Cidr': ?servicesIpv4Cidr,
-      'servicesIpv4CidrBlock': ?servicesIpv4CidrBlock,
-      'servicesIpv6CidrBlock': ?servicesIpv6CidrBlock,
-      'servicesSecondaryRangeName': ?servicesSecondaryRangeName,
-      'stackType': ?stackType,
-      'subnetIpv6CidrBlock': ?subnetIpv6CidrBlock,
-      'subnetworkName': ?subnetworkName,
-      'tpuIpv4CidrBlock': ?tpuIpv4CidrBlock,
-      'useIpAliases': ?useIpAliases,
-      'useRoutes': ?useRoutes,
+      if (additionalIpRangesConfigs != null) 'additionalIpRangesConfigs': additionalIpRangesConfigs,
+      if (additionalPodRangesConfig != null) 'additionalPodRangesConfig': additionalPodRangesConfig,
+      if (autoIpamConfig != null) 'autoIpamConfig': autoIpamConfig,
+      if (clusterIpv4Cidr != null) 'clusterIpv4Cidr': clusterIpv4Cidr,
+      if (clusterIpv4CidrBlock != null) 'clusterIpv4CidrBlock': clusterIpv4CidrBlock,
+      if (clusterSecondaryRangeName != null) 'clusterSecondaryRangeName': clusterSecondaryRangeName,
+      if (createSubnetwork != null) 'createSubnetwork': createSubnetwork,
+      if (defaultPodIpv4RangeUtilization != null) 'defaultPodIpv4RangeUtilization': defaultPodIpv4RangeUtilization,
+      if (ipv6AccessType != null) 'ipv6AccessType': ipv6AccessType,
+      if (networkTierConfig != null) 'networkTierConfig': networkTierConfig,
+      if (nodeIpv4Cidr != null) 'nodeIpv4Cidr': nodeIpv4Cidr,
+      if (nodeIpv4CidrBlock != null) 'nodeIpv4CidrBlock': nodeIpv4CidrBlock,
+      if (podCidrOverprovisionConfig != null) 'podCidrOverprovisionConfig': podCidrOverprovisionConfig,
+      if (servicesIpv4Cidr != null) 'servicesIpv4Cidr': servicesIpv4Cidr,
+      if (servicesIpv4CidrBlock != null) 'servicesIpv4CidrBlock': servicesIpv4CidrBlock,
+      if (servicesIpv6CidrBlock != null) 'servicesIpv6CidrBlock': servicesIpv6CidrBlock,
+      if (servicesSecondaryRangeName != null) 'servicesSecondaryRangeName': servicesSecondaryRangeName,
+      if (stackType != null) 'stackType': stackType,
+      if (subnetIpv6CidrBlock != null) 'subnetIpv6CidrBlock': subnetIpv6CidrBlock,
+      if (subnetworkName != null) 'subnetworkName': subnetworkName,
+      if (tpuIpv4CidrBlock != null) 'tpuIpv4CidrBlock': tpuIpv4CidrBlock,
+      if (useIpAliases != null) 'useIpAliases': useIpAliases,
+      if (useRoutes != null) 'useRoutes': useRoutes,
     };
   }
 }
@@ -10916,13 +10903,13 @@ class IPEndpointsConfig {
     final privateEndpointSubnetwork = this.privateEndpointSubnetwork;
     final publicEndpoint = this.publicEndpoint;
     return {
-      'authorizedNetworksConfig': ?authorizedNetworksConfig,
-      'enablePublicEndpoint': ?enablePublicEndpoint,
-      'enabled': ?enabled,
-      'globalAccess': ?globalAccess,
-      'privateEndpoint': ?privateEndpoint,
-      'privateEndpointSubnetwork': ?privateEndpointSubnetwork,
-      'publicEndpoint': ?publicEndpoint,
+      if (authorizedNetworksConfig != null) 'authorizedNetworksConfig': authorizedNetworksConfig,
+      if (enablePublicEndpoint != null) 'enablePublicEndpoint': enablePublicEndpoint,
+      if (enabled != null) 'enabled': enabled,
+      if (globalAccess != null) 'globalAccess': globalAccess,
+      if (privateEndpoint != null) 'privateEndpoint': privateEndpoint,
+      if (privateEndpointSubnetwork != null) 'privateEndpointSubnetwork': privateEndpointSubnetwork,
+      if (publicEndpoint != null) 'publicEndpoint': publicEndpoint,
     };
   }
 }
@@ -10940,7 +10927,7 @@ class IdentityServiceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -11001,10 +10988,10 @@ class InitScript {
     final gcsGeneration = this.gcsGeneration;
     final gcsUri = this.gcsUri;
     return {
-      'args': ?args,
-      'gcpSecretManagerSecretUri': ?gcpSecretManagerSecretUri,
-      'gcsGeneration': ?gcsGeneration,
-      'gcsUri': ?gcsUri,
+      if (args != null) 'args': args,
+      if (gcpSecretManagerSecretUri != null) 'gcpSecretManagerSecretUri': gcpSecretManagerSecretUri,
+      if (gcsGeneration != null) 'gcsGeneration': gcsGeneration,
+      if (gcsUri != null) 'gcsUri': gcsUri,
     };
   }
 }
@@ -11022,7 +11009,7 @@ class IntraNodeVisibilityConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -11091,15 +11078,15 @@ class Jwk {
     final x = this.x;
     final y = this.y;
     return {
-      'alg': ?alg,
-      'crv': ?crv,
-      'e': ?e,
-      'kid': ?kid,
-      'kty': ?kty,
-      'n': ?n,
-      'use': ?use,
-      'x': ?x,
-      'y': ?y,
+      if (alg != null) 'alg': alg,
+      if (crv != null) 'crv': crv,
+      if (e != null) 'e': e,
+      if (kid != null) 'kid': kid,
+      if (kty != null) 'kty': kty,
+      if (n != null) 'n': n,
+      if (use != null) 'use': use,
+      if (x != null) 'x': x,
+      if (y != null) 'y': y,
     };
   }
 }
@@ -11120,7 +11107,7 @@ class K8sBetaAPIConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabledApis = this.enabledApis;
-    return {'enabledApis': ?enabledApis};
+    return {if (enabledApis != null) 'enabledApis': enabledApis};
   }
 }
 
@@ -11157,8 +11144,8 @@ class KernelCommandlineOverrides {
     final initOnAlloc = this.initOnAlloc;
     final specRstackOverflow = this.specRstackOverflow;
     return {
-      'initOnAlloc': ?initOnAlloc,
-      'specRstackOverflow': ?specRstackOverflow,
+      if (initOnAlloc != null) 'initOnAlloc': initOnAlloc,
+      if (specRstackOverflow != null) 'specRstackOverflow': specRstackOverflow,
     };
   }
 }
@@ -11197,8 +11184,8 @@ class KernelOverrides {
     final kernelCommandlineOverrides = this.kernelCommandlineOverrides;
     final lruGen = this.lruGen;
     return {
-      'kernelCommandlineOverrides': ?kernelCommandlineOverrides,
-      'lruGen': ?lruGen,
+      if (kernelCommandlineOverrides != null) 'kernelCommandlineOverrides': kernelCommandlineOverrides,
+      if (lruGen != null) 'lruGen': lruGen,
     };
   }
 }
@@ -11228,8 +11215,8 @@ class KubeletCertInfo {
     final nonTpmBootstrapCertExpireTime = this.nonTpmBootstrapCertExpireTime;
     final tpmBootstrapCertExpireTime = this.tpmBootstrapCertExpireTime;
     return {
-      'nonTpmBootstrapCertExpireTime': ?nonTpmBootstrapCertExpireTime,
-      'tpmBootstrapCertExpireTime': ?tpmBootstrapCertExpireTime,
+      if (nonTpmBootstrapCertExpireTime != null) 'nonTpmBootstrapCertExpireTime': nonTpmBootstrapCertExpireTime,
+      if (tpmBootstrapCertExpireTime != null) 'tpmBootstrapCertExpireTime': tpmBootstrapCertExpireTime,
     };
   }
 }
@@ -11246,7 +11233,7 @@ class KubernetesDashboard {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
-    return {'disabled': ?disabled};
+    return {if (disabled != null) 'disabled': disabled};
   }
 }
 
@@ -11275,7 +11262,7 @@ class LRUGen {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final minTtlMs = this.minTtlMs;
-    return {'enabled': ?enabled, 'minTtlMs': ?minTtlMs};
+    return {if (enabled != null) 'enabled': enabled, if (minTtlMs != null) 'minTtlMs': minTtlMs};
   }
 }
 
@@ -11296,7 +11283,7 @@ class LegacyAbac {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -11575,22 +11562,22 @@ class LinuxNodeConfig {
     final transparentHugepageDefrag = this.transparentHugepageDefrag;
     final transparentHugepageEnabled = this.transparentHugepageEnabled;
     return {
-      'accurateTimeConfig': ?accurateTimeConfig,
-      'additionalEtcHosts': ?additionalEtcHosts,
-      'additionalEtcResolvConf': ?additionalEtcResolvConf,
-      'additionalEtcSystemdResolvedConf': ?additionalEtcSystemdResolvedConf,
-      'cgroupMode': ?cgroupMode,
-      'customNodeInit': ?customNodeInit,
-      'diskIoScheduler': ?diskIoScheduler,
-      'hugepages': ?hugepages,
-      'kernelOverrides': ?kernelOverrides,
-      'nodeKernelModuleLoading': ?nodeKernelModuleLoading,
-      'nodeVfioConfig': ?nodeVfioConfig,
-      'swapConfig': ?swapConfig,
-      'sysctls': ?sysctls,
-      'timeZone': ?timeZone,
-      'transparentHugepageDefrag': ?transparentHugepageDefrag,
-      'transparentHugepageEnabled': ?transparentHugepageEnabled,
+      if (accurateTimeConfig != null) 'accurateTimeConfig': accurateTimeConfig,
+      if (additionalEtcHosts != null) 'additionalEtcHosts': additionalEtcHosts,
+      if (additionalEtcResolvConf != null) 'additionalEtcResolvConf': additionalEtcResolvConf,
+      if (additionalEtcSystemdResolvedConf != null) 'additionalEtcSystemdResolvedConf': additionalEtcSystemdResolvedConf,
+      if (cgroupMode != null) 'cgroupMode': cgroupMode,
+      if (customNodeInit != null) 'customNodeInit': customNodeInit,
+      if (diskIoScheduler != null) 'diskIoScheduler': diskIoScheduler,
+      if (hugepages != null) 'hugepages': hugepages,
+      if (kernelOverrides != null) 'kernelOverrides': kernelOverrides,
+      if (nodeKernelModuleLoading != null) 'nodeKernelModuleLoading': nodeKernelModuleLoading,
+      if (nodeVfioConfig != null) 'nodeVfioConfig': nodeVfioConfig,
+      if (swapConfig != null) 'swapConfig': swapConfig,
+      if (sysctls != null) 'sysctls': sysctls,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (transparentHugepageDefrag != null) 'transparentHugepageDefrag': transparentHugepageDefrag,
+      if (transparentHugepageEnabled != null) 'transparentHugepageEnabled': transparentHugepageEnabled,
     };
   }
 }
@@ -11624,7 +11611,7 @@ class ListClustersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final clusters = this.clusters;
     final missingZones = this.missingZones;
-    return {'clusters': ?clusters, 'missingZones': ?missingZones};
+    return {if (clusters != null) 'clusters': clusters, if (missingZones != null) 'missingZones': missingZones};
   }
 }
 
@@ -11648,7 +11635,7 @@ class ListNodePoolsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodePools = this.nodePools;
-    return {'nodePools': ?nodePools};
+    return {if (nodePools != null) 'nodePools': nodePools};
   }
 }
 
@@ -11680,7 +11667,7 @@ class ListOperationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final missingZones = this.missingZones;
     final operations = this.operations;
-    return {'missingZones': ?missingZones, 'operations': ?operations};
+    return {if (missingZones != null) 'missingZones': missingZones, if (operations != null) 'operations': operations};
   }
 }
 
@@ -11714,7 +11701,7 @@ class ListUsableSubnetworksResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final subnetworks = this.subnetworks;
-    return {'nextPageToken': ?nextPageToken, 'subnetworks': ?subnetworks};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (subnetworks != null) 'subnetworks': subnetworks};
   }
 }
 
@@ -11746,7 +11733,7 @@ class LocalNvmeSsdBlockConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final localSsdCount = this.localSsdCount;
-    return {'localSsdCount': ?localSsdCount};
+    return {if (localSsdCount != null) 'localSsdCount': localSsdCount};
   }
 }
 
@@ -11768,7 +11755,7 @@ class LoggingComponentConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableComponents = this.enableComponents;
-    return {'enableComponents': ?enableComponents};
+    return {if (enableComponents != null) 'enableComponents': enableComponents};
   }
 }
 
@@ -11790,7 +11777,7 @@ class LoggingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final componentConfig = this.componentConfig;
-    return {'componentConfig': ?componentConfig};
+    return {if (componentConfig != null) 'componentConfig': componentConfig};
   }
 }
 
@@ -11810,7 +11797,7 @@ class LoggingVariantConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final variant = this.variant;
-    return {'variant': ?variant};
+    return {if (variant != null) 'variant': variant};
   }
 }
 
@@ -11860,9 +11847,9 @@ class LustreCsiDriverConfig {
     final enableLegacyLustrePort = this.enableLegacyLustrePort;
     final enabled = this.enabled;
     return {
-      'disableMultiNic': ?disableMultiNic,
-      'enableLegacyLustrePort': ?enableLegacyLustrePort,
-      'enabled': ?enabled,
+      if (disableMultiNic != null) 'disableMultiNic': disableMultiNic,
+      if (enableLegacyLustrePort != null) 'enableLegacyLustrePort': enableLegacyLustrePort,
+      if (enabled != null) 'enabled': enabled,
     };
   }
 }
@@ -11902,7 +11889,7 @@ class MaintenanceExclusionOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final endTimeBehavior = this.endTimeBehavior;
     final scope = this.scope;
-    return {'endTimeBehavior': ?endTimeBehavior, 'scope': ?scope};
+    return {if (endTimeBehavior != null) 'endTimeBehavior': endTimeBehavior, if (scope != null) 'scope': scope};
   }
 }
 
@@ -11948,9 +11935,9 @@ class MaintenancePolicy {
     final resourceVersion = this.resourceVersion;
     final window = this.window;
     return {
-      'disruptionBudget': ?disruptionBudget,
-      'resourceVersion': ?resourceVersion,
-      'window': ?window,
+      if (disruptionBudget != null) 'disruptionBudget': disruptionBudget,
+      if (resourceVersion != null) 'resourceVersion': resourceVersion,
+      if (window != null) 'window': window,
     };
   }
 }
@@ -12026,10 +12013,10 @@ class MaintenanceWindow {
     final recurringMaintenanceWindow = this.recurringMaintenanceWindow;
     final recurringWindow = this.recurringWindow;
     return {
-      'dailyMaintenanceWindow': ?dailyMaintenanceWindow,
-      'maintenanceExclusions': ?maintenanceExclusions,
-      'recurringMaintenanceWindow': ?recurringMaintenanceWindow,
-      'recurringWindow': ?recurringWindow,
+      if (dailyMaintenanceWindow != null) 'dailyMaintenanceWindow': dailyMaintenanceWindow,
+      if (maintenanceExclusions != null) 'maintenanceExclusions': maintenanceExclusions,
+      if (recurringMaintenanceWindow != null) 'recurringMaintenanceWindow': recurringMaintenanceWindow,
+      if (recurringWindow != null) 'recurringWindow': recurringWindow,
     };
   }
 }
@@ -12047,7 +12034,7 @@ class ManagedMachineLearningDiagnosticsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -12070,7 +12057,7 @@ class ManagedOpenTelemetryConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scope = this.scope;
-    return {'scope': ?scope};
+    return {if (scope != null) 'scope': scope};
   }
 }
 
@@ -12099,7 +12086,7 @@ class ManagedPrometheusConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final autoMonitoringConfig = this.autoMonitoringConfig;
     final enabled = this.enabled;
-    return {'autoMonitoringConfig': ?autoMonitoringConfig, 'enabled': ?enabled};
+    return {if (autoMonitoringConfig != null) 'autoMonitoringConfig': autoMonitoringConfig, if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -12192,12 +12179,12 @@ class MasterAuth {
     final password = this.password;
     final username = this.username;
     return {
-      'clientCertificate': ?clientCertificate,
-      'clientCertificateConfig': ?clientCertificateConfig,
-      'clientKey': ?clientKey,
-      'clusterCaCertificate': ?clusterCaCertificate,
-      'password': ?password,
-      'username': ?username,
+      if (clientCertificate != null) 'clientCertificate': clientCertificate,
+      if (clientCertificateConfig != null) 'clientCertificateConfig': clientCertificateConfig,
+      if (clientKey != null) 'clientKey': clientKey,
+      if (clusterCaCertificate != null) 'clusterCaCertificate': clusterCaCertificate,
+      if (password != null) 'password': password,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -12252,10 +12239,10 @@ class MasterAuthorizedNetworksConfig {
     final privateEndpointEnforcementEnabled =
         this.privateEndpointEnforcementEnabled;
     return {
-      'cidrBlocks': ?cidrBlocks,
-      'enabled': ?enabled,
-      'gcpPublicCidrsAccessEnabled': ?gcpPublicCidrsAccessEnabled,
-      'privateEndpointEnforcementEnabled': ?privateEndpointEnforcementEnabled,
+      if (cidrBlocks != null) 'cidrBlocks': cidrBlocks,
+      if (enabled != null) 'enabled': enabled,
+      if (gcpPublicCidrsAccessEnabled != null) 'gcpPublicCidrsAccessEnabled': gcpPublicCidrsAccessEnabled,
+      if (privateEndpointEnforcementEnabled != null) 'privateEndpointEnforcementEnabled': privateEndpointEnforcementEnabled,
     };
   }
 }
@@ -12272,7 +12259,7 @@ class MaxPodsConstraint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxPodsPerNode = this.maxPodsPerNode;
-    return {'maxPodsPerNode': ?maxPodsPerNode};
+    return {if (maxPodsPerNode != null) 'maxPodsPerNode': maxPodsPerNode};
   }
 }
 
@@ -12296,7 +12283,7 @@ class MemoryManager {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 
@@ -12317,7 +12304,7 @@ class MeshCertificates {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableCertificates = this.enableCertificates;
-    return {'enableCertificates': ?enableCertificates};
+    return {if (enableCertificates != null) 'enableCertificates': enableCertificates};
   }
 }
 
@@ -12353,10 +12340,10 @@ class Metric {
     final name = this.name;
     final stringValue = this.stringValue;
     return {
-      'doubleValue': ?doubleValue,
-      'intValue': ?intValue,
-      'name': ?name,
-      'stringValue': ?stringValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (intValue != null) 'intValue': intValue,
+      if (name != null) 'name': name,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -12379,7 +12366,7 @@ class MonitoringComponentConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableComponents = this.enableComponents;
-    return {'enableComponents': ?enableComponents};
+    return {if (enableComponents != null) 'enableComponents': enableComponents};
   }
 }
 
@@ -12428,10 +12415,9 @@ class MonitoringConfig {
     final componentConfig = this.componentConfig;
     final managedPrometheusConfig = this.managedPrometheusConfig;
     return {
-      'advancedDatapathObservabilityConfig':
-          ?advancedDatapathObservabilityConfig,
-      'componentConfig': ?componentConfig,
-      'managedPrometheusConfig': ?managedPrometheusConfig,
+      if (advancedDatapathObservabilityConfig != null) 'advancedDatapathObservabilityConfig': advancedDatapathObservabilityConfig,
+      if (componentConfig != null) 'componentConfig': componentConfig,
+      if (managedPrometheusConfig != null) 'managedPrometheusConfig': managedPrometheusConfig,
     };
   }
 }
@@ -12664,26 +12650,25 @@ class NetworkConfig {
     final serviceExternalIpsConfig = this.serviceExternalIpsConfig;
     final subnetwork = this.subnetwork;
     return {
-      'ambientNetworkingConfig': ?ambientNetworkingConfig,
-      'datapathProvider': ?datapathProvider,
-      'dataplaneV2Config': ?dataplaneV2Config,
-      'defaultEnablePrivateNodes': ?defaultEnablePrivateNodes,
-      'defaultSnatStatus': ?defaultSnatStatus,
-      'disableL4LbFirewallReconciliation': ?disableL4LbFirewallReconciliation,
-      'dnsConfig': ?dnsConfig,
-      'enableCiliumClusterwideNetworkPolicy':
-          ?enableCiliumClusterwideNetworkPolicy,
-      'enableFqdnNetworkPolicy': ?enableFqdnNetworkPolicy,
-      'enableIntraNodeVisibility': ?enableIntraNodeVisibility,
-      'enableL4ilbSubsetting': ?enableL4ilbSubsetting,
-      'enableMultiNetworking': ?enableMultiNetworking,
-      'gatewayApiConfig': ?gatewayApiConfig,
-      'inTransitEncryptionConfig': ?inTransitEncryptionConfig,
-      'network': ?network,
-      'networkPerformanceConfig': ?networkPerformanceConfig,
-      'privateIpv6GoogleAccess': ?privateIpv6GoogleAccess,
-      'serviceExternalIpsConfig': ?serviceExternalIpsConfig,
-      'subnetwork': ?subnetwork,
+      if (ambientNetworkingConfig != null) 'ambientNetworkingConfig': ambientNetworkingConfig,
+      if (datapathProvider != null) 'datapathProvider': datapathProvider,
+      if (dataplaneV2Config != null) 'dataplaneV2Config': dataplaneV2Config,
+      if (defaultEnablePrivateNodes != null) 'defaultEnablePrivateNodes': defaultEnablePrivateNodes,
+      if (defaultSnatStatus != null) 'defaultSnatStatus': defaultSnatStatus,
+      if (disableL4LbFirewallReconciliation != null) 'disableL4LbFirewallReconciliation': disableL4LbFirewallReconciliation,
+      if (dnsConfig != null) 'dnsConfig': dnsConfig,
+      if (enableCiliumClusterwideNetworkPolicy != null) 'enableCiliumClusterwideNetworkPolicy': enableCiliumClusterwideNetworkPolicy,
+      if (enableFqdnNetworkPolicy != null) 'enableFqdnNetworkPolicy': enableFqdnNetworkPolicy,
+      if (enableIntraNodeVisibility != null) 'enableIntraNodeVisibility': enableIntraNodeVisibility,
+      if (enableL4ilbSubsetting != null) 'enableL4ilbSubsetting': enableL4ilbSubsetting,
+      if (enableMultiNetworking != null) 'enableMultiNetworking': enableMultiNetworking,
+      if (gatewayApiConfig != null) 'gatewayApiConfig': gatewayApiConfig,
+      if (inTransitEncryptionConfig != null) 'inTransitEncryptionConfig': inTransitEncryptionConfig,
+      if (network != null) 'network': network,
+      if (networkPerformanceConfig != null) 'networkPerformanceConfig': networkPerformanceConfig,
+      if (privateIpv6GoogleAccess != null) 'privateIpv6GoogleAccess': privateIpv6GoogleAccess,
+      if (serviceExternalIpsConfig != null) 'serviceExternalIpsConfig': serviceExternalIpsConfig,
+      if (subnetwork != null) 'subnetwork': subnetwork,
     };
   }
 }
@@ -12706,7 +12691,7 @@ class NetworkPerformanceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final totalEgressBandwidthTier = this.totalEgressBandwidthTier;
-    return {'totalEgressBandwidthTier': ?totalEgressBandwidthTier};
+    return {if (totalEgressBandwidthTier != null) 'totalEgressBandwidthTier': totalEgressBandwidthTier};
   }
 }
 
@@ -12734,7 +12719,7 @@ class NetworkPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final provider = this.provider;
-    return {'enabled': ?enabled, 'provider': ?provider};
+    return {if (enabled != null) 'enabled': enabled, if (provider != null) 'provider': provider};
   }
 }
 
@@ -12753,7 +12738,7 @@ class NetworkPolicyConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disabled = this.disabled;
-    return {'disabled': ?disabled};
+    return {if (disabled != null) 'disabled': disabled};
   }
 }
 
@@ -12774,7 +12759,7 @@ class NetworkTags {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tags = this.tags;
-    return {'tags': ?tags};
+    return {if (tags != null) 'tags': tags};
   }
 }
 
@@ -12802,7 +12787,7 @@ class NetworkTierConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final networkTier = this.networkTier;
-    return {'networkTier': ?networkTier};
+    return {if (networkTier != null) 'networkTier': networkTier};
   }
 }
 
@@ -12837,7 +12822,7 @@ class NodeAffinity {
     final key = this.key;
     final operator = this.operator;
     final values = this.values;
-    return {'key': ?key, 'operator': ?operator, 'values': ?values};
+    return {if (key != null) 'key': key, if (operator != null) 'operator': operator, if (values != null) 'values': values};
   }
 }
 
@@ -13420,55 +13405,55 @@ class NodeConfig {
     final windowsNodeConfig = this.windowsNodeConfig;
     final workloadMetadataConfig = this.workloadMetadataConfig;
     return {
-      'accelerators': ?accelerators,
-      'advancedMachineFeatures': ?advancedMachineFeatures,
-      'bootDisk': ?bootDisk,
-      'bootDiskKmsKey': ?bootDiskKmsKey,
-      'confidentialNodes': ?confidentialNodes,
-      'consolidationDelay': ?consolidationDelay,
-      'containerdConfig': ?containerdConfig,
-      'diskSizeGb': ?diskSizeGb,
-      'diskType': ?diskType,
-      'effectiveCgroupMode': ?effectiveCgroupMode,
-      'enableConfidentialStorage': ?enableConfidentialStorage,
-      'ephemeralStorageLocalSsdConfig': ?ephemeralStorageLocalSsdConfig,
-      'fastSocket': ?fastSocket,
-      'flexStart': ?flexStart,
-      'gcfsConfig': ?gcfsConfig,
-      'gpuDirectConfig': ?gpuDirectConfig,
-      'gvnic': ?gvnic,
-      'imageType': ?imageType,
-      'kubeletConfig': ?kubeletConfig,
-      'labels': ?labels,
-      'linuxNodeConfig': ?linuxNodeConfig,
-      'localNvmeSsdBlockConfig': ?localNvmeSsdBlockConfig,
-      'localSsdCount': ?localSsdCount,
-      'localSsdEncryptionMode': ?localSsdEncryptionMode,
-      'loggingConfig': ?loggingConfig,
-      'machineType': ?machineType,
-      'maxRunDuration': ?maxRunDuration,
-      'metadata': ?metadata,
-      'minCpuPlatform': ?minCpuPlatform,
-      'nodeGroup': ?nodeGroup,
-      'nodeImageConfig': ?nodeImageConfig,
-      'oauthScopes': ?oauthScopes,
-      'preemptible': ?preemptible,
-      'reservationAffinity': ?reservationAffinity,
-      'resourceLabels': ?resourceLabels,
-      'resourceManagerTags': ?resourceManagerTags,
-      'sandboxConfig': ?sandboxConfig,
-      'secondaryBootDiskUpdateStrategy': ?secondaryBootDiskUpdateStrategy,
-      'secondaryBootDisks': ?secondaryBootDisks,
-      'serviceAccount': ?serviceAccount,
-      'shieldedInstanceConfig': ?shieldedInstanceConfig,
-      'soleTenantConfig': ?soleTenantConfig,
-      'spot': ?spot,
-      'storagePools': ?storagePools,
-      'tags': ?tags,
-      'taintConfig': ?taintConfig,
-      'taints': ?taints,
-      'windowsNodeConfig': ?windowsNodeConfig,
-      'workloadMetadataConfig': ?workloadMetadataConfig,
+      if (accelerators != null) 'accelerators': accelerators,
+      if (advancedMachineFeatures != null) 'advancedMachineFeatures': advancedMachineFeatures,
+      if (bootDisk != null) 'bootDisk': bootDisk,
+      if (bootDiskKmsKey != null) 'bootDiskKmsKey': bootDiskKmsKey,
+      if (confidentialNodes != null) 'confidentialNodes': confidentialNodes,
+      if (consolidationDelay != null) 'consolidationDelay': consolidationDelay,
+      if (containerdConfig != null) 'containerdConfig': containerdConfig,
+      if (diskSizeGb != null) 'diskSizeGb': diskSizeGb,
+      if (diskType != null) 'diskType': diskType,
+      if (effectiveCgroupMode != null) 'effectiveCgroupMode': effectiveCgroupMode,
+      if (enableConfidentialStorage != null) 'enableConfidentialStorage': enableConfidentialStorage,
+      if (ephemeralStorageLocalSsdConfig != null) 'ephemeralStorageLocalSsdConfig': ephemeralStorageLocalSsdConfig,
+      if (fastSocket != null) 'fastSocket': fastSocket,
+      if (flexStart != null) 'flexStart': flexStart,
+      if (gcfsConfig != null) 'gcfsConfig': gcfsConfig,
+      if (gpuDirectConfig != null) 'gpuDirectConfig': gpuDirectConfig,
+      if (gvnic != null) 'gvnic': gvnic,
+      if (imageType != null) 'imageType': imageType,
+      if (kubeletConfig != null) 'kubeletConfig': kubeletConfig,
+      if (labels != null) 'labels': labels,
+      if (linuxNodeConfig != null) 'linuxNodeConfig': linuxNodeConfig,
+      if (localNvmeSsdBlockConfig != null) 'localNvmeSsdBlockConfig': localNvmeSsdBlockConfig,
+      if (localSsdCount != null) 'localSsdCount': localSsdCount,
+      if (localSsdEncryptionMode != null) 'localSsdEncryptionMode': localSsdEncryptionMode,
+      if (loggingConfig != null) 'loggingConfig': loggingConfig,
+      if (machineType != null) 'machineType': machineType,
+      if (maxRunDuration != null) 'maxRunDuration': maxRunDuration,
+      if (metadata != null) 'metadata': metadata,
+      if (minCpuPlatform != null) 'minCpuPlatform': minCpuPlatform,
+      if (nodeGroup != null) 'nodeGroup': nodeGroup,
+      if (nodeImageConfig != null) 'nodeImageConfig': nodeImageConfig,
+      if (oauthScopes != null) 'oauthScopes': oauthScopes,
+      if (preemptible != null) 'preemptible': preemptible,
+      if (reservationAffinity != null) 'reservationAffinity': reservationAffinity,
+      if (resourceLabels != null) 'resourceLabels': resourceLabels,
+      if (resourceManagerTags != null) 'resourceManagerTags': resourceManagerTags,
+      if (sandboxConfig != null) 'sandboxConfig': sandboxConfig,
+      if (secondaryBootDiskUpdateStrategy != null) 'secondaryBootDiskUpdateStrategy': secondaryBootDiskUpdateStrategy,
+      if (secondaryBootDisks != null) 'secondaryBootDisks': secondaryBootDisks,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (shieldedInstanceConfig != null) 'shieldedInstanceConfig': shieldedInstanceConfig,
+      if (soleTenantConfig != null) 'soleTenantConfig': soleTenantConfig,
+      if (spot != null) 'spot': spot,
+      if (storagePools != null) 'storagePools': storagePools,
+      if (tags != null) 'tags': tags,
+      if (taintConfig != null) 'taintConfig': taintConfig,
+      if (taints != null) 'taints': taints,
+      if (windowsNodeConfig != null) 'windowsNodeConfig': windowsNodeConfig,
+      if (workloadMetadataConfig != null) 'workloadMetadataConfig': workloadMetadataConfig,
     };
   }
 }
@@ -13528,10 +13513,10 @@ class NodeConfigDefaults {
     final loggingConfig = this.loggingConfig;
     final nodeKubeletConfig = this.nodeKubeletConfig;
     return {
-      'containerdConfig': ?containerdConfig,
-      'gcfsConfig': ?gcfsConfig,
-      'loggingConfig': ?loggingConfig,
-      'nodeKubeletConfig': ?nodeKubeletConfig,
+      if (containerdConfig != null) 'containerdConfig': containerdConfig,
+      if (gcfsConfig != null) 'gcfsConfig': gcfsConfig,
+      if (loggingConfig != null) 'loggingConfig': loggingConfig,
+      if (nodeKubeletConfig != null) 'nodeKubeletConfig': nodeKubeletConfig,
     };
   }
 }
@@ -13553,7 +13538,7 @@ class NodeCreationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodeCreationMode = this.nodeCreationMode;
-    return {'nodeCreationMode': ?nodeCreationMode};
+    return {if (nodeCreationMode != null) 'nodeCreationMode': nodeCreationMode};
   }
 }
 
@@ -13590,9 +13575,9 @@ class NodeDrainConfig {
     final respectPdbDuringNodePoolDeletion =
         this.respectPdbDuringNodePoolDeletion;
     return {
-      'graceTerminationDuration': ?graceTerminationDuration,
-      'pdbTimeoutDuration': ?pdbTimeoutDuration,
-      'respectPdbDuringNodePoolDeletion': ?respectPdbDuringNodePoolDeletion,
+      if (graceTerminationDuration != null) 'graceTerminationDuration': graceTerminationDuration,
+      if (pdbTimeoutDuration != null) 'pdbTimeoutDuration': pdbTimeoutDuration,
+      if (respectPdbDuringNodePoolDeletion != null) 'respectPdbDuringNodePoolDeletion': respectPdbDuringNodePoolDeletion,
     };
   }
 }
@@ -13622,7 +13607,7 @@ class NodeKernelModuleLoading {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 
@@ -14025,34 +14010,33 @@ class NodeKubeletConfig {
     final singleProcessOomKill = this.singleProcessOomKill;
     final topologyManager = this.topologyManager;
     return {
-      'allowedUnsafeSysctls': ?allowedUnsafeSysctls,
-      'containerLogMaxFiles': ?containerLogMaxFiles,
-      'containerLogMaxSize': ?containerLogMaxSize,
-      'containerLogMaxWorkers': ?containerLogMaxWorkers,
-      'containerLogMonitorInterval': ?containerLogMonitorInterval,
-      'cpuCfsQuota': ?cpuCfsQuota,
-      'cpuCfsQuotaPeriod': ?cpuCfsQuotaPeriod,
-      'cpuManagerPolicy': ?cpuManagerPolicy,
-      'crashLoopBackOff': ?crashLoopBackOff,
-      'evictionMaxPodGracePeriodSeconds': ?evictionMaxPodGracePeriodSeconds,
-      'evictionMinimumReclaim': ?evictionMinimumReclaim,
-      'evictionSoft': ?evictionSoft,
-      'evictionSoftGracePeriod': ?evictionSoftGracePeriod,
-      'imageGcHighThresholdPercent': ?imageGcHighThresholdPercent,
-      'imageGcLowThresholdPercent': ?imageGcLowThresholdPercent,
-      'imageMaximumGcAge': ?imageMaximumGcAge,
-      'imageMinimumGcAge': ?imageMinimumGcAge,
-      'insecureKubeletReadonlyPortEnabled': ?insecureKubeletReadonlyPortEnabled,
-      'maxParallelImagePulls': ?maxParallelImagePulls,
-      'memoryManager': ?memoryManager,
-      'podPidsLimit': ?podPidsLimit,
-      'reservedResourcesConfig': ?reservedResourcesConfig,
-      'reservedSystemCpus': ?reservedSystemCpus,
-      'shutdownGracePeriodCriticalPodsSeconds':
-          ?shutdownGracePeriodCriticalPodsSeconds,
-      'shutdownGracePeriodSeconds': ?shutdownGracePeriodSeconds,
-      'singleProcessOomKill': ?singleProcessOomKill,
-      'topologyManager': ?topologyManager,
+      if (allowedUnsafeSysctls != null) 'allowedUnsafeSysctls': allowedUnsafeSysctls,
+      if (containerLogMaxFiles != null) 'containerLogMaxFiles': containerLogMaxFiles,
+      if (containerLogMaxSize != null) 'containerLogMaxSize': containerLogMaxSize,
+      if (containerLogMaxWorkers != null) 'containerLogMaxWorkers': containerLogMaxWorkers,
+      if (containerLogMonitorInterval != null) 'containerLogMonitorInterval': containerLogMonitorInterval,
+      if (cpuCfsQuota != null) 'cpuCfsQuota': cpuCfsQuota,
+      if (cpuCfsQuotaPeriod != null) 'cpuCfsQuotaPeriod': cpuCfsQuotaPeriod,
+      if (cpuManagerPolicy != null) 'cpuManagerPolicy': cpuManagerPolicy,
+      if (crashLoopBackOff != null) 'crashLoopBackOff': crashLoopBackOff,
+      if (evictionMaxPodGracePeriodSeconds != null) 'evictionMaxPodGracePeriodSeconds': evictionMaxPodGracePeriodSeconds,
+      if (evictionMinimumReclaim != null) 'evictionMinimumReclaim': evictionMinimumReclaim,
+      if (evictionSoft != null) 'evictionSoft': evictionSoft,
+      if (evictionSoftGracePeriod != null) 'evictionSoftGracePeriod': evictionSoftGracePeriod,
+      if (imageGcHighThresholdPercent != null) 'imageGcHighThresholdPercent': imageGcHighThresholdPercent,
+      if (imageGcLowThresholdPercent != null) 'imageGcLowThresholdPercent': imageGcLowThresholdPercent,
+      if (imageMaximumGcAge != null) 'imageMaximumGcAge': imageMaximumGcAge,
+      if (imageMinimumGcAge != null) 'imageMinimumGcAge': imageMinimumGcAge,
+      if (insecureKubeletReadonlyPortEnabled != null) 'insecureKubeletReadonlyPortEnabled': insecureKubeletReadonlyPortEnabled,
+      if (maxParallelImagePulls != null) 'maxParallelImagePulls': maxParallelImagePulls,
+      if (memoryManager != null) 'memoryManager': memoryManager,
+      if (podPidsLimit != null) 'podPidsLimit': podPidsLimit,
+      if (reservedResourcesConfig != null) 'reservedResourcesConfig': reservedResourcesConfig,
+      if (reservedSystemCpus != null) 'reservedSystemCpus': reservedSystemCpus,
+      if (shutdownGracePeriodCriticalPodsSeconds != null) 'shutdownGracePeriodCriticalPodsSeconds': shutdownGracePeriodCriticalPodsSeconds,
+      if (shutdownGracePeriodSeconds != null) 'shutdownGracePeriodSeconds': shutdownGracePeriodSeconds,
+      if (singleProcessOomKill != null) 'singleProcessOomKill': singleProcessOomKill,
+      if (topologyManager != null) 'topologyManager': topologyManager,
     };
   }
 }
@@ -14100,9 +14084,9 @@ class NodeManagement {
     final autoUpgrade = this.autoUpgrade;
     final upgradeOptions = this.upgradeOptions;
     return {
-      'autoRepair': ?autoRepair,
-      'autoUpgrade': ?autoUpgrade,
-      'upgradeOptions': ?upgradeOptions,
+      if (autoRepair != null) 'autoRepair': autoRepair,
+      if (autoUpgrade != null) 'autoUpgrade': autoUpgrade,
+      if (upgradeOptions != null) 'upgradeOptions': upgradeOptions,
     };
   }
 }
@@ -14310,20 +14294,20 @@ class NodeNetworkConfig {
     final podRange = this.podRange;
     final subnetwork = this.subnetwork;
     return {
-      'acceleratorNetworkProfile': ?acceleratorNetworkProfile,
-      'additionalNodeNetworkConfigs': ?additionalNodeNetworkConfigs,
-      'additionalPodNetworkConfigs': ?additionalPodNetworkConfigs,
-      'createPodRange': ?createPodRange,
-      'datapathProvider': ?datapathProvider,
-      'enablePrivateNodes': ?enablePrivateNodes,
-      'network': ?network,
-      'networkPerformanceConfig': ?networkPerformanceConfig,
-      'networkTierConfig': ?networkTierConfig,
-      'podCidrOverprovisionConfig': ?podCidrOverprovisionConfig,
-      'podIpv4CidrBlock': ?podIpv4CidrBlock,
-      'podIpv4RangeUtilization': ?podIpv4RangeUtilization,
-      'podRange': ?podRange,
-      'subnetwork': ?subnetwork,
+      if (acceleratorNetworkProfile != null) 'acceleratorNetworkProfile': acceleratorNetworkProfile,
+      if (additionalNodeNetworkConfigs != null) 'additionalNodeNetworkConfigs': additionalNodeNetworkConfigs,
+      if (additionalPodNetworkConfigs != null) 'additionalPodNetworkConfigs': additionalPodNetworkConfigs,
+      if (createPodRange != null) 'createPodRange': createPodRange,
+      if (datapathProvider != null) 'datapathProvider': datapathProvider,
+      if (enablePrivateNodes != null) 'enablePrivateNodes': enablePrivateNodes,
+      if (network != null) 'network': network,
+      if (networkPerformanceConfig != null) 'networkPerformanceConfig': networkPerformanceConfig,
+      if (networkTierConfig != null) 'networkTierConfig': networkTierConfig,
+      if (podCidrOverprovisionConfig != null) 'podCidrOverprovisionConfig': podCidrOverprovisionConfig,
+      if (podIpv4CidrBlock != null) 'podIpv4CidrBlock': podIpv4CidrBlock,
+      if (podIpv4RangeUtilization != null) 'podIpv4RangeUtilization': podIpv4RangeUtilization,
+      if (podRange != null) 'podRange': podRange,
+      if (subnetwork != null) 'subnetwork': subnetwork,
     };
   }
 }
@@ -14637,31 +14621,31 @@ class NodePool {
     final upgradeSettings = this.upgradeSettings;
     final version = this.version;
     return {
-      'autopilotConfig': ?autopilotConfig,
-      'autoscaling': ?autoscaling,
-      'bestEffortProvisioning': ?bestEffortProvisioning,
-      'conditions': ?conditions,
-      'config': ?config,
-      'etag': ?etag,
-      'initialNodeCount': ?initialNodeCount,
-      'instanceGroupUrls': ?instanceGroupUrls,
-      'kubeletCertInfo': ?kubeletCertInfo,
-      'locations': ?locations,
-      'maintenancePolicy': ?maintenancePolicy,
-      'management': ?management,
-      'maxPodsConstraint': ?maxPodsConstraint,
-      'name': ?name,
-      'networkConfig': ?networkConfig,
-      'nodeDrainConfig': ?nodeDrainConfig,
-      'placementPolicy': ?placementPolicy,
-      'podIpv4CidrSize': ?podIpv4CidrSize,
-      'queuedProvisioning': ?queuedProvisioning,
-      'selfLink': ?selfLink,
-      'status': ?status,
-      'statusMessage': ?statusMessage,
-      'updateInfo': ?updateInfo,
-      'upgradeSettings': ?upgradeSettings,
-      'version': ?version,
+      if (autopilotConfig != null) 'autopilotConfig': autopilotConfig,
+      if (autoscaling != null) 'autoscaling': autoscaling,
+      if (bestEffortProvisioning != null) 'bestEffortProvisioning': bestEffortProvisioning,
+      if (conditions != null) 'conditions': conditions,
+      if (config != null) 'config': config,
+      if (etag != null) 'etag': etag,
+      if (initialNodeCount != null) 'initialNodeCount': initialNodeCount,
+      if (instanceGroupUrls != null) 'instanceGroupUrls': instanceGroupUrls,
+      if (kubeletCertInfo != null) 'kubeletCertInfo': kubeletCertInfo,
+      if (locations != null) 'locations': locations,
+      if (maintenancePolicy != null) 'maintenancePolicy': maintenancePolicy,
+      if (management != null) 'management': management,
+      if (maxPodsConstraint != null) 'maxPodsConstraint': maxPodsConstraint,
+      if (name != null) 'name': name,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (nodeDrainConfig != null) 'nodeDrainConfig': nodeDrainConfig,
+      if (placementPolicy != null) 'placementPolicy': placementPolicy,
+      if (podIpv4CidrSize != null) 'podIpv4CidrSize': podIpv4CidrSize,
+      if (queuedProvisioning != null) 'queuedProvisioning': queuedProvisioning,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (status != null) 'status': status,
+      if (statusMessage != null) 'statusMessage': statusMessage,
+      if (updateInfo != null) 'updateInfo': updateInfo,
+      if (upgradeSettings != null) 'upgradeSettings': upgradeSettings,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -14729,10 +14713,10 @@ class NodePoolAutoConfig {
     final nodeKubeletConfig = this.nodeKubeletConfig;
     final resourceManagerTags = this.resourceManagerTags;
     return {
-      'linuxNodeConfig': ?linuxNodeConfig,
-      'networkTags': ?networkTags,
-      'nodeKubeletConfig': ?nodeKubeletConfig,
-      'resourceManagerTags': ?resourceManagerTags,
+      if (linuxNodeConfig != null) 'linuxNodeConfig': linuxNodeConfig,
+      if (networkTags != null) 'networkTags': networkTags,
+      if (nodeKubeletConfig != null) 'nodeKubeletConfig': nodeKubeletConfig,
+      if (resourceManagerTags != null) 'resourceManagerTags': resourceManagerTags,
     };
   }
 }
@@ -14810,13 +14794,13 @@ class NodePoolAutoscaling {
     final totalMaxNodeCount = this.totalMaxNodeCount;
     final totalMinNodeCount = this.totalMinNodeCount;
     return {
-      'autoprovisioned': ?autoprovisioned,
-      'enabled': ?enabled,
-      'locationPolicy': ?locationPolicy,
-      'maxNodeCount': ?maxNodeCount,
-      'minNodeCount': ?minNodeCount,
-      'totalMaxNodeCount': ?totalMaxNodeCount,
-      'totalMinNodeCount': ?totalMinNodeCount,
+      if (autoprovisioned != null) 'autoprovisioned': autoprovisioned,
+      if (enabled != null) 'enabled': enabled,
+      if (locationPolicy != null) 'locationPolicy': locationPolicy,
+      if (maxNodeCount != null) 'maxNodeCount': maxNodeCount,
+      if (minNodeCount != null) 'minNodeCount': minNodeCount,
+      if (totalMaxNodeCount != null) 'totalMaxNodeCount': totalMaxNodeCount,
+      if (totalMinNodeCount != null) 'totalMinNodeCount': totalMinNodeCount,
     };
   }
 }
@@ -14840,7 +14824,7 @@ class NodePoolDefaults {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodeConfigDefaults = this.nodeConfigDefaults;
-    return {'nodeConfigDefaults': ?nodeConfigDefaults};
+    return {if (nodeConfigDefaults != null) 'nodeConfigDefaults': nodeConfigDefaults};
   }
 }
 
@@ -14862,7 +14846,7 @@ class NodePoolLoggingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final variantConfig = this.variantConfig;
-    return {'variantConfig': ?variantConfig};
+    return {if (variantConfig != null) 'variantConfig': variantConfig};
   }
 }
 
@@ -14888,7 +14872,7 @@ class NodePoolMaintenancePolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final exclusionUntilEndOfSupport = this.exclusionUntilEndOfSupport;
-    return {'exclusionUntilEndOfSupport': ?exclusionUntilEndOfSupport};
+    return {if (exclusionUntilEndOfSupport != null) 'exclusionUntilEndOfSupport': exclusionUntilEndOfSupport};
   }
 }
 
@@ -14969,14 +14953,14 @@ class NodePoolUpgradeInfo {
     final pausedReason = this.pausedReason;
     final upgradeDetails = this.upgradeDetails;
     return {
-      'autoUpgradeStatus': ?autoUpgradeStatus,
-      'customImageInfo': ?customImageInfo,
-      'endOfExtendedSupportTimestamp': ?endOfExtendedSupportTimestamp,
-      'endOfStandardSupportTimestamp': ?endOfStandardSupportTimestamp,
-      'minorTargetVersion': ?minorTargetVersion,
-      'patchTargetVersion': ?patchTargetVersion,
-      'pausedReason': ?pausedReason,
-      'upgradeDetails': ?upgradeDetails,
+      if (autoUpgradeStatus != null) 'autoUpgradeStatus': autoUpgradeStatus,
+      if (customImageInfo != null) 'customImageInfo': customImageInfo,
+      if (endOfExtendedSupportTimestamp != null) 'endOfExtendedSupportTimestamp': endOfExtendedSupportTimestamp,
+      if (endOfStandardSupportTimestamp != null) 'endOfStandardSupportTimestamp': endOfStandardSupportTimestamp,
+      if (minorTargetVersion != null) 'minorTargetVersion': minorTargetVersion,
+      if (patchTargetVersion != null) 'patchTargetVersion': patchTargetVersion,
+      if (pausedReason != null) 'pausedReason': pausedReason,
+      if (upgradeDetails != null) 'upgradeDetails': upgradeDetails,
     };
   }
 }
@@ -14995,7 +14979,7 @@ class NodeReadinessConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -15033,7 +15017,7 @@ class NodeTaint {
     final effect = this.effect;
     final key = this.key;
     final value = this.value;
-    return {'effect': ?effect, 'key': ?key, 'value': ?value};
+    return {if (effect != null) 'effect': effect, if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -15058,7 +15042,7 @@ class NodeTaints {
 
   core.Map<core.String, core.dynamic> toJson() {
     final taints = this.taints;
-    return {'taints': ?taints};
+    return {if (taints != null) 'taints': taints};
   }
 }
 
@@ -15087,7 +15071,7 @@ class NodeVfioConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dmaEntryLimit = this.dmaEntryLimit;
-    return {'dmaEntryLimit': ?dmaEntryLimit};
+    return {if (dmaEntryLimit != null) 'dmaEntryLimit': dmaEntryLimit};
   }
 }
 
@@ -15109,7 +15093,7 @@ class NotificationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pubsub = this.pubsub;
-    return {'pubsub': ?pubsub};
+    return {if (pubsub != null) 'pubsub': pubsub};
   }
 }
 
@@ -15379,21 +15363,21 @@ class Operation {
     final targetLink = this.targetLink;
     final zone = this.zone;
     return {
-      'clusterConditions': ?clusterConditions,
-      'detail': ?detail,
-      'endTime': ?endTime,
-      'error': ?error,
-      'location': ?location,
-      'name': ?name,
-      'nodepoolConditions': ?nodepoolConditions,
-      'operationType': ?operationType,
-      'progress': ?progress,
-      'selfLink': ?selfLink,
-      'startTime': ?startTime,
-      'status': ?status,
-      'statusMessage': ?statusMessage,
-      'targetLink': ?targetLink,
-      'zone': ?zone,
+      if (clusterConditions != null) 'clusterConditions': clusterConditions,
+      if (detail != null) 'detail': detail,
+      if (endTime != null) 'endTime': endTime,
+      if (error != null) 'error': error,
+      if (location != null) 'location': location,
+      if (name != null) 'name': name,
+      if (nodepoolConditions != null) 'nodepoolConditions': nodepoolConditions,
+      if (operationType != null) 'operationType': operationType,
+      if (progress != null) 'progress': progress,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (startTime != null) 'startTime': startTime,
+      if (status != null) 'status': status,
+      if (statusMessage != null) 'statusMessage': statusMessage,
+      if (targetLink != null) 'targetLink': targetLink,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -15424,9 +15408,9 @@ class OperationError {
     final keyName = this.keyName;
     final timestamp = this.timestamp;
     return {
-      'errorMessage': ?errorMessage,
-      'keyName': ?keyName,
-      'timestamp': ?timestamp,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (keyName != null) 'keyName': keyName,
+      if (timestamp != null) 'timestamp': timestamp,
     };
   }
 }
@@ -15485,10 +15469,10 @@ class OperationProgress {
     final stages = this.stages;
     final status = this.status;
     return {
-      'metrics': ?metrics,
-      'name': ?name,
-      'stages': ?stages,
-      'status': ?status,
+      if (metrics != null) 'metrics': metrics,
+      if (name != null) 'name': name,
+      if (stages != null) 'stages': stages,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -15508,7 +15492,7 @@ class ParallelstoreCsiDriverConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -15537,7 +15521,7 @@ class ParentProductConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
     final productName = this.productName;
-    return {'labels': ?labels, 'productName': ?productName};
+    return {if (labels != null) 'labels': labels, if (productName != null) 'productName': productName};
   }
 }
 
@@ -15579,9 +15563,9 @@ class PlacementPolicy {
     final tpuTopology = this.tpuTopology;
     final type = this.type;
     return {
-      'policyName': ?policyName,
-      'tpuTopology': ?tpuTopology,
-      'type': ?type,
+      if (policyName != null) 'policyName': policyName,
+      if (tpuTopology != null) 'tpuTopology': tpuTopology,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -15606,7 +15590,7 @@ class PodAutoscaling {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hpaProfile = this.hpaProfile;
-    return {'hpaProfile': ?hpaProfile};
+    return {if (hpaProfile != null) 'hpaProfile': hpaProfile};
   }
 }
 
@@ -15624,7 +15608,7 @@ class PodCIDROverprovisionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final disable = this.disable;
-    return {'disable': ?disable};
+    return {if (disable != null) 'disable': disable};
   }
 }
 
@@ -15640,7 +15624,7 @@ class PodSnapshotConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -15762,14 +15746,14 @@ class PrivateClusterConfig {
     final privateEndpointSubnetwork = this.privateEndpointSubnetwork;
     final publicEndpoint = this.publicEndpoint;
     return {
-      'enablePrivateEndpoint': ?enablePrivateEndpoint,
-      'enablePrivateNodes': ?enablePrivateNodes,
-      'masterGlobalAccessConfig': ?masterGlobalAccessConfig,
-      'masterIpv4CidrBlock': ?masterIpv4CidrBlock,
-      'peeringName': ?peeringName,
-      'privateEndpoint': ?privateEndpoint,
-      'privateEndpointSubnetwork': ?privateEndpointSubnetwork,
-      'publicEndpoint': ?publicEndpoint,
+      if (enablePrivateEndpoint != null) 'enablePrivateEndpoint': enablePrivateEndpoint,
+      if (enablePrivateNodes != null) 'enablePrivateNodes': enablePrivateNodes,
+      if (masterGlobalAccessConfig != null) 'masterGlobalAccessConfig': masterGlobalAccessConfig,
+      if (masterIpv4CidrBlock != null) 'masterIpv4CidrBlock': masterIpv4CidrBlock,
+      if (peeringName != null) 'peeringName': peeringName,
+      if (privateEndpoint != null) 'privateEndpoint': privateEndpoint,
+      if (privateEndpointSubnetwork != null) 'privateEndpointSubnetwork': privateEndpointSubnetwork,
+      if (publicEndpoint != null) 'publicEndpoint': publicEndpoint,
     };
   }
 }
@@ -15786,7 +15770,7 @@ class PrivateClusterMasterGlobalAccessConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -15822,8 +15806,8 @@ class PrivateRegistryAccessConfig {
         this.certificateAuthorityDomainConfig;
     final enabled = this.enabled;
     return {
-      'certificateAuthorityDomainConfig': ?certificateAuthorityDomainConfig,
-      'enabled': ?enabled,
+      if (certificateAuthorityDomainConfig != null) 'certificateAuthorityDomainConfig': certificateAuthorityDomainConfig,
+      if (enabled != null) 'enabled': enabled,
     };
   }
 }
@@ -15852,7 +15836,7 @@ class PrivilegedAdmissionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowlistPaths = this.allowlistPaths;
-    return {'allowlistPaths': ?allowlistPaths};
+    return {if (allowlistPaths != null) 'allowlistPaths': allowlistPaths};
   }
 }
 
@@ -15889,7 +15873,7 @@ class PubSub {
     final enabled = this.enabled;
     final filter = this.filter;
     final topic = this.topic;
-    return {'enabled': ?enabled, 'filter': ?filter, 'topic': ?topic};
+    return {if (enabled != null) 'enabled': enabled, if (filter != null) 'filter': filter, if (topic != null) 'topic': topic};
   }
 }
 
@@ -15907,7 +15891,7 @@ class QueuedProvisioning {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -15941,10 +15925,8 @@ class RBACBindingConfig {
     final enableInsecureBindingSystemUnauthenticated =
         this.enableInsecureBindingSystemUnauthenticated;
     return {
-      'enableInsecureBindingSystemAuthenticated':
-          ?enableInsecureBindingSystemAuthenticated,
-      'enableInsecureBindingSystemUnauthenticated':
-          ?enableInsecureBindingSystemUnauthenticated,
+      if (enableInsecureBindingSystemAuthenticated != null) 'enableInsecureBindingSystemAuthenticated': enableInsecureBindingSystemAuthenticated,
+      if (enableInsecureBindingSystemUnauthenticated != null) 'enableInsecureBindingSystemUnauthenticated': enableInsecureBindingSystemUnauthenticated,
     };
   }
 }
@@ -15972,7 +15954,7 @@ class RangeInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final rangeName = this.rangeName;
     final utilization = this.utilization;
-    return {'rangeName': ?rangeName, 'utilization': ?utilization};
+    return {if (rangeName != null) 'rangeName': rangeName, if (utilization != null) 'utilization': utilization};
   }
 }
 
@@ -15988,7 +15970,7 @@ class RayClusterLoggingConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -16005,7 +15987,7 @@ class RayClusterMonitoringConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -16053,9 +16035,9 @@ class RayOperatorConfig {
     final rayClusterLoggingConfig = this.rayClusterLoggingConfig;
     final rayClusterMonitoringConfig = this.rayClusterMonitoringConfig;
     return {
-      'enabled': ?enabled,
-      'rayClusterLoggingConfig': ?rayClusterLoggingConfig,
-      'rayClusterMonitoringConfig': ?rayClusterMonitoringConfig,
+      if (enabled != null) 'enabled': enabled,
+      if (rayClusterLoggingConfig != null) 'rayClusterLoggingConfig': rayClusterLoggingConfig,
+      if (rayClusterMonitoringConfig != null) 'rayClusterMonitoringConfig': rayClusterMonitoringConfig,
     };
   }
 }
@@ -16125,10 +16107,10 @@ class RecurringMaintenanceWindow {
     final windowDuration = this.windowDuration;
     final windowStartTime = this.windowStartTime;
     return {
-      'delayUntil': ?delayUntil,
-      'recurrence': ?recurrence,
-      'windowDuration': ?windowDuration,
-      'windowStartTime': ?windowStartTime,
+      if (delayUntil != null) 'delayUntil': delayUntil,
+      if (recurrence != null) 'recurrence': recurrence,
+      if (windowDuration != null) 'windowDuration': windowDuration,
+      if (windowStartTime != null) 'windowStartTime': windowStartTime,
     };
   }
 }
@@ -16173,7 +16155,7 @@ class RecurringTimeWindow {
   core.Map<core.String, core.dynamic> toJson() {
     final recurrence = this.recurrence;
     final window = this.window;
-    return {'recurrence': ?recurrence, 'window': ?window};
+    return {if (recurrence != null) 'recurrence': recurrence, if (window != null) 'window': window};
   }
 }
 
@@ -16198,7 +16180,7 @@ class RegistryHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -16240,7 +16222,7 @@ class RegistryHostConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final hosts = this.hosts;
     final server = this.server;
-    return {'hosts': ?hosts, 'server': ?server};
+    return {if (hosts != null) 'hosts': hosts, if (server != null) 'server': server};
   }
 }
 
@@ -16275,7 +16257,7 @@ class ReleaseChannel {
 
   core.Map<core.String, core.dynamic> toJson() {
     final channel = this.channel;
-    return {'channel': ?channel};
+    return {if (channel != null) 'channel': channel};
   }
 }
 
@@ -16351,12 +16333,12 @@ class ReleaseChannelConfig {
     final upgradeTargetVersion = this.upgradeTargetVersion;
     final validVersions = this.validVersions;
     return {
-      'channel': ?channel,
-      'customVersions': ?customVersions,
-      'defaultVersion': ?defaultVersion,
-      'previewVersions': ?previewVersions,
-      'upgradeTargetVersion': ?upgradeTargetVersion,
-      'validVersions': ?validVersions,
+      if (channel != null) 'channel': channel,
+      if (customVersions != null) 'customVersions': customVersions,
+      if (defaultVersion != null) 'defaultVersion': defaultVersion,
+      if (previewVersions != null) 'previewVersions': previewVersions,
+      if (upgradeTargetVersion != null) 'upgradeTargetVersion': upgradeTargetVersion,
+      if (validVersions != null) 'validVersions': validVersions,
     };
   }
 }
@@ -16402,9 +16384,9 @@ class ReservationAffinity {
     final key = this.key;
     final values = this.values;
     return {
-      'consumeReservationType': ?consumeReservationType,
-      'key': ?key,
-      'values': ?values,
+      if (consumeReservationType != null) 'consumeReservationType': consumeReservationType,
+      if (key != null) 'key': key,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -16467,10 +16449,10 @@ class ReservedResourcesConfig {
     final effectiveMemoryReservedMib = this.effectiveMemoryReservedMib;
     final memoryReservedMib = this.memoryReservedMib;
     return {
-      'cpuReservedMillicore': ?cpuReservedMillicore,
-      'effectiveCpuReservedMillicore': ?effectiveCpuReservedMillicore,
-      'effectiveMemoryReservedMib': ?effectiveMemoryReservedMib,
-      'memoryReservedMib': ?memoryReservedMib,
+      if (cpuReservedMillicore != null) 'cpuReservedMillicore': cpuReservedMillicore,
+      if (effectiveCpuReservedMillicore != null) 'effectiveCpuReservedMillicore': effectiveCpuReservedMillicore,
+      if (effectiveMemoryReservedMib != null) 'effectiveMemoryReservedMib': effectiveMemoryReservedMib,
+      if (memoryReservedMib != null) 'memoryReservedMib': memoryReservedMib,
     };
   }
 }
@@ -16498,7 +16480,7 @@ class ResolvedConfEntry {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -16533,9 +16515,9 @@ class ResourceLimit {
     final minimum = this.minimum;
     final resourceType = this.resourceType;
     return {
-      'maximum': ?maximum,
-      'minimum': ?minimum,
-      'resourceType': ?resourceType,
+      if (maximum != null) 'maximum': maximum,
+      if (minimum != null) 'minimum': minimum,
+      if (resourceType != null) 'resourceType': resourceType,
     };
   }
 }
@@ -16566,7 +16548,7 @@ class ResourceManagerTags {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tags = this.tags;
-    return {'tags': ?tags};
+    return {if (tags != null) 'tags': tags};
   }
 }
 
@@ -16614,9 +16596,9 @@ class ResourceUsageExportConfig {
     final consumptionMeteringConfig = this.consumptionMeteringConfig;
     final enableNetworkEgressMetering = this.enableNetworkEgressMetering;
     return {
-      'bigqueryDestination': ?bigqueryDestination,
-      'consumptionMeteringConfig': ?consumptionMeteringConfig,
-      'enableNetworkEgressMetering': ?enableNetworkEgressMetering,
+      if (bigqueryDestination != null) 'bigqueryDestination': bigqueryDestination,
+      if (consumptionMeteringConfig != null) 'consumptionMeteringConfig': consumptionMeteringConfig,
+      if (enableNetworkEgressMetering != null) 'enableNetworkEgressMetering': enableNetworkEgressMetering,
     };
   }
 }
@@ -16708,12 +16690,12 @@ class RollbackNodePoolUpgradeRequest {
     final respectPdb = this.respectPdb;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'nodePoolId': ?nodePoolId,
-      'projectId': ?projectId,
-      'respectPdb': ?respectPdb,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (nodePoolId != null) 'nodePoolId': nodePoolId,
+      if (projectId != null) 'projectId': projectId,
+      if (respectPdb != null) 'respectPdb': respectPdb,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -16737,7 +16719,7 @@ class RollbackSafeUpgrade {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneSoakDuration = this.controlPlaneSoakDuration;
-    return {'controlPlaneSoakDuration': ?controlPlaneSoakDuration};
+    return {if (controlPlaneSoakDuration != null) 'controlPlaneSoakDuration': controlPlaneSoakDuration};
   }
 }
 
@@ -16785,9 +16767,9 @@ class RollbackSafeUpgradeStatus {
     final mode = this.mode;
     final previousVersion = this.previousVersion;
     return {
-      'controlPlaneUpgradeRollbackEndTime': ?controlPlaneUpgradeRollbackEndTime,
-      'mode': ?mode,
-      'previousVersion': ?previousVersion,
+      if (controlPlaneUpgradeRollbackEndTime != null) 'controlPlaneUpgradeRollbackEndTime': controlPlaneUpgradeRollbackEndTime,
+      if (mode != null) 'mode': mode,
+      if (previousVersion != null) 'previousVersion': previousVersion,
     };
   }
 }
@@ -16811,7 +16793,7 @@ class SandboxConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -16829,7 +16811,7 @@ class ScheduleUpgradeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -16857,7 +16839,7 @@ class SecondaryBootDisk {
   core.Map<core.String, core.dynamic> toJson() {
     final diskImage = this.diskImage;
     final mode = this.mode;
-    return {'diskImage': ?diskImage, 'mode': ?mode};
+    return {if (diskImage != null) 'diskImage': diskImage, if (mode != null) 'mode': mode};
   }
 }
 
@@ -16888,7 +16870,7 @@ class SecretManagerConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final rotationConfig = this.rotationConfig;
-    return {'enabled': ?enabled, 'rotationConfig': ?rotationConfig};
+    return {if (enabled != null) 'enabled': enabled, if (rotationConfig != null) 'rotationConfig': rotationConfig};
   }
 }
 
@@ -16915,7 +16897,7 @@ class SecretSyncConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final rotationConfig = this.rotationConfig;
-    return {'enabled': ?enabled, 'rotationConfig': ?rotationConfig};
+    return {if (enabled != null) 'enabled': enabled, if (rotationConfig != null) 'rotationConfig': rotationConfig};
   }
 }
 
@@ -16967,7 +16949,7 @@ class SecurityPostureConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
     final vulnerabilityMode = this.vulnerabilityMode;
-    return {'mode': ?mode, 'vulnerabilityMode': ?vulnerabilityMode};
+    return {if (mode != null) 'mode': mode, if (vulnerabilityMode != null) 'vulnerabilityMode': vulnerabilityMode};
   }
 }
 
@@ -17030,12 +17012,12 @@ class ServerConfig {
     final validMasterVersions = this.validMasterVersions;
     final validNodeVersions = this.validNodeVersions;
     return {
-      'channels': ?channels,
-      'defaultClusterVersion': ?defaultClusterVersion,
-      'defaultImageType': ?defaultImageType,
-      'validImageTypes': ?validImageTypes,
-      'validMasterVersions': ?validMasterVersions,
-      'validNodeVersions': ?validNodeVersions,
+      if (channels != null) 'channels': channels,
+      if (defaultClusterVersion != null) 'defaultClusterVersion': defaultClusterVersion,
+      if (defaultImageType != null) 'defaultImageType': defaultImageType,
+      if (validImageTypes != null) 'validImageTypes': validImageTypes,
+      if (validMasterVersions != null) 'validMasterVersions': validMasterVersions,
+      if (validNodeVersions != null) 'validNodeVersions': validNodeVersions,
     };
   }
 }
@@ -17052,7 +17034,7 @@ class ServiceExternalIPsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -17130,11 +17112,11 @@ class SetAddonsConfigRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'addonsConfig': ?addonsConfig,
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (addonsConfig != null) 'addonsConfig': addonsConfig,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17226,12 +17208,12 @@ class SetLabelsRequest {
     final resourceLabels = this.resourceLabels;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'labelFingerprint': ?labelFingerprint,
-      'name': ?name,
-      'projectId': ?projectId,
-      'resourceLabels': ?resourceLabels,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (labelFingerprint != null) 'labelFingerprint': labelFingerprint,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (resourceLabels != null) 'resourceLabels': resourceLabels,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17307,11 +17289,11 @@ class SetLegacyAbacRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'enabled': ?enabled,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (enabled != null) 'enabled': enabled,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17394,11 +17376,11 @@ class SetLocationsRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'locations': ?locations,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (locations != null) 'locations': locations,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17480,11 +17462,11 @@ class SetLoggingServiceRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'loggingService': ?loggingService,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (loggingService != null) 'loggingService': loggingService,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17551,11 +17533,11 @@ class SetMaintenancePolicyRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'maintenancePolicy': ?maintenancePolicy,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (maintenancePolicy != null) 'maintenancePolicy': maintenancePolicy,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17649,12 +17631,12 @@ class SetMasterAuthRequest {
     final update = this.update;
     final zone = this.zone;
     return {
-      'action': ?action,
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'projectId': ?projectId,
-      'update': ?update,
-      'zone': ?zone,
+      if (action != null) 'action': action,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (update != null) 'update': update,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17736,11 +17718,11 @@ class SetMonitoringServiceRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'monitoringService': ?monitoringService,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (monitoringService != null) 'monitoringService': monitoringService,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17819,11 +17801,11 @@ class SetNetworkPolicyRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'networkPolicy': ?networkPolicy,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (networkPolicy != null) 'networkPolicy': networkPolicy,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17916,12 +17898,12 @@ class SetNodePoolAutoscalingRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'autoscaling': ?autoscaling,
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'nodePoolId': ?nodePoolId,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (autoscaling != null) 'autoscaling': autoscaling,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (nodePoolId != null) 'nodePoolId': nodePoolId,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -18015,12 +17997,12 @@ class SetNodePoolManagementRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'management': ?management,
-      'name': ?name,
-      'nodePoolId': ?nodePoolId,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (management != null) 'management': management,
+      if (name != null) 'name': name,
+      if (nodePoolId != null) 'nodePoolId': nodePoolId,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -18109,12 +18091,12 @@ class SetNodePoolSizeRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'nodeCount': ?nodeCount,
-      'nodePoolId': ?nodePoolId,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (nodeCount != null) 'nodeCount': nodeCount,
+      if (nodePoolId != null) 'nodePoolId': nodePoolId,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -18152,8 +18134,8 @@ class ShieldedInstanceConfig {
     final enableIntegrityMonitoring = this.enableIntegrityMonitoring;
     final enableSecureBoot = this.enableSecureBoot;
     return {
-      'enableIntegrityMonitoring': ?enableIntegrityMonitoring,
-      'enableSecureBoot': ?enableSecureBoot,
+      if (enableIntegrityMonitoring != null) 'enableIntegrityMonitoring': enableIntegrityMonitoring,
+      if (enableSecureBoot != null) 'enableSecureBoot': enableSecureBoot,
     };
   }
 }
@@ -18170,7 +18152,7 @@ class ShieldedNodes {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -18188,7 +18170,7 @@ class SliceControllerConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -18205,7 +18187,7 @@ class SlurmOperatorConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -18241,7 +18223,7 @@ class SoleTenantConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final minNodeCpus = this.minNodeCpus;
     final nodeAffinities = this.nodeAffinities;
-    return {'minNodeCpus': ?minNodeCpus, 'nodeAffinities': ?nodeAffinities};
+    return {if (minNodeCpus != null) 'minNodeCpus': minNodeCpus, if (nodeAffinities != null) 'nodeAffinities': nodeAffinities};
   }
 }
 
@@ -18278,9 +18260,9 @@ class StandardRolloutPolicy {
     final batchPercentage = this.batchPercentage;
     final batchSoakDuration = this.batchSoakDuration;
     return {
-      'batchNodeCount': ?batchNodeCount,
-      'batchPercentage': ?batchPercentage,
-      'batchSoakDuration': ?batchSoakDuration,
+      if (batchNodeCount != null) 'batchNodeCount': batchNodeCount,
+      if (batchPercentage != null) 'batchPercentage': batchPercentage,
+      if (batchSoakDuration != null) 'batchSoakDuration': batchSoakDuration,
     };
   }
 }
@@ -18354,11 +18336,11 @@ class StartIPRotationRequest {
     final rotateCredentials = this.rotateCredentials;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'projectId': ?projectId,
-      'rotateCredentials': ?rotateCredentials,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (rotateCredentials != null) 'rotateCredentials': rotateCredentials,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -18375,7 +18357,7 @@ class StatefulHAConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -18515,9 +18497,9 @@ class StatusCondition {
     final code = this.code;
     final message = this.message;
     return {
-      'canonicalCode': ?canonicalCode,
-      'code': ?code,
-      'message': ?message,
+      if (canonicalCode != null) 'canonicalCode': canonicalCode,
+      if (code != null) 'code': code,
+      if (message != null) 'message': message,
     };
   }
 }
@@ -18586,11 +18568,11 @@ class SwapConfig {
     final encryptionConfig = this.encryptionConfig;
     final ephemeralLocalSsdProfile = this.ephemeralLocalSsdProfile;
     return {
-      'bootDiskProfile': ?bootDiskProfile,
-      'dedicatedLocalSsdProfile': ?dedicatedLocalSsdProfile,
-      'enabled': ?enabled,
-      'encryptionConfig': ?encryptionConfig,
-      'ephemeralLocalSsdProfile': ?ephemeralLocalSsdProfile,
+      if (bootDiskProfile != null) 'bootDiskProfile': bootDiskProfile,
+      if (dedicatedLocalSsdProfile != null) 'dedicatedLocalSsdProfile': dedicatedLocalSsdProfile,
+      if (enabled != null) 'enabled': enabled,
+      if (encryptionConfig != null) 'encryptionConfig': encryptionConfig,
+      if (ephemeralLocalSsdProfile != null) 'ephemeralLocalSsdProfile': ephemeralLocalSsdProfile,
     };
   }
 }
@@ -18621,7 +18603,7 @@ class TaintConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final architectureTaintBehavior = this.architectureTaintBehavior;
-    return {'architectureTaintBehavior': ?architectureTaintBehavior};
+    return {if (architectureTaintBehavior != null) 'architectureTaintBehavior': architectureTaintBehavior};
   }
 }
 
@@ -18666,9 +18648,9 @@ class TimeWindow {
     final maintenanceExclusionOptions = this.maintenanceExclusionOptions;
     final startTime = this.startTime;
     return {
-      'endTime': ?endTime,
-      'maintenanceExclusionOptions': ?maintenanceExclusionOptions,
-      'startTime': ?startTime,
+      if (endTime != null) 'endTime': endTime,
+      if (maintenanceExclusionOptions != null) 'maintenanceExclusionOptions': maintenanceExclusionOptions,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -18717,7 +18699,7 @@ class TopologyManager {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final scope = this.scope;
-    return {'policy': ?policy, 'scope': ?scope};
+    return {if (policy != null) 'policy': policy, if (scope != null) 'scope': scope};
   }
 }
 
@@ -18794,11 +18776,11 @@ class UpdateClusterRequest {
     final update = this.update;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'name': ?name,
-      'projectId': ?projectId,
-      'update': ?update,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (update != null) 'update': update,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -18822,7 +18804,7 @@ class UpdateInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final blueGreenInfo = this.blueGreenInfo;
-    return {'blueGreenInfo': ?blueGreenInfo};
+    return {if (blueGreenInfo != null) 'blueGreenInfo': blueGreenInfo};
   }
 }
 
@@ -18902,11 +18884,11 @@ class UpdateMasterRequest {
     final projectId = this.projectId;
     final zone = this.zone;
     return {
-      'clusterId': ?clusterId,
-      'masterVersion': ?masterVersion,
-      'name': ?name,
-      'projectId': ?projectId,
-      'zone': ?zone,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (masterVersion != null) 'masterVersion': masterVersion,
+      if (name != null) 'name': name,
+      if (projectId != null) 'projectId': projectId,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -19412,48 +19394,48 @@ class UpdateNodePoolRequest {
     final workloadMetadataConfig = this.workloadMetadataConfig;
     final zone = this.zone;
     return {
-      'accelerators': ?accelerators,
-      'bootDisk': ?bootDisk,
-      'clusterId': ?clusterId,
-      'confidentialNodes': ?confidentialNodes,
-      'consolidationDelay': ?consolidationDelay,
-      'containerdConfig': ?containerdConfig,
-      'diskSizeGb': ?diskSizeGb,
-      'diskType': ?diskType,
-      'etag': ?etag,
-      'fastSocket': ?fastSocket,
-      'flexStart': ?flexStart,
-      'gcfsConfig': ?gcfsConfig,
-      'gvnic': ?gvnic,
-      'image': ?image,
-      'imageProject': ?imageProject,
-      'imageType': ?imageType,
-      'kubeletConfig': ?kubeletConfig,
-      'labels': ?labels,
-      'linuxNodeConfig': ?linuxNodeConfig,
-      'locations': ?locations,
-      'loggingConfig': ?loggingConfig,
-      'machineType': ?machineType,
-      'maintenancePolicy': ?maintenancePolicy,
-      'maxRunDuration': ?maxRunDuration,
-      'name': ?name,
-      'nodeConfigUpdateMode': ?nodeConfigUpdateMode,
-      'nodeDrainConfig': ?nodeDrainConfig,
-      'nodeNetworkConfig': ?nodeNetworkConfig,
-      'nodePoolId': ?nodePoolId,
-      'nodeVersion': ?nodeVersion,
-      'projectId': ?projectId,
-      'queuedProvisioning': ?queuedProvisioning,
-      'resourceLabels': ?resourceLabels,
-      'resourceManagerTags': ?resourceManagerTags,
-      'storagePools': ?storagePools,
-      'tags': ?tags,
-      'taintConfig': ?taintConfig,
-      'taints': ?taints,
-      'upgradeSettings': ?upgradeSettings,
-      'windowsNodeConfig': ?windowsNodeConfig,
-      'workloadMetadataConfig': ?workloadMetadataConfig,
-      'zone': ?zone,
+      if (accelerators != null) 'accelerators': accelerators,
+      if (bootDisk != null) 'bootDisk': bootDisk,
+      if (clusterId != null) 'clusterId': clusterId,
+      if (confidentialNodes != null) 'confidentialNodes': confidentialNodes,
+      if (consolidationDelay != null) 'consolidationDelay': consolidationDelay,
+      if (containerdConfig != null) 'containerdConfig': containerdConfig,
+      if (diskSizeGb != null) 'diskSizeGb': diskSizeGb,
+      if (diskType != null) 'diskType': diskType,
+      if (etag != null) 'etag': etag,
+      if (fastSocket != null) 'fastSocket': fastSocket,
+      if (flexStart != null) 'flexStart': flexStart,
+      if (gcfsConfig != null) 'gcfsConfig': gcfsConfig,
+      if (gvnic != null) 'gvnic': gvnic,
+      if (image != null) 'image': image,
+      if (imageProject != null) 'imageProject': imageProject,
+      if (imageType != null) 'imageType': imageType,
+      if (kubeletConfig != null) 'kubeletConfig': kubeletConfig,
+      if (labels != null) 'labels': labels,
+      if (linuxNodeConfig != null) 'linuxNodeConfig': linuxNodeConfig,
+      if (locations != null) 'locations': locations,
+      if (loggingConfig != null) 'loggingConfig': loggingConfig,
+      if (machineType != null) 'machineType': machineType,
+      if (maintenancePolicy != null) 'maintenancePolicy': maintenancePolicy,
+      if (maxRunDuration != null) 'maxRunDuration': maxRunDuration,
+      if (name != null) 'name': name,
+      if (nodeConfigUpdateMode != null) 'nodeConfigUpdateMode': nodeConfigUpdateMode,
+      if (nodeDrainConfig != null) 'nodeDrainConfig': nodeDrainConfig,
+      if (nodeNetworkConfig != null) 'nodeNetworkConfig': nodeNetworkConfig,
+      if (nodePoolId != null) 'nodePoolId': nodePoolId,
+      if (nodeVersion != null) 'nodeVersion': nodeVersion,
+      if (projectId != null) 'projectId': projectId,
+      if (queuedProvisioning != null) 'queuedProvisioning': queuedProvisioning,
+      if (resourceLabels != null) 'resourceLabels': resourceLabels,
+      if (resourceManagerTags != null) 'resourceManagerTags': resourceManagerTags,
+      if (storagePools != null) 'storagePools': storagePools,
+      if (tags != null) 'tags': tags,
+      if (taintConfig != null) 'taintConfig': taintConfig,
+      if (taints != null) 'taints': taints,
+      if (upgradeSettings != null) 'upgradeSettings': upgradeSettings,
+      if (windowsNodeConfig != null) 'windowsNodeConfig': windowsNodeConfig,
+      if (workloadMetadataConfig != null) 'workloadMetadataConfig': workloadMetadataConfig,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -19534,14 +19516,14 @@ class UpgradeDetails {
     final targetEmulatedVersion = this.targetEmulatedVersion;
     final targetVersion = this.targetVersion;
     return {
-      'endTime': ?endTime,
-      'initialEmulatedVersion': ?initialEmulatedVersion,
-      'initialVersion': ?initialVersion,
-      'startTime': ?startTime,
-      'startType': ?startType,
-      'state': ?state,
-      'targetEmulatedVersion': ?targetEmulatedVersion,
-      'targetVersion': ?targetVersion,
+      if (endTime != null) 'endTime': endTime,
+      if (initialEmulatedVersion != null) 'initialEmulatedVersion': initialEmulatedVersion,
+      if (initialVersion != null) 'initialVersion': initialVersion,
+      if (startTime != null) 'startTime': startTime,
+      if (startType != null) 'startType': startType,
+      if (state != null) 'state': state,
+      if (targetEmulatedVersion != null) 'targetEmulatedVersion': targetEmulatedVersion,
+      if (targetVersion != null) 'targetVersion': targetVersion,
     };
   }
 }
@@ -19632,10 +19614,10 @@ class UpgradeSettings {
     final maxUnavailable = this.maxUnavailable;
     final strategy = this.strategy;
     return {
-      'blueGreenSettings': ?blueGreenSettings,
-      'maxSurge': ?maxSurge,
-      'maxUnavailable': ?maxUnavailable,
-      'strategy': ?strategy,
+      if (blueGreenSettings != null) 'blueGreenSettings': blueGreenSettings,
+      if (maxSurge != null) 'maxSurge': maxSurge,
+      if (maxUnavailable != null) 'maxUnavailable': maxUnavailable,
+      if (strategy != null) 'strategy': strategy,
     };
   }
 }
@@ -19696,11 +19678,11 @@ class UsableSubnetwork {
     final statusMessage = this.statusMessage;
     final subnetwork = this.subnetwork;
     return {
-      'ipCidrRange': ?ipCidrRange,
-      'network': ?network,
-      'secondaryIpRanges': ?secondaryIpRanges,
-      'statusMessage': ?statusMessage,
-      'subnetwork': ?subnetwork,
+      if (ipCidrRange != null) 'ipCidrRange': ipCidrRange,
+      if (network != null) 'network': network,
+      if (secondaryIpRanges != null) 'secondaryIpRanges': secondaryIpRanges,
+      if (statusMessage != null) 'statusMessage': statusMessage,
+      if (subnetwork != null) 'subnetwork': subnetwork,
     };
   }
 }
@@ -19747,9 +19729,9 @@ class UsableSubnetworkSecondaryRange {
     final rangeName = this.rangeName;
     final status = this.status;
     return {
-      'ipCidrRange': ?ipCidrRange,
-      'rangeName': ?rangeName,
-      'status': ?status,
+      if (ipCidrRange != null) 'ipCidrRange': ipCidrRange,
+      if (rangeName != null) 'rangeName': rangeName,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -19849,16 +19831,15 @@ class UserManagedKeysConfig {
     final serviceAccountSigningKeys = this.serviceAccountSigningKeys;
     final serviceAccountVerificationKeys = this.serviceAccountVerificationKeys;
     return {
-      'aggregationCa': ?aggregationCa,
-      'clusterCa': ?clusterCa,
-      'controlPlaneDiskEncryptionKey': ?controlPlaneDiskEncryptionKey,
-      'controlPlaneDiskEncryptionKeyVersions':
-          ?controlPlaneDiskEncryptionKeyVersions,
-      'etcdApiCa': ?etcdApiCa,
-      'etcdPeerCa': ?etcdPeerCa,
-      'gkeopsEtcdBackupEncryptionKey': ?gkeopsEtcdBackupEncryptionKey,
-      'serviceAccountSigningKeys': ?serviceAccountSigningKeys,
-      'serviceAccountVerificationKeys': ?serviceAccountVerificationKeys,
+      if (aggregationCa != null) 'aggregationCa': aggregationCa,
+      if (clusterCa != null) 'clusterCa': clusterCa,
+      if (controlPlaneDiskEncryptionKey != null) 'controlPlaneDiskEncryptionKey': controlPlaneDiskEncryptionKey,
+      if (controlPlaneDiskEncryptionKeyVersions != null) 'controlPlaneDiskEncryptionKeyVersions': controlPlaneDiskEncryptionKeyVersions,
+      if (etcdApiCa != null) 'etcdApiCa': etcdApiCa,
+      if (etcdPeerCa != null) 'etcdPeerCa': etcdPeerCa,
+      if (gkeopsEtcdBackupEncryptionKey != null) 'gkeopsEtcdBackupEncryptionKey': gkeopsEtcdBackupEncryptionKey,
+      if (serviceAccountSigningKeys != null) 'serviceAccountSigningKeys': serviceAccountSigningKeys,
+      if (serviceAccountVerificationKeys != null) 'serviceAccountVerificationKeys': serviceAccountVerificationKeys,
     };
   }
 }
@@ -19877,7 +19858,7 @@ class VerticalPodAutoscaling {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -19893,7 +19874,7 @@ class VirtualNIC {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -19918,7 +19899,7 @@ class WindowsNodeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final osVersion = this.osVersion;
-    return {'osVersion': ?osVersion};
+    return {if (osVersion != null) 'osVersion': osVersion};
   }
 }
 
@@ -19977,10 +19958,10 @@ class WizSensorConfig {
     final proxySecretUri = this.proxySecretUri;
     final registrySecretUri = this.registrySecretUri;
     return {
-      'apiKeySecretUri': ?apiKeySecretUri,
-      'enabled': ?enabled,
-      'proxySecretUri': ?proxySecretUri,
-      'registrySecretUri': ?registrySecretUri,
+      if (apiKeySecretUri != null) 'apiKeySecretUri': apiKeySecretUri,
+      if (enabled != null) 'enabled': enabled,
+      if (proxySecretUri != null) 'proxySecretUri': proxySecretUri,
+      if (registrySecretUri != null) 'registrySecretUri': registrySecretUri,
     };
   }
 }
@@ -19997,7 +19978,7 @@ class WorkloadIdentityConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final workloadPool = this.workloadPool;
-    return {'workloadPool': ?workloadPool};
+    return {if (workloadPool != null) 'workloadPool': workloadPool};
   }
 }
 
@@ -20023,7 +20004,7 @@ class WorkloadMetadataConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -20053,9 +20034,8 @@ class WorkloadPolicyConfig {
     final autopilotCompatibilityAuditingEnabled =
         this.autopilotCompatibilityAuditingEnabled;
     return {
-      'allowNetAdmin': ?allowNetAdmin,
-      'autopilotCompatibilityAuditingEnabled':
-          ?autopilotCompatibilityAuditingEnabled,
+      if (allowNetAdmin != null) 'allowNetAdmin': allowNetAdmin,
+      if (autopilotCompatibilityAuditingEnabled != null) 'autopilotCompatibilityAuditingEnabled': autopilotCompatibilityAuditingEnabled,
     };
   }
 }
@@ -20074,6 +20054,6 @@ class WritableCgroups {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }

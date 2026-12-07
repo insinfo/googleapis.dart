@@ -40,13 +40,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -153,8 +153,8 @@ class DatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'deleteContents': ?deleteContents == null ? null : ['${deleteContents}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (deleteContents != null) 'deleteContents': ['${deleteContents}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -230,11 +230,9 @@ class DatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'accessPolicyVersion': ?accessPolicyVersion == null
-          ? null
-          : ['${accessPolicyVersion}'],
-      'datasetView': ?datasetView == null ? null : [datasetView],
-      'fields': ?$fields == null ? null : [$fields],
+      if (accessPolicyVersion != null) 'accessPolicyVersion': ['${accessPolicyVersion}'],
+      if (datasetView != null) 'datasetView': [datasetView],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -294,10 +292,8 @@ class DatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'accessPolicyVersion': ?accessPolicyVersion == null
-          ? null
-          : ['${accessPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (accessPolicyVersion != null) 'accessPolicyVersion': ['${accessPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'projects/' + core.Uri.encodeFull('$projectId') + '/datasets';
@@ -358,11 +354,11 @@ class DatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'all': ?all == null ? null : ['${all}'],
-      'filter': ?filter == null ? null : [filter],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (all != null) 'all': ['${all}'],
+      if (filter != null) 'filter': [filter],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'projects/' + core.Uri.encodeFull('$projectId') + '/datasets';
@@ -444,11 +440,9 @@ class DatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'accessPolicyVersion': ?accessPolicyVersion == null
-          ? null
-          : ['${accessPolicyVersion}'],
-      'updateMode': ?updateMode == null ? null : [updateMode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (accessPolicyVersion != null) 'accessPolicyVersion': ['${accessPolicyVersion}'],
+      if (updateMode != null) 'updateMode': [updateMode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -502,7 +496,7 @@ class DatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -586,11 +580,9 @@ class DatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'accessPolicyVersion': ?accessPolicyVersion == null
-          ? null
-          : ['${accessPolicyVersion}'],
-      'updateMode': ?updateMode == null ? null : [updateMode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (accessPolicyVersion != null) 'accessPolicyVersion': ['${accessPolicyVersion}'],
+      if (updateMode != null) 'updateMode': [updateMode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -654,8 +646,8 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'location': ?location == null ? null : [location],
-      'fields': ?$fields == null ? null : [$fields],
+      if (location != null) 'location': [location],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -711,8 +703,8 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'location': ?location == null ? null : [location],
-      'fields': ?$fields == null ? null : [$fields],
+      if (location != null) 'location': [location],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -771,8 +763,8 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'location': ?location == null ? null : [location],
-      'fields': ?$fields == null ? null : [$fields],
+      if (location != null) 'location': [location],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -868,20 +860,14 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'formatOptions.timestampOutputFormat':
-          ?formatOptions_timestampOutputFormat == null
-          ? null
-          : [formatOptions_timestampOutputFormat],
-      'formatOptions.useInt64Timestamp':
-          ?formatOptions_useInt64Timestamp == null
-          ? null
-          : ['${formatOptions_useInt64Timestamp}'],
-      'location': ?location == null ? null : [location],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startIndex': ?startIndex == null ? null : [startIndex],
-      'timeoutMs': ?timeoutMs == null ? null : ['${timeoutMs}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (formatOptions_timestampOutputFormat != null) 'formatOptions.timestampOutputFormat': [formatOptions_timestampOutputFormat],
+      if (formatOptions_useInt64Timestamp != null) 'formatOptions.useInt64Timestamp': ['${formatOptions_useInt64Timestamp}'],
+      if (location != null) 'location': [location],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startIndex != null) 'startIndex': [startIndex],
+      if (timeoutMs != null) 'timeoutMs': ['${timeoutMs}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -948,7 +934,7 @@ class JobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -1045,15 +1031,15 @@ class JobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allUsers': ?allUsers == null ? null : ['${allUsers}'],
-      'maxCreationTime': ?maxCreationTime == null ? null : [maxCreationTime],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'minCreationTime': ?minCreationTime == null ? null : [minCreationTime],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parentJobId': ?parentJobId == null ? null : [parentJobId],
-      'projection': ?projection == null ? null : [projection],
-      'stateFilter': ?stateFilter,
-      'fields': ?$fields == null ? null : [$fields],
+      if (allUsers != null) 'allUsers': ['${allUsers}'],
+      if (maxCreationTime != null) 'maxCreationTime': [maxCreationTime],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (minCreationTime != null) 'minCreationTime': [minCreationTime],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parentJobId != null) 'parentJobId': [parentJobId],
+      if (projection != null) 'projection': [projection],
+      if (stateFilter != null) 'stateFilter': stateFilter,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'projects/' + core.Uri.encodeFull('$projectId') + '/jobs';
@@ -1100,7 +1086,7 @@ class JobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'projects/' + core.Uri.encodeFull('$projectId') + '/queries';
@@ -1153,7 +1139,7 @@ class ModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1205,7 +1191,7 @@ class ModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1264,9 +1250,9 @@ class ModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1323,7 +1309,7 @@ class ModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1377,7 +1363,7 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1429,9 +1415,9 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'projects';
@@ -1483,7 +1469,7 @@ class RoutinesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1539,8 +1525,8 @@ class RoutinesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1592,7 +1578,7 @@ class RoutinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1639,7 +1625,7 @@ class RoutinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1709,11 +1695,11 @@ class RoutinesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1766,7 +1752,7 @@ class RoutinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1815,7 +1801,7 @@ class RoutinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':testIamPermissions';
@@ -1868,7 +1854,7 @@ class RoutinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1933,7 +1919,7 @@ class RowAccessPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1998,8 +1984,8 @@ class RowAccessPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2059,7 +2045,7 @@ class RowAccessPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2115,7 +2101,7 @@ class RowAccessPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -2169,7 +2155,7 @@ class RowAccessPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2233,9 +2219,9 @@ class RowAccessPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2292,7 +2278,7 @@ class RowAccessPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':testIamPermissions';
@@ -2352,7 +2338,7 @@ class RowAccessPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2422,7 +2408,7 @@ class TabledataResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2509,19 +2495,13 @@ class TabledataResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'formatOptions.timestampOutputFormat':
-          ?formatOptions_timestampOutputFormat == null
-          ? null
-          : [formatOptions_timestampOutputFormat],
-      'formatOptions.useInt64Timestamp':
-          ?formatOptions_useInt64Timestamp == null
-          ? null
-          : ['${formatOptions_useInt64Timestamp}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'selectedFields': ?selectedFields == null ? null : [selectedFields],
-      'startIndex': ?startIndex == null ? null : [startIndex],
-      'fields': ?$fields == null ? null : [$fields],
+      if (formatOptions_timestampOutputFormat != null) 'formatOptions.timestampOutputFormat': [formatOptions_timestampOutputFormat],
+      if (formatOptions_useInt64Timestamp != null) 'formatOptions.useInt64Timestamp': ['${formatOptions_useInt64Timestamp}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (selectedFields != null) 'selectedFields': [selectedFields],
+      if (startIndex != null) 'startIndex': [startIndex],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2580,7 +2560,7 @@ class TablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2659,9 +2639,9 @@ class TablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'selectedFields': ?selectedFields == null ? null : [selectedFields],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (selectedFields != null) 'selectedFields': [selectedFields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2713,7 +2693,7 @@ class TablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -2760,7 +2740,7 @@ class TablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2817,9 +2797,9 @@ class TablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2881,10 +2861,8 @@ class TablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'autodetect_schema': ?autodetectSchema == null
-          ? null
-          : ['${autodetectSchema}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (autodetectSchema != null) 'autodetect_schema': ['${autodetectSchema}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2937,7 +2915,7 @@ class TablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -2986,7 +2964,7 @@ class TablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = core.Uri.encodeFull('$resource') + ':testIamPermissions';
@@ -3045,10 +3023,8 @@ class TablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'autodetect_schema': ?autodetectSchema == null
-          ? null
-          : ['${autodetectSchema}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (autodetectSchema != null) 'autodetect_schema': ['${autodetectSchema}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3146,13 +3122,13 @@ class AggregateClassificationMetrics {
     final rocAuc = this.rocAuc;
     final threshold = this.threshold;
     return {
-      'accuracy': ?accuracy,
-      'f1Score': ?f1Score,
-      'logLoss': ?logLoss,
-      'precision': ?precision,
-      'recall': ?recall,
-      'rocAuc': ?rocAuc,
-      'threshold': ?threshold,
+      if (accuracy != null) 'accuracy': accuracy,
+      if (f1Score != null) 'f1Score': f1Score,
+      if (logLoss != null) 'logLoss': logLoss,
+      if (precision != null) 'precision': precision,
+      if (recall != null) 'recall': recall,
+      if (rocAuc != null) 'rocAuc': rocAuc,
+      if (threshold != null) 'threshold': threshold,
     };
   }
 }
@@ -3188,7 +3164,7 @@ class AggregationThresholdPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final privacyUnitColumns = this.privacyUnitColumns;
     final threshold = this.threshold;
-    return {'privacyUnitColumns': ?privacyUnitColumns, 'threshold': ?threshold};
+    return {if (privacyUnitColumns != null) 'privacyUnitColumns': privacyUnitColumns, if (threshold != null) 'threshold': threshold};
   }
 }
 
@@ -3280,12 +3256,12 @@ class Argument {
     final name = this.name;
     final tableType = this.tableType;
     return {
-      'argumentKind': ?argumentKind,
-      'dataType': ?dataType,
-      'isAggregate': ?isAggregate,
-      'mode': ?mode,
-      'name': ?name,
-      'tableType': ?tableType,
+      if (argumentKind != null) 'argumentKind': argumentKind,
+      if (dataType != null) 'dataType': dataType,
+      if (isAggregate != null) 'isAggregate': isAggregate,
+      if (mode != null) 'mode': mode,
+      if (name != null) 'name': name,
+      if (tableType != null) 'tableType': tableType,
     };
   }
 }
@@ -3326,9 +3302,9 @@ class ArimaCoefficients {
     final interceptCoefficient = this.interceptCoefficient;
     final movingAverageCoefficients = this.movingAverageCoefficients;
     return {
-      'autoRegressiveCoefficients': ?autoRegressiveCoefficients,
-      'interceptCoefficient': ?interceptCoefficient,
-      'movingAverageCoefficients': ?movingAverageCoefficients,
+      if (autoRegressiveCoefficients != null) 'autoRegressiveCoefficients': autoRegressiveCoefficients,
+      if (interceptCoefficient != null) 'interceptCoefficient': interceptCoefficient,
+      if (movingAverageCoefficients != null) 'movingAverageCoefficients': movingAverageCoefficients,
     };
   }
 }
@@ -3358,9 +3334,9 @@ class ArimaFittingMetrics {
     final logLikelihood = this.logLikelihood;
     final variance = this.variance;
     return {
-      'aic': ?aic,
-      'logLikelihood': ?logLikelihood,
-      'variance': ?variance,
+      if (aic != null) 'aic': aic,
+      if (logLikelihood != null) 'logLikelihood': logLikelihood,
+      if (variance != null) 'variance': variance,
     };
   }
 }
@@ -3459,12 +3435,12 @@ class ArimaForecastingMetrics {
     final seasonalPeriods = this.seasonalPeriods;
     final timeSeriesId = this.timeSeriesId;
     return {
-      'arimaFittingMetrics': ?arimaFittingMetrics,
-      'arimaSingleModelForecastingMetrics': ?arimaSingleModelForecastingMetrics,
-      'hasDrift': ?hasDrift,
-      'nonSeasonalOrder': ?nonSeasonalOrder,
-      'seasonalPeriods': ?seasonalPeriods,
-      'timeSeriesId': ?timeSeriesId,
+      if (arimaFittingMetrics != null) 'arimaFittingMetrics': arimaFittingMetrics,
+      if (arimaSingleModelForecastingMetrics != null) 'arimaSingleModelForecastingMetrics': arimaSingleModelForecastingMetrics,
+      if (hasDrift != null) 'hasDrift': hasDrift,
+      if (nonSeasonalOrder != null) 'nonSeasonalOrder': nonSeasonalOrder,
+      if (seasonalPeriods != null) 'seasonalPeriods': seasonalPeriods,
+      if (timeSeriesId != null) 'timeSeriesId': timeSeriesId,
     };
   }
 }
@@ -3572,16 +3548,16 @@ class ArimaModelInfo {
     final timeSeriesId = this.timeSeriesId;
     final timeSeriesIds = this.timeSeriesIds;
     return {
-      'arimaCoefficients': ?arimaCoefficients,
-      'arimaFittingMetrics': ?arimaFittingMetrics,
-      'hasDrift': ?hasDrift,
-      'hasHolidayEffect': ?hasHolidayEffect,
-      'hasSpikesAndDips': ?hasSpikesAndDips,
-      'hasStepChanges': ?hasStepChanges,
-      'nonSeasonalOrder': ?nonSeasonalOrder,
-      'seasonalPeriods': ?seasonalPeriods,
-      'timeSeriesId': ?timeSeriesId,
-      'timeSeriesIds': ?timeSeriesIds,
+      if (arimaCoefficients != null) 'arimaCoefficients': arimaCoefficients,
+      if (arimaFittingMetrics != null) 'arimaFittingMetrics': arimaFittingMetrics,
+      if (hasDrift != null) 'hasDrift': hasDrift,
+      if (hasHolidayEffect != null) 'hasHolidayEffect': hasHolidayEffect,
+      if (hasSpikesAndDips != null) 'hasSpikesAndDips': hasSpikesAndDips,
+      if (hasStepChanges != null) 'hasStepChanges': hasStepChanges,
+      if (nonSeasonalOrder != null) 'nonSeasonalOrder': nonSeasonalOrder,
+      if (seasonalPeriods != null) 'seasonalPeriods': seasonalPeriods,
+      if (timeSeriesId != null) 'timeSeriesId': timeSeriesId,
+      if (timeSeriesIds != null) 'timeSeriesIds': timeSeriesIds,
     };
   }
 }
@@ -3610,7 +3586,7 @@ class ArimaOrder {
     final d = this.d;
     final p = this.p;
     final q = this.q;
-    return {'d': ?d, 'p': ?p, 'q': ?q};
+    return {if (d != null) 'd': d, if (p != null) 'p': p, if (q != null) 'q': q};
   }
 }
 
@@ -3650,8 +3626,8 @@ class ArimaResult {
     final arimaModelInfo = this.arimaModelInfo;
     final seasonalPeriods = this.seasonalPeriods;
     return {
-      'arimaModelInfo': ?arimaModelInfo,
-      'seasonalPeriods': ?seasonalPeriods,
+      if (arimaModelInfo != null) 'arimaModelInfo': arimaModelInfo,
+      if (seasonalPeriods != null) 'seasonalPeriods': seasonalPeriods,
     };
   }
 }
@@ -3748,15 +3724,15 @@ class ArimaSingleModelForecastingMetrics {
     final timeSeriesId = this.timeSeriesId;
     final timeSeriesIds = this.timeSeriesIds;
     return {
-      'arimaFittingMetrics': ?arimaFittingMetrics,
-      'hasDrift': ?hasDrift,
-      'hasHolidayEffect': ?hasHolidayEffect,
-      'hasSpikesAndDips': ?hasSpikesAndDips,
-      'hasStepChanges': ?hasStepChanges,
-      'nonSeasonalOrder': ?nonSeasonalOrder,
-      'seasonalPeriods': ?seasonalPeriods,
-      'timeSeriesId': ?timeSeriesId,
-      'timeSeriesIds': ?timeSeriesIds,
+      if (arimaFittingMetrics != null) 'arimaFittingMetrics': arimaFittingMetrics,
+      if (hasDrift != null) 'hasDrift': hasDrift,
+      if (hasHolidayEffect != null) 'hasHolidayEffect': hasHolidayEffect,
+      if (hasSpikesAndDips != null) 'hasSpikesAndDips': hasSpikesAndDips,
+      if (hasStepChanges != null) 'hasStepChanges': hasStepChanges,
+      if (nonSeasonalOrder != null) 'nonSeasonalOrder': nonSeasonalOrder,
+      if (seasonalPeriods != null) 'seasonalPeriods': seasonalPeriods,
+      if (timeSeriesId != null) 'timeSeriesId': timeSeriesId,
+      if (timeSeriesIds != null) 'timeSeriesIds': timeSeriesIds,
     };
   }
 }
@@ -3786,7 +3762,7 @@ class ArrowRecordBatch {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serializedRecordBatch = this.serializedRecordBatch;
-    return {'serializedRecordBatch': ?serializedRecordBatch};
+    return {if (serializedRecordBatch != null) 'serializedRecordBatch': serializedRecordBatch};
   }
 }
 
@@ -3817,7 +3793,7 @@ class ArrowSchema {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serializedSchema = this.serializedSchema;
-    return {'serializedSchema': ?serializedSchema};
+    return {if (serializedSchema != null) 'serializedSchema': serializedSchema};
   }
 }
 
@@ -3869,8 +3845,8 @@ class ArrowSerializationOptions {
     final bufferCompression = this.bufferCompression;
     final picosTimestampPrecision = this.picosTimestampPrecision;
     return {
-      'bufferCompression': ?bufferCompression,
-      'picosTimestampPrecision': ?picosTimestampPrecision,
+      if (bufferCompression != null) 'bufferCompression': bufferCompression,
+      if (picosTimestampPrecision != null) 'picosTimestampPrecision': picosTimestampPrecision,
     };
   }
 }
@@ -3919,7 +3895,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -3947,7 +3923,7 @@ class AvroOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final useAvroLogicalTypes = this.useAvroLogicalTypes;
-    return {'useAvroLogicalTypes': ?useAvroLogicalTypes};
+    return {if (useAvroLogicalTypes != null) 'useAvroLogicalTypes': useAvroLogicalTypes};
   }
 }
 
@@ -3976,7 +3952,7 @@ class BatchDeleteRowAccessPoliciesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final force = this.force;
     final policyIds = this.policyIds;
-    return {'force': ?force, 'policyIds': ?policyIds};
+    return {if (force != null) 'force': force, if (policyIds != null) 'policyIds': policyIds};
   }
 }
 
@@ -4015,7 +3991,7 @@ class BiEngineReason {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final message = this.message;
-    return {'code': ?code, 'message': ?message};
+    return {if (code != null) 'code': code, if (message != null) 'message': message};
   }
 }
 
@@ -4079,9 +4055,9 @@ class BiEngineStatistics {
     final biEngineMode = this.biEngineMode;
     final biEngineReasons = this.biEngineReasons;
     return {
-      'accelerationMode': ?accelerationMode,
-      'biEngineMode': ?biEngineMode,
-      'biEngineReasons': ?biEngineReasons,
+      if (accelerationMode != null) 'accelerationMode': accelerationMode,
+      if (biEngineMode != null) 'biEngineMode': biEngineMode,
+      if (biEngineReasons != null) 'biEngineReasons': biEngineReasons,
     };
   }
 }
@@ -4145,10 +4121,10 @@ class BigLakeConfiguration {
     final storageUri = this.storageUri;
     final tableFormat = this.tableFormat;
     return {
-      'connectionId': ?connectionId,
-      'fileFormat': ?fileFormat,
-      'storageUri': ?storageUri,
-      'tableFormat': ?tableFormat,
+      if (connectionId != null) 'connectionId': connectionId,
+      if (fileFormat != null) 'fileFormat': fileFormat,
+      if (storageUri != null) 'storageUri': storageUri,
+      if (tableFormat != null) 'tableFormat': tableFormat,
     };
   }
 }
@@ -4173,8 +4149,8 @@ class BigQueryModelTraining {
     final currentIteration = this.currentIteration;
     final expectedTotalIterations = this.expectedTotalIterations;
     return {
-      'currentIteration': ?currentIteration,
-      'expectedTotalIterations': ?expectedTotalIterations,
+      if (currentIteration != null) 'currentIteration': currentIteration,
+      if (expectedTotalIterations != null) 'expectedTotalIterations': expectedTotalIterations,
     };
   }
 }
@@ -4288,13 +4264,13 @@ class BigtableColumn {
     final qualifierString = this.qualifierString;
     final type = this.type;
     return {
-      'encoding': ?encoding,
-      'fieldName': ?fieldName,
-      'onlyReadLatest': ?onlyReadLatest,
-      'protoConfig': ?protoConfig,
-      'qualifierEncoded': ?qualifierEncoded,
-      'qualifierString': ?qualifierString,
-      'type': ?type,
+      if (encoding != null) 'encoding': encoding,
+      if (fieldName != null) 'fieldName': fieldName,
+      if (onlyReadLatest != null) 'onlyReadLatest': onlyReadLatest,
+      if (protoConfig != null) 'protoConfig': protoConfig,
+      if (qualifierEncoded != null) 'qualifierEncoded': qualifierEncoded,
+      if (qualifierString != null) 'qualifierString': qualifierString,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4389,12 +4365,12 @@ class BigtableColumnFamily {
     final protoConfig = this.protoConfig;
     final type = this.type;
     return {
-      'columns': ?columns,
-      'encoding': ?encoding,
-      'familyId': ?familyId,
-      'onlyReadLatest': ?onlyReadLatest,
-      'protoConfig': ?protoConfig,
-      'type': ?type,
+      if (columns != null) 'columns': columns,
+      if (encoding != null) 'encoding': encoding,
+      if (familyId != null) 'familyId': familyId,
+      if (onlyReadLatest != null) 'onlyReadLatest': onlyReadLatest,
+      if (protoConfig != null) 'protoConfig': protoConfig,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4471,10 +4447,10 @@ class BigtableOptions {
     final outputColumnFamiliesAsJson = this.outputColumnFamiliesAsJson;
     final readRowkeyAsString = this.readRowkeyAsString;
     return {
-      'columnFamilies': ?columnFamilies,
-      'ignoreUnspecifiedColumnFamilies': ?ignoreUnspecifiedColumnFamilies,
-      'outputColumnFamiliesAsJson': ?outputColumnFamiliesAsJson,
-      'readRowkeyAsString': ?readRowkeyAsString,
+      if (columnFamilies != null) 'columnFamilies': columnFamilies,
+      if (ignoreUnspecifiedColumnFamilies != null) 'ignoreUnspecifiedColumnFamilies': ignoreUnspecifiedColumnFamilies,
+      if (outputColumnFamiliesAsJson != null) 'outputColumnFamiliesAsJson': outputColumnFamiliesAsJson,
+      if (readRowkeyAsString != null) 'readRowkeyAsString': readRowkeyAsString,
     };
   }
 }
@@ -4512,8 +4488,8 @@ class BigtableProtoConfig {
     final protoMessageName = this.protoMessageName;
     final schemaBundleId = this.schemaBundleId;
     return {
-      'protoMessageName': ?protoMessageName,
-      'schemaBundleId': ?schemaBundleId,
+      if (protoMessageName != null) 'protoMessageName': protoMessageName,
+      if (schemaBundleId != null) 'schemaBundleId': schemaBundleId,
     };
   }
 }
@@ -4566,10 +4542,10 @@ class BinaryClassificationMetrics {
     final negativeLabel = this.negativeLabel;
     final positiveLabel = this.positiveLabel;
     return {
-      'aggregateClassificationMetrics': ?aggregateClassificationMetrics,
-      'binaryConfusionMatrixList': ?binaryConfusionMatrixList,
-      'negativeLabel': ?negativeLabel,
-      'positiveLabel': ?positiveLabel,
+      if (aggregateClassificationMetrics != null) 'aggregateClassificationMetrics': aggregateClassificationMetrics,
+      if (binaryConfusionMatrixList != null) 'binaryConfusionMatrixList': binaryConfusionMatrixList,
+      if (negativeLabel != null) 'negativeLabel': negativeLabel,
+      if (positiveLabel != null) 'positiveLabel': positiveLabel,
     };
   }
 }
@@ -4642,15 +4618,15 @@ class BinaryConfusionMatrix {
     final trueNegatives = this.trueNegatives;
     final truePositives = this.truePositives;
     return {
-      'accuracy': ?accuracy,
-      'f1Score': ?f1Score,
-      'falseNegatives': ?falseNegatives,
-      'falsePositives': ?falsePositives,
-      'positiveClassThreshold': ?positiveClassThreshold,
-      'precision': ?precision,
-      'recall': ?recall,
-      'trueNegatives': ?trueNegatives,
-      'truePositives': ?truePositives,
+      if (accuracy != null) 'accuracy': accuracy,
+      if (f1Score != null) 'f1Score': f1Score,
+      if (falseNegatives != null) 'falseNegatives': falseNegatives,
+      if (falsePositives != null) 'falsePositives': falsePositives,
+      if (positiveClassThreshold != null) 'positiveClassThreshold': positiveClassThreshold,
+      if (precision != null) 'precision': precision,
+      if (recall != null) 'recall': recall,
+      if (trueNegatives != null) 'trueNegatives': trueNegatives,
+      if (truePositives != null) 'truePositives': truePositives,
     };
   }
 }
@@ -4754,7 +4730,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -4798,11 +4774,11 @@ class BqmlIterationResult {
     final learnRate = this.learnRate;
     final trainingLoss = this.trainingLoss;
     return {
-      'durationMs': ?durationMs,
-      'evalLoss': ?evalLoss,
-      'index': ?index,
-      'learnRate': ?learnRate,
-      'trainingLoss': ?trainingLoss,
+      if (durationMs != null) 'durationMs': durationMs,
+      if (evalLoss != null) 'evalLoss': evalLoss,
+      if (index != null) 'index': index,
+      if (learnRate != null) 'learnRate': learnRate,
+      if (trainingLoss != null) 'trainingLoss': trainingLoss,
     };
   }
 }
@@ -4856,15 +4832,15 @@ class BqmlTrainingRunTrainingOptions {
     final minRelProgress = this.minRelProgress;
     final warmStart = this.warmStart;
     return {
-      'earlyStop': ?earlyStop,
-      'l1Reg': ?l1Reg,
-      'l2Reg': ?l2Reg,
-      'learnRate': ?learnRate,
-      'learnRateStrategy': ?learnRateStrategy,
-      'lineSearchInitLearnRate': ?lineSearchInitLearnRate,
-      'maxIteration': ?maxIteration,
-      'minRelProgress': ?minRelProgress,
-      'warmStart': ?warmStart,
+      if (earlyStop != null) 'earlyStop': earlyStop,
+      if (l1Reg != null) 'l1Reg': l1Reg,
+      if (l2Reg != null) 'l2Reg': l2Reg,
+      if (learnRate != null) 'learnRate': learnRate,
+      if (learnRateStrategy != null) 'learnRateStrategy': learnRateStrategy,
+      if (lineSearchInitLearnRate != null) 'lineSearchInitLearnRate': lineSearchInitLearnRate,
+      if (maxIteration != null) 'maxIteration': maxIteration,
+      if (minRelProgress != null) 'minRelProgress': minRelProgress,
+      if (warmStart != null) 'warmStart': warmStart,
     };
   }
 }
@@ -4915,10 +4891,10 @@ class BqmlTrainingRun {
     final state = this.state;
     final trainingOptions = this.trainingOptions;
     return {
-      'iterationResults': ?iterationResults,
-      'startTime': ?startTime?.toUtc().toIso8601String(),
-      'state': ?state,
-      'trainingOptions': ?trainingOptions,
+      if (iterationResults != null) 'iterationResults': iterationResults,
+      if (startTime?.toUtc().toIso8601String() case final v?) 'startTime': v,
+      if (state != null) 'state': state,
+      if (trainingOptions != null) 'trainingOptions': trainingOptions,
     };
   }
 }
@@ -4947,7 +4923,7 @@ class CategoricalValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final categoryCounts = this.categoryCounts;
-    return {'categoryCounts': ?categoryCounts};
+    return {if (categoryCounts != null) 'categoryCounts': categoryCounts};
   }
 }
 
@@ -4970,7 +4946,7 @@ class CategoryCount {
   core.Map<core.String, core.dynamic> toJson() {
     final category = this.category;
     final count = this.count;
-    return {'category': ?category, 'count': ?count};
+    return {if (category != null) 'category': category, if (count != null) 'count': count};
   }
 }
 
@@ -5007,8 +4983,8 @@ class CloneDefinition {
     final baseTableReference = this.baseTableReference;
     final cloneTime = this.cloneTime;
     return {
-      'baseTableReference': ?baseTableReference,
-      'cloneTime': ?cloneTime?.toUtc().toIso8601String(),
+      if (baseTableReference != null) 'baseTableReference': baseTableReference,
+      if (cloneTime?.toUtc().toIso8601String() case final v?) 'cloneTime': v,
     };
   }
 }
@@ -5044,9 +5020,9 @@ class Cluster {
     final count = this.count;
     final featureValues = this.featureValues;
     return {
-      'centroidId': ?centroidId,
-      'count': ?count,
-      'featureValues': ?featureValues,
+      if (centroidId != null) 'centroidId': centroidId,
+      if (count != null) 'count': count,
+      if (featureValues != null) 'featureValues': featureValues,
     };
   }
 }
@@ -5077,9 +5053,9 @@ class ClusterInfo {
     final clusterRadius = this.clusterRadius;
     final clusterSize = this.clusterSize;
     return {
-      'centroidId': ?centroidId,
-      'clusterRadius': ?clusterRadius,
-      'clusterSize': ?clusterSize,
+      if (centroidId != null) 'centroidId': centroidId,
+      if (clusterRadius != null) 'clusterRadius': clusterRadius,
+      if (clusterSize != null) 'clusterSize': clusterSize,
     };
   }
 }
@@ -5105,7 +5081,7 @@ class Clustering {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
-    return {'fields': ?fields};
+    return {if (fields != null) 'fields': fields};
   }
 }
 
@@ -5146,9 +5122,9 @@ class ClusteringMetrics {
     final daviesBouldinIndex = this.daviesBouldinIndex;
     final meanSquaredDistance = this.meanSquaredDistance;
     return {
-      'clusters': ?clusters,
-      'daviesBouldinIndex': ?daviesBouldinIndex,
-      'meanSquaredDistance': ?meanSquaredDistance,
+      if (clusters != null) 'clusters': clusters,
+      if (daviesBouldinIndex != null) 'daviesBouldinIndex': daviesBouldinIndex,
+      if (meanSquaredDistance != null) 'meanSquaredDistance': meanSquaredDistance,
     };
   }
 }
@@ -5179,7 +5155,7 @@ class ConfusionMatrix {
   core.Map<core.String, core.dynamic> toJson() {
     final confidenceThreshold = this.confidenceThreshold;
     final rows = this.rows;
-    return {'confidenceThreshold': ?confidenceThreshold, 'rows': ?rows};
+    return {if (confidenceThreshold != null) 'confidenceThreshold': confidenceThreshold, if (rows != null) 'rows': rows};
   }
 }
 
@@ -5223,7 +5199,7 @@ class ConnectionProperty {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -5390,16 +5366,16 @@ class CsvOptions {
     final skipLeadingRows = this.skipLeadingRows;
     final sourceColumnMatch = this.sourceColumnMatch;
     return {
-      'allowJaggedRows': ?allowJaggedRows,
-      'allowQuotedNewlines': ?allowQuotedNewlines,
-      'encoding': ?encoding,
-      'fieldDelimiter': ?fieldDelimiter,
-      'nullMarker': ?nullMarker,
-      'nullMarkers': ?nullMarkers,
-      'preserveAsciiControlCharacters': ?preserveAsciiControlCharacters,
-      'quote': ?quote,
-      'skipLeadingRows': ?skipLeadingRows,
-      'sourceColumnMatch': ?sourceColumnMatch,
+      if (allowJaggedRows != null) 'allowJaggedRows': allowJaggedRows,
+      if (allowQuotedNewlines != null) 'allowQuotedNewlines': allowQuotedNewlines,
+      if (encoding != null) 'encoding': encoding,
+      if (fieldDelimiter != null) 'fieldDelimiter': fieldDelimiter,
+      if (nullMarker != null) 'nullMarker': nullMarker,
+      if (nullMarkers != null) 'nullMarkers': nullMarkers,
+      if (preserveAsciiControlCharacters != null) 'preserveAsciiControlCharacters': preserveAsciiControlCharacters,
+      if (quote != null) 'quote': quote,
+      if (skipLeadingRows != null) 'skipLeadingRows': skipLeadingRows,
+      if (sourceColumnMatch != null) 'sourceColumnMatch': sourceColumnMatch,
     };
   }
 }
@@ -5440,8 +5416,8 @@ class DataFormatOptions {
     final timestampOutputFormat = this.timestampOutputFormat;
     final useInt64Timestamp = this.useInt64Timestamp;
     return {
-      'timestampOutputFormat': ?timestampOutputFormat,
-      'useInt64Timestamp': ?useInt64Timestamp,
+      if (timestampOutputFormat != null) 'timestampOutputFormat': timestampOutputFormat,
+      if (useInt64Timestamp != null) 'useInt64Timestamp': useInt64Timestamp,
     };
   }
 }
@@ -5458,7 +5434,7 @@ class DataMaskingStatistics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataMaskingApplied = this.dataMaskingApplied;
-    return {'dataMaskingApplied': ?dataMaskingApplied};
+    return {if (dataMaskingApplied != null) 'dataMaskingApplied': dataMaskingApplied};
   }
 }
 
@@ -5487,7 +5463,7 @@ class DataPolicyList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataPolicies = this.dataPolicies;
-    return {'dataPolicies': ?dataPolicies};
+    return {if (dataPolicies != null) 'dataPolicies': dataPolicies};
   }
 }
 
@@ -5507,7 +5483,7 @@ class DataPolicyOption {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -5551,9 +5527,9 @@ class DataSplitResult {
     final testTable = this.testTable;
     final trainingTable = this.trainingTable;
     return {
-      'evaluationTable': ?evaluationTable,
-      'testTable': ?testTable,
-      'trainingTable': ?trainingTable,
+      if (evaluationTable != null) 'evaluationTable': evaluationTable,
+      if (testTable != null) 'testTable': testTable,
+      if (trainingTable != null) 'trainingTable': trainingTable,
     };
   }
 }
@@ -5689,16 +5665,16 @@ class DatasetAccess {
     final userByEmail = this.userByEmail;
     final view = this.view;
     return {
-      'condition': ?condition,
-      'dataset': ?dataset,
-      'domain': ?domain,
-      'groupByEmail': ?groupByEmail,
-      'iamMember': ?iamMember,
-      'role': ?role,
-      'routine': ?routine,
-      'specialGroup': ?specialGroup,
-      'userByEmail': ?userByEmail,
-      'view': ?view,
+      if (condition != null) 'condition': condition,
+      if (dataset != null) 'dataset': dataset,
+      if (domain != null) 'domain': domain,
+      if (groupByEmail != null) 'groupByEmail': groupByEmail,
+      if (iamMember != null) 'iamMember': iamMember,
+      if (role != null) 'role': role,
+      if (routine != null) 'routine': routine,
+      if (specialGroup != null) 'specialGroup': specialGroup,
+      if (userByEmail != null) 'userByEmail': userByEmail,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -5729,7 +5705,7 @@ class DatasetTags {
   core.Map<core.String, core.dynamic> toJson() {
     final tagKey = this.tagKey;
     final tagValue = this.tagValue;
-    return {'tagKey': ?tagKey, 'tagValue': ?tagValue};
+    return {if (tagKey != null) 'tagKey': tagKey, if (tagValue != null) 'tagValue': tagValue};
   }
 }
 
@@ -6167,37 +6143,37 @@ class Dataset {
     final tags = this.tags;
     final type = this.type;
     return {
-      'access': ?access,
-      'catalogSource': ?catalogSource,
-      'creationTime': ?creationTime,
-      'datasetReference': ?datasetReference,
-      'defaultCollation': ?defaultCollation,
-      'defaultEncryptionConfiguration': ?defaultEncryptionConfiguration,
-      'defaultPartitionExpirationMs': ?defaultPartitionExpirationMs,
-      'defaultRoundingMode': ?defaultRoundingMode,
-      'defaultTableExpirationMs': ?defaultTableExpirationMs,
-      'description': ?description,
-      'etag': ?etag,
-      'externalCatalogDatasetOptions': ?externalCatalogDatasetOptions,
-      'externalDatasetReference': ?externalDatasetReference,
-      'friendlyName': ?friendlyName,
-      'id': ?id,
-      'isCaseInsensitive': ?isCaseInsensitive,
-      'kind': ?kind,
-      'labels': ?labels,
-      'lastModifiedTime': ?lastModifiedTime,
-      'linkedDatasetMetadata': ?linkedDatasetMetadata,
-      'linkedDatasetSource': ?linkedDatasetSource,
-      'location': ?location,
-      'maxTimeTravelHours': ?maxTimeTravelHours,
-      'resourceTags': ?resourceTags,
-      'restrictions': ?restrictions,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'selfLink': ?selfLink,
-      'storageBillingModel': ?storageBillingModel,
-      'tags': ?tags,
-      'type': ?type,
+      if (access != null) 'access': access,
+      if (catalogSource != null) 'catalogSource': catalogSource,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (datasetReference != null) 'datasetReference': datasetReference,
+      if (defaultCollation != null) 'defaultCollation': defaultCollation,
+      if (defaultEncryptionConfiguration != null) 'defaultEncryptionConfiguration': defaultEncryptionConfiguration,
+      if (defaultPartitionExpirationMs != null) 'defaultPartitionExpirationMs': defaultPartitionExpirationMs,
+      if (defaultRoundingMode != null) 'defaultRoundingMode': defaultRoundingMode,
+      if (defaultTableExpirationMs != null) 'defaultTableExpirationMs': defaultTableExpirationMs,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (externalCatalogDatasetOptions != null) 'externalCatalogDatasetOptions': externalCatalogDatasetOptions,
+      if (externalDatasetReference != null) 'externalDatasetReference': externalDatasetReference,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (id != null) 'id': id,
+      if (isCaseInsensitive != null) 'isCaseInsensitive': isCaseInsensitive,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (linkedDatasetMetadata != null) 'linkedDatasetMetadata': linkedDatasetMetadata,
+      if (linkedDatasetSource != null) 'linkedDatasetSource': linkedDatasetSource,
+      if (location != null) 'location': location,
+      if (maxTimeTravelHours != null) 'maxTimeTravelHours': maxTimeTravelHours,
+      if (resourceTags != null) 'resourceTags': resourceTags,
+      if (restrictions != null) 'restrictions': restrictions,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (storageBillingModel != null) 'storageBillingModel': storageBillingModel,
+      if (tags != null) 'tags': tags,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -6236,7 +6212,7 @@ class DatasetAccessEntry {
   core.Map<core.String, core.dynamic> toJson() {
     final dataset = this.dataset;
     final targetTypes = this.targetTypes;
-    return {'dataset': ?dataset, 'targetTypes': ?targetTypes};
+    return {if (dataset != null) 'dataset': dataset, if (targetTypes != null) 'targetTypes': targetTypes};
   }
 }
 
@@ -6345,15 +6321,15 @@ class DatasetListDatasets {
     final location = this.location;
     final type = this.type;
     return {
-      'catalogSource': ?catalogSource,
-      'datasetReference': ?datasetReference,
-      'externalDatasetReference': ?externalDatasetReference,
-      'friendlyName': ?friendlyName,
-      'id': ?id,
-      'kind': ?kind,
-      'labels': ?labels,
-      'location': ?location,
-      'type': ?type,
+      if (catalogSource != null) 'catalogSource': catalogSource,
+      if (datasetReference != null) 'datasetReference': datasetReference,
+      if (externalDatasetReference != null) 'externalDatasetReference': externalDatasetReference,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (location != null) 'location': location,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -6425,11 +6401,11 @@ class DatasetList {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'datasets': ?datasets,
-      'etag': ?etag,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (datasets != null) 'datasets': datasets,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -6460,7 +6436,7 @@ class DatasetReference {
   core.Map<core.String, core.dynamic> toJson() {
     final datasetId = this.datasetId;
     final projectId = this.projectId;
-    return {'datasetId': ?datasetId, 'projectId': ?projectId};
+    return {if (datasetId != null) 'datasetId': datasetId, if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -6521,10 +6497,10 @@ class DestinationTableProperties {
     final friendlyName = this.friendlyName;
     final labels = this.labels;
     return {
-      'description': ?description,
-      'expirationTime': ?expirationTime?.toUtc().toIso8601String(),
-      'friendlyName': ?friendlyName,
-      'labels': ?labels,
+      if (description != null) 'description': description,
+      if (expirationTime?.toUtc().toIso8601String() case final v?) 'expirationTime': v,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (labels != null) 'labels': labels,
     };
   }
 }
@@ -6657,14 +6633,14 @@ class DifferentialPrivacyPolicy {
     final maxGroupsContributed = this.maxGroupsContributed;
     final privacyUnitColumn = this.privacyUnitColumn;
     return {
-      'deltaBudget': ?deltaBudget,
-      'deltaBudgetRemaining': ?deltaBudgetRemaining,
-      'deltaPerQuery': ?deltaPerQuery,
-      'epsilonBudget': ?epsilonBudget,
-      'epsilonBudgetRemaining': ?epsilonBudgetRemaining,
-      'maxEpsilonPerQuery': ?maxEpsilonPerQuery,
-      'maxGroupsContributed': ?maxGroupsContributed,
-      'privacyUnitColumn': ?privacyUnitColumn,
+      if (deltaBudget != null) 'deltaBudget': deltaBudget,
+      if (deltaBudgetRemaining != null) 'deltaBudgetRemaining': deltaBudgetRemaining,
+      if (deltaPerQuery != null) 'deltaPerQuery': deltaPerQuery,
+      if (epsilonBudget != null) 'epsilonBudget': epsilonBudget,
+      if (epsilonBudgetRemaining != null) 'epsilonBudgetRemaining': epsilonBudgetRemaining,
+      if (maxEpsilonPerQuery != null) 'maxEpsilonPerQuery': maxEpsilonPerQuery,
+      if (maxGroupsContributed != null) 'maxGroupsContributed': maxGroupsContributed,
+      if (privacyUnitColumn != null) 'privacyUnitColumn': privacyUnitColumn,
     };
   }
 }
@@ -6685,7 +6661,7 @@ class DimensionalityReductionMetrics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final totalExplainedVarianceRatio = this.totalExplainedVarianceRatio;
-    return {'totalExplainedVarianceRatio': ?totalExplainedVarianceRatio};
+    return {if (totalExplainedVarianceRatio != null) 'totalExplainedVarianceRatio': totalExplainedVarianceRatio};
   }
 }
 
@@ -6760,11 +6736,11 @@ class DmlStatistics {
     final insertedRowCount = this.insertedRowCount;
     final updatedRowCount = this.updatedRowCount;
     return {
-      'deletedRowCount': ?deletedRowCount,
-      'dmlMode': ?dmlMode,
-      'fineGrainedDmlUnusedReason': ?fineGrainedDmlUnusedReason,
-      'insertedRowCount': ?insertedRowCount,
-      'updatedRowCount': ?updatedRowCount,
+      if (deletedRowCount != null) 'deletedRowCount': deletedRowCount,
+      if (dmlMode != null) 'dmlMode': dmlMode,
+      if (fineGrainedDmlUnusedReason != null) 'fineGrainedDmlUnusedReason': fineGrainedDmlUnusedReason,
+      if (insertedRowCount != null) 'insertedRowCount': insertedRowCount,
+      if (updatedRowCount != null) 'updatedRowCount': updatedRowCount,
     };
   }
 }
@@ -6785,7 +6761,7 @@ class DoubleCandidates {
 
   core.Map<core.String, core.dynamic> toJson() {
     final candidates = this.candidates;
-    return {'candidates': ?candidates};
+    return {if (candidates != null) 'candidates': candidates};
   }
 }
 
@@ -6816,7 +6792,7 @@ class DoubleHparamSearchSpace {
   core.Map<core.String, core.dynamic> toJson() {
     final candidates = this.candidates;
     final range = this.range;
-    return {'candidates': ?candidates, 'range': ?range};
+    return {if (candidates != null) 'candidates': candidates, if (range != null) 'range': range};
   }
 }
 
@@ -6839,7 +6815,7 @@ class DoubleRange {
   core.Map<core.String, core.dynamic> toJson() {
     final max = this.max;
     final min = this.min;
-    return {'max': ?max, 'min': ?min};
+    return {if (max != null) 'max': max, if (min != null) 'min': min};
   }
 }
 
@@ -6861,7 +6837,7 @@ class EncryptionConfiguration {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kmsKeyName = this.kmsKeyName;
-    return {'kmsKeyName': ?kmsKeyName};
+    return {if (kmsKeyName != null) 'kmsKeyName': kmsKeyName};
   }
 }
 
@@ -6887,7 +6863,7 @@ class Entry {
   core.Map<core.String, core.dynamic> toJson() {
     final itemCount = this.itemCount;
     final predictedLabel = this.predictedLabel;
-    return {'itemCount': ?itemCount, 'predictedLabel': ?predictedLabel};
+    return {if (itemCount != null) 'itemCount': itemCount, if (predictedLabel != null) 'predictedLabel': predictedLabel};
   }
 }
 
@@ -6923,10 +6899,10 @@ class ErrorProto {
     final message = this.message;
     final reason = this.reason;
     return {
-      'debugInfo': ?debugInfo,
-      'location': ?location,
-      'message': ?message,
-      'reason': ?reason,
+      if (debugInfo != null) 'debugInfo': debugInfo,
+      if (location != null) 'location': location,
+      if (message != null) 'message': message,
+      if (reason != null) 'reason': reason,
     };
   }
 }
@@ -7028,13 +7004,13 @@ class EvaluationMetrics {
     final rankingMetrics = this.rankingMetrics;
     final regressionMetrics = this.regressionMetrics;
     return {
-      'arimaForecastingMetrics': ?arimaForecastingMetrics,
-      'binaryClassificationMetrics': ?binaryClassificationMetrics,
-      'clusteringMetrics': ?clusteringMetrics,
-      'dimensionalityReductionMetrics': ?dimensionalityReductionMetrics,
-      'multiClassClassificationMetrics': ?multiClassClassificationMetrics,
-      'rankingMetrics': ?rankingMetrics,
-      'regressionMetrics': ?regressionMetrics,
+      if (arimaForecastingMetrics != null) 'arimaForecastingMetrics': arimaForecastingMetrics,
+      if (binaryClassificationMetrics != null) 'binaryClassificationMetrics': binaryClassificationMetrics,
+      if (clusteringMetrics != null) 'clusteringMetrics': clusteringMetrics,
+      if (dimensionalityReductionMetrics != null) 'dimensionalityReductionMetrics': dimensionalityReductionMetrics,
+      if (multiClassClassificationMetrics != null) 'multiClassClassificationMetrics': multiClassClassificationMetrics,
+      if (rankingMetrics != null) 'rankingMetrics': rankingMetrics,
+      if (regressionMetrics != null) 'regressionMetrics': regressionMetrics,
     };
   }
 }
@@ -7253,37 +7229,37 @@ class ExplainQueryStage {
     final writeRatioAvg = this.writeRatioAvg;
     final writeRatioMax = this.writeRatioMax;
     return {
-      'completedParallelInputs': ?completedParallelInputs,
-      'computeMode': ?computeMode,
-      'computeMsAvg': ?computeMsAvg,
-      'computeMsMax': ?computeMsMax,
-      'computeRatioAvg': ?computeRatioAvg,
-      'computeRatioMax': ?computeRatioMax,
-      'endMs': ?endMs,
-      'id': ?id,
-      'inputStages': ?inputStages,
-      'name': ?name,
-      'parallelInputs': ?parallelInputs,
-      'readMsAvg': ?readMsAvg,
-      'readMsMax': ?readMsMax,
-      'readRatioAvg': ?readRatioAvg,
-      'readRatioMax': ?readRatioMax,
-      'recordsRead': ?recordsRead,
-      'recordsWritten': ?recordsWritten,
-      'shuffleOutputBytes': ?shuffleOutputBytes,
-      'shuffleOutputBytesSpilled': ?shuffleOutputBytesSpilled,
-      'slotMs': ?slotMs,
-      'startMs': ?startMs,
-      'status': ?status,
-      'steps': ?steps,
-      'waitMsAvg': ?waitMsAvg,
-      'waitMsMax': ?waitMsMax,
-      'waitRatioAvg': ?waitRatioAvg,
-      'waitRatioMax': ?waitRatioMax,
-      'writeMsAvg': ?writeMsAvg,
-      'writeMsMax': ?writeMsMax,
-      'writeRatioAvg': ?writeRatioAvg,
-      'writeRatioMax': ?writeRatioMax,
+      if (completedParallelInputs != null) 'completedParallelInputs': completedParallelInputs,
+      if (computeMode != null) 'computeMode': computeMode,
+      if (computeMsAvg != null) 'computeMsAvg': computeMsAvg,
+      if (computeMsMax != null) 'computeMsMax': computeMsMax,
+      if (computeRatioAvg != null) 'computeRatioAvg': computeRatioAvg,
+      if (computeRatioMax != null) 'computeRatioMax': computeRatioMax,
+      if (endMs != null) 'endMs': endMs,
+      if (id != null) 'id': id,
+      if (inputStages != null) 'inputStages': inputStages,
+      if (name != null) 'name': name,
+      if (parallelInputs != null) 'parallelInputs': parallelInputs,
+      if (readMsAvg != null) 'readMsAvg': readMsAvg,
+      if (readMsMax != null) 'readMsMax': readMsMax,
+      if (readRatioAvg != null) 'readRatioAvg': readRatioAvg,
+      if (readRatioMax != null) 'readRatioMax': readRatioMax,
+      if (recordsRead != null) 'recordsRead': recordsRead,
+      if (recordsWritten != null) 'recordsWritten': recordsWritten,
+      if (shuffleOutputBytes != null) 'shuffleOutputBytes': shuffleOutputBytes,
+      if (shuffleOutputBytesSpilled != null) 'shuffleOutputBytesSpilled': shuffleOutputBytesSpilled,
+      if (slotMs != null) 'slotMs': slotMs,
+      if (startMs != null) 'startMs': startMs,
+      if (status != null) 'status': status,
+      if (steps != null) 'steps': steps,
+      if (waitMsAvg != null) 'waitMsAvg': waitMsAvg,
+      if (waitMsMax != null) 'waitMsMax': waitMsMax,
+      if (waitRatioAvg != null) 'waitRatioAvg': waitRatioAvg,
+      if (waitRatioMax != null) 'waitRatioMax': waitRatioMax,
+      if (writeMsAvg != null) 'writeMsAvg': writeMsAvg,
+      if (writeMsMax != null) 'writeMsMax': writeMsMax,
+      if (writeRatioAvg != null) 'writeRatioAvg': writeRatioAvg,
+      if (writeRatioMax != null) 'writeRatioMax': writeRatioMax,
     };
   }
 }
@@ -7309,7 +7285,7 @@ class ExplainQueryStep {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final substeps = this.substeps;
-    return {'kind': ?kind, 'substeps': ?substeps};
+    return {if (kind != null) 'kind': kind, if (substeps != null) 'substeps': substeps};
   }
 }
 
@@ -7335,7 +7311,7 @@ class Explanation {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final featureName = this.featureName;
-    return {'attribution': ?attribution, 'featureName': ?featureName};
+    return {if (attribution != null) 'attribution': attribution, if (featureName != null) 'featureName': featureName};
   }
 }
 
@@ -7362,7 +7338,7 @@ class ExportDataStatistics {
   core.Map<core.String, core.dynamic> toJson() {
     final fileCount = this.fileCount;
     final rowCount = this.rowCount;
-    return {'fileCount': ?fileCount, 'rowCount': ?rowCount};
+    return {if (fileCount != null) 'fileCount': fileCount, if (rowCount != null) 'rowCount': rowCount};
   }
 }
 
@@ -7427,8 +7403,8 @@ class ExternalCatalogDatasetOptions {
     final defaultStorageLocationUri = this.defaultStorageLocationUri;
     final parameters = this.parameters;
     return {
-      'defaultStorageLocationUri': ?defaultStorageLocationUri,
-      'parameters': ?parameters,
+      if (defaultStorageLocationUri != null) 'defaultStorageLocationUri': defaultStorageLocationUri,
+      if (parameters != null) 'parameters': parameters,
     };
   }
 }
@@ -7488,9 +7464,9 @@ class ExternalCatalogTableOptions {
     final parameters = this.parameters;
     final storageDescriptor = this.storageDescriptor;
     return {
-      'connectionId': ?connectionId,
-      'parameters': ?parameters,
-      'storageDescriptor': ?storageDescriptor,
+      if (connectionId != null) 'connectionId': connectionId,
+      if (parameters != null) 'parameters': parameters,
+      if (storageDescriptor != null) 'storageDescriptor': storageDescriptor,
     };
   }
 }
@@ -7892,33 +7868,33 @@ class ExternalDataConfiguration {
     final timestampFormat = this.timestampFormat;
     final timestampTargetPrecision = this.timestampTargetPrecision;
     return {
-      'autodetect': ?autodetect,
-      'avroOptions': ?avroOptions,
-      'bigtableOptions': ?bigtableOptions,
-      'compression': ?compression,
-      'connectionId': ?connectionId,
-      'csvOptions': ?csvOptions,
-      'dateFormat': ?dateFormat,
-      'datetimeFormat': ?datetimeFormat,
-      'decimalTargetTypes': ?decimalTargetTypes,
-      'fileSetSpecType': ?fileSetSpecType,
-      'googleSheetsOptions': ?googleSheetsOptions,
-      'hivePartitioningOptions': ?hivePartitioningOptions,
-      'ignoreUnknownValues': ?ignoreUnknownValues,
-      'jsonExtension': ?jsonExtension,
-      'jsonOptions': ?jsonOptions,
-      'maxBadRecords': ?maxBadRecords,
-      'metadataCacheMode': ?metadataCacheMode,
-      'objectMetadata': ?objectMetadata,
-      'parquetOptions': ?parquetOptions,
-      'referenceFileSchemaUri': ?referenceFileSchemaUri,
-      'schema': ?schema,
-      'sourceFormat': ?sourceFormat,
-      'sourceUris': ?sourceUris,
-      'timeFormat': ?timeFormat,
-      'timeZone': ?timeZone,
-      'timestampFormat': ?timestampFormat,
-      'timestampTargetPrecision': ?timestampTargetPrecision,
+      if (autodetect != null) 'autodetect': autodetect,
+      if (avroOptions != null) 'avroOptions': avroOptions,
+      if (bigtableOptions != null) 'bigtableOptions': bigtableOptions,
+      if (compression != null) 'compression': compression,
+      if (connectionId != null) 'connectionId': connectionId,
+      if (csvOptions != null) 'csvOptions': csvOptions,
+      if (dateFormat != null) 'dateFormat': dateFormat,
+      if (datetimeFormat != null) 'datetimeFormat': datetimeFormat,
+      if (decimalTargetTypes != null) 'decimalTargetTypes': decimalTargetTypes,
+      if (fileSetSpecType != null) 'fileSetSpecType': fileSetSpecType,
+      if (googleSheetsOptions != null) 'googleSheetsOptions': googleSheetsOptions,
+      if (hivePartitioningOptions != null) 'hivePartitioningOptions': hivePartitioningOptions,
+      if (ignoreUnknownValues != null) 'ignoreUnknownValues': ignoreUnknownValues,
+      if (jsonExtension != null) 'jsonExtension': jsonExtension,
+      if (jsonOptions != null) 'jsonOptions': jsonOptions,
+      if (maxBadRecords != null) 'maxBadRecords': maxBadRecords,
+      if (metadataCacheMode != null) 'metadataCacheMode': metadataCacheMode,
+      if (objectMetadata != null) 'objectMetadata': objectMetadata,
+      if (parquetOptions != null) 'parquetOptions': parquetOptions,
+      if (referenceFileSchemaUri != null) 'referenceFileSchemaUri': referenceFileSchemaUri,
+      if (schema != null) 'schema': schema,
+      if (sourceFormat != null) 'sourceFormat': sourceFormat,
+      if (sourceUris != null) 'sourceUris': sourceUris,
+      if (timeFormat != null) 'timeFormat': timeFormat,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (timestampFormat != null) 'timestampFormat': timestampFormat,
+      if (timestampTargetPrecision != null) 'timestampTargetPrecision': timestampTargetPrecision,
     };
   }
 }
@@ -7949,7 +7925,7 @@ class ExternalDatasetReference {
   core.Map<core.String, core.dynamic> toJson() {
     final connection = this.connection;
     final externalSource = this.externalSource;
-    return {'connection': ?connection, 'externalSource': ?externalSource};
+    return {if (connection != null) 'connection': connection, if (externalSource != null) 'externalSource': externalSource};
   }
 }
 
@@ -8050,13 +8026,13 @@ class ExternalRuntimeOptions {
     final runtimeVersion = this.runtimeVersion;
     final volumeMounts = this.volumeMounts;
     return {
-      'containerCpu': ?containerCpu,
-      'containerMemory': ?containerMemory,
-      'containerRequestConcurrency': ?containerRequestConcurrency,
-      'maxBatchingRows': ?maxBatchingRows,
-      'runtimeConnection': ?runtimeConnection,
-      'runtimeVersion': ?runtimeVersion,
-      'volumeMounts': ?volumeMounts,
+      if (containerCpu != null) 'containerCpu': containerCpu,
+      if (containerMemory != null) 'containerMemory': containerMemory,
+      if (containerRequestConcurrency != null) 'containerRequestConcurrency': containerRequestConcurrency,
+      if (maxBatchingRows != null) 'maxBatchingRows': maxBatchingRows,
+      if (runtimeConnection != null) 'runtimeConnection': runtimeConnection,
+      if (runtimeVersion != null) 'runtimeVersion': runtimeVersion,
+      if (volumeMounts != null) 'volumeMounts': volumeMounts,
     };
   }
 }
@@ -8124,12 +8100,12 @@ class ExternalServiceCost {
     final reservedSlotCount = this.reservedSlotCount;
     final slotMs = this.slotMs;
     return {
-      'billingMethod': ?billingMethod,
-      'bytesBilled': ?bytesBilled,
-      'bytesProcessed': ?bytesProcessed,
-      'externalService': ?externalService,
-      'reservedSlotCount': ?reservedSlotCount,
-      'slotMs': ?slotMs,
+      if (billingMethod != null) 'billingMethod': billingMethod,
+      if (bytesBilled != null) 'bytesBilled': bytesBilled,
+      if (bytesProcessed != null) 'bytesProcessed': bytesProcessed,
+      if (externalService != null) 'externalService': externalService,
+      if (reservedSlotCount != null) 'reservedSlotCount': reservedSlotCount,
+      if (slotMs != null) 'slotMs': slotMs,
     };
   }
 }
@@ -8162,7 +8138,7 @@ class ExternalVolumeMount {
   core.Map<core.String, core.dynamic> toJson() {
     final mountPath = this.mountPath;
     final sourcePath = this.sourcePath;
-    return {'mountPath': ?mountPath, 'sourcePath': ?sourcePath};
+    return {if (mountPath != null) 'mountPath': mountPath, if (sourcePath != null) 'sourcePath': sourcePath};
   }
 }
 
@@ -8202,9 +8178,9 @@ class FeatureValue {
     final featureColumn = this.featureColumn;
     final numericalValue = this.numericalValue;
     return {
-      'categoricalValue': ?categoricalValue,
-      'featureColumn': ?featureColumn,
-      'numericalValue': ?numericalValue,
+      if (categoricalValue != null) 'categoricalValue': categoricalValue,
+      if (featureColumn != null) 'featureColumn': featureColumn,
+      if (numericalValue != null) 'numericalValue': numericalValue,
     };
   }
 }
@@ -8227,7 +8203,7 @@ class ForeignTypeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final typeSystem = this.typeSystem;
-    return {'typeSystem': ?typeSystem};
+    return {if (typeSystem != null) 'typeSystem': typeSystem};
   }
 }
 
@@ -8257,7 +8233,7 @@ class ForeignViewDefinition {
   core.Map<core.String, core.dynamic> toJson() {
     final dialect = this.dialect;
     final query = this.query;
-    return {'dialect': ?dialect, 'query': ?query};
+    return {if (dialect != null) 'dialect': dialect, if (query != null) 'query': query};
   }
 }
 
@@ -8277,7 +8253,7 @@ class GenAiErrorStats {
 
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
-    return {'errors': ?errors};
+    return {if (errors != null) 'errors': errors};
   }
 }
 
@@ -8293,7 +8269,7 @@ class GenAiFunctionCacheStats {
 
   core.Map<core.String, core.dynamic> toJson() {
     final numCacheHitRows = this.numCacheHitRows;
-    return {'numCacheHitRows': ?numCacheHitRows};
+    return {if (numCacheHitRows != null) 'numCacheHitRows': numCacheHitRows};
   }
 }
 
@@ -8316,7 +8292,7 @@ class GenAiFunctionCostOptimizationStats {
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
     final numCostOptimizedRows = this.numCostOptimizedRows;
-    return {'message': ?message, 'numCostOptimizedRows': ?numCostOptimizedRows};
+    return {if (message != null) 'message': message, if (numCostOptimizedRows != null) 'numCostOptimizedRows': numCostOptimizedRows};
   }
 }
 
@@ -8342,7 +8318,7 @@ class GenAiFunctionErrorStats {
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
     final numFailedRows = this.numFailedRows;
-    return {'errors': ?errors, 'numFailedRows': ?numFailedRows};
+    return {if (errors != null) 'errors': errors, if (numFailedRows != null) 'numFailedRows': numFailedRows};
   }
 }
 
@@ -8408,12 +8384,12 @@ class GenAiFunctionStats {
     final numProcessedRows = this.numProcessedRows;
     final prompt = this.prompt;
     return {
-      'cacheStats': ?cacheStats,
-      'costOptimizationStats': ?costOptimizationStats,
-      'errorStats': ?errorStats,
-      'functionName': ?functionName,
-      'numProcessedRows': ?numProcessedRows,
-      'prompt': ?prompt,
+      if (cacheStats != null) 'cacheStats': cacheStats,
+      if (costOptimizationStats != null) 'costOptimizationStats': costOptimizationStats,
+      if (errorStats != null) 'errorStats': errorStats,
+      if (functionName != null) 'functionName': functionName,
+      if (numProcessedRows != null) 'numProcessedRows': numProcessedRows,
+      if (prompt != null) 'prompt': prompt,
     };
   }
 }
@@ -8450,7 +8426,7 @@ class GenAiStats {
   core.Map<core.String, core.dynamic> toJson() {
     final errorStats = this.errorStats;
     final functionStats = this.functionStats;
-    return {'errorStats': ?errorStats, 'functionStats': ?functionStats};
+    return {if (errorStats != null) 'errorStats': errorStats, if (functionStats != null) 'functionStats': functionStats};
   }
 }
 
@@ -8492,8 +8468,8 @@ class GeneratedColumn {
     final generatedExpressionInfo = this.generatedExpressionInfo;
     final generatedMode = this.generatedMode;
     return {
-      'generatedExpressionInfo': ?generatedExpressionInfo,
-      'generatedMode': ?generatedMode,
+      if (generatedExpressionInfo != null) 'generatedExpressionInfo': generatedExpressionInfo,
+      if (generatedMode != null) 'generatedMode': generatedMode,
     };
   }
 }
@@ -8533,9 +8509,9 @@ class GeneratedExpressionInfo {
     final generationExpression = this.generationExpression;
     final stored = this.stored;
     return {
-      'asynchronous': ?asynchronous,
-      'generationExpression': ?generationExpression,
-      'stored': ?stored,
+      if (asynchronous != null) 'asynchronous': asynchronous,
+      if (generationExpression != null) 'generationExpression': generationExpression,
+      if (stored != null) 'stored': stored,
     };
   }
 }
@@ -8559,7 +8535,7 @@ class GetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -8702,18 +8678,18 @@ class GetQueryResultsResponse {
     final totalBytesProcessed = this.totalBytesProcessed;
     final totalRows = this.totalRows;
     return {
-      'cacheHit': ?cacheHit,
-      'errors': ?errors,
-      'etag': ?etag,
-      'jobComplete': ?jobComplete,
-      'jobReference': ?jobReference,
-      'kind': ?kind,
-      'numDmlAffectedRows': ?numDmlAffectedRows,
-      'pageToken': ?pageToken,
-      'rows': ?rows,
-      'schema': ?schema,
-      'totalBytesProcessed': ?totalBytesProcessed,
-      'totalRows': ?totalRows,
+      if (cacheHit != null) 'cacheHit': cacheHit,
+      if (errors != null) 'errors': errors,
+      if (etag != null) 'etag': etag,
+      if (jobComplete != null) 'jobComplete': jobComplete,
+      if (jobReference != null) 'jobReference': jobReference,
+      if (kind != null) 'kind': kind,
+      if (numDmlAffectedRows != null) 'numDmlAffectedRows': numDmlAffectedRows,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (rows != null) 'rows': rows,
+      if (schema != null) 'schema': schema,
+      if (totalBytesProcessed != null) 'totalBytesProcessed': totalBytesProcessed,
+      if (totalRows != null) 'totalRows': totalRows,
     };
   }
 }
@@ -8737,7 +8713,7 @@ class GetServiceAccountResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
     final kind = this.kind;
-    return {'email': ?email, 'kind': ?kind};
+    return {if (email != null) 'email': email, if (kind != null) 'kind': kind};
   }
 }
 
@@ -8772,7 +8748,7 @@ class GlobalExplanation {
   core.Map<core.String, core.dynamic> toJson() {
     final classLabel = this.classLabel;
     final explanations = this.explanations;
-    return {'classLabel': ?classLabel, 'explanations': ?explanations};
+    return {if (classLabel != null) 'classLabel': classLabel, if (explanations != null) 'explanations': explanations};
   }
 }
 
@@ -8815,7 +8791,7 @@ class GoogleSheetsOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
     final skipLeadingRows = this.skipLeadingRows;
-    return {'range': ?range, 'skipLeadingRows': ?skipLeadingRows};
+    return {if (range != null) 'range': range, if (skipLeadingRows != null) 'skipLeadingRows': skipLeadingRows};
   }
 }
 
@@ -8862,10 +8838,10 @@ class HighCardinalityJoin {
     final rightRows = this.rightRows;
     final stepIndex = this.stepIndex;
     return {
-      'leftRows': ?leftRows,
-      'outputRows': ?outputRows,
-      'rightRows': ?rightRows,
-      'stepIndex': ?stepIndex,
+      if (leftRows != null) 'leftRows': leftRows,
+      if (outputRows != null) 'outputRows': outputRows,
+      if (rightRows != null) 'rightRows': rightRows,
+      if (stepIndex != null) 'stepIndex': stepIndex,
     };
   }
 }
@@ -8948,10 +8924,10 @@ class HivePartitioningOptions {
     final requirePartitionFilter = this.requirePartitionFilter;
     final sourceUriPrefix = this.sourceUriPrefix;
     return {
-      'fields': ?fields,
-      'mode': ?mode,
-      'requirePartitionFilter': ?requirePartitionFilter,
-      'sourceUriPrefix': ?sourceUriPrefix,
+      if (fields != null) 'fields': fields,
+      if (mode != null) 'mode': mode,
+      if (requirePartitionFilter != null) 'requirePartitionFilter': requirePartitionFilter,
+      if (sourceUriPrefix != null) 'sourceUriPrefix': sourceUriPrefix,
     };
   }
 }
@@ -9196,28 +9172,28 @@ class HparamSearchSpaces {
     final treeMethod = this.treeMethod;
     final walsAlpha = this.walsAlpha;
     return {
-      'activationFn': ?activationFn,
-      'batchSize': ?batchSize,
-      'boosterType': ?boosterType,
-      'colsampleBylevel': ?colsampleBylevel,
-      'colsampleBynode': ?colsampleBynode,
-      'colsampleBytree': ?colsampleBytree,
-      'dartNormalizeType': ?dartNormalizeType,
-      'dropout': ?dropout,
-      'hiddenUnits': ?hiddenUnits,
-      'l1Reg': ?l1Reg,
-      'l2Reg': ?l2Reg,
-      'learnRate': ?learnRate,
-      'maxTreeDepth': ?maxTreeDepth,
-      'minSplitLoss': ?minSplitLoss,
-      'minTreeChildWeight': ?minTreeChildWeight,
-      'numClusters': ?numClusters,
-      'numFactors': ?numFactors,
-      'numParallelTree': ?numParallelTree,
-      'optimizer': ?optimizer,
-      'subsample': ?subsample,
-      'treeMethod': ?treeMethod,
-      'walsAlpha': ?walsAlpha,
+      if (activationFn != null) 'activationFn': activationFn,
+      if (batchSize != null) 'batchSize': batchSize,
+      if (boosterType != null) 'boosterType': boosterType,
+      if (colsampleBylevel != null) 'colsampleBylevel': colsampleBylevel,
+      if (colsampleBynode != null) 'colsampleBynode': colsampleBynode,
+      if (colsampleBytree != null) 'colsampleBytree': colsampleBytree,
+      if (dartNormalizeType != null) 'dartNormalizeType': dartNormalizeType,
+      if (dropout != null) 'dropout': dropout,
+      if (hiddenUnits != null) 'hiddenUnits': hiddenUnits,
+      if (l1Reg != null) 'l1Reg': l1Reg,
+      if (l2Reg != null) 'l2Reg': l2Reg,
+      if (learnRate != null) 'learnRate': learnRate,
+      if (maxTreeDepth != null) 'maxTreeDepth': maxTreeDepth,
+      if (minSplitLoss != null) 'minSplitLoss': minSplitLoss,
+      if (minTreeChildWeight != null) 'minTreeChildWeight': minTreeChildWeight,
+      if (numClusters != null) 'numClusters': numClusters,
+      if (numFactors != null) 'numFactors': numFactors,
+      if (numParallelTree != null) 'numParallelTree': numParallelTree,
+      if (optimizer != null) 'optimizer': optimizer,
+      if (subsample != null) 'subsample': subsample,
+      if (treeMethod != null) 'treeMethod': treeMethod,
+      if (walsAlpha != null) 'walsAlpha': walsAlpha,
     };
   }
 }
@@ -9324,16 +9300,16 @@ class HparamTuningTrial {
     final trainingLoss = this.trainingLoss;
     final trialId = this.trialId;
     return {
-      'endTimeMs': ?endTimeMs,
-      'errorMessage': ?errorMessage,
-      'evalLoss': ?evalLoss,
-      'evaluationMetrics': ?evaluationMetrics,
-      'hparamTuningEvaluationMetrics': ?hparamTuningEvaluationMetrics,
-      'hparams': ?hparams,
-      'startTimeMs': ?startTimeMs,
-      'status': ?status,
-      'trainingLoss': ?trainingLoss,
-      'trialId': ?trialId,
+      if (endTimeMs != null) 'endTimeMs': endTimeMs,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (evalLoss != null) 'evalLoss': evalLoss,
+      if (evaluationMetrics != null) 'evaluationMetrics': evaluationMetrics,
+      if (hparamTuningEvaluationMetrics != null) 'hparamTuningEvaluationMetrics': hparamTuningEvaluationMetrics,
+      if (hparams != null) 'hparams': hparams,
+      if (startTimeMs != null) 'startTimeMs': startTimeMs,
+      if (status != null) 'status': status,
+      if (trainingLoss != null) 'trainingLoss': trainingLoss,
+      if (trialId != null) 'trialId': trialId,
     };
   }
 }
@@ -9425,13 +9401,13 @@ class IncrementalResultStats {
     final resultSetLastModifyTime = this.resultSetLastModifyTime;
     final resultSetLastReplaceTime = this.resultSetLastReplaceTime;
     return {
-      'disabledReason': ?disabledReason,
-      'disabledReasonDetails': ?disabledReasonDetails,
-      'firstIncrementalRowTime': ?firstIncrementalRowTime,
-      'incrementalRowCount': ?incrementalRowCount,
-      'lastIncrementalRowTime': ?lastIncrementalRowTime,
-      'resultSetLastModifyTime': ?resultSetLastModifyTime,
-      'resultSetLastReplaceTime': ?resultSetLastReplaceTime,
+      if (disabledReason != null) 'disabledReason': disabledReason,
+      if (disabledReasonDetails != null) 'disabledReasonDetails': disabledReasonDetails,
+      if (firstIncrementalRowTime != null) 'firstIncrementalRowTime': firstIncrementalRowTime,
+      if (incrementalRowCount != null) 'incrementalRowCount': incrementalRowCount,
+      if (lastIncrementalRowTime != null) 'lastIncrementalRowTime': lastIncrementalRowTime,
+      if (resultSetLastModifyTime != null) 'resultSetLastModifyTime': resultSetLastModifyTime,
+      if (resultSetLastReplaceTime != null) 'resultSetLastReplaceTime': resultSetLastReplaceTime,
     };
   }
 }
@@ -9479,10 +9455,10 @@ class IndexPruningStats {
     final preIndexPruningParallelInputCount =
         this.preIndexPruningParallelInputCount;
     return {
-      'baseTable': ?baseTable,
-      'indexId': ?indexId,
-      'postIndexPruningParallelInputCount': ?postIndexPruningParallelInputCount,
-      'preIndexPruningParallelInputCount': ?preIndexPruningParallelInputCount,
+      if (baseTable != null) 'baseTable': baseTable,
+      if (indexId != null) 'indexId': indexId,
+      if (postIndexPruningParallelInputCount != null) 'postIndexPruningParallelInputCount': postIndexPruningParallelInputCount,
+      if (preIndexPruningParallelInputCount != null) 'preIndexPruningParallelInputCount': preIndexPruningParallelInputCount,
     };
   }
 }
@@ -9578,10 +9554,10 @@ class IndexUnusedReason {
     final indexName = this.indexName;
     final message = this.message;
     return {
-      'baseTable': ?baseTable,
-      'code': ?code,
-      'indexName': ?indexName,
-      'message': ?message,
+      if (baseTable != null) 'baseTable': baseTable,
+      if (code != null) 'code': code,
+      if (indexName != null) 'indexName': indexName,
+      if (message != null) 'message': message,
     };
   }
 }
@@ -9603,7 +9579,7 @@ class InputDataChange {
 
   core.Map<core.String, core.dynamic> toJson() {
     final recordsReadDiffPercentage = this.recordsReadDiffPercentage;
-    return {'recordsReadDiffPercentage': ?recordsReadDiffPercentage};
+    return {if (recordsReadDiffPercentage != null) 'recordsReadDiffPercentage': recordsReadDiffPercentage};
   }
 }
 
@@ -9623,7 +9599,7 @@ class IntArray {
 
   core.Map<core.String, core.dynamic> toJson() {
     final elements = this.elements;
-    return {'elements': ?elements};
+    return {if (elements != null) 'elements': elements};
   }
 }
 
@@ -9647,7 +9623,7 @@ class IntArrayHparamSearchSpace {
 
   core.Map<core.String, core.dynamic> toJson() {
     final candidates = this.candidates;
-    return {'candidates': ?candidates};
+    return {if (candidates != null) 'candidates': candidates};
   }
 }
 
@@ -9667,7 +9643,7 @@ class IntCandidates {
 
   core.Map<core.String, core.dynamic> toJson() {
     final candidates = this.candidates;
-    return {'candidates': ?candidates};
+    return {if (candidates != null) 'candidates': candidates};
   }
 }
 
@@ -9698,7 +9674,7 @@ class IntHparamSearchSpace {
   core.Map<core.String, core.dynamic> toJson() {
     final candidates = this.candidates;
     final range = this.range;
-    return {'candidates': ?candidates, 'range': ?range};
+    return {if (candidates != null) 'candidates': candidates, if (range != null) 'range': range};
   }
 }
 
@@ -9721,7 +9697,7 @@ class IntRange {
   core.Map<core.String, core.dynamic> toJson() {
     final max = this.max;
     final min = this.min;
-    return {'max': ?max, 'min': ?min};
+    return {if (max != null) 'max': max, if (min != null) 'min': min};
   }
 }
 
@@ -9801,14 +9777,14 @@ class IterationResult {
     final principalComponentInfos = this.principalComponentInfos;
     final trainingLoss = this.trainingLoss;
     return {
-      'arimaResult': ?arimaResult,
-      'clusterInfos': ?clusterInfos,
-      'durationMs': ?durationMs,
-      'evalLoss': ?evalLoss,
-      'index': ?index,
-      'learnRate': ?learnRate,
-      'principalComponentInfos': ?principalComponentInfos,
-      'trainingLoss': ?trainingLoss,
+      if (arimaResult != null) 'arimaResult': arimaResult,
+      if (clusterInfos != null) 'clusterInfos': clusterInfos,
+      if (durationMs != null) 'durationMs': durationMs,
+      if (evalLoss != null) 'evalLoss': evalLoss,
+      if (index != null) 'index': index,
+      if (learnRate != null) 'learnRate': learnRate,
+      if (principalComponentInfos != null) 'principalComponentInfos': principalComponentInfos,
+      if (trainingLoss != null) 'trainingLoss': trainingLoss,
     };
   }
 }
@@ -9940,17 +9916,17 @@ class Job {
     final status = this.status;
     final userEmail = this.userEmail;
     return {
-      'configuration': ?configuration,
-      'etag': ?etag,
-      'id': ?id,
-      'jobCreationReason': ?jobCreationReason,
-      'jobReference': ?jobReference,
-      'kind': ?kind,
-      'principal_subject': ?principalSubject,
-      'selfLink': ?selfLink,
-      'statistics': ?statistics,
-      'status': ?status,
-      'user_email': ?userEmail,
+      if (configuration != null) 'configuration': configuration,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (jobCreationReason != null) 'jobCreationReason': jobCreationReason,
+      if (jobReference != null) 'jobReference': jobReference,
+      if (kind != null) 'kind': kind,
+      if (principalSubject != null) 'principal_subject': principalSubject,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (statistics != null) 'statistics': statistics,
+      if (status != null) 'status': status,
+      if (userEmail != null) 'user_email': userEmail,
     };
   }
 }
@@ -9976,7 +9952,7 @@ class JobCancelResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final job = this.job;
     final kind = this.kind;
-    return {'job': ?job, 'kind': ?kind};
+    return {if (job != null) 'job': job, if (kind != null) 'kind': kind};
   }
 }
 
@@ -10109,16 +10085,16 @@ class JobConfiguration {
     final query = this.query;
     final reservation = this.reservation;
     return {
-      'copy': ?copy,
-      'dryRun': ?dryRun,
-      'extract': ?extract,
-      'jobTimeoutMs': ?jobTimeoutMs,
-      'jobType': ?jobType,
-      'labels': ?labels,
-      'load': ?load,
-      'maxSlots': ?maxSlots,
-      'query': ?query,
-      'reservation': ?reservation,
+      if (copy != null) 'copy': copy,
+      if (dryRun != null) 'dryRun': dryRun,
+      if (extract != null) 'extract': extract,
+      if (jobTimeoutMs != null) 'jobTimeoutMs': jobTimeoutMs,
+      if (jobType != null) 'jobType': jobType,
+      if (labels != null) 'labels': labels,
+      if (load != null) 'load': load,
+      if (maxSlots != null) 'maxSlots': maxSlots,
+      if (query != null) 'query': query,
+      if (reservation != null) 'reservation': reservation,
     };
   }
 }
@@ -10270,18 +10246,18 @@ class JobConfigurationExtract {
     final sourceTable = this.sourceTable;
     final useAvroLogicalTypes = this.useAvroLogicalTypes;
     return {
-      'compression': ?compression,
-      'destinationFormat': ?destinationFormat,
-      'destinationUri': ?destinationUri,
-      'destinationUris': ?destinationUris,
-      'fieldDelimiter': ?fieldDelimiter,
-      'modelExtractOptions': ?modelExtractOptions,
-      'nativeGeographyExportEnabled': ?nativeGeographyExportEnabled,
-      'printHeader': ?printHeader,
-      'secureContext': ?secureContext,
-      'sourceModel': ?sourceModel,
-      'sourceTable': ?sourceTable,
-      'useAvroLogicalTypes': ?useAvroLogicalTypes,
+      if (compression != null) 'compression': compression,
+      if (destinationFormat != null) 'destinationFormat': destinationFormat,
+      if (destinationUri != null) 'destinationUri': destinationUri,
+      if (destinationUris != null) 'destinationUris': destinationUris,
+      if (fieldDelimiter != null) 'fieldDelimiter': fieldDelimiter,
+      if (modelExtractOptions != null) 'modelExtractOptions': modelExtractOptions,
+      if (nativeGeographyExportEnabled != null) 'nativeGeographyExportEnabled': nativeGeographyExportEnabled,
+      if (printHeader != null) 'printHeader': printHeader,
+      if (secureContext != null) 'secureContext': secureContext,
+      if (sourceModel != null) 'sourceModel': sourceModel,
+      if (sourceTable != null) 'sourceTable': sourceTable,
+      if (useAvroLogicalTypes != null) 'useAvroLogicalTypes': useAvroLogicalTypes,
     };
   }
 }
@@ -10957,51 +10933,51 @@ class JobConfigurationLoad {
     final useAvroLogicalTypes = this.useAvroLogicalTypes;
     final writeDisposition = this.writeDisposition;
     return {
-      'allowJaggedRows': ?allowJaggedRows,
-      'allowQuotedNewlines': ?allowQuotedNewlines,
-      'autodetect': ?autodetect,
-      'clustering': ?clustering,
-      'columnNameCharacterMap': ?columnNameCharacterMap,
-      'connectionProperties': ?connectionProperties,
-      'copyFilesOnly': ?copyFilesOnly,
-      'createDisposition': ?createDisposition,
-      'createSession': ?createSession,
-      'dateFormat': ?dateFormat,
-      'datetimeFormat': ?datetimeFormat,
-      'decimalTargetTypes': ?decimalTargetTypes,
-      'destinationEncryptionConfiguration': ?destinationEncryptionConfiguration,
-      'destinationTable': ?destinationTable,
-      'destinationTableProperties': ?destinationTableProperties,
-      'encoding': ?encoding,
-      'fieldDelimiter': ?fieldDelimiter,
-      'fileSetSpecType': ?fileSetSpecType,
-      'hivePartitioningOptions': ?hivePartitioningOptions,
-      'ignoreUnknownValues': ?ignoreUnknownValues,
-      'jsonExtension': ?jsonExtension,
-      'maxBadRecords': ?maxBadRecords,
-      'nullMarker': ?nullMarker,
-      'nullMarkers': ?nullMarkers,
-      'parquetOptions': ?parquetOptions,
-      'preserveAsciiControlCharacters': ?preserveAsciiControlCharacters,
-      'projectionFields': ?projectionFields,
-      'quote': ?quote,
-      'rangePartitioning': ?rangePartitioning,
-      'referenceFileSchemaUri': ?referenceFileSchemaUri,
-      'schema': ?schema,
-      'schemaInline': ?schemaInline,
-      'schemaInlineFormat': ?schemaInlineFormat,
-      'schemaUpdateOptions': ?schemaUpdateOptions,
-      'skipLeadingRows': ?skipLeadingRows,
-      'sourceColumnMatch': ?sourceColumnMatch,
-      'sourceFormat': ?sourceFormat,
-      'sourceUris': ?sourceUris,
-      'timeFormat': ?timeFormat,
-      'timePartitioning': ?timePartitioning,
-      'timeZone': ?timeZone,
-      'timestampFormat': ?timestampFormat,
-      'timestampTargetPrecision': ?timestampTargetPrecision,
-      'useAvroLogicalTypes': ?useAvroLogicalTypes,
-      'writeDisposition': ?writeDisposition,
+      if (allowJaggedRows != null) 'allowJaggedRows': allowJaggedRows,
+      if (allowQuotedNewlines != null) 'allowQuotedNewlines': allowQuotedNewlines,
+      if (autodetect != null) 'autodetect': autodetect,
+      if (clustering != null) 'clustering': clustering,
+      if (columnNameCharacterMap != null) 'columnNameCharacterMap': columnNameCharacterMap,
+      if (connectionProperties != null) 'connectionProperties': connectionProperties,
+      if (copyFilesOnly != null) 'copyFilesOnly': copyFilesOnly,
+      if (createDisposition != null) 'createDisposition': createDisposition,
+      if (createSession != null) 'createSession': createSession,
+      if (dateFormat != null) 'dateFormat': dateFormat,
+      if (datetimeFormat != null) 'datetimeFormat': datetimeFormat,
+      if (decimalTargetTypes != null) 'decimalTargetTypes': decimalTargetTypes,
+      if (destinationEncryptionConfiguration != null) 'destinationEncryptionConfiguration': destinationEncryptionConfiguration,
+      if (destinationTable != null) 'destinationTable': destinationTable,
+      if (destinationTableProperties != null) 'destinationTableProperties': destinationTableProperties,
+      if (encoding != null) 'encoding': encoding,
+      if (fieldDelimiter != null) 'fieldDelimiter': fieldDelimiter,
+      if (fileSetSpecType != null) 'fileSetSpecType': fileSetSpecType,
+      if (hivePartitioningOptions != null) 'hivePartitioningOptions': hivePartitioningOptions,
+      if (ignoreUnknownValues != null) 'ignoreUnknownValues': ignoreUnknownValues,
+      if (jsonExtension != null) 'jsonExtension': jsonExtension,
+      if (maxBadRecords != null) 'maxBadRecords': maxBadRecords,
+      if (nullMarker != null) 'nullMarker': nullMarker,
+      if (nullMarkers != null) 'nullMarkers': nullMarkers,
+      if (parquetOptions != null) 'parquetOptions': parquetOptions,
+      if (preserveAsciiControlCharacters != null) 'preserveAsciiControlCharacters': preserveAsciiControlCharacters,
+      if (projectionFields != null) 'projectionFields': projectionFields,
+      if (quote != null) 'quote': quote,
+      if (rangePartitioning != null) 'rangePartitioning': rangePartitioning,
+      if (referenceFileSchemaUri != null) 'referenceFileSchemaUri': referenceFileSchemaUri,
+      if (schema != null) 'schema': schema,
+      if (schemaInline != null) 'schemaInline': schemaInline,
+      if (schemaInlineFormat != null) 'schemaInlineFormat': schemaInlineFormat,
+      if (schemaUpdateOptions != null) 'schemaUpdateOptions': schemaUpdateOptions,
+      if (skipLeadingRows != null) 'skipLeadingRows': skipLeadingRows,
+      if (sourceColumnMatch != null) 'sourceColumnMatch': sourceColumnMatch,
+      if (sourceFormat != null) 'sourceFormat': sourceFormat,
+      if (sourceUris != null) 'sourceUris': sourceUris,
+      if (timeFormat != null) 'timeFormat': timeFormat,
+      if (timePartitioning != null) 'timePartitioning': timePartitioning,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (timestampFormat != null) 'timestampFormat': timestampFormat,
+      if (timestampTargetPrecision != null) 'timestampTargetPrecision': timestampTargetPrecision,
+      if (useAvroLogicalTypes != null) 'useAvroLogicalTypes': useAvroLogicalTypes,
+      if (writeDisposition != null) 'writeDisposition': writeDisposition,
     };
   }
 }
@@ -11408,35 +11384,35 @@ class JobConfigurationQuery {
     final writeDisposition = this.writeDisposition;
     final writeIncrementalResults = this.writeIncrementalResults;
     return {
-      'allowLargeResults': ?allowLargeResults,
-      'clustering': ?clustering,
-      'connectionProperties': ?connectionProperties,
-      'continuous': ?continuous,
-      'createDisposition': ?createDisposition,
-      'createSession': ?createSession,
-      'defaultDataset': ?defaultDataset,
-      'destinationEncryptionConfiguration': ?destinationEncryptionConfiguration,
-      'destinationTable': ?destinationTable,
-      'flattenResults': ?flattenResults,
-      'maximumBillingTier': ?maximumBillingTier,
-      'maximumBytesBilled': ?maximumBytesBilled,
-      'parameterMode': ?parameterMode,
-      'preserveNulls': ?preserveNulls,
-      'priority': ?priority,
-      'query': ?query,
-      'queryParameters': ?queryParameters,
-      'rangePartitioning': ?rangePartitioning,
-      'schemaUpdateOptions': ?schemaUpdateOptions,
-      'scriptOptions': ?scriptOptions,
-      'secureContext': ?secureContext,
-      'systemVariables': ?systemVariables,
-      'tableDefinitions': ?tableDefinitions,
-      'timePartitioning': ?timePartitioning,
-      'useLegacySql': ?useLegacySql,
-      'useQueryCache': ?useQueryCache,
-      'userDefinedFunctionResources': ?userDefinedFunctionResources,
-      'writeDisposition': ?writeDisposition,
-      'writeIncrementalResults': ?writeIncrementalResults,
+      if (allowLargeResults != null) 'allowLargeResults': allowLargeResults,
+      if (clustering != null) 'clustering': clustering,
+      if (connectionProperties != null) 'connectionProperties': connectionProperties,
+      if (continuous != null) 'continuous': continuous,
+      if (createDisposition != null) 'createDisposition': createDisposition,
+      if (createSession != null) 'createSession': createSession,
+      if (defaultDataset != null) 'defaultDataset': defaultDataset,
+      if (destinationEncryptionConfiguration != null) 'destinationEncryptionConfiguration': destinationEncryptionConfiguration,
+      if (destinationTable != null) 'destinationTable': destinationTable,
+      if (flattenResults != null) 'flattenResults': flattenResults,
+      if (maximumBillingTier != null) 'maximumBillingTier': maximumBillingTier,
+      if (maximumBytesBilled != null) 'maximumBytesBilled': maximumBytesBilled,
+      if (parameterMode != null) 'parameterMode': parameterMode,
+      if (preserveNulls != null) 'preserveNulls': preserveNulls,
+      if (priority != null) 'priority': priority,
+      if (query != null) 'query': query,
+      if (queryParameters != null) 'queryParameters': queryParameters,
+      if (rangePartitioning != null) 'rangePartitioning': rangePartitioning,
+      if (schemaUpdateOptions != null) 'schemaUpdateOptions': schemaUpdateOptions,
+      if (scriptOptions != null) 'scriptOptions': scriptOptions,
+      if (secureContext != null) 'secureContext': secureContext,
+      if (systemVariables != null) 'systemVariables': systemVariables,
+      if (tableDefinitions != null) 'tableDefinitions': tableDefinitions,
+      if (timePartitioning != null) 'timePartitioning': timePartitioning,
+      if (useLegacySql != null) 'useLegacySql': useLegacySql,
+      if (useQueryCache != null) 'useQueryCache': useQueryCache,
+      if (userDefinedFunctionResources != null) 'userDefinedFunctionResources': userDefinedFunctionResources,
+      if (writeDisposition != null) 'writeDisposition': writeDisposition,
+      if (writeIncrementalResults != null) 'writeIncrementalResults': writeIncrementalResults,
     };
   }
 }
@@ -11564,14 +11540,14 @@ class JobConfigurationTableCopy {
     final sourceTables = this.sourceTables;
     final writeDisposition = this.writeDisposition;
     return {
-      'createDisposition': ?createDisposition,
-      'destinationEncryptionConfiguration': ?destinationEncryptionConfiguration,
-      'destinationExpirationTime': ?destinationExpirationTime,
-      'destinationTable': ?destinationTable,
-      'operationType': ?operationType,
-      'sourceTable': ?sourceTable,
-      'sourceTables': ?sourceTables,
-      'writeDisposition': ?writeDisposition,
+      if (createDisposition != null) 'createDisposition': createDisposition,
+      if (destinationEncryptionConfiguration != null) 'destinationEncryptionConfiguration': destinationEncryptionConfiguration,
+      if (destinationExpirationTime != null) 'destinationExpirationTime': destinationExpirationTime,
+      if (destinationTable != null) 'destinationTable': destinationTable,
+      if (operationType != null) 'operationType': operationType,
+      if (sourceTable != null) 'sourceTable': sourceTable,
+      if (sourceTables != null) 'sourceTables': sourceTables,
+      if (writeDisposition != null) 'writeDisposition': writeDisposition,
     };
   }
 }
@@ -11607,7 +11583,7 @@ class JobCreationReason {
 
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
-    return {'code': ?code};
+    return {if (code != null) 'code': code};
   }
 }
 
@@ -11715,16 +11691,16 @@ class JobListJobs {
     final status = this.status;
     final userEmail = this.userEmail;
     return {
-      'configuration': ?configuration,
-      'errorResult': ?errorResult,
-      'id': ?id,
-      'jobReference': ?jobReference,
-      'kind': ?kind,
-      'principal_subject': ?principalSubject,
-      'state': ?state,
-      'statistics': ?statistics,
-      'status': ?status,
-      'user_email': ?userEmail,
+      if (configuration != null) 'configuration': configuration,
+      if (errorResult != null) 'errorResult': errorResult,
+      if (id != null) 'id': id,
+      if (jobReference != null) 'jobReference': jobReference,
+      if (kind != null) 'kind': kind,
+      if (principalSubject != null) 'principal_subject': principalSubject,
+      if (state != null) 'state': state,
+      if (statistics != null) 'statistics': statistics,
+      if (status != null) 'status': status,
+      if (userEmail != null) 'user_email': userEmail,
     };
   }
 }
@@ -11781,11 +11757,11 @@ class JobList {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'etag': ?etag,
-      'jobs': ?jobs,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (etag != null) 'etag': etag,
+      if (jobs != null) 'jobs': jobs,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11826,7 +11802,7 @@ class JobReference {
     final jobId = this.jobId;
     final location = this.location;
     final projectId = this.projectId;
-    return {'jobId': ?jobId, 'location': ?location, 'projectId': ?projectId};
+    return {if (jobId != null) 'jobId': jobId, if (location != null) 'location': location, if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -11850,7 +11826,7 @@ class JobStatisticsReservationUsage {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final slotMs = this.slotMs;
-    return {'name': ?name, 'slotMs': ?slotMs};
+    return {if (name != null) 'name': name, if (slotMs != null) 'slotMs': slotMs};
   }
 }
 
@@ -12177,31 +12153,31 @@ class JobStatistics {
     final totalSlotMs = this.totalSlotMs;
     final transactionInfo = this.transactionInfo;
     return {
-      'completionRatio': ?completionRatio,
-      'copy': ?copy,
-      'creationTime': ?creationTime,
-      'dataMaskingStatistics': ?dataMaskingStatistics,
-      'edition': ?edition,
-      'endTime': ?endTime,
-      'extract': ?extract,
-      'finalExecutionDurationMs': ?finalExecutionDurationMs,
-      'globalQueryRemoteRegions': ?globalQueryRemoteRegions,
-      'load': ?load,
-      'numChildJobs': ?numChildJobs,
-      'parentGlobalQueryJob': ?parentGlobalQueryJob,
-      'parentJobId': ?parentJobId,
-      'query': ?query,
-      'quotaDeferments': ?quotaDeferments,
-      'reservationGroupPath': ?reservationGroupPath,
-      'reservationUsage': ?reservationUsage,
-      'reservation_id': ?reservationId,
-      'rowLevelSecurityStatistics': ?rowLevelSecurityStatistics,
-      'scriptStatistics': ?scriptStatistics,
-      'sessionInfo': ?sessionInfo,
-      'startTime': ?startTime,
-      'totalBytesProcessed': ?totalBytesProcessed,
-      'totalSlotMs': ?totalSlotMs,
-      'transactionInfo': ?transactionInfo,
+      if (completionRatio != null) 'completionRatio': completionRatio,
+      if (copy != null) 'copy': copy,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (dataMaskingStatistics != null) 'dataMaskingStatistics': dataMaskingStatistics,
+      if (edition != null) 'edition': edition,
+      if (endTime != null) 'endTime': endTime,
+      if (extract != null) 'extract': extract,
+      if (finalExecutionDurationMs != null) 'finalExecutionDurationMs': finalExecutionDurationMs,
+      if (globalQueryRemoteRegions != null) 'globalQueryRemoteRegions': globalQueryRemoteRegions,
+      if (load != null) 'load': load,
+      if (numChildJobs != null) 'numChildJobs': numChildJobs,
+      if (parentGlobalQueryJob != null) 'parentGlobalQueryJob': parentGlobalQueryJob,
+      if (parentJobId != null) 'parentJobId': parentJobId,
+      if (query != null) 'query': query,
+      if (quotaDeferments != null) 'quotaDeferments': quotaDeferments,
+      if (reservationGroupPath != null) 'reservationGroupPath': reservationGroupPath,
+      if (reservationUsage != null) 'reservationUsage': reservationUsage,
+      if (reservationId != null) 'reservation_id': reservationId,
+      if (rowLevelSecurityStatistics != null) 'rowLevelSecurityStatistics': rowLevelSecurityStatistics,
+      if (scriptStatistics != null) 'scriptStatistics': scriptStatistics,
+      if (sessionInfo != null) 'sessionInfo': sessionInfo,
+      if (startTime != null) 'startTime': startTime,
+      if (totalBytesProcessed != null) 'totalBytesProcessed': totalBytesProcessed,
+      if (totalSlotMs != null) 'totalSlotMs': totalSlotMs,
+      if (transactionInfo != null) 'transactionInfo': transactionInfo,
     };
   }
 }
@@ -12226,7 +12202,7 @@ class JobStatistics2ReservationUsage {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final slotMs = this.slotMs;
-    return {'name': ?name, 'slotMs': ?slotMs};
+    return {if (name != null) 'name': name, if (slotMs != null) 'slotMs': slotMs};
   }
 }
 
@@ -13039,57 +13015,56 @@ class JobStatistics2 {
     final undeclaredQueryParameters = this.undeclaredQueryParameters;
     final vectorSearchStatistics = this.vectorSearchStatistics;
     return {
-      'biEngineStatistics': ?biEngineStatistics,
-      'billingTier': ?billingTier,
-      'cacheHit': ?cacheHit,
-      'dclTargetDataset': ?dclTargetDataset,
-      'dclTargetTable': ?dclTargetTable,
-      'dclTargetView': ?dclTargetView,
-      'ddlAffectedRowAccessPolicyCount': ?ddlAffectedRowAccessPolicyCount,
-      'ddlDestinationTable': ?ddlDestinationTable,
-      'ddlOperationPerformed': ?ddlOperationPerformed,
-      'ddlTargetDataset': ?ddlTargetDataset,
-      'ddlTargetRoutine': ?ddlTargetRoutine,
-      'ddlTargetRowAccessPolicy': ?ddlTargetRowAccessPolicy,
-      'ddlTargetTable': ?ddlTargetTable,
-      'dmlStats': ?dmlStats,
-      'estimatedBytesProcessed': ?estimatedBytesProcessed,
-      'exportDataStatistics': ?exportDataStatistics,
-      'externalServiceCosts': ?externalServiceCosts,
-      'genAiStats': ?genAiStats,
-      'incrementalResultStats': ?incrementalResultStats,
-      'loadQueryStatistics': ?loadQueryStatistics,
-      'materializedViewStatistics': ?materializedViewStatistics,
-      'metadataCacheStatistics': ?metadataCacheStatistics,
-      'mlStatistics': ?mlStatistics,
-      'modelTraining': ?modelTraining,
-      'modelTrainingCurrentIteration': ?modelTrainingCurrentIteration,
-      'modelTrainingExpectedTotalIteration':
-          ?modelTrainingExpectedTotalIteration,
-      'numDmlAffectedRows': ?numDmlAffectedRows,
-      'objectStorageStats': ?objectStorageStats,
-      'performanceInsights': ?performanceInsights,
-      'queryInfo': ?queryInfo,
-      'queryPlan': ?queryPlan,
-      'referencedLogicalViews': ?referencedLogicalViews,
-      'referencedPropertyGraphs': ?referencedPropertyGraphs,
-      'referencedRoutines': ?referencedRoutines,
-      'referencedTables': ?referencedTables,
-      'reservationUsage': ?reservationUsage,
-      'schema': ?schema,
-      'searchStatistics': ?searchStatistics,
-      'sparkStatistics': ?sparkStatistics,
-      'statementType': ?statementType,
-      'timeline': ?timeline,
-      'totalBytesBilled': ?totalBytesBilled,
-      'totalBytesProcessed': ?totalBytesProcessed,
-      'totalBytesProcessedAccuracy': ?totalBytesProcessedAccuracy,
-      'totalPartitionsProcessed': ?totalPartitionsProcessed,
-      'totalServicesSkuSlotMs': ?totalServicesSkuSlotMs,
-      'totalSlotMs': ?totalSlotMs,
-      'transferredBytes': ?transferredBytes,
-      'undeclaredQueryParameters': ?undeclaredQueryParameters,
-      'vectorSearchStatistics': ?vectorSearchStatistics,
+      if (biEngineStatistics != null) 'biEngineStatistics': biEngineStatistics,
+      if (billingTier != null) 'billingTier': billingTier,
+      if (cacheHit != null) 'cacheHit': cacheHit,
+      if (dclTargetDataset != null) 'dclTargetDataset': dclTargetDataset,
+      if (dclTargetTable != null) 'dclTargetTable': dclTargetTable,
+      if (dclTargetView != null) 'dclTargetView': dclTargetView,
+      if (ddlAffectedRowAccessPolicyCount != null) 'ddlAffectedRowAccessPolicyCount': ddlAffectedRowAccessPolicyCount,
+      if (ddlDestinationTable != null) 'ddlDestinationTable': ddlDestinationTable,
+      if (ddlOperationPerformed != null) 'ddlOperationPerformed': ddlOperationPerformed,
+      if (ddlTargetDataset != null) 'ddlTargetDataset': ddlTargetDataset,
+      if (ddlTargetRoutine != null) 'ddlTargetRoutine': ddlTargetRoutine,
+      if (ddlTargetRowAccessPolicy != null) 'ddlTargetRowAccessPolicy': ddlTargetRowAccessPolicy,
+      if (ddlTargetTable != null) 'ddlTargetTable': ddlTargetTable,
+      if (dmlStats != null) 'dmlStats': dmlStats,
+      if (estimatedBytesProcessed != null) 'estimatedBytesProcessed': estimatedBytesProcessed,
+      if (exportDataStatistics != null) 'exportDataStatistics': exportDataStatistics,
+      if (externalServiceCosts != null) 'externalServiceCosts': externalServiceCosts,
+      if (genAiStats != null) 'genAiStats': genAiStats,
+      if (incrementalResultStats != null) 'incrementalResultStats': incrementalResultStats,
+      if (loadQueryStatistics != null) 'loadQueryStatistics': loadQueryStatistics,
+      if (materializedViewStatistics != null) 'materializedViewStatistics': materializedViewStatistics,
+      if (metadataCacheStatistics != null) 'metadataCacheStatistics': metadataCacheStatistics,
+      if (mlStatistics != null) 'mlStatistics': mlStatistics,
+      if (modelTraining != null) 'modelTraining': modelTraining,
+      if (modelTrainingCurrentIteration != null) 'modelTrainingCurrentIteration': modelTrainingCurrentIteration,
+      if (modelTrainingExpectedTotalIteration != null) 'modelTrainingExpectedTotalIteration': modelTrainingExpectedTotalIteration,
+      if (numDmlAffectedRows != null) 'numDmlAffectedRows': numDmlAffectedRows,
+      if (objectStorageStats != null) 'objectStorageStats': objectStorageStats,
+      if (performanceInsights != null) 'performanceInsights': performanceInsights,
+      if (queryInfo != null) 'queryInfo': queryInfo,
+      if (queryPlan != null) 'queryPlan': queryPlan,
+      if (referencedLogicalViews != null) 'referencedLogicalViews': referencedLogicalViews,
+      if (referencedPropertyGraphs != null) 'referencedPropertyGraphs': referencedPropertyGraphs,
+      if (referencedRoutines != null) 'referencedRoutines': referencedRoutines,
+      if (referencedTables != null) 'referencedTables': referencedTables,
+      if (reservationUsage != null) 'reservationUsage': reservationUsage,
+      if (schema != null) 'schema': schema,
+      if (searchStatistics != null) 'searchStatistics': searchStatistics,
+      if (sparkStatistics != null) 'sparkStatistics': sparkStatistics,
+      if (statementType != null) 'statementType': statementType,
+      if (timeline != null) 'timeline': timeline,
+      if (totalBytesBilled != null) 'totalBytesBilled': totalBytesBilled,
+      if (totalBytesProcessed != null) 'totalBytesProcessed': totalBytesProcessed,
+      if (totalBytesProcessedAccuracy != null) 'totalBytesProcessedAccuracy': totalBytesProcessedAccuracy,
+      if (totalPartitionsProcessed != null) 'totalPartitionsProcessed': totalPartitionsProcessed,
+      if (totalServicesSkuSlotMs != null) 'totalServicesSkuSlotMs': totalServicesSkuSlotMs,
+      if (totalSlotMs != null) 'totalSlotMs': totalSlotMs,
+      if (transferredBytes != null) 'transferredBytes': transferredBytes,
+      if (undeclaredQueryParameters != null) 'undeclaredQueryParameters': undeclaredQueryParameters,
+      if (vectorSearchStatistics != null) 'vectorSearchStatistics': vectorSearchStatistics,
     };
   }
 }
@@ -13169,12 +13144,12 @@ class JobStatistics3 {
     final outputRows = this.outputRows;
     final timeline = this.timeline;
     return {
-      'badRecords': ?badRecords,
-      'inputFileBytes': ?inputFileBytes,
-      'inputFiles': ?inputFiles,
-      'outputBytes': ?outputBytes,
-      'outputRows': ?outputRows,
-      'timeline': ?timeline,
+      if (badRecords != null) 'badRecords': badRecords,
+      if (inputFileBytes != null) 'inputFileBytes': inputFileBytes,
+      if (inputFiles != null) 'inputFiles': inputFiles,
+      if (outputBytes != null) 'outputBytes': outputBytes,
+      if (outputRows != null) 'outputRows': outputRows,
+      if (timeline != null) 'timeline': timeline,
     };
   }
 }
@@ -13231,9 +13206,9 @@ class JobStatistics4 {
     final inputBytes = this.inputBytes;
     final timeline = this.timeline;
     return {
-      'destinationUriFileCounts': ?destinationUriFileCounts,
-      'inputBytes': ?inputBytes,
-      'timeline': ?timeline,
+      if (destinationUriFileCounts != null) 'destinationUriFileCounts': destinationUriFileCounts,
+      if (inputBytes != null) 'inputBytes': inputBytes,
+      if (timeline != null) 'timeline': timeline,
     };
   }
 }
@@ -13276,9 +13251,9 @@ class JobStatistics5 {
     final copiedRows = this.copiedRows;
     final remoteDestinationRegion = this.remoteDestinationRegion;
     return {
-      'copiedLogicalBytes': ?copiedLogicalBytes,
-      'copiedRows': ?copiedRows,
-      'remoteDestinationRegion': ?remoteDestinationRegion,
+      if (copiedLogicalBytes != null) 'copiedLogicalBytes': copiedLogicalBytes,
+      if (copiedRows != null) 'copiedRows': copiedRows,
+      if (remoteDestinationRegion != null) 'remoteDestinationRegion': remoteDestinationRegion,
     };
   }
 }
@@ -13330,7 +13305,7 @@ class JobStatus {
     final errorResult = this.errorResult;
     final errors = this.errors;
     final state = this.state;
-    return {'errorResult': ?errorResult, 'errors': ?errors, 'state': ?state};
+    return {if (errorResult != null) 'errorResult': errorResult, if (errors != null) 'errors': errors, if (state != null) 'state': state};
   }
 }
 
@@ -13377,8 +13352,8 @@ class JoinRestrictionPolicy {
     final joinAllowedColumns = this.joinAllowedColumns;
     final joinCondition = this.joinCondition;
     return {
-      'joinAllowedColumns': ?joinAllowedColumns,
-      'joinCondition': ?joinCondition,
+      if (joinAllowedColumns != null) 'joinAllowedColumns': joinAllowedColumns,
+      if (joinCondition != null) 'joinCondition': joinCondition,
     };
   }
 }
@@ -13403,7 +13378,7 @@ class JsonOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final encoding = this.encoding;
-    return {'encoding': ?encoding};
+    return {if (encoding != null) 'encoding': encoding};
   }
 }
 
@@ -13428,7 +13403,7 @@ class LinkedDatasetMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final linkState = this.linkState;
-    return {'linkState': ?linkState};
+    return {if (linkState != null) 'linkState': linkState};
   }
 }
 
@@ -13450,7 +13425,7 @@ class LinkedDatasetSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sourceDataset = this.sourceDataset;
-    return {'sourceDataset': ?sourceDataset};
+    return {if (sourceDataset != null) 'sourceDataset': sourceDataset};
   }
 }
 
@@ -13481,7 +13456,7 @@ class ListModelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final models = this.models;
     final nextPageToken = this.nextPageToken;
-    return {'models': ?models, 'nextPageToken': ?nextPageToken};
+    return {if (models != null) 'models': models, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -13514,7 +13489,7 @@ class ListRoutinesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final routines = this.routines;
-    return {'nextPageToken': ?nextPageToken, 'routines': ?routines};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (routines != null) 'routines': routines};
   }
 }
 
@@ -13544,8 +13519,8 @@ class ListRowAccessPoliciesResponse {
     final nextPageToken = this.nextPageToken;
     final rowAccessPolicies = this.rowAccessPolicies;
     return {
-      'nextPageToken': ?nextPageToken,
-      'rowAccessPolicies': ?rowAccessPolicies,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (rowAccessPolicies != null) 'rowAccessPolicies': rowAccessPolicies,
     };
   }
 }
@@ -13627,12 +13602,12 @@ class LoadQueryStatistics {
     final outputBytes = this.outputBytes;
     final outputRows = this.outputRows;
     return {
-      'badRecords': ?badRecords,
-      'bytesTransferred': ?bytesTransferred,
-      'inputFileBytes': ?inputFileBytes,
-      'inputFiles': ?inputFiles,
-      'outputBytes': ?outputBytes,
-      'outputRows': ?outputRows,
+      if (badRecords != null) 'badRecords': badRecords,
+      if (bytesTransferred != null) 'bytesTransferred': bytesTransferred,
+      if (inputFileBytes != null) 'inputFileBytes': inputFileBytes,
+      if (inputFiles != null) 'inputFiles': inputFiles,
+      if (outputBytes != null) 'outputBytes': outputBytes,
+      if (outputRows != null) 'outputRows': outputRows,
     };
   }
 }
@@ -13710,10 +13685,10 @@ class MaterializedView {
     final rejectedReason = this.rejectedReason;
     final tableReference = this.tableReference;
     return {
-      'chosen': ?chosen,
-      'estimatedBytesSaved': ?estimatedBytesSaved,
-      'rejectedReason': ?rejectedReason,
-      'tableReference': ?tableReference,
+      if (chosen != null) 'chosen': chosen,
+      if (estimatedBytesSaved != null) 'estimatedBytesSaved': estimatedBytesSaved,
+      if (rejectedReason != null) 'rejectedReason': rejectedReason,
+      if (tableReference != null) 'tableReference': tableReference,
     };
   }
 }
@@ -13799,12 +13774,12 @@ class MaterializedViewDefinition {
     final query = this.query;
     final refreshIntervalMs = this.refreshIntervalMs;
     return {
-      'allowNonIncrementalDefinition': ?allowNonIncrementalDefinition,
-      'enableRefresh': ?enableRefresh,
-      'lastRefreshTime': ?lastRefreshTime,
-      'maxStaleness': ?maxStaleness,
-      'query': ?query,
-      'refreshIntervalMs': ?refreshIntervalMs,
+      if (allowNonIncrementalDefinition != null) 'allowNonIncrementalDefinition': allowNonIncrementalDefinition,
+      if (enableRefresh != null) 'enableRefresh': enableRefresh,
+      if (lastRefreshTime != null) 'lastRefreshTime': lastRefreshTime,
+      if (maxStaleness != null) 'maxStaleness': maxStaleness,
+      if (query != null) 'query': query,
+      if (refreshIntervalMs != null) 'refreshIntervalMs': refreshIntervalMs,
     };
   }
 }
@@ -13833,7 +13808,7 @@ class MaterializedViewStatistics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final materializedView = this.materializedView;
-    return {'materializedView': ?materializedView};
+    return {if (materializedView != null) 'materializedView': materializedView};
   }
 }
 
@@ -13874,8 +13849,8 @@ class MaterializedViewStatus {
     final lastRefreshStatus = this.lastRefreshStatus;
     final refreshWatermark = this.refreshWatermark;
     return {
-      'lastRefreshStatus': ?lastRefreshStatus,
-      'refreshWatermark': ?refreshWatermark,
+      if (lastRefreshStatus != null) 'lastRefreshStatus': lastRefreshStatus,
+      if (refreshWatermark != null) 'refreshWatermark': refreshWatermark,
     };
   }
 }
@@ -13910,8 +13885,8 @@ class MetadataCacheStalenessInsight {
     final avgPreviousStalenessMs = this.avgPreviousStalenessMs;
     final stalenessPercentageIncrease = this.stalenessPercentageIncrease;
     return {
-      'avgPreviousStalenessMs': ?avgPreviousStalenessMs,
-      'stalenessPercentageIncrease': ?stalenessPercentageIncrease,
+      if (avgPreviousStalenessMs != null) 'avgPreviousStalenessMs': avgPreviousStalenessMs,
+      if (stalenessPercentageIncrease != null) 'stalenessPercentageIncrease': stalenessPercentageIncrease,
     };
   }
 }
@@ -13937,7 +13912,7 @@ class MetadataCacheStatistics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableMetadataCacheUsage = this.tableMetadataCacheUsage;
-    return {'tableMetadataCacheUsage': ?tableMetadataCacheUsage};
+    return {if (tableMetadataCacheUsage != null) 'tableMetadataCacheUsage': tableMetadataCacheUsage};
   }
 }
 
@@ -14044,11 +14019,11 @@ class MlStatistics {
     final modelType = this.modelType;
     final trainingType = this.trainingType;
     return {
-      'hparamTrials': ?hparamTrials,
-      'iterationResults': ?iterationResults,
-      'maxIterations': ?maxIterations,
-      'modelType': ?modelType,
-      'trainingType': ?trainingType,
+      if (hparamTrials != null) 'hparamTrials': hparamTrials,
+      if (iterationResults != null) 'iterationResults': iterationResults,
+      if (maxIterations != null) 'maxIterations': maxIterations,
+      if (modelType != null) 'modelType': modelType,
+      if (trainingType != null) 'trainingType': trainingType,
     };
   }
 }
@@ -14346,27 +14321,27 @@ class Model {
     final trainingRuns = this.trainingRuns;
     final transformColumns = this.transformColumns;
     return {
-      'bestTrialId': ?bestTrialId,
-      'creationTime': ?creationTime,
-      'defaultTrialId': ?defaultTrialId,
-      'description': ?description,
-      'encryptionConfiguration': ?encryptionConfiguration,
-      'etag': ?etag,
-      'expirationTime': ?expirationTime,
-      'featureColumns': ?featureColumns,
-      'friendlyName': ?friendlyName,
-      'hparamSearchSpaces': ?hparamSearchSpaces,
-      'hparamTrials': ?hparamTrials,
-      'labelColumns': ?labelColumns,
-      'labels': ?labels,
-      'lastModifiedTime': ?lastModifiedTime,
-      'location': ?location,
-      'modelReference': ?modelReference,
-      'modelType': ?modelType,
-      'optimalTrialIds': ?optimalTrialIds,
-      'remoteModelInfo': ?remoteModelInfo,
-      'trainingRuns': ?trainingRuns,
-      'transformColumns': ?transformColumns,
+      if (bestTrialId != null) 'bestTrialId': bestTrialId,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (defaultTrialId != null) 'defaultTrialId': defaultTrialId,
+      if (description != null) 'description': description,
+      if (encryptionConfiguration != null) 'encryptionConfiguration': encryptionConfiguration,
+      if (etag != null) 'etag': etag,
+      if (expirationTime != null) 'expirationTime': expirationTime,
+      if (featureColumns != null) 'featureColumns': featureColumns,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (hparamSearchSpaces != null) 'hparamSearchSpaces': hparamSearchSpaces,
+      if (hparamTrials != null) 'hparamTrials': hparamTrials,
+      if (labelColumns != null) 'labelColumns': labelColumns,
+      if (labels != null) 'labels': labels,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (location != null) 'location': location,
+      if (modelReference != null) 'modelReference': modelReference,
+      if (modelType != null) 'modelType': modelType,
+      if (optimalTrialIds != null) 'optimalTrialIds': optimalTrialIds,
+      if (remoteModelInfo != null) 'remoteModelInfo': remoteModelInfo,
+      if (trainingRuns != null) 'trainingRuns': trainingRuns,
+      if (transformColumns != null) 'transformColumns': transformColumns,
     };
   }
 }
@@ -14392,7 +14367,7 @@ class ModelDefinitionModelOptions {
     final labels = this.labels;
     final lossType = this.lossType;
     final modelType = this.modelType;
-    return {'labels': ?labels, 'lossType': ?lossType, 'modelType': ?modelType};
+    return {if (labels != null) 'labels': labels, if (lossType != null) 'lossType': lossType, if (modelType != null) 'modelType': modelType};
   }
 }
 
@@ -14424,7 +14399,7 @@ class ModelDefinition {
   core.Map<core.String, core.dynamic> toJson() {
     final modelOptions = this.modelOptions;
     final trainingRuns = this.trainingRuns;
-    return {'modelOptions': ?modelOptions, 'trainingRuns': ?trainingRuns};
+    return {if (modelOptions != null) 'modelOptions': modelOptions, if (trainingRuns != null) 'trainingRuns': trainingRuns};
   }
 }
 
@@ -14446,7 +14421,7 @@ class ModelExtractOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final trialId = this.trialId;
-    return {'trialId': ?trialId};
+    return {if (trialId != null) 'trialId': trialId};
   }
 }
 
@@ -14484,9 +14459,9 @@ class ModelReference {
     final modelId = this.modelId;
     final projectId = this.projectId;
     return {
-      'datasetId': ?datasetId,
-      'modelId': ?modelId,
-      'projectId': ?projectId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (modelId != null) 'modelId': modelId,
+      if (projectId != null) 'projectId': projectId,
     };
   }
 }
@@ -14526,8 +14501,8 @@ class MultiClassClassificationMetrics {
     final aggregateClassificationMetrics = this.aggregateClassificationMetrics;
     final confusionMatrixList = this.confusionMatrixList;
     return {
-      'aggregateClassificationMetrics': ?aggregateClassificationMetrics,
-      'confusionMatrixList': ?confusionMatrixList,
+      if (aggregateClassificationMetrics != null) 'aggregateClassificationMetrics': aggregateClassificationMetrics,
+      if (confusionMatrixList != null) 'confusionMatrixList': confusionMatrixList,
     };
   }
 }
@@ -14567,9 +14542,9 @@ class ObjectStorageStats {
     final cloudProvider = this.cloudProvider;
     final objectStorageBytesRead = this.objectStorageBytesRead;
     return {
-      'cacheBytesRead': ?cacheBytesRead,
-      'cloudProvider': ?cloudProvider,
-      'objectStorageBytesRead': ?objectStorageBytesRead,
+      if (cacheBytesRead != null) 'cacheBytesRead': cacheBytesRead,
+      if (cloudProvider != null) 'cloudProvider': cloudProvider,
+      if (objectStorageBytesRead != null) 'objectStorageBytesRead': objectStorageBytesRead,
     };
   }
 }
@@ -14617,9 +14592,9 @@ class ParquetOptions {
     final enumAsString = this.enumAsString;
     final mapTargetType = this.mapTargetType;
     return {
-      'enableListInference': ?enableListInference,
-      'enumAsString': ?enumAsString,
-      'mapTargetType': ?mapTargetType,
+      if (enableListInference != null) 'enableListInference': enableListInference,
+      if (enumAsString != null) 'enumAsString': enumAsString,
+      if (mapTargetType != null) 'mapTargetType': mapTargetType,
     };
   }
 }
@@ -14646,7 +14621,7 @@ class PartitionSkew {
 
   core.Map<core.String, core.dynamic> toJson() {
     final skewSources = this.skewSources;
-    return {'skewSources': ?skewSources};
+    return {if (skewSources != null) 'skewSources': skewSources};
   }
 }
 
@@ -14664,7 +14639,7 @@ class PartitionedColumn {
 
   core.Map<core.String, core.dynamic> toJson() {
     final field = this.field;
-    return {'field': ?field};
+    return {if (field != null) 'field': field};
   }
 }
 
@@ -14700,7 +14675,7 @@ class PartitioningDefinition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final partitionedColumn = this.partitionedColumn;
-    return {'partitionedColumn': ?partitionedColumn};
+    return {if (partitionedColumn != null) 'partitionedColumn': partitionedColumn};
   }
 }
 
@@ -14776,10 +14751,10 @@ class PerformanceInsights {
         this.stagePerformanceStandaloneInsights;
     final tableChangeInsights = this.tableChangeInsights;
     return {
-      'avgPreviousExecutionMs': ?avgPreviousExecutionMs,
-      'stagePerformanceChangeInsights': ?stagePerformanceChangeInsights,
-      'stagePerformanceStandaloneInsights': ?stagePerformanceStandaloneInsights,
-      'tableChangeInsights': ?tableChangeInsights,
+      if (avgPreviousExecutionMs != null) 'avgPreviousExecutionMs': avgPreviousExecutionMs,
+      if (stagePerformanceChangeInsights != null) 'stagePerformanceChangeInsights': stagePerformanceChangeInsights,
+      if (stagePerformanceStandaloneInsights != null) 'stagePerformanceStandaloneInsights': stagePerformanceStandaloneInsights,
+      if (tableChangeInsights != null) 'tableChangeInsights': tableChangeInsights,
     };
   }
 }
@@ -14900,10 +14875,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -14953,10 +14928,10 @@ class PrincipalComponentInfo {
     final explainedVarianceRatio = this.explainedVarianceRatio;
     final principalComponentId = this.principalComponentId;
     return {
-      'cumulativeExplainedVarianceRatio': ?cumulativeExplainedVarianceRatio,
-      'explainedVariance': ?explainedVariance,
-      'explainedVarianceRatio': ?explainedVarianceRatio,
-      'principalComponentId': ?principalComponentId,
+      if (cumulativeExplainedVarianceRatio != null) 'cumulativeExplainedVarianceRatio': cumulativeExplainedVarianceRatio,
+      if (explainedVariance != null) 'explainedVariance': explainedVariance,
+      if (explainedVarianceRatio != null) 'explainedVarianceRatio': explainedVarianceRatio,
+      if (principalComponentId != null) 'principalComponentId': principalComponentId,
     };
   }
 }
@@ -15020,9 +14995,9 @@ class PrivacyPolicy {
     final differentialPrivacyPolicy = this.differentialPrivacyPolicy;
     final joinRestrictionPolicy = this.joinRestrictionPolicy;
     return {
-      'aggregationThresholdPolicy': ?aggregationThresholdPolicy,
-      'differentialPrivacyPolicy': ?differentialPrivacyPolicy,
-      'joinRestrictionPolicy': ?joinRestrictionPolicy,
+      if (aggregationThresholdPolicy != null) 'aggregationThresholdPolicy': aggregationThresholdPolicy,
+      if (differentialPrivacyPolicy != null) 'differentialPrivacyPolicy': differentialPrivacyPolicy,
+      if (joinRestrictionPolicy != null) 'joinRestrictionPolicy': joinRestrictionPolicy,
     };
   }
 }
@@ -15076,11 +15051,11 @@ class ProjectListProjects {
     final numericId = this.numericId;
     final projectReference = this.projectReference;
     return {
-      'friendlyName': ?friendlyName,
-      'id': ?id,
-      'kind': ?kind,
-      'numericId': ?numericId,
-      'projectReference': ?projectReference,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (numericId != null) 'numericId': numericId,
+      if (projectReference != null) 'projectReference': projectReference,
     };
   }
 }
@@ -15137,11 +15112,11 @@ class ProjectList {
     final projects = this.projects;
     final totalItems = this.totalItems;
     return {
-      'etag': ?etag,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'projects': ?projects,
-      'totalItems': ?totalItems,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (projects != null) 'projects': projects,
+      if (totalItems != null) 'totalItems': totalItems,
     };
   }
 }
@@ -15162,7 +15137,7 @@ class ProjectReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final projectId = this.projectId;
-    return {'projectId': ?projectId};
+    return {if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -15204,9 +15179,9 @@ class PropertyGraphReference {
     final projectId = this.projectId;
     final propertyGraphId = this.propertyGraphId;
     return {
-      'datasetId': ?datasetId,
-      'projectId': ?projectId,
-      'propertyGraphId': ?propertyGraphId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (projectId != null) 'projectId': projectId,
+      if (propertyGraphId != null) 'propertyGraphId': propertyGraphId,
     };
   }
 }
@@ -15245,9 +15220,9 @@ class PruningStats {
     final preCmetaPruningParallelInputCount =
         this.preCmetaPruningParallelInputCount;
     return {
-      'postCmetaPruningParallelInputCount': ?postCmetaPruningParallelInputCount,
-      'postCmetaPruningPartitionCount': ?postCmetaPruningPartitionCount,
-      'preCmetaPruningParallelInputCount': ?preCmetaPruningParallelInputCount,
+      if (postCmetaPruningParallelInputCount != null) 'postCmetaPruningParallelInputCount': postCmetaPruningParallelInputCount,
+      if (postCmetaPruningPartitionCount != null) 'postCmetaPruningPartitionCount': postCmetaPruningPartitionCount,
+      if (preCmetaPruningParallelInputCount != null) 'preCmetaPruningParallelInputCount': preCmetaPruningParallelInputCount,
     };
   }
 }
@@ -15282,7 +15257,7 @@ class PythonOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final entryPoint = this.entryPoint;
     final packages = this.packages;
-    return {'entryPoint': ?entryPoint, 'packages': ?packages};
+    return {if (entryPoint != null) 'entryPoint': entryPoint, if (packages != null) 'packages': packages};
   }
 }
 
@@ -15308,7 +15283,7 @@ class QueryInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optimizationDetails = this.optimizationDetails;
-    return {'optimizationDetails': ?optimizationDetails};
+    return {if (optimizationDetails != null) 'optimizationDetails': optimizationDetails};
   }
 }
 
@@ -15353,9 +15328,9 @@ class QueryParameter {
     final parameterType = this.parameterType;
     final parameterValue = this.parameterValue;
     return {
-      'name': ?name,
-      'parameterType': ?parameterType,
-      'parameterValue': ?parameterValue,
+      if (name != null) 'name': name,
+      if (parameterType != null) 'parameterType': parameterType,
+      if (parameterValue != null) 'parameterValue': parameterValue,
     };
   }
 }
@@ -15394,7 +15369,7 @@ class QueryParameterTypeStructTypes {
     final description = this.description;
     final name = this.name;
     final type = this.type;
-    return {'description': ?description, 'name': ?name, 'type': ?type};
+    return {if (description != null) 'description': description, if (name != null) 'name': name, if (type != null) 'type': type};
   }
 }
 
@@ -15468,11 +15443,11 @@ class QueryParameterType {
     final timestampPrecision = this.timestampPrecision;
     final type = this.type;
     return {
-      'arrayType': ?arrayType,
-      'rangeElementType': ?rangeElementType,
-      'structTypes': ?structTypes,
-      'timestampPrecision': ?timestampPrecision,
-      'type': ?type,
+      if (arrayType != null) 'arrayType': arrayType,
+      if (rangeElementType != null) 'rangeElementType': rangeElementType,
+      if (structTypes != null) 'structTypes': structTypes,
+      if (timestampPrecision != null) 'timestampPrecision': timestampPrecision,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -15537,10 +15512,10 @@ class QueryParameterValue {
     final structValues = this.structValues;
     final value = this.value;
     return {
-      'arrayValues': ?arrayValues,
-      'rangeValue': ?rangeValue,
-      'structValues': ?structValues,
-      'value': ?value,
+      if (arrayValues != null) 'arrayValues': arrayValues,
+      if (rangeValue != null) 'rangeValue': rangeValue,
+      if (structValues != null) 'structValues': structValues,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -15942,34 +15917,34 @@ class QueryRequest {
     final useQueryCache = this.useQueryCache;
     final writeIncrementalResults = this.writeIncrementalResults;
     return {
-      'arrowSerializationOptions': ?arrowSerializationOptions,
-      'connectionProperties': ?connectionProperties,
-      'continuous': ?continuous,
-      'createSession': ?createSession,
-      'defaultDataset': ?defaultDataset,
-      'destinationEncryptionConfiguration': ?destinationEncryptionConfiguration,
-      'dryRun': ?dryRun,
-      'formatOptions': ?formatOptions,
-      'jobCreationMode': ?jobCreationMode,
-      'jobTimeoutMs': ?jobTimeoutMs,
-      'kind': ?kind,
-      'labels': ?labels,
-      'location': ?location,
-      'maxResults': ?maxResults,
-      'maxSlots': ?maxSlots,
-      'maximumBytesBilled': ?maximumBytesBilled,
-      'parameterMode': ?parameterMode,
-      'preserveNulls': ?preserveNulls,
-      'query': ?query,
-      'queryParameters': ?queryParameters,
-      'queryResultsFormat': ?queryResultsFormat,
-      'requestId': ?requestId,
-      'reservation': ?reservation,
-      'secureContext': ?secureContext,
-      'timeoutMs': ?timeoutMs,
-      'useLegacySql': ?useLegacySql,
-      'useQueryCache': ?useQueryCache,
-      'writeIncrementalResults': ?writeIncrementalResults,
+      if (arrowSerializationOptions != null) 'arrowSerializationOptions': arrowSerializationOptions,
+      if (connectionProperties != null) 'connectionProperties': connectionProperties,
+      if (continuous != null) 'continuous': continuous,
+      if (createSession != null) 'createSession': createSession,
+      if (defaultDataset != null) 'defaultDataset': defaultDataset,
+      if (destinationEncryptionConfiguration != null) 'destinationEncryptionConfiguration': destinationEncryptionConfiguration,
+      if (dryRun != null) 'dryRun': dryRun,
+      if (formatOptions != null) 'formatOptions': formatOptions,
+      if (jobCreationMode != null) 'jobCreationMode': jobCreationMode,
+      if (jobTimeoutMs != null) 'jobTimeoutMs': jobTimeoutMs,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (location != null) 'location': location,
+      if (maxResults != null) 'maxResults': maxResults,
+      if (maxSlots != null) 'maxSlots': maxSlots,
+      if (maximumBytesBilled != null) 'maximumBytesBilled': maximumBytesBilled,
+      if (parameterMode != null) 'parameterMode': parameterMode,
+      if (preserveNulls != null) 'preserveNulls': preserveNulls,
+      if (query != null) 'query': query,
+      if (queryParameters != null) 'queryParameters': queryParameters,
+      if (queryResultsFormat != null) 'queryResultsFormat': queryResultsFormat,
+      if (requestId != null) 'requestId': requestId,
+      if (reservation != null) 'reservation': reservation,
+      if (secureContext != null) 'secureContext': secureContext,
+      if (timeoutMs != null) 'timeoutMs': timeoutMs,
+      if (useLegacySql != null) 'useLegacySql': useLegacySql,
+      if (useQueryCache != null) 'useQueryCache': useQueryCache,
+      if (writeIncrementalResults != null) 'writeIncrementalResults': writeIncrementalResults,
     };
   }
 }
@@ -16422,31 +16397,31 @@ class QueryResponse {
     final totalRows = this.totalRows;
     final totalSlotMs = this.totalSlotMs;
     return {
-      'arrowRecordBatch': ?arrowRecordBatch,
-      'arrowSchema': ?arrowSchema,
-      'cacheHit': ?cacheHit,
-      'creationTime': ?creationTime,
-      'dmlStats': ?dmlStats,
-      'endTime': ?endTime,
-      'errors': ?errors,
-      'jobComplete': ?jobComplete,
-      'jobCreationReason': ?jobCreationReason,
-      'jobReference': ?jobReference,
-      'kind': ?kind,
-      'location': ?location,
-      'numDmlAffectedRows': ?numDmlAffectedRows,
-      'pageRowCount': ?pageRowCount,
-      'pageToken': ?pageToken,
-      'queryId': ?queryId,
-      'rows': ?rows,
-      'schema': ?schema,
-      'sessionInfo': ?sessionInfo,
-      'startTime': ?startTime,
-      'statementType': ?statementType,
-      'totalBytesBilled': ?totalBytesBilled,
-      'totalBytesProcessed': ?totalBytesProcessed,
-      'totalRows': ?totalRows,
-      'totalSlotMs': ?totalSlotMs,
+      if (arrowRecordBatch != null) 'arrowRecordBatch': arrowRecordBatch,
+      if (arrowSchema != null) 'arrowSchema': arrowSchema,
+      if (cacheHit != null) 'cacheHit': cacheHit,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (dmlStats != null) 'dmlStats': dmlStats,
+      if (endTime != null) 'endTime': endTime,
+      if (errors != null) 'errors': errors,
+      if (jobComplete != null) 'jobComplete': jobComplete,
+      if (jobCreationReason != null) 'jobCreationReason': jobCreationReason,
+      if (jobReference != null) 'jobReference': jobReference,
+      if (kind != null) 'kind': kind,
+      if (location != null) 'location': location,
+      if (numDmlAffectedRows != null) 'numDmlAffectedRows': numDmlAffectedRows,
+      if (pageRowCount != null) 'pageRowCount': pageRowCount,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (queryId != null) 'queryId': queryId,
+      if (rows != null) 'rows': rows,
+      if (schema != null) 'schema': schema,
+      if (sessionInfo != null) 'sessionInfo': sessionInfo,
+      if (startTime != null) 'startTime': startTime,
+      if (statementType != null) 'statementType': statementType,
+      if (totalBytesBilled != null) 'totalBytesBilled': totalBytesBilled,
+      if (totalBytesProcessed != null) 'totalBytesProcessed': totalBytesProcessed,
+      if (totalRows != null) 'totalRows': totalRows,
+      if (totalSlotMs != null) 'totalSlotMs': totalSlotMs,
     };
   }
 }
@@ -16516,13 +16491,13 @@ class QueryTimelineSample {
     final shuffleRamUsageRatio = this.shuffleRamUsageRatio;
     final totalSlotMs = this.totalSlotMs;
     return {
-      'activeUnits': ?activeUnits,
-      'completedUnits': ?completedUnits,
-      'elapsedMs': ?elapsedMs,
-      'estimatedRunnableUnits': ?estimatedRunnableUnits,
-      'pendingUnits': ?pendingUnits,
-      'shuffleRamUsageRatio': ?shuffleRamUsageRatio,
-      'totalSlotMs': ?totalSlotMs,
+      if (activeUnits != null) 'activeUnits': activeUnits,
+      if (completedUnits != null) 'completedUnits': completedUnits,
+      if (elapsedMs != null) 'elapsedMs': elapsedMs,
+      if (estimatedRunnableUnits != null) 'estimatedRunnableUnits': estimatedRunnableUnits,
+      if (pendingUnits != null) 'pendingUnits': pendingUnits,
+      if (shuffleRamUsageRatio != null) 'shuffleRamUsageRatio': shuffleRamUsageRatio,
+      if (totalSlotMs != null) 'totalSlotMs': totalSlotMs,
     };
   }
 }
@@ -16551,7 +16526,7 @@ class RangePartitioningRange {
     final end = this.end;
     final interval = this.interval;
     final start = this.start;
-    return {'end': ?end, 'interval': ?interval, 'start': ?start};
+    return {if (end != null) 'end': end, if (interval != null) 'interval': interval, if (start != null) 'start': start};
   }
 }
 
@@ -16581,7 +16556,7 @@ class RangePartitioning {
   core.Map<core.String, core.dynamic> toJson() {
     final field = this.field;
     final range = this.range;
-    return {'field': ?field, 'range': ?range};
+    return {if (field != null) 'field': field, if (range != null) 'range': range};
   }
 }
 
@@ -16620,7 +16595,7 @@ class RangeValue {
   core.Map<core.String, core.dynamic> toJson() {
     final end = this.end;
     final start = this.start;
-    return {'end': ?end, 'start': ?start};
+    return {if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -16671,10 +16646,10 @@ class RankingMetrics {
     final normalizedDiscountedCumulativeGain =
         this.normalizedDiscountedCumulativeGain;
     return {
-      'averageRank': ?averageRank,
-      'meanAveragePrecision': ?meanAveragePrecision,
-      'meanSquaredError': ?meanSquaredError,
-      'normalizedDiscountedCumulativeGain': ?normalizedDiscountedCumulativeGain,
+      if (averageRank != null) 'averageRank': averageRank,
+      if (meanAveragePrecision != null) 'meanAveragePrecision': meanAveragePrecision,
+      if (meanSquaredError != null) 'meanSquaredError': meanSquaredError,
+      if (normalizedDiscountedCumulativeGain != null) 'normalizedDiscountedCumulativeGain': normalizedDiscountedCumulativeGain,
     };
   }
 }
@@ -16726,11 +16701,11 @@ class RegressionMetrics {
     final medianAbsoluteError = this.medianAbsoluteError;
     final rSquared = this.rSquared;
     return {
-      'meanAbsoluteError': ?meanAbsoluteError,
-      'meanSquaredError': ?meanSquaredError,
-      'meanSquaredLogError': ?meanSquaredLogError,
-      'medianAbsoluteError': ?medianAbsoluteError,
-      'rSquared': ?rSquared,
+      if (meanAbsoluteError != null) 'meanAbsoluteError': meanAbsoluteError,
+      if (meanSquaredError != null) 'meanSquaredError': meanSquaredError,
+      if (meanSquaredLogError != null) 'meanSquaredLogError': meanSquaredLogError,
+      if (medianAbsoluteError != null) 'medianAbsoluteError': medianAbsoluteError,
+      if (rSquared != null) 'rSquared': rSquared,
     };
   }
 }
@@ -16785,10 +16760,10 @@ class RemoteFunctionOptions {
     final maxBatchingRows = this.maxBatchingRows;
     final userDefinedContext = this.userDefinedContext;
     return {
-      'connection': ?connection,
-      'endpoint': ?endpoint,
-      'maxBatchingRows': ?maxBatchingRows,
-      'userDefinedContext': ?userDefinedContext,
+      if (connection != null) 'connection': connection,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (maxBatchingRows != null) 'maxBatchingRows': maxBatchingRows,
+      if (userDefinedContext != null) 'userDefinedContext': userDefinedContext,
     };
   }
 }
@@ -16878,12 +16853,12 @@ class RemoteModelInfo {
     final remoteServiceType = this.remoteServiceType;
     final speechRecognizer = this.speechRecognizer;
     return {
-      'connection': ?connection,
-      'endpoint': ?endpoint,
-      'maxBatchingRows': ?maxBatchingRows,
-      'remoteModelVersion': ?remoteModelVersion,
-      'remoteServiceType': ?remoteServiceType,
-      'speechRecognizer': ?speechRecognizer,
+      if (connection != null) 'connection': connection,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (maxBatchingRows != null) 'maxBatchingRows': maxBatchingRows,
+      if (remoteModelVersion != null) 'remoteModelVersion': remoteModelVersion,
+      if (remoteServiceType != null) 'remoteServiceType': remoteServiceType,
+      if (speechRecognizer != null) 'speechRecognizer': speechRecognizer,
     };
   }
 }
@@ -16906,7 +16881,7 @@ class RestrictionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -17218,27 +17193,27 @@ class Routine {
     final sparkOptions = this.sparkOptions;
     final strictMode = this.strictMode;
     return {
-      'arguments': ?arguments,
-      'buildStatus': ?buildStatus,
-      'creationTime': ?creationTime,
-      'dataGovernanceType': ?dataGovernanceType,
-      'definitionBody': ?definitionBody,
-      'description': ?description,
-      'determinismLevel': ?determinismLevel,
-      'etag': ?etag,
-      'externalRuntimeOptions': ?externalRuntimeOptions,
-      'importedLibraries': ?importedLibraries,
-      'language': ?language,
-      'lastModifiedTime': ?lastModifiedTime,
-      'pythonOptions': ?pythonOptions,
-      'remoteFunctionOptions': ?remoteFunctionOptions,
-      'returnTableType': ?returnTableType,
-      'returnType': ?returnType,
-      'routineReference': ?routineReference,
-      'routineType': ?routineType,
-      'securityMode': ?securityMode,
-      'sparkOptions': ?sparkOptions,
-      'strictMode': ?strictMode,
+      if (arguments != null) 'arguments': arguments,
+      if (buildStatus != null) 'buildStatus': buildStatus,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (dataGovernanceType != null) 'dataGovernanceType': dataGovernanceType,
+      if (definitionBody != null) 'definitionBody': definitionBody,
+      if (description != null) 'description': description,
+      if (determinismLevel != null) 'determinismLevel': determinismLevel,
+      if (etag != null) 'etag': etag,
+      if (externalRuntimeOptions != null) 'externalRuntimeOptions': externalRuntimeOptions,
+      if (importedLibraries != null) 'importedLibraries': importedLibraries,
+      if (language != null) 'language': language,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (pythonOptions != null) 'pythonOptions': pythonOptions,
+      if (remoteFunctionOptions != null) 'remoteFunctionOptions': remoteFunctionOptions,
+      if (returnTableType != null) 'returnTableType': returnTableType,
+      if (returnType != null) 'returnType': returnType,
+      if (routineReference != null) 'routineReference': routineReference,
+      if (routineType != null) 'routineType': routineType,
+      if (securityMode != null) 'securityMode': securityMode,
+      if (sparkOptions != null) 'sparkOptions': sparkOptions,
+      if (strictMode != null) 'strictMode': strictMode,
     };
   }
 }
@@ -17307,11 +17282,11 @@ class RoutineBuildStatus {
     final errorResult = this.errorResult;
     final imageSizeBytes = this.imageSizeBytes;
     return {
-      'buildDuration': ?buildDuration,
-      'buildState': ?buildState,
-      'buildStateUpdateTime': ?buildStateUpdateTime,
-      'errorResult': ?errorResult,
-      'imageSizeBytes': ?imageSizeBytes,
+      if (buildDuration != null) 'buildDuration': buildDuration,
+      if (buildState != null) 'buildState': buildState,
+      if (buildStateUpdateTime != null) 'buildStateUpdateTime': buildStateUpdateTime,
+      if (errorResult != null) 'errorResult': errorResult,
+      if (imageSizeBytes != null) 'imageSizeBytes': imageSizeBytes,
     };
   }
 }
@@ -17350,9 +17325,9 @@ class RoutineReference {
     final projectId = this.projectId;
     final routineId = this.routineId;
     return {
-      'datasetId': ?datasetId,
-      'projectId': ?projectId,
-      'routineId': ?routineId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (projectId != null) 'projectId': projectId,
+      if (routineId != null) 'routineId': routineId,
     };
   }
 }
@@ -17381,7 +17356,7 @@ class Row {
   core.Map<core.String, core.dynamic> toJson() {
     final actualLabel = this.actualLabel;
     final entries = this.entries;
-    return {'actualLabel': ?actualLabel, 'entries': ?entries};
+    return {if (actualLabel != null) 'actualLabel': actualLabel, if (entries != null) 'entries': entries};
   }
 }
 
@@ -17481,12 +17456,12 @@ class RowAccessPolicy {
     final lastModifiedTime = this.lastModifiedTime;
     final rowAccessPolicyReference = this.rowAccessPolicyReference;
     return {
-      'creationTime': ?creationTime,
-      'etag': ?etag,
-      'filterPredicate': ?filterPredicate,
-      'grantees': ?grantees,
-      'lastModifiedTime': ?lastModifiedTime,
-      'rowAccessPolicyReference': ?rowAccessPolicyReference,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (etag != null) 'etag': etag,
+      if (filterPredicate != null) 'filterPredicate': filterPredicate,
+      if (grantees != null) 'grantees': grantees,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (rowAccessPolicyReference != null) 'rowAccessPolicyReference': rowAccessPolicyReference,
     };
   }
 }
@@ -17537,10 +17512,10 @@ class RowAccessPolicyReference {
     final projectId = this.projectId;
     final tableId = this.tableId;
     return {
-      'datasetId': ?datasetId,
-      'policyId': ?policyId,
-      'projectId': ?projectId,
-      'tableId': ?tableId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (policyId != null) 'policyId': policyId,
+      if (projectId != null) 'projectId': projectId,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -17559,7 +17534,7 @@ class RowLevelSecurityStatistics {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rowLevelSecurityApplied = this.rowLevelSecurityApplied;
-    return {'rowLevelSecurityApplied': ?rowLevelSecurityApplied};
+    return {if (rowLevelSecurityApplied != null) 'rowLevelSecurityApplied': rowLevelSecurityApplied};
   }
 }
 
@@ -17601,9 +17576,9 @@ class ScriptOptions {
     final statementByteBudget = this.statementByteBudget;
     final statementTimeoutMs = this.statementTimeoutMs;
     return {
-      'keyResultStatement': ?keyResultStatement,
-      'statementByteBudget': ?statementByteBudget,
-      'statementTimeoutMs': ?statementTimeoutMs,
+      if (keyResultStatement != null) 'keyResultStatement': keyResultStatement,
+      if (statementByteBudget != null) 'statementByteBudget': statementByteBudget,
+      if (statementTimeoutMs != null) 'statementTimeoutMs': statementTimeoutMs,
     };
   }
 }
@@ -17680,12 +17655,12 @@ class ScriptStackFrame {
     final startLine = this.startLine;
     final text = this.text;
     return {
-      'endColumn': ?endColumn,
-      'endLine': ?endLine,
-      'procedureId': ?procedureId,
-      'startColumn': ?startColumn,
-      'startLine': ?startLine,
-      'text': ?text,
+      if (endColumn != null) 'endColumn': endColumn,
+      if (endLine != null) 'endLine': endLine,
+      if (procedureId != null) 'procedureId': procedureId,
+      if (startColumn != null) 'startColumn': startColumn,
+      if (startLine != null) 'startLine': startLine,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -17723,7 +17698,7 @@ class ScriptStatistics {
   core.Map<core.String, core.dynamic> toJson() {
     final evaluationKind = this.evaluationKind;
     final stackFrames = this.stackFrames;
-    return {'evaluationKind': ?evaluationKind, 'stackFrames': ?stackFrames};
+    return {if (evaluationKind != null) 'evaluationKind': evaluationKind, if (stackFrames != null) 'stackFrames': stackFrames};
   }
 }
 
@@ -17789,9 +17764,9 @@ class SearchStatistics {
     final indexUnusedReasons = this.indexUnusedReasons;
     final indexUsageMode = this.indexUsageMode;
     return {
-      'indexPruningStats': ?indexPruningStats,
-      'indexUnusedReasons': ?indexUnusedReasons,
-      'indexUsageMode': ?indexUsageMode,
+      if (indexPruningStats != null) 'indexPruningStats': indexPruningStats,
+      if (indexUnusedReasons != null) 'indexUnusedReasons': indexUnusedReasons,
+      if (indexUsageMode != null) 'indexUsageMode': indexUsageMode,
     };
   }
 }
@@ -17821,7 +17796,7 @@ class SecureContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final secureParameterEntries = this.secureParameterEntries;
-    return {'secureParameterEntries': ?secureParameterEntries};
+    return {if (secureParameterEntries != null) 'secureParameterEntries': secureParameterEntries};
   }
 }
 
@@ -17868,9 +17843,9 @@ class SerDeInfo {
     final parameters = this.parameters;
     final serializationLibrary = this.serializationLibrary;
     return {
-      'name': ?name,
-      'parameters': ?parameters,
-      'serializationLibrary': ?serializationLibrary,
+      if (name != null) 'name': name,
+      if (parameters != null) 'parameters': parameters,
+      if (serializationLibrary != null) 'serializationLibrary': serializationLibrary,
     };
   }
 }
@@ -17889,7 +17864,7 @@ class SessionInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sessionId = this.sessionId;
-    return {'sessionId': ?sessionId};
+    return {if (sessionId != null) 'sessionId': sessionId};
   }
 }
 
@@ -17923,7 +17898,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -17970,10 +17945,10 @@ class SkewSource {
     final outputBytesP95 = this.outputBytesP95;
     final stageId = this.stageId;
     return {
-      'outputBytesMax': ?outputBytesMax,
-      'outputBytesMedian': ?outputBytesMedian,
-      'outputBytesP95': ?outputBytesP95,
-      'stageId': ?stageId,
+      if (outputBytesMax != null) 'outputBytesMax': outputBytesMax,
+      if (outputBytesMedian != null) 'outputBytesMedian': outputBytesMedian,
+      if (outputBytesP95 != null) 'outputBytesP95': outputBytesP95,
+      if (stageId != null) 'stageId': stageId,
     };
   }
 }
@@ -18011,8 +17986,8 @@ class SnapshotDefinition {
     final baseTableReference = this.baseTableReference;
     final snapshotTime = this.snapshotTime;
     return {
-      'baseTableReference': ?baseTableReference,
-      'snapshotTime': ?snapshotTime?.toUtc().toIso8601String(),
+      if (baseTableReference != null) 'baseTableReference': baseTableReference,
+      if (snapshotTime?.toUtc().toIso8601String() case final v?) 'snapshotTime': v,
     };
   }
 }
@@ -18040,7 +18015,7 @@ class SparkLoggingInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final projectId = this.projectId;
     final resourceType = this.resourceType;
-    return {'projectId': ?projectId, 'resourceType': ?resourceType};
+    return {if (projectId != null) 'projectId': projectId, if (resourceType != null) 'resourceType': resourceType};
   }
 }
 
@@ -18157,16 +18132,16 @@ class SparkOptions {
     final pyFileUris = this.pyFileUris;
     final runtimeVersion = this.runtimeVersion;
     return {
-      'archiveUris': ?archiveUris,
-      'connection': ?connection,
-      'containerImage': ?containerImage,
-      'fileUris': ?fileUris,
-      'jarUris': ?jarUris,
-      'mainClass': ?mainClass,
-      'mainFileUri': ?mainFileUri,
-      'properties': ?properties,
-      'pyFileUris': ?pyFileUris,
-      'runtimeVersion': ?runtimeVersion,
+      if (archiveUris != null) 'archiveUris': archiveUris,
+      if (connection != null) 'connection': connection,
+      if (containerImage != null) 'containerImage': containerImage,
+      if (fileUris != null) 'fileUris': fileUris,
+      if (jarUris != null) 'jarUris': jarUris,
+      if (mainClass != null) 'mainClass': mainClass,
+      if (mainFileUri != null) 'mainFileUri': mainFileUri,
+      if (properties != null) 'properties': properties,
+      if (pyFileUris != null) 'pyFileUris': pyFileUris,
+      if (runtimeVersion != null) 'runtimeVersion': runtimeVersion,
     };
   }
 }
@@ -18261,12 +18236,12 @@ class SparkStatistics {
     final sparkJobId = this.sparkJobId;
     final sparkJobLocation = this.sparkJobLocation;
     return {
-      'endpoints': ?endpoints,
-      'gcsStagingBucket': ?gcsStagingBucket,
-      'kmsKeyName': ?kmsKeyName,
-      'loggingInfo': ?loggingInfo,
-      'sparkJobId': ?sparkJobId,
-      'sparkJobLocation': ?sparkJobLocation,
+      if (endpoints != null) 'endpoints': endpoints,
+      if (gcsStagingBucket != null) 'gcsStagingBucket': gcsStagingBucket,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (loggingInfo != null) 'loggingInfo': loggingInfo,
+      if (sparkJobId != null) 'sparkJobId': sparkJobId,
+      if (sparkJobLocation != null) 'sparkJobLocation': sparkJobLocation,
     };
   }
 }
@@ -18299,7 +18274,7 @@ class StagePerformanceChangeInsight {
   core.Map<core.String, core.dynamic> toJson() {
     final inputDataChange = this.inputDataChange;
     final stageId = this.stageId;
-    return {'inputDataChange': ?inputDataChange, 'stageId': ?stageId};
+    return {if (inputDataChange != null) 'inputDataChange': inputDataChange, if (stageId != null) 'stageId': stageId};
   }
 }
 
@@ -18380,12 +18355,12 @@ class StagePerformanceStandaloneInsight {
     final slotContention = this.slotContention;
     final stageId = this.stageId;
     return {
-      'biEngineReasons': ?biEngineReasons,
-      'highCardinalityJoins': ?highCardinalityJoins,
-      'insufficientShuffleQuota': ?insufficientShuffleQuota,
-      'partitionSkew': ?partitionSkew,
-      'slotContention': ?slotContention,
-      'stageId': ?stageId,
+      if (biEngineReasons != null) 'biEngineReasons': biEngineReasons,
+      if (highCardinalityJoins != null) 'highCardinalityJoins': highCardinalityJoins,
+      if (insufficientShuffleQuota != null) 'insufficientShuffleQuota': insufficientShuffleQuota,
+      if (partitionSkew != null) 'partitionSkew': partitionSkew,
+      if (slotContention != null) 'slotContention': slotContention,
+      if (stageId != null) 'stageId': stageId,
     };
   }
 }
@@ -18475,10 +18450,10 @@ class StandardSqlDataType {
     final structType = this.structType;
     final typeKind = this.typeKind;
     return {
-      'arrayElementType': ?arrayElementType,
-      'rangeElementType': ?rangeElementType,
-      'structType': ?structType,
-      'typeKind': ?typeKind,
+      if (arrayElementType != null) 'arrayElementType': arrayElementType,
+      if (rangeElementType != null) 'rangeElementType': rangeElementType,
+      if (structType != null) 'structType': structType,
+      if (typeKind != null) 'typeKind': typeKind,
     };
   }
 }
@@ -18516,7 +18491,7 @@ class StandardSqlField {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final type = this.type;
-    return {'name': ?name, 'type': ?type};
+    return {if (name != null) 'name': name, if (type != null) 'type': type};
   }
 }
 
@@ -18540,7 +18515,7 @@ class StandardSqlStructType {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
-    return {'fields': ?fields};
+    return {if (fields != null) 'fields': fields};
   }
 }
 
@@ -18564,7 +18539,7 @@ class StandardSqlTableType {
 
   core.Map<core.String, core.dynamic> toJson() {
     final columns = this.columns;
-    return {'columns': ?columns};
+    return {if (columns != null) 'columns': columns};
   }
 }
 
@@ -18626,10 +18601,10 @@ class StorageDescriptor {
     final outputFormat = this.outputFormat;
     final serdeInfo = this.serdeInfo;
     return {
-      'inputFormat': ?inputFormat,
-      'locationUri': ?locationUri,
-      'outputFormat': ?outputFormat,
-      'serdeInfo': ?serdeInfo,
+      if (inputFormat != null) 'inputFormat': inputFormat,
+      if (locationUri != null) 'locationUri': locationUri,
+      if (outputFormat != null) 'outputFormat': outputFormat,
+      if (serdeInfo != null) 'serdeInfo': serdeInfo,
     };
   }
 }
@@ -18679,9 +18654,9 @@ class StoredColumnsUnusedReason {
     final message = this.message;
     final uncoveredColumns = this.uncoveredColumns;
     return {
-      'code': ?code,
-      'message': ?message,
-      'uncoveredColumns': ?uncoveredColumns,
+      if (code != null) 'code': code,
+      if (message != null) 'message': message,
+      if (uncoveredColumns != null) 'uncoveredColumns': uncoveredColumns,
     };
   }
 }
@@ -18726,9 +18701,9 @@ class StoredColumnsUsage {
     final isQueryAccelerated = this.isQueryAccelerated;
     final storedColumnsUnusedReasons = this.storedColumnsUnusedReasons;
     return {
-      'baseTable': ?baseTable,
-      'isQueryAccelerated': ?isQueryAccelerated,
-      'storedColumnsUnusedReasons': ?storedColumnsUnusedReasons,
+      if (baseTable != null) 'baseTable': baseTable,
+      if (isQueryAccelerated != null) 'isQueryAccelerated': isQueryAccelerated,
+      if (storedColumnsUnusedReasons != null) 'storedColumnsUnusedReasons': storedColumnsUnusedReasons,
     };
   }
 }
@@ -18770,9 +18745,9 @@ class Streamingbuffer {
     final estimatedRows = this.estimatedRows;
     final oldestEntryTime = this.oldestEntryTime;
     return {
-      'estimatedBytes': ?estimatedBytes,
-      'estimatedRows': ?estimatedRows,
-      'oldestEntryTime': ?oldestEntryTime,
+      if (estimatedBytes != null) 'estimatedBytes': estimatedBytes,
+      if (estimatedRows != null) 'estimatedRows': estimatedRows,
+      if (oldestEntryTime != null) 'oldestEntryTime': oldestEntryTime,
     };
   }
 }
@@ -18793,7 +18768,7 @@ class StringHparamSearchSpace {
 
   core.Map<core.String, core.dynamic> toJson() {
     final candidates = this.candidates;
-    return {'candidates': ?candidates};
+    return {if (candidates != null) 'candidates': candidates};
   }
 }
 
@@ -18832,7 +18807,7 @@ class SystemVariables {
   core.Map<core.String, core.dynamic> toJson() {
     final types = this.types;
     final values = this.values;
-    return {'types': ?types, 'values': ?values};
+    return {if (types != null) 'types': types, if (values != null) 'values': values};
   }
 }
 
@@ -19470,58 +19445,58 @@ class Table {
     final type = this.type;
     final view = this.view;
     return {
-      'biglakeConfiguration': ?biglakeConfiguration,
-      'cloneDefinition': ?cloneDefinition,
-      'clustering': ?clustering,
-      'creationTime': ?creationTime,
-      'defaultCollation': ?defaultCollation,
-      'defaultRoundingMode': ?defaultRoundingMode,
-      'description': ?description,
-      'encryptionConfiguration': ?encryptionConfiguration,
-      'etag': ?etag,
-      'expirationTime': ?expirationTime,
-      'externalCatalogTableOptions': ?externalCatalogTableOptions,
-      'externalDataConfiguration': ?externalDataConfiguration,
-      'friendlyName': ?friendlyName,
-      'id': ?id,
-      'kind': ?kind,
-      'labels': ?labels,
-      'lastModifiedTime': ?lastModifiedTime,
-      'location': ?location,
-      'managedTableType': ?managedTableType,
-      'materializedView': ?materializedView,
-      'materializedViewStatus': ?materializedViewStatus,
-      'maxStaleness': ?maxStaleness,
-      'model': ?model,
-      'numActiveLogicalBytes': ?numActiveLogicalBytes,
-      'numActivePhysicalBytes': ?numActivePhysicalBytes,
-      'numBytes': ?numBytes,
-      'numCurrentPhysicalBytes': ?numCurrentPhysicalBytes,
-      'numLongTermBytes': ?numLongTermBytes,
-      'numLongTermLogicalBytes': ?numLongTermLogicalBytes,
-      'numLongTermPhysicalBytes': ?numLongTermPhysicalBytes,
-      'numPartitions': ?numPartitions,
-      'numPhysicalBytes': ?numPhysicalBytes,
-      'numRows': ?numRows,
-      'numTimeTravelPhysicalBytes': ?numTimeTravelPhysicalBytes,
-      'numTotalLogicalBytes': ?numTotalLogicalBytes,
-      'numTotalPhysicalBytes': ?numTotalPhysicalBytes,
-      'partitionDefinition': ?partitionDefinition,
-      'rangePartitioning': ?rangePartitioning,
-      'replicas': ?replicas,
-      'requirePartitionFilter': ?requirePartitionFilter,
-      'resourceTags': ?resourceTags,
-      'restrictions': ?restrictions,
-      'schema': ?schema,
-      'selfLink': ?selfLink,
-      'snapshotDefinition': ?snapshotDefinition,
-      'streamingBuffer': ?streamingBuffer,
-      'tableConstraints': ?tableConstraints,
-      'tableReference': ?tableReference,
-      'tableReplicationInfo': ?tableReplicationInfo,
-      'timePartitioning': ?timePartitioning,
-      'type': ?type,
-      'view': ?view,
+      if (biglakeConfiguration != null) 'biglakeConfiguration': biglakeConfiguration,
+      if (cloneDefinition != null) 'cloneDefinition': cloneDefinition,
+      if (clustering != null) 'clustering': clustering,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (defaultCollation != null) 'defaultCollation': defaultCollation,
+      if (defaultRoundingMode != null) 'defaultRoundingMode': defaultRoundingMode,
+      if (description != null) 'description': description,
+      if (encryptionConfiguration != null) 'encryptionConfiguration': encryptionConfiguration,
+      if (etag != null) 'etag': etag,
+      if (expirationTime != null) 'expirationTime': expirationTime,
+      if (externalCatalogTableOptions != null) 'externalCatalogTableOptions': externalCatalogTableOptions,
+      if (externalDataConfiguration != null) 'externalDataConfiguration': externalDataConfiguration,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (lastModifiedTime != null) 'lastModifiedTime': lastModifiedTime,
+      if (location != null) 'location': location,
+      if (managedTableType != null) 'managedTableType': managedTableType,
+      if (materializedView != null) 'materializedView': materializedView,
+      if (materializedViewStatus != null) 'materializedViewStatus': materializedViewStatus,
+      if (maxStaleness != null) 'maxStaleness': maxStaleness,
+      if (model != null) 'model': model,
+      if (numActiveLogicalBytes != null) 'numActiveLogicalBytes': numActiveLogicalBytes,
+      if (numActivePhysicalBytes != null) 'numActivePhysicalBytes': numActivePhysicalBytes,
+      if (numBytes != null) 'numBytes': numBytes,
+      if (numCurrentPhysicalBytes != null) 'numCurrentPhysicalBytes': numCurrentPhysicalBytes,
+      if (numLongTermBytes != null) 'numLongTermBytes': numLongTermBytes,
+      if (numLongTermLogicalBytes != null) 'numLongTermLogicalBytes': numLongTermLogicalBytes,
+      if (numLongTermPhysicalBytes != null) 'numLongTermPhysicalBytes': numLongTermPhysicalBytes,
+      if (numPartitions != null) 'numPartitions': numPartitions,
+      if (numPhysicalBytes != null) 'numPhysicalBytes': numPhysicalBytes,
+      if (numRows != null) 'numRows': numRows,
+      if (numTimeTravelPhysicalBytes != null) 'numTimeTravelPhysicalBytes': numTimeTravelPhysicalBytes,
+      if (numTotalLogicalBytes != null) 'numTotalLogicalBytes': numTotalLogicalBytes,
+      if (numTotalPhysicalBytes != null) 'numTotalPhysicalBytes': numTotalPhysicalBytes,
+      if (partitionDefinition != null) 'partitionDefinition': partitionDefinition,
+      if (rangePartitioning != null) 'rangePartitioning': rangePartitioning,
+      if (replicas != null) 'replicas': replicas,
+      if (requirePartitionFilter != null) 'requirePartitionFilter': requirePartitionFilter,
+      if (resourceTags != null) 'resourceTags': resourceTags,
+      if (restrictions != null) 'restrictions': restrictions,
+      if (schema != null) 'schema': schema,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (snapshotDefinition != null) 'snapshotDefinition': snapshotDefinition,
+      if (streamingBuffer != null) 'streamingBuffer': streamingBuffer,
+      if (tableConstraints != null) 'tableConstraints': tableConstraints,
+      if (tableReference != null) 'tableReference': tableReference,
+      if (tableReplicationInfo != null) 'tableReplicationInfo': tableReplicationInfo,
+      if (timePartitioning != null) 'timePartitioning': timePartitioning,
+      if (type != null) 'type': type,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -19539,7 +19514,7 @@ class TableCell {
 
   core.Map<core.String, core.dynamic> toJson() {
     final v = this.v;
-    return {'v': ?v};
+    return {if (v != null) 'v': v};
   }
 }
 
@@ -19596,10 +19571,9 @@ class TableChangeInsight {
     final metadataCacheStalenessInsight = this.metadataCacheStalenessInsight;
     final tableReference = this.tableReference;
     return {
-      'metadataCacheNotUsedButUsedPreviously':
-          ?metadataCacheNotUsedButUsedPreviously,
-      'metadataCacheStalenessInsight': ?metadataCacheStalenessInsight,
-      'tableReference': ?tableReference,
+      if (metadataCacheNotUsedButUsedPreviously != null) 'metadataCacheNotUsedButUsedPreviously': metadataCacheNotUsedButUsedPreviously,
+      if (metadataCacheStalenessInsight != null) 'metadataCacheStalenessInsight': metadataCacheStalenessInsight,
+      if (tableReference != null) 'tableReference': tableReference,
     };
   }
 }
@@ -19632,8 +19606,8 @@ class TableConstraintsForeignKeysColumnReferences {
     final referencedColumn = this.referencedColumn;
     final referencingColumn = this.referencingColumn;
     return {
-      'referencedColumn': ?referencedColumn,
-      'referencingColumn': ?referencingColumn,
+      if (referencedColumn != null) 'referencedColumn': referencedColumn,
+      if (referencingColumn != null) 'referencingColumn': referencingColumn,
     };
   }
 }
@@ -19661,9 +19635,9 @@ class TableConstraintsForeignKeysReferencedTable {
     final projectId = this.projectId;
     final tableId = this.tableId;
     return {
-      'datasetId': ?datasetId,
-      'projectId': ?projectId,
-      'tableId': ?tableId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (projectId != null) 'projectId': projectId,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -19709,9 +19683,9 @@ class TableConstraintsForeignKeys {
     final name = this.name;
     final referencedTable = this.referencedTable;
     return {
-      'columnReferences': ?columnReferences,
-      'name': ?name,
-      'referencedTable': ?referencedTable,
+      if (columnReferences != null) 'columnReferences': columnReferences,
+      if (name != null) 'name': name,
+      if (referencedTable != null) 'referencedTable': referencedTable,
     };
   }
 }
@@ -19734,7 +19708,7 @@ class TableConstraintsPrimaryKey {
 
   core.Map<core.String, core.dynamic> toJson() {
     final columns = this.columns;
-    return {'columns': ?columns};
+    return {if (columns != null) 'columns': columns};
   }
 }
 
@@ -19771,7 +19745,7 @@ class TableConstraints {
   core.Map<core.String, core.dynamic> toJson() {
     final foreignKeys = this.foreignKeys;
     final primaryKey = this.primaryKey;
-    return {'foreignKeys': ?foreignKeys, 'primaryKey': ?primaryKey};
+    return {if (foreignKeys != null) 'foreignKeys': foreignKeys, if (primaryKey != null) 'primaryKey': primaryKey};
   }
 }
 
@@ -19800,7 +19774,7 @@ class TableDataInsertAllRequestRows {
   core.Map<core.String, core.dynamic> toJson() {
     final insertId = this.insertId;
     final json = this.json;
-    return {'insertId': ?insertId, 'json': ?json};
+    return {if (insertId != null) 'insertId': insertId, if (json != null) 'json': json};
   }
 }
 
@@ -19883,12 +19857,12 @@ class TableDataInsertAllRequest {
     final templateSuffix = this.templateSuffix;
     final traceId = this.traceId;
     return {
-      'ignoreUnknownValues': ?ignoreUnknownValues,
-      'kind': ?kind,
-      'rows': ?rows,
-      'skipInvalidRows': ?skipInvalidRows,
-      'templateSuffix': ?templateSuffix,
-      'traceId': ?traceId,
+      if (ignoreUnknownValues != null) 'ignoreUnknownValues': ignoreUnknownValues,
+      if (kind != null) 'kind': kind,
+      if (rows != null) 'rows': rows,
+      if (skipInvalidRows != null) 'skipInvalidRows': skipInvalidRows,
+      if (templateSuffix != null) 'templateSuffix': templateSuffix,
+      if (traceId != null) 'traceId': traceId,
     };
   }
 }
@@ -19918,7 +19892,7 @@ class TableDataInsertAllResponseInsertErrors {
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
     final index = this.index;
-    return {'errors': ?errors, 'index': ?index};
+    return {if (errors != null) 'errors': errors, if (index != null) 'index': index};
   }
 }
 
@@ -19947,7 +19921,7 @@ class TableDataInsertAllResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final insertErrors = this.insertErrors;
     final kind = this.kind;
-    return {'insertErrors': ?insertErrors, 'kind': ?kind};
+    return {if (insertErrors != null) 'insertErrors': insertErrors, if (kind != null) 'kind': kind};
   }
 }
 
@@ -20002,11 +19976,11 @@ class TableDataList {
     final rows = this.rows;
     final totalRows = this.totalRows;
     return {
-      'etag': ?etag,
-      'kind': ?kind,
-      'pageToken': ?pageToken,
-      'rows': ?rows,
-      'totalRows': ?totalRows,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (rows != null) 'rows': rows,
+      if (totalRows != null) 'totalRows': totalRows,
     };
   }
 }
@@ -20027,7 +20001,7 @@ class TableFieldSchemaCategories {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -20074,7 +20048,7 @@ class TableFieldSchemaDataGovernanceTagsInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataGovernanceTags = this.dataGovernanceTags;
-    return {'dataGovernanceTags': ?dataGovernanceTags};
+    return {if (dataGovernanceTags != null) 'dataGovernanceTags': dataGovernanceTags};
   }
 }
 
@@ -20101,7 +20075,7 @@ class TableFieldSchemaPolicyTags {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -20121,7 +20095,7 @@ class TableFieldSchemaRangeElementType {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -20412,26 +20386,26 @@ class TableFieldSchema {
     final timestampPrecision = this.timestampPrecision;
     final type = this.type;
     return {
-      'categories': ?categories,
-      'collation': ?collation,
-      'dataGovernanceTagsInfo': ?dataGovernanceTagsInfo,
-      'dataPolicies': ?dataPolicies,
-      'dataPolicyList': ?dataPolicyList,
-      'defaultValueExpression': ?defaultValueExpression,
-      'description': ?description,
-      'fields': ?fields,
-      'foreignTypeDefinition': ?foreignTypeDefinition,
-      'generatedColumn': ?generatedColumn,
-      'maxLength': ?maxLength,
-      'mode': ?mode,
-      'name': ?name,
-      'policyTags': ?policyTags,
-      'precision': ?precision,
-      'rangeElementType': ?rangeElementType,
-      'roundingMode': ?roundingMode,
-      'scale': ?scale,
-      'timestampPrecision': ?timestampPrecision,
-      'type': ?type,
+      if (categories != null) 'categories': categories,
+      if (collation != null) 'collation': collation,
+      if (dataGovernanceTagsInfo != null) 'dataGovernanceTagsInfo': dataGovernanceTagsInfo,
+      if (dataPolicies != null) 'dataPolicies': dataPolicies,
+      if (dataPolicyList != null) 'dataPolicyList': dataPolicyList,
+      if (defaultValueExpression != null) 'defaultValueExpression': defaultValueExpression,
+      if (description != null) 'description': description,
+      if (fields != null) 'fields': fields,
+      if (foreignTypeDefinition != null) 'foreignTypeDefinition': foreignTypeDefinition,
+      if (generatedColumn != null) 'generatedColumn': generatedColumn,
+      if (maxLength != null) 'maxLength': maxLength,
+      if (mode != null) 'mode': mode,
+      if (name != null) 'name': name,
+      if (policyTags != null) 'policyTags': policyTags,
+      if (precision != null) 'precision': precision,
+      if (rangeElementType != null) 'rangeElementType': rangeElementType,
+      if (roundingMode != null) 'roundingMode': roundingMode,
+      if (scale != null) 'scale': scale,
+      if (timestampPrecision != null) 'timestampPrecision': timestampPrecision,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -20459,7 +20433,7 @@ class TableListTablesView {
   core.Map<core.String, core.dynamic> toJson() {
     final privacyPolicy = this.privacyPolicy;
     final useLegacySql = this.useLegacySql;
-    return {'privacyPolicy': ?privacyPolicy, 'useLegacySql': ?useLegacySql};
+    return {if (privacyPolicy != null) 'privacyPolicy': privacyPolicy, if (useLegacySql != null) 'useLegacySql': useLegacySql};
   }
 }
 
@@ -20587,19 +20561,19 @@ class TableListTables {
     final type = this.type;
     final view = this.view;
     return {
-      'clustering': ?clustering,
-      'creationTime': ?creationTime,
-      'expirationTime': ?expirationTime,
-      'friendlyName': ?friendlyName,
-      'id': ?id,
-      'kind': ?kind,
-      'labels': ?labels,
-      'rangePartitioning': ?rangePartitioning,
-      'requirePartitionFilter': ?requirePartitionFilter,
-      'tableReference': ?tableReference,
-      'timePartitioning': ?timePartitioning,
-      'type': ?type,
-      'view': ?view,
+      if (clustering != null) 'clustering': clustering,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (expirationTime != null) 'expirationTime': expirationTime,
+      if (friendlyName != null) 'friendlyName': friendlyName,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (rangePartitioning != null) 'rangePartitioning': rangePartitioning,
+      if (requirePartitionFilter != null) 'requirePartitionFilter': requirePartitionFilter,
+      if (tableReference != null) 'tableReference': tableReference,
+      if (timePartitioning != null) 'timePartitioning': timePartitioning,
+      if (type != null) 'type': type,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -20651,11 +20625,11 @@ class TableList {
     final tables = this.tables;
     final totalItems = this.totalItems;
     return {
-      'etag': ?etag,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'tables': ?tables,
-      'totalItems': ?totalItems,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (tables != null) 'tables': tables,
+      if (totalItems != null) 'totalItems': totalItems,
     };
   }
 }
@@ -20727,12 +20701,12 @@ class TableMetadataCacheUsage {
     final tableType = this.tableType;
     final unusedReason = this.unusedReason;
     return {
-      'explanation': ?explanation,
-      'pruningStats': ?pruningStats,
-      'staleness': ?staleness,
-      'tableReference': ?tableReference,
-      'tableType': ?tableType,
-      'unusedReason': ?unusedReason,
+      if (explanation != null) 'explanation': explanation,
+      if (pruningStats != null) 'pruningStats': pruningStats,
+      if (staleness != null) 'staleness': staleness,
+      if (tableReference != null) 'tableReference': tableReference,
+      if (tableType != null) 'tableType': tableType,
+      if (unusedReason != null) 'unusedReason': unusedReason,
     };
   }
 }
@@ -20775,9 +20749,9 @@ class TableReference {
     final projectId = this.projectId;
     final tableId = this.tableId;
     return {
-      'datasetId': ?datasetId,
-      'projectId': ?projectId,
-      'tableId': ?tableId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (projectId != null) 'projectId': projectId,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -20856,11 +20830,11 @@ class TableReplicationInfo {
     final replicationStatus = this.replicationStatus;
     final sourceTable = this.sourceTable;
     return {
-      'replicatedSourceLastRefreshTime': ?replicatedSourceLastRefreshTime,
-      'replicationError': ?replicationError,
-      'replicationIntervalMs': ?replicationIntervalMs,
-      'replicationStatus': ?replicationStatus,
-      'sourceTable': ?sourceTable,
+      if (replicatedSourceLastRefreshTime != null) 'replicatedSourceLastRefreshTime': replicatedSourceLastRefreshTime,
+      if (replicationError != null) 'replicationError': replicationError,
+      if (replicationIntervalMs != null) 'replicationIntervalMs': replicationIntervalMs,
+      if (replicationStatus != null) 'replicationStatus': replicationStatus,
+      if (sourceTable != null) 'sourceTable': sourceTable,
     };
   }
 }
@@ -20885,7 +20859,7 @@ class TableRow {
 
   core.Map<core.String, core.dynamic> toJson() {
     final f = this.f;
-    return {'f': ?f};
+    return {if (f != null) 'f': f};
   }
 }
 
@@ -20921,7 +20895,7 @@ class TableSchema {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final foreignTypeInfo = this.foreignTypeInfo;
-    return {'fields': ?fields, 'foreignTypeInfo': ?foreignTypeInfo};
+    return {if (fields != null) 'fields': fields, if (foreignTypeInfo != null) 'foreignTypeInfo': foreignTypeInfo};
   }
 }
 
@@ -20987,10 +20961,10 @@ class TimePartitioning {
     final requirePartitionFilter = this.requirePartitionFilter;
     final type = this.type;
     return {
-      'expirationMs': ?expirationMs,
-      'field': ?field,
-      'requirePartitionFilter': ?requirePartitionFilter,
-      'type': ?type,
+      if (expirationMs != null) 'expirationMs': expirationMs,
+      if (field != null) 'field': field,
+      if (requirePartitionFilter != null) 'requirePartitionFilter': requirePartitionFilter,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -21938,107 +21912,107 @@ class TrainingOptions {
     final warmStart = this.warmStart;
     final xgboostVersion = this.xgboostVersion;
     return {
-      'activationFn': ?activationFn,
-      'adjustStepChanges': ?adjustStepChanges,
-      'approxGlobalFeatureContrib': ?approxGlobalFeatureContrib,
-      'autoArima': ?autoArima,
-      'autoArimaMaxOrder': ?autoArimaMaxOrder,
-      'autoArimaMinOrder': ?autoArimaMinOrder,
-      'autoClassWeights': ?autoClassWeights,
-      'batchSize': ?batchSize,
-      'boosterType': ?boosterType,
-      'budgetHours': ?budgetHours,
-      'calculatePValues': ?calculatePValues,
-      'categoryEncodingMethod': ?categoryEncodingMethod,
-      'cleanSpikesAndDips': ?cleanSpikesAndDips,
-      'colorSpace': ?colorSpace,
-      'colsampleBylevel': ?colsampleBylevel,
-      'colsampleBynode': ?colsampleBynode,
-      'colsampleBytree': ?colsampleBytree,
-      'contributionMetric': ?contributionMetric,
-      'dartNormalizeType': ?dartNormalizeType,
-      'dataFrequency': ?dataFrequency,
-      'dataSplitColumn': ?dataSplitColumn,
-      'dataSplitEvalFraction': ?dataSplitEvalFraction,
-      'dataSplitMethod': ?dataSplitMethod,
-      'decomposeTimeSeries': ?decomposeTimeSeries,
-      'dimensionIdColumns': ?dimensionIdColumns,
-      'distanceType': ?distanceType,
-      'dropout': ?dropout,
-      'earlyStop': ?earlyStop,
-      'enableGlobalExplain': ?enableGlobalExplain,
-      'endpointIdleTtl': ?endpointIdleTtl,
-      'feedbackType': ?feedbackType,
-      'fitIntercept': ?fitIntercept,
-      'forecastLimitLowerBound': ?forecastLimitLowerBound,
-      'forecastLimitUpperBound': ?forecastLimitUpperBound,
-      'hiddenUnits': ?hiddenUnits,
-      'holidayRegion': ?holidayRegion,
-      'holidayRegions': ?holidayRegions,
-      'horizon': ?horizon,
-      'hparamTuningObjectives': ?hparamTuningObjectives,
-      'huggingFaceModelId': ?huggingFaceModelId,
-      'includeDrift': ?includeDrift,
-      'initialLearnRate': ?initialLearnRate,
-      'inputLabelColumns': ?inputLabelColumns,
-      'instanceWeightColumn': ?instanceWeightColumn,
-      'integratedGradientsNumSteps': ?integratedGradientsNumSteps,
-      'isTestColumn': ?isTestColumn,
-      'itemColumn': ?itemColumn,
-      'kmeansInitializationColumn': ?kmeansInitializationColumn,
-      'kmeansInitializationMethod': ?kmeansInitializationMethod,
-      'l1RegActivation': ?l1RegActivation,
-      'l1Regularization': ?l1Regularization,
-      'l2Regularization': ?l2Regularization,
-      'labelClassWeights': ?labelClassWeights,
-      'learnRate': ?learnRate,
-      'learnRateStrategy': ?learnRateStrategy,
-      'lossType': ?lossType,
-      'machineType': ?machineType,
-      'maxIterations': ?maxIterations,
-      'maxParallelTrials': ?maxParallelTrials,
-      'maxReplicaCount': ?maxReplicaCount,
-      'maxTimeSeriesLength': ?maxTimeSeriesLength,
-      'maxTreeDepth': ?maxTreeDepth,
-      'minAprioriSupport': ?minAprioriSupport,
-      'minRelativeProgress': ?minRelativeProgress,
-      'minReplicaCount': ?minReplicaCount,
-      'minSplitLoss': ?minSplitLoss,
-      'minTimeSeriesLength': ?minTimeSeriesLength,
-      'minTreeChildWeight': ?minTreeChildWeight,
-      'modelGardenModelName': ?modelGardenModelName,
-      'modelRegistry': ?modelRegistry,
-      'modelUri': ?modelUri,
-      'nonSeasonalOrder': ?nonSeasonalOrder,
-      'numClusters': ?numClusters,
-      'numFactors': ?numFactors,
-      'numParallelTree': ?numParallelTree,
-      'numPrincipalComponents': ?numPrincipalComponents,
-      'numTrials': ?numTrials,
-      'optimizationStrategy': ?optimizationStrategy,
-      'optimizer': ?optimizer,
-      'pcaExplainedVarianceRatio': ?pcaExplainedVarianceRatio,
-      'pcaSolver': ?pcaSolver,
-      'reservationAffinityKey': ?reservationAffinityKey,
-      'reservationAffinityType': ?reservationAffinityType,
-      'reservationAffinityValues': ?reservationAffinityValues,
-      'sampledShapleyNumPaths': ?sampledShapleyNumPaths,
-      'scaleFeatures': ?scaleFeatures,
-      'standardizeFeatures': ?standardizeFeatures,
-      'subsample': ?subsample,
-      'tfVersion': ?tfVersion,
-      'timeSeriesDataColumn': ?timeSeriesDataColumn,
-      'timeSeriesIdColumn': ?timeSeriesIdColumn,
-      'timeSeriesIdColumns': ?timeSeriesIdColumns,
-      'timeSeriesLengthFraction': ?timeSeriesLengthFraction,
-      'timeSeriesTimestampColumn': ?timeSeriesTimestampColumn,
-      'treeMethod': ?treeMethod,
-      'trendSmoothingWindowSize': ?trendSmoothingWindowSize,
-      'userColumn': ?userColumn,
-      'vertexAiModelVersionAliases': ?vertexAiModelVersionAliases,
-      'walsAlpha': ?walsAlpha,
-      'warmStart': ?warmStart,
-      'xgboostVersion': ?xgboostVersion,
+      if (activationFn != null) 'activationFn': activationFn,
+      if (adjustStepChanges != null) 'adjustStepChanges': adjustStepChanges,
+      if (approxGlobalFeatureContrib != null) 'approxGlobalFeatureContrib': approxGlobalFeatureContrib,
+      if (autoArima != null) 'autoArima': autoArima,
+      if (autoArimaMaxOrder != null) 'autoArimaMaxOrder': autoArimaMaxOrder,
+      if (autoArimaMinOrder != null) 'autoArimaMinOrder': autoArimaMinOrder,
+      if (autoClassWeights != null) 'autoClassWeights': autoClassWeights,
+      if (batchSize != null) 'batchSize': batchSize,
+      if (boosterType != null) 'boosterType': boosterType,
+      if (budgetHours != null) 'budgetHours': budgetHours,
+      if (calculatePValues != null) 'calculatePValues': calculatePValues,
+      if (categoryEncodingMethod != null) 'categoryEncodingMethod': categoryEncodingMethod,
+      if (cleanSpikesAndDips != null) 'cleanSpikesAndDips': cleanSpikesAndDips,
+      if (colorSpace != null) 'colorSpace': colorSpace,
+      if (colsampleBylevel != null) 'colsampleBylevel': colsampleBylevel,
+      if (colsampleBynode != null) 'colsampleBynode': colsampleBynode,
+      if (colsampleBytree != null) 'colsampleBytree': colsampleBytree,
+      if (contributionMetric != null) 'contributionMetric': contributionMetric,
+      if (dartNormalizeType != null) 'dartNormalizeType': dartNormalizeType,
+      if (dataFrequency != null) 'dataFrequency': dataFrequency,
+      if (dataSplitColumn != null) 'dataSplitColumn': dataSplitColumn,
+      if (dataSplitEvalFraction != null) 'dataSplitEvalFraction': dataSplitEvalFraction,
+      if (dataSplitMethod != null) 'dataSplitMethod': dataSplitMethod,
+      if (decomposeTimeSeries != null) 'decomposeTimeSeries': decomposeTimeSeries,
+      if (dimensionIdColumns != null) 'dimensionIdColumns': dimensionIdColumns,
+      if (distanceType != null) 'distanceType': distanceType,
+      if (dropout != null) 'dropout': dropout,
+      if (earlyStop != null) 'earlyStop': earlyStop,
+      if (enableGlobalExplain != null) 'enableGlobalExplain': enableGlobalExplain,
+      if (endpointIdleTtl != null) 'endpointIdleTtl': endpointIdleTtl,
+      if (feedbackType != null) 'feedbackType': feedbackType,
+      if (fitIntercept != null) 'fitIntercept': fitIntercept,
+      if (forecastLimitLowerBound != null) 'forecastLimitLowerBound': forecastLimitLowerBound,
+      if (forecastLimitUpperBound != null) 'forecastLimitUpperBound': forecastLimitUpperBound,
+      if (hiddenUnits != null) 'hiddenUnits': hiddenUnits,
+      if (holidayRegion != null) 'holidayRegion': holidayRegion,
+      if (holidayRegions != null) 'holidayRegions': holidayRegions,
+      if (horizon != null) 'horizon': horizon,
+      if (hparamTuningObjectives != null) 'hparamTuningObjectives': hparamTuningObjectives,
+      if (huggingFaceModelId != null) 'huggingFaceModelId': huggingFaceModelId,
+      if (includeDrift != null) 'includeDrift': includeDrift,
+      if (initialLearnRate != null) 'initialLearnRate': initialLearnRate,
+      if (inputLabelColumns != null) 'inputLabelColumns': inputLabelColumns,
+      if (instanceWeightColumn != null) 'instanceWeightColumn': instanceWeightColumn,
+      if (integratedGradientsNumSteps != null) 'integratedGradientsNumSteps': integratedGradientsNumSteps,
+      if (isTestColumn != null) 'isTestColumn': isTestColumn,
+      if (itemColumn != null) 'itemColumn': itemColumn,
+      if (kmeansInitializationColumn != null) 'kmeansInitializationColumn': kmeansInitializationColumn,
+      if (kmeansInitializationMethod != null) 'kmeansInitializationMethod': kmeansInitializationMethod,
+      if (l1RegActivation != null) 'l1RegActivation': l1RegActivation,
+      if (l1Regularization != null) 'l1Regularization': l1Regularization,
+      if (l2Regularization != null) 'l2Regularization': l2Regularization,
+      if (labelClassWeights != null) 'labelClassWeights': labelClassWeights,
+      if (learnRate != null) 'learnRate': learnRate,
+      if (learnRateStrategy != null) 'learnRateStrategy': learnRateStrategy,
+      if (lossType != null) 'lossType': lossType,
+      if (machineType != null) 'machineType': machineType,
+      if (maxIterations != null) 'maxIterations': maxIterations,
+      if (maxParallelTrials != null) 'maxParallelTrials': maxParallelTrials,
+      if (maxReplicaCount != null) 'maxReplicaCount': maxReplicaCount,
+      if (maxTimeSeriesLength != null) 'maxTimeSeriesLength': maxTimeSeriesLength,
+      if (maxTreeDepth != null) 'maxTreeDepth': maxTreeDepth,
+      if (minAprioriSupport != null) 'minAprioriSupport': minAprioriSupport,
+      if (minRelativeProgress != null) 'minRelativeProgress': minRelativeProgress,
+      if (minReplicaCount != null) 'minReplicaCount': minReplicaCount,
+      if (minSplitLoss != null) 'minSplitLoss': minSplitLoss,
+      if (minTimeSeriesLength != null) 'minTimeSeriesLength': minTimeSeriesLength,
+      if (minTreeChildWeight != null) 'minTreeChildWeight': minTreeChildWeight,
+      if (modelGardenModelName != null) 'modelGardenModelName': modelGardenModelName,
+      if (modelRegistry != null) 'modelRegistry': modelRegistry,
+      if (modelUri != null) 'modelUri': modelUri,
+      if (nonSeasonalOrder != null) 'nonSeasonalOrder': nonSeasonalOrder,
+      if (numClusters != null) 'numClusters': numClusters,
+      if (numFactors != null) 'numFactors': numFactors,
+      if (numParallelTree != null) 'numParallelTree': numParallelTree,
+      if (numPrincipalComponents != null) 'numPrincipalComponents': numPrincipalComponents,
+      if (numTrials != null) 'numTrials': numTrials,
+      if (optimizationStrategy != null) 'optimizationStrategy': optimizationStrategy,
+      if (optimizer != null) 'optimizer': optimizer,
+      if (pcaExplainedVarianceRatio != null) 'pcaExplainedVarianceRatio': pcaExplainedVarianceRatio,
+      if (pcaSolver != null) 'pcaSolver': pcaSolver,
+      if (reservationAffinityKey != null) 'reservationAffinityKey': reservationAffinityKey,
+      if (reservationAffinityType != null) 'reservationAffinityType': reservationAffinityType,
+      if (reservationAffinityValues != null) 'reservationAffinityValues': reservationAffinityValues,
+      if (sampledShapleyNumPaths != null) 'sampledShapleyNumPaths': sampledShapleyNumPaths,
+      if (scaleFeatures != null) 'scaleFeatures': scaleFeatures,
+      if (standardizeFeatures != null) 'standardizeFeatures': standardizeFeatures,
+      if (subsample != null) 'subsample': subsample,
+      if (tfVersion != null) 'tfVersion': tfVersion,
+      if (timeSeriesDataColumn != null) 'timeSeriesDataColumn': timeSeriesDataColumn,
+      if (timeSeriesIdColumn != null) 'timeSeriesIdColumn': timeSeriesIdColumn,
+      if (timeSeriesIdColumns != null) 'timeSeriesIdColumns': timeSeriesIdColumns,
+      if (timeSeriesLengthFraction != null) 'timeSeriesLengthFraction': timeSeriesLengthFraction,
+      if (timeSeriesTimestampColumn != null) 'timeSeriesTimestampColumn': timeSeriesTimestampColumn,
+      if (treeMethod != null) 'treeMethod': treeMethod,
+      if (trendSmoothingWindowSize != null) 'trendSmoothingWindowSize': trendSmoothingWindowSize,
+      if (userColumn != null) 'userColumn': userColumn,
+      if (vertexAiModelVersionAliases != null) 'vertexAiModelVersionAliases': vertexAiModelVersionAliases,
+      if (walsAlpha != null) 'walsAlpha': walsAlpha,
+      if (warmStart != null) 'warmStart': warmStart,
+      if (xgboostVersion != null) 'xgboostVersion': xgboostVersion,
     };
   }
 }
@@ -22181,16 +22155,16 @@ class TrainingRun {
     final vertexAiModelId = this.vertexAiModelId;
     final vertexAiModelVersion = this.vertexAiModelVersion;
     return {
-      'classLevelGlobalExplanations': ?classLevelGlobalExplanations,
-      'dataSplitResult': ?dataSplitResult,
-      'evaluationMetrics': ?evaluationMetrics,
-      'modelLevelGlobalExplanation': ?modelLevelGlobalExplanation,
-      'results': ?results,
-      'startTime': ?startTime,
-      'trainingOptions': ?trainingOptions,
-      'trainingStartTime': ?trainingStartTime,
-      'vertexAiModelId': ?vertexAiModelId,
-      'vertexAiModelVersion': ?vertexAiModelVersion,
+      if (classLevelGlobalExplanations != null) 'classLevelGlobalExplanations': classLevelGlobalExplanations,
+      if (dataSplitResult != null) 'dataSplitResult': dataSplitResult,
+      if (evaluationMetrics != null) 'evaluationMetrics': evaluationMetrics,
+      if (modelLevelGlobalExplanation != null) 'modelLevelGlobalExplanation': modelLevelGlobalExplanation,
+      if (results != null) 'results': results,
+      if (startTime != null) 'startTime': startTime,
+      if (trainingOptions != null) 'trainingOptions': trainingOptions,
+      if (trainingStartTime != null) 'trainingStartTime': trainingStartTime,
+      if (vertexAiModelId != null) 'vertexAiModelId': vertexAiModelId,
+      if (vertexAiModelVersion != null) 'vertexAiModelVersion': vertexAiModelVersion,
     };
   }
 }
@@ -22209,7 +22183,7 @@ class TransactionInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final transactionId = this.transactionId;
-    return {'transactionId': ?transactionId};
+    return {if (transactionId != null) 'transactionId': transactionId};
   }
 }
 
@@ -22247,7 +22221,7 @@ class TransformColumn {
     final name = this.name;
     final transformSql = this.transformSql;
     final type = this.type;
-    return {'name': ?name, 'transformSql': ?transformSql, 'type': ?type};
+    return {if (name != null) 'name': name, if (transformSql != null) 'transformSql': transformSql, if (type != null) 'type': type};
   }
 }
 
@@ -22268,7 +22242,7 @@ class UndeleteDatasetRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deletionTime = this.deletionTime;
-    return {'deletionTime': ?deletionTime};
+    return {if (deletionTime != null) 'deletionTime': deletionTime};
   }
 }
 
@@ -22302,7 +22276,7 @@ class UserDefinedFunctionResource {
   core.Map<core.String, core.dynamic> toJson() {
     final inlineCode = this.inlineCode;
     final resourceUri = this.resourceUri;
-    return {'inlineCode': ?inlineCode, 'resourceUri': ?resourceUri};
+    return {if (inlineCode != null) 'inlineCode': inlineCode, if (resourceUri != null) 'resourceUri': resourceUri};
   }
 }
 
@@ -22364,9 +22338,9 @@ class VectorSearchStatistics {
     final indexUsageMode = this.indexUsageMode;
     final storedColumnsUsages = this.storedColumnsUsages;
     return {
-      'indexUnusedReasons': ?indexUnusedReasons,
-      'indexUsageMode': ?indexUsageMode,
-      'storedColumnsUsages': ?storedColumnsUsages,
+      if (indexUnusedReasons != null) 'indexUnusedReasons': indexUnusedReasons,
+      if (indexUsageMode != null) 'indexUsageMode': indexUsageMode,
+      if (storedColumnsUsages != null) 'storedColumnsUsages': storedColumnsUsages,
     };
   }
 }
@@ -22449,12 +22423,12 @@ class ViewDefinition {
     final useLegacySql = this.useLegacySql;
     final userDefinedFunctionResources = this.userDefinedFunctionResources;
     return {
-      'foreignDefinitions': ?foreignDefinitions,
-      'privacyPolicy': ?privacyPolicy,
-      'query': ?query,
-      'useExplicitColumnNames': ?useExplicitColumnNames,
-      'useLegacySql': ?useLegacySql,
-      'userDefinedFunctionResources': ?userDefinedFunctionResources,
+      if (foreignDefinitions != null) 'foreignDefinitions': foreignDefinitions,
+      if (privacyPolicy != null) 'privacyPolicy': privacyPolicy,
+      if (query != null) 'query': query,
+      if (useExplicitColumnNames != null) 'useExplicitColumnNames': useExplicitColumnNames,
+      if (useLegacySql != null) 'useLegacySql': useLegacySql,
+      if (userDefinedFunctionResources != null) 'userDefinedFunctionResources': userDefinedFunctionResources,
     };
   }
 }

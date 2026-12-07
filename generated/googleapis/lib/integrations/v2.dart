@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class IntegrationsApi {
@@ -112,7 +112,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -184,9 +184,9 @@ class ProjectsLocationsIntegrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'triggerId': ?triggerId == null ? null : [triggerId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (triggerId != null) 'triggerId': [triggerId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':execute';
@@ -232,7 +232,7 @@ class ProjectsLocationsIntegrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -279,7 +279,7 @@ class ProjectsLocationsIntegrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -326,7 +326,7 @@ class ProjectsLocationsIntegrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':generateJavascript';
@@ -371,7 +371,7 @@ class ProjectsLocationsIntegrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':recommendTasks';
@@ -429,10 +429,10 @@ class ProjectsLocationsIntegrationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'scheduleTime': ?scheduleTime == null ? null : [scheduleTime],
-      'triggerId': ?triggerId == null ? null : [triggerId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (scheduleTime != null) 'scheduleTime': [scheduleTime],
+      if (triggerId != null) 'triggerId': [triggerId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':schedule';
@@ -507,11 +507,11 @@ class ProjectsLocationsIntegrationsExecutionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/executions';
@@ -550,7 +550,7 @@ class ProjectsLocationsIntegrationsExecutionsResource {
   async.Future<GoogleCloudIntegrationsV2DuetTroubleshootExecutionResponse>
   troubleshoot(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':troubleshoot';
@@ -597,7 +597,7 @@ class ProjectsLocationsIntegrationsExecutionsTaskExecutionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -654,7 +654,7 @@ class GoogleCloudIntegrationsV2AttemptStats {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -698,8 +698,8 @@ class GoogleCloudIntegrationsV2CloudLoggingDetails {
     final cloudLoggingSeverity = this.cloudLoggingSeverity;
     final enableCloudLogging = this.enableCloudLogging;
     return {
-      'cloudLoggingSeverity': ?cloudLoggingSeverity,
-      'enableCloudLogging': ?enableCloudLogging,
+      if (cloudLoggingSeverity != null) 'cloudLoggingSeverity': cloudLoggingSeverity,
+      if (enableCloudLogging != null) 'enableCloudLogging': enableCloudLogging,
     };
   }
 }
@@ -720,7 +720,7 @@ class GoogleCloudIntegrationsV2DuetBooleanParameterArray {
 
   core.Map<core.String, core.dynamic> toJson() {
     final booleanValues = this.booleanValues;
-    return {'booleanValues': ?booleanValues};
+    return {if (booleanValues != null) 'booleanValues': booleanValues};
   }
 }
 
@@ -769,10 +769,10 @@ class GoogleCloudIntegrationsV2DuetCloudSchedulerConfig {
     final location = this.location;
     final serviceAccountEmail = this.serviceAccountEmail;
     return {
-      'cronTab': ?cronTab,
-      'errorMessage': ?errorMessage,
-      'location': ?location,
-      'serviceAccountEmail': ?serviceAccountEmail,
+      if (cronTab != null) 'cronTab': cronTab,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (location != null) 'location': location,
+      if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail,
     };
   }
 }
@@ -793,7 +793,7 @@ class GoogleCloudIntegrationsV2DuetDoubleParameterArray {
 
   core.Map<core.String, core.dynamic> toJson() {
     final doubleValues = this.doubleValues;
-    return {'doubleValues': ?doubleValues};
+    return {if (doubleValues != null) 'doubleValues': doubleValues};
   }
 }
 
@@ -861,11 +861,11 @@ class GoogleCloudIntegrationsV2DuetErrorCatcherConfig {
     final label = this.label;
     final startErrorTasks = this.startErrorTasks;
     return {
-      'description': ?description,
-      'errorCatcherId': ?errorCatcherId,
-      'errorCatcherNumber': ?errorCatcherNumber,
-      'label': ?label,
-      'startErrorTasks': ?startErrorTasks,
+      if (description != null) 'description': description,
+      if (errorCatcherId != null) 'errorCatcherId': errorCatcherId,
+      if (errorCatcherNumber != null) 'errorCatcherNumber': errorCatcherNumber,
+      if (label != null) 'label': label,
+      if (startErrorTasks != null) 'startErrorTasks': startErrorTasks,
     };
   }
 }
@@ -899,7 +899,7 @@ class GoogleCloudIntegrationsV2DuetEventParameter {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -937,8 +937,8 @@ class GoogleCloudIntegrationsV2DuetGenerateIntegrationBranchRequest {
     final integrationBranchRequest = this.integrationBranchRequest;
     final prompt = this.prompt;
     return {
-      'integrationBranchRequest': ?integrationBranchRequest,
-      'prompt': ?prompt,
+      if (integrationBranchRequest != null) 'integrationBranchRequest': integrationBranchRequest,
+      if (prompt != null) 'prompt': prompt,
     };
   }
 }
@@ -965,7 +965,7 @@ class GoogleCloudIntegrationsV2DuetGenerateIntegrationBranchResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final integrationBranch = this.integrationBranch;
-    return {'integrationBranch': ?integrationBranch};
+    return {if (integrationBranch != null) 'integrationBranch': integrationBranch};
   }
 }
 
@@ -995,7 +995,7 @@ class GoogleCloudIntegrationsV2DuetGenerateIntegrationDocumentRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final integrationDocumentRequest = this.integrationDocumentRequest;
-    return {'integrationDocumentRequest': ?integrationDocumentRequest};
+    return {if (integrationDocumentRequest != null) 'integrationDocumentRequest': integrationDocumentRequest};
   }
 }
 
@@ -1014,7 +1014,7 @@ class GoogleCloudIntegrationsV2DuetGenerateIntegrationDocumentResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
-    return {'document': ?document};
+    return {if (document != null) 'document': document};
   }
 }
 
@@ -1048,7 +1048,7 @@ class GoogleCloudIntegrationsV2DuetGenerateIntegrationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final copilotEnabled = this.copilotEnabled;
     final prompt = this.prompt;
-    return {'copilotEnabled': ?copilotEnabled, 'prompt': ?prompt};
+    return {if (copilotEnabled != null) 'copilotEnabled': copilotEnabled, if (prompt != null) 'prompt': prompt};
   }
 }
 
@@ -1077,7 +1077,7 @@ class GoogleCloudIntegrationsV2DuetGenerateIntegrationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final skeletonIntegrations = this.skeletonIntegrations;
-    return {'skeletonIntegrations': ?skeletonIntegrations};
+    return {if (skeletonIntegrations != null) 'skeletonIntegrations': skeletonIntegrations};
   }
 }
 
@@ -1113,7 +1113,7 @@ class GoogleCloudIntegrationsV2DuetGenerateJavascriptRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final javascriptRequest = this.javascriptRequest;
     final prompt = this.prompt;
-    return {'javascriptRequest': ?javascriptRequest, 'prompt': ?prompt};
+    return {if (javascriptRequest != null) 'javascriptRequest': javascriptRequest, if (prompt != null) 'prompt': prompt};
   }
 }
 
@@ -1142,7 +1142,7 @@ class GoogleCloudIntegrationsV2DuetGenerateJavascriptResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final recommendations = this.recommendations;
-    return {'recommendations': ?recommendations};
+    return {if (recommendations != null) 'recommendations': recommendations};
   }
 }
 
@@ -1162,7 +1162,7 @@ class GoogleCloudIntegrationsV2DuetIntParameterArray {
 
   core.Map<core.String, core.dynamic> toJson() {
     final intValues = this.intValues;
-    return {'intValues': ?intValues};
+    return {if (intValues != null) 'intValues': intValues};
   }
 }
 
@@ -1217,10 +1217,10 @@ class GoogleCloudIntegrationsV2DuetIntegrationBranch {
     final integrationParameters = this.integrationParameters;
     final taskConfigs = this.taskConfigs;
     return {
-      'branchCondition': ?branchCondition,
-      'explanation': ?explanation,
-      'integrationParameters': ?integrationParameters,
-      'taskConfigs': ?taskConfigs,
+      if (branchCondition != null) 'branchCondition': branchCondition,
+      if (explanation != null) 'explanation': explanation,
+      if (integrationParameters != null) 'integrationParameters': integrationParameters,
+      if (taskConfigs != null) 'taskConfigs': taskConfigs,
     };
   }
 }
@@ -1274,9 +1274,9 @@ class GoogleCloudIntegrationsV2DuetIntegrationBranchRequest {
     final integrationParameters = this.integrationParameters;
     final taskConfigs = this.taskConfigs;
     return {
-      'branchCondition': ?branchCondition,
-      'integrationParameters': ?integrationParameters,
-      'taskConfigs': ?taskConfigs,
+      if (branchCondition != null) 'branchCondition': branchCondition,
+      if (integrationParameters != null) 'integrationParameters': integrationParameters,
+      if (taskConfigs != null) 'taskConfigs': taskConfigs,
     };
   }
 }
@@ -1323,7 +1323,7 @@ class GoogleCloudIntegrationsV2DuetIntegrationConfigParameter {
   core.Map<core.String, core.dynamic> toJson() {
     final parameter = this.parameter;
     final value = this.value;
-    return {'parameter': ?parameter, 'value': ?value};
+    return {if (parameter != null) 'parameter': parameter, if (value != null) 'value': value};
   }
 }
 
@@ -1351,7 +1351,7 @@ class GoogleCloudIntegrationsV2DuetIntegrationDocumentRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final integrationVersion = this.integrationVersion;
-    return {'integrationVersion': ?integrationVersion};
+    return {if (integrationVersion != null) 'integrationVersion': integrationVersion};
   }
 }
 
@@ -1456,14 +1456,14 @@ class GoogleCloudIntegrationsV2DuetIntegrationParameter {
     final jsonSchema = this.jsonSchema;
     final key = this.key;
     return {
-      'dataType': ?dataType,
-      'defaultValue': ?defaultValue,
-      'description': ?description,
-      'displayName': ?displayName,
-      'inputOutputType': ?inputOutputType,
-      'isTransient': ?isTransient,
-      'jsonSchema': ?jsonSchema,
-      'key': ?key,
+      if (dataType != null) 'dataType': dataType,
+      if (defaultValue != null) 'defaultValue': defaultValue,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (inputOutputType != null) 'inputOutputType': inputOutputType,
+      if (isTransient != null) 'isTransient': isTransient,
+      if (jsonSchema != null) 'jsonSchema': jsonSchema,
+      if (key != null) 'key': key,
     };
   }
 }
@@ -1509,10 +1509,10 @@ class GoogleCloudIntegrationsV2DuetIntegrationSkeleton {
     final name = this.name;
     final tag = this.tag;
     return {
-      'explanation': ?explanation,
-      'integrationVersion': ?integrationVersion,
-      'name': ?name,
-      'tag': ?tag,
+      if (explanation != null) 'explanation': explanation,
+      if (integrationVersion != null) 'integrationVersion': integrationVersion,
+      if (name != null) 'name': name,
+      if (tag != null) 'tag': tag,
     };
   }
 }
@@ -1674,16 +1674,16 @@ class GoogleCloudIntegrationsV2DuetIntegrationVersion {
     final triggerConfigs = this.triggerConfigs;
     final userLabel = this.userLabel;
     return {
-      'description': ?description,
-      'errorCatcherConfigs': ?errorCatcherConfigs,
-      'integrationConfigParameters': ?integrationConfigParameters,
-      'integrationParameters': ?integrationParameters,
-      'name': ?name,
-      'snapshotNumber': ?snapshotNumber,
-      'state': ?state,
-      'taskConfigs': ?taskConfigs,
-      'triggerConfigs': ?triggerConfigs,
-      'userLabel': ?userLabel,
+      if (description != null) 'description': description,
+      if (errorCatcherConfigs != null) 'errorCatcherConfigs': errorCatcherConfigs,
+      if (integrationConfigParameters != null) 'integrationConfigParameters': integrationConfigParameters,
+      if (integrationParameters != null) 'integrationParameters': integrationParameters,
+      if (name != null) 'name': name,
+      if (snapshotNumber != null) 'snapshotNumber': snapshotNumber,
+      if (state != null) 'state': state,
+      if (taskConfigs != null) 'taskConfigs': taskConfigs,
+      if (triggerConfigs != null) 'triggerConfigs': triggerConfigs,
+      if (userLabel != null) 'userLabel': userLabel,
     };
   }
 }
@@ -1734,9 +1734,9 @@ class GoogleCloudIntegrationsV2DuetJavascriptRecommendation {
     final integrationParameters = this.integrationParameters;
     final taskConfig = this.taskConfig;
     return {
-      'explanation': ?explanation,
-      'integrationParameters': ?integrationParameters,
-      'taskConfig': ?taskConfig,
+      if (explanation != null) 'explanation': explanation,
+      if (integrationParameters != null) 'integrationParameters': integrationParameters,
+      if (taskConfig != null) 'taskConfig': taskConfig,
     };
   }
 }
@@ -1791,10 +1791,10 @@ class GoogleCloudIntegrationsV2DuetJavascriptRequest {
     final taskId = this.taskId;
     final useCurrentScript = this.useCurrentScript;
     return {
-      'copilotEnabled': ?copilotEnabled,
-      'integrationVersion': ?integrationVersion,
-      'taskId': ?taskId,
-      'useCurrentScript': ?useCurrentScript,
+      if (copilotEnabled != null) 'copilotEnabled': copilotEnabled,
+      if (integrationVersion != null) 'integrationVersion': integrationVersion,
+      if (taskId != null) 'taskId': taskId,
+      if (useCurrentScript != null) 'useCurrentScript': useCurrentScript,
     };
   }
 }
@@ -1842,11 +1842,11 @@ class GoogleCloudIntegrationsV2DuetNextTask {
     final taskConfigId = this.taskConfigId;
     final taskId = this.taskId;
     return {
-      'condition': ?condition,
-      'description': ?description,
-      'displayName': ?displayName,
-      'taskConfigId': ?taskConfigId,
-      'taskId': ?taskId,
+      if (condition != null) 'condition': condition,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (taskConfigId != null) 'taskConfigId': taskConfigId,
+      if (taskId != null) 'taskId': taskId,
     };
   }
 }
@@ -1882,7 +1882,7 @@ class GoogleCloudIntegrationsV2DuetRecommendTasksRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final prompt = this.prompt;
     final replaceTaskRequest = this.replaceTaskRequest;
-    return {'prompt': ?prompt, 'replaceTaskRequest': ?replaceTaskRequest};
+    return {if (prompt != null) 'prompt': prompt, if (replaceTaskRequest != null) 'replaceTaskRequest': replaceTaskRequest};
   }
 }
 
@@ -1923,8 +1923,8 @@ class GoogleCloudIntegrationsV2DuetRecommendTasksResponse {
     final taskConfigs = this.taskConfigs;
     final taskResponseStatuses = this.taskResponseStatuses;
     return {
-      'taskConfigs': ?taskConfigs,
-      'taskResponseStatuses': ?taskResponseStatuses,
+      if (taskConfigs != null) 'taskConfigs': taskConfigs,
+      if (taskResponseStatuses != null) 'taskResponseStatuses': taskResponseStatuses,
     };
   }
 }
@@ -1968,9 +1968,9 @@ class GoogleCloudIntegrationsV2DuetReplaceTaskRequest {
     final taskConfig = this.taskConfig;
     final taskTypes = this.taskTypes;
     return {
-      'copilotEnabled': ?copilotEnabled,
-      'taskConfig': ?taskConfig,
-      'taskTypes': ?taskTypes,
+      if (copilotEnabled != null) 'copilotEnabled': copilotEnabled,
+      if (taskConfig != null) 'taskConfig': taskConfig,
+      if (taskTypes != null) 'taskTypes': taskTypes,
     };
   }
 }
@@ -1991,7 +1991,7 @@ class GoogleCloudIntegrationsV2DuetStringParameterArray {
 
   core.Map<core.String, core.dynamic> toJson() {
     final stringValues = this.stringValues;
-    return {'stringValues': ?stringValues};
+    return {if (stringValues != null) 'stringValues': stringValues};
   }
 }
 
@@ -2104,14 +2104,14 @@ class GoogleCloudIntegrationsV2DuetTaskConfig {
     final task = this.task;
     final taskId = this.taskId;
     return {
-      'description': ?description,
-      'displayName': ?displayName,
-      'errorCatcherId': ?errorCatcherId,
-      'externalTaskType': ?externalTaskType,
-      'nextTasks': ?nextTasks,
-      'parameters': ?parameters,
-      'task': ?task,
-      'taskId': ?taskId,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (errorCatcherId != null) 'errorCatcherId': errorCatcherId,
+      if (externalTaskType != null) 'externalTaskType': externalTaskType,
+      if (nextTasks != null) 'nextTasks': nextTasks,
+      if (parameters != null) 'parameters': parameters,
+      if (task != null) 'task': task,
+      if (taskId != null) 'taskId': taskId,
     };
   }
 }
@@ -2149,9 +2149,9 @@ class GoogleCloudIntegrationsV2DuetTaskResponseStatus {
     final httpCode = this.httpCode;
     final taskType = this.taskType;
     return {
-      'errorMessage': ?errorMessage,
-      'httpCode': ?httpCode,
-      'taskType': ?taskType,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (httpCode != null) 'httpCode': httpCode,
+      if (taskType != null) 'taskType': taskType,
     };
   }
 }
@@ -2311,18 +2311,18 @@ class GoogleCloudIntegrationsV2DuetTriggerConfig {
     final triggerNumber = this.triggerNumber;
     final triggerType = this.triggerType;
     return {
-      'cloudSchedulerConfig': ?cloudSchedulerConfig,
-      'description': ?description,
-      'errorCatcherId': ?errorCatcherId,
-      'inputVariables': ?inputVariables,
-      'label': ?label,
-      'outputVariables': ?outputVariables,
-      'properties': ?properties,
-      'startTasks': ?startTasks,
-      'trigger': ?trigger,
-      'triggerId': ?triggerId,
-      'triggerNumber': ?triggerNumber,
-      'triggerType': ?triggerType,
+      if (cloudSchedulerConfig != null) 'cloudSchedulerConfig': cloudSchedulerConfig,
+      if (description != null) 'description': description,
+      if (errorCatcherId != null) 'errorCatcherId': errorCatcherId,
+      if (inputVariables != null) 'inputVariables': inputVariables,
+      if (label != null) 'label': label,
+      if (outputVariables != null) 'outputVariables': outputVariables,
+      if (properties != null) 'properties': properties,
+      if (startTasks != null) 'startTasks': startTasks,
+      if (trigger != null) 'trigger': trigger,
+      if (triggerId != null) 'triggerId': triggerId,
+      if (triggerNumber != null) 'triggerNumber': triggerNumber,
+      if (triggerType != null) 'triggerType': triggerType,
     };
   }
 }
@@ -2345,7 +2345,7 @@ class GoogleCloudIntegrationsV2DuetTriggerConfigVariables {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -2395,11 +2395,11 @@ class GoogleCloudIntegrationsV2DuetTroubleshootExecutionResponse {
     final executionId = this.executionId;
     final rootCause = this.rootCause;
     return {
-      'detailedExplanation': ?detailedExplanation,
-      'displayMessage': ?displayMessage,
-      'errorMessage': ?errorMessage,
-      'executionId': ?executionId,
-      'rootCause': ?rootCause,
+      if (detailedExplanation != null) 'detailedExplanation': detailedExplanation,
+      if (displayMessage != null) 'displayMessage': displayMessage,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (executionId != null) 'executionId': executionId,
+      if (rootCause != null) 'rootCause': rootCause,
     };
   }
 }
@@ -2485,15 +2485,15 @@ class GoogleCloudIntegrationsV2DuetValueType {
     final stringArray = this.stringArray;
     final stringValue = this.stringValue;
     return {
-      'booleanArray': ?booleanArray,
-      'booleanValue': ?booleanValue,
-      'doubleArray': ?doubleArray,
-      'doubleValue': ?doubleValue,
-      'intArray': ?intArray,
-      'intValue': ?intValue,
-      'jsonValue': ?jsonValue,
-      'stringArray': ?stringArray,
-      'stringValue': ?stringValue,
+      if (booleanArray != null) 'booleanArray': booleanArray,
+      if (booleanValue != null) 'booleanValue': booleanValue,
+      if (doubleArray != null) 'doubleArray': doubleArray,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (intArray != null) 'intArray': intArray,
+      if (intValue != null) 'intValue': intValue,
+      if (jsonValue != null) 'jsonValue': jsonValue,
+      if (stringArray != null) 'stringArray': stringArray,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -2656,20 +2656,20 @@ class GoogleCloudIntegrationsV2Execution {
     final triggerId = this.triggerId;
     final updateTime = this.updateTime;
     return {
-      'cloudLoggingDetails': ?cloudLoggingDetails,
-      'containTaskVariables': ?containTaskVariables,
-      'createTime': ?createTime,
-      'executionAttemptStats': ?executionAttemptStats,
-      'integrationVersionNumber': ?integrationVersionNumber,
-      'integrationVersionUserLabel': ?integrationVersionUserLabel,
-      'name': ?name,
-      'replayInfo': ?replayInfo,
-      'requestVariables': ?requestVariables,
-      'responseVariables': ?responseVariables,
-      'state': ?state,
-      'taskExecutions': ?taskExecutions,
-      'triggerId': ?triggerId,
-      'updateTime': ?updateTime,
+      if (cloudLoggingDetails != null) 'cloudLoggingDetails': cloudLoggingDetails,
+      if (containTaskVariables != null) 'containTaskVariables': containTaskVariables,
+      if (createTime != null) 'createTime': createTime,
+      if (executionAttemptStats != null) 'executionAttemptStats': executionAttemptStats,
+      if (integrationVersionNumber != null) 'integrationVersionNumber': integrationVersionNumber,
+      if (integrationVersionUserLabel != null) 'integrationVersionUserLabel': integrationVersionUserLabel,
+      if (name != null) 'name': name,
+      if (replayInfo != null) 'replayInfo': replayInfo,
+      if (requestVariables != null) 'requestVariables': requestVariables,
+      if (responseVariables != null) 'responseVariables': responseVariables,
+      if (state != null) 'state': state,
+      if (taskExecutions != null) 'taskExecutions': taskExecutions,
+      if (triggerId != null) 'triggerId': triggerId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2720,10 +2720,10 @@ class GoogleCloudIntegrationsV2ExecutionReplayInfo {
     final replayReason = this.replayReason;
     final replayedExecutionIds = this.replayedExecutionIds;
     return {
-      'originalExecutionId': ?originalExecutionId,
-      'replayMode': ?replayMode,
-      'replayReason': ?replayReason,
-      'replayedExecutionIds': ?replayedExecutionIds,
+      if (originalExecutionId != null) 'originalExecutionId': originalExecutionId,
+      if (replayMode != null) 'replayMode': replayMode,
+      if (replayReason != null) 'replayReason': replayReason,
+      if (replayedExecutionIds != null) 'replayedExecutionIds': replayedExecutionIds,
     };
   }
 }
@@ -2758,7 +2758,7 @@ class GoogleCloudIntegrationsV2ListExecutionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final executions = this.executions;
     final nextPageToken = this.nextPageToken;
-    return {'executions': ?executions, 'nextPageToken': ?nextPageToken};
+    return {if (executions != null) 'executions': executions, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2821,10 +2821,10 @@ class GoogleCloudIntegrationsV2TaskExecution {
     final taskExecutionMetadata = this.taskExecutionMetadata;
     final variables = this.variables;
     return {
-      'name': ?name,
-      'taskExecutionDetails': ?taskExecutionDetails,
-      'taskExecutionMetadata': ?taskExecutionMetadata,
-      'variables': ?variables,
+      if (name != null) 'name': name,
+      if (taskExecutionDetails != null) 'taskExecutionDetails': taskExecutionDetails,
+      if (taskExecutionMetadata != null) 'taskExecutionMetadata': taskExecutionMetadata,
+      if (variables != null) 'variables': variables,
     };
   }
 }
@@ -2881,9 +2881,9 @@ class GoogleCloudIntegrationsV2TaskExecutionDetails {
     final taskExecutionState = this.taskExecutionState;
     final taskNumber = this.taskNumber;
     return {
-      'taskAttemptStats': ?taskAttemptStats,
-      'taskExecutionState': ?taskExecutionState,
-      'taskNumber': ?taskNumber,
+      if (taskAttemptStats != null) 'taskAttemptStats': taskAttemptStats,
+      if (taskExecutionState != null) 'taskExecutionState': taskExecutionState,
+      if (taskNumber != null) 'taskNumber': taskNumber,
     };
   }
 }
@@ -2961,14 +2961,14 @@ class GoogleCloudIntegrationsV2TaskExecutionTaskExecutionMetadata {
     final taskLabel = this.taskLabel;
     final taskNumber = this.taskNumber;
     return {
-      'ancestorIterationNumbers': ?ancestorIterationNumbers,
-      'ancestorTaskNumbers': ?ancestorTaskNumbers,
-      'executionAttempt': ?executionAttempt,
-      'privateIntegrationName': ?privateIntegrationName,
-      'task': ?task,
-      'taskAttempt': ?taskAttempt,
-      'taskLabel': ?taskLabel,
-      'taskNumber': ?taskNumber,
+      if (ancestorIterationNumbers != null) 'ancestorIterationNumbers': ancestorIterationNumbers,
+      if (ancestorTaskNumbers != null) 'ancestorTaskNumbers': ancestorTaskNumbers,
+      if (executionAttempt != null) 'executionAttempt': executionAttempt,
+      if (privateIntegrationName != null) 'privateIntegrationName': privateIntegrationName,
+      if (task != null) 'task': task,
+      if (taskAttempt != null) 'taskAttempt': taskAttempt,
+      if (taskLabel != null) 'taskLabel': taskLabel,
+      if (taskNumber != null) 'taskNumber': taskNumber,
     };
   }
 }

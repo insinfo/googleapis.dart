@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// DoubleClick Bid Manager API allows users to manage and create campaigns and
@@ -93,7 +93,7 @@ class QueriesResource {
   async.Future<Query> create(Query request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'queries';
@@ -123,7 +123,7 @@ class QueriesResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String queryId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'queries/' + commons.escapeVariable('$queryId');
@@ -154,7 +154,7 @@ class QueriesResource {
   /// this method will complete with the same error.
   async.Future<Query> get(core.String queryId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'queries/' + commons.escapeVariable('$queryId');
@@ -201,10 +201,10 @@ class QueriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'queries';
@@ -250,8 +250,8 @@ class QueriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'synchronous': ?synchronous == null ? null : ['${synchronous}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (synchronous != null) 'synchronous': ['${synchronous}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'queries/' + commons.escapeVariable('$queryId') + ':run';
@@ -295,7 +295,7 @@ class QueriesReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -349,10 +349,10 @@ class QueriesReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'queries/' + commons.escapeVariable('$queryId') + '/reports';
@@ -438,9 +438,9 @@ class DataRange {
     final customStartDate = this.customStartDate;
     final range = this.range;
     return {
-      'customEndDate': ?customEndDate,
-      'customStartDate': ?customStartDate,
-      'range': ?range,
+      if (customEndDate != null) 'customEndDate': customEndDate,
+      if (customStartDate != null) 'customStartDate': customStartDate,
+      if (range != null) 'range': range,
     };
   }
 }
@@ -479,7 +479,7 @@ class FilterPair {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final value = this.value;
-    return {'type': ?type, 'value': ?value};
+    return {if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -511,7 +511,7 @@ class ListQueriesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final queries = this.queries;
-    return {'nextPageToken': ?nextPageToken, 'queries': ?queries};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (queries != null) 'queries': queries};
   }
 }
 
@@ -543,7 +543,7 @@ class ListReportsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reports = this.reports;
-    return {'nextPageToken': ?nextPageToken, 'reports': ?reports};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reports != null) 'reports': reports};
   }
 }
 
@@ -566,7 +566,7 @@ class Options {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeOnlyTargetedUserLists = this.includeOnlyTargetedUserLists;
-    return {'includeOnlyTargetedUserLists': ?includeOnlyTargetedUserLists};
+    return {if (includeOnlyTargetedUserLists != null) 'includeOnlyTargetedUserLists': includeOnlyTargetedUserLists};
   }
 }
 
@@ -649,11 +649,11 @@ class Parameters {
     final options = this.options;
     final type = this.type;
     return {
-      'filters': ?filters,
-      'groupBys': ?groupBys,
-      'metrics': ?metrics,
-      'options': ?options,
-      'type': ?type,
+      if (filters != null) 'filters': filters,
+      if (groupBys != null) 'groupBys': groupBys,
+      if (metrics != null) 'metrics': metrics,
+      if (options != null) 'options': options,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -705,10 +705,10 @@ class Query {
     final queryId = this.queryId;
     final schedule = this.schedule;
     return {
-      'metadata': ?metadata,
-      'params': ?params,
-      'queryId': ?queryId,
-      'schedule': ?schedule,
+      if (metadata != null) 'metadata': metadata,
+      if (params != null) 'params': params,
+      if (queryId != null) 'queryId': queryId,
+      if (schedule != null) 'schedule': schedule,
     };
   }
 }
@@ -779,11 +779,11 @@ class QueryMetadata {
     final shareEmailAddress = this.shareEmailAddress;
     final title = this.title;
     return {
-      'dataRange': ?dataRange,
-      'format': ?format,
-      'sendNotification': ?sendNotification,
-      'shareEmailAddress': ?shareEmailAddress,
-      'title': ?title,
+      if (dataRange != null) 'dataRange': dataRange,
+      if (format != null) 'format': format,
+      if (sendNotification != null) 'sendNotification': sendNotification,
+      if (shareEmailAddress != null) 'shareEmailAddress': shareEmailAddress,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -853,10 +853,10 @@ class QuerySchedule {
     final nextRunTimezoneCode = this.nextRunTimezoneCode;
     final startDate = this.startDate;
     return {
-      'endDate': ?endDate,
-      'frequency': ?frequency,
-      'nextRunTimezoneCode': ?nextRunTimezoneCode,
-      'startDate': ?startDate,
+      if (endDate != null) 'endDate': endDate,
+      if (frequency != null) 'frequency': frequency,
+      if (nextRunTimezoneCode != null) 'nextRunTimezoneCode': nextRunTimezoneCode,
+      if (startDate != null) 'startDate': startDate,
     };
   }
 }
@@ -897,7 +897,7 @@ class Report {
     final key = this.key;
     final metadata = this.metadata;
     final params = this.params;
-    return {'key': ?key, 'metadata': ?metadata, 'params': ?params};
+    return {if (key != null) 'key': key, if (metadata != null) 'metadata': metadata, if (params != null) 'params': params};
   }
 }
 
@@ -924,7 +924,7 @@ class ReportKey {
   core.Map<core.String, core.dynamic> toJson() {
     final queryId = this.queryId;
     final reportId = this.reportId;
-    return {'queryId': ?queryId, 'reportId': ?reportId};
+    return {if (queryId != null) 'queryId': queryId, if (reportId != null) 'reportId': reportId};
   }
 }
 
@@ -981,10 +981,10 @@ class ReportMetadata {
     final reportDataStartDate = this.reportDataStartDate;
     final status = this.status;
     return {
-      'googleCloudStoragePath': ?googleCloudStoragePath,
-      'reportDataEndDate': ?reportDataEndDate,
-      'reportDataStartDate': ?reportDataStartDate,
-      'status': ?status,
+      if (googleCloudStoragePath != null) 'googleCloudStoragePath': googleCloudStoragePath,
+      if (reportDataEndDate != null) 'reportDataEndDate': reportDataEndDate,
+      if (reportDataStartDate != null) 'reportDataStartDate': reportDataStartDate,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -1032,7 +1032,7 @@ class ReportStatus {
     final finishTime = this.finishTime;
     final format = this.format;
     final state = this.state;
-    return {'finishTime': ?finishTime, 'format': ?format, 'state': ?state};
+    return {if (finishTime != null) 'finishTime': finishTime, if (format != null) 'format': format, if (state != null) 'state': state};
   }
 }
 
@@ -1056,6 +1056,6 @@ class RunQueryRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataRange = this.dataRange;
-    return {'dataRange': ?dataRange};
+    return {if (dataRange != null) 'dataRange': dataRange};
   }
 }

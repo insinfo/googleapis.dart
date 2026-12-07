@@ -34,12 +34,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Notifies Google Web Search when your web pages change.
@@ -94,8 +94,8 @@ class UrlNotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'url': ?url == null ? null : [url],
-      'fields': ?$fields == null ? null : [$fields],
+      if (url != null) 'url': [url],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v3/urlNotifications/metadata';
@@ -132,7 +132,7 @@ class UrlNotificationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v3/urlNotifications:publish';
@@ -168,7 +168,7 @@ class PublishUrlNotificationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final urlNotificationMetadata = this.urlNotificationMetadata;
-    return {'urlNotificationMetadata': ?urlNotificationMetadata};
+    return {if (urlNotificationMetadata != null) 'urlNotificationMetadata': urlNotificationMetadata};
   }
 }
 
@@ -207,7 +207,7 @@ class UrlNotification {
     final notifyTime = this.notifyTime;
     final type = this.type;
     final url = this.url;
-    return {'notifyTime': ?notifyTime, 'type': ?type, 'url': ?url};
+    return {if (notifyTime != null) 'notifyTime': notifyTime, if (type != null) 'type': type, if (url != null) 'url': url};
   }
 }
 
@@ -245,9 +245,9 @@ class UrlNotificationMetadata {
     final latestUpdate = this.latestUpdate;
     final url = this.url;
     return {
-      'latestRemove': ?latestRemove,
-      'latestUpdate': ?latestUpdate,
-      'url': ?url,
+      if (latestRemove != null) 'latestRemove': latestRemove,
+      if (latestUpdate != null) 'latestUpdate': latestUpdate,
+      if (url != null) 'url': url,
     };
   }
 }

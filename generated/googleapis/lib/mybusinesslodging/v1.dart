@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The My Business Lodging API enables managing lodging business information on
@@ -103,8 +103,8 @@ class LocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -149,8 +149,8 @@ class LocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -197,8 +197,8 @@ class LocationsLodgingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':getGoogleUpdated';
@@ -332,15 +332,14 @@ class Accessibility {
     final mobilityAccessiblePoolException =
         this.mobilityAccessiblePoolException;
     return {
-      'mobilityAccessible': ?mobilityAccessible,
-      'mobilityAccessibleElevator': ?mobilityAccessibleElevator,
-      'mobilityAccessibleElevatorException':
-          ?mobilityAccessibleElevatorException,
-      'mobilityAccessibleException': ?mobilityAccessibleException,
-      'mobilityAccessibleParking': ?mobilityAccessibleParking,
-      'mobilityAccessibleParkingException': ?mobilityAccessibleParkingException,
-      'mobilityAccessiblePool': ?mobilityAccessiblePool,
-      'mobilityAccessiblePoolException': ?mobilityAccessiblePoolException,
+      if (mobilityAccessible != null) 'mobilityAccessible': mobilityAccessible,
+      if (mobilityAccessibleElevator != null) 'mobilityAccessibleElevator': mobilityAccessibleElevator,
+      if (mobilityAccessibleElevatorException != null) 'mobilityAccessibleElevatorException': mobilityAccessibleElevatorException,
+      if (mobilityAccessibleException != null) 'mobilityAccessibleException': mobilityAccessibleException,
+      if (mobilityAccessibleParking != null) 'mobilityAccessibleParking': mobilityAccessibleParking,
+      if (mobilityAccessibleParkingException != null) 'mobilityAccessibleParkingException': mobilityAccessibleParkingException,
+      if (mobilityAccessiblePool != null) 'mobilityAccessiblePool': mobilityAccessiblePool,
+      if (mobilityAccessiblePoolException != null) 'mobilityAccessiblePoolException': mobilityAccessiblePoolException,
     };
   }
 }
@@ -782,40 +781,40 @@ class Activities {
     final watercraftRental = this.watercraftRental;
     final watercraftRentalException = this.watercraftRentalException;
     return {
-      'beachAccess': ?beachAccess,
-      'beachAccessException': ?beachAccessException,
-      'beachFront': ?beachFront,
-      'beachFrontException': ?beachFrontException,
-      'bicycleRental': ?bicycleRental,
-      'bicycleRentalException': ?bicycleRentalException,
-      'boutiqueStores': ?boutiqueStores,
-      'boutiqueStoresException': ?boutiqueStoresException,
-      'casino': ?casino,
-      'casinoException': ?casinoException,
-      'freeBicycleRental': ?freeBicycleRental,
-      'freeBicycleRentalException': ?freeBicycleRentalException,
-      'freeWatercraftRental': ?freeWatercraftRental,
-      'freeWatercraftRentalException': ?freeWatercraftRentalException,
-      'gameRoom': ?gameRoom,
-      'gameRoomException': ?gameRoomException,
-      'golf': ?golf,
-      'golfException': ?golfException,
-      'horsebackRiding': ?horsebackRiding,
-      'horsebackRidingException': ?horsebackRidingException,
-      'nightclub': ?nightclub,
-      'nightclubException': ?nightclubException,
-      'privateBeach': ?privateBeach,
-      'privateBeachException': ?privateBeachException,
-      'scuba': ?scuba,
-      'scubaException': ?scubaException,
-      'snorkeling': ?snorkeling,
-      'snorkelingException': ?snorkelingException,
-      'tennis': ?tennis,
-      'tennisException': ?tennisException,
-      'waterSkiing': ?waterSkiing,
-      'waterSkiingException': ?waterSkiingException,
-      'watercraftRental': ?watercraftRental,
-      'watercraftRentalException': ?watercraftRentalException,
+      if (beachAccess != null) 'beachAccess': beachAccess,
+      if (beachAccessException != null) 'beachAccessException': beachAccessException,
+      if (beachFront != null) 'beachFront': beachFront,
+      if (beachFrontException != null) 'beachFrontException': beachFrontException,
+      if (bicycleRental != null) 'bicycleRental': bicycleRental,
+      if (bicycleRentalException != null) 'bicycleRentalException': bicycleRentalException,
+      if (boutiqueStores != null) 'boutiqueStores': boutiqueStores,
+      if (boutiqueStoresException != null) 'boutiqueStoresException': boutiqueStoresException,
+      if (casino != null) 'casino': casino,
+      if (casinoException != null) 'casinoException': casinoException,
+      if (freeBicycleRental != null) 'freeBicycleRental': freeBicycleRental,
+      if (freeBicycleRentalException != null) 'freeBicycleRentalException': freeBicycleRentalException,
+      if (freeWatercraftRental != null) 'freeWatercraftRental': freeWatercraftRental,
+      if (freeWatercraftRentalException != null) 'freeWatercraftRentalException': freeWatercraftRentalException,
+      if (gameRoom != null) 'gameRoom': gameRoom,
+      if (gameRoomException != null) 'gameRoomException': gameRoomException,
+      if (golf != null) 'golf': golf,
+      if (golfException != null) 'golfException': golfException,
+      if (horsebackRiding != null) 'horsebackRiding': horsebackRiding,
+      if (horsebackRidingException != null) 'horsebackRidingException': horsebackRidingException,
+      if (nightclub != null) 'nightclub': nightclub,
+      if (nightclubException != null) 'nightclubException': nightclubException,
+      if (privateBeach != null) 'privateBeach': privateBeach,
+      if (privateBeachException != null) 'privateBeachException': privateBeachException,
+      if (scuba != null) 'scuba': scuba,
+      if (scubaException != null) 'scubaException': scubaException,
+      if (snorkeling != null) 'snorkeling': snorkeling,
+      if (snorkelingException != null) 'snorkelingException': snorkelingException,
+      if (tennis != null) 'tennis': tennis,
+      if (tennisException != null) 'tennisException': tennisException,
+      if (waterSkiing != null) 'waterSkiing': waterSkiing,
+      if (waterSkiingException != null) 'waterSkiingException': waterSkiingException,
+      if (watercraftRental != null) 'watercraftRental': watercraftRental,
+      if (watercraftRentalException != null) 'watercraftRentalException': watercraftRentalException,
     };
   }
 }
@@ -905,12 +904,12 @@ class Business {
     final meetingRoomsCountException = this.meetingRoomsCountException;
     final meetingRoomsException = this.meetingRoomsException;
     return {
-      'businessCenter': ?businessCenter,
-      'businessCenterException': ?businessCenterException,
-      'meetingRooms': ?meetingRooms,
-      'meetingRoomsCount': ?meetingRoomsCount,
-      'meetingRoomsCountException': ?meetingRoomsCountException,
-      'meetingRoomsException': ?meetingRoomsException,
+      if (businessCenter != null) 'businessCenter': businessCenter,
+      if (businessCenterException != null) 'businessCenterException': businessCenterException,
+      if (meetingRooms != null) 'meetingRooms': meetingRooms,
+      if (meetingRoomsCount != null) 'meetingRoomsCount': meetingRoomsCount,
+      if (meetingRoomsCountException != null) 'meetingRoomsCountException': meetingRoomsCountException,
+      if (meetingRoomsException != null) 'meetingRoomsException': meetingRoomsException,
     };
   }
 }
@@ -1023,14 +1022,14 @@ class Connectivity {
     final wifiAvailable = this.wifiAvailable;
     final wifiAvailableException = this.wifiAvailableException;
     return {
-      'freeWifi': ?freeWifi,
-      'freeWifiException': ?freeWifiException,
-      'publicAreaWifiAvailable': ?publicAreaWifiAvailable,
-      'publicAreaWifiAvailableException': ?publicAreaWifiAvailableException,
-      'publicInternetTerminal': ?publicInternetTerminal,
-      'publicInternetTerminalException': ?publicInternetTerminalException,
-      'wifiAvailable': ?wifiAvailable,
-      'wifiAvailableException': ?wifiAvailableException,
+      if (freeWifi != null) 'freeWifi': freeWifi,
+      if (freeWifiException != null) 'freeWifiException': freeWifiException,
+      if (publicAreaWifiAvailable != null) 'publicAreaWifiAvailable': publicAreaWifiAvailable,
+      if (publicAreaWifiAvailableException != null) 'publicAreaWifiAvailableException': publicAreaWifiAvailableException,
+      if (publicInternetTerminal != null) 'publicInternetTerminal': publicInternetTerminal,
+      if (publicInternetTerminalException != null) 'publicInternetTerminalException': publicInternetTerminalException,
+      if (wifiAvailable != null) 'wifiAvailable': wifiAvailable,
+      if (wifiAvailableException != null) 'wifiAvailableException': wifiAvailableException,
     };
   }
 }
@@ -1109,9 +1108,9 @@ class EcoCertification {
     final awardedException = this.awardedException;
     final ecoCertificate = this.ecoCertificate;
     return {
-      'awarded': ?awarded,
-      'awardedException': ?awardedException,
-      'ecoCertificate': ?ecoCertificate,
+      if (awarded != null) 'awarded': awarded,
+      if (awardedException != null) 'awardedException': awardedException,
+      if (ecoCertificate != null) 'ecoCertificate': ecoCertificate,
     };
   }
 }
@@ -1337,24 +1336,20 @@ class EnergyEfficiency {
     final independentOrganizationAuditsEnergyUseException =
         this.independentOrganizationAuditsEnergyUseException;
     return {
-      'carbonFreeEnergySources': ?carbonFreeEnergySources,
-      'carbonFreeEnergySourcesException': ?carbonFreeEnergySourcesException,
-      'energyConservationProgram': ?energyConservationProgram,
-      'energyConservationProgramException': ?energyConservationProgramException,
-      'energyEfficientHeatingAndCoolingSystems':
-          ?energyEfficientHeatingAndCoolingSystems,
-      'energyEfficientHeatingAndCoolingSystemsException':
-          ?energyEfficientHeatingAndCoolingSystemsException,
-      'energyEfficientLighting': ?energyEfficientLighting,
-      'energyEfficientLightingException': ?energyEfficientLightingException,
-      'energySavingThermostats': ?energySavingThermostats,
-      'energySavingThermostatsException': ?energySavingThermostatsException,
-      'greenBuildingDesign': ?greenBuildingDesign,
-      'greenBuildingDesignException': ?greenBuildingDesignException,
-      'independentOrganizationAuditsEnergyUse':
-          ?independentOrganizationAuditsEnergyUse,
-      'independentOrganizationAuditsEnergyUseException':
-          ?independentOrganizationAuditsEnergyUseException,
+      if (carbonFreeEnergySources != null) 'carbonFreeEnergySources': carbonFreeEnergySources,
+      if (carbonFreeEnergySourcesException != null) 'carbonFreeEnergySourcesException': carbonFreeEnergySourcesException,
+      if (energyConservationProgram != null) 'energyConservationProgram': energyConservationProgram,
+      if (energyConservationProgramException != null) 'energyConservationProgramException': energyConservationProgramException,
+      if (energyEfficientHeatingAndCoolingSystems != null) 'energyEfficientHeatingAndCoolingSystems': energyEfficientHeatingAndCoolingSystems,
+      if (energyEfficientHeatingAndCoolingSystemsException != null) 'energyEfficientHeatingAndCoolingSystemsException': energyEfficientHeatingAndCoolingSystemsException,
+      if (energyEfficientLighting != null) 'energyEfficientLighting': energyEfficientLighting,
+      if (energyEfficientLightingException != null) 'energyEfficientLightingException': energyEfficientLightingException,
+      if (energySavingThermostats != null) 'energySavingThermostats': energySavingThermostats,
+      if (energySavingThermostatsException != null) 'energySavingThermostatsException': energySavingThermostatsException,
+      if (greenBuildingDesign != null) 'greenBuildingDesign': greenBuildingDesign,
+      if (greenBuildingDesignException != null) 'greenBuildingDesignException': greenBuildingDesignException,
+      if (independentOrganizationAuditsEnergyUse != null) 'independentOrganizationAuditsEnergyUse': independentOrganizationAuditsEnergyUse,
+      if (independentOrganizationAuditsEnergyUseException != null) 'independentOrganizationAuditsEnergyUseException': independentOrganizationAuditsEnergyUseException,
     };
   }
 }
@@ -1515,26 +1510,18 @@ class EnhancedCleaning {
     final guestRoomsEnhancedCleaningException =
         this.guestRoomsEnhancedCleaningException;
     return {
-      'commercialGradeDisinfectantCleaning':
-          ?commercialGradeDisinfectantCleaning,
-      'commercialGradeDisinfectantCleaningException':
-          ?commercialGradeDisinfectantCleaningException,
-      'commonAreasEnhancedCleaning': ?commonAreasEnhancedCleaning,
-      'commonAreasEnhancedCleaningException':
-          ?commonAreasEnhancedCleaningException,
-      'employeesTrainedCleaningProcedures': ?employeesTrainedCleaningProcedures,
-      'employeesTrainedCleaningProceduresException':
-          ?employeesTrainedCleaningProceduresException,
-      'employeesTrainedThoroughHandWashing':
-          ?employeesTrainedThoroughHandWashing,
-      'employeesTrainedThoroughHandWashingException':
-          ?employeesTrainedThoroughHandWashingException,
-      'employeesWearProtectiveEquipment': ?employeesWearProtectiveEquipment,
-      'employeesWearProtectiveEquipmentException':
-          ?employeesWearProtectiveEquipmentException,
-      'guestRoomsEnhancedCleaning': ?guestRoomsEnhancedCleaning,
-      'guestRoomsEnhancedCleaningException':
-          ?guestRoomsEnhancedCleaningException,
+      if (commercialGradeDisinfectantCleaning != null) 'commercialGradeDisinfectantCleaning': commercialGradeDisinfectantCleaning,
+      if (commercialGradeDisinfectantCleaningException != null) 'commercialGradeDisinfectantCleaningException': commercialGradeDisinfectantCleaningException,
+      if (commonAreasEnhancedCleaning != null) 'commonAreasEnhancedCleaning': commonAreasEnhancedCleaning,
+      if (commonAreasEnhancedCleaningException != null) 'commonAreasEnhancedCleaningException': commonAreasEnhancedCleaningException,
+      if (employeesTrainedCleaningProcedures != null) 'employeesTrainedCleaningProcedures': employeesTrainedCleaningProcedures,
+      if (employeesTrainedCleaningProceduresException != null) 'employeesTrainedCleaningProceduresException': employeesTrainedCleaningProceduresException,
+      if (employeesTrainedThoroughHandWashing != null) 'employeesTrainedThoroughHandWashing': employeesTrainedThoroughHandWashing,
+      if (employeesTrainedThoroughHandWashingException != null) 'employeesTrainedThoroughHandWashingException': employeesTrainedThoroughHandWashingException,
+      if (employeesWearProtectiveEquipment != null) 'employeesWearProtectiveEquipment': employeesWearProtectiveEquipment,
+      if (employeesWearProtectiveEquipmentException != null) 'employeesWearProtectiveEquipmentException': employeesWearProtectiveEquipmentException,
+      if (guestRoomsEnhancedCleaning != null) 'guestRoomsEnhancedCleaning': guestRoomsEnhancedCleaning,
+      if (guestRoomsEnhancedCleaningException != null) 'guestRoomsEnhancedCleaningException': guestRoomsEnhancedCleaningException,
     };
   }
 }
@@ -1650,14 +1637,14 @@ class Families {
     final kidsFriendly = this.kidsFriendly;
     final kidsFriendlyException = this.kidsFriendlyException;
     return {
-      'babysitting': ?babysitting,
-      'babysittingException': ?babysittingException,
-      'kidsActivities': ?kidsActivities,
-      'kidsActivitiesException': ?kidsActivitiesException,
-      'kidsClub': ?kidsClub,
-      'kidsClubException': ?kidsClubException,
-      'kidsFriendly': ?kidsFriendly,
-      'kidsFriendlyException': ?kidsFriendlyException,
+      if (babysitting != null) 'babysitting': babysitting,
+      if (babysittingException != null) 'babysittingException': babysittingException,
+      if (kidsActivities != null) 'kidsActivities': kidsActivities,
+      if (kidsActivitiesException != null) 'kidsActivitiesException': kidsActivitiesException,
+      if (kidsClub != null) 'kidsClub': kidsClub,
+      if (kidsClubException != null) 'kidsClubException': kidsClubException,
+      if (kidsFriendly != null) 'kidsFriendly': kidsFriendly,
+      if (kidsFriendlyException != null) 'kidsFriendlyException': kidsFriendlyException,
     };
   }
 }
@@ -1962,30 +1949,30 @@ class FoodAndDrink {
     final vendingMachine = this.vendingMachine;
     final vendingMachineException = this.vendingMachineException;
     return {
-      'bar': ?bar,
-      'barException': ?barException,
-      'breakfastAvailable': ?breakfastAvailable,
-      'breakfastAvailableException': ?breakfastAvailableException,
-      'breakfastBuffet': ?breakfastBuffet,
-      'breakfastBuffetException': ?breakfastBuffetException,
-      'buffet': ?buffet,
-      'buffetException': ?buffetException,
-      'dinnerBuffet': ?dinnerBuffet,
-      'dinnerBuffetException': ?dinnerBuffetException,
-      'freeBreakfast': ?freeBreakfast,
-      'freeBreakfastException': ?freeBreakfastException,
-      'restaurant': ?restaurant,
-      'restaurantException': ?restaurantException,
-      'restaurantsCount': ?restaurantsCount,
-      'restaurantsCountException': ?restaurantsCountException,
-      'roomService': ?roomService,
-      'roomServiceException': ?roomServiceException,
-      'tableService': ?tableService,
-      'tableServiceException': ?tableServiceException,
-      'twentyFourHourRoomService': ?twentyFourHourRoomService,
-      'twentyFourHourRoomServiceException': ?twentyFourHourRoomServiceException,
-      'vendingMachine': ?vendingMachine,
-      'vendingMachineException': ?vendingMachineException,
+      if (bar != null) 'bar': bar,
+      if (barException != null) 'barException': barException,
+      if (breakfastAvailable != null) 'breakfastAvailable': breakfastAvailable,
+      if (breakfastAvailableException != null) 'breakfastAvailableException': breakfastAvailableException,
+      if (breakfastBuffet != null) 'breakfastBuffet': breakfastBuffet,
+      if (breakfastBuffetException != null) 'breakfastBuffetException': breakfastBuffetException,
+      if (buffet != null) 'buffet': buffet,
+      if (buffetException != null) 'buffetException': buffetException,
+      if (dinnerBuffet != null) 'dinnerBuffet': dinnerBuffet,
+      if (dinnerBuffetException != null) 'dinnerBuffetException': dinnerBuffetException,
+      if (freeBreakfast != null) 'freeBreakfast': freeBreakfast,
+      if (freeBreakfastException != null) 'freeBreakfastException': freeBreakfastException,
+      if (restaurant != null) 'restaurant': restaurant,
+      if (restaurantException != null) 'restaurantException': restaurantException,
+      if (restaurantsCount != null) 'restaurantsCount': restaurantsCount,
+      if (restaurantsCountException != null) 'restaurantsCountException': restaurantsCountException,
+      if (roomService != null) 'roomService': roomService,
+      if (roomServiceException != null) 'roomServiceException': roomServiceException,
+      if (tableService != null) 'tableService': tableService,
+      if (tableServiceException != null) 'tableServiceException': tableServiceException,
+      if (twentyFourHourRoomService != null) 'twentyFourHourRoomService': twentyFourHourRoomService,
+      if (twentyFourHourRoomServiceException != null) 'twentyFourHourRoomServiceException': twentyFourHourRoomServiceException,
+      if (vendingMachine != null) 'vendingMachine': vendingMachine,
+      if (vendingMachineException != null) 'vendingMachineException': vendingMachineException,
     };
   }
 }
@@ -2019,7 +2006,7 @@ class GetGoogleUpdatedLodgingResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final diffMask = this.diffMask;
     final lodging = this.lodging;
-    return {'diffMask': ?diffMask, 'lodging': ?lodging};
+    return {if (diffMask != null) 'diffMask': diffMask, if (lodging != null) 'lodging': lodging};
   }
 }
 
@@ -2293,26 +2280,26 @@ class GuestUnitFeatures {
     final totalLivingAreas = this.totalLivingAreas;
     final views = this.views;
     return {
-      'bungalowOrVilla': ?bungalowOrVilla,
-      'bungalowOrVillaException': ?bungalowOrVillaException,
-      'connectingUnitAvailable': ?connectingUnitAvailable,
-      'connectingUnitAvailableException': ?connectingUnitAvailableException,
-      'executiveFloor': ?executiveFloor,
-      'executiveFloorException': ?executiveFloorException,
-      'maxAdultOccupantsCount': ?maxAdultOccupantsCount,
-      'maxAdultOccupantsCountException': ?maxAdultOccupantsCountException,
-      'maxChildOccupantsCount': ?maxChildOccupantsCount,
-      'maxChildOccupantsCountException': ?maxChildOccupantsCountException,
-      'maxOccupantsCount': ?maxOccupantsCount,
-      'maxOccupantsCountException': ?maxOccupantsCountException,
-      'privateHome': ?privateHome,
-      'privateHomeException': ?privateHomeException,
-      'suite': ?suite,
-      'suiteException': ?suiteException,
-      'tier': ?tier,
-      'tierException': ?tierException,
-      'totalLivingAreas': ?totalLivingAreas,
-      'views': ?views,
+      if (bungalowOrVilla != null) 'bungalowOrVilla': bungalowOrVilla,
+      if (bungalowOrVillaException != null) 'bungalowOrVillaException': bungalowOrVillaException,
+      if (connectingUnitAvailable != null) 'connectingUnitAvailable': connectingUnitAvailable,
+      if (connectingUnitAvailableException != null) 'connectingUnitAvailableException': connectingUnitAvailableException,
+      if (executiveFloor != null) 'executiveFloor': executiveFloor,
+      if (executiveFloorException != null) 'executiveFloorException': executiveFloorException,
+      if (maxAdultOccupantsCount != null) 'maxAdultOccupantsCount': maxAdultOccupantsCount,
+      if (maxAdultOccupantsCountException != null) 'maxAdultOccupantsCountException': maxAdultOccupantsCountException,
+      if (maxChildOccupantsCount != null) 'maxChildOccupantsCount': maxChildOccupantsCount,
+      if (maxChildOccupantsCountException != null) 'maxChildOccupantsCountException': maxChildOccupantsCountException,
+      if (maxOccupantsCount != null) 'maxOccupantsCount': maxOccupantsCount,
+      if (maxOccupantsCountException != null) 'maxOccupantsCountException': maxOccupantsCountException,
+      if (privateHome != null) 'privateHome': privateHome,
+      if (privateHomeException != null) 'privateHomeException': privateHomeException,
+      if (suite != null) 'suite': suite,
+      if (suiteException != null) 'suiteException': suiteException,
+      if (tier != null) 'tier': tier,
+      if (tierException != null) 'tierException': tierException,
+      if (totalLivingAreas != null) 'totalLivingAreas': totalLivingAreas,
+      if (views != null) 'views': views,
     };
   }
 }
@@ -2355,7 +2342,7 @@ class GuestUnitType {
     final codes = this.codes;
     final features = this.features;
     final label = this.label;
-    return {'codes': ?codes, 'features': ?features, 'label': ?label};
+    return {if (codes != null) 'codes': codes, if (features != null) 'features': features, if (label != null) 'label': label};
   }
 }
 
@@ -2425,11 +2412,11 @@ class HealthAndSafety {
     final personalProtection = this.personalProtection;
     final physicalDistancing = this.physicalDistancing;
     return {
-      'enhancedCleaning': ?enhancedCleaning,
-      'increasedFoodSafety': ?increasedFoodSafety,
-      'minimizedContact': ?minimizedContact,
-      'personalProtection': ?personalProtection,
-      'physicalDistancing': ?physicalDistancing,
+      if (enhancedCleaning != null) 'enhancedCleaning': enhancedCleaning,
+      if (increasedFoodSafety != null) 'increasedFoodSafety': increasedFoodSafety,
+      if (minimizedContact != null) 'minimizedContact': minimizedContact,
+      if (personalProtection != null) 'personalProtection': personalProtection,
+      if (physicalDistancing != null) 'physicalDistancing': physicalDistancing,
     };
   }
 }
@@ -2518,12 +2505,12 @@ class Housekeeping {
     final turndownService = this.turndownService;
     final turndownServiceException = this.turndownServiceException;
     return {
-      'dailyHousekeeping': ?dailyHousekeeping,
-      'dailyHousekeepingException': ?dailyHousekeepingException,
-      'housekeepingAvailable': ?housekeepingAvailable,
-      'housekeepingAvailableException': ?housekeepingAvailableException,
-      'turndownService': ?turndownService,
-      'turndownServiceException': ?turndownServiceException,
+      if (dailyHousekeeping != null) 'dailyHousekeeping': dailyHousekeeping,
+      if (dailyHousekeepingException != null) 'dailyHousekeepingException': dailyHousekeepingException,
+      if (housekeepingAvailable != null) 'housekeepingAvailable': housekeepingAvailable,
+      if (housekeepingAvailableException != null) 'housekeepingAvailableException': housekeepingAvailableException,
+      if (turndownService != null) 'turndownService': turndownService,
+      if (turndownServiceException != null) 'turndownServiceException': turndownServiceException,
     };
   }
 }
@@ -2652,19 +2639,16 @@ class IncreasedFoodSafety {
     final singleUseFoodMenus = this.singleUseFoodMenus;
     final singleUseFoodMenusException = this.singleUseFoodMenusException;
     return {
-      'diningAreasAdditionalSanitation': ?diningAreasAdditionalSanitation,
-      'diningAreasAdditionalSanitationException':
-          ?diningAreasAdditionalSanitationException,
-      'disposableFlatware': ?disposableFlatware,
-      'disposableFlatwareException': ?disposableFlatwareException,
-      'foodPreparationAndServingAdditionalSafety':
-          ?foodPreparationAndServingAdditionalSafety,
-      'foodPreparationAndServingAdditionalSafetyException':
-          ?foodPreparationAndServingAdditionalSafetyException,
-      'individualPackagedMeals': ?individualPackagedMeals,
-      'individualPackagedMealsException': ?individualPackagedMealsException,
-      'singleUseFoodMenus': ?singleUseFoodMenus,
-      'singleUseFoodMenusException': ?singleUseFoodMenusException,
+      if (diningAreasAdditionalSanitation != null) 'diningAreasAdditionalSanitation': diningAreasAdditionalSanitation,
+      if (diningAreasAdditionalSanitationException != null) 'diningAreasAdditionalSanitationException': diningAreasAdditionalSanitationException,
+      if (disposableFlatware != null) 'disposableFlatware': disposableFlatware,
+      if (disposableFlatwareException != null) 'disposableFlatwareException': disposableFlatwareException,
+      if (foodPreparationAndServingAdditionalSafety != null) 'foodPreparationAndServingAdditionalSafety': foodPreparationAndServingAdditionalSafety,
+      if (foodPreparationAndServingAdditionalSafetyException != null) 'foodPreparationAndServingAdditionalSafetyException': foodPreparationAndServingAdditionalSafetyException,
+      if (individualPackagedMeals != null) 'individualPackagedMeals': individualPackagedMeals,
+      if (individualPackagedMealsException != null) 'individualPackagedMealsException': individualPackagedMealsException,
+      if (singleUseFoodMenus != null) 'singleUseFoodMenus': singleUseFoodMenus,
+      if (singleUseFoodMenusException != null) 'singleUseFoodMenusException': singleUseFoodMenusException,
     };
   }
 }
@@ -2707,9 +2691,9 @@ class LanguageSpoken {
     final spoken = this.spoken;
     final spokenException = this.spokenException;
     return {
-      'languageCode': ?languageCode,
-      'spoken': ?spoken,
-      'spokenException': ?spokenException,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (spoken != null) 'spoken': spoken,
+      if (spokenException != null) 'spokenException': spokenException,
     };
   }
 }
@@ -2776,11 +2760,11 @@ class LivingArea {
     final layout = this.layout;
     final sleeping = this.sleeping;
     return {
-      'accessibility': ?accessibility,
-      'eating': ?eating,
-      'features': ?features,
-      'layout': ?layout,
-      'sleeping': ?sleeping,
+      if (accessibility != null) 'accessibility': accessibility,
+      if (eating != null) 'eating': eating,
+      if (features != null) 'features': features,
+      if (layout != null) 'layout': layout,
+      if (sleeping != null) 'sleeping': sleeping,
     };
   }
 }
@@ -3003,23 +2987,22 @@ class LivingAreaAccessibility {
     final mobilityAccessibleUnitException =
         this.mobilityAccessibleUnitException;
     return {
-      'adaCompliantUnit': ?adaCompliantUnit,
-      'adaCompliantUnitException': ?adaCompliantUnitException,
-      'hearingAccessibleDoorbell': ?hearingAccessibleDoorbell,
-      'hearingAccessibleDoorbellException': ?hearingAccessibleDoorbellException,
-      'hearingAccessibleFireAlarm': ?hearingAccessibleFireAlarm,
-      'hearingAccessibleFireAlarmException':
-          ?hearingAccessibleFireAlarmException,
-      'hearingAccessibleUnit': ?hearingAccessibleUnit,
-      'hearingAccessibleUnitException': ?hearingAccessibleUnitException,
-      'mobilityAccessibleBathtub': ?mobilityAccessibleBathtub,
-      'mobilityAccessibleBathtubException': ?mobilityAccessibleBathtubException,
-      'mobilityAccessibleShower': ?mobilityAccessibleShower,
-      'mobilityAccessibleShowerException': ?mobilityAccessibleShowerException,
-      'mobilityAccessibleToilet': ?mobilityAccessibleToilet,
-      'mobilityAccessibleToiletException': ?mobilityAccessibleToiletException,
-      'mobilityAccessibleUnit': ?mobilityAccessibleUnit,
-      'mobilityAccessibleUnitException': ?mobilityAccessibleUnitException,
+      if (adaCompliantUnit != null) 'adaCompliantUnit': adaCompliantUnit,
+      if (adaCompliantUnitException != null) 'adaCompliantUnitException': adaCompliantUnitException,
+      if (hearingAccessibleDoorbell != null) 'hearingAccessibleDoorbell': hearingAccessibleDoorbell,
+      if (hearingAccessibleDoorbellException != null) 'hearingAccessibleDoorbellException': hearingAccessibleDoorbellException,
+      if (hearingAccessibleFireAlarm != null) 'hearingAccessibleFireAlarm': hearingAccessibleFireAlarm,
+      if (hearingAccessibleFireAlarmException != null) 'hearingAccessibleFireAlarmException': hearingAccessibleFireAlarmException,
+      if (hearingAccessibleUnit != null) 'hearingAccessibleUnit': hearingAccessibleUnit,
+      if (hearingAccessibleUnitException != null) 'hearingAccessibleUnitException': hearingAccessibleUnitException,
+      if (mobilityAccessibleBathtub != null) 'mobilityAccessibleBathtub': mobilityAccessibleBathtub,
+      if (mobilityAccessibleBathtubException != null) 'mobilityAccessibleBathtubException': mobilityAccessibleBathtubException,
+      if (mobilityAccessibleShower != null) 'mobilityAccessibleShower': mobilityAccessibleShower,
+      if (mobilityAccessibleShowerException != null) 'mobilityAccessibleShowerException': mobilityAccessibleShowerException,
+      if (mobilityAccessibleToilet != null) 'mobilityAccessibleToilet': mobilityAccessibleToilet,
+      if (mobilityAccessibleToiletException != null) 'mobilityAccessibleToiletException': mobilityAccessibleToiletException,
+      if (mobilityAccessibleUnit != null) 'mobilityAccessibleUnit': mobilityAccessibleUnit,
+      if (mobilityAccessibleUnitException != null) 'mobilityAccessibleUnitException': mobilityAccessibleUnitException,
     };
   }
 }
@@ -3413,38 +3396,38 @@ class LivingAreaEating {
     final toaster = this.toaster;
     final toasterException = this.toasterException;
     return {
-      'coffeeMaker': ?coffeeMaker,
-      'coffeeMakerException': ?coffeeMakerException,
-      'cookware': ?cookware,
-      'cookwareException': ?cookwareException,
-      'dishwasher': ?dishwasher,
-      'dishwasherException': ?dishwasherException,
-      'indoorGrill': ?indoorGrill,
-      'indoorGrillException': ?indoorGrillException,
-      'kettle': ?kettle,
-      'kettleException': ?kettleException,
-      'kitchenAvailable': ?kitchenAvailable,
-      'kitchenAvailableException': ?kitchenAvailableException,
-      'microwave': ?microwave,
-      'microwaveException': ?microwaveException,
-      'minibar': ?minibar,
-      'minibarException': ?minibarException,
-      'outdoorGrill': ?outdoorGrill,
-      'outdoorGrillException': ?outdoorGrillException,
-      'oven': ?oven,
-      'ovenException': ?ovenException,
-      'refrigerator': ?refrigerator,
-      'refrigeratorException': ?refrigeratorException,
-      'sink': ?sink,
-      'sinkException': ?sinkException,
-      'snackbar': ?snackbar,
-      'snackbarException': ?snackbarException,
-      'stove': ?stove,
-      'stoveException': ?stoveException,
-      'teaStation': ?teaStation,
-      'teaStationException': ?teaStationException,
-      'toaster': ?toaster,
-      'toasterException': ?toasterException,
+      if (coffeeMaker != null) 'coffeeMaker': coffeeMaker,
+      if (coffeeMakerException != null) 'coffeeMakerException': coffeeMakerException,
+      if (cookware != null) 'cookware': cookware,
+      if (cookwareException != null) 'cookwareException': cookwareException,
+      if (dishwasher != null) 'dishwasher': dishwasher,
+      if (dishwasherException != null) 'dishwasherException': dishwasherException,
+      if (indoorGrill != null) 'indoorGrill': indoorGrill,
+      if (indoorGrillException != null) 'indoorGrillException': indoorGrillException,
+      if (kettle != null) 'kettle': kettle,
+      if (kettleException != null) 'kettleException': kettleException,
+      if (kitchenAvailable != null) 'kitchenAvailable': kitchenAvailable,
+      if (kitchenAvailableException != null) 'kitchenAvailableException': kitchenAvailableException,
+      if (microwave != null) 'microwave': microwave,
+      if (microwaveException != null) 'microwaveException': microwaveException,
+      if (minibar != null) 'minibar': minibar,
+      if (minibarException != null) 'minibarException': minibarException,
+      if (outdoorGrill != null) 'outdoorGrill': outdoorGrill,
+      if (outdoorGrillException != null) 'outdoorGrillException': outdoorGrillException,
+      if (oven != null) 'oven': oven,
+      if (ovenException != null) 'ovenException': ovenException,
+      if (refrigerator != null) 'refrigerator': refrigerator,
+      if (refrigeratorException != null) 'refrigeratorException': refrigeratorException,
+      if (sink != null) 'sink': sink,
+      if (sinkException != null) 'sinkException': sinkException,
+      if (snackbar != null) 'snackbar': snackbar,
+      if (snackbarException != null) 'snackbarException': snackbarException,
+      if (stove != null) 'stove': stove,
+      if (stoveException != null) 'stoveException': stoveException,
+      if (teaStation != null) 'teaStation': teaStation,
+      if (teaStationException != null) 'teaStationException': teaStationException,
+      if (toaster != null) 'toaster': toaster,
+      if (toasterException != null) 'toasterException': toasterException,
     };
   }
 }
@@ -3936,46 +3919,46 @@ class LivingAreaFeatures {
     final washer = this.washer;
     final washerException = this.washerException;
     return {
-      'airConditioning': ?airConditioning,
-      'airConditioningException': ?airConditioningException,
-      'bathtub': ?bathtub,
-      'bathtubException': ?bathtubException,
-      'bidet': ?bidet,
-      'bidetException': ?bidetException,
-      'dryer': ?dryer,
-      'dryerException': ?dryerException,
-      'electronicRoomKey': ?electronicRoomKey,
-      'electronicRoomKeyException': ?electronicRoomKeyException,
-      'fireplace': ?fireplace,
-      'fireplaceException': ?fireplaceException,
-      'hairdryer': ?hairdryer,
-      'hairdryerException': ?hairdryerException,
-      'heating': ?heating,
-      'heatingException': ?heatingException,
-      'inunitSafe': ?inunitSafe,
-      'inunitSafeException': ?inunitSafeException,
-      'inunitWifiAvailable': ?inunitWifiAvailable,
-      'inunitWifiAvailableException': ?inunitWifiAvailableException,
-      'ironingEquipment': ?ironingEquipment,
-      'ironingEquipmentException': ?ironingEquipmentException,
-      'payPerViewMovies': ?payPerViewMovies,
-      'payPerViewMoviesException': ?payPerViewMoviesException,
-      'privateBathroom': ?privateBathroom,
-      'privateBathroomException': ?privateBathroomException,
-      'shower': ?shower,
-      'showerException': ?showerException,
-      'toilet': ?toilet,
-      'toiletException': ?toiletException,
-      'tv': ?tv,
-      'tvCasting': ?tvCasting,
-      'tvCastingException': ?tvCastingException,
-      'tvException': ?tvException,
-      'tvStreaming': ?tvStreaming,
-      'tvStreamingException': ?tvStreamingException,
-      'universalPowerAdapters': ?universalPowerAdapters,
-      'universalPowerAdaptersException': ?universalPowerAdaptersException,
-      'washer': ?washer,
-      'washerException': ?washerException,
+      if (airConditioning != null) 'airConditioning': airConditioning,
+      if (airConditioningException != null) 'airConditioningException': airConditioningException,
+      if (bathtub != null) 'bathtub': bathtub,
+      if (bathtubException != null) 'bathtubException': bathtubException,
+      if (bidet != null) 'bidet': bidet,
+      if (bidetException != null) 'bidetException': bidetException,
+      if (dryer != null) 'dryer': dryer,
+      if (dryerException != null) 'dryerException': dryerException,
+      if (electronicRoomKey != null) 'electronicRoomKey': electronicRoomKey,
+      if (electronicRoomKeyException != null) 'electronicRoomKeyException': electronicRoomKeyException,
+      if (fireplace != null) 'fireplace': fireplace,
+      if (fireplaceException != null) 'fireplaceException': fireplaceException,
+      if (hairdryer != null) 'hairdryer': hairdryer,
+      if (hairdryerException != null) 'hairdryerException': hairdryerException,
+      if (heating != null) 'heating': heating,
+      if (heatingException != null) 'heatingException': heatingException,
+      if (inunitSafe != null) 'inunitSafe': inunitSafe,
+      if (inunitSafeException != null) 'inunitSafeException': inunitSafeException,
+      if (inunitWifiAvailable != null) 'inunitWifiAvailable': inunitWifiAvailable,
+      if (inunitWifiAvailableException != null) 'inunitWifiAvailableException': inunitWifiAvailableException,
+      if (ironingEquipment != null) 'ironingEquipment': ironingEquipment,
+      if (ironingEquipmentException != null) 'ironingEquipmentException': ironingEquipmentException,
+      if (payPerViewMovies != null) 'payPerViewMovies': payPerViewMovies,
+      if (payPerViewMoviesException != null) 'payPerViewMoviesException': payPerViewMoviesException,
+      if (privateBathroom != null) 'privateBathroom': privateBathroom,
+      if (privateBathroomException != null) 'privateBathroomException': privateBathroomException,
+      if (shower != null) 'shower': shower,
+      if (showerException != null) 'showerException': showerException,
+      if (toilet != null) 'toilet': toilet,
+      if (toiletException != null) 'toiletException': toiletException,
+      if (tv != null) 'tv': tv,
+      if (tvCasting != null) 'tvCasting': tvCasting,
+      if (tvCastingException != null) 'tvCastingException': tvCastingException,
+      if (tvException != null) 'tvException': tvException,
+      if (tvStreaming != null) 'tvStreaming': tvStreaming,
+      if (tvStreamingException != null) 'tvStreamingException': tvStreamingException,
+      if (universalPowerAdapters != null) 'universalPowerAdapters': universalPowerAdapters,
+      if (universalPowerAdaptersException != null) 'universalPowerAdaptersException': universalPowerAdaptersException,
+      if (washer != null) 'washer': washer,
+      if (washerException != null) 'washerException': washerException,
     };
   }
 }
@@ -4132,18 +4115,18 @@ class LivingAreaLayout {
     final stairs = this.stairs;
     final stairsException = this.stairsException;
     return {
-      'balcony': ?balcony,
-      'balconyException': ?balconyException,
-      'livingAreaSqMeters': ?livingAreaSqMeters,
-      'livingAreaSqMetersException': ?livingAreaSqMetersException,
-      'loft': ?loft,
-      'loftException': ?loftException,
-      'nonSmoking': ?nonSmoking,
-      'nonSmokingException': ?nonSmokingException,
-      'patio': ?patio,
-      'patioException': ?patioException,
-      'stairs': ?stairs,
-      'stairsException': ?stairsException,
+      if (balcony != null) 'balcony': balcony,
+      if (balconyException != null) 'balconyException': balconyException,
+      if (livingAreaSqMeters != null) 'livingAreaSqMeters': livingAreaSqMeters,
+      if (livingAreaSqMetersException != null) 'livingAreaSqMetersException': livingAreaSqMetersException,
+      if (loft != null) 'loft': loft,
+      if (loftException != null) 'loftException': loftException,
+      if (nonSmoking != null) 'nonSmoking': nonSmoking,
+      if (nonSmokingException != null) 'nonSmokingException': nonSmokingException,
+      if (patio != null) 'patio': patio,
+      if (patioException != null) 'patioException': patioException,
+      if (stairs != null) 'stairs': stairs,
+      if (stairsException != null) 'stairsException': stairsException,
     };
   }
 }
@@ -4496,34 +4479,34 @@ class LivingAreaSleeping {
     final syntheticPillows = this.syntheticPillows;
     final syntheticPillowsException = this.syntheticPillowsException;
     return {
-      'bedsCount': ?bedsCount,
-      'bedsCountException': ?bedsCountException,
-      'bunkBedsCount': ?bunkBedsCount,
-      'bunkBedsCountException': ?bunkBedsCountException,
-      'cribsCount': ?cribsCount,
-      'cribsCountException': ?cribsCountException,
-      'doubleBedsCount': ?doubleBedsCount,
-      'doubleBedsCountException': ?doubleBedsCountException,
-      'featherPillows': ?featherPillows,
-      'featherPillowsException': ?featherPillowsException,
-      'hypoallergenicBedding': ?hypoallergenicBedding,
-      'hypoallergenicBeddingException': ?hypoallergenicBeddingException,
-      'kingBedsCount': ?kingBedsCount,
-      'kingBedsCountException': ?kingBedsCountException,
-      'memoryFoamPillows': ?memoryFoamPillows,
-      'memoryFoamPillowsException': ?memoryFoamPillowsException,
-      'otherBedsCount': ?otherBedsCount,
-      'otherBedsCountException': ?otherBedsCountException,
-      'queenBedsCount': ?queenBedsCount,
-      'queenBedsCountException': ?queenBedsCountException,
-      'rollAwayBedsCount': ?rollAwayBedsCount,
-      'rollAwayBedsCountException': ?rollAwayBedsCountException,
-      'singleOrTwinBedsCount': ?singleOrTwinBedsCount,
-      'singleOrTwinBedsCountException': ?singleOrTwinBedsCountException,
-      'sofaBedsCount': ?sofaBedsCount,
-      'sofaBedsCountException': ?sofaBedsCountException,
-      'syntheticPillows': ?syntheticPillows,
-      'syntheticPillowsException': ?syntheticPillowsException,
+      if (bedsCount != null) 'bedsCount': bedsCount,
+      if (bedsCountException != null) 'bedsCountException': bedsCountException,
+      if (bunkBedsCount != null) 'bunkBedsCount': bunkBedsCount,
+      if (bunkBedsCountException != null) 'bunkBedsCountException': bunkBedsCountException,
+      if (cribsCount != null) 'cribsCount': cribsCount,
+      if (cribsCountException != null) 'cribsCountException': cribsCountException,
+      if (doubleBedsCount != null) 'doubleBedsCount': doubleBedsCount,
+      if (doubleBedsCountException != null) 'doubleBedsCountException': doubleBedsCountException,
+      if (featherPillows != null) 'featherPillows': featherPillows,
+      if (featherPillowsException != null) 'featherPillowsException': featherPillowsException,
+      if (hypoallergenicBedding != null) 'hypoallergenicBedding': hypoallergenicBedding,
+      if (hypoallergenicBeddingException != null) 'hypoallergenicBeddingException': hypoallergenicBeddingException,
+      if (kingBedsCount != null) 'kingBedsCount': kingBedsCount,
+      if (kingBedsCountException != null) 'kingBedsCountException': kingBedsCountException,
+      if (memoryFoamPillows != null) 'memoryFoamPillows': memoryFoamPillows,
+      if (memoryFoamPillowsException != null) 'memoryFoamPillowsException': memoryFoamPillowsException,
+      if (otherBedsCount != null) 'otherBedsCount': otherBedsCount,
+      if (otherBedsCountException != null) 'otherBedsCountException': otherBedsCountException,
+      if (queenBedsCount != null) 'queenBedsCount': queenBedsCount,
+      if (queenBedsCountException != null) 'queenBedsCountException': queenBedsCountException,
+      if (rollAwayBedsCount != null) 'rollAwayBedsCount': rollAwayBedsCount,
+      if (rollAwayBedsCountException != null) 'rollAwayBedsCountException': rollAwayBedsCountException,
+      if (singleOrTwinBedsCount != null) 'singleOrTwinBedsCount': singleOrTwinBedsCount,
+      if (singleOrTwinBedsCountException != null) 'singleOrTwinBedsCountException': singleOrTwinBedsCountException,
+      if (sofaBedsCount != null) 'sofaBedsCount': sofaBedsCount,
+      if (sofaBedsCountException != null) 'sofaBedsCountException': sofaBedsCountException,
+      if (syntheticPillows != null) 'syntheticPillows': syntheticPillows,
+      if (syntheticPillowsException != null) 'syntheticPillowsException': syntheticPillowsException,
     };
   }
 }
@@ -4783,29 +4766,29 @@ class Lodging {
     final transportation = this.transportation;
     final wellness = this.wellness;
     return {
-      'accessibility': ?accessibility,
-      'activities': ?activities,
-      'allUnits': ?allUnits,
-      'business': ?business,
-      'commonLivingArea': ?commonLivingArea,
-      'connectivity': ?connectivity,
-      'families': ?families,
-      'foodAndDrink': ?foodAndDrink,
-      'guestUnits': ?guestUnits,
-      'healthAndSafety': ?healthAndSafety,
-      'housekeeping': ?housekeeping,
-      'metadata': ?metadata,
-      'name': ?name,
-      'parking': ?parking,
-      'pets': ?pets,
-      'policies': ?policies,
-      'pools': ?pools,
-      'property': ?property,
-      'services': ?services,
-      'someUnits': ?someUnits,
-      'sustainability': ?sustainability,
-      'transportation': ?transportation,
-      'wellness': ?wellness,
+      if (accessibility != null) 'accessibility': accessibility,
+      if (activities != null) 'activities': activities,
+      if (allUnits != null) 'allUnits': allUnits,
+      if (business != null) 'business': business,
+      if (commonLivingArea != null) 'commonLivingArea': commonLivingArea,
+      if (connectivity != null) 'connectivity': connectivity,
+      if (families != null) 'families': families,
+      if (foodAndDrink != null) 'foodAndDrink': foodAndDrink,
+      if (guestUnits != null) 'guestUnits': guestUnits,
+      if (healthAndSafety != null) 'healthAndSafety': healthAndSafety,
+      if (housekeeping != null) 'housekeeping': housekeeping,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (parking != null) 'parking': parking,
+      if (pets != null) 'pets': pets,
+      if (policies != null) 'policies': policies,
+      if (pools != null) 'pools': pools,
+      if (property != null) 'property': property,
+      if (services != null) 'services': services,
+      if (someUnits != null) 'someUnits': someUnits,
+      if (sustainability != null) 'sustainability': sustainability,
+      if (transportation != null) 'transportation': transportation,
+      if (wellness != null) 'wellness': wellness,
     };
   }
 }
@@ -4827,7 +4810,7 @@ class LodgingMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final updateTime = this.updateTime;
-    return {'updateTime': ?updateTime};
+    return {if (updateTime != null) 'updateTime': updateTime};
   }
 }
 
@@ -5000,25 +4983,20 @@ class MinimizedContact {
     final roomBookingsBuffer = this.roomBookingsBuffer;
     final roomBookingsBufferException = this.roomBookingsBufferException;
     return {
-      'contactlessCheckinCheckout': ?contactlessCheckinCheckout,
-      'contactlessCheckinCheckoutException':
-          ?contactlessCheckinCheckoutException,
-      'digitalGuestRoomKeys': ?digitalGuestRoomKeys,
-      'digitalGuestRoomKeysException': ?digitalGuestRoomKeysException,
-      'housekeepingScheduledRequestOnly': ?housekeepingScheduledRequestOnly,
-      'housekeepingScheduledRequestOnlyException':
-          ?housekeepingScheduledRequestOnlyException,
-      'noHighTouchItemsCommonAreas': ?noHighTouchItemsCommonAreas,
-      'noHighTouchItemsCommonAreasException':
-          ?noHighTouchItemsCommonAreasException,
-      'noHighTouchItemsGuestRooms': ?noHighTouchItemsGuestRooms,
-      'noHighTouchItemsGuestRoomsException':
-          ?noHighTouchItemsGuestRoomsException,
-      'plasticKeycardsDisinfected': ?plasticKeycardsDisinfected,
-      'plasticKeycardsDisinfectedException':
-          ?plasticKeycardsDisinfectedException,
-      'roomBookingsBuffer': ?roomBookingsBuffer,
-      'roomBookingsBufferException': ?roomBookingsBufferException,
+      if (contactlessCheckinCheckout != null) 'contactlessCheckinCheckout': contactlessCheckinCheckout,
+      if (contactlessCheckinCheckoutException != null) 'contactlessCheckinCheckoutException': contactlessCheckinCheckoutException,
+      if (digitalGuestRoomKeys != null) 'digitalGuestRoomKeys': digitalGuestRoomKeys,
+      if (digitalGuestRoomKeysException != null) 'digitalGuestRoomKeysException': digitalGuestRoomKeysException,
+      if (housekeepingScheduledRequestOnly != null) 'housekeepingScheduledRequestOnly': housekeepingScheduledRequestOnly,
+      if (housekeepingScheduledRequestOnlyException != null) 'housekeepingScheduledRequestOnlyException': housekeepingScheduledRequestOnlyException,
+      if (noHighTouchItemsCommonAreas != null) 'noHighTouchItemsCommonAreas': noHighTouchItemsCommonAreas,
+      if (noHighTouchItemsCommonAreasException != null) 'noHighTouchItemsCommonAreasException': noHighTouchItemsCommonAreasException,
+      if (noHighTouchItemsGuestRooms != null) 'noHighTouchItemsGuestRooms': noHighTouchItemsGuestRooms,
+      if (noHighTouchItemsGuestRoomsException != null) 'noHighTouchItemsGuestRoomsException': noHighTouchItemsGuestRoomsException,
+      if (plasticKeycardsDisinfected != null) 'plasticKeycardsDisinfected': plasticKeycardsDisinfected,
+      if (plasticKeycardsDisinfectedException != null) 'plasticKeycardsDisinfectedException': plasticKeycardsDisinfectedException,
+      if (roomBookingsBuffer != null) 'roomBookingsBuffer': roomBookingsBuffer,
+      if (roomBookingsBufferException != null) 'roomBookingsBufferException': roomBookingsBufferException,
     };
   }
 }
@@ -5210,21 +5188,20 @@ class Parking {
     final valetParkingAvailable = this.valetParkingAvailable;
     final valetParkingAvailableException = this.valetParkingAvailableException;
     return {
-      'electricCarChargingStations': ?electricCarChargingStations,
-      'electricCarChargingStationsException':
-          ?electricCarChargingStationsException,
-      'freeParking': ?freeParking,
-      'freeParkingException': ?freeParkingException,
-      'freeSelfParking': ?freeSelfParking,
-      'freeSelfParkingException': ?freeSelfParkingException,
-      'freeValetParking': ?freeValetParking,
-      'freeValetParkingException': ?freeValetParkingException,
-      'parkingAvailable': ?parkingAvailable,
-      'parkingAvailableException': ?parkingAvailableException,
-      'selfParkingAvailable': ?selfParkingAvailable,
-      'selfParkingAvailableException': ?selfParkingAvailableException,
-      'valetParkingAvailable': ?valetParkingAvailable,
-      'valetParkingAvailableException': ?valetParkingAvailableException,
+      if (electricCarChargingStations != null) 'electricCarChargingStations': electricCarChargingStations,
+      if (electricCarChargingStationsException != null) 'electricCarChargingStationsException': electricCarChargingStationsException,
+      if (freeParking != null) 'freeParking': freeParking,
+      if (freeParkingException != null) 'freeParkingException': freeParkingException,
+      if (freeSelfParking != null) 'freeSelfParking': freeSelfParking,
+      if (freeSelfParkingException != null) 'freeSelfParkingException': freeSelfParkingException,
+      if (freeValetParking != null) 'freeValetParking': freeValetParking,
+      if (freeValetParkingException != null) 'freeValetParkingException': freeValetParkingException,
+      if (parkingAvailable != null) 'parkingAvailable': parkingAvailable,
+      if (parkingAvailableException != null) 'parkingAvailableException': parkingAvailableException,
+      if (selfParkingAvailable != null) 'selfParkingAvailable': selfParkingAvailable,
+      if (selfParkingAvailableException != null) 'selfParkingAvailableException': selfParkingAvailableException,
+      if (valetParkingAvailable != null) 'valetParkingAvailable': valetParkingAvailable,
+      if (valetParkingAvailableException != null) 'valetParkingAvailableException': valetParkingAvailableException,
     };
   }
 }
@@ -5357,16 +5334,16 @@ class PaymentOptions {
     final mobileNfc = this.mobileNfc;
     final mobileNfcException = this.mobileNfcException;
     return {
-      'cash': ?cash,
-      'cashException': ?cashException,
-      'cheque': ?cheque,
-      'chequeException': ?chequeException,
-      'creditCard': ?creditCard,
-      'creditCardException': ?creditCardException,
-      'debitCard': ?debitCard,
-      'debitCardException': ?debitCardException,
-      'mobileNfc': ?mobileNfc,
-      'mobileNfcException': ?mobileNfcException,
+      if (cash != null) 'cash': cash,
+      if (cashException != null) 'cashException': cashException,
+      if (cheque != null) 'cheque': cheque,
+      if (chequeException != null) 'chequeException': chequeException,
+      if (creditCard != null) 'creditCard': creditCard,
+      if (creditCardException != null) 'creditCardException': creditCardException,
+      if (debitCard != null) 'debitCard': debitCard,
+      if (debitCardException != null) 'debitCardException': debitCardException,
+      if (mobileNfc != null) 'mobileNfc': mobileNfc,
+      if (mobileNfcException != null) 'mobileNfcException': mobileNfcException,
     };
   }
 }
@@ -5474,17 +5451,14 @@ class PersonalProtection {
     final protectiveEquipmentAvailableException =
         this.protectiveEquipmentAvailableException;
     return {
-      'commonAreasOfferSanitizingItems': ?commonAreasOfferSanitizingItems,
-      'commonAreasOfferSanitizingItemsException':
-          ?commonAreasOfferSanitizingItemsException,
-      'faceMaskRequired': ?faceMaskRequired,
-      'faceMaskRequiredException': ?faceMaskRequiredException,
-      'guestRoomHygieneKitsAvailable': ?guestRoomHygieneKitsAvailable,
-      'guestRoomHygieneKitsAvailableException':
-          ?guestRoomHygieneKitsAvailableException,
-      'protectiveEquipmentAvailable': ?protectiveEquipmentAvailable,
-      'protectiveEquipmentAvailableException':
-          ?protectiveEquipmentAvailableException,
+      if (commonAreasOfferSanitizingItems != null) 'commonAreasOfferSanitizingItems': commonAreasOfferSanitizingItems,
+      if (commonAreasOfferSanitizingItemsException != null) 'commonAreasOfferSanitizingItemsException': commonAreasOfferSanitizingItemsException,
+      if (faceMaskRequired != null) 'faceMaskRequired': faceMaskRequired,
+      if (faceMaskRequiredException != null) 'faceMaskRequiredException': faceMaskRequiredException,
+      if (guestRoomHygieneKitsAvailable != null) 'guestRoomHygieneKitsAvailable': guestRoomHygieneKitsAvailable,
+      if (guestRoomHygieneKitsAvailableException != null) 'guestRoomHygieneKitsAvailableException': guestRoomHygieneKitsAvailableException,
+      if (protectiveEquipmentAvailable != null) 'protectiveEquipmentAvailable': protectiveEquipmentAvailable,
+      if (protectiveEquipmentAvailableException != null) 'protectiveEquipmentAvailableException': protectiveEquipmentAvailableException,
     };
   }
 }
@@ -5596,14 +5570,14 @@ class Pets {
     final petsAllowedFree = this.petsAllowedFree;
     final petsAllowedFreeException = this.petsAllowedFreeException;
     return {
-      'catsAllowed': ?catsAllowed,
-      'catsAllowedException': ?catsAllowedException,
-      'dogsAllowed': ?dogsAllowed,
-      'dogsAllowedException': ?dogsAllowedException,
-      'petsAllowed': ?petsAllowed,
-      'petsAllowedException': ?petsAllowedException,
-      'petsAllowedFree': ?petsAllowedFree,
-      'petsAllowedFreeException': ?petsAllowedFreeException,
+      if (catsAllowed != null) 'catsAllowed': catsAllowed,
+      if (catsAllowedException != null) 'catsAllowedException': catsAllowedException,
+      if (dogsAllowed != null) 'dogsAllowed': dogsAllowed,
+      if (dogsAllowedException != null) 'dogsAllowedException': dogsAllowedException,
+      if (petsAllowed != null) 'petsAllowed': petsAllowed,
+      if (petsAllowedException != null) 'petsAllowedException': petsAllowedException,
+      if (petsAllowedFree != null) 'petsAllowedFree': petsAllowedFree,
+      if (petsAllowedFreeException != null) 'petsAllowedFreeException': petsAllowedFreeException,
     };
   }
 }
@@ -5734,21 +5708,16 @@ class PhysicalDistancing {
     final wellnessAreasHavePrivateSpacesException =
         this.wellnessAreasHavePrivateSpacesException;
     return {
-      'commonAreasPhysicalDistancingArranged':
-          ?commonAreasPhysicalDistancingArranged,
-      'commonAreasPhysicalDistancingArrangedException':
-          ?commonAreasPhysicalDistancingArrangedException,
-      'physicalDistancingRequired': ?physicalDistancingRequired,
-      'physicalDistancingRequiredException':
-          ?physicalDistancingRequiredException,
-      'safetyDividers': ?safetyDividers,
-      'safetyDividersException': ?safetyDividersException,
-      'sharedAreasLimitedOccupancy': ?sharedAreasLimitedOccupancy,
-      'sharedAreasLimitedOccupancyException':
-          ?sharedAreasLimitedOccupancyException,
-      'wellnessAreasHavePrivateSpaces': ?wellnessAreasHavePrivateSpaces,
-      'wellnessAreasHavePrivateSpacesException':
-          ?wellnessAreasHavePrivateSpacesException,
+      if (commonAreasPhysicalDistancingArranged != null) 'commonAreasPhysicalDistancingArranged': commonAreasPhysicalDistancingArranged,
+      if (commonAreasPhysicalDistancingArrangedException != null) 'commonAreasPhysicalDistancingArrangedException': commonAreasPhysicalDistancingArrangedException,
+      if (physicalDistancingRequired != null) 'physicalDistancingRequired': physicalDistancingRequired,
+      if (physicalDistancingRequiredException != null) 'physicalDistancingRequiredException': physicalDistancingRequiredException,
+      if (safetyDividers != null) 'safetyDividers': safetyDividers,
+      if (safetyDividersException != null) 'safetyDividersException': safetyDividersException,
+      if (sharedAreasLimitedOccupancy != null) 'sharedAreasLimitedOccupancy': sharedAreasLimitedOccupancy,
+      if (sharedAreasLimitedOccupancyException != null) 'sharedAreasLimitedOccupancyException': sharedAreasLimitedOccupancyException,
+      if (wellnessAreasHavePrivateSpaces != null) 'wellnessAreasHavePrivateSpaces': wellnessAreasHavePrivateSpaces,
+      if (wellnessAreasHavePrivateSpacesException != null) 'wellnessAreasHavePrivateSpacesException': wellnessAreasHavePrivateSpacesException,
     };
   }
 }
@@ -5975,23 +5944,23 @@ class Policies {
     final smokeFreeProperty = this.smokeFreeProperty;
     final smokeFreePropertyException = this.smokeFreePropertyException;
     return {
-      'allInclusiveAvailable': ?allInclusiveAvailable,
-      'allInclusiveAvailableException': ?allInclusiveAvailableException,
-      'allInclusiveOnly': ?allInclusiveOnly,
-      'allInclusiveOnlyException': ?allInclusiveOnlyException,
-      'checkinTime': ?checkinTime,
-      'checkinTimeException': ?checkinTimeException,
-      'checkoutTime': ?checkoutTime,
-      'checkoutTimeException': ?checkoutTimeException,
-      'kidsStayFree': ?kidsStayFree,
-      'kidsStayFreeException': ?kidsStayFreeException,
-      'maxChildAge': ?maxChildAge,
-      'maxChildAgeException': ?maxChildAgeException,
-      'maxKidsStayFreeCount': ?maxKidsStayFreeCount,
-      'maxKidsStayFreeCountException': ?maxKidsStayFreeCountException,
-      'paymentOptions': ?paymentOptions,
-      'smokeFreeProperty': ?smokeFreeProperty,
-      'smokeFreePropertyException': ?smokeFreePropertyException,
+      if (allInclusiveAvailable != null) 'allInclusiveAvailable': allInclusiveAvailable,
+      if (allInclusiveAvailableException != null) 'allInclusiveAvailableException': allInclusiveAvailableException,
+      if (allInclusiveOnly != null) 'allInclusiveOnly': allInclusiveOnly,
+      if (allInclusiveOnlyException != null) 'allInclusiveOnlyException': allInclusiveOnlyException,
+      if (checkinTime != null) 'checkinTime': checkinTime,
+      if (checkinTimeException != null) 'checkinTimeException': checkinTimeException,
+      if (checkoutTime != null) 'checkoutTime': checkoutTime,
+      if (checkoutTimeException != null) 'checkoutTimeException': checkoutTimeException,
+      if (kidsStayFree != null) 'kidsStayFree': kidsStayFree,
+      if (kidsStayFreeException != null) 'kidsStayFreeException': kidsStayFreeException,
+      if (maxChildAge != null) 'maxChildAge': maxChildAge,
+      if (maxChildAgeException != null) 'maxChildAgeException': maxChildAgeException,
+      if (maxKidsStayFreeCount != null) 'maxKidsStayFreeCount': maxKidsStayFreeCount,
+      if (maxKidsStayFreeCountException != null) 'maxKidsStayFreeCountException': maxKidsStayFreeCountException,
+      if (paymentOptions != null) 'paymentOptions': paymentOptions,
+      if (smokeFreeProperty != null) 'smokeFreeProperty': smokeFreeProperty,
+      if (smokeFreePropertyException != null) 'smokeFreePropertyException': smokeFreePropertyException,
     };
   }
 }
@@ -6337,34 +6306,34 @@ class Pools {
     final wavePool = this.wavePool;
     final wavePoolException = this.wavePoolException;
     return {
-      'adultPool': ?adultPool,
-      'adultPoolException': ?adultPoolException,
-      'hotTub': ?hotTub,
-      'hotTubException': ?hotTubException,
-      'indoorPool': ?indoorPool,
-      'indoorPoolException': ?indoorPoolException,
-      'indoorPoolsCount': ?indoorPoolsCount,
-      'indoorPoolsCountException': ?indoorPoolsCountException,
-      'lazyRiver': ?lazyRiver,
-      'lazyRiverException': ?lazyRiverException,
-      'lifeguard': ?lifeguard,
-      'lifeguardException': ?lifeguardException,
-      'outdoorPool': ?outdoorPool,
-      'outdoorPoolException': ?outdoorPoolException,
-      'outdoorPoolsCount': ?outdoorPoolsCount,
-      'outdoorPoolsCountException': ?outdoorPoolsCountException,
-      'pool': ?pool,
-      'poolException': ?poolException,
-      'poolsCount': ?poolsCount,
-      'poolsCountException': ?poolsCountException,
-      'wadingPool': ?wadingPool,
-      'wadingPoolException': ?wadingPoolException,
-      'waterPark': ?waterPark,
-      'waterParkException': ?waterParkException,
-      'waterslide': ?waterslide,
-      'waterslideException': ?waterslideException,
-      'wavePool': ?wavePool,
-      'wavePoolException': ?wavePoolException,
+      if (adultPool != null) 'adultPool': adultPool,
+      if (adultPoolException != null) 'adultPoolException': adultPoolException,
+      if (hotTub != null) 'hotTub': hotTub,
+      if (hotTubException != null) 'hotTubException': hotTubException,
+      if (indoorPool != null) 'indoorPool': indoorPool,
+      if (indoorPoolException != null) 'indoorPoolException': indoorPoolException,
+      if (indoorPoolsCount != null) 'indoorPoolsCount': indoorPoolsCount,
+      if (indoorPoolsCountException != null) 'indoorPoolsCountException': indoorPoolsCountException,
+      if (lazyRiver != null) 'lazyRiver': lazyRiver,
+      if (lazyRiverException != null) 'lazyRiverException': lazyRiverException,
+      if (lifeguard != null) 'lifeguard': lifeguard,
+      if (lifeguardException != null) 'lifeguardException': lifeguardException,
+      if (outdoorPool != null) 'outdoorPool': outdoorPool,
+      if (outdoorPoolException != null) 'outdoorPoolException': outdoorPoolException,
+      if (outdoorPoolsCount != null) 'outdoorPoolsCount': outdoorPoolsCount,
+      if (outdoorPoolsCountException != null) 'outdoorPoolsCountException': outdoorPoolsCountException,
+      if (pool != null) 'pool': pool,
+      if (poolException != null) 'poolException': poolException,
+      if (poolsCount != null) 'poolsCount': poolsCount,
+      if (poolsCountException != null) 'poolsCountException': poolsCountException,
+      if (wadingPool != null) 'wadingPool': wadingPool,
+      if (wadingPoolException != null) 'wadingPoolException': wadingPoolException,
+      if (waterPark != null) 'waterPark': waterPark,
+      if (waterParkException != null) 'waterParkException': waterParkException,
+      if (waterslide != null) 'waterslide': waterslide,
+      if (waterslideException != null) 'waterslideException': waterslideException,
+      if (wavePool != null) 'wavePool': wavePool,
+      if (wavePoolException != null) 'wavePoolException': wavePoolException,
     };
   }
 }
@@ -6475,14 +6444,14 @@ class Property {
     final roomsCount = this.roomsCount;
     final roomsCountException = this.roomsCountException;
     return {
-      'builtYear': ?builtYear,
-      'builtYearException': ?builtYearException,
-      'floorsCount': ?floorsCount,
-      'floorsCountException': ?floorsCountException,
-      'lastRenovatedYear': ?lastRenovatedYear,
-      'lastRenovatedYearException': ?lastRenovatedYearException,
-      'roomsCount': ?roomsCount,
-      'roomsCountException': ?roomsCountException,
+      if (builtYear != null) 'builtYear': builtYear,
+      if (builtYearException != null) 'builtYearException': builtYearException,
+      if (floorsCount != null) 'floorsCount': floorsCount,
+      if (floorsCountException != null) 'floorsCountException': floorsCountException,
+      if (lastRenovatedYear != null) 'lastRenovatedYear': lastRenovatedYear,
+      if (lastRenovatedYearException != null) 'lastRenovatedYearException': lastRenovatedYearException,
+      if (roomsCount != null) 'roomsCount': roomsCount,
+      if (roomsCountException != null) 'roomsCountException': roomsCountException,
     };
   }
 }
@@ -6806,31 +6775,31 @@ class Services {
     final wakeUpCalls = this.wakeUpCalls;
     final wakeUpCallsException = this.wakeUpCallsException;
     return {
-      'baggageStorage': ?baggageStorage,
-      'baggageStorageException': ?baggageStorageException,
-      'concierge': ?concierge,
-      'conciergeException': ?conciergeException,
-      'convenienceStore': ?convenienceStore,
-      'convenienceStoreException': ?convenienceStoreException,
-      'currencyExchange': ?currencyExchange,
-      'currencyExchangeException': ?currencyExchangeException,
-      'elevator': ?elevator,
-      'elevatorException': ?elevatorException,
-      'frontDesk': ?frontDesk,
-      'frontDeskException': ?frontDeskException,
-      'fullServiceLaundry': ?fullServiceLaundry,
-      'fullServiceLaundryException': ?fullServiceLaundryException,
-      'giftShop': ?giftShop,
-      'giftShopException': ?giftShopException,
-      'languagesSpoken': ?languagesSpoken,
-      'selfServiceLaundry': ?selfServiceLaundry,
-      'selfServiceLaundryException': ?selfServiceLaundryException,
-      'socialHour': ?socialHour,
-      'socialHourException': ?socialHourException,
-      'twentyFourHourFrontDesk': ?twentyFourHourFrontDesk,
-      'twentyFourHourFrontDeskException': ?twentyFourHourFrontDeskException,
-      'wakeUpCalls': ?wakeUpCalls,
-      'wakeUpCallsException': ?wakeUpCallsException,
+      if (baggageStorage != null) 'baggageStorage': baggageStorage,
+      if (baggageStorageException != null) 'baggageStorageException': baggageStorageException,
+      if (concierge != null) 'concierge': concierge,
+      if (conciergeException != null) 'conciergeException': conciergeException,
+      if (convenienceStore != null) 'convenienceStore': convenienceStore,
+      if (convenienceStoreException != null) 'convenienceStoreException': convenienceStoreException,
+      if (currencyExchange != null) 'currencyExchange': currencyExchange,
+      if (currencyExchangeException != null) 'currencyExchangeException': currencyExchangeException,
+      if (elevator != null) 'elevator': elevator,
+      if (elevatorException != null) 'elevatorException': elevatorException,
+      if (frontDesk != null) 'frontDesk': frontDesk,
+      if (frontDeskException != null) 'frontDeskException': frontDeskException,
+      if (fullServiceLaundry != null) 'fullServiceLaundry': fullServiceLaundry,
+      if (fullServiceLaundryException != null) 'fullServiceLaundryException': fullServiceLaundryException,
+      if (giftShop != null) 'giftShop': giftShop,
+      if (giftShopException != null) 'giftShopException': giftShopException,
+      if (languagesSpoken != null) 'languagesSpoken': languagesSpoken,
+      if (selfServiceLaundry != null) 'selfServiceLaundry': selfServiceLaundry,
+      if (selfServiceLaundryException != null) 'selfServiceLaundryException': selfServiceLaundryException,
+      if (socialHour != null) 'socialHour': socialHour,
+      if (socialHourException != null) 'socialHourException': socialHourException,
+      if (twentyFourHourFrontDesk != null) 'twentyFourHourFrontDesk': twentyFourHourFrontDesk,
+      if (twentyFourHourFrontDeskException != null) 'twentyFourHourFrontDeskException': twentyFourHourFrontDeskException,
+      if (wakeUpCalls != null) 'wakeUpCalls': wakeUpCalls,
+      if (wakeUpCallsException != null) 'wakeUpCallsException': wakeUpCallsException,
     };
   }
 }
@@ -6907,11 +6876,11 @@ class Sustainability {
     final wasteReduction = this.wasteReduction;
     final waterConservation = this.waterConservation;
     return {
-      'energyEfficiency': ?energyEfficiency,
-      'sustainabilityCertifications': ?sustainabilityCertifications,
-      'sustainableSourcing': ?sustainableSourcing,
-      'wasteReduction': ?wasteReduction,
-      'waterConservation': ?waterConservation,
+      if (energyEfficiency != null) 'energyEfficiency': energyEfficiency,
+      if (sustainabilityCertifications != null) 'sustainabilityCertifications': sustainabilityCertifications,
+      if (sustainableSourcing != null) 'sustainableSourcing': sustainableSourcing,
+      if (wasteReduction != null) 'wasteReduction': wasteReduction,
+      if (waterConservation != null) 'waterConservation': waterConservation,
     };
   }
 }
@@ -7001,11 +6970,11 @@ class SustainabilityCertifications {
     final leedCertification = this.leedCertification;
     final leedCertificationException = this.leedCertificationException;
     return {
-      'breeamCertification': ?breeamCertification,
-      'breeamCertificationException': ?breeamCertificationException,
-      'ecoCertifications': ?ecoCertifications,
-      'leedCertification': ?leedCertification,
-      'leedCertificationException': ?leedCertificationException,
+      if (breeamCertification != null) 'breeamCertification': breeamCertification,
+      if (breeamCertificationException != null) 'breeamCertificationException': breeamCertificationException,
+      if (ecoCertifications != null) 'ecoCertifications': ecoCertifications,
+      if (leedCertification != null) 'leedCertification': leedCertification,
+      if (leedCertificationException != null) 'leedCertificationException': leedCertificationException,
     };
   }
 }
@@ -7230,24 +7199,22 @@ class SustainableSourcing {
     final vegetarianMeals = this.vegetarianMeals;
     final vegetarianMealsException = this.vegetarianMealsException;
     return {
-      'ecoFriendlyToiletries': ?ecoFriendlyToiletries,
-      'ecoFriendlyToiletriesException': ?ecoFriendlyToiletriesException,
-      'locallySourcedFoodAndBeverages': ?locallySourcedFoodAndBeverages,
-      'locallySourcedFoodAndBeveragesException':
-          ?locallySourcedFoodAndBeveragesException,
-      'organicCageFreeEggs': ?organicCageFreeEggs,
-      'organicCageFreeEggsException': ?organicCageFreeEggsException,
-      'organicFoodAndBeverages': ?organicFoodAndBeverages,
-      'organicFoodAndBeveragesException': ?organicFoodAndBeveragesException,
-      'responsiblePurchasingPolicy': ?responsiblePurchasingPolicy,
-      'responsiblePurchasingPolicyException':
-          ?responsiblePurchasingPolicyException,
-      'responsiblySourcesSeafood': ?responsiblySourcesSeafood,
-      'responsiblySourcesSeafoodException': ?responsiblySourcesSeafoodException,
-      'veganMeals': ?veganMeals,
-      'veganMealsException': ?veganMealsException,
-      'vegetarianMeals': ?vegetarianMeals,
-      'vegetarianMealsException': ?vegetarianMealsException,
+      if (ecoFriendlyToiletries != null) 'ecoFriendlyToiletries': ecoFriendlyToiletries,
+      if (ecoFriendlyToiletriesException != null) 'ecoFriendlyToiletriesException': ecoFriendlyToiletriesException,
+      if (locallySourcedFoodAndBeverages != null) 'locallySourcedFoodAndBeverages': locallySourcedFoodAndBeverages,
+      if (locallySourcedFoodAndBeveragesException != null) 'locallySourcedFoodAndBeveragesException': locallySourcedFoodAndBeveragesException,
+      if (organicCageFreeEggs != null) 'organicCageFreeEggs': organicCageFreeEggs,
+      if (organicCageFreeEggsException != null) 'organicCageFreeEggsException': organicCageFreeEggsException,
+      if (organicFoodAndBeverages != null) 'organicFoodAndBeverages': organicFoodAndBeverages,
+      if (organicFoodAndBeveragesException != null) 'organicFoodAndBeveragesException': organicFoodAndBeveragesException,
+      if (responsiblePurchasingPolicy != null) 'responsiblePurchasingPolicy': responsiblePurchasingPolicy,
+      if (responsiblePurchasingPolicyException != null) 'responsiblePurchasingPolicyException': responsiblePurchasingPolicyException,
+      if (responsiblySourcesSeafood != null) 'responsiblySourcesSeafood': responsiblySourcesSeafood,
+      if (responsiblySourcesSeafoodException != null) 'responsiblySourcesSeafoodException': responsiblySourcesSeafoodException,
+      if (veganMeals != null) 'veganMeals': veganMeals,
+      if (veganMealsException != null) 'veganMealsException': veganMealsException,
+      if (vegetarianMeals != null) 'vegetarianMeals': vegetarianMeals,
+      if (vegetarianMealsException != null) 'vegetarianMealsException': vegetarianMealsException,
     };
   }
 }
@@ -7446,20 +7413,20 @@ class Transportation {
     final transfer = this.transfer;
     final transferException = this.transferException;
     return {
-      'airportShuttle': ?airportShuttle,
-      'airportShuttleException': ?airportShuttleException,
-      'carRentalOnProperty': ?carRentalOnProperty,
-      'carRentalOnPropertyException': ?carRentalOnPropertyException,
-      'freeAirportShuttle': ?freeAirportShuttle,
-      'freeAirportShuttleException': ?freeAirportShuttleException,
-      'freePrivateCarService': ?freePrivateCarService,
-      'freePrivateCarServiceException': ?freePrivateCarServiceException,
-      'localShuttle': ?localShuttle,
-      'localShuttleException': ?localShuttleException,
-      'privateCarService': ?privateCarService,
-      'privateCarServiceException': ?privateCarServiceException,
-      'transfer': ?transfer,
-      'transferException': ?transferException,
+      if (airportShuttle != null) 'airportShuttle': airportShuttle,
+      if (airportShuttleException != null) 'airportShuttleException': airportShuttleException,
+      if (carRentalOnProperty != null) 'carRentalOnProperty': carRentalOnProperty,
+      if (carRentalOnPropertyException != null) 'carRentalOnPropertyException': carRentalOnPropertyException,
+      if (freeAirportShuttle != null) 'freeAirportShuttle': freeAirportShuttle,
+      if (freeAirportShuttleException != null) 'freeAirportShuttleException': freeAirportShuttleException,
+      if (freePrivateCarService != null) 'freePrivateCarService': freePrivateCarService,
+      if (freePrivateCarServiceException != null) 'freePrivateCarServiceException': freePrivateCarServiceException,
+      if (localShuttle != null) 'localShuttle': localShuttle,
+      if (localShuttleException != null) 'localShuttleException': localShuttleException,
+      if (privateCarService != null) 'privateCarService': privateCarService,
+      if (privateCarServiceException != null) 'privateCarServiceException': privateCarServiceException,
+      if (transfer != null) 'transfer': transfer,
+      if (transferException != null) 'transferException': transferException,
     };
   }
 }
@@ -7654,22 +7621,22 @@ class ViewsFromUnit {
     final valleyView = this.valleyView;
     final valleyViewException = this.valleyViewException;
     return {
-      'beachView': ?beachView,
-      'beachViewException': ?beachViewException,
-      'cityView': ?cityView,
-      'cityViewException': ?cityViewException,
-      'gardenView': ?gardenView,
-      'gardenViewException': ?gardenViewException,
-      'lakeView': ?lakeView,
-      'lakeViewException': ?lakeViewException,
-      'landmarkView': ?landmarkView,
-      'landmarkViewException': ?landmarkViewException,
-      'oceanView': ?oceanView,
-      'oceanViewException': ?oceanViewException,
-      'poolView': ?poolView,
-      'poolViewException': ?poolViewException,
-      'valleyView': ?valleyView,
-      'valleyViewException': ?valleyViewException,
+      if (beachView != null) 'beachView': beachView,
+      if (beachViewException != null) 'beachViewException': beachViewException,
+      if (cityView != null) 'cityView': cityView,
+      if (cityViewException != null) 'cityViewException': cityViewException,
+      if (gardenView != null) 'gardenView': gardenView,
+      if (gardenViewException != null) 'gardenViewException': gardenViewException,
+      if (lakeView != null) 'lakeView': lakeView,
+      if (lakeViewException != null) 'lakeViewException': lakeViewException,
+      if (landmarkView != null) 'landmarkView': landmarkView,
+      if (landmarkViewException != null) 'landmarkViewException': landmarkViewException,
+      if (oceanView != null) 'oceanView': oceanView,
+      if (oceanViewException != null) 'oceanViewException': oceanViewException,
+      if (poolView != null) 'poolView': poolView,
+      if (poolViewException != null) 'poolViewException': poolViewException,
+      if (valleyView != null) 'valleyView': valleyView,
+      if (valleyViewException != null) 'valleyViewException': valleyViewException,
     };
   }
 }
@@ -8113,44 +8080,38 @@ class WasteReduction {
     final waterBottleFillingStationsException =
         this.waterBottleFillingStationsException;
     return {
-      'compostableFoodContainersAndCutlery':
-          ?compostableFoodContainersAndCutlery,
-      'compostableFoodContainersAndCutleryException':
-          ?compostableFoodContainersAndCutleryException,
-      'compostsExcessFood': ?compostsExcessFood,
-      'compostsExcessFoodException': ?compostsExcessFoodException,
-      'donatesExcessFood': ?donatesExcessFood,
-      'donatesExcessFoodException': ?donatesExcessFoodException,
-      'foodWasteReductionProgram': ?foodWasteReductionProgram,
-      'foodWasteReductionProgramException': ?foodWasteReductionProgramException,
-      'noSingleUsePlasticStraws': ?noSingleUsePlasticStraws,
-      'noSingleUsePlasticStrawsException': ?noSingleUsePlasticStrawsException,
-      'noSingleUsePlasticWaterBottles': ?noSingleUsePlasticWaterBottles,
-      'noSingleUsePlasticWaterBottlesException':
-          ?noSingleUsePlasticWaterBottlesException,
-      'noStyrofoamFoodContainers': ?noStyrofoamFoodContainers,
-      'noStyrofoamFoodContainersException': ?noStyrofoamFoodContainersException,
-      'recyclingProgram': ?recyclingProgram,
-      'recyclingProgramException': ?recyclingProgramException,
-      'refillableToiletryContainers': ?refillableToiletryContainers,
-      'refillableToiletryContainersException':
-          ?refillableToiletryContainersException,
-      'safelyDisposesBatteries': ?safelyDisposesBatteries,
-      'safelyDisposesBatteriesException': ?safelyDisposesBatteriesException,
-      'safelyDisposesElectronics': ?safelyDisposesElectronics,
-      'safelyDisposesElectronicsException': ?safelyDisposesElectronicsException,
-      'safelyDisposesLightbulbs': ?safelyDisposesLightbulbs,
-      'safelyDisposesLightbulbsException': ?safelyDisposesLightbulbsException,
-      'safelyHandlesHazardousSubstances': ?safelyHandlesHazardousSubstances,
-      'safelyHandlesHazardousSubstancesException':
-          ?safelyHandlesHazardousSubstancesException,
-      'soapDonationProgram': ?soapDonationProgram,
-      'soapDonationProgramException': ?soapDonationProgramException,
-      'toiletryDonationProgram': ?toiletryDonationProgram,
-      'toiletryDonationProgramException': ?toiletryDonationProgramException,
-      'waterBottleFillingStations': ?waterBottleFillingStations,
-      'waterBottleFillingStationsException':
-          ?waterBottleFillingStationsException,
+      if (compostableFoodContainersAndCutlery != null) 'compostableFoodContainersAndCutlery': compostableFoodContainersAndCutlery,
+      if (compostableFoodContainersAndCutleryException != null) 'compostableFoodContainersAndCutleryException': compostableFoodContainersAndCutleryException,
+      if (compostsExcessFood != null) 'compostsExcessFood': compostsExcessFood,
+      if (compostsExcessFoodException != null) 'compostsExcessFoodException': compostsExcessFoodException,
+      if (donatesExcessFood != null) 'donatesExcessFood': donatesExcessFood,
+      if (donatesExcessFoodException != null) 'donatesExcessFoodException': donatesExcessFoodException,
+      if (foodWasteReductionProgram != null) 'foodWasteReductionProgram': foodWasteReductionProgram,
+      if (foodWasteReductionProgramException != null) 'foodWasteReductionProgramException': foodWasteReductionProgramException,
+      if (noSingleUsePlasticStraws != null) 'noSingleUsePlasticStraws': noSingleUsePlasticStraws,
+      if (noSingleUsePlasticStrawsException != null) 'noSingleUsePlasticStrawsException': noSingleUsePlasticStrawsException,
+      if (noSingleUsePlasticWaterBottles != null) 'noSingleUsePlasticWaterBottles': noSingleUsePlasticWaterBottles,
+      if (noSingleUsePlasticWaterBottlesException != null) 'noSingleUsePlasticWaterBottlesException': noSingleUsePlasticWaterBottlesException,
+      if (noStyrofoamFoodContainers != null) 'noStyrofoamFoodContainers': noStyrofoamFoodContainers,
+      if (noStyrofoamFoodContainersException != null) 'noStyrofoamFoodContainersException': noStyrofoamFoodContainersException,
+      if (recyclingProgram != null) 'recyclingProgram': recyclingProgram,
+      if (recyclingProgramException != null) 'recyclingProgramException': recyclingProgramException,
+      if (refillableToiletryContainers != null) 'refillableToiletryContainers': refillableToiletryContainers,
+      if (refillableToiletryContainersException != null) 'refillableToiletryContainersException': refillableToiletryContainersException,
+      if (safelyDisposesBatteries != null) 'safelyDisposesBatteries': safelyDisposesBatteries,
+      if (safelyDisposesBatteriesException != null) 'safelyDisposesBatteriesException': safelyDisposesBatteriesException,
+      if (safelyDisposesElectronics != null) 'safelyDisposesElectronics': safelyDisposesElectronics,
+      if (safelyDisposesElectronicsException != null) 'safelyDisposesElectronicsException': safelyDisposesElectronicsException,
+      if (safelyDisposesLightbulbs != null) 'safelyDisposesLightbulbs': safelyDisposesLightbulbs,
+      if (safelyDisposesLightbulbsException != null) 'safelyDisposesLightbulbsException': safelyDisposesLightbulbsException,
+      if (safelyHandlesHazardousSubstances != null) 'safelyHandlesHazardousSubstances': safelyHandlesHazardousSubstances,
+      if (safelyHandlesHazardousSubstancesException != null) 'safelyHandlesHazardousSubstancesException': safelyHandlesHazardousSubstancesException,
+      if (soapDonationProgram != null) 'soapDonationProgram': soapDonationProgram,
+      if (soapDonationProgramException != null) 'soapDonationProgramException': soapDonationProgramException,
+      if (toiletryDonationProgram != null) 'toiletryDonationProgram': toiletryDonationProgram,
+      if (toiletryDonationProgramException != null) 'toiletryDonationProgramException': toiletryDonationProgramException,
+      if (waterBottleFillingStations != null) 'waterBottleFillingStations': waterBottleFillingStations,
+      if (waterBottleFillingStationsException != null) 'waterBottleFillingStationsException': waterBottleFillingStationsException,
     };
   }
 }
@@ -8320,20 +8281,18 @@ class WaterConservation {
     final waterSavingToilets = this.waterSavingToilets;
     final waterSavingToiletsException = this.waterSavingToiletsException;
     return {
-      'independentOrganizationAuditsWaterUse':
-          ?independentOrganizationAuditsWaterUse,
-      'independentOrganizationAuditsWaterUseException':
-          ?independentOrganizationAuditsWaterUseException,
-      'linenReuseProgram': ?linenReuseProgram,
-      'linenReuseProgramException': ?linenReuseProgramException,
-      'towelReuseProgram': ?towelReuseProgram,
-      'towelReuseProgramException': ?towelReuseProgramException,
-      'waterSavingShowers': ?waterSavingShowers,
-      'waterSavingShowersException': ?waterSavingShowersException,
-      'waterSavingSinks': ?waterSavingSinks,
-      'waterSavingSinksException': ?waterSavingSinksException,
-      'waterSavingToilets': ?waterSavingToilets,
-      'waterSavingToiletsException': ?waterSavingToiletsException,
+      if (independentOrganizationAuditsWaterUse != null) 'independentOrganizationAuditsWaterUse': independentOrganizationAuditsWaterUse,
+      if (independentOrganizationAuditsWaterUseException != null) 'independentOrganizationAuditsWaterUseException': independentOrganizationAuditsWaterUseException,
+      if (linenReuseProgram != null) 'linenReuseProgram': linenReuseProgram,
+      if (linenReuseProgramException != null) 'linenReuseProgramException': linenReuseProgramException,
+      if (towelReuseProgram != null) 'towelReuseProgram': towelReuseProgram,
+      if (towelReuseProgramException != null) 'towelReuseProgramException': towelReuseProgramException,
+      if (waterSavingShowers != null) 'waterSavingShowers': waterSavingShowers,
+      if (waterSavingShowersException != null) 'waterSavingShowersException': waterSavingShowersException,
+      if (waterSavingSinks != null) 'waterSavingSinks': waterSavingSinks,
+      if (waterSavingSinksException != null) 'waterSavingSinksException': waterSavingSinksException,
+      if (waterSavingToilets != null) 'waterSavingToilets': waterSavingToilets,
+      if (waterSavingToiletsException != null) 'waterSavingToiletsException': waterSavingToiletsException,
     };
   }
 }
@@ -8630,28 +8589,28 @@ class Wellness {
     final weightMachine = this.weightMachine;
     final weightMachineException = this.weightMachineException;
     return {
-      'doctorOnCall': ?doctorOnCall,
-      'doctorOnCallException': ?doctorOnCallException,
-      'ellipticalMachine': ?ellipticalMachine,
-      'ellipticalMachineException': ?ellipticalMachineException,
-      'fitnessCenter': ?fitnessCenter,
-      'fitnessCenterException': ?fitnessCenterException,
-      'freeFitnessCenter': ?freeFitnessCenter,
-      'freeFitnessCenterException': ?freeFitnessCenterException,
-      'freeWeights': ?freeWeights,
-      'freeWeightsException': ?freeWeightsException,
-      'massage': ?massage,
-      'massageException': ?massageException,
-      'salon': ?salon,
-      'salonException': ?salonException,
-      'sauna': ?sauna,
-      'saunaException': ?saunaException,
-      'spa': ?spa,
-      'spaException': ?spaException,
-      'treadmill': ?treadmill,
-      'treadmillException': ?treadmillException,
-      'weightMachine': ?weightMachine,
-      'weightMachineException': ?weightMachineException,
+      if (doctorOnCall != null) 'doctorOnCall': doctorOnCall,
+      if (doctorOnCallException != null) 'doctorOnCallException': doctorOnCallException,
+      if (ellipticalMachine != null) 'ellipticalMachine': ellipticalMachine,
+      if (ellipticalMachineException != null) 'ellipticalMachineException': ellipticalMachineException,
+      if (fitnessCenter != null) 'fitnessCenter': fitnessCenter,
+      if (fitnessCenterException != null) 'fitnessCenterException': fitnessCenterException,
+      if (freeFitnessCenter != null) 'freeFitnessCenter': freeFitnessCenter,
+      if (freeFitnessCenterException != null) 'freeFitnessCenterException': freeFitnessCenterException,
+      if (freeWeights != null) 'freeWeights': freeWeights,
+      if (freeWeightsException != null) 'freeWeightsException': freeWeightsException,
+      if (massage != null) 'massage': massage,
+      if (massageException != null) 'massageException': massageException,
+      if (salon != null) 'salon': salon,
+      if (salonException != null) 'salonException': salonException,
+      if (sauna != null) 'sauna': sauna,
+      if (saunaException != null) 'saunaException': saunaException,
+      if (spa != null) 'spa': spa,
+      if (spaException != null) 'spaException': spaException,
+      if (treadmill != null) 'treadmill': treadmill,
+      if (treadmillException != null) 'treadmillException': treadmillException,
+      if (weightMachine != null) 'weightMachine': weightMachine,
+      if (weightMachineException != null) 'weightMachineException': weightMachineException,
     };
   }
 }

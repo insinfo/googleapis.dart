@@ -26,7 +26,7 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:googleapis/androidpublisher/v3.dart' as api;
+import 'package:googleapis_compat/androidpublisher/v3.dart' as api;
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart' as unittest;
 

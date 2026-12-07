@@ -34,12 +34,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manages continuous profiling information.
@@ -125,7 +125,7 @@ class ProjectsProfilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/profiles';
@@ -171,7 +171,7 @@ class ProjectsProfilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -219,9 +219,9 @@ class ProjectsProfilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/profiles';
@@ -275,8 +275,8 @@ class ProjectsProfilesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -320,7 +320,7 @@ class CreateProfileRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final deployment = this.deployment;
     final profileType = this.profileType;
-    return {'deployment': ?deployment, 'profileType': ?profileType};
+    return {if (deployment != null) 'deployment': deployment, if (profileType != null) 'profileType': profileType};
   }
 }
 
@@ -367,7 +367,7 @@ class Deployment {
     final labels = this.labels;
     final projectId = this.projectId;
     final target = this.target;
-    return {'labels': ?labels, 'projectId': ?projectId, 'target': ?target};
+    return {if (labels != null) 'labels': labels, if (projectId != null) 'projectId': projectId, if (target != null) 'target': target};
   }
 }
 
@@ -414,9 +414,9 @@ class ListProfilesResponse {
     final profiles = this.profiles;
     final skippedProfiles = this.skippedProfiles;
     return {
-      'nextPageToken': ?nextPageToken,
-      'profiles': ?profiles,
-      'skippedProfiles': ?skippedProfiles,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (profiles != null) 'profiles': profiles,
+      if (skippedProfiles != null) 'skippedProfiles': skippedProfiles,
     };
   }
 }
@@ -526,13 +526,13 @@ class Profile {
     final profileType = this.profileType;
     final startTime = this.startTime;
     return {
-      'deployment': ?deployment,
-      'duration': ?duration,
-      'labels': ?labels,
-      'name': ?name,
-      'profileBytes': ?profileBytes,
-      'profileType': ?profileType,
-      'startTime': ?startTime,
+      if (deployment != null) 'deployment': deployment,
+      if (duration != null) 'duration': duration,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (profileBytes != null) 'profileBytes': profileBytes,
+      if (profileType != null) 'profileType': profileType,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }

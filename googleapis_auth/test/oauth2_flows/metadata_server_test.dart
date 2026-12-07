@@ -9,7 +9,7 @@ library;
 
 import 'dart:async';
 
-import 'package:googleapis_auth/src/oauth2_flows/metadata_server.dart';
+import 'package:googleapis_auth_compat/src/oauth2_flows/metadata_server.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 

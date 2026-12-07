@@ -40,13 +40,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Cloud Talent Solution provides the capability to create, read, update, and
@@ -113,7 +113,7 @@ class ProjectsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -210,13 +210,13 @@ class ProjectsTenantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'company': ?company == null ? null : [company],
-      'languageCodes': ?languageCodes,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'query': ?query == null ? null : [query],
-      'scope': ?scope == null ? null : [scope],
-      'type': ?type == null ? null : [type],
-      'fields': ?$fields == null ? null : [$fields],
+      if (company != null) 'company': [company],
+      if (languageCodes != null) 'languageCodes': languageCodes,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (query != null) 'query': [query],
+      if (scope != null) 'scope': [scope],
+      if (type != null) 'type': [type],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$tenant') + ':completeQuery';
@@ -259,7 +259,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/tenants';
@@ -294,7 +294,7 @@ class ProjectsTenantsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -328,7 +328,7 @@ class ProjectsTenantsResource {
   /// this method will complete with the same error.
   async.Future<Tenant> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -372,9 +372,9 @@ class ProjectsTenantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/tenants';
@@ -424,8 +424,8 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -480,7 +480,7 @@ class ProjectsTenantsClientEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/clientEvents';
@@ -531,7 +531,7 @@ class ProjectsTenantsCompaniesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/companies';
@@ -570,7 +570,7 @@ class ProjectsTenantsCompaniesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -606,7 +606,7 @@ class ProjectsTenantsCompaniesResource {
   /// this method will complete with the same error.
   async.Future<Company> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -655,12 +655,10 @@ class ProjectsTenantsCompaniesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'requireOpenJobs': ?requireOpenJobs == null
-          ? null
-          : ['${requireOpenJobs}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (requireOpenJobs != null) 'requireOpenJobs': ['${requireOpenJobs}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/companies';
@@ -711,8 +709,8 @@ class ProjectsTenantsCompaniesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -761,7 +759,7 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/jobs:batchCreate';
@@ -804,7 +802,7 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/jobs:batchDelete';
@@ -846,7 +844,7 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/jobs:batchUpdate';
@@ -891,7 +889,7 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/jobs';
@@ -929,7 +927,7 @@ class ProjectsTenantsJobsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -964,7 +962,7 @@ class ProjectsTenantsJobsResource {
   /// this method will complete with the same error.
   async.Future<Job> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1040,11 +1038,11 @@ class ProjectsTenantsJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'jobView': ?jobView == null ? null : [jobView],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (jobView != null) 'jobView': [jobView],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/jobs';
@@ -1099,8 +1097,8 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1145,7 +1143,7 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/jobs:search';
@@ -1196,7 +1194,7 @@ class ProjectsTenantsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1253,7 +1251,7 @@ class ApplicationInfo {
     final emails = this.emails;
     final instruction = this.instruction;
     final uris = this.uris;
-    return {'emails': ?emails, 'instruction': ?instruction, 'uris': ?uris};
+    return {if (emails != null) 'emails': emails, if (instruction != null) 'instruction': instruction, if (uris != null) 'uris': uris};
   }
 }
 
@@ -1280,7 +1278,7 @@ class BatchCreateJobsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final jobs = this.jobs;
-    return {'jobs': ?jobs};
+    return {if (jobs != null) 'jobs': jobs};
   }
 }
 
@@ -1304,7 +1302,7 @@ class BatchDeleteJobsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -1344,7 +1342,7 @@ class BatchUpdateJobsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final jobs = this.jobs;
     final updateMask = this.updateMask;
-    return {'jobs': ?jobs, 'updateMask': ?updateMask};
+    return {if (jobs != null) 'jobs': jobs, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -1408,11 +1406,11 @@ class ClientEvent {
     final jobEvent = this.jobEvent;
     final requestId = this.requestId;
     return {
-      'createTime': ?createTime,
-      'eventId': ?eventId,
-      'eventNotes': ?eventNotes,
-      'jobEvent': ?jobEvent,
-      'requestId': ?requestId,
+      if (createTime != null) 'createTime': createTime,
+      if (eventId != null) 'eventId': eventId,
+      if (eventNotes != null) 'eventNotes': eventNotes,
+      if (jobEvent != null) 'jobEvent': jobEvent,
+      if (requestId != null) 'requestId': requestId,
     };
   }
 }
@@ -1505,12 +1503,12 @@ class CommuteFilter {
     final startCoordinates = this.startCoordinates;
     final travelDuration = this.travelDuration;
     return {
-      'allowImpreciseAddresses': ?allowImpreciseAddresses,
-      'commuteMethod': ?commuteMethod,
-      'departureTime': ?departureTime,
-      'roadTraffic': ?roadTraffic,
-      'startCoordinates': ?startCoordinates,
-      'travelDuration': ?travelDuration,
+      if (allowImpreciseAddresses != null) 'allowImpreciseAddresses': allowImpreciseAddresses,
+      if (commuteMethod != null) 'commuteMethod': commuteMethod,
+      if (departureTime != null) 'departureTime': departureTime,
+      if (roadTraffic != null) 'roadTraffic': roadTraffic,
+      if (startCoordinates != null) 'startCoordinates': startCoordinates,
+      if (travelDuration != null) 'travelDuration': travelDuration,
     };
   }
 }
@@ -1542,7 +1540,7 @@ class CommuteInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final jobLocation = this.jobLocation;
     final travelDuration = this.travelDuration;
-    return {'jobLocation': ?jobLocation, 'travelDuration': ?travelDuration};
+    return {if (jobLocation != null) 'jobLocation': jobLocation, if (travelDuration != null) 'travelDuration': travelDuration};
   }
 }
 
@@ -1697,20 +1695,19 @@ class Company {
     final suspended = this.suspended;
     final websiteUri = this.websiteUri;
     return {
-      'careerSiteUri': ?careerSiteUri,
-      'derivedInfo': ?derivedInfo,
-      'displayName': ?displayName,
-      'eeoText': ?eeoText,
-      'externalId': ?externalId,
-      'headquartersAddress': ?headquartersAddress,
-      'hiringAgency': ?hiringAgency,
-      'imageUri': ?imageUri,
-      'keywordSearchableJobCustomAttributes':
-          ?keywordSearchableJobCustomAttributes,
-      'name': ?name,
-      'size': ?size,
-      'suspended': ?suspended,
-      'websiteUri': ?websiteUri,
+      if (careerSiteUri != null) 'careerSiteUri': careerSiteUri,
+      if (derivedInfo != null) 'derivedInfo': derivedInfo,
+      if (displayName != null) 'displayName': displayName,
+      if (eeoText != null) 'eeoText': eeoText,
+      if (externalId != null) 'externalId': externalId,
+      if (headquartersAddress != null) 'headquartersAddress': headquartersAddress,
+      if (hiringAgency != null) 'hiringAgency': hiringAgency,
+      if (imageUri != null) 'imageUri': imageUri,
+      if (keywordSearchableJobCustomAttributes != null) 'keywordSearchableJobCustomAttributes': keywordSearchableJobCustomAttributes,
+      if (name != null) 'name': name,
+      if (size != null) 'size': size,
+      if (suspended != null) 'suspended': suspended,
+      if (websiteUri != null) 'websiteUri': websiteUri,
     };
   }
 }
@@ -1735,7 +1732,7 @@ class CompanyDerivedInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final headquartersLocation = this.headquartersLocation;
-    return {'headquartersLocation': ?headquartersLocation};
+    return {if (headquartersLocation != null) 'headquartersLocation': headquartersLocation};
   }
 }
 
@@ -1834,12 +1831,12 @@ class CompensationEntry {
     final type = this.type;
     final unit = this.unit;
     return {
-      'amount': ?amount,
-      'description': ?description,
-      'expectedUnitsPerYear': ?expectedUnitsPerYear,
-      'range': ?range,
-      'type': ?type,
-      'unit': ?unit,
+      if (amount != null) 'amount': amount,
+      if (description != null) 'description': description,
+      if (expectedUnitsPerYear != null) 'expectedUnitsPerYear': expectedUnitsPerYear,
+      if (range != null) 'range': range,
+      if (type != null) 'type': type,
+      if (unit != null) 'unit': unit,
     };
   }
 }
@@ -1913,11 +1910,10 @@ class CompensationFilter {
     final type = this.type;
     final units = this.units;
     return {
-      'includeJobsWithUnspecifiedCompensationRange':
-          ?includeJobsWithUnspecifiedCompensationRange,
-      'range': ?range,
-      'type': ?type,
-      'units': ?units,
+      if (includeJobsWithUnspecifiedCompensationRange != null) 'includeJobsWithUnspecifiedCompensationRange': includeJobsWithUnspecifiedCompensationRange,
+      if (range != null) 'range': range,
+      if (type != null) 'type': type,
+      if (units != null) 'units': units,
     };
   }
 }
@@ -1986,9 +1982,9 @@ class CompensationInfo {
         this.annualizedTotalCompensationRange;
     final entries = this.entries;
     return {
-      'annualizedBaseCompensationRange': ?annualizedBaseCompensationRange,
-      'annualizedTotalCompensationRange': ?annualizedTotalCompensationRange,
-      'entries': ?entries,
+      if (annualizedBaseCompensationRange != null) 'annualizedBaseCompensationRange': annualizedBaseCompensationRange,
+      if (annualizedTotalCompensationRange != null) 'annualizedTotalCompensationRange': annualizedTotalCompensationRange,
+      if (entries != null) 'entries': entries,
     };
   }
 }
@@ -2027,8 +2023,8 @@ class CompensationRange {
     final maxCompensation = this.maxCompensation;
     final minCompensation = this.minCompensation;
     return {
-      'maxCompensation': ?maxCompensation,
-      'minCompensation': ?minCompensation,
+      if (maxCompensation != null) 'maxCompensation': maxCompensation,
+      if (minCompensation != null) 'minCompensation': minCompensation,
     };
   }
 }
@@ -2063,7 +2059,7 @@ class CompleteQueryResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final completionResults = this.completionResults;
     final metadata = this.metadata;
-    return {'completionResults': ?completionResults, 'metadata': ?metadata};
+    return {if (completionResults != null) 'completionResults': completionResults, if (metadata != null) 'metadata': metadata};
   }
 }
 
@@ -2103,7 +2099,7 @@ class CompletionResult {
     final imageUri = this.imageUri;
     final suggestion = this.suggestion;
     final type = this.type;
-    return {'imageUri': ?imageUri, 'suggestion': ?suggestion, 'type': ?type};
+    return {if (imageUri != null) 'imageUri': imageUri, if (suggestion != null) 'suggestion': suggestion, if (type != null) 'type': type};
   }
 }
 
@@ -2165,10 +2161,10 @@ class CustomAttribute {
     final longValues = this.longValues;
     final stringValues = this.stringValues;
     return {
-      'filterable': ?filterable,
-      'keywordSearchable': ?keywordSearchable,
-      'longValues': ?longValues,
-      'stringValues': ?stringValues,
+      if (filterable != null) 'filterable': filterable,
+      if (keywordSearchable != null) 'keywordSearchable': keywordSearchable,
+      if (longValues != null) 'longValues': longValues,
+      if (stringValues != null) 'stringValues': stringValues,
     };
   }
 }
@@ -2236,8 +2232,8 @@ class CustomRankingInfo {
     final importanceLevel = this.importanceLevel;
     final rankingExpression = this.rankingExpression;
     return {
-      'importanceLevel': ?importanceLevel,
-      'rankingExpression': ?rankingExpression,
+      if (importanceLevel != null) 'importanceLevel': importanceLevel,
+      if (rankingExpression != null) 'rankingExpression': rankingExpression,
     };
   }
 }
@@ -2279,7 +2275,7 @@ class DeviceInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceType = this.deviceType;
     final id = this.id;
-    return {'deviceType': ?deviceType, 'id': ?id};
+    return {if (deviceType != null) 'deviceType': deviceType, if (id != null) 'id': id};
   }
 }
 
@@ -2306,7 +2302,7 @@ class HistogramQuery {
 
   core.Map<core.String, core.dynamic> toJson() {
     final histogramQuery = this.histogramQuery;
-    return {'histogramQuery': ?histogramQuery};
+    return {if (histogramQuery != null) 'histogramQuery': histogramQuery};
   }
 }
 
@@ -2337,7 +2333,7 @@ class HistogramQueryResult {
   core.Map<core.String, core.dynamic> toJson() {
     final histogram = this.histogram;
     final histogramQuery = this.histogramQuery;
-    return {'histogram': ?histogram, 'histogramQuery': ?histogramQuery};
+    return {if (histogram != null) 'histogram': histogram, if (histogramQuery != null) 'histogramQuery': histogramQuery};
   }
 }
 
@@ -2763,36 +2759,36 @@ class Job {
     final title = this.title;
     final visibility = this.visibility;
     return {
-      'addresses': ?addresses,
-      'applicationInfo': ?applicationInfo,
-      'company': ?company,
-      'companyDisplayName': ?companyDisplayName,
-      'compensationInfo': ?compensationInfo,
-      'customAttributes': ?customAttributes,
-      'degreeTypes': ?degreeTypes,
-      'department': ?department,
-      'derivedInfo': ?derivedInfo,
-      'description': ?description,
-      'employmentTypes': ?employmentTypes,
-      'incentives': ?incentives,
-      'jobBenefits': ?jobBenefits,
-      'jobEndTime': ?jobEndTime,
-      'jobLevel': ?jobLevel,
-      'jobStartTime': ?jobStartTime,
-      'languageCode': ?languageCode,
-      'name': ?name,
-      'postingCreateTime': ?postingCreateTime,
-      'postingExpireTime': ?postingExpireTime,
-      'postingPublishTime': ?postingPublishTime,
-      'postingRegion': ?postingRegion,
-      'postingUpdateTime': ?postingUpdateTime,
-      'processingOptions': ?processingOptions,
-      'promotionValue': ?promotionValue,
-      'qualifications': ?qualifications,
-      'requisitionId': ?requisitionId,
-      'responsibilities': ?responsibilities,
-      'title': ?title,
-      'visibility': ?visibility,
+      if (addresses != null) 'addresses': addresses,
+      if (applicationInfo != null) 'applicationInfo': applicationInfo,
+      if (company != null) 'company': company,
+      if (companyDisplayName != null) 'companyDisplayName': companyDisplayName,
+      if (compensationInfo != null) 'compensationInfo': compensationInfo,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (degreeTypes != null) 'degreeTypes': degreeTypes,
+      if (department != null) 'department': department,
+      if (derivedInfo != null) 'derivedInfo': derivedInfo,
+      if (description != null) 'description': description,
+      if (employmentTypes != null) 'employmentTypes': employmentTypes,
+      if (incentives != null) 'incentives': incentives,
+      if (jobBenefits != null) 'jobBenefits': jobBenefits,
+      if (jobEndTime != null) 'jobEndTime': jobEndTime,
+      if (jobLevel != null) 'jobLevel': jobLevel,
+      if (jobStartTime != null) 'jobStartTime': jobStartTime,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (name != null) 'name': name,
+      if (postingCreateTime != null) 'postingCreateTime': postingCreateTime,
+      if (postingExpireTime != null) 'postingExpireTime': postingExpireTime,
+      if (postingPublishTime != null) 'postingPublishTime': postingPublishTime,
+      if (postingRegion != null) 'postingRegion': postingRegion,
+      if (postingUpdateTime != null) 'postingUpdateTime': postingUpdateTime,
+      if (processingOptions != null) 'processingOptions': processingOptions,
+      if (promotionValue != null) 'promotionValue': promotionValue,
+      if (qualifications != null) 'qualifications': qualifications,
+      if (requisitionId != null) 'requisitionId': requisitionId,
+      if (responsibilities != null) 'responsibilities': responsibilities,
+      if (title != null) 'title': title,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -2826,7 +2822,7 @@ class JobDerivedInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final jobCategories = this.jobCategories;
     final locations = this.locations;
-    return {'jobCategories': ?jobCategories, 'locations': ?locations};
+    return {if (jobCategories != null) 'jobCategories': jobCategories, if (locations != null) 'locations': locations};
   }
 }
 
@@ -2925,7 +2921,7 @@ class JobEvent {
   core.Map<core.String, core.dynamic> toJson() {
     final jobs = this.jobs;
     final type = this.type;
-    return {'jobs': ?jobs, 'type': ?type};
+    return {if (jobs != null) 'jobs': jobs, if (type != null) 'type': type};
   }
 }
 
@@ -3142,20 +3138,20 @@ class JobQuery {
     final query = this.query;
     final queryLanguageCode = this.queryLanguageCode;
     return {
-      'commuteFilter': ?commuteFilter,
-      'companies': ?companies,
-      'companyDisplayNames': ?companyDisplayNames,
-      'compensationFilter': ?compensationFilter,
-      'customAttributeFilter': ?customAttributeFilter,
-      'disableSpellCheck': ?disableSpellCheck,
-      'employmentTypes': ?employmentTypes,
-      'excludedJobs': ?excludedJobs,
-      'jobCategories': ?jobCategories,
-      'languageCodes': ?languageCodes,
-      'locationFilters': ?locationFilters,
-      'publishTimeRange': ?publishTimeRange,
-      'query': ?query,
-      'queryLanguageCode': ?queryLanguageCode,
+      if (commuteFilter != null) 'commuteFilter': commuteFilter,
+      if (companies != null) 'companies': companies,
+      if (companyDisplayNames != null) 'companyDisplayNames': companyDisplayNames,
+      if (compensationFilter != null) 'compensationFilter': compensationFilter,
+      if (customAttributeFilter != null) 'customAttributeFilter': customAttributeFilter,
+      if (disableSpellCheck != null) 'disableSpellCheck': disableSpellCheck,
+      if (employmentTypes != null) 'employmentTypes': employmentTypes,
+      if (excludedJobs != null) 'excludedJobs': excludedJobs,
+      if (jobCategories != null) 'jobCategories': jobCategories,
+      if (languageCodes != null) 'languageCodes': languageCodes,
+      if (locationFilters != null) 'locationFilters': locationFilters,
+      if (publishTimeRange != null) 'publishTimeRange': publishTimeRange,
+      if (query != null) 'query': query,
+      if (queryLanguageCode != null) 'queryLanguageCode': queryLanguageCode,
     };
   }
 }
@@ -3203,9 +3199,9 @@ class ListCompaniesResponse {
     final metadata = this.metadata;
     final nextPageToken = this.nextPageToken;
     return {
-      'companies': ?companies,
-      'metadata': ?metadata,
-      'nextPageToken': ?nextPageToken,
+      if (companies != null) 'companies': companies,
+      if (metadata != null) 'metadata': metadata,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3248,9 +3244,9 @@ class ListJobsResponse {
     final metadata = this.metadata;
     final nextPageToken = this.nextPageToken;
     return {
-      'jobs': ?jobs,
-      'metadata': ?metadata,
-      'nextPageToken': ?nextPageToken,
+      if (jobs != null) 'jobs': jobs,
+      if (metadata != null) 'metadata': metadata,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3290,9 +3286,9 @@ class ListTenantsResponse {
     final nextPageToken = this.nextPageToken;
     final tenants = this.tenants;
     return {
-      'metadata': ?metadata,
-      'nextPageToken': ?nextPageToken,
-      'tenants': ?tenants,
+      if (metadata != null) 'metadata': metadata,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (tenants != null) 'tenants': tenants,
     };
   }
 }
@@ -3370,10 +3366,10 @@ class Location {
     final postalAddress = this.postalAddress;
     final radiusMiles = this.radiusMiles;
     return {
-      'latLng': ?latLng,
-      'locationType': ?locationType,
-      'postalAddress': ?postalAddress,
-      'radiusMiles': ?radiusMiles,
+      if (latLng != null) 'latLng': latLng,
+      if (locationType != null) 'locationType': locationType,
+      if (postalAddress != null) 'postalAddress': postalAddress,
+      if (radiusMiles != null) 'radiusMiles': radiusMiles,
     };
   }
 }
@@ -3464,11 +3460,11 @@ class LocationFilter {
     final regionCode = this.regionCode;
     final telecommutePreference = this.telecommutePreference;
     return {
-      'address': ?address,
-      'distanceInMiles': ?distanceInMiles,
-      'latLng': ?latLng,
-      'regionCode': ?regionCode,
-      'telecommutePreference': ?telecommutePreference,
+      if (address != null) 'address': address,
+      if (distanceInMiles != null) 'distanceInMiles': distanceInMiles,
+      if (latLng != null) 'latLng': latLng,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (telecommutePreference != null) 'telecommutePreference': telecommutePreference,
     };
   }
 }
@@ -3528,11 +3524,11 @@ class MatchingJob {
     final jobTitleSnippet = this.jobTitleSnippet;
     final searchTextSnippet = this.searchTextSnippet;
     return {
-      'commuteInfo': ?commuteInfo,
-      'job': ?job,
-      'jobSummary': ?jobSummary,
-      'jobTitleSnippet': ?jobTitleSnippet,
-      'searchTextSnippet': ?searchTextSnippet,
+      if (commuteInfo != null) 'commuteInfo': commuteInfo,
+      if (job != null) 'job': job,
+      if (jobSummary != null) 'jobSummary': jobSummary,
+      if (jobTitleSnippet != null) 'jobTitleSnippet': jobTitleSnippet,
+      if (searchTextSnippet != null) 'searchTextSnippet': searchTextSnippet,
     };
   }
 }
@@ -3609,11 +3605,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -3668,8 +3664,8 @@ class ProcessingOptions {
     final disableStreetAddressResolution = this.disableStreetAddressResolution;
     final htmlSanitization = this.htmlSanitization;
     return {
-      'disableStreetAddressResolution': ?disableStreetAddressResolution,
-      'htmlSanitization': ?htmlSanitization,
+      if (disableStreetAddressResolution != null) 'disableStreetAddressResolution': disableStreetAddressResolution,
+      if (htmlSanitization != null) 'htmlSanitization': htmlSanitization,
     };
   }
 }
@@ -3750,11 +3746,11 @@ class RequestMetadata {
     final sessionId = this.sessionId;
     final userId = this.userId;
     return {
-      'allowMissingIds': ?allowMissingIds,
-      'deviceInfo': ?deviceInfo,
-      'domain': ?domain,
-      'sessionId': ?sessionId,
-      'userId': ?userId,
+      if (allowMissingIds != null) 'allowMissingIds': allowMissingIds,
+      if (deviceInfo != null) 'deviceInfo': deviceInfo,
+      if (domain != null) 'domain': domain,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -3773,7 +3769,7 @@ class ResponseMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
-    return {'requestId': ?requestId};
+    return {if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -4125,21 +4121,21 @@ class SearchJobsRequest {
     final requestMetadata = this.requestMetadata;
     final searchMode = this.searchMode;
     return {
-      'customRankingInfo': ?customRankingInfo,
-      'disableKeywordMatch': ?disableKeywordMatch,
-      'diversificationLevel': ?diversificationLevel,
-      'enableBroadening': ?enableBroadening,
-      'histogramQueries': ?histogramQueries,
-      'jobQuery': ?jobQuery,
-      'jobView': ?jobView,
-      'keywordMatchMode': ?keywordMatchMode,
-      'maxPageSize': ?maxPageSize,
-      'offset': ?offset,
-      'orderBy': ?orderBy,
-      'pageToken': ?pageToken,
-      'relevanceThreshold': ?relevanceThreshold,
-      'requestMetadata': ?requestMetadata,
-      'searchMode': ?searchMode,
+      if (customRankingInfo != null) 'customRankingInfo': customRankingInfo,
+      if (disableKeywordMatch != null) 'disableKeywordMatch': disableKeywordMatch,
+      if (diversificationLevel != null) 'diversificationLevel': diversificationLevel,
+      if (enableBroadening != null) 'enableBroadening': enableBroadening,
+      if (histogramQueries != null) 'histogramQueries': histogramQueries,
+      if (jobQuery != null) 'jobQuery': jobQuery,
+      if (jobView != null) 'jobView': jobView,
+      if (keywordMatchMode != null) 'keywordMatchMode': keywordMatchMode,
+      if (maxPageSize != null) 'maxPageSize': maxPageSize,
+      if (offset != null) 'offset': offset,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (relevanceThreshold != null) 'relevanceThreshold': relevanceThreshold,
+      if (requestMetadata != null) 'requestMetadata': requestMetadata,
+      if (searchMode != null) 'searchMode': searchMode,
     };
   }
 }
@@ -4247,14 +4243,14 @@ class SearchJobsResponse {
     final spellCorrection = this.spellCorrection;
     final totalSize = this.totalSize;
     return {
-      'broadenedQueryJobsCount': ?broadenedQueryJobsCount,
-      'histogramQueryResults': ?histogramQueryResults,
-      'locationFilters': ?locationFilters,
-      'matchingJobs': ?matchingJobs,
-      'metadata': ?metadata,
-      'nextPageToken': ?nextPageToken,
-      'spellCorrection': ?spellCorrection,
-      'totalSize': ?totalSize,
+      if (broadenedQueryJobsCount != null) 'broadenedQueryJobsCount': broadenedQueryJobsCount,
+      if (histogramQueryResults != null) 'histogramQueryResults': histogramQueryResults,
+      if (locationFilters != null) 'locationFilters': locationFilters,
+      if (matchingJobs != null) 'matchingJobs': matchingJobs,
+      if (metadata != null) 'metadata': metadata,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (spellCorrection != null) 'spellCorrection': spellCorrection,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -4289,9 +4285,9 @@ class SpellingCorrection {
     final correctedHtml = this.correctedHtml;
     final correctedText = this.correctedText;
     return {
-      'corrected': ?corrected,
-      'correctedHtml': ?correctedHtml,
-      'correctedText': ?correctedText,
+      if (corrected != null) 'corrected': corrected,
+      if (correctedHtml != null) 'correctedHtml': correctedHtml,
+      if (correctedText != null) 'correctedText': correctedText,
     };
   }
 }
@@ -4337,7 +4333,7 @@ class Tenant {
   core.Map<core.String, core.dynamic> toJson() {
     final externalId = this.externalId;
     final name = this.name;
-    return {'externalId': ?externalId, 'name': ?name};
+    return {if (externalId != null) 'externalId': externalId, if (name != null) 'name': name};
   }
 }
 
@@ -4367,6 +4363,6 @@ class TimestampRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }

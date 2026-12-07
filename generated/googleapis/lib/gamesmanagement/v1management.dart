@@ -38,12 +38,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Play Games Management API allows developers to manage resources
@@ -102,7 +102,7 @@ class AchievementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -142,7 +142,7 @@ class AchievementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/achievements/reset';
@@ -173,7 +173,7 @@ class AchievementsResource {
   /// this method will complete with the same error.
   async.Future<void> resetAllForAllPlayers({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/achievements/resetAllForAllPlayers';
@@ -208,7 +208,7 @@ class AchievementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -247,7 +247,7 @@ class AchievementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/achievements/resetMultipleForAllPlayers';
@@ -299,9 +299,9 @@ class ApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -345,7 +345,7 @@ class EventsResource {
   /// this method will complete with the same error.
   async.Future<void> reset(core.String eventId, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -379,7 +379,7 @@ class EventsResource {
   /// this method will complete with the same error.
   async.Future<void> resetAll({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/events/reset';
@@ -408,7 +408,7 @@ class EventsResource {
   /// this method will complete with the same error.
   async.Future<void> resetAllForAllPlayers({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/events/resetAllForAllPlayers';
@@ -443,7 +443,7 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -482,7 +482,7 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/events/resetMultipleForAllPlayers';
@@ -528,7 +528,7 @@ class PlayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -571,7 +571,7 @@ class PlayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -619,7 +619,7 @@ class ScoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -659,7 +659,7 @@ class ScoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/scores/reset';
@@ -690,7 +690,7 @@ class ScoresResource {
   /// this method will complete with the same error.
   async.Future<void> resetAllForAllPlayers({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/scores/resetAllForAllPlayers';
@@ -725,7 +725,7 @@ class ScoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -764,7 +764,7 @@ class ScoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1management/scores/resetMultipleForAllPlayers';
@@ -807,7 +807,7 @@ class AchievementResetAllResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final results = this.results;
-    return {'kind': ?kind, 'results': ?results};
+    return {if (kind != null) 'kind': kind, if (results != null) 'results': results};
   }
 }
 
@@ -834,7 +834,7 @@ class AchievementResetMultipleForAllRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final achievementIds = this.achievementIds;
     final kind = this.kind;
-    return {'achievement_ids': ?achievementIds, 'kind': ?kind};
+    return {if (achievementIds != null) 'achievement_ids': achievementIds, if (kind != null) 'kind': kind};
   }
 }
 
@@ -880,10 +880,10 @@ class AchievementResetResponse {
     final kind = this.kind;
     final updateOccurred = this.updateOccurred;
     return {
-      'currentState': ?currentState,
-      'definitionId': ?definitionId,
-      'kind': ?kind,
-      'updateOccurred': ?updateOccurred,
+      if (currentState != null) 'currentState': currentState,
+      if (definitionId != null) 'definitionId': definitionId,
+      if (kind != null) 'kind': kind,
+      if (updateOccurred != null) 'updateOccurred': updateOccurred,
     };
   }
 }
@@ -912,7 +912,7 @@ class EventsResetMultipleForAllRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final eventIds = this.eventIds;
     final kind = this.kind;
-    return {'event_ids': ?eventIds, 'kind': ?kind};
+    return {if (eventIds != null) 'event_ids': eventIds, if (kind != null) 'kind': kind};
   }
 }
 
@@ -965,10 +965,10 @@ class GamesPlayerExperienceInfoResource {
     final lastLevelUpTimestampMillis = this.lastLevelUpTimestampMillis;
     final nextLevel = this.nextLevel;
     return {
-      'currentExperiencePoints': ?currentExperiencePoints,
-      'currentLevel': ?currentLevel,
-      'lastLevelUpTimestampMillis': ?lastLevelUpTimestampMillis,
-      'nextLevel': ?nextLevel,
+      if (currentExperiencePoints != null) 'currentExperiencePoints': currentExperiencePoints,
+      if (currentLevel != null) 'currentLevel': currentLevel,
+      if (lastLevelUpTimestampMillis != null) 'lastLevelUpTimestampMillis': lastLevelUpTimestampMillis,
+      if (nextLevel != null) 'nextLevel': nextLevel,
     };
   }
 }
@@ -1002,9 +1002,9 @@ class GamesPlayerLevelResource {
     final maxExperiencePoints = this.maxExperiencePoints;
     final minExperiencePoints = this.minExperiencePoints;
     return {
-      'level': ?level,
-      'maxExperiencePoints': ?maxExperiencePoints,
-      'minExperiencePoints': ?minExperiencePoints,
+      if (level != null) 'level': level,
+      if (maxExperiencePoints != null) 'maxExperiencePoints': maxExperiencePoints,
+      if (minExperiencePoints != null) 'minExperiencePoints': minExperiencePoints,
     };
   }
 }
@@ -1046,9 +1046,9 @@ class HiddenPlayer {
     final kind = this.kind;
     final player = this.player;
     return {
-      'hiddenTimeMillis': ?hiddenTimeMillis,
-      'kind': ?kind,
-      'player': ?player,
+      if (hiddenTimeMillis != null) 'hiddenTimeMillis': hiddenTimeMillis,
+      if (kind != null) 'kind': kind,
+      if (player != null) 'player': player,
     };
   }
 }
@@ -1085,7 +1085,7 @@ class HiddenPlayerList {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1114,7 +1114,7 @@ class PlayerName {
   core.Map<core.String, core.dynamic> toJson() {
     final familyName = this.familyName;
     final givenName = this.givenName;
-    return {'familyName': ?familyName, 'givenName': ?givenName};
+    return {if (familyName != null) 'familyName': familyName, if (givenName != null) 'givenName': givenName};
   }
 }
 
@@ -1219,17 +1219,17 @@ class Player {
     final profileSettings = this.profileSettings;
     final title = this.title;
     return {
-      'avatarImageUrl': ?avatarImageUrl,
-      'bannerUrlLandscape': ?bannerUrlLandscape,
-      'bannerUrlPortrait': ?bannerUrlPortrait,
-      'displayName': ?displayName,
-      'experienceInfo': ?experienceInfo,
-      'kind': ?kind,
-      'name': ?name,
-      'originalPlayerId': ?originalPlayerId,
-      'playerId': ?playerId,
-      'profileSettings': ?profileSettings,
-      'title': ?title,
+      if (avatarImageUrl != null) 'avatarImageUrl': avatarImageUrl,
+      if (bannerUrlLandscape != null) 'bannerUrlLandscape': bannerUrlLandscape,
+      if (bannerUrlPortrait != null) 'bannerUrlPortrait': bannerUrlPortrait,
+      if (displayName != null) 'displayName': displayName,
+      if (experienceInfo != null) 'experienceInfo': experienceInfo,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (originalPlayerId != null) 'originalPlayerId': originalPlayerId,
+      if (playerId != null) 'playerId': playerId,
+      if (profileSettings != null) 'profileSettings': profileSettings,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1262,7 +1262,7 @@ class PlayerScoreResetAllResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final results = this.results;
-    return {'kind': ?kind, 'results': ?results};
+    return {if (kind != null) 'kind': kind, if (results != null) 'results': results};
   }
 }
 
@@ -1304,9 +1304,9 @@ class PlayerScoreResetResponse {
     final kind = this.kind;
     final resetScoreTimeSpans = this.resetScoreTimeSpans;
     return {
-      'definitionId': ?definitionId,
-      'kind': ?kind,
-      'resetScoreTimeSpans': ?resetScoreTimeSpans,
+      if (definitionId != null) 'definitionId': definitionId,
+      if (kind != null) 'kind': kind,
+      if (resetScoreTimeSpans != null) 'resetScoreTimeSpans': resetScoreTimeSpans,
     };
   }
 }
@@ -1330,7 +1330,7 @@ class ProfileSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final profileVisible = this.profileVisible;
-    return {'kind': ?kind, 'profileVisible': ?profileVisible};
+    return {if (kind != null) 'kind': kind, if (profileVisible != null) 'profileVisible': profileVisible};
   }
 }
 
@@ -1357,6 +1357,6 @@ class ScoresResetMultipleForAllRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final leaderboardIds = this.leaderboardIds;
-    return {'kind': ?kind, 'leaderboard_ids': ?leaderboardIds};
+    return {if (kind != null) 'kind': kind, if (leaderboardIds != null) 'leaderboard_ids': leaderboardIds};
   }
 }

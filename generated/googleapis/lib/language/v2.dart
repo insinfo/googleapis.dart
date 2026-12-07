@@ -41,13 +41,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides natural language understanding technologies, such as sentiment
@@ -108,7 +108,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/documents:analyzeEntities';
@@ -146,7 +146,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/documents:analyzeSentiment';
@@ -184,7 +184,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/documents:annotateText';
@@ -222,7 +222,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/documents:classifyText';
@@ -260,7 +260,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/documents:moderateText';
@@ -314,7 +314,7 @@ class AnalyzeEntitiesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
     final encodingType = this.encodingType;
-    return {'document': ?document, 'encodingType': ?encodingType};
+    return {if (document != null) 'document': document, if (encodingType != null) 'encodingType': encodingType};
   }
 }
 
@@ -358,9 +358,9 @@ class AnalyzeEntitiesResponse {
     final languageCode = this.languageCode;
     final languageSupported = this.languageSupported;
     return {
-      'entities': ?entities,
-      'languageCode': ?languageCode,
-      'languageSupported': ?languageSupported,
+      if (entities != null) 'entities': entities,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (languageSupported != null) 'languageSupported': languageSupported,
     };
   }
 }
@@ -402,7 +402,7 @@ class AnalyzeSentimentRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
     final encodingType = this.encodingType;
-    return {'document': ?document, 'encodingType': ?encodingType};
+    return {if (document != null) 'document': document, if (encodingType != null) 'encodingType': encodingType};
   }
 }
 
@@ -458,10 +458,10 @@ class AnalyzeSentimentResponse {
     final languageSupported = this.languageSupported;
     final sentences = this.sentences;
     return {
-      'documentSentiment': ?documentSentiment,
-      'languageCode': ?languageCode,
-      'languageSupported': ?languageSupported,
-      'sentences': ?sentences,
+      if (documentSentiment != null) 'documentSentiment': documentSentiment,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (languageSupported != null) 'languageSupported': languageSupported,
+      if (sentences != null) 'sentences': sentences,
     };
   }
 }
@@ -516,9 +516,9 @@ class AnnotateTextRequest {
     final encodingType = this.encodingType;
     final features = this.features;
     return {
-      'document': ?document,
-      'encodingType': ?encodingType,
-      'features': ?features,
+      if (document != null) 'document': document,
+      if (encodingType != null) 'encodingType': encodingType,
+      if (features != null) 'features': features,
     };
   }
 }
@@ -569,10 +569,10 @@ class AnnotateTextRequestFeatures {
     final extractEntities = this.extractEntities;
     final moderateText = this.moderateText;
     return {
-      'classifyText': ?classifyText,
-      'extractDocumentSentiment': ?extractDocumentSentiment,
-      'extractEntities': ?extractEntities,
-      'moderateText': ?moderateText,
+      if (classifyText != null) 'classifyText': classifyText,
+      if (extractDocumentSentiment != null) 'extractDocumentSentiment': extractDocumentSentiment,
+      if (extractEntities != null) 'extractEntities': extractEntities,
+      if (moderateText != null) 'moderateText': moderateText,
     };
   }
 }
@@ -673,13 +673,13 @@ class AnnotateTextResponse {
     final moderationCategories = this.moderationCategories;
     final sentences = this.sentences;
     return {
-      'categories': ?categories,
-      'documentSentiment': ?documentSentiment,
-      'entities': ?entities,
-      'languageCode': ?languageCode,
-      'languageSupported': ?languageSupported,
-      'moderationCategories': ?moderationCategories,
-      'sentences': ?sentences,
+      if (categories != null) 'categories': categories,
+      if (documentSentiment != null) 'documentSentiment': documentSentiment,
+      if (entities != null) 'entities': entities,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (languageSupported != null) 'languageSupported': languageSupported,
+      if (moderationCategories != null) 'moderationCategories': moderationCategories,
+      if (sentences != null) 'sentences': sentences,
     };
   }
 }
@@ -716,7 +716,7 @@ class ClassificationCategory {
     final confidence = this.confidence;
     final name = this.name;
     final severity = this.severity;
-    return {'confidence': ?confidence, 'name': ?name, 'severity': ?severity};
+    return {if (confidence != null) 'confidence': confidence, if (name != null) 'name': name, if (severity != null) 'severity': severity};
   }
 }
 
@@ -740,7 +740,7 @@ class ClassifyTextRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
-    return {'document': ?document};
+    return {if (document != null) 'document': document};
   }
 }
 
@@ -785,9 +785,9 @@ class ClassifyTextResponse {
     final languageCode = this.languageCode;
     final languageSupported = this.languageSupported;
     return {
-      'categories': ?categories,
-      'languageCode': ?languageCode,
-      'languageSupported': ?languageSupported,
+      if (categories != null) 'categories': categories,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (languageSupported != null) 'languageSupported': languageSupported,
     };
   }
 }
@@ -845,10 +845,10 @@ class Document {
     final languageCode = this.languageCode;
     final type = this.type;
     return {
-      'content': ?content,
-      'gcsContentUri': ?gcsContentUri,
-      'languageCode': ?languageCode,
-      'type': ?type,
+      if (content != null) 'content': content,
+      if (gcsContentUri != null) 'gcsContentUri': gcsContentUri,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -937,11 +937,11 @@ class Entity {
     final sentiment = this.sentiment;
     final type = this.type;
     return {
-      'mentions': ?mentions,
-      'metadata': ?metadata,
-      'name': ?name,
-      'sentiment': ?sentiment,
-      'type': ?type,
+      if (mentions != null) 'mentions': mentions,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (sentiment != null) 'sentiment': sentiment,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -994,10 +994,10 @@ class EntityMention {
     final text = this.text;
     final type = this.type;
     return {
-      'probability': ?probability,
-      'sentiment': ?sentiment,
-      'text': ?text,
-      'type': ?type,
+      if (probability != null) 'probability': probability,
+      if (sentiment != null) 'sentiment': sentiment,
+      if (text != null) 'text': text,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1037,7 +1037,7 @@ class ModerateTextRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
     final modelVersion = this.modelVersion;
-    return {'document': ?document, 'modelVersion': ?modelVersion};
+    return {if (document != null) 'document': document, if (modelVersion != null) 'modelVersion': modelVersion};
   }
 }
 
@@ -1082,9 +1082,9 @@ class ModerateTextResponse {
     final languageSupported = this.languageSupported;
     final moderationCategories = this.moderationCategories;
     return {
-      'languageCode': ?languageCode,
-      'languageSupported': ?languageSupported,
-      'moderationCategories': ?moderationCategories,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (languageSupported != null) 'languageSupported': languageSupported,
+      if (moderationCategories != null) 'moderationCategories': moderationCategories,
     };
   }
 }
@@ -1118,7 +1118,7 @@ class Sentence {
   core.Map<core.String, core.dynamic> toJson() {
     final sentiment = this.sentiment;
     final text = this.text;
-    return {'sentiment': ?sentiment, 'text': ?text};
+    return {if (sentiment != null) 'sentiment': sentiment, if (text != null) 'text': text};
   }
 }
 
@@ -1145,7 +1145,7 @@ class Sentiment {
   core.Map<core.String, core.dynamic> toJson() {
     final magnitude = this.magnitude;
     final score = this.score;
-    return {'magnitude': ?magnitude, 'score': ?score};
+    return {if (magnitude != null) 'magnitude': magnitude, if (score != null) 'score': score};
   }
 }
 

@@ -39,12 +39,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Public Certificate Authority API may be used to create and manage ACME
@@ -124,7 +124,7 @@ class ProjectsLocationsExternalAccountKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -190,6 +190,6 @@ class ExternalAccountKey {
     final b64MacKey = this.b64MacKey;
     final keyId = this.keyId;
     final name = this.name;
-    return {'b64MacKey': ?b64MacKey, 'keyId': ?keyId, 'name': ?name};
+    return {if (b64MacKey != null) 'b64MacKey': b64MacKey, if (keyId != null) 'keyId': keyId, if (name != null) 'name': name};
   }
 }

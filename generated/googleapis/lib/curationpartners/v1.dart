@@ -42,13 +42,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Curation partners API is an externally available HTTP API for curators to
@@ -121,7 +121,7 @@ class CuratorsCuratedPackagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':activate';
@@ -164,7 +164,7 @@ class CuratorsCuratedPackagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/curatedPackages';
@@ -207,7 +207,7 @@ class CuratorsCuratedPackagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':deactivate';
@@ -246,7 +246,7 @@ class CuratorsCuratedPackagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -300,10 +300,10 @@ class CuratorsCuratedPackagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/curatedPackages';
@@ -357,8 +357,8 @@ class CuratorsCuratedPackagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -408,7 +408,7 @@ class CuratorsDataSegmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':activate';
@@ -455,7 +455,7 @@ class CuratorsDataSegmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dataSegments';
@@ -498,7 +498,7 @@ class CuratorsDataSegmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':deactivate';
@@ -537,7 +537,7 @@ class CuratorsDataSegmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -584,9 +584,9 @@ class CuratorsDataSegmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dataSegments';
@@ -642,8 +642,8 @@ class CuratorsDataSegmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -697,7 +697,7 @@ class CuratorsReportsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reports';
@@ -731,7 +731,7 @@ class CuratorsReportsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -764,7 +764,7 @@ class CuratorsReportsResource {
   /// this method will complete with the same error.
   async.Future<Report> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -824,12 +824,12 @@ class CuratorsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'skip': ?skip == null ? null : ['${skip}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (skip != null) 'skip': ['${skip}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reports';
@@ -874,8 +874,8 @@ class CuratorsReportsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -923,7 +923,7 @@ class CuratorsReportsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':run';
@@ -967,7 +967,7 @@ class CuratorsReportsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1026,9 +1026,9 @@ class CuratorsReportsResultsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':fetchRows';
@@ -1086,10 +1086,10 @@ class MediaPlannersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/mediaPlanners';
@@ -1136,10 +1136,10 @@ class MediaPlannersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dspSeatId': ?dspSeatId == null ? null : [dspSeatId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dspSeatId != null) 'dspSeatId': [dspSeatId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/mediaPlanners:search';
@@ -1179,7 +1179,7 @@ class AccessControlSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowlistedMediaPlanners = this.allowlistedMediaPlanners;
-    return {'allowlistedMediaPlanners': ?allowlistedMediaPlanners};
+    return {if (allowlistedMediaPlanners != null) 'allowlistedMediaPlanners': allowlistedMediaPlanners};
   }
 }
 
@@ -1353,18 +1353,18 @@ class CuratedPackage {
     final targeting = this.targeting;
     final updateTime = this.updateTime;
     return {
-      'accessSettings': ?accessSettings,
-      'createTime': ?createTime,
-      'curationFeeVisibility': ?curationFeeVisibility,
-      'description': ?description,
-      'displayName': ?displayName,
-      'feeCpm': ?feeCpm,
-      'floorPriceCpm': ?floorPriceCpm,
-      'millipercentOfMediaFee': ?millipercentOfMediaFee,
-      'name': ?name,
-      'state': ?state,
-      'targeting': ?targeting,
-      'updateTime': ?updateTime,
+      if (accessSettings != null) 'accessSettings': accessSettings,
+      if (createTime != null) 'createTime': createTime,
+      if (curationFeeVisibility != null) 'curationFeeVisibility': curationFeeVisibility,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (feeCpm != null) 'feeCpm': feeCpm,
+      if (floorPriceCpm != null) 'floorPriceCpm': floorPriceCpm,
+      if (millipercentOfMediaFee != null) 'millipercentOfMediaFee': millipercentOfMediaFee,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (targeting != null) 'targeting': targeting,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -1465,13 +1465,13 @@ class DataSegment {
     final updateTime = this.updateTime;
     final userListId = this.userListId;
     return {
-      'cpmFee': ?cpmFee,
-      'createTime': ?createTime,
-      'millipercentOfMediaFee': ?millipercentOfMediaFee,
-      'name': ?name,
-      'state': ?state,
-      'updateTime': ?updateTime,
-      'userListId': ?userListId,
+      if (cpmFee != null) 'cpmFee': cpmFee,
+      if (createTime != null) 'createTime': createTime,
+      if (millipercentOfMediaFee != null) 'millipercentOfMediaFee': millipercentOfMediaFee,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (userListId != null) 'userListId': userListId,
     };
   }
 }
@@ -1561,7 +1561,7 @@ class DateRange {
   core.Map<core.String, core.dynamic> toJson() {
     final fixed = this.fixed;
     final relative = this.relative;
-    return {'fixed': ?fixed, 'relative': ?relative};
+    return {if (fixed != null) 'fixed': fixed, if (relative != null) 'relative': relative};
   }
 }
 
@@ -1645,11 +1645,11 @@ class FetchReportResultRowsResponse {
     final runTime = this.runTime;
     final totalRowCount = this.totalRowCount;
     return {
-      'dateRanges': ?dateRanges,
-      'nextPageToken': ?nextPageToken,
-      'rows': ?rows,
-      'runTime': ?runTime,
-      'totalRowCount': ?totalRowCount,
+      if (dateRanges != null) 'dateRanges': dateRanges,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (rows != null) 'rows': rows,
+      if (runTime != null) 'runTime': runTime,
+      if (totalRowCount != null) 'totalRowCount': totalRowCount,
     };
   }
 }
@@ -1734,7 +1734,7 @@ class Field {
   core.Map<core.String, core.dynamic> toJson() {
     final dimension = this.dimension;
     final metric = this.metric;
-    return {'dimension': ?dimension, 'metric': ?metric};
+    return {if (dimension != null) 'dimension': dimension, if (metric != null) 'metric': metric};
   }
 }
 
@@ -1803,7 +1803,7 @@ class FieldFilter {
     final field = this.field;
     final operation = this.operation;
     final values = this.values;
-    return {'field': ?field, 'operation': ?operation, 'values': ?values};
+    return {if (field != null) 'field': field, if (operation != null) 'operation': operation, if (values != null) 'values': values};
   }
 }
 
@@ -1853,10 +1853,10 @@ class Filter {
     final notFilter = this.notFilter;
     final orFilter = this.orFilter;
     return {
-      'andFilter': ?andFilter,
-      'fieldFilter': ?fieldFilter,
-      'notFilter': ?notFilter,
-      'orFilter': ?orFilter,
+      if (andFilter != null) 'andFilter': andFilter,
+      if (fieldFilter != null) 'fieldFilter': fieldFilter,
+      if (notFilter != null) 'notFilter': notFilter,
+      if (orFilter != null) 'orFilter': orFilter,
     };
   }
 }
@@ -1882,7 +1882,7 @@ class FilterList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filters = this.filters;
-    return {'filters': ?filters};
+    return {if (filters != null) 'filters': filters};
   }
 }
 
@@ -1917,7 +1917,7 @@ class FixedDateRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endDate = this.endDate;
     final startDate = this.startDate;
-    return {'endDate': ?endDate, 'startDate': ?startDate};
+    return {if (endDate != null) 'endDate': endDate, if (startDate != null) 'startDate': startDate};
   }
 }
 
@@ -1954,8 +1954,8 @@ class ListCuratedPackagesResponse {
     final curatedPackages = this.curatedPackages;
     final nextPageToken = this.nextPageToken;
     return {
-      'curatedPackages': ?curatedPackages,
-      'nextPageToken': ?nextPageToken,
+      if (curatedPackages != null) 'curatedPackages': curatedPackages,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1989,7 +1989,7 @@ class ListDataSegmentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataSegments = this.dataSegments;
     final nextPageToken = this.nextPageToken;
-    return {'dataSegments': ?dataSegments, 'nextPageToken': ?nextPageToken};
+    return {if (dataSegments != null) 'dataSegments': dataSegments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2020,7 +2020,7 @@ class ListMediaPlannersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final mediaPlanners = this.mediaPlanners;
     final nextPageToken = this.nextPageToken;
-    return {'mediaPlanners': ?mediaPlanners, 'nextPageToken': ?nextPageToken};
+    return {if (mediaPlanners != null) 'mediaPlanners': mediaPlanners, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2065,9 +2065,9 @@ class ListReportsResponse {
     final reports = this.reports;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'reports': ?reports,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (reports != null) 'reports': reports,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -2127,10 +2127,10 @@ class MediaPlanner {
     final displayName = this.displayName;
     final name = this.name;
     return {
-      'accountId': ?accountId,
-      'ancestorNames': ?ancestorNames,
-      'displayName': ?displayName,
-      'name': ?name,
+      if (accountId != null) 'accountId': accountId,
+      if (ancestorNames != null) 'ancestorNames': ancestorNames,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -2159,7 +2159,7 @@ class MetricValueGroup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final primaryValues = this.primaryValues;
-    return {'primaryValues': ?primaryValues};
+    return {if (primaryValues != null) 'primaryValues': primaryValues};
   }
 }
 
@@ -2235,11 +2235,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -2304,9 +2304,9 @@ class PackagePlacementTargeting {
     final mobileAppTargeting = this.mobileAppTargeting;
     final uriTargeting = this.uriTargeting;
     return {
-      'includedMobileAppCategoryTargeting': ?includedMobileAppCategoryTargeting,
-      'mobileAppTargeting': ?mobileAppTargeting,
-      'uriTargeting': ?uriTargeting,
+      if (includedMobileAppCategoryTargeting != null) 'includedMobileAppCategoryTargeting': includedMobileAppCategoryTargeting,
+      if (mobileAppTargeting != null) 'mobileAppTargeting': mobileAppTargeting,
+      if (uriTargeting != null) 'uriTargeting': uriTargeting,
     };
   }
 }
@@ -2372,9 +2372,9 @@ class PackagePublisherProvidedSignalsTargeting {
     final contentTargeting = this.contentTargeting;
     final videoAndAudioSignalsTargeting = this.videoAndAudioSignalsTargeting;
     return {
-      'audienceTargeting': ?audienceTargeting,
-      'contentTargeting': ?contentTargeting,
-      'videoAndAudioSignalsTargeting': ?videoAndAudioSignalsTargeting,
+      if (audienceTargeting != null) 'audienceTargeting': audienceTargeting,
+      if (contentTargeting != null) 'contentTargeting': contentTargeting,
+      if (videoAndAudioSignalsTargeting != null) 'videoAndAudioSignalsTargeting': videoAndAudioSignalsTargeting,
     };
   }
 }
@@ -2699,28 +2699,26 @@ class PackageTargeting {
     final verticalTargeting = this.verticalTargeting;
     final videoTargeting = this.videoTargeting;
     return {
-      'geoTargeting': ?geoTargeting,
-      'includedAcceleratedMobilePageType': ?includedAcceleratedMobilePageType,
-      'includedAdSizes': ?includedAdSizes,
-      'includedAuthorizedSellerStatuses': ?includedAuthorizedSellerStatuses,
-      'includedCreativeFormat': ?includedCreativeFormat,
-      'includedDataSegments': ?includedDataSegments,
-      'includedDeviceTypes': ?includedDeviceTypes,
-      'includedEnvironment': ?includedEnvironment,
-      'includedNativeInventoryTypes': ?includedNativeInventoryTypes,
-      'includedOpenMeasurementTypes': ?includedOpenMeasurementTypes,
-      'includedRestrictedCategories': ?includedRestrictedCategories,
-      'includedRewardedType': ?includedRewardedType,
-      'languageTargeting': ?languageTargeting,
-      'minimumPredictedClickThroughRatePercentageMillis':
-          ?minimumPredictedClickThroughRatePercentageMillis,
-      'minimumPredictedViewabilityPercentage':
-          ?minimumPredictedViewabilityPercentage,
-      'placementTargeting': ?placementTargeting,
-      'publisherProvidedSignalsTargeting': ?publisherProvidedSignalsTargeting,
-      'publisherTargeting': ?publisherTargeting,
-      'verticalTargeting': ?verticalTargeting,
-      'videoTargeting': ?videoTargeting,
+      if (geoTargeting != null) 'geoTargeting': geoTargeting,
+      if (includedAcceleratedMobilePageType != null) 'includedAcceleratedMobilePageType': includedAcceleratedMobilePageType,
+      if (includedAdSizes != null) 'includedAdSizes': includedAdSizes,
+      if (includedAuthorizedSellerStatuses != null) 'includedAuthorizedSellerStatuses': includedAuthorizedSellerStatuses,
+      if (includedCreativeFormat != null) 'includedCreativeFormat': includedCreativeFormat,
+      if (includedDataSegments != null) 'includedDataSegments': includedDataSegments,
+      if (includedDeviceTypes != null) 'includedDeviceTypes': includedDeviceTypes,
+      if (includedEnvironment != null) 'includedEnvironment': includedEnvironment,
+      if (includedNativeInventoryTypes != null) 'includedNativeInventoryTypes': includedNativeInventoryTypes,
+      if (includedOpenMeasurementTypes != null) 'includedOpenMeasurementTypes': includedOpenMeasurementTypes,
+      if (includedRestrictedCategories != null) 'includedRestrictedCategories': includedRestrictedCategories,
+      if (includedRewardedType != null) 'includedRewardedType': includedRewardedType,
+      if (languageTargeting != null) 'languageTargeting': languageTargeting,
+      if (minimumPredictedClickThroughRatePercentageMillis != null) 'minimumPredictedClickThroughRatePercentageMillis': minimumPredictedClickThroughRatePercentageMillis,
+      if (minimumPredictedViewabilityPercentage != null) 'minimumPredictedViewabilityPercentage': minimumPredictedViewabilityPercentage,
+      if (placementTargeting != null) 'placementTargeting': placementTargeting,
+      if (publisherProvidedSignalsTargeting != null) 'publisherProvidedSignalsTargeting': publisherProvidedSignalsTargeting,
+      if (publisherTargeting != null) 'publisherTargeting': publisherTargeting,
+      if (verticalTargeting != null) 'verticalTargeting': verticalTargeting,
+      if (videoTargeting != null) 'videoTargeting': videoTargeting,
     };
   }
 }
@@ -2866,15 +2864,14 @@ class PackageVideoTargeting {
         this.minimumPredictedCompletionRatePercentage;
     final plcmtTargeting = this.plcmtTargeting;
     return {
-      'includedContentDeliveryMethod': ?includedContentDeliveryMethod,
-      'includedMaximumAdDurationTargeting': ?includedMaximumAdDurationTargeting,
-      'includedMimeTypes': ?includedMimeTypes,
-      'includedPlaybackMethods': ?includedPlaybackMethods,
-      'includedPlayerSizeTargeting': ?includedPlayerSizeTargeting,
-      'includedPositionTypes': ?includedPositionTypes,
-      'minimumPredictedCompletionRatePercentage':
-          ?minimumPredictedCompletionRatePercentage,
-      'plcmtTargeting': ?plcmtTargeting,
+      if (includedContentDeliveryMethod != null) 'includedContentDeliveryMethod': includedContentDeliveryMethod,
+      if (includedMaximumAdDurationTargeting != null) 'includedMaximumAdDurationTargeting': includedMaximumAdDurationTargeting,
+      if (includedMimeTypes != null) 'includedMimeTypes': includedMimeTypes,
+      if (includedPlaybackMethods != null) 'includedPlaybackMethods': includedPlaybackMethods,
+      if (includedPlayerSizeTargeting != null) 'includedPlayerSizeTargeting': includedPlayerSizeTargeting,
+      if (includedPositionTypes != null) 'includedPositionTypes': includedPositionTypes,
+      if (minimumPredictedCompletionRatePercentage != null) 'minimumPredictedCompletionRatePercentage': minimumPredictedCompletionRatePercentage,
+      if (plcmtTargeting != null) 'plcmtTargeting': plcmtTargeting,
     };
   }
 }
@@ -2955,13 +2952,13 @@ class Report {
     final reportId = this.reportId;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'locale': ?locale,
-      'name': ?name,
-      'reportDefinition': ?reportDefinition,
-      'reportId': ?reportId,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (locale != null) 'locale': locale,
+      if (name != null) 'name': name,
+      if (reportDefinition != null) 'reportDefinition': reportDefinition,
+      if (reportId != null) 'reportId': reportId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -3081,14 +3078,14 @@ class ReportDefinition {
     final timeZone = this.timeZone;
     final timeZoneSource = this.timeZoneSource;
     return {
-      'currencyCode': ?currencyCode,
-      'dateRange': ?dateRange,
-      'dimensions': ?dimensions,
-      'filters': ?filters,
-      'metrics': ?metrics,
-      'sorts': ?sorts,
-      'timeZone': ?timeZone,
-      'timeZoneSource': ?timeZoneSource,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (dateRange != null) 'dateRange': dateRange,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (filters != null) 'filters': filters,
+      if (metrics != null) 'metrics': metrics,
+      if (sorts != null) 'sorts': sorts,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (timeZoneSource != null) 'timeZoneSource': timeZoneSource,
     };
   }
 }
@@ -3173,14 +3170,14 @@ class ReportValue {
     final stringListValue = this.stringListValue;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'bytesValue': ?bytesValue,
-      'doubleListValue': ?doubleListValue,
-      'doubleValue': ?doubleValue,
-      'intListValue': ?intListValue,
-      'intValue': ?intValue,
-      'stringListValue': ?stringListValue,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (bytesValue != null) 'bytesValue': bytesValue,
+      if (doubleListValue != null) 'doubleListValue': doubleListValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (intListValue != null) 'intListValue': intListValue,
+      if (intValue != null) 'intValue': intValue,
+      if (stringListValue != null) 'stringListValue': stringListValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -3225,8 +3222,8 @@ class Row {
     final dimensionValues = this.dimensionValues;
     final metricValueGroups = this.metricValueGroups;
     return {
-      'dimensionValues': ?dimensionValues,
-      'metricValueGroups': ?metricValueGroups,
+      if (dimensionValues != null) 'dimensionValues': dimensionValues,
+      if (metricValueGroups != null) 'metricValueGroups': metricValueGroups,
     };
   }
 }
@@ -3261,7 +3258,7 @@ class SearchMediaPlannersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final mediaPlanners = this.mediaPlanners;
     final nextPageToken = this.nextPageToken;
-    return {'mediaPlanners': ?mediaPlanners, 'nextPageToken': ?nextPageToken};
+    return {if (mediaPlanners != null) 'mediaPlanners': mediaPlanners, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3294,7 +3291,7 @@ class Sort {
   core.Map<core.String, core.dynamic> toJson() {
     final descending = this.descending;
     final field = this.field;
-    return {'descending': ?descending, 'field': ?field};
+    return {if (descending != null) 'descending': descending, if (field != null) 'field': field};
   }
 }
 
@@ -3342,7 +3339,7 @@ class StringTargetingDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final selectionType = this.selectionType;
     final values = this.values;
-    return {'selectionType': ?selectionType, 'values': ?values};
+    return {if (selectionType != null) 'selectionType': selectionType, if (values != null) 'values': values};
   }
 }
 
@@ -3375,8 +3372,8 @@ class TaxonomyTargeting {
     final excludedTaxonomyIds = this.excludedTaxonomyIds;
     final targetedTaxonomyIds = this.targetedTaxonomyIds;
     return {
-      'excludedTaxonomyIds': ?excludedTaxonomyIds,
-      'targetedTaxonomyIds': ?targetedTaxonomyIds,
+      if (excludedTaxonomyIds != null) 'excludedTaxonomyIds': excludedTaxonomyIds,
+      if (targetedTaxonomyIds != null) 'targetedTaxonomyIds': targetedTaxonomyIds,
     };
   }
 }
@@ -3406,7 +3403,7 @@ class VideoPlayerSizeTargeting {
   core.Map<core.String, core.dynamic> toJson() {
     final minimumHeight = this.minimumHeight;
     final minimumWidth = this.minimumWidth;
-    return {'minimumHeight': ?minimumHeight, 'minimumWidth': ?minimumWidth};
+    return {if (minimumHeight != null) 'minimumHeight': minimumHeight, if (minimumWidth != null) 'minimumWidth': minimumWidth};
   }
 }
 
@@ -3446,8 +3443,8 @@ class VideoPlcmtTargeting {
     final selectionType = this.selectionType;
     final videoPlcmtTypes = this.videoPlcmtTypes;
     return {
-      'selectionType': ?selectionType,
-      'videoPlcmtTypes': ?videoPlcmtTypes,
+      if (selectionType != null) 'selectionType': selectionType,
+      if (videoPlcmtTypes != null) 'videoPlcmtTypes': videoPlcmtTypes,
     };
   }
 }

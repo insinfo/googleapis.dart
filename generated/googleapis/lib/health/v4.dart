@@ -43,13 +43,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -238,8 +238,8 @@ class ProjectsSubscribersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subscriberId': ?subscriberId == null ? null : [subscriberId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subscriberId != null) 'subscriberId': [subscriberId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/subscribers';
@@ -287,8 +287,8 @@ class ProjectsSubscribersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -336,9 +336,9 @@ class ProjectsSubscribersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/subscribers';
@@ -406,8 +406,8 @@ class ProjectsSubscribersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -467,8 +467,8 @@ class ProjectsSubscribersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'subscriptionId': ?subscriptionId == null ? null : [subscriptionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (subscriptionId != null) 'subscriptionId': [subscriptionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/subscriptions';
@@ -514,7 +514,7 @@ class ProjectsSubscribersSubscriptionsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -576,10 +576,10 @@ class ProjectsSubscribersSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/subscriptions';
@@ -633,8 +633,8 @@ class ProjectsSubscribersSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -692,7 +692,7 @@ class ShlMResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/shl/m/' + commons.escapeVariable('$externalShlId');
@@ -739,7 +739,7 @@ class ShlRResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -792,7 +792,7 @@ class UsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -832,7 +832,7 @@ class UsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -869,7 +869,7 @@ class UsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -904,7 +904,7 @@ class UsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -951,8 +951,8 @@ class UsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1000,8 +1000,8 @@ class UsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1066,7 +1066,7 @@ class UsersDataTypesDataPointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1111,7 +1111,7 @@ class UsersDataTypesDataPointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/dataPoints';
@@ -1157,7 +1157,7 @@ class UsersDataTypesDataPointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1230,8 +1230,8 @@ class UsersDataTypesDataPointsResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'partialData': ?partialData == null ? null : ['${partialData}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (partialData != null) 'partialData': ['${partialData}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name') + ':exportExerciseTcx';
@@ -1278,7 +1278,7 @@ class UsersDataTypesDataPointsResource {
   /// this method will complete with the same error.
   async.Future<DataPoint> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1421,11 +1421,11 @@ class UsersDataTypesDataPointsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSourceFamily': ?dataSourceFamily == null ? null : [dataSourceFamily],
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSourceFamily != null) 'dataSourceFamily': [dataSourceFamily],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/dataPoints';
@@ -1484,7 +1484,7 @@ class UsersDataTypesDataPointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1567,11 +1567,11 @@ class UsersDataTypesDataPointsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSourceFamily': ?dataSourceFamily == null ? null : [dataSourceFamily],
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSourceFamily != null) 'dataSourceFamily': [dataSourceFamily],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1619,7 +1619,7 @@ class UsersDataTypesDataPointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/dataPoints:rollUp';
@@ -1664,7 +1664,7 @@ class UsersPairedDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$name');
@@ -1714,9 +1714,9 @@ class UsersPairedDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/' + core.Uri.encodeFull('$parent') + '/pairedDevices';
@@ -1761,7 +1761,7 @@ class ActiveEnergyBurned {
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
     final kcal = this.kcal;
-    return {'interval': ?interval, 'kcal': ?kcal};
+    return {if (interval != null) 'interval': interval, if (kcal != null) 'kcal': kcal};
   }
 }
 
@@ -1779,7 +1779,7 @@ class ActiveEnergyBurnedRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kcalSum = this.kcalSum;
-    return {'kcalSum': ?kcalSum};
+    return {if (kcalSum != null) 'kcalSum': kcalSum};
   }
 }
 
@@ -1820,8 +1820,8 @@ class ActiveMinutes {
     final activeMinutesByActivityLevel = this.activeMinutesByActivityLevel;
     final interval = this.interval;
     return {
-      'activeMinutesByActivityLevel': ?activeMinutesByActivityLevel,
-      'interval': ?interval,
+      if (activeMinutesByActivityLevel != null) 'activeMinutesByActivityLevel': activeMinutesByActivityLevel,
+      if (interval != null) 'interval': interval,
     };
   }
 }
@@ -1854,7 +1854,7 @@ class ActiveMinutesByActivityLevel {
   core.Map<core.String, core.dynamic> toJson() {
     final activeMinutes = this.activeMinutes;
     final activityLevel = this.activityLevel;
-    return {'activeMinutes': ?activeMinutes, 'activityLevel': ?activityLevel};
+    return {if (activeMinutes != null) 'activeMinutes': activeMinutes, if (activityLevel != null) 'activityLevel': activityLevel};
   }
 }
 
@@ -1886,8 +1886,8 @@ class ActiveMinutesRollupByActivityLevel {
     final activeMinutesSum = this.activeMinutesSum;
     final activityLevel = this.activityLevel;
     return {
-      'activeMinutesSum': ?activeMinutesSum,
-      'activityLevel': ?activityLevel,
+      if (activeMinutesSum != null) 'activeMinutesSum': activeMinutesSum,
+      if (activityLevel != null) 'activityLevel': activityLevel,
     };
   }
 }
@@ -1918,7 +1918,7 @@ class ActiveMinutesRollupValue {
     final activeMinutesRollupByActivityLevel =
         this.activeMinutesRollupByActivityLevel;
     return {
-      'activeMinutesRollupByActivityLevel': ?activeMinutesRollupByActivityLevel,
+      if (activeMinutesRollupByActivityLevel != null) 'activeMinutesRollupByActivityLevel': activeMinutesRollupByActivityLevel,
     };
   }
 }
@@ -1971,9 +1971,9 @@ class ActiveZoneMinutes {
     final heartRateZone = this.heartRateZone;
     final interval = this.interval;
     return {
-      'activeZoneMinutes': ?activeZoneMinutes,
-      'heartRateZone': ?heartRateZone,
-      'interval': ?interval,
+      if (activeZoneMinutes != null) 'activeZoneMinutes': activeZoneMinutes,
+      if (heartRateZone != null) 'heartRateZone': heartRateZone,
+      if (interval != null) 'interval': interval,
     };
   }
 }
@@ -2007,9 +2007,9 @@ class ActiveZoneMinutesRollupValue {
     final sumInFatBurnHeartZone = this.sumInFatBurnHeartZone;
     final sumInPeakHeartZone = this.sumInPeakHeartZone;
     return {
-      'sumInCardioHeartZone': ?sumInCardioHeartZone,
-      'sumInFatBurnHeartZone': ?sumInFatBurnHeartZone,
-      'sumInPeakHeartZone': ?sumInPeakHeartZone,
+      if (sumInCardioHeartZone != null) 'sumInCardioHeartZone': sumInCardioHeartZone,
+      if (sumInFatBurnHeartZone != null) 'sumInFatBurnHeartZone': sumInFatBurnHeartZone,
+      if (sumInPeakHeartZone != null) 'sumInPeakHeartZone': sumInPeakHeartZone,
     };
   }
 }
@@ -2047,7 +2047,7 @@ class ActivityLevel {
   core.Map<core.String, core.dynamic> toJson() {
     final activityLevelType = this.activityLevelType;
     final interval = this.interval;
-    return {'activityLevelType': ?activityLevelType, 'interval': ?interval};
+    return {if (activityLevelType != null) 'activityLevelType': activityLevelType, if (interval != null) 'interval': interval};
   }
 }
 
@@ -2080,8 +2080,8 @@ class ActivityLevelRollupByActivityLevelType {
     final activityLevelType = this.activityLevelType;
     final totalDuration = this.totalDuration;
     return {
-      'activityLevelType': ?activityLevelType,
-      'totalDuration': ?totalDuration,
+      if (activityLevelType != null) 'activityLevelType': activityLevelType,
+      if (totalDuration != null) 'totalDuration': totalDuration,
     };
   }
 }
@@ -2110,8 +2110,7 @@ class ActivityLevelRollupValue {
     final activityLevelRollupsByActivityLevelType =
         this.activityLevelRollupsByActivityLevelType;
     return {
-      'activityLevelRollupsByActivityLevelType':
-          ?activityLevelRollupsByActivityLevelType,
+      if (activityLevelRollupsByActivityLevelType != null) 'activityLevelRollupsByActivityLevelType': activityLevelRollupsByActivityLevelType,
     };
   }
 }
@@ -2218,14 +2217,14 @@ class AlertWindow {
     final startTime = this.startTime;
     final startUtcOffset = this.startUtcOffset;
     return {
-      'civilEndTime': ?civilEndTime,
-      'civilStartTime': ?civilStartTime,
-      'endTime': ?endTime,
-      'endUtcOffset': ?endUtcOffset,
-      'heartBeats': ?heartBeats,
-      'positive': ?positive,
-      'startTime': ?startTime,
-      'startUtcOffset': ?startUtcOffset,
+      if (civilEndTime != null) 'civilEndTime': civilEndTime,
+      if (civilStartTime != null) 'civilStartTime': civilStartTime,
+      if (endTime != null) 'endTime': endTime,
+      if (endUtcOffset != null) 'endUtcOffset': endUtcOffset,
+      if (heartBeats != null) 'heartBeats': heartBeats,
+      if (positive != null) 'positive': positive,
+      if (startTime != null) 'startTime': startTime,
+      if (startUtcOffset != null) 'startUtcOffset': startUtcOffset,
     };
   }
 }
@@ -2260,7 +2259,7 @@ class Altitude {
   core.Map<core.String, core.dynamic> toJson() {
     final gainMillimeters = this.gainMillimeters;
     final interval = this.interval;
-    return {'gainMillimeters': ?gainMillimeters, 'interval': ?interval};
+    return {if (gainMillimeters != null) 'gainMillimeters': gainMillimeters, if (interval != null) 'interval': interval};
   }
 }
 
@@ -2276,7 +2275,7 @@ class AltitudeRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gainMillimetersSum = this.gainMillimetersSum;
-    return {'gainMillimetersSum': ?gainMillimetersSum};
+    return {if (gainMillimetersSum != null) 'gainMillimetersSum': gainMillimetersSum};
   }
 }
 
@@ -2329,9 +2328,9 @@ class Application {
     final packageName = this.packageName;
     final webClientId = this.webClientId;
     return {
-      'googleWebClientId': ?googleWebClientId,
-      'packageName': ?packageName,
-      'webClientId': ?webClientId,
+      if (googleWebClientId != null) 'googleWebClientId': googleWebClientId,
+      if (packageName != null) 'packageName': packageName,
+      if (webClientId != null) 'webClientId': webClientId,
     };
   }
 }
@@ -2365,7 +2364,7 @@ class BasalEnergyBurned {
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
     final kcal = this.kcal;
-    return {'interval': ?interval, 'kcal': ?kcal};
+    return {if (interval != null) 'interval': interval, if (kcal != null) 'kcal': kcal};
   }
 }
 
@@ -2389,7 +2388,7 @@ class BatchDeleteDataPointsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -2500,13 +2499,13 @@ class BloodGlucose {
     final sampleTime = this.sampleTime;
     final specimen = this.specimen;
     return {
-      'bloodGlucoseMilligramsPerDeciliter': ?bloodGlucoseMilligramsPerDeciliter,
-      'mealType': ?mealType,
-      'measurementSource': ?measurementSource,
-      'measurementTiming': ?measurementTiming,
-      'notes': ?notes,
-      'sampleTime': ?sampleTime,
-      'specimen': ?specimen,
+      if (bloodGlucoseMilligramsPerDeciliter != null) 'bloodGlucoseMilligramsPerDeciliter': bloodGlucoseMilligramsPerDeciliter,
+      if (mealType != null) 'mealType': mealType,
+      if (measurementSource != null) 'measurementSource': measurementSource,
+      if (measurementTiming != null) 'measurementTiming': measurementTiming,
+      if (notes != null) 'notes': notes,
+      if (sampleTime != null) 'sampleTime': sampleTime,
+      if (specimen != null) 'specimen': specimen,
     };
   }
 }
@@ -2531,8 +2530,7 @@ class BloodGlucoseRollupValue {
     final bloodGlucoseMilligramsPerDeciliterAvg =
         this.bloodGlucoseMilligramsPerDeciliterAvg;
     return {
-      'bloodGlucoseMilligramsPerDeciliterAvg':
-          ?bloodGlucoseMilligramsPerDeciliterAvg,
+      if (bloodGlucoseMilligramsPerDeciliterAvg != null) 'bloodGlucoseMilligramsPerDeciliterAvg': bloodGlucoseMilligramsPerDeciliterAvg,
     };
   }
 }
@@ -2566,7 +2564,7 @@ class BodyFat {
   core.Map<core.String, core.dynamic> toJson() {
     final percentage = this.percentage;
     final sampleTime = this.sampleTime;
-    return {'percentage': ?percentage, 'sampleTime': ?sampleTime};
+    return {if (percentage != null) 'percentage': percentage, if (sampleTime != null) 'sampleTime': sampleTime};
   }
 }
 
@@ -2585,7 +2583,7 @@ class BodyFatRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bodyFatPercentageAvg = this.bodyFatPercentageAvg;
-    return {'bodyFatPercentageAvg': ?bodyFatPercentageAvg};
+    return {if (bodyFatPercentageAvg != null) 'bodyFatPercentageAvg': bodyFatPercentageAvg};
   }
 }
 
@@ -2611,7 +2609,7 @@ class CaloriesInHeartRateZoneRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final caloriesInHeartRateZones = this.caloriesInHeartRateZones;
-    return {'caloriesInHeartRateZones': ?caloriesInHeartRateZones};
+    return {if (caloriesInHeartRateZones != null) 'caloriesInHeartRateZones': caloriesInHeartRateZones};
   }
 }
 
@@ -2640,7 +2638,7 @@ class CaloriesInHeartRateZoneValue {
   core.Map<core.String, core.dynamic> toJson() {
     final heartRateZone = this.heartRateZone;
     final kcal = this.kcal;
-    return {'heartRateZone': ?heartRateZone, 'kcal': ?kcal};
+    return {if (heartRateZone != null) 'heartRateZone': heartRateZone, if (kcal != null) 'kcal': kcal};
   }
 }
 
@@ -2679,7 +2677,7 @@ class CivilDateTime {
   core.Map<core.String, core.dynamic> toJson() {
     final date = this.date;
     final time = this.time;
-    return {'date': ?date, 'time': ?time};
+    return {if (date != null) 'date': date, if (time != null) 'time': time};
   }
 }
 
@@ -2714,7 +2712,7 @@ class CivilTimeInterval {
   core.Map<core.String, core.dynamic> toJson() {
     final end = this.end;
     final start = this.start;
-    return {'end': ?end, 'start': ?start};
+    return {if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -2789,10 +2787,10 @@ class CoreBodyTemperature {
     final sampleTime = this.sampleTime;
     final temperatureCelsius = this.temperatureCelsius;
     return {
-      'id': ?id,
-      'measurementLocation': ?measurementLocation,
-      'sampleTime': ?sampleTime,
-      'temperatureCelsius': ?temperatureCelsius,
+      if (id != null) 'id': id,
+      if (measurementLocation != null) 'measurementLocation': measurementLocation,
+      if (sampleTime != null) 'sampleTime': sampleTime,
+      if (temperatureCelsius != null) 'temperatureCelsius': temperatureCelsius,
     };
   }
 }
@@ -2829,9 +2827,9 @@ class CoreBodyTemperatureRollupValue {
     final temperatureCelsiusMax = this.temperatureCelsiusMax;
     final temperatureCelsiusMin = this.temperatureCelsiusMin;
     return {
-      'temperatureCelsiusAvg': ?temperatureCelsiusAvg,
-      'temperatureCelsiusMax': ?temperatureCelsiusMax,
-      'temperatureCelsiusMin': ?temperatureCelsiusMin,
+      if (temperatureCelsiusAvg != null) 'temperatureCelsiusAvg': temperatureCelsiusAvg,
+      if (temperatureCelsiusMax != null) 'temperatureCelsiusMax': temperatureCelsiusMax,
+      if (temperatureCelsiusMin != null) 'temperatureCelsiusMin': temperatureCelsiusMin,
     };
   }
 }
@@ -2889,9 +2887,9 @@ class CreateSubscriberPayload {
     final endpointUri = this.endpointUri;
     final subscriberConfigs = this.subscriberConfigs;
     return {
-      'endpointAuthorization': ?endpointAuthorization,
-      'endpointUri': ?endpointUri,
-      'subscriberConfigs': ?subscriberConfigs,
+      if (endpointAuthorization != null) 'endpointAuthorization': endpointAuthorization,
+      if (endpointUri != null) 'endpointUri': endpointUri,
+      if (subscriberConfigs != null) 'subscriberConfigs': subscriberConfigs,
     };
   }
 }
@@ -2925,7 +2923,7 @@ class CreateSubscriptionPayload {
   core.Map<core.String, core.dynamic> toJson() {
     final dataTypes = this.dataTypes;
     final user = this.user;
-    return {'dataTypes': ?dataTypes, 'user': ?user};
+    return {if (dataTypes != null) 'dataTypes': dataTypes, if (user != null) 'user': user};
   }
 }
 
@@ -3003,13 +3001,11 @@ class DailyHeartRateVariability {
     final entropy = this.entropy;
     final nonRemHeartRateBeatsPerMinute = this.nonRemHeartRateBeatsPerMinute;
     return {
-      'averageHeartRateVariabilityMilliseconds':
-          ?averageHeartRateVariabilityMilliseconds,
-      'date': ?date,
-      'deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds':
-          ?deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds,
-      'entropy': ?entropy,
-      'nonRemHeartRateBeatsPerMinute': ?nonRemHeartRateBeatsPerMinute,
+      if (averageHeartRateVariabilityMilliseconds != null) 'averageHeartRateVariabilityMilliseconds': averageHeartRateVariabilityMilliseconds,
+      if (date != null) 'date': date,
+      if (deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds != null) 'deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds': deepSleepRootMeanSquareOfSuccessiveDifferencesMilliseconds,
+      if (entropy != null) 'entropy': entropy,
+      if (nonRemHeartRateBeatsPerMinute != null) 'nonRemHeartRateBeatsPerMinute': nonRemHeartRateBeatsPerMinute,
     };
   }
 }
@@ -3048,7 +3044,7 @@ class DailyHeartRateZones {
   core.Map<core.String, core.dynamic> toJson() {
     final date = this.date;
     final heartRateZones = this.heartRateZones;
-    return {'date': ?date, 'heartRateZones': ?heartRateZones};
+    return {if (date != null) 'date': date, if (heartRateZones != null) 'heartRateZones': heartRateZones};
   }
 }
 
@@ -3123,11 +3119,11 @@ class DailyOxygenSaturation {
     final standardDeviationPercentage = this.standardDeviationPercentage;
     final upperBoundPercentage = this.upperBoundPercentage;
     return {
-      'averagePercentage': ?averagePercentage,
-      'date': ?date,
-      'lowerBoundPercentage': ?lowerBoundPercentage,
-      'standardDeviationPercentage': ?standardDeviationPercentage,
-      'upperBoundPercentage': ?upperBoundPercentage,
+      if (averagePercentage != null) 'averagePercentage': averagePercentage,
+      if (date != null) 'date': date,
+      if (lowerBoundPercentage != null) 'lowerBoundPercentage': lowerBoundPercentage,
+      if (standardDeviationPercentage != null) 'standardDeviationPercentage': standardDeviationPercentage,
+      if (upperBoundPercentage != null) 'upperBoundPercentage': upperBoundPercentage,
     };
   }
 }
@@ -3161,7 +3157,7 @@ class DailyRespiratoryRate {
   core.Map<core.String, core.dynamic> toJson() {
     final breathsPerMinute = this.breathsPerMinute;
     final date = this.date;
-    return {'breathsPerMinute': ?breathsPerMinute, 'date': ?date};
+    return {if (breathsPerMinute != null) 'breathsPerMinute': breathsPerMinute, if (date != null) 'date': date};
   }
 }
 
@@ -3211,9 +3207,9 @@ class DailyRestingHeartRate {
     final dailyRestingHeartRateMetadata = this.dailyRestingHeartRateMetadata;
     final date = this.date;
     return {
-      'beatsPerMinute': ?beatsPerMinute,
-      'dailyRestingHeartRateMetadata': ?dailyRestingHeartRateMetadata,
-      'date': ?date,
+      if (beatsPerMinute != null) 'beatsPerMinute': beatsPerMinute,
+      if (dailyRestingHeartRateMetadata != null) 'dailyRestingHeartRateMetadata': dailyRestingHeartRateMetadata,
+      if (date != null) 'date': date,
     };
   }
 }
@@ -3239,7 +3235,7 @@ class DailyRestingHeartRateMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final calculationMethod = this.calculationMethod;
-    return {'calculationMethod': ?calculationMethod};
+    return {if (calculationMethod != null) 'calculationMethod': calculationMethod};
   }
 }
 
@@ -3339,11 +3335,11 @@ class DailyRollUpDataPointsRequest {
     final range = this.range;
     final windowSizeDays = this.windowSizeDays;
     return {
-      'dataSourceFamily': ?dataSourceFamily,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'range': ?range,
-      'windowSizeDays': ?windowSizeDays,
+      if (dataSourceFamily != null) 'dataSourceFamily': dataSourceFamily,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (range != null) 'range': range,
+      if (windowSizeDays != null) 'windowSizeDays': windowSizeDays,
     };
   }
 }
@@ -3376,8 +3372,8 @@ class DailyRollUpDataPointsResponse {
     final nextPageToken = this.nextPageToken;
     final rollupDataPoints = this.rollupDataPoints;
     return {
-      'nextPageToken': ?nextPageToken,
-      'rollupDataPoints': ?rollupDataPoints,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (rollupDataPoints != null) 'rollupDataPoints': rollupDataPoints,
     };
   }
 }
@@ -3701,31 +3697,31 @@ class DailyRollupDataPoint {
     final totalCalories = this.totalCalories;
     final weight = this.weight;
     return {
-      'activeEnergyBurned': ?activeEnergyBurned,
-      'activeMinutes': ?activeMinutes,
-      'activeZoneMinutes': ?activeZoneMinutes,
-      'activityLevel': ?activityLevel,
-      'altitude': ?altitude,
-      'bloodGlucose': ?bloodGlucose,
-      'bodyFat': ?bodyFat,
-      'caloriesInHeartRateZone': ?caloriesInHeartRateZone,
-      'civilEndTime': ?civilEndTime,
-      'civilStartTime': ?civilStartTime,
-      'coreBodyTemperature': ?coreBodyTemperature,
-      'distance': ?distance,
-      'floors': ?floors,
-      'heartRate': ?heartRate,
-      'heartRateVariabilityPersonalRange': ?heartRateVariabilityPersonalRange,
-      'hydrationLog': ?hydrationLog,
-      'nutritionLog': ?nutritionLog,
-      'restingHeartRatePersonalRange': ?restingHeartRatePersonalRange,
-      'runVo2Max': ?runVo2Max,
-      'sedentaryPeriod': ?sedentaryPeriod,
-      'steps': ?steps,
-      'swimLengthsData': ?swimLengthsData,
-      'timeInHeartRateZone': ?timeInHeartRateZone,
-      'totalCalories': ?totalCalories,
-      'weight': ?weight,
+      if (activeEnergyBurned != null) 'activeEnergyBurned': activeEnergyBurned,
+      if (activeMinutes != null) 'activeMinutes': activeMinutes,
+      if (activeZoneMinutes != null) 'activeZoneMinutes': activeZoneMinutes,
+      if (activityLevel != null) 'activityLevel': activityLevel,
+      if (altitude != null) 'altitude': altitude,
+      if (bloodGlucose != null) 'bloodGlucose': bloodGlucose,
+      if (bodyFat != null) 'bodyFat': bodyFat,
+      if (caloriesInHeartRateZone != null) 'caloriesInHeartRateZone': caloriesInHeartRateZone,
+      if (civilEndTime != null) 'civilEndTime': civilEndTime,
+      if (civilStartTime != null) 'civilStartTime': civilStartTime,
+      if (coreBodyTemperature != null) 'coreBodyTemperature': coreBodyTemperature,
+      if (distance != null) 'distance': distance,
+      if (floors != null) 'floors': floors,
+      if (heartRate != null) 'heartRate': heartRate,
+      if (heartRateVariabilityPersonalRange != null) 'heartRateVariabilityPersonalRange': heartRateVariabilityPersonalRange,
+      if (hydrationLog != null) 'hydrationLog': hydrationLog,
+      if (nutritionLog != null) 'nutritionLog': nutritionLog,
+      if (restingHeartRatePersonalRange != null) 'restingHeartRatePersonalRange': restingHeartRatePersonalRange,
+      if (runVo2Max != null) 'runVo2Max': runVo2Max,
+      if (sedentaryPeriod != null) 'sedentaryPeriod': sedentaryPeriod,
+      if (steps != null) 'steps': steps,
+      if (swimLengthsData != null) 'swimLengthsData': swimLengthsData,
+      if (timeInHeartRateZone != null) 'timeInHeartRateZone': timeInHeartRateZone,
+      if (totalCalories != null) 'totalCalories': totalCalories,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -3788,10 +3784,10 @@ class DailySleepTemperatureDerivations {
     final relativeNightlyStddev30dCelsius =
         this.relativeNightlyStddev30dCelsius;
     return {
-      'baselineTemperatureCelsius': ?baselineTemperatureCelsius,
-      'date': ?date,
-      'nightlyTemperatureCelsius': ?nightlyTemperatureCelsius,
-      'relativeNightlyStddev30dCelsius': ?relativeNightlyStddev30dCelsius,
+      if (baselineTemperatureCelsius != null) 'baselineTemperatureCelsius': baselineTemperatureCelsius,
+      if (date != null) 'date': date,
+      if (nightlyTemperatureCelsius != null) 'nightlyTemperatureCelsius': nightlyTemperatureCelsius,
+      if (relativeNightlyStddev30dCelsius != null) 'relativeNightlyStddev30dCelsius': relativeNightlyStddev30dCelsius,
     };
   }
 }
@@ -3864,11 +3860,11 @@ class DailyVO2Max {
     final vo2Max = this.vo2Max;
     final vo2MaxCovariance = this.vo2MaxCovariance;
     return {
-      'cardioFitnessLevel': ?cardioFitnessLevel,
-      'date': ?date,
-      'estimated': ?estimated,
-      'vo2Max': ?vo2Max,
-      'vo2MaxCovariance': ?vo2MaxCovariance,
+      if (cardioFitnessLevel != null) 'cardioFitnessLevel': cardioFitnessLevel,
+      if (date != null) 'date': date,
+      if (estimated != null) 'estimated': estimated,
+      if (vo2Max != null) 'vo2Max': vo2Max,
+      if (vo2MaxCovariance != null) 'vo2MaxCovariance': vo2MaxCovariance,
     };
   }
 }
@@ -4458,50 +4454,50 @@ class DataPoint {
     final vo2Max = this.vo2Max;
     final weight = this.weight;
     return {
-      'activeEnergyBurned': ?activeEnergyBurned,
-      'activeMinutes': ?activeMinutes,
-      'activeZoneMinutes': ?activeZoneMinutes,
-      'activityLevel': ?activityLevel,
-      'altitude': ?altitude,
-      'basalEnergyBurned': ?basalEnergyBurned,
-      'bloodGlucose': ?bloodGlucose,
-      'bodyFat': ?bodyFat,
-      'coreBodyTemperature': ?coreBodyTemperature,
-      'dailyHeartRateVariability': ?dailyHeartRateVariability,
-      'dailyHeartRateZones': ?dailyHeartRateZones,
-      'dailyOxygenSaturation': ?dailyOxygenSaturation,
-      'dailyRespiratoryRate': ?dailyRespiratoryRate,
-      'dailyRestingHeartRate': ?dailyRestingHeartRate,
-      'dailySleepTemperatureDerivations': ?dailySleepTemperatureDerivations,
-      'dailyVo2Max': ?dailyVo2Max,
-      'dataSource': ?dataSource,
-      'distance': ?distance,
-      'electrocardiogram': ?electrocardiogram,
-      'exercise': ?exercise,
-      'floors': ?floors,
-      'food': ?food,
-      'foodMeasurementUnit': ?foodMeasurementUnit,
-      'heartRate': ?heartRate,
-      'heartRateVariability': ?heartRateVariability,
-      'height': ?height,
-      'hydrationLog': ?hydrationLog,
-      'irregularRhythmNotification': ?irregularRhythmNotification,
-      'menstrualPeriod': ?menstrualPeriod,
-      'moods': ?moods,
-      'name': ?name,
-      'nutritionLog': ?nutritionLog,
-      'ovulationTest': ?ovulationTest,
-      'oxygenSaturation': ?oxygenSaturation,
-      'respiratoryRateSleepSummary': ?respiratoryRateSleepSummary,
-      'runVo2Max': ?runVo2Max,
-      'sedentaryPeriod': ?sedentaryPeriod,
-      'sleep': ?sleep,
-      'steps': ?steps,
-      'swimLengthsData': ?swimLengthsData,
-      'symptoms': ?symptoms,
-      'timeInHeartRateZone': ?timeInHeartRateZone,
-      'vo2Max': ?vo2Max,
-      'weight': ?weight,
+      if (activeEnergyBurned != null) 'activeEnergyBurned': activeEnergyBurned,
+      if (activeMinutes != null) 'activeMinutes': activeMinutes,
+      if (activeZoneMinutes != null) 'activeZoneMinutes': activeZoneMinutes,
+      if (activityLevel != null) 'activityLevel': activityLevel,
+      if (altitude != null) 'altitude': altitude,
+      if (basalEnergyBurned != null) 'basalEnergyBurned': basalEnergyBurned,
+      if (bloodGlucose != null) 'bloodGlucose': bloodGlucose,
+      if (bodyFat != null) 'bodyFat': bodyFat,
+      if (coreBodyTemperature != null) 'coreBodyTemperature': coreBodyTemperature,
+      if (dailyHeartRateVariability != null) 'dailyHeartRateVariability': dailyHeartRateVariability,
+      if (dailyHeartRateZones != null) 'dailyHeartRateZones': dailyHeartRateZones,
+      if (dailyOxygenSaturation != null) 'dailyOxygenSaturation': dailyOxygenSaturation,
+      if (dailyRespiratoryRate != null) 'dailyRespiratoryRate': dailyRespiratoryRate,
+      if (dailyRestingHeartRate != null) 'dailyRestingHeartRate': dailyRestingHeartRate,
+      if (dailySleepTemperatureDerivations != null) 'dailySleepTemperatureDerivations': dailySleepTemperatureDerivations,
+      if (dailyVo2Max != null) 'dailyVo2Max': dailyVo2Max,
+      if (dataSource != null) 'dataSource': dataSource,
+      if (distance != null) 'distance': distance,
+      if (electrocardiogram != null) 'electrocardiogram': electrocardiogram,
+      if (exercise != null) 'exercise': exercise,
+      if (floors != null) 'floors': floors,
+      if (food != null) 'food': food,
+      if (foodMeasurementUnit != null) 'foodMeasurementUnit': foodMeasurementUnit,
+      if (heartRate != null) 'heartRate': heartRate,
+      if (heartRateVariability != null) 'heartRateVariability': heartRateVariability,
+      if (height != null) 'height': height,
+      if (hydrationLog != null) 'hydrationLog': hydrationLog,
+      if (irregularRhythmNotification != null) 'irregularRhythmNotification': irregularRhythmNotification,
+      if (menstrualPeriod != null) 'menstrualPeriod': menstrualPeriod,
+      if (moods != null) 'moods': moods,
+      if (name != null) 'name': name,
+      if (nutritionLog != null) 'nutritionLog': nutritionLog,
+      if (ovulationTest != null) 'ovulationTest': ovulationTest,
+      if (oxygenSaturation != null) 'oxygenSaturation': oxygenSaturation,
+      if (respiratoryRateSleepSummary != null) 'respiratoryRateSleepSummary': respiratoryRateSleepSummary,
+      if (runVo2Max != null) 'runVo2Max': runVo2Max,
+      if (sedentaryPeriod != null) 'sedentaryPeriod': sedentaryPeriod,
+      if (sleep != null) 'sleep': sleep,
+      if (steps != null) 'steps': steps,
+      if (swimLengthsData != null) 'swimLengthsData': swimLengthsData,
+      if (symptoms != null) 'symptoms': symptoms,
+      if (timeInHeartRateZone != null) 'timeInHeartRateZone': timeInHeartRateZone,
+      if (vo2Max != null) 'vo2Max': vo2Max,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -4584,10 +4580,10 @@ class DataSource {
     final platform = this.platform;
     final recordingMethod = this.recordingMethod;
     return {
-      'application': ?application,
-      'device': ?device,
-      'platform': ?platform,
-      'recordingMethod': ?recordingMethod,
+      if (application != null) 'application': application,
+      if (device != null) 'device': device,
+      if (platform != null) 'platform': platform,
+      if (recordingMethod != null) 'recordingMethod': recordingMethod,
     };
   }
 }
@@ -4646,9 +4642,9 @@ class Device {
     final formFactor = this.formFactor;
     final manufacturer = this.manufacturer;
     return {
-      'displayName': ?displayName,
-      'formFactor': ?formFactor,
-      'manufacturer': ?manufacturer,
+      if (displayName != null) 'displayName': displayName,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (manufacturer != null) 'manufacturer': manufacturer,
     };
   }
 }
@@ -4682,7 +4678,7 @@ class Distance {
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
     final millimeters = this.millimeters;
-    return {'interval': ?interval, 'millimeters': ?millimeters};
+    return {if (interval != null) 'interval': interval, if (millimeters != null) 'millimeters': millimeters};
   }
 }
 
@@ -4698,7 +4694,7 @@ class DistanceRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final millimetersSum = this.millimetersSum;
-    return {'millimetersSum': ?millimetersSum};
+    return {if (millimetersSum != null) 'millimetersSum': millimetersSum};
   }
 }
 
@@ -4822,14 +4818,14 @@ class Electrocardiogram {
     final samplingFrequencyHertz = this.samplingFrequencyHertz;
     final waveformSamples = this.waveformSamples;
     return {
-      'beatsPerMinuteAvg': ?beatsPerMinuteAvg,
-      'interval': ?interval,
-      'leadNumber': ?leadNumber,
-      'medicalDeviceInfo': ?medicalDeviceInfo,
-      'millivoltsScalingFactor': ?millivoltsScalingFactor,
-      'resultClassification': ?resultClassification,
-      'samplingFrequencyHertz': ?samplingFrequencyHertz,
-      'waveformSamples': ?waveformSamples,
+      if (beatsPerMinuteAvg != null) 'beatsPerMinuteAvg': beatsPerMinuteAvg,
+      if (interval != null) 'interval': interval,
+      if (leadNumber != null) 'leadNumber': leadNumber,
+      if (medicalDeviceInfo != null) 'medicalDeviceInfo': medicalDeviceInfo,
+      if (millivoltsScalingFactor != null) 'millivoltsScalingFactor': millivoltsScalingFactor,
+      if (resultClassification != null) 'resultClassification': resultClassification,
+      if (samplingFrequencyHertz != null) 'samplingFrequencyHertz': samplingFrequencyHertz,
+      if (waveformSamples != null) 'waveformSamples': waveformSamples,
     };
   }
 }
@@ -4880,7 +4876,7 @@ class EndpointAuthorization {
   core.Map<core.String, core.dynamic> toJson() {
     final secret = this.secret;
     final secretSet = this.secretSet;
-    return {'secret': ?secret, 'secretSet': ?secretSet};
+    return {if (secret != null) 'secret': secret, if (secretSet != null) 'secretSet': secretSet};
   }
 }
 
@@ -4916,7 +4912,7 @@ class EnergyQuantity {
   core.Map<core.String, core.dynamic> toJson() {
     final kcal = this.kcal;
     final userProvidedUnit = this.userProvidedUnit;
-    return {'kcal': ?kcal, 'userProvidedUnit': ?userProvidedUnit};
+    return {if (kcal != null) 'kcal': kcal, if (userProvidedUnit != null) 'userProvidedUnit': userProvidedUnit};
   }
 }
 
@@ -4950,7 +4946,7 @@ class EnergyQuantityRollup {
   core.Map<core.String, core.dynamic> toJson() {
     final kcalSum = this.kcalSum;
     final userProvidedUnitLast = this.userProvidedUnitLast;
-    return {'kcalSum': ?kcalSum, 'userProvidedUnitLast': ?userProvidedUnitLast};
+    return {if (kcalSum != null) 'kcalSum': kcalSum, if (userProvidedUnitLast != null) 'userProvidedUnitLast': userProvidedUnitLast};
   }
 }
 
@@ -5287,18 +5283,18 @@ class Exercise {
     final splits = this.splits;
     final updateTime = this.updateTime;
     return {
-      'activeDuration': ?activeDuration,
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'exerciseEvents': ?exerciseEvents,
-      'exerciseMetadata': ?exerciseMetadata,
-      'exerciseType': ?exerciseType,
-      'interval': ?interval,
-      'metricsSummary': ?metricsSummary,
-      'notes': ?notes,
-      'splitSummaries': ?splitSummaries,
-      'splits': ?splits,
-      'updateTime': ?updateTime,
+      if (activeDuration != null) 'activeDuration': activeDuration,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (exerciseEvents != null) 'exerciseEvents': exerciseEvents,
+      if (exerciseMetadata != null) 'exerciseMetadata': exerciseMetadata,
+      if (exerciseType != null) 'exerciseType': exerciseType,
+      if (interval != null) 'interval': interval,
+      if (metricsSummary != null) 'metricsSummary': metricsSummary,
+      if (notes != null) 'notes': notes,
+      if (splitSummaries != null) 'splitSummaries': splitSummaries,
+      if (splits != null) 'splits': splits,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -5343,9 +5339,9 @@ class ExerciseEvent {
     final eventUtcOffset = this.eventUtcOffset;
     final exerciseEventType = this.exerciseEventType;
     return {
-      'eventTime': ?eventTime,
-      'eventUtcOffset': ?eventUtcOffset,
-      'exerciseEventType': ?exerciseEventType,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (eventUtcOffset != null) 'eventUtcOffset': eventUtcOffset,
+      if (exerciseEventType != null) 'exerciseEventType': exerciseEventType,
     };
   }
 }
@@ -5375,7 +5371,7 @@ class ExerciseMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final hasGps = this.hasGps;
     final poolLengthMillimeters = this.poolLengthMillimeters;
-    return {'hasGps': ?hasGps, 'poolLengthMillimeters': ?poolLengthMillimeters};
+    return {if (hasGps != null) 'hasGps': hasGps, if (poolLengthMillimeters != null) 'poolLengthMillimeters': poolLengthMillimeters};
   }
 }
 
@@ -5395,7 +5391,7 @@ class ExportExerciseTcxResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tcxData = this.tcxData;
-    return {'tcxData': ?tcxData};
+    return {if (tcxData != null) 'tcxData': tcxData};
   }
 }
 
@@ -5428,7 +5424,7 @@ class Floors {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final interval = this.interval;
-    return {'count': ?count, 'interval': ?interval};
+    return {if (count != null) 'count': count, if (interval != null) 'interval': interval};
   }
 }
 
@@ -5444,7 +5440,7 @@ class FloorsRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final countSum = this.countSum;
-    return {'countSum': ?countSum};
+    return {if (countSum != null) 'countSum': countSum};
   }
 }
 
@@ -5640,21 +5636,21 @@ class Food {
     final totalCarbohydrate = this.totalCarbohydrate;
     final totalFat = this.totalFat;
     return {
-      'accessLevel': ?accessLevel,
-      'brand': ?brand,
-      'defaultServing': ?defaultServing,
-      'description': ?description,
-      'displayName': ?displayName,
-      'energyAvg': ?energyAvg,
-      'energyFromFat': ?energyFromFat,
-      'energyMax': ?energyMax,
-      'energyMin': ?energyMin,
-      'languageCode': ?languageCode,
-      'mealType': ?mealType,
-      'nutrients': ?nutrients,
-      'servings': ?servings,
-      'totalCarbohydrate': ?totalCarbohydrate,
-      'totalFat': ?totalFat,
+      if (accessLevel != null) 'accessLevel': accessLevel,
+      if (brand != null) 'brand': brand,
+      if (defaultServing != null) 'defaultServing': defaultServing,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (energyAvg != null) 'energyAvg': energyAvg,
+      if (energyFromFat != null) 'energyFromFat': energyFromFat,
+      if (energyMax != null) 'energyMax': energyMax,
+      if (energyMin != null) 'energyMin': energyMin,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (mealType != null) 'mealType': mealType,
+      if (nutrients != null) 'nutrients': nutrients,
+      if (servings != null) 'servings': servings,
+      if (totalCarbohydrate != null) 'totalCarbohydrate': totalCarbohydrate,
+      if (totalFat != null) 'totalFat': totalFat,
     };
   }
 }
@@ -5684,8 +5680,8 @@ class FoodMeasurementUnit {
     final displayName = this.displayName;
     final pluralDisplayName = this.pluralDisplayName;
     return {
-      'displayName': ?displayName,
-      'pluralDisplayName': ?pluralDisplayName,
+      if (displayName != null) 'displayName': displayName,
+      if (pluralDisplayName != null) 'pluralDisplayName': pluralDisplayName,
     };
   }
 }
@@ -5748,12 +5744,11 @@ class FoodServing {
         this.foodMeasurementUnitDisplayNamePlural;
     final multiplier = this.multiplier;
     return {
-      'amount': ?amount,
-      'foodMeasurementUnit': ?foodMeasurementUnit,
-      'foodMeasurementUnitDisplayName': ?foodMeasurementUnitDisplayName,
-      'foodMeasurementUnitDisplayNamePlural':
-          ?foodMeasurementUnitDisplayNamePlural,
-      'multiplier': ?multiplier,
+      if (amount != null) 'amount': amount,
+      if (foodMeasurementUnit != null) 'foodMeasurementUnit': foodMeasurementUnit,
+      if (foodMeasurementUnitDisplayName != null) 'foodMeasurementUnitDisplayName': foodMeasurementUnitDisplayName,
+      if (foodMeasurementUnitDisplayNamePlural != null) 'foodMeasurementUnitDisplayNamePlural': foodMeasurementUnitDisplayNamePlural,
+      if (multiplier != null) 'multiplier': multiplier,
     };
   }
 }
@@ -5811,10 +5806,10 @@ class HeartBeat {
     final physicalTime = this.physicalTime;
     final utcOffset = this.utcOffset;
     return {
-      'beatsPerMinute': ?beatsPerMinute,
-      'civilTime': ?civilTime,
-      'physicalTime': ?physicalTime,
-      'utcOffset': ?utcOffset,
+      if (beatsPerMinute != null) 'beatsPerMinute': beatsPerMinute,
+      if (civilTime != null) 'civilTime': civilTime,
+      if (physicalTime != null) 'physicalTime': physicalTime,
+      if (utcOffset != null) 'utcOffset': utcOffset,
     };
   }
 }
@@ -5860,9 +5855,9 @@ class HeartRate {
     final metadata = this.metadata;
     final sampleTime = this.sampleTime;
     return {
-      'beatsPerMinute': ?beatsPerMinute,
-      'metadata': ?metadata,
-      'sampleTime': ?sampleTime,
+      if (beatsPerMinute != null) 'beatsPerMinute': beatsPerMinute,
+      if (metadata != null) 'metadata': metadata,
+      if (sampleTime != null) 'sampleTime': sampleTime,
     };
   }
 }
@@ -5905,7 +5900,7 @@ class HeartRateMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final motionContext = this.motionContext;
     final sensorLocation = this.sensorLocation;
-    return {'motionContext': ?motionContext, 'sensorLocation': ?sensorLocation};
+    return {if (motionContext != null) 'motionContext': motionContext, if (sensorLocation != null) 'sensorLocation': sensorLocation};
   }
 }
 
@@ -5941,9 +5936,9 @@ class HeartRateRollupValue {
     final beatsPerMinuteMax = this.beatsPerMinuteMax;
     final beatsPerMinuteMin = this.beatsPerMinuteMin;
     return {
-      'beatsPerMinuteAvg': ?beatsPerMinuteAvg,
-      'beatsPerMinuteMax': ?beatsPerMinuteMax,
-      'beatsPerMinuteMin': ?beatsPerMinuteMin,
+      if (beatsPerMinuteAvg != null) 'beatsPerMinuteAvg': beatsPerMinuteAvg,
+      if (beatsPerMinuteMax != null) 'beatsPerMinuteMax': beatsPerMinuteMax,
+      if (beatsPerMinuteMin != null) 'beatsPerMinuteMin': beatsPerMinuteMin,
     };
   }
 }
@@ -6009,11 +6004,10 @@ class HeartRateVariability {
     final sampleTime = this.sampleTime;
     final standardDeviationMilliseconds = this.standardDeviationMilliseconds;
     return {
-      'metadata': ?metadata,
-      'rootMeanSquareOfSuccessiveDifferencesMilliseconds':
-          ?rootMeanSquareOfSuccessiveDifferencesMilliseconds,
-      'sampleTime': ?sampleTime,
-      'standardDeviationMilliseconds': ?standardDeviationMilliseconds,
+      if (metadata != null) 'metadata': metadata,
+      if (rootMeanSquareOfSuccessiveDifferencesMilliseconds != null) 'rootMeanSquareOfSuccessiveDifferencesMilliseconds': rootMeanSquareOfSuccessiveDifferencesMilliseconds,
+      if (sampleTime != null) 'sampleTime': sampleTime,
+      if (standardDeviationMilliseconds != null) 'standardDeviationMilliseconds': standardDeviationMilliseconds,
     };
   }
 }
@@ -6049,8 +6043,8 @@ class HeartRateVariabilityMetadata {
     final highFrequencyPower = this.highFrequencyPower;
     final lowFrequencyPower = this.lowFrequencyPower;
     return {
-      'highFrequencyPower': ?highFrequencyPower,
-      'lowFrequencyPower': ?lowFrequencyPower,
+      if (highFrequencyPower != null) 'highFrequencyPower': highFrequencyPower,
+      if (lowFrequencyPower != null) 'lowFrequencyPower': lowFrequencyPower,
     };
   }
 }
@@ -6087,10 +6081,8 @@ class HeartRateVariabilityPersonalRangeRollupValue {
     final averageHeartRateVariabilityMillisecondsMin =
         this.averageHeartRateVariabilityMillisecondsMin;
     return {
-      'averageHeartRateVariabilityMillisecondsMax':
-          ?averageHeartRateVariabilityMillisecondsMax,
-      'averageHeartRateVariabilityMillisecondsMin':
-          ?averageHeartRateVariabilityMillisecondsMin,
+      if (averageHeartRateVariabilityMillisecondsMax != null) 'averageHeartRateVariabilityMillisecondsMax': averageHeartRateVariabilityMillisecondsMax,
+      if (averageHeartRateVariabilityMillisecondsMin != null) 'averageHeartRateVariabilityMillisecondsMin': averageHeartRateVariabilityMillisecondsMin,
     };
   }
 }
@@ -6136,9 +6128,9 @@ class HeartRateZone {
     final maxBeatsPerMinute = this.maxBeatsPerMinute;
     final minBeatsPerMinute = this.minBeatsPerMinute;
     return {
-      'heartRateZoneType': ?heartRateZoneType,
-      'maxBeatsPerMinute': ?maxBeatsPerMinute,
-      'minBeatsPerMinute': ?minBeatsPerMinute,
+      if (heartRateZoneType != null) 'heartRateZoneType': heartRateZoneType,
+      if (maxBeatsPerMinute != null) 'maxBeatsPerMinute': maxBeatsPerMinute,
+      if (minBeatsPerMinute != null) 'minBeatsPerMinute': minBeatsPerMinute,
     };
   }
 }
@@ -6172,7 +6164,7 @@ class Height {
   core.Map<core.String, core.dynamic> toJson() {
     final heightMillimeters = this.heightMillimeters;
     final sampleTime = this.sampleTime;
-    return {'heightMillimeters': ?heightMillimeters, 'sampleTime': ?sampleTime};
+    return {if (heightMillimeters != null) 'heightMillimeters': heightMillimeters, if (sampleTime != null) 'sampleTime': sampleTime};
   }
 }
 
@@ -6229,7 +6221,7 @@ class HydrationLog {
   core.Map<core.String, core.dynamic> toJson() {
     final amountConsumed = this.amountConsumed;
     final interval = this.interval;
-    return {'amountConsumed': ?amountConsumed, 'interval': ?interval};
+    return {if (amountConsumed != null) 'amountConsumed': amountConsumed, if (interval != null) 'interval': interval};
   }
 }
 
@@ -6251,7 +6243,7 @@ class HydrationLogRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final amountConsumed = this.amountConsumed;
-    return {'amountConsumed': ?amountConsumed};
+    return {if (amountConsumed != null) 'amountConsumed': amountConsumed};
   }
 }
 
@@ -6298,9 +6290,9 @@ class Identity {
     final legacyUserId = this.legacyUserId;
     final name = this.name;
     return {
-      'healthUserId': ?healthUserId,
-      'legacyUserId': ?legacyUserId,
-      'name': ?name,
+      if (healthUserId != null) 'healthUserId': healthUserId,
+      if (legacyUserId != null) 'legacyUserId': legacyUserId,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -6367,10 +6359,10 @@ class IrnProfile {
     final onboardingStatus = this.onboardingStatus;
     final updateTime = this.updateTime;
     return {
-      'enrollmentStatus': ?enrollmentStatus,
-      'name': ?name,
-      'onboardingStatus': ?onboardingStatus,
-      'updateTime': ?updateTime,
+      if (enrollmentStatus != null) 'enrollmentStatus': enrollmentStatus,
+      if (name != null) 'name': name,
+      if (onboardingStatus != null) 'onboardingStatus': onboardingStatus,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -6435,9 +6427,9 @@ class IrregularRhythmNotification {
     final interval = this.interval;
     final medicalDeviceInfo = this.medicalDeviceInfo;
     return {
-      'alertWindows': ?alertWindows,
-      'interval': ?interval,
-      'medicalDeviceInfo': ?medicalDeviceInfo,
+      if (alertWindows != null) 'alertWindows': alertWindows,
+      if (interval != null) 'interval': interval,
+      if (medicalDeviceInfo != null) 'medicalDeviceInfo': medicalDeviceInfo,
     };
   }
 }
@@ -6467,7 +6459,7 @@ class ListDataPointsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataPoints = this.dataPoints;
     final nextPageToken = this.nextPageToken;
-    return {'dataPoints': ?dataPoints, 'nextPageToken': ?nextPageToken};
+    return {if (dataPoints != null) 'dataPoints': dataPoints, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6498,7 +6490,7 @@ class ListPairedDevicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final pairedDevices = this.pairedDevices;
-    return {'nextPageToken': ?nextPageToken, 'pairedDevices': ?pairedDevices};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (pairedDevices != null) 'pairedDevices': pairedDevices};
   }
 }
 
@@ -6539,9 +6531,9 @@ class ListSubscribersResponse {
     final subscribers = this.subscribers;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'subscribers': ?subscribers,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (subscribers != null) 'subscribers': subscribers,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -6573,7 +6565,7 @@ class ListSubscriptionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final subscriptions = this.subscriptions;
-    return {'nextPageToken': ?nextPageToken, 'subscriptions': ?subscriptions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (subscriptions != null) 'subscriptions': subscriptions};
   }
 }
 
@@ -6611,9 +6603,9 @@ class ManifestParams {
     final passcode = this.passcode;
     final recipient = this.recipient;
     return {
-      'embeddedLengthMax': ?embeddedLengthMax,
-      'passcode': ?passcode,
-      'recipient': ?recipient,
+      if (embeddedLengthMax != null) 'embeddedLengthMax': embeddedLengthMax,
+      if (passcode != null) 'passcode': passcode,
+      if (recipient != null) 'recipient': recipient,
     };
   }
 }
@@ -6673,11 +6665,11 @@ class MedicalDeviceInfo {
     final firmwareVersion = this.firmwareVersion;
     final serviceVersion = this.serviceVersion;
     return {
-      'algorithmVersion': ?algorithmVersion,
-      'deviceModel': ?deviceModel,
-      'featureVersion': ?featureVersion,
-      'firmwareVersion': ?firmwareVersion,
-      'serviceVersion': ?serviceVersion,
+      if (algorithmVersion != null) 'algorithmVersion': algorithmVersion,
+      if (deviceModel != null) 'deviceModel': deviceModel,
+      if (featureVersion != null) 'featureVersion': featureVersion,
+      if (firmwareVersion != null) 'firmwareVersion': firmwareVersion,
+      if (serviceVersion != null) 'serviceVersion': serviceVersion,
     };
   }
 }
@@ -6709,7 +6701,7 @@ class MenstrualPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
     final notes = this.notes;
-    return {'interval': ?interval, 'notes': ?notes};
+    return {if (interval != null) 'interval': interval, if (notes != null) 'notes': notes};
   }
 }
 
@@ -6844,18 +6836,18 @@ class MetricsSummary {
     final steps = this.steps;
     final totalSwimLengths = this.totalSwimLengths;
     return {
-      'activeZoneMinutes': ?activeZoneMinutes,
-      'averageHeartRateBeatsPerMinute': ?averageHeartRateBeatsPerMinute,
-      'averagePaceSecondsPerMeter': ?averagePaceSecondsPerMeter,
-      'averageSpeedMillimetersPerSecond': ?averageSpeedMillimetersPerSecond,
-      'caloriesKcal': ?caloriesKcal,
-      'distanceMillimeters': ?distanceMillimeters,
-      'elevationGainMillimeters': ?elevationGainMillimeters,
-      'heartRateZoneDurations': ?heartRateZoneDurations,
-      'mobilityMetrics': ?mobilityMetrics,
-      'runVo2Max': ?runVo2Max,
-      'steps': ?steps,
-      'totalSwimLengths': ?totalSwimLengths,
+      if (activeZoneMinutes != null) 'activeZoneMinutes': activeZoneMinutes,
+      if (averageHeartRateBeatsPerMinute != null) 'averageHeartRateBeatsPerMinute': averageHeartRateBeatsPerMinute,
+      if (averagePaceSecondsPerMeter != null) 'averagePaceSecondsPerMeter': averagePaceSecondsPerMeter,
+      if (averageSpeedMillimetersPerSecond != null) 'averageSpeedMillimetersPerSecond': averageSpeedMillimetersPerSecond,
+      if (caloriesKcal != null) 'caloriesKcal': caloriesKcal,
+      if (distanceMillimeters != null) 'distanceMillimeters': distanceMillimeters,
+      if (elevationGainMillimeters != null) 'elevationGainMillimeters': elevationGainMillimeters,
+      if (heartRateZoneDurations != null) 'heartRateZoneDurations': heartRateZoneDurations,
+      if (mobilityMetrics != null) 'mobilityMetrics': mobilityMetrics,
+      if (runVo2Max != null) 'runVo2Max': runVo2Max,
+      if (steps != null) 'steps': steps,
+      if (totalSwimLengths != null) 'totalSwimLengths': totalSwimLengths,
     };
   }
 }
@@ -6920,11 +6912,11 @@ class MobilityMetrics {
         this.avgVerticalOscillationMillimeters;
     final avgVerticalRatio = this.avgVerticalRatio;
     return {
-      'avgCadenceStepsPerMinute': ?avgCadenceStepsPerMinute,
-      'avgGroundContactTimeDuration': ?avgGroundContactTimeDuration,
-      'avgStrideLengthMillimeters': ?avgStrideLengthMillimeters,
-      'avgVerticalOscillationMillimeters': ?avgVerticalOscillationMillimeters,
-      'avgVerticalRatio': ?avgVerticalRatio,
+      if (avgCadenceStepsPerMinute != null) 'avgCadenceStepsPerMinute': avgCadenceStepsPerMinute,
+      if (avgGroundContactTimeDuration != null) 'avgGroundContactTimeDuration': avgGroundContactTimeDuration,
+      if (avgStrideLengthMillimeters != null) 'avgStrideLengthMillimeters': avgStrideLengthMillimeters,
+      if (avgVerticalOscillationMillimeters != null) 'avgVerticalOscillationMillimeters': avgVerticalOscillationMillimeters,
+      if (avgVerticalRatio != null) 'avgVerticalRatio': avgVerticalRatio,
     };
   }
 }
@@ -6967,7 +6959,7 @@ class Moods {
     final moods = this.moods;
     final sampleTime = this.sampleTime;
     final valences = this.valences;
-    return {'moods': ?moods, 'sampleTime': ?sampleTime, 'valences': ?valences};
+    return {if (moods != null) 'moods': moods, if (sampleTime != null) 'sampleTime': sampleTime, if (valences != null) 'valences': valences};
   }
 }
 
@@ -7039,7 +7031,7 @@ class NutrientQuantity {
   core.Map<core.String, core.dynamic> toJson() {
     final nutrient = this.nutrient;
     final quantity = this.quantity;
-    return {'nutrient': ?nutrient, 'quantity': ?quantity};
+    return {if (nutrient != null) 'nutrient': nutrient, if (quantity != null) 'quantity': quantity};
   }
 }
 
@@ -7111,7 +7103,7 @@ class NutrientQuantityRollup {
   core.Map<core.String, core.dynamic> toJson() {
     final nutrient = this.nutrient;
     final quantity = this.quantity;
-    return {'nutrient': ?nutrient, 'quantity': ?quantity};
+    return {if (nutrient != null) 'nutrient': nutrient, if (quantity != null) 'quantity': quantity};
   }
 }
 
@@ -7265,16 +7257,16 @@ class NutritionLog {
     final totalCarbohydrate = this.totalCarbohydrate;
     final totalFat = this.totalFat;
     return {
-      'energy': ?energy,
-      'energyFromFat': ?energyFromFat,
-      'food': ?food,
-      'foodDisplayName': ?foodDisplayName,
-      'interval': ?interval,
-      'mealType': ?mealType,
-      'nutrients': ?nutrients,
-      'serving': ?serving,
-      'totalCarbohydrate': ?totalCarbohydrate,
-      'totalFat': ?totalFat,
+      if (energy != null) 'energy': energy,
+      if (energyFromFat != null) 'energyFromFat': energyFromFat,
+      if (food != null) 'food': food,
+      if (foodDisplayName != null) 'foodDisplayName': foodDisplayName,
+      if (interval != null) 'interval': interval,
+      if (mealType != null) 'mealType': mealType,
+      if (nutrients != null) 'nutrients': nutrients,
+      if (serving != null) 'serving': serving,
+      if (totalCarbohydrate != null) 'totalCarbohydrate': totalCarbohydrate,
+      if (totalFat != null) 'totalFat': totalFat,
     };
   }
 }
@@ -7343,11 +7335,11 @@ class NutritionLogRollupValue {
     final totalCarbohydrate = this.totalCarbohydrate;
     final totalFat = this.totalFat;
     return {
-      'energy': ?energy,
-      'energyFromFat': ?energyFromFat,
-      'nutrients': ?nutrients,
-      'totalCarbohydrate': ?totalCarbohydrate,
-      'totalFat': ?totalFat,
+      if (energy != null) 'energy': energy,
+      if (energyFromFat != null) 'energyFromFat': energyFromFat,
+      if (nutrients != null) 'nutrients': nutrients,
+      if (totalCarbohydrate != null) 'totalCarbohydrate': totalCarbohydrate,
+      if (totalFat != null) 'totalFat': totalFat,
     };
   }
 }
@@ -7389,9 +7381,9 @@ class ObservationSampleTime {
     final physicalTime = this.physicalTime;
     final utcOffset = this.utcOffset;
     return {
-      'civilTime': ?civilTime,
-      'physicalTime': ?physicalTime,
-      'utcOffset': ?utcOffset,
+      if (civilTime != null) 'civilTime': civilTime,
+      if (physicalTime != null) 'physicalTime': physicalTime,
+      if (utcOffset != null) 'utcOffset': utcOffset,
     };
   }
 }
@@ -7467,12 +7459,12 @@ class ObservationTimeInterval {
     final startTime = this.startTime;
     final startUtcOffset = this.startUtcOffset;
     return {
-      'civilEndTime': ?civilEndTime,
-      'civilStartTime': ?civilStartTime,
-      'endTime': ?endTime,
-      'endUtcOffset': ?endUtcOffset,
-      'startTime': ?startTime,
-      'startUtcOffset': ?startUtcOffset,
+      if (civilEndTime != null) 'civilEndTime': civilEndTime,
+      if (civilStartTime != null) 'civilStartTime': civilStartTime,
+      if (endTime != null) 'endTime': endTime,
+      if (endUtcOffset != null) 'endUtcOffset': endUtcOffset,
+      if (startTime != null) 'startTime': startTime,
+      if (startUtcOffset != null) 'startUtcOffset': startUtcOffset,
     };
   }
 }
@@ -7546,11 +7538,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -7600,10 +7592,10 @@ class OutOfBedSegment {
     final startTime = this.startTime;
     final startUtcOffset = this.startUtcOffset;
     return {
-      'endTime': ?endTime,
-      'endUtcOffset': ?endUtcOffset,
-      'startTime': ?startTime,
-      'startUtcOffset': ?startUtcOffset,
+      if (endTime != null) 'endTime': endTime,
+      if (endUtcOffset != null) 'endUtcOffset': endUtcOffset,
+      if (startTime != null) 'startTime': startTime,
+      if (startUtcOffset != null) 'startUtcOffset': startUtcOffset,
     };
   }
 }
@@ -7642,7 +7634,7 @@ class OvulationTest {
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
     final sampleTime = this.sampleTime;
-    return {'result': ?result, 'sampleTime': ?sampleTime};
+    return {if (result != null) 'result': result, if (sampleTime != null) 'sampleTime': sampleTime};
   }
 }
 
@@ -7675,7 +7667,7 @@ class OxygenSaturation {
   core.Map<core.String, core.dynamic> toJson() {
     final percentage = this.percentage;
     final sampleTime = this.sampleTime;
-    return {'percentage': ?percentage, 'sampleTime': ?sampleTime};
+    return {if (percentage != null) 'percentage': percentage, if (sampleTime != null) 'sampleTime': sampleTime};
   }
 }
 
@@ -7821,14 +7813,14 @@ class PairedDevice {
     final macAddress = this.macAddress;
     final name = this.name;
     return {
-      'batteryLevel': ?batteryLevel,
-      'batteryStatus': ?batteryStatus,
-      'deviceType': ?deviceType,
-      'deviceVersion': ?deviceVersion,
-      'features': ?features,
-      'lastSyncTime': ?lastSyncTime,
-      'macAddress': ?macAddress,
-      'name': ?name,
+      if (batteryLevel != null) 'batteryLevel': batteryLevel,
+      if (batteryStatus != null) 'batteryStatus': batteryStatus,
+      if (deviceType != null) 'deviceType': deviceType,
+      if (deviceVersion != null) 'deviceVersion': deviceVersion,
+      if (features != null) 'features': features,
+      if (lastSyncTime != null) 'lastSyncTime': lastSyncTime,
+      if (macAddress != null) 'macAddress': macAddress,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -7936,15 +7928,13 @@ class Profile {
     final userConfiguredWalkingStrideLengthMm =
         this.userConfiguredWalkingStrideLengthMm;
     return {
-      'age': ?age,
-      'autoRunningStrideLengthMm': ?autoRunningStrideLengthMm,
-      'autoWalkingStrideLengthMm': ?autoWalkingStrideLengthMm,
-      'membershipStartDate': ?membershipStartDate,
-      'name': ?name,
-      'userConfiguredRunningStrideLengthMm':
-          ?userConfiguredRunningStrideLengthMm,
-      'userConfiguredWalkingStrideLengthMm':
-          ?userConfiguredWalkingStrideLengthMm,
+      if (age != null) 'age': age,
+      if (autoRunningStrideLengthMm != null) 'autoRunningStrideLengthMm': autoRunningStrideLengthMm,
+      if (autoWalkingStrideLengthMm != null) 'autoWalkingStrideLengthMm': autoWalkingStrideLengthMm,
+      if (membershipStartDate != null) 'membershipStartDate': membershipStartDate,
+      if (name != null) 'name': name,
+      if (userConfiguredRunningStrideLengthMm != null) 'userConfiguredRunningStrideLengthMm': userConfiguredRunningStrideLengthMm,
+      if (userConfiguredWalkingStrideLengthMm != null) 'userConfiguredWalkingStrideLengthMm': userConfiguredWalkingStrideLengthMm,
     };
   }
 }
@@ -7974,7 +7964,7 @@ class ReconcileDataPointsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataPoints = this.dataPoints;
     final nextPageToken = this.nextPageToken;
-    return {'dataPoints': ?dataPoints, 'nextPageToken': ?nextPageToken};
+    return {if (dataPoints != null) 'dataPoints': dataPoints, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8382,41 +8372,41 @@ class ReconciledDataPoint {
     final vo2Max = this.vo2Max;
     final weight = this.weight;
     return {
-      'activeEnergyBurned': ?activeEnergyBurned,
-      'activeMinutes': ?activeMinutes,
-      'activeZoneMinutes': ?activeZoneMinutes,
-      'activityLevel': ?activityLevel,
-      'altitude': ?altitude,
-      'basalEnergyBurned': ?basalEnergyBurned,
-      'bloodGlucose': ?bloodGlucose,
-      'bodyFat': ?bodyFat,
-      'coreBodyTemperature': ?coreBodyTemperature,
-      'dailyHeartRateVariability': ?dailyHeartRateVariability,
-      'dailyHeartRateZones': ?dailyHeartRateZones,
-      'dailyOxygenSaturation': ?dailyOxygenSaturation,
-      'dailyRespiratoryRate': ?dailyRespiratoryRate,
-      'dailyRestingHeartRate': ?dailyRestingHeartRate,
-      'dailySleepTemperatureDerivations': ?dailySleepTemperatureDerivations,
-      'dailyVo2Max': ?dailyVo2Max,
-      'dataPointName': ?dataPointName,
-      'distance': ?distance,
-      'exercise': ?exercise,
-      'floors': ?floors,
-      'heartRate': ?heartRate,
-      'heartRateVariability': ?heartRateVariability,
-      'height': ?height,
-      'hydrationLog': ?hydrationLog,
-      'nutritionLog': ?nutritionLog,
-      'oxygenSaturation': ?oxygenSaturation,
-      'respiratoryRateSleepSummary': ?respiratoryRateSleepSummary,
-      'runVo2Max': ?runVo2Max,
-      'sedentaryPeriod': ?sedentaryPeriod,
-      'sleep': ?sleep,
-      'steps': ?steps,
-      'swimLengthsData': ?swimLengthsData,
-      'timeInHeartRateZone': ?timeInHeartRateZone,
-      'vo2Max': ?vo2Max,
-      'weight': ?weight,
+      if (activeEnergyBurned != null) 'activeEnergyBurned': activeEnergyBurned,
+      if (activeMinutes != null) 'activeMinutes': activeMinutes,
+      if (activeZoneMinutes != null) 'activeZoneMinutes': activeZoneMinutes,
+      if (activityLevel != null) 'activityLevel': activityLevel,
+      if (altitude != null) 'altitude': altitude,
+      if (basalEnergyBurned != null) 'basalEnergyBurned': basalEnergyBurned,
+      if (bloodGlucose != null) 'bloodGlucose': bloodGlucose,
+      if (bodyFat != null) 'bodyFat': bodyFat,
+      if (coreBodyTemperature != null) 'coreBodyTemperature': coreBodyTemperature,
+      if (dailyHeartRateVariability != null) 'dailyHeartRateVariability': dailyHeartRateVariability,
+      if (dailyHeartRateZones != null) 'dailyHeartRateZones': dailyHeartRateZones,
+      if (dailyOxygenSaturation != null) 'dailyOxygenSaturation': dailyOxygenSaturation,
+      if (dailyRespiratoryRate != null) 'dailyRespiratoryRate': dailyRespiratoryRate,
+      if (dailyRestingHeartRate != null) 'dailyRestingHeartRate': dailyRestingHeartRate,
+      if (dailySleepTemperatureDerivations != null) 'dailySleepTemperatureDerivations': dailySleepTemperatureDerivations,
+      if (dailyVo2Max != null) 'dailyVo2Max': dailyVo2Max,
+      if (dataPointName != null) 'dataPointName': dataPointName,
+      if (distance != null) 'distance': distance,
+      if (exercise != null) 'exercise': exercise,
+      if (floors != null) 'floors': floors,
+      if (heartRate != null) 'heartRate': heartRate,
+      if (heartRateVariability != null) 'heartRateVariability': heartRateVariability,
+      if (height != null) 'height': height,
+      if (hydrationLog != null) 'hydrationLog': hydrationLog,
+      if (nutritionLog != null) 'nutritionLog': nutritionLog,
+      if (oxygenSaturation != null) 'oxygenSaturation': oxygenSaturation,
+      if (respiratoryRateSleepSummary != null) 'respiratoryRateSleepSummary': respiratoryRateSleepSummary,
+      if (runVo2Max != null) 'runVo2Max': runVo2Max,
+      if (sedentaryPeriod != null) 'sedentaryPeriod': sedentaryPeriod,
+      if (sleep != null) 'sleep': sleep,
+      if (steps != null) 'steps': steps,
+      if (swimLengthsData != null) 'swimLengthsData': swimLengthsData,
+      if (timeInHeartRateZone != null) 'timeInHeartRateZone': timeInHeartRateZone,
+      if (vo2Max != null) 'vo2Max': vo2Max,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -8494,11 +8484,11 @@ class RespiratoryRateSleepSummary {
     final remSleepStats = this.remSleepStats;
     final sampleTime = this.sampleTime;
     return {
-      'deepSleepStats': ?deepSleepStats,
-      'fullSleepStats': ?fullSleepStats,
-      'lightSleepStats': ?lightSleepStats,
-      'remSleepStats': ?remSleepStats,
-      'sampleTime': ?sampleTime,
+      if (deepSleepStats != null) 'deepSleepStats': deepSleepStats,
+      if (fullSleepStats != null) 'fullSleepStats': fullSleepStats,
+      if (lightSleepStats != null) 'lightSleepStats': lightSleepStats,
+      if (remSleepStats != null) 'remSleepStats': remSleepStats,
+      if (sampleTime != null) 'sampleTime': sampleTime,
     };
   }
 }
@@ -8539,9 +8529,9 @@ class RespiratoryRateSleepSummaryStatistics {
     final signalToNoise = this.signalToNoise;
     final standardDeviation = this.standardDeviation;
     return {
-      'breathsPerMinute': ?breathsPerMinute,
-      'signalToNoise': ?signalToNoise,
-      'standardDeviation': ?standardDeviation,
+      if (breathsPerMinute != null) 'breathsPerMinute': breathsPerMinute,
+      if (signalToNoise != null) 'signalToNoise': signalToNoise,
+      if (standardDeviation != null) 'standardDeviation': standardDeviation,
     };
   }
 }
@@ -8571,8 +8561,8 @@ class RestingHeartRatePersonalRangeRollupValue {
     final beatsPerMinuteMax = this.beatsPerMinuteMax;
     final beatsPerMinuteMin = this.beatsPerMinuteMin;
     return {
-      'beatsPerMinuteMax': ?beatsPerMinuteMax,
-      'beatsPerMinuteMin': ?beatsPerMinuteMin,
+      if (beatsPerMinuteMax != null) 'beatsPerMinuteMax': beatsPerMinuteMax,
+      if (beatsPerMinuteMin != null) 'beatsPerMinuteMin': beatsPerMinuteMin,
     };
   }
 }
@@ -8671,11 +8661,11 @@ class RollUpDataPointsRequest {
     final range = this.range;
     final windowSize = this.windowSize;
     return {
-      'dataSourceFamily': ?dataSourceFamily,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'range': ?range,
-      'windowSize': ?windowSize,
+      if (dataSourceFamily != null) 'dataSourceFamily': dataSourceFamily,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (range != null) 'range': range,
+      if (windowSize != null) 'windowSize': windowSize,
     };
   }
 }
@@ -8708,8 +8698,8 @@ class RollUpDataPointsResponse {
     final nextPageToken = this.nextPageToken;
     final rollupDataPoints = this.rollupDataPoints;
     return {
-      'nextPageToken': ?nextPageToken,
-      'rollupDataPoints': ?rollupDataPoints,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (rollupDataPoints != null) 'rollupDataPoints': rollupDataPoints,
     };
   }
 }
@@ -8995,29 +8985,29 @@ class RollupDataPoint {
     final totalCalories = this.totalCalories;
     final weight = this.weight;
     return {
-      'activeEnergyBurned': ?activeEnergyBurned,
-      'activeMinutes': ?activeMinutes,
-      'activeZoneMinutes': ?activeZoneMinutes,
-      'activityLevel': ?activityLevel,
-      'altitude': ?altitude,
-      'bloodGlucose': ?bloodGlucose,
-      'bodyFat': ?bodyFat,
-      'caloriesInHeartRateZone': ?caloriesInHeartRateZone,
-      'coreBodyTemperature': ?coreBodyTemperature,
-      'distance': ?distance,
-      'endTime': ?endTime,
-      'floors': ?floors,
-      'heartRate': ?heartRate,
-      'hydrationLog': ?hydrationLog,
-      'nutritionLog': ?nutritionLog,
-      'runVo2Max': ?runVo2Max,
-      'sedentaryPeriod': ?sedentaryPeriod,
-      'startTime': ?startTime,
-      'steps': ?steps,
-      'swimLengthsData': ?swimLengthsData,
-      'timeInHeartRateZone': ?timeInHeartRateZone,
-      'totalCalories': ?totalCalories,
-      'weight': ?weight,
+      if (activeEnergyBurned != null) 'activeEnergyBurned': activeEnergyBurned,
+      if (activeMinutes != null) 'activeMinutes': activeMinutes,
+      if (activeZoneMinutes != null) 'activeZoneMinutes': activeZoneMinutes,
+      if (activityLevel != null) 'activityLevel': activityLevel,
+      if (altitude != null) 'altitude': altitude,
+      if (bloodGlucose != null) 'bloodGlucose': bloodGlucose,
+      if (bodyFat != null) 'bodyFat': bodyFat,
+      if (caloriesInHeartRateZone != null) 'caloriesInHeartRateZone': caloriesInHeartRateZone,
+      if (coreBodyTemperature != null) 'coreBodyTemperature': coreBodyTemperature,
+      if (distance != null) 'distance': distance,
+      if (endTime != null) 'endTime': endTime,
+      if (floors != null) 'floors': floors,
+      if (heartRate != null) 'heartRate': heartRate,
+      if (hydrationLog != null) 'hydrationLog': hydrationLog,
+      if (nutritionLog != null) 'nutritionLog': nutritionLog,
+      if (runVo2Max != null) 'runVo2Max': runVo2Max,
+      if (sedentaryPeriod != null) 'sedentaryPeriod': sedentaryPeriod,
+      if (startTime != null) 'startTime': startTime,
+      if (steps != null) 'steps': steps,
+      if (swimLengthsData != null) 'swimLengthsData': swimLengthsData,
+      if (timeInHeartRateZone != null) 'timeInHeartRateZone': timeInHeartRateZone,
+      if (totalCalories != null) 'totalCalories': totalCalories,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -9053,7 +9043,7 @@ class RunVO2Max {
   core.Map<core.String, core.dynamic> toJson() {
     final runVo2Max = this.runVo2Max;
     final sampleTime = this.sampleTime;
-    return {'runVo2Max': ?runVo2Max, 'sampleTime': ?sampleTime};
+    return {if (runVo2Max != null) 'runVo2Max': runVo2Max, if (sampleTime != null) 'sampleTime': sampleTime};
   }
 }
 
@@ -9082,7 +9072,7 @@ class RunVO2MaxRollupValue {
     final rateAvg = this.rateAvg;
     final rateMax = this.rateMax;
     final rateMin = this.rateMin;
-    return {'rateAvg': ?rateAvg, 'rateMax': ?rateMax, 'rateMin': ?rateMin};
+    return {if (rateAvg != null) 'rateAvg': rateAvg, if (rateMax != null) 'rateMax': rateMax, if (rateMin != null) 'rateMin': rateMin};
   }
 }
 
@@ -9107,7 +9097,7 @@ class SedentaryPeriod {
 
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
-    return {'interval': ?interval};
+    return {if (interval != null) 'interval': interval};
   }
 }
 
@@ -9123,7 +9113,7 @@ class SedentaryPeriodRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final durationSum = this.durationSum;
-    return {'durationSum': ?durationSum};
+    return {if (durationSum != null) 'durationSum': durationSum};
   }
 }
 
@@ -9165,9 +9155,9 @@ class Serving {
     final foodMeasurementUnit = this.foodMeasurementUnit;
     final foodMeasurementUnitDisplayName = this.foodMeasurementUnitDisplayName;
     return {
-      'amount': ?amount,
-      'foodMeasurementUnit': ?foodMeasurementUnit,
-      'foodMeasurementUnitDisplayName': ?foodMeasurementUnitDisplayName,
+      if (amount != null) 'amount': amount,
+      if (foodMeasurementUnit != null) 'foodMeasurementUnit': foodMeasurementUnit,
+      if (foodMeasurementUnitDisplayName != null) 'foodMeasurementUnitDisplayName': foodMeasurementUnitDisplayName,
     };
   }
 }
@@ -9244,12 +9234,12 @@ class SessionTimeInterval {
     final startTime = this.startTime;
     final startUtcOffset = this.startUtcOffset;
     return {
-      'civilEndTime': ?civilEndTime,
-      'civilStartTime': ?civilStartTime,
-      'endTime': ?endTime,
-      'endUtcOffset': ?endUtcOffset,
-      'startTime': ?startTime,
-      'startUtcOffset': ?startUtcOffset,
+      if (civilEndTime != null) 'civilEndTime': civilEndTime,
+      if (civilStartTime != null) 'civilStartTime': civilStartTime,
+      if (endTime != null) 'endTime': endTime,
+      if (endUtcOffset != null) 'endUtcOffset': endUtcOffset,
+      if (startTime != null) 'startTime': startTime,
+      if (startUtcOffset != null) 'startUtcOffset': startUtcOffset,
     };
   }
 }
@@ -9457,21 +9447,21 @@ class Settings {
     final waterUnit = this.waterUnit;
     final weightUnit = this.weightUnit;
     return {
-      'autoStrideEnabled': ?autoStrideEnabled,
-      'distanceUnit': ?distanceUnit,
-      'foodLanguageCode': ?foodLanguageCode,
-      'glucoseUnit': ?glucoseUnit,
-      'heightUnit': ?heightUnit,
-      'languageLocale': ?languageLocale,
-      'name': ?name,
-      'strideLengthRunningType': ?strideLengthRunningType,
-      'strideLengthWalkingType': ?strideLengthWalkingType,
-      'swimUnit': ?swimUnit,
-      'temperatureUnit': ?temperatureUnit,
-      'timeZone': ?timeZone,
-      'utcOffset': ?utcOffset,
-      'waterUnit': ?waterUnit,
-      'weightUnit': ?weightUnit,
+      if (autoStrideEnabled != null) 'autoStrideEnabled': autoStrideEnabled,
+      if (distanceUnit != null) 'distanceUnit': distanceUnit,
+      if (foodLanguageCode != null) 'foodLanguageCode': foodLanguageCode,
+      if (glucoseUnit != null) 'glucoseUnit': glucoseUnit,
+      if (heightUnit != null) 'heightUnit': heightUnit,
+      if (languageLocale != null) 'languageLocale': languageLocale,
+      if (name != null) 'name': name,
+      if (strideLengthRunningType != null) 'strideLengthRunningType': strideLengthRunningType,
+      if (strideLengthWalkingType != null) 'strideLengthWalkingType': strideLengthWalkingType,
+      if (swimUnit != null) 'swimUnit': swimUnit,
+      if (temperatureUnit != null) 'temperatureUnit': temperatureUnit,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (utcOffset != null) 'utcOffset': utcOffset,
+      if (waterUnit != null) 'waterUnit': waterUnit,
+      if (weightUnit != null) 'weightUnit': weightUnit,
     };
   }
 }
@@ -9601,15 +9591,15 @@ class Sleep {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'interval': ?interval,
-      'metadata': ?metadata,
-      'outOfBedSegments': ?outOfBedSegments,
-      'shortAwakenings': ?shortAwakenings,
-      'stages': ?stages,
-      'summary': ?summary,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (interval != null) 'interval': interval,
+      if (metadata != null) 'metadata': metadata,
+      if (outOfBedSegments != null) 'outOfBedSegments': outOfBedSegments,
+      if (shortAwakenings != null) 'shortAwakenings': shortAwakenings,
+      if (stages != null) 'stages': stages,
+      if (summary != null) 'summary': summary,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -9701,12 +9691,12 @@ class SleepMetadata {
     final processed = this.processed;
     final stagesStatus = this.stagesStatus;
     return {
-      'externalId': ?externalId,
-      'mainSleep': ?mainSleep,
-      'manuallyEdited': ?manuallyEdited,
-      'nap': ?nap,
-      'processed': ?processed,
-      'stagesStatus': ?stagesStatus,
+      if (externalId != null) 'externalId': externalId,
+      if (mainSleep != null) 'mainSleep': mainSleep,
+      if (manuallyEdited != null) 'manuallyEdited': manuallyEdited,
+      if (nap != null) 'nap': nap,
+      if (processed != null) 'processed': processed,
+      if (stagesStatus != null) 'stagesStatus': stagesStatus,
     };
   }
 }
@@ -9788,13 +9778,13 @@ class SleepStage {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'endTime': ?endTime,
-      'endUtcOffset': ?endUtcOffset,
-      'startTime': ?startTime,
-      'startUtcOffset': ?startUtcOffset,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (endTime != null) 'endTime': endTime,
+      if (endUtcOffset != null) 'endUtcOffset': endUtcOffset,
+      if (startTime != null) 'startTime': startTime,
+      if (startUtcOffset != null) 'startUtcOffset': startUtcOffset,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -9873,12 +9863,12 @@ class SleepSummary {
     final minutesToFallAsleep = this.minutesToFallAsleep;
     final stagesSummary = this.stagesSummary;
     return {
-      'minutesAfterWakeUp': ?minutesAfterWakeUp,
-      'minutesAsleep': ?minutesAsleep,
-      'minutesAwake': ?minutesAwake,
-      'minutesInSleepPeriod': ?minutesInSleepPeriod,
-      'minutesToFallAsleep': ?minutesToFallAsleep,
-      'stagesSummary': ?stagesSummary,
+      if (minutesAfterWakeUp != null) 'minutesAfterWakeUp': minutesAfterWakeUp,
+      if (minutesAsleep != null) 'minutesAsleep': minutesAsleep,
+      if (minutesAwake != null) 'minutesAwake': minutesAwake,
+      if (minutesInSleepPeriod != null) 'minutesInSleepPeriod': minutesInSleepPeriod,
+      if (minutesToFallAsleep != null) 'minutesToFallAsleep': minutesToFallAsleep,
+      if (stagesSummary != null) 'stagesSummary': stagesSummary,
     };
   }
 }
@@ -9966,13 +9956,13 @@ class SplitSummary {
     final startTime = this.startTime;
     final startUtcOffset = this.startUtcOffset;
     return {
-      'activeDuration': ?activeDuration,
-      'endTime': ?endTime,
-      'endUtcOffset': ?endUtcOffset,
-      'metricsSummary': ?metricsSummary,
-      'splitType': ?splitType,
-      'startTime': ?startTime,
-      'startUtcOffset': ?startUtcOffset,
+      if (activeDuration != null) 'activeDuration': activeDuration,
+      if (endTime != null) 'endTime': endTime,
+      if (endUtcOffset != null) 'endUtcOffset': endUtcOffset,
+      if (metricsSummary != null) 'metricsSummary': metricsSummary,
+      if (splitType != null) 'splitType': splitType,
+      if (startTime != null) 'startTime': startTime,
+      if (startUtcOffset != null) 'startUtcOffset': startUtcOffset,
     };
   }
 }
@@ -10015,7 +10005,7 @@ class StageSummary {
     final count = this.count;
     final minutes = this.minutes;
     final type = this.type;
-    return {'count': ?count, 'minutes': ?minutes, 'type': ?type};
+    return {if (count != null) 'count': count, if (minutes != null) 'minutes': minutes, if (type != null) 'type': type};
   }
 }
 
@@ -10057,7 +10047,7 @@ class Steps {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final interval = this.interval;
-    return {'count': ?count, 'interval': ?interval};
+    return {if (count != null) 'count': count, if (interval != null) 'interval': interval};
   }
 }
 
@@ -10073,7 +10063,7 @@ class StepsRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final countSum = this.countSum;
-    return {'countSum': ?countSum};
+    return {if (countSum != null) 'countSum': countSum};
   }
 }
 
@@ -10178,13 +10168,13 @@ class Subscriber {
     final subscriberConfigs = this.subscriberConfigs;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'endpointAuthorization': ?endpointAuthorization,
-      'endpointUri': ?endpointUri,
-      'name': ?name,
-      'state': ?state,
-      'subscriberConfigs': ?subscriberConfigs,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (endpointAuthorization != null) 'endpointAuthorization': endpointAuthorization,
+      if (endpointUri != null) 'endpointUri': endpointUri,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (subscriberConfigs != null) 'subscriberConfigs': subscriberConfigs,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -10238,8 +10228,8 @@ class SubscriberConfig {
     final dataTypes = this.dataTypes;
     final subscriptionCreatePolicy = this.subscriptionCreatePolicy;
     return {
-      'dataTypes': ?dataTypes,
-      'subscriptionCreatePolicy': ?subscriptionCreatePolicy,
+      if (dataTypes != null) 'dataTypes': dataTypes,
+      if (subscriptionCreatePolicy != null) 'subscriptionCreatePolicy': subscriptionCreatePolicy,
     };
   }
 }
@@ -10296,7 +10286,7 @@ class Subscription {
     final dataTypes = this.dataTypes;
     final name = this.name;
     final user = this.user;
-    return {'dataTypes': ?dataTypes, 'name': ?name, 'user': ?user};
+    return {if (dataTypes != null) 'dataTypes': dataTypes, if (name != null) 'name': name, if (user != null) 'user': user};
   }
 }
 
@@ -10341,9 +10331,9 @@ class SwimLengthsData {
     final strokeCount = this.strokeCount;
     final swimStrokeType = this.swimStrokeType;
     return {
-      'interval': ?interval,
-      'strokeCount': ?strokeCount,
-      'swimStrokeType': ?swimStrokeType,
+      if (interval != null) 'interval': interval,
+      if (strokeCount != null) 'strokeCount': strokeCount,
+      if (swimStrokeType != null) 'swimStrokeType': swimStrokeType,
     };
   }
 }
@@ -10360,7 +10350,7 @@ class SwimLengthsDataRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final strokeCountSum = this.strokeCountSum;
-    return {'strokeCountSum': ?strokeCountSum};
+    return {if (strokeCountSum != null) 'strokeCountSum': strokeCountSum};
   }
 }
 
@@ -10393,7 +10383,7 @@ class Symptoms {
   core.Map<core.String, core.dynamic> toJson() {
     final sampleTime = this.sampleTime;
     final symptoms = this.symptoms;
-    return {'sampleTime': ?sampleTime, 'symptoms': ?symptoms};
+    return {if (sampleTime != null) 'sampleTime': sampleTime, if (symptoms != null) 'symptoms': symptoms};
   }
 }
 
@@ -10432,7 +10422,7 @@ class TimeInHeartRateZone {
   core.Map<core.String, core.dynamic> toJson() {
     final heartRateZoneType = this.heartRateZoneType;
     final interval = this.interval;
-    return {'heartRateZoneType': ?heartRateZoneType, 'interval': ?interval};
+    return {if (heartRateZoneType != null) 'heartRateZoneType': heartRateZoneType, if (interval != null) 'interval': interval};
   }
 }
 
@@ -10457,7 +10447,7 @@ class TimeInHeartRateZoneRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final timeInHeartRateZones = this.timeInHeartRateZones;
-    return {'timeInHeartRateZones': ?timeInHeartRateZones};
+    return {if (timeInHeartRateZones != null) 'timeInHeartRateZones': timeInHeartRateZones};
   }
 }
 
@@ -10486,7 +10476,7 @@ class TimeInHeartRateZoneValue {
   core.Map<core.String, core.dynamic> toJson() {
     final duration = this.duration;
     final heartRateZone = this.heartRateZone;
-    return {'duration': ?duration, 'heartRateZone': ?heartRateZone};
+    return {if (duration != null) 'duration': duration, if (heartRateZone != null) 'heartRateZone': heartRateZone};
   }
 }
 
@@ -10533,10 +10523,10 @@ class TimeInHeartRateZones {
     final peakTime = this.peakTime;
     final vigorousTime = this.vigorousTime;
     return {
-      'lightTime': ?lightTime,
-      'moderateTime': ?moderateTime,
-      'peakTime': ?peakTime,
-      'vigorousTime': ?vigorousTime,
+      if (lightTime != null) 'lightTime': lightTime,
+      if (moderateTime != null) 'moderateTime': moderateTime,
+      if (peakTime != null) 'peakTime': peakTime,
+      if (vigorousTime != null) 'vigorousTime': vigorousTime,
     };
   }
 }
@@ -10567,7 +10557,7 @@ class TotalCaloriesRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kcalSum = this.kcalSum;
-    return {'kcalSum': ?kcalSum};
+    return {if (kcalSum != null) 'kcalSum': kcalSum};
   }
 }
 
@@ -10629,9 +10619,9 @@ class VO2Max {
     final sampleTime = this.sampleTime;
     final vo2Max = this.vo2Max;
     return {
-      'measurementMethod': ?measurementMethod,
-      'sampleTime': ?sampleTime,
-      'vo2Max': ?vo2Max,
+      if (measurementMethod != null) 'measurementMethod': measurementMethod,
+      if (sampleTime != null) 'sampleTime': sampleTime,
+      if (vo2Max != null) 'vo2Max': vo2Max,
     };
   }
 }
@@ -10674,7 +10664,7 @@ class VolumeQuantity {
   core.Map<core.String, core.dynamic> toJson() {
     final milliliters = this.milliliters;
     final userProvidedUnit = this.userProvidedUnit;
-    return {'milliliters': ?milliliters, 'userProvidedUnit': ?userProvidedUnit};
+    return {if (milliliters != null) 'milliliters': milliliters, if (userProvidedUnit != null) 'userProvidedUnit': userProvidedUnit};
   }
 }
 
@@ -10712,8 +10702,8 @@ class VolumeQuantityRollup {
     final millilitersSum = this.millilitersSum;
     final userProvidedUnitLast = this.userProvidedUnitLast;
     return {
-      'millilitersSum': ?millilitersSum,
-      'userProvidedUnitLast': ?userProvidedUnitLast,
+      if (millilitersSum != null) 'millilitersSum': millilitersSum,
+      if (userProvidedUnitLast != null) 'userProvidedUnitLast': userProvidedUnitLast,
     };
   }
 }
@@ -10755,9 +10745,9 @@ class Weight {
     final sampleTime = this.sampleTime;
     final weightGrams = this.weightGrams;
     return {
-      'notes': ?notes,
-      'sampleTime': ?sampleTime,
-      'weightGrams': ?weightGrams,
+      if (notes != null) 'notes': notes,
+      if (sampleTime != null) 'sampleTime': sampleTime,
+      if (weightGrams != null) 'weightGrams': weightGrams,
     };
   }
 }
@@ -10797,7 +10787,7 @@ class WeightQuantity {
   core.Map<core.String, core.dynamic> toJson() {
     final grams = this.grams;
     final userProvidedUnit = this.userProvidedUnit;
-    return {'grams': ?grams, 'userProvidedUnit': ?userProvidedUnit};
+    return {if (grams != null) 'grams': grams, if (userProvidedUnit != null) 'userProvidedUnit': userProvidedUnit};
   }
 }
 
@@ -10835,8 +10825,8 @@ class WeightQuantityRollup {
     final gramsSum = this.gramsSum;
     final userProvidedUnitLast = this.userProvidedUnitLast;
     return {
-      'gramsSum': ?gramsSum,
-      'userProvidedUnitLast': ?userProvidedUnitLast,
+      if (gramsSum != null) 'gramsSum': gramsSum,
+      if (userProvidedUnitLast != null) 'userProvidedUnitLast': userProvidedUnitLast,
     };
   }
 }
@@ -10853,6 +10843,6 @@ class WeightRollupValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final weightGramsAvg = this.weightGramsAvg;
-    return {'weightGramsAvg': ?weightGramsAvg};
+    return {if (weightGramsAvg != null) 'weightGramsAvg': weightGramsAvg};
   }
 }

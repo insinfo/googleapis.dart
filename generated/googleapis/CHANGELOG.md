@@ -1,5 +1,17 @@
 ## 19.0.0
 
+### `googleapis_compat` (unofficial fork)
+
+- First release of `googleapis_compat`, an unofficial fork of `googleapis` 19.0.0 that
+  only lowers the minimum SDK from `^3.9.0` to `>=3.6.0 <4.0.0`.
+- Package renamed from `googleapis` to `googleapis_compat`; internal `package:` imports and
+  dependencies point to the renamed packages (`discoveryapis_commons_compat`,
+  `googleapis_auth_compat`, `googleapis_compat`).
+- Source changes: the generated API code is the same; the only source change is a mechanical rewrite of the Dart 3.8 null-aware map entries emitted by the generator (`'key': ?value` and `'key': ?x == null ? null : [x]`) into the equivalent Dart 3.0 collection-`if` form (`if (value != null) 'key': value`, or `if (expr case final v?) 'key': v` for the 125 entries whose value is a longer expression such as `time?.toUtc().toIso8601String()`).
+- See <https://github.com/insinfo/googleapis.dart/tree/dart-3.6> (`tool/dart36/`) for the script used for the rewrite.
+
+### Upstream `googleapis` 19.0.0
+
 - Generate `core.Map<core.String, core.Object?>` request and response bodies for
   methods with inline `google.protobuf.Struct` schemas (`datalineage:v1`
   `processOpenLineageRunEvent`, `integrations:v2` `execute` and `schedule`, and

@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// webcontentpublisher.googleapis.com API, a service for web content
@@ -128,8 +128,8 @@ class OrganizationsPublicationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'publicationId': ?publicationId == null ? null : [publicationId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (publicationId != null) 'publicationId': [publicationId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/publications';
@@ -168,7 +168,7 @@ class OrganizationsPublicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -213,8 +213,8 @@ class OrganizationsPublicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -266,10 +266,10 @@ class OrganizationsPublicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/publications';
@@ -314,8 +314,8 @@ class OrganizationsPublicationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -370,8 +370,8 @@ class OrganizationsPublicationsCtasResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ctaId': ?ctaId == null ? null : [ctaId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ctaId != null) 'ctaId': [ctaId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/ctas';
@@ -406,7 +406,7 @@ class OrganizationsPublicationsCtasResource {
   /// this method will complete with the same error.
   async.Future<Cta> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -451,9 +451,9 @@ class OrganizationsPublicationsCtasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/ctas';
@@ -499,8 +499,8 @@ class OrganizationsPublicationsCtasResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -549,9 +549,9 @@ class PublicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'httpReferrer': ?httpReferrer == null ? null : [httpReferrer],
-      'uri': ?uri == null ? null : [uri],
-      'fields': ?$fields == null ? null : [$fields],
+      if (httpReferrer != null) 'httpReferrer': [httpReferrer],
+      if (uri != null) 'uri': [uri],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':checkFreeAccess';
@@ -596,9 +596,9 @@ class PublicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'productId': ?productId == null ? null : [productId],
-      'swgUserToken': ?swgUserToken == null ? null : [swgUserToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (productId != null) 'productId': [productId],
+      if (swgUserToken != null) 'swgUserToken': [swgUserToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':checkProgramAccess';
@@ -647,7 +647,7 @@ class UsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1259,10 +1259,10 @@ class AnswerChoiceTemplate {
     final displayText = this.displayText;
     final id = this.id;
     return {
-      'category': ?category,
-      'categoryLabel': ?categoryLabel,
-      'displayText': ?displayText,
-      'id': ?id,
+      if (category != null) 'category': category,
+      if (categoryLabel != null) 'categoryLabel': categoryLabel,
+      if (displayText != null) 'displayText': displayText,
+      if (id != null) 'id': id,
     };
   }
 }
@@ -1281,7 +1281,7 @@ class CheckFreeAccessResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final isAllowed = this.isAllowed;
-    return {'isAllowed': ?isAllowed};
+    return {if (isAllowed != null) 'isAllowed': isAllowed};
   }
 }
 
@@ -1302,7 +1302,7 @@ class CheckProgramAccessResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
-    return {'status': ?status};
+    return {if (status != null) 'status': status};
   }
 }
 
@@ -1342,7 +1342,7 @@ class ContentPolicyStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final policyInfoUrl = this.policyInfoUrl;
     final state = this.state;
-    return {'policyInfoUrl': ?policyInfoUrl, 'state': ?state};
+    return {if (policyInfoUrl != null) 'policyInfoUrl': policyInfoUrl, if (state != null) 'state': state};
   }
 }
 
@@ -1427,12 +1427,12 @@ class Cta {
     final surveyConfig = this.surveyConfig;
     final type = this.type;
     return {
-      'displayName': ?displayName,
-      'name': ?name,
-      'newsletterConfig': ?newsletterConfig,
-      'state': ?state,
-      'surveyConfig': ?surveyConfig,
-      'type': ?type,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (newsletterConfig != null) 'newsletterConfig': newsletterConfig,
+      if (state != null) 'state': state,
+      if (surveyConfig != null) 'surveyConfig': surveyConfig,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1451,7 +1451,7 @@ class CustomAnswerChoice {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayText = this.displayText;
-    return {'displayText': ?displayText};
+    return {if (displayText != null) 'displayText': displayText};
   }
 }
 
@@ -1504,10 +1504,10 @@ class CustomQuestion {
     final displayText = this.displayText;
     final id = this.id;
     return {
-      'answerChoices': ?answerChoices,
-      'categoryLabel': ?categoryLabel,
-      'displayText': ?displayText,
-      'id': ?id,
+      if (answerChoices != null) 'answerChoices': answerChoices,
+      if (categoryLabel != null) 'categoryLabel': categoryLabel,
+      if (displayText != null) 'displayText': displayText,
+      if (id != null) 'id': id,
     };
   }
 }
@@ -1537,7 +1537,7 @@ class DomainProperty {
   core.Map<core.String, core.dynamic> toJson() {
     final ownershipVerified = this.ownershipVerified;
     final url = this.url;
-    return {'ownershipVerified': ?ownershipVerified, 'url': ?url};
+    return {if (ownershipVerified != null) 'ownershipVerified': ownershipVerified, if (url != null) 'url': url};
   }
 }
 
@@ -1564,7 +1564,7 @@ class GeneratePlatformSiteTokensResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final siteTokens = this.siteTokens;
-    return {'siteTokens': ?siteTokens};
+    return {if (siteTokens != null) 'siteTokens': siteTokens};
   }
 }
 
@@ -1597,7 +1597,7 @@ class ListCtasResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final ctas = this.ctas;
     final nextPageToken = this.nextPageToken;
-    return {'ctas': ?ctas, 'nextPageToken': ?nextPageToken};
+    return {if (ctas != null) 'ctas': ctas, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1631,7 +1631,7 @@ class ListPublicationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final publications = this.publications;
-    return {'nextPageToken': ?nextPageToken, 'publications': ?publications};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (publications != null) 'publications': publications};
   }
 }
 
@@ -1686,11 +1686,11 @@ class NewsletterConfig {
     final optInRequired = this.optInRequired;
     final title = this.title;
     return {
-      'customConsentText': ?customConsentText,
-      'customMessage': ?customMessage,
-      'nameRequired': ?nameRequired,
-      'optInRequired': ?optInRequired,
-      'title': ?title,
+      if (customConsentText != null) 'customConsentText': customConsentText,
+      if (customMessage != null) 'customMessage': customMessage,
+      if (nameRequired != null) 'nameRequired': nameRequired,
+      if (optInRequired != null) 'optInRequired': optInRequired,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1723,7 +1723,7 @@ class PresetQuestion {
   core.Map<core.String, core.dynamic> toJson() {
     final answerIds = this.answerIds;
     final questionId = this.questionId;
-    return {'answerIds': ?answerIds, 'questionId': ?questionId};
+    return {if (answerIds != null) 'answerIds': answerIds, if (questionId != null) 'questionId': questionId};
   }
 }
 
@@ -1920,23 +1920,23 @@ class Publication {
     final rrmProduct = this.rrmProduct;
     final slProduct = this.slProduct;
     return {
-      'additionalDomains': ?additionalDomains,
-      'contentPolicyStatus': ?contentPolicyStatus,
-      'displayName': ?displayName,
-      'languageCode': ?languageCode,
-      'name': ?name,
-      'onboardingState': ?onboardingState,
-      'organizationId': ?organizationId,
-      'paymentOption': ?paymentOption,
-      'primaryDomain': ?primaryDomain,
-      'products': ?products,
-      'publicationId': ?publicationId,
-      'publicationPrivacyPolicyUrl': ?publicationPrivacyPolicyUrl,
-      'publicationTosUrl': ?publicationTosUrl,
-      'publicationType': ?publicationType,
-      'regionCode': ?regionCode,
-      'rrmProduct': ?rrmProduct,
-      'slProduct': ?slProduct,
+      if (additionalDomains != null) 'additionalDomains': additionalDomains,
+      if (contentPolicyStatus != null) 'contentPolicyStatus': contentPolicyStatus,
+      if (displayName != null) 'displayName': displayName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (name != null) 'name': name,
+      if (onboardingState != null) 'onboardingState': onboardingState,
+      if (organizationId != null) 'organizationId': organizationId,
+      if (paymentOption != null) 'paymentOption': paymentOption,
+      if (primaryDomain != null) 'primaryDomain': primaryDomain,
+      if (products != null) 'products': products,
+      if (publicationId != null) 'publicationId': publicationId,
+      if (publicationPrivacyPolicyUrl != null) 'publicationPrivacyPolicyUrl': publicationPrivacyPolicyUrl,
+      if (publicationTosUrl != null) 'publicationTosUrl': publicationTosUrl,
+      if (publicationType != null) 'publicationType': publicationType,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (rrmProduct != null) 'rrmProduct': rrmProduct,
+      if (slProduct != null) 'slProduct': slProduct,
     };
   }
 }
@@ -2029,12 +2029,12 @@ class QuestionTemplate {
     final displayText = this.displayText;
     final id = this.id;
     return {
-      'answerChoices': ?answerChoices,
-      'category': ?category,
-      'categoryLabel': ?categoryLabel,
-      'configurationType': ?configurationType,
-      'displayText': ?displayText,
-      'id': ?id,
+      if (answerChoices != null) 'answerChoices': answerChoices,
+      if (category != null) 'category': category,
+      if (categoryLabel != null) 'categoryLabel': categoryLabel,
+      if (configurationType != null) 'configurationType': configurationType,
+      if (displayText != null) 'displayText': displayText,
+      if (id != null) 'id': id,
     };
   }
 }
@@ -2075,9 +2075,9 @@ class RrmProduct {
     final productTosUrl = this.productTosUrl;
     final tosAcceptance = this.tosAcceptance;
     return {
-      'enabled': ?enabled,
-      'productTosUrl': ?productTosUrl,
-      'tosAcceptance': ?tosAcceptance,
+      if (enabled != null) 'enabled': enabled,
+      if (productTosUrl != null) 'productTosUrl': productTosUrl,
+      if (tosAcceptance != null) 'tosAcceptance': tosAcceptance,
     };
   }
 }
@@ -2101,7 +2101,7 @@ class SiteToken {
   core.Map<core.String, core.dynamic> toJson() {
     final domain = this.domain;
     final token = this.token;
-    return {'domain': ?domain, 'token': ?token};
+    return {if (domain != null) 'domain': domain, if (token != null) 'token': token};
   }
 }
 
@@ -2128,7 +2128,7 @@ class SlProduct {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final gcpProjectNumber = this.gcpProjectNumber;
-    return {'enabled': ?enabled, 'gcpProjectNumber': ?gcpProjectNumber};
+    return {if (enabled != null) 'enabled': enabled, if (gcpProjectNumber != null) 'gcpProjectNumber': gcpProjectNumber};
   }
 }
 
@@ -2173,9 +2173,9 @@ class SurveyConfig {
     final questions = this.questions;
     final reportUrl = this.reportUrl;
     return {
-      'customMessage': ?customMessage,
-      'questions': ?questions,
-      'reportUrl': ?reportUrl,
+      if (customMessage != null) 'customMessage': customMessage,
+      if (questions != null) 'questions': questions,
+      if (reportUrl != null) 'reportUrl': reportUrl,
     };
   }
 }
@@ -2213,8 +2213,8 @@ class SurveyQuestion {
     final customQuestion = this.customQuestion;
     final presetQuestion = this.presetQuestion;
     return {
-      'customQuestion': ?customQuestion,
-      'presetQuestion': ?presetQuestion,
+      if (customQuestion != null) 'customQuestion': customQuestion,
+      if (presetQuestion != null) 'presetQuestion': presetQuestion,
     };
   }
 }
@@ -2250,7 +2250,7 @@ class SurveyQuestionCatalog {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final questions = this.questions;
-    return {'name': ?name, 'questions': ?questions};
+    return {if (name != null) 'name': name, if (questions != null) 'questions': questions};
   }
 }
 
@@ -2278,6 +2278,6 @@ class TosAcceptance {
   core.Map<core.String, core.dynamic> toJson() {
     final emailOptIn = this.emailOptIn;
     final userAccepted = this.userAccepted;
-    return {'emailOptIn': ?emailOptIn, 'userAccepted': ?userAccepted};
+    return {if (emailOptIn != null) 'emailOptIn': emailOptIn, if (userAccepted != null) 'userAccepted': userAccepted};
   }
 }

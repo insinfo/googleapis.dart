@@ -58,13 +58,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Books API allows clients to access the Google Books repository.
@@ -136,8 +136,8 @@ class BookshelvesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -178,8 +178,8 @@ class BookshelvesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -238,11 +238,11 @@ class BookshelvesVolumesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'showPreorders': ?showPreorders == null ? null : ['${showPreorders}'],
-      'source': ?source == null ? null : [source],
-      'startIndex': ?startIndex == null ? null : ['${startIndex}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (showPreorders != null) 'showPreorders': ['${showPreorders}'],
+      if (source != null) 'source': [source],
+      if (startIndex != null) 'startIndex': ['${startIndex}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -299,13 +299,11 @@ class CloudloadingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'drive_document_id': ?driveDocumentId == null ? null : [driveDocumentId],
-      'mime_type': ?mimeType == null ? null : [mimeType],
-      'name': ?name == null ? null : [name],
-      'upload_client_token': ?uploadClientToken == null
-          ? null
-          : [uploadClientToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (driveDocumentId != null) 'drive_document_id': [driveDocumentId],
+      if (mimeType != null) 'mime_type': [mimeType],
+      if (name != null) 'name': [name],
+      if (uploadClientToken != null) 'upload_client_token': [uploadClientToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/cloudloading/addBook';
@@ -342,7 +340,7 @@ class CloudloadingResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'volumeId': [volumeId],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/cloudloading/deleteBook';
@@ -377,7 +375,7 @@ class CloudloadingResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/cloudloading/updateBook';
@@ -421,7 +419,7 @@ class DictionaryResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'cpksver': [cpksver],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/dictionary/listOfflineMetadata';
@@ -461,8 +459,8 @@ class FamilysharingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/familysharing/getFamilyInfo';
@@ -506,10 +504,10 @@ class FamilysharingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'docId': ?docId == null ? null : [docId],
-      'source': ?source == null ? null : [source],
-      'volumeId': ?volumeId == null ? null : [volumeId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (docId != null) 'docId': [docId],
+      if (source != null) 'source': [source],
+      if (volumeId != null) 'volumeId': [volumeId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/familysharing/share';
@@ -552,10 +550,10 @@ class FamilysharingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'docId': ?docId == null ? null : [docId],
-      'source': ?source == null ? null : [source],
-      'volumeId': ?volumeId == null ? null : [volumeId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (docId != null) 'docId': [docId],
+      if (source != null) 'source': [source],
+      if (volumeId != null) 'volumeId': [volumeId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/familysharing/unshare';
@@ -609,9 +607,9 @@ class LayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'contentVersion': ?contentVersion == null ? null : [contentVersion],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (contentVersion != null) 'contentVersion': [contentVersion],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -664,11 +662,11 @@ class LayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'contentVersion': ?contentVersion == null ? null : [contentVersion],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (contentVersion != null) 'contentVersion': [contentVersion],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -747,15 +745,13 @@ class LayersAnnotationDataResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'contentVersion': [contentVersion],
-      'allowWebDefinitions': ?allowWebDefinitions == null
-          ? null
-          : ['${allowWebDefinitions}'],
-      'h': ?h == null ? null : ['${h}'],
-      'locale': ?locale == null ? null : [locale],
-      'scale': ?scale == null ? null : ['${scale}'],
-      'source': ?source == null ? null : [source],
-      'w': ?w == null ? null : ['${w}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowWebDefinitions != null) 'allowWebDefinitions': ['${allowWebDefinitions}'],
+      if (h != null) 'h': ['${h}'],
+      if (locale != null) 'locale': [locale],
+      if (scale != null) 'scale': ['${scale}'],
+      if (source != null) 'source': [source],
+      if (w != null) 'w': ['${w}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -841,17 +837,17 @@ class LayersAnnotationDataResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'contentVersion': [contentVersion],
-      'annotationDataId': ?annotationDataId,
-      'h': ?h == null ? null : ['${h}'],
-      'locale': ?locale == null ? null : [locale],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'scale': ?scale == null ? null : ['${scale}'],
-      'source': ?source == null ? null : [source],
-      'updatedMax': ?updatedMax == null ? null : [updatedMax],
-      'updatedMin': ?updatedMin == null ? null : [updatedMin],
-      'w': ?w == null ? null : ['${w}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (annotationDataId != null) 'annotationDataId': annotationDataId,
+      if (h != null) 'h': ['${h}'],
+      if (locale != null) 'locale': [locale],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (scale != null) 'scale': ['${scale}'],
+      if (source != null) 'source': [source],
+      if (updatedMax != null) 'updatedMax': [updatedMax],
+      if (updatedMin != null) 'updatedMin': [updatedMin],
+      if (w != null) 'w': ['${w}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -912,9 +908,9 @@ class LayersVolumeAnnotationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'locale': ?locale == null ? null : [locale],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1005,21 +1001,19 @@ class LayersVolumeAnnotationsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'contentVersion': [contentVersion],
-      'endOffset': ?endOffset == null ? null : [endOffset],
-      'endPosition': ?endPosition == null ? null : [endPosition],
-      'locale': ?locale == null ? null : [locale],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'source': ?source == null ? null : [source],
-      'startOffset': ?startOffset == null ? null : [startOffset],
-      'startPosition': ?startPosition == null ? null : [startPosition],
-      'updatedMax': ?updatedMax == null ? null : [updatedMax],
-      'updatedMin': ?updatedMin == null ? null : [updatedMin],
-      'volumeAnnotationsVersion': ?volumeAnnotationsVersion == null
-          ? null
-          : [volumeAnnotationsVersion],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endOffset != null) 'endOffset': [endOffset],
+      if (endPosition != null) 'endPosition': [endPosition],
+      if (locale != null) 'locale': [locale],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (source != null) 'source': [source],
+      if (startOffset != null) 'startOffset': [startOffset],
+      if (startPosition != null) 'startPosition': [startPosition],
+      if (updatedMax != null) 'updatedMax': [updatedMax],
+      if (updatedMin != null) 'updatedMin': [updatedMin],
+      if (volumeAnnotationsVersion != null) 'volumeAnnotationsVersion': [volumeAnnotationsVersion],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1066,8 +1060,8 @@ class MyconfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'country': ?country == null ? null : [country],
-      'fields': ?$fields == null ? null : [$fields],
+      if (country != null) 'country': [country],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/myconfig/getUserSettings';
@@ -1118,9 +1112,9 @@ class MyconfigResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'cpksver': [cpksver],
       'volumeIds': volumeIds,
-      'locale': ?locale == null ? null : [locale],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/myconfig/releaseDownloadAccess';
@@ -1182,9 +1176,9 @@ class MyconfigResource {
       'nonce': [nonce],
       'source': [source],
       'volumeId': [volumeId],
-      'licenseTypes': ?licenseTypes == null ? null : [licenseTypes],
-      'locale': ?locale == null ? null : [locale],
-      'fields': ?$fields == null ? null : [$fields],
+      if (licenseTypes != null) 'licenseTypes': [licenseTypes],
+      if (locale != null) 'locale': [locale],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/myconfig/requestAccess';
@@ -1248,14 +1242,12 @@ class MyconfigResource {
       'cpksver': [cpksver],
       'nonce': [nonce],
       'source': [source],
-      'features': ?features,
-      'includeNonComicsSeries': ?includeNonComicsSeries == null
-          ? null
-          : ['${includeNonComicsSeries}'],
-      'locale': ?locale == null ? null : [locale],
-      'showPreorders': ?showPreorders == null ? null : ['${showPreorders}'],
-      'volumeIds': ?volumeIds,
-      'fields': ?$fields == null ? null : [$fields],
+      if (features != null) 'features': features,
+      if (includeNonComicsSeries != null) 'includeNonComicsSeries': ['${includeNonComicsSeries}'],
+      if (locale != null) 'locale': [locale],
+      if (showPreorders != null) 'showPreorders': ['${showPreorders}'],
+      if (volumeIds != null) 'volumeIds': volumeIds,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/myconfig/syncVolumeLicenses';
@@ -1294,7 +1286,7 @@ class MyconfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/myconfig/updateUserSettings';
@@ -1354,8 +1346,8 @@ class MylibraryAnnotationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1405,13 +1397,11 @@ class MylibraryAnnotationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'annotationId': ?annotationId == null ? null : [annotationId],
-      'country': ?country == null ? null : [country],
-      'showOnlySummaryInResponse': ?showOnlySummaryInResponse == null
-          ? null
-          : ['${showOnlySummaryInResponse}'],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (annotationId != null) 'annotationId': [annotationId],
+      if (country != null) 'country': [country],
+      if (showOnlySummaryInResponse != null) 'showOnlySummaryInResponse': ['${showOnlySummaryInResponse}'],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/mylibrary/annotations';
@@ -1479,17 +1469,17 @@ class MylibraryAnnotationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'contentVersion': ?contentVersion == null ? null : [contentVersion],
-      'layerId': ?layerId == null ? null : [layerId],
-      'layerIds': ?layerIds,
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'source': ?source == null ? null : [source],
-      'updatedMax': ?updatedMax == null ? null : [updatedMax],
-      'updatedMin': ?updatedMin == null ? null : [updatedMin],
-      'volumeId': ?volumeId == null ? null : [volumeId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (contentVersion != null) 'contentVersion': [contentVersion],
+      if (layerId != null) 'layerId': [layerId],
+      if (layerIds != null) 'layerIds': layerIds,
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (source != null) 'source': [source],
+      if (updatedMax != null) 'updatedMax': [updatedMax],
+      if (updatedMin != null) 'updatedMin': [updatedMin],
+      if (volumeId != null) 'volumeId': [volumeId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/mylibrary/annotations';
@@ -1536,8 +1526,8 @@ class MylibraryAnnotationsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'layerIds': layerIds,
       'volumeId': [volumeId],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/mylibrary/annotations/summary';
@@ -1580,8 +1570,8 @@ class MylibraryAnnotationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1645,9 +1635,9 @@ class MylibraryBookshelvesResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'volumeId': [volumeId],
-      'reason': ?reason == null ? null : [reason],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (reason != null) 'reason': [reason],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1687,8 +1677,8 @@ class MylibraryBookshelvesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1729,8 +1719,8 @@ class MylibraryBookshelvesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1765,8 +1755,8 @@ class MylibraryBookshelvesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/mylibrary/bookshelves';
@@ -1815,8 +1805,8 @@ class MylibraryBookshelvesResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'volumeId': [volumeId],
       'volumePosition': ['${volumePosition}'],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1866,9 +1856,9 @@ class MylibraryBookshelvesResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'volumeId': [volumeId],
-      'reason': ?reason == null ? null : [reason],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (reason != null) 'reason': [reason],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1938,14 +1928,14 @@ class MylibraryBookshelvesVolumesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'country': ?country == null ? null : [country],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'projection': ?projection == null ? null : [projection],
-      'q': ?q == null ? null : [q],
-      'showPreorders': ?showPreorders == null ? null : ['${showPreorders}'],
-      'source': ?source == null ? null : [source],
-      'startIndex': ?startIndex == null ? null : ['${startIndex}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (country != null) 'country': [country],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (projection != null) 'projection': [projection],
+      if (q != null) 'q': [q],
+      if (showPreorders != null) 'showPreorders': ['${showPreorders}'],
+      if (source != null) 'source': [source],
+      if (startIndex != null) 'startIndex': ['${startIndex}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1996,9 +1986,9 @@ class MylibraryReadingpositionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'contentVersion': ?contentVersion == null ? null : [contentVersion],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (contentVersion != null) 'contentVersion': [contentVersion],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2066,11 +2056,11 @@ class MylibraryReadingpositionsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'position': [position],
       'timestamp': [timestamp],
-      'action': ?action == null ? null : [action],
-      'contentVersion': ?contentVersion == null ? null : [contentVersion],
-      'deviceCookie': ?deviceCookie == null ? null : [deviceCookie],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (action != null) 'action': [action],
+      if (contentVersion != null) 'contentVersion': [contentVersion],
+      if (deviceCookie != null) 'deviceCookie': [deviceCookie],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2121,9 +2111,9 @@ class NotificationResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'notification_id': [notificationId],
-      'locale': ?locale == null ? null : [locale],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/notification/get';
@@ -2166,8 +2156,8 @@ class OnboardingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'locale': ?locale == null ? null : [locale],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/onboarding/listCategories';
@@ -2220,14 +2210,12 @@ class OnboardingResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'categoryId': ?categoryId,
-      'locale': ?locale == null ? null : [locale],
-      'maxAllowedMaturityRating': ?maxAllowedMaturityRating == null
-          ? null
-          : [maxAllowedMaturityRating],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (categoryId != null) 'categoryId': categoryId,
+      if (locale != null) 'locale': [locale],
+      if (maxAllowedMaturityRating != null) 'maxAllowedMaturityRating': [maxAllowedMaturityRating],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/onboarding/listCategoryVolumes';
@@ -2280,12 +2268,10 @@ class PersonalizedstreamResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'locale': ?locale == null ? null : [locale],
-      'maxAllowedMaturityRating': ?maxAllowedMaturityRating == null
-          ? null
-          : [maxAllowedMaturityRating],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (maxAllowedMaturityRating != null) 'maxAllowedMaturityRating': [maxAllowedMaturityRating],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/personalizedstream/get';
@@ -2348,15 +2334,15 @@ class PromoofferResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'androidId': ?androidId == null ? null : [androidId],
-      'device': ?device == null ? null : [device],
-      'manufacturer': ?manufacturer == null ? null : [manufacturer],
-      'model': ?model == null ? null : [model],
-      'offerId': ?offerId == null ? null : [offerId],
-      'product': ?product == null ? null : [product],
-      'serial': ?serial == null ? null : [serial],
-      'volumeId': ?volumeId == null ? null : [volumeId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (androidId != null) 'androidId': [androidId],
+      if (device != null) 'device': [device],
+      if (manufacturer != null) 'manufacturer': [manufacturer],
+      if (model != null) 'model': [model],
+      if (offerId != null) 'offerId': [offerId],
+      if (product != null) 'product': [product],
+      if (serial != null) 'serial': [serial],
+      if (volumeId != null) 'volumeId': [volumeId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/promooffer/accept';
@@ -2408,14 +2394,14 @@ class PromoofferResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'androidId': ?androidId == null ? null : [androidId],
-      'device': ?device == null ? null : [device],
-      'manufacturer': ?manufacturer == null ? null : [manufacturer],
-      'model': ?model == null ? null : [model],
-      'offerId': ?offerId == null ? null : [offerId],
-      'product': ?product == null ? null : [product],
-      'serial': ?serial == null ? null : [serial],
-      'fields': ?$fields == null ? null : [$fields],
+      if (androidId != null) 'androidId': [androidId],
+      if (device != null) 'device': [device],
+      if (manufacturer != null) 'manufacturer': [manufacturer],
+      if (model != null) 'model': [model],
+      if (offerId != null) 'offerId': [offerId],
+      if (product != null) 'product': [product],
+      if (serial != null) 'serial': [serial],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/promooffer/dismiss';
@@ -2464,13 +2450,13 @@ class PromoofferResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'androidId': ?androidId == null ? null : [androidId],
-      'device': ?device == null ? null : [device],
-      'manufacturer': ?manufacturer == null ? null : [manufacturer],
-      'model': ?model == null ? null : [model],
-      'product': ?product == null ? null : [product],
-      'serial': ?serial == null ? null : [serial],
-      'fields': ?$fields == null ? null : [$fields],
+      if (androidId != null) 'androidId': [androidId],
+      if (device != null) 'device': [device],
+      if (manufacturer != null) 'manufacturer': [manufacturer],
+      if (model != null) 'model': [model],
+      if (product != null) 'product': [product],
+      if (serial != null) 'serial': [serial],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/promooffer/get';
@@ -2517,7 +2503,7 @@ class SeriesResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'series_id': seriesId,
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/series/get';
@@ -2565,9 +2551,9 @@ class SeriesMembershipResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'series_id': [seriesId],
-      'page_size': ?pageSize == null ? null : ['${pageSize}'],
-      'page_token': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'page_size': ['${pageSize}'],
+      if (pageToken != null) 'page_token': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/series/membership/get';
@@ -2640,17 +2626,13 @@ class VolumesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'country': ?country == null ? null : [country],
-      'includeNonComicsSeries': ?includeNonComicsSeries == null
-          ? null
-          : ['${includeNonComicsSeries}'],
-      'partner': ?partner == null ? null : [partner],
-      'projection': ?projection == null ? null : [projection],
-      'source': ?source == null ? null : [source],
-      'user_library_consistent_read': ?userLibraryConsistentRead == null
-          ? null
-          : ['${userLibraryConsistentRead}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (country != null) 'country': [country],
+      if (includeNonComicsSeries != null) 'includeNonComicsSeries': ['${includeNonComicsSeries}'],
+      if (partner != null) 'partner': [partner],
+      if (projection != null) 'projection': [projection],
+      if (source != null) 'source': [source],
+      if (userLibraryConsistentRead != null) 'user_library_consistent_read': ['${userLibraryConsistentRead}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'books/v1/volumes/' + commons.escapeVariable('$volumeId');
@@ -2759,22 +2741,20 @@ class VolumesResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'q': [q],
-      'download': ?download == null ? null : [download],
-      'filter': ?filter == null ? null : [filter],
-      'langRestrict': ?langRestrict == null ? null : [langRestrict],
-      'libraryRestrict': ?libraryRestrict == null ? null : [libraryRestrict],
-      'maxAllowedMaturityRating': ?maxAllowedMaturityRating == null
-          ? null
-          : [maxAllowedMaturityRating],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'partner': ?partner == null ? null : [partner],
-      'printType': ?printType == null ? null : [printType],
-      'projection': ?projection == null ? null : [projection],
-      'showPreorders': ?showPreorders == null ? null : ['${showPreorders}'],
-      'source': ?source == null ? null : [source],
-      'startIndex': ?startIndex == null ? null : ['${startIndex}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (download != null) 'download': [download],
+      if (filter != null) 'filter': [filter],
+      if (langRestrict != null) 'langRestrict': [langRestrict],
+      if (libraryRestrict != null) 'libraryRestrict': [libraryRestrict],
+      if (maxAllowedMaturityRating != null) 'maxAllowedMaturityRating': [maxAllowedMaturityRating],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (partner != null) 'partner': [partner],
+      if (printType != null) 'printType': [printType],
+      if (projection != null) 'projection': [projection],
+      if (showPreorders != null) 'showPreorders': ['${showPreorders}'],
+      if (source != null) 'source': [source],
+      if (startIndex != null) 'startIndex': ['${startIndex}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/volumes';
@@ -2838,13 +2818,11 @@ class VolumesAssociatedResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'association': ?association == null ? null : [association],
-      'locale': ?locale == null ? null : [locale],
-      'maxAllowedMaturityRating': ?maxAllowedMaturityRating == null
-          ? null
-          : [maxAllowedMaturityRating],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (association != null) 'association': [association],
+      if (locale != null) 'locale': [locale],
+      if (maxAllowedMaturityRating != null) 'maxAllowedMaturityRating': [maxAllowedMaturityRating],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2909,14 +2887,14 @@ class VolumesMybooksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'acquireMethod': ?acquireMethod,
-      'country': ?country == null ? null : [country],
-      'locale': ?locale == null ? null : [locale],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'processingState': ?processingState,
-      'source': ?source == null ? null : [source],
-      'startIndex': ?startIndex == null ? null : ['${startIndex}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (acquireMethod != null) 'acquireMethod': acquireMethod,
+      if (country != null) 'country': [country],
+      if (locale != null) 'locale': [locale],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (processingState != null) 'processingState': processingState,
+      if (source != null) 'source': [source],
+      if (startIndex != null) 'startIndex': ['${startIndex}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/volumes/mybooks';
@@ -2969,12 +2947,10 @@ class VolumesRecommendedResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'locale': ?locale == null ? null : [locale],
-      'maxAllowedMaturityRating': ?maxAllowedMaturityRating == null
-          ? null
-          : [maxAllowedMaturityRating],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (maxAllowedMaturityRating != null) 'maxAllowedMaturityRating': [maxAllowedMaturityRating],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/volumes/recommended';
@@ -3024,9 +3000,9 @@ class VolumesRecommendedResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'rating': [rating],
       'volumeId': [volumeId],
-      'locale': ?locale == null ? null : [locale],
-      'source': ?source == null ? null : [source],
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (source != null) 'source': [source],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/volumes/recommended/rate';
@@ -3088,13 +3064,13 @@ class VolumesUseruploadedResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'locale': ?locale == null ? null : [locale],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'processingState': ?processingState,
-      'source': ?source == null ? null : [source],
-      'startIndex': ?startIndex == null ? null : ['${startIndex}'],
-      'volumeId': ?volumeId,
-      'fields': ?$fields == null ? null : [$fields],
+      if (locale != null) 'locale': [locale],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (processingState != null) 'processingState': processingState,
+      if (source != null) 'source': [source],
+      if (startIndex != null) 'startIndex': ['${startIndex}'],
+      if (volumeId != null) 'volumeId': volumeId,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'books/v1/volumes/useruploaded';
@@ -3165,11 +3141,11 @@ class AnnotationClientVersionRanges {
     final gbTextRange = this.gbTextRange;
     final imageCfiRange = this.imageCfiRange;
     return {
-      'cfiRange': ?cfiRange,
-      'contentVersion': ?contentVersion,
-      'gbImageRange': ?gbImageRange,
-      'gbTextRange': ?gbTextRange,
-      'imageCfiRange': ?imageCfiRange,
+      if (cfiRange != null) 'cfiRange': cfiRange,
+      if (contentVersion != null) 'contentVersion': contentVersion,
+      if (gbImageRange != null) 'gbImageRange': gbImageRange,
+      if (gbTextRange != null) 'gbTextRange': gbTextRange,
+      if (imageCfiRange != null) 'imageCfiRange': imageCfiRange,
     };
   }
 }
@@ -3231,11 +3207,11 @@ class AnnotationCurrentVersionRanges {
     final gbTextRange = this.gbTextRange;
     final imageCfiRange = this.imageCfiRange;
     return {
-      'cfiRange': ?cfiRange,
-      'contentVersion': ?contentVersion,
-      'gbImageRange': ?gbImageRange,
-      'gbTextRange': ?gbTextRange,
-      'imageCfiRange': ?imageCfiRange,
+      if (cfiRange != null) 'cfiRange': cfiRange,
+      if (contentVersion != null) 'contentVersion': contentVersion,
+      if (gbImageRange != null) 'gbImageRange': gbImageRange,
+      if (gbTextRange != null) 'gbTextRange': gbTextRange,
+      if (imageCfiRange != null) 'imageCfiRange': imageCfiRange,
     };
   }
 }
@@ -3271,9 +3247,9 @@ class AnnotationLayerSummary {
     final limitType = this.limitType;
     final remainingCharacterCount = this.remainingCharacterCount;
     return {
-      'allowedCharacterCount': ?allowedCharacterCount,
-      'limitType': ?limitType,
-      'remainingCharacterCount': ?remainingCharacterCount,
+      if (allowedCharacterCount != null) 'allowedCharacterCount': allowedCharacterCount,
+      if (limitType != null) 'limitType': limitType,
+      if (remainingCharacterCount != null) 'remainingCharacterCount': remainingCharacterCount,
     };
   }
 }
@@ -3410,23 +3386,23 @@ class Annotation {
     final updated = this.updated;
     final volumeId = this.volumeId;
     return {
-      'afterSelectedText': ?afterSelectedText,
-      'beforeSelectedText': ?beforeSelectedText,
-      'clientVersionRanges': ?clientVersionRanges,
-      'created': ?created,
-      'currentVersionRanges': ?currentVersionRanges,
-      'data': ?data,
-      'deleted': ?deleted,
-      'highlightStyle': ?highlightStyle,
-      'id': ?id,
-      'kind': ?kind,
-      'layerId': ?layerId,
-      'layerSummary': ?layerSummary,
-      'pageIds': ?pageIds,
-      'selectedText': ?selectedText,
-      'selfLink': ?selfLink,
-      'updated': ?updated,
-      'volumeId': ?volumeId,
+      if (afterSelectedText != null) 'afterSelectedText': afterSelectedText,
+      if (beforeSelectedText != null) 'beforeSelectedText': beforeSelectedText,
+      if (clientVersionRanges != null) 'clientVersionRanges': clientVersionRanges,
+      if (created != null) 'created': created,
+      if (currentVersionRanges != null) 'currentVersionRanges': currentVersionRanges,
+      if (data != null) 'data': data,
+      if (deleted != null) 'deleted': deleted,
+      if (highlightStyle != null) 'highlightStyle': highlightStyle,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (layerId != null) 'layerId': layerId,
+      if (layerSummary != null) 'layerSummary': layerSummary,
+      if (pageIds != null) 'pageIds': pageIds,
+      if (selectedText != null) 'selectedText': selectedText,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updated != null) 'updated': updated,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -3471,10 +3447,10 @@ class Annotations {
     final nextPageToken = this.nextPageToken;
     final totalItems = this.totalItems;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'totalItems': ?totalItems,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalItems != null) 'totalItems': totalItems,
     };
   }
 }
@@ -3510,11 +3486,11 @@ class AnnotationsSummaryLayers {
     final remainingCharacterCount = this.remainingCharacterCount;
     final updated = this.updated;
     return {
-      'allowedCharacterCount': ?allowedCharacterCount,
-      'layerId': ?layerId,
-      'limitType': ?limitType,
-      'remainingCharacterCount': ?remainingCharacterCount,
-      'updated': ?updated,
+      if (allowedCharacterCount != null) 'allowedCharacterCount': allowedCharacterCount,
+      if (layerId != null) 'layerId': layerId,
+      if (limitType != null) 'limitType': limitType,
+      if (remainingCharacterCount != null) 'remainingCharacterCount': remainingCharacterCount,
+      if (updated != null) 'updated': updated,
     };
   }
 }
@@ -3540,7 +3516,7 @@ class AnnotationsSummary {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final layers = this.layers;
-    return {'kind': ?kind, 'layers': ?layers};
+    return {if (kind != null) 'kind': kind, if (layers != null) 'layers': layers};
   }
 }
 
@@ -3581,10 +3557,10 @@ class Annotationsdata {
     final nextPageToken = this.nextPageToken;
     final totalItems = this.totalItems;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'totalItems': ?totalItems,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalItems != null) 'totalItems': totalItems,
     };
   }
 }
@@ -3623,10 +3599,10 @@ class BooksAnnotationsRange {
     final startOffset = this.startOffset;
     final startPosition = this.startPosition;
     return {
-      'endOffset': ?endOffset,
-      'endPosition': ?endPosition,
-      'startOffset': ?startOffset,
-      'startPosition': ?startPosition,
+      if (endOffset != null) 'endOffset': endOffset,
+      if (endPosition != null) 'endPosition': endPosition,
+      if (startOffset != null) 'startOffset': startOffset,
+      if (startPosition != null) 'startPosition': startPosition,
     };
   }
 }
@@ -3658,10 +3634,10 @@ class BooksCloudloadingResource {
     final title = this.title;
     final volumeId = this.volumeId;
     return {
-      'author': ?author,
-      'processingState': ?processingState,
-      'title': ?title,
-      'volumeId': ?volumeId,
+      if (author != null) 'author': author,
+      if (processingState != null) 'processingState': processingState,
+      if (title != null) 'title': title,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -3676,7 +3652,7 @@ class BooksVolumesRecommendedRateResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final consistencyToken = this.consistencyToken;
-    return {'consistency_token': ?consistencyToken};
+    return {if (consistencyToken != null) 'consistency_token': consistencyToken};
   }
 }
 
@@ -3753,16 +3729,16 @@ class Bookshelf {
     final volumeCount = this.volumeCount;
     final volumesLastUpdated = this.volumesLastUpdated;
     return {
-      'access': ?access,
-      'created': ?created,
-      'description': ?description,
-      'id': ?id,
-      'kind': ?kind,
-      'selfLink': ?selfLink,
-      'title': ?title,
-      'updated': ?updated,
-      'volumeCount': ?volumeCount,
-      'volumesLastUpdated': ?volumesLastUpdated,
+      if (access != null) 'access': access,
+      if (created != null) 'created': created,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (title != null) 'title': title,
+      if (updated != null) 'updated': updated,
+      if (volumeCount != null) 'volumeCount': volumeCount,
+      if (volumesLastUpdated != null) 'volumesLastUpdated': volumesLastUpdated,
     };
   }
 }
@@ -3791,7 +3767,7 @@ class Bookshelves {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -3813,7 +3789,7 @@ class CategoryItems {
     final badgeUrl = this.badgeUrl;
     final categoryId = this.categoryId;
     final name = this.name;
-    return {'badgeUrl': ?badgeUrl, 'categoryId': ?categoryId, 'name': ?name};
+    return {if (badgeUrl != null) 'badgeUrl': badgeUrl, if (categoryId != null) 'categoryId': categoryId, if (name != null) 'name': name};
   }
 }
 
@@ -3841,7 +3817,7 @@ class Category {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -3925,17 +3901,17 @@ class ConcurrentAccessRestriction {
     final timeWindowSeconds = this.timeWindowSeconds;
     final volumeId = this.volumeId;
     return {
-      'deviceAllowed': ?deviceAllowed,
-      'kind': ?kind,
-      'maxConcurrentDevices': ?maxConcurrentDevices,
-      'message': ?message,
-      'nonce': ?nonce,
-      'reasonCode': ?reasonCode,
-      'restricted': ?restricted,
-      'signature': ?signature,
-      'source': ?source,
-      'timeWindowSeconds': ?timeWindowSeconds,
-      'volumeId': ?volumeId,
+      if (deviceAllowed != null) 'deviceAllowed': deviceAllowed,
+      if (kind != null) 'kind': kind,
+      if (maxConcurrentDevices != null) 'maxConcurrentDevices': maxConcurrentDevices,
+      if (message != null) 'message': message,
+      if (nonce != null) 'nonce': nonce,
+      if (reasonCode != null) 'reasonCode': reasonCode,
+      if (restricted != null) 'restricted': restricted,
+      if (signature != null) 'signature': signature,
+      if (source != null) 'source': source,
+      if (timeWindowSeconds != null) 'timeWindowSeconds': timeWindowSeconds,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -4028,15 +4004,15 @@ class DictionaryAnnotationdata {
     final updated = this.updated;
     final volumeId = this.volumeId;
     return {
-      'annotationType': ?annotationType,
-      'data': ?data,
-      'encodedData': ?encodedData,
-      'id': ?id,
-      'kind': ?kind,
-      'layerId': ?layerId,
-      'selfLink': ?selfLink,
-      'updated': ?updated,
-      'volumeId': ?volumeId,
+      if (annotationType != null) 'annotationType': annotationType,
+      if (data != null) 'data': data,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (layerId != null) 'layerId': layerId,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updated != null) 'updated': updated,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -4053,7 +4029,7 @@ class DictlayerdataCommon {
 
   core.Map<core.String, core.dynamic> toJson() {
     final title = this.title;
-    return {'title': ?title};
+    return {if (title != null) 'title': title};
   }
 }
 
@@ -4073,7 +4049,7 @@ class DictlayerdataDictSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4092,7 +4068,7 @@ class DictlayerdataDictWordsDerivativesSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4115,7 +4091,7 @@ class DictlayerdataDictWordsDerivatives {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final text = this.text;
-    return {'source': ?source, 'text': ?text};
+    return {if (source != null) 'source': source, if (text != null) 'text': text};
   }
 }
 
@@ -4134,7 +4110,7 @@ class DictlayerdataDictWordsExamplesSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4157,7 +4133,7 @@ class DictlayerdataDictWordsExamples {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final text = this.text;
-    return {'source': ?source, 'text': ?text};
+    return {if (source != null) 'source': source, if (text != null) 'text': text};
   }
 }
 
@@ -4176,7 +4152,7 @@ class DictlayerdataDictWordsSensesConjugations {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final value = this.value;
-    return {'type': ?type, 'value': ?value};
+    return {if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -4198,7 +4174,7 @@ class DictlayerdataDictWordsSensesDefinitionsExamplesSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4221,7 +4197,7 @@ class DictlayerdataDictWordsSensesDefinitionsExamples {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final text = this.text;
-    return {'source': ?source, 'text': ?text};
+    return {if (source != null) 'source': source, if (text != null) 'text': text};
   }
 }
 
@@ -4247,7 +4223,7 @@ class DictlayerdataDictWordsSensesDefinitions {
   core.Map<core.String, core.dynamic> toJson() {
     final definition = this.definition;
     final examples = this.examples;
-    return {'definition': ?definition, 'examples': ?examples};
+    return {if (definition != null) 'definition': definition, if (examples != null) 'examples': examples};
   }
 }
 
@@ -4266,7 +4242,7 @@ class DictlayerdataDictWordsSensesSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4285,7 +4261,7 @@ class DictlayerdataDictWordsSensesSynonymsSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4308,7 +4284,7 @@ class DictlayerdataDictWordsSensesSynonyms {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final text = this.text;
-    return {'source': ?source, 'text': ?text};
+    return {if (source != null) 'source': source, if (text != null) 'text': text};
   }
 }
 
@@ -4377,14 +4353,14 @@ class DictlayerdataDictWordsSenses {
     final syllabification = this.syllabification;
     final synonyms = this.synonyms;
     return {
-      'conjugations': ?conjugations,
-      'definitions': ?definitions,
-      'partOfSpeech': ?partOfSpeech,
-      'pronunciation': ?pronunciation,
-      'pronunciationUrl': ?pronunciationUrl,
-      'source': ?source,
-      'syllabification': ?syllabification,
-      'synonyms': ?synonyms,
+      if (conjugations != null) 'conjugations': conjugations,
+      if (definitions != null) 'definitions': definitions,
+      if (partOfSpeech != null) 'partOfSpeech': partOfSpeech,
+      if (pronunciation != null) 'pronunciation': pronunciation,
+      if (pronunciationUrl != null) 'pronunciationUrl': pronunciationUrl,
+      if (source != null) 'source': source,
+      if (syllabification != null) 'syllabification': syllabification,
+      if (synonyms != null) 'synonyms': synonyms,
     };
   }
 }
@@ -4406,7 +4382,7 @@ class DictlayerdataDictWordsSource {
   core.Map<core.String, core.dynamic> toJson() {
     final attribution = this.attribution;
     final url = this.url;
-    return {'attribution': ?attribution, 'url': ?url};
+    return {if (attribution != null) 'attribution': attribution, if (url != null) 'url': url};
   }
 }
 
@@ -4462,10 +4438,10 @@ class DictlayerdataDictWords {
     final senses = this.senses;
     final source = this.source;
     return {
-      'derivatives': ?derivatives,
-      'examples': ?examples,
-      'senses': ?senses,
-      'source': ?source,
+      if (derivatives != null) 'derivatives': derivatives,
+      if (examples != null) 'examples': examples,
+      if (senses != null) 'senses': senses,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -4496,7 +4472,7 @@ class DictlayerdataDict {
   core.Map<core.String, core.dynamic> toJson() {
     final source = this.source;
     final words = this.words;
-    return {'source': ?source, 'words': ?words};
+    return {if (source != null) 'source': source, if (words != null) 'words': words};
   }
 }
 
@@ -4526,7 +4502,7 @@ class Dictlayerdata {
     final common = this.common;
     final dict = this.dict;
     final kind = this.kind;
-    return {'common': ?common, 'dict': ?dict, 'kind': ?kind};
+    return {if (common != null) 'common': common, if (dict != null) 'dict': dict, if (kind != null) 'kind': kind};
   }
 }
 
@@ -4565,12 +4541,12 @@ class DiscoveryclustersClustersBannerWithContentContainer {
     final moreButtonUrl = this.moreButtonUrl;
     final textColorArgb = this.textColorArgb;
     return {
-      'fillColorArgb': ?fillColorArgb,
-      'imageUrl': ?imageUrl,
-      'maskColorArgb': ?maskColorArgb,
-      'moreButtonText': ?moreButtonText,
-      'moreButtonUrl': ?moreButtonUrl,
-      'textColorArgb': ?textColorArgb,
+      if (fillColorArgb != null) 'fillColorArgb': fillColorArgb,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (maskColorArgb != null) 'maskColorArgb': maskColorArgb,
+      if (moreButtonText != null) 'moreButtonText': moreButtonText,
+      if (moreButtonUrl != null) 'moreButtonUrl': moreButtonUrl,
+      if (textColorArgb != null) 'textColorArgb': textColorArgb,
     };
   }
 }
@@ -4622,12 +4598,12 @@ class DiscoveryclustersClusters {
     final uid = this.uid;
     final volumes = this.volumes;
     return {
-      'banner_with_content_container': ?bannerWithContentContainer,
-      'subTitle': ?subTitle,
-      'title': ?title,
-      'totalVolumes': ?totalVolumes,
-      'uid': ?uid,
-      'volumes': ?volumes,
+      if (bannerWithContentContainer != null) 'banner_with_content_container': bannerWithContentContainer,
+      if (subTitle != null) 'subTitle': subTitle,
+      if (title != null) 'title': title,
+      if (totalVolumes != null) 'totalVolumes': totalVolumes,
+      if (uid != null) 'uid': uid,
+      if (volumes != null) 'volumes': volumes,
     };
   }
 }
@@ -4659,9 +4635,9 @@ class Discoveryclusters {
     final kind = this.kind;
     final totalClusters = this.totalClusters;
     return {
-      'clusters': ?clusters,
-      'kind': ?kind,
-      'totalClusters': ?totalClusters,
+      if (clusters != null) 'clusters': clusters,
+      if (kind != null) 'kind': kind,
+      if (totalClusters != null) 'totalClusters': totalClusters,
     };
   }
 }
@@ -4758,18 +4734,18 @@ class DownloadAccessRestriction {
     final source = this.source;
     final volumeId = this.volumeId;
     return {
-      'deviceAllowed': ?deviceAllowed,
-      'downloadsAcquired': ?downloadsAcquired,
-      'justAcquired': ?justAcquired,
-      'kind': ?kind,
-      'maxDownloadDevices': ?maxDownloadDevices,
-      'message': ?message,
-      'nonce': ?nonce,
-      'reasonCode': ?reasonCode,
-      'restricted': ?restricted,
-      'signature': ?signature,
-      'source': ?source,
-      'volumeId': ?volumeId,
+      if (deviceAllowed != null) 'deviceAllowed': deviceAllowed,
+      if (downloadsAcquired != null) 'downloadsAcquired': downloadsAcquired,
+      if (justAcquired != null) 'justAcquired': justAcquired,
+      if (kind != null) 'kind': kind,
+      if (maxDownloadDevices != null) 'maxDownloadDevices': maxDownloadDevices,
+      if (message != null) 'message': message,
+      if (nonce != null) 'nonce': nonce,
+      if (reasonCode != null) 'reasonCode': reasonCode,
+      if (restricted != null) 'restricted': restricted,
+      if (signature != null) 'signature': signature,
+      if (source != null) 'source': source,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -4798,7 +4774,7 @@ class DownloadAccesses {
   core.Map<core.String, core.dynamic> toJson() {
     final downloadAccessList = this.downloadAccessList;
     final kind = this.kind;
-    return {'downloadAccessList': ?downloadAccessList, 'kind': ?kind};
+    return {if (downloadAccessList != null) 'downloadAccessList': downloadAccessList, if (kind != null) 'kind': kind};
   }
 }
 
@@ -4849,11 +4825,11 @@ class FamilyInfoMembership {
     final isInFamily = this.isInFamily;
     final role = this.role;
     return {
-      'acquirePermission': ?acquirePermission,
-      'ageGroup': ?ageGroup,
-      'allowedMaturityRating': ?allowedMaturityRating,
-      'isInFamily': ?isInFamily,
-      'role': ?role,
+      if (acquirePermission != null) 'acquirePermission': acquirePermission,
+      if (ageGroup != null) 'ageGroup': ageGroup,
+      if (allowedMaturityRating != null) 'allowedMaturityRating': allowedMaturityRating,
+      if (isInFamily != null) 'isInFamily': isInFamily,
+      if (role != null) 'role': role,
     };
   }
 }
@@ -4880,7 +4856,7 @@ class FamilyInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final membership = this.membership;
-    return {'kind': ?kind, 'membership': ?membership};
+    return {if (kind != null) 'kind': kind, if (membership != null) 'membership': membership};
   }
 }
 
@@ -4972,15 +4948,15 @@ class GeoAnnotationdata {
     final updated = this.updated;
     final volumeId = this.volumeId;
     return {
-      'annotationType': ?annotationType,
-      'data': ?data,
-      'encodedData': ?encodedData,
-      'id': ?id,
-      'kind': ?kind,
-      'layerId': ?layerId,
-      'selfLink': ?selfLink,
-      'updated': ?updated,
-      'volumeId': ?volumeId,
+      if (annotationType != null) 'annotationType': annotationType,
+      if (data != null) 'data': data,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (layerId != null) 'layerId': layerId,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updated != null) 'updated': updated,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -5028,11 +5004,11 @@ class GeolayerdataCommon {
     final snippetUrl = this.snippetUrl;
     final title = this.title;
     return {
-      'lang': ?lang,
-      'previewImageUrl': ?previewImageUrl,
-      'snippet': ?snippet,
-      'snippetUrl': ?snippetUrl,
-      'title': ?title,
+      if (lang != null) 'lang': lang,
+      if (previewImageUrl != null) 'previewImageUrl': previewImageUrl,
+      if (snippet != null) 'snippet': snippet,
+      if (snippetUrl != null) 'snippetUrl': snippetUrl,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -5066,7 +5042,7 @@ class GeolayerdataGeoViewport {
   core.Map<core.String, core.dynamic> toJson() {
     final hi = this.hi;
     final lo = this.lo;
-    return {'hi': ?hi, 'lo': ?lo};
+    return {if (hi != null) 'hi': hi, if (lo != null) 'lo': lo};
   }
 }
 
@@ -5145,14 +5121,14 @@ class GeolayerdataGeo {
     final viewport = this.viewport;
     final zoom = this.zoom;
     return {
-      'boundary': ?boundary,
-      'cachePolicy': ?cachePolicy,
-      'countryCode': ?countryCode,
-      'latitude': ?latitude,
-      'longitude': ?longitude,
-      'mapType': ?mapType,
-      'viewport': ?viewport,
-      'zoom': ?zoom,
+      if (boundary != null) 'boundary': boundary,
+      if (cachePolicy != null) 'cachePolicy': cachePolicy,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (mapType != null) 'mapType': mapType,
+      if (viewport != null) 'viewport': viewport,
+      if (zoom != null) 'zoom': zoom,
     };
   }
 }
@@ -5183,7 +5159,7 @@ class Geolayerdata {
     final common = this.common;
     final geo = this.geo;
     final kind = this.kind;
-    return {'common': ?common, 'geo': ?geo, 'kind': ?kind};
+    return {if (common != null) 'common': common, if (geo != null) 'geo': geo, if (kind != null) 'kind': kind};
   }
 }
 
@@ -5216,7 +5192,7 @@ class Layersummaries {
     final items = this.items;
     final kind = this.kind;
     final totalItems = this.totalItems;
-    return {'items': ?items, 'kind': ?kind, 'totalItems': ?totalItems};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (totalItems != null) 'totalItems': totalItems};
   }
 }
 
@@ -5317,19 +5293,19 @@ class Layersummary {
     final volumeAnnotationsVersion = this.volumeAnnotationsVersion;
     final volumeId = this.volumeId;
     return {
-      'annotationCount': ?annotationCount,
-      'annotationTypes': ?annotationTypes,
-      'annotationsDataLink': ?annotationsDataLink,
-      'annotationsLink': ?annotationsLink,
-      'contentVersion': ?contentVersion,
-      'dataCount': ?dataCount,
-      'id': ?id,
-      'kind': ?kind,
-      'layerId': ?layerId,
-      'selfLink': ?selfLink,
-      'updated': ?updated,
-      'volumeAnnotationsVersion': ?volumeAnnotationsVersion,
-      'volumeId': ?volumeId,
+      if (annotationCount != null) 'annotationCount': annotationCount,
+      if (annotationTypes != null) 'annotationTypes': annotationTypes,
+      if (annotationsDataLink != null) 'annotationsDataLink': annotationsDataLink,
+      if (annotationsLink != null) 'annotationsLink': annotationsLink,
+      if (contentVersion != null) 'contentVersion': contentVersion,
+      if (dataCount != null) 'dataCount': dataCount,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (layerId != null) 'layerId': layerId,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updated != null) 'updated': updated,
+      if (volumeAnnotationsVersion != null) 'volumeAnnotationsVersion': volumeAnnotationsVersion,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -5365,11 +5341,11 @@ class MetadataItems {
     final size = this.size;
     final version = this.version;
     return {
-      'download_url': ?downloadUrl,
-      'encrypted_key': ?encryptedKey,
-      'language': ?language,
-      'size': ?size,
-      'version': ?version,
+      if (downloadUrl != null) 'download_url': downloadUrl,
+      if (encryptedKey != null) 'encrypted_key': encryptedKey,
+      if (language != null) 'language': language,
+      if (size != null) 'size': size,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -5398,7 +5374,7 @@ class Metadata {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -5484,22 +5460,22 @@ class Notification {
     final timeToExpireMs = this.timeToExpireMs;
     final title = this.title;
     return {
-      'body': ?body,
-      'crmExperimentIds': ?crmExperimentIds,
-      'doc_id': ?docId,
-      'doc_type': ?docType,
-      'dont_show_notification': ?dontShowNotification,
-      'iconUrl': ?iconUrl,
-      'is_document_mature': ?isDocumentMature,
-      'kind': ?kind,
-      'notificationGroup': ?notificationGroup,
-      'notification_type': ?notificationType,
-      'pcampaign_id': ?pcampaignId,
-      'reason': ?reason,
-      'show_notification_settings_action': ?showNotificationSettingsAction,
-      'targetUrl': ?targetUrl,
-      'timeToExpireMs': ?timeToExpireMs,
-      'title': ?title,
+      if (body != null) 'body': body,
+      if (crmExperimentIds != null) 'crmExperimentIds': crmExperimentIds,
+      if (docId != null) 'doc_id': docId,
+      if (docType != null) 'doc_type': docType,
+      if (dontShowNotification != null) 'dont_show_notification': dontShowNotification,
+      if (iconUrl != null) 'iconUrl': iconUrl,
+      if (isDocumentMature != null) 'is_document_mature': isDocumentMature,
+      if (kind != null) 'kind': kind,
+      if (notificationGroup != null) 'notificationGroup': notificationGroup,
+      if (notificationType != null) 'notification_type': notificationType,
+      if (pcampaignId != null) 'pcampaign_id': pcampaignId,
+      if (reason != null) 'reason': reason,
+      if (showNotificationSettingsAction != null) 'show_notification_settings_action': showNotificationSettingsAction,
+      if (targetUrl != null) 'targetUrl': targetUrl,
+      if (timeToExpireMs != null) 'timeToExpireMs': timeToExpireMs,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -5539,12 +5515,12 @@ class OffersItemsItems {
     final title = this.title;
     final volumeId = this.volumeId;
     return {
-      'author': ?author,
-      'canonicalVolumeLink': ?canonicalVolumeLink,
-      'coverUrl': ?coverUrl,
-      'description': ?description,
-      'title': ?title,
-      'volumeId': ?volumeId,
+      if (author != null) 'author': author,
+      if (canonicalVolumeLink != null) 'canonicalVolumeLink': canonicalVolumeLink,
+      if (coverUrl != null) 'coverUrl': coverUrl,
+      if (description != null) 'description': description,
+      if (title != null) 'title': title,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -5577,10 +5553,10 @@ class OffersItems {
     final id = this.id;
     final items = this.items;
     return {
-      'artUrl': ?artUrl,
-      'gservicesKey': ?gservicesKey,
-      'id': ?id,
-      'items': ?items,
+      if (artUrl != null) 'artUrl': artUrl,
+      if (gservicesKey != null) 'gservicesKey': gservicesKey,
+      if (id != null) 'id': id,
+      if (items != null) 'items': items,
     };
   }
 }
@@ -5609,7 +5585,7 @@ class Offers {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -5666,13 +5642,13 @@ class ReadingPosition {
     final updated = this.updated;
     final volumeId = this.volumeId;
     return {
-      'epubCfiPosition': ?epubCfiPosition,
-      'gbImagePosition': ?gbImagePosition,
-      'gbTextPosition': ?gbTextPosition,
-      'kind': ?kind,
-      'pdfPosition': ?pdfPosition,
-      'updated': ?updated,
-      'volumeId': ?volumeId,
+      if (epubCfiPosition != null) 'epubCfiPosition': epubCfiPosition,
+      if (gbImagePosition != null) 'gbImagePosition': gbImagePosition,
+      if (gbTextPosition != null) 'gbTextPosition': gbTextPosition,
+      if (kind != null) 'kind': kind,
+      if (pdfPosition != null) 'pdfPosition': pdfPosition,
+      if (updated != null) 'updated': updated,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -5710,9 +5686,9 @@ class RequestAccessData {
     final downloadAccess = this.downloadAccess;
     final kind = this.kind;
     return {
-      'concurrentAccess': ?concurrentAccess,
-      'downloadAccess': ?downloadAccess,
-      'kind': ?kind,
+      if (concurrentAccess != null) 'concurrentAccess': concurrentAccess,
+      if (downloadAccess != null) 'downloadAccess': downloadAccess,
+      if (kind != null) 'kind': kind,
     };
   }
 }
@@ -5729,7 +5705,7 @@ class ReviewAuthor {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -5759,9 +5735,9 @@ class ReviewSource {
     final extraDescription = this.extraDescription;
     final url = this.url;
     return {
-      'description': ?description,
-      'extraDescription': ?extraDescription,
-      'url': ?url,
+      if (description != null) 'description': description,
+      if (extraDescription != null) 'extraDescription': extraDescription,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -5849,16 +5825,16 @@ class Review {
     final type = this.type;
     final volumeId = this.volumeId;
     return {
-      'author': ?author,
-      'content': ?content,
-      'date': ?date,
-      'fullTextUrl': ?fullTextUrl,
-      'kind': ?kind,
-      'rating': ?rating,
-      'source': ?source,
-      'title': ?title,
-      'type': ?type,
-      'volumeId': ?volumeId,
+      if (author != null) 'author': author,
+      if (content != null) 'content': content,
+      if (date != null) 'date': date,
+      if (fullTextUrl != null) 'fullTextUrl': fullTextUrl,
+      if (kind != null) 'kind': kind,
+      if (rating != null) 'rating': rating,
+      if (source != null) 'source': source,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -5891,10 +5867,10 @@ class SeriesSeriesSeriesSubscriptionReleaseInfoCurrentReleaseInfo {
     final releaseNumber = this.releaseNumber;
     final releaseTime = this.releaseTime;
     return {
-      'amountInMicros': ?amountInMicros,
-      'currencyCode': ?currencyCode,
-      'releaseNumber': ?releaseNumber,
-      'releaseTime': ?releaseTime,
+      if (amountInMicros != null) 'amountInMicros': amountInMicros,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (releaseNumber != null) 'releaseNumber': releaseNumber,
+      if (releaseTime != null) 'releaseTime': releaseTime,
     };
   }
 }
@@ -5927,10 +5903,10 @@ class SeriesSeriesSeriesSubscriptionReleaseInfoNextReleaseInfo {
     final releaseNumber = this.releaseNumber;
     final releaseTime = this.releaseTime;
     return {
-      'amountInMicros': ?amountInMicros,
-      'currencyCode': ?currencyCode,
-      'releaseNumber': ?releaseNumber,
-      'releaseTime': ?releaseTime,
+      if (amountInMicros != null) 'amountInMicros': amountInMicros,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (releaseNumber != null) 'releaseNumber': releaseNumber,
+      if (releaseTime != null) 'releaseTime': releaseTime,
     };
   }
 }
@@ -5972,10 +5948,10 @@ class SeriesSeriesSeriesSubscriptionReleaseInfo {
     final nextReleaseInfo = this.nextReleaseInfo;
     final seriesSubscriptionType = this.seriesSubscriptionType;
     return {
-      'cancelTime': ?cancelTime,
-      'currentReleaseInfo': ?currentReleaseInfo,
-      'nextReleaseInfo': ?nextReleaseInfo,
-      'seriesSubscriptionType': ?seriesSubscriptionType,
+      if (cancelTime != null) 'cancelTime': cancelTime,
+      if (currentReleaseInfo != null) 'currentReleaseInfo': currentReleaseInfo,
+      if (nextReleaseInfo != null) 'nextReleaseInfo': nextReleaseInfo,
+      if (seriesSubscriptionType != null) 'seriesSubscriptionType': seriesSubscriptionType,
     };
   }
 }
@@ -6037,16 +6013,16 @@ class SeriesSeries {
     final subscriptionId = this.subscriptionId;
     final title = this.title;
     return {
-      'bannerImageUrl': ?bannerImageUrl,
-      'eligibleForSubscription': ?eligibleForSubscription,
-      'imageUrl': ?imageUrl,
-      'isComplete': ?isComplete,
-      'seriesFormatType': ?seriesFormatType,
-      'seriesId': ?seriesId,
-      'seriesSubscriptionReleaseInfo': ?seriesSubscriptionReleaseInfo,
-      'seriesType': ?seriesType,
-      'subscriptionId': ?subscriptionId,
-      'title': ?title,
+      if (bannerImageUrl != null) 'bannerImageUrl': bannerImageUrl,
+      if (eligibleForSubscription != null) 'eligibleForSubscription': eligibleForSubscription,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (isComplete != null) 'isComplete': isComplete,
+      if (seriesFormatType != null) 'seriesFormatType': seriesFormatType,
+      if (seriesId != null) 'seriesId': seriesId,
+      if (seriesSubscriptionReleaseInfo != null) 'seriesSubscriptionReleaseInfo': seriesSubscriptionReleaseInfo,
+      if (seriesType != null) 'seriesType': seriesType,
+      if (subscriptionId != null) 'subscriptionId': subscriptionId,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -6073,7 +6049,7 @@ class Series {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final series = this.series;
-    return {'kind': ?kind, 'series': ?series};
+    return {if (kind != null) 'kind': kind, if (series != null) 'series': series};
   }
 }
 
@@ -6101,7 +6077,7 @@ class Seriesmembership {
     final kind = this.kind;
     final member = this.member;
     final nextPageToken = this.nextPageToken;
-    return {'kind': ?kind, 'member': ?member, 'nextPageToken': ?nextPageToken};
+    return {if (kind != null) 'kind': kind, if (member != null) 'member': member, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6121,7 +6097,7 @@ class UsersettingsNotesExport {
   core.Map<core.String, core.dynamic> toJson() {
     final folderName = this.folderName;
     final isEnabled = this.isEnabled;
-    return {'folderName': ?folderName, 'isEnabled': ?isEnabled};
+    return {if (folderName != null) 'folderName': folderName, if (isEnabled != null) 'isEnabled': isEnabled};
   }
 }
 
@@ -6135,7 +6111,7 @@ class UsersettingsNotificationMatchMyInterests {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optedState = this.optedState;
-    return {'opted_state': ?optedState};
+    return {if (optedState != null) 'opted_state': optedState};
   }
 }
 
@@ -6149,7 +6125,7 @@ class UsersettingsNotificationMoreFromAuthors {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optedState = this.optedState;
-    return {'opted_state': ?optedState};
+    return {if (optedState != null) 'opted_state': optedState};
   }
 }
 
@@ -6163,7 +6139,7 @@ class UsersettingsNotificationMoreFromSeries {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optedState = this.optedState;
-    return {'opted_state': ?optedState};
+    return {if (optedState != null) 'opted_state': optedState};
   }
 }
 
@@ -6177,7 +6153,7 @@ class UsersettingsNotificationPriceDrop {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optedState = this.optedState;
-    return {'opted_state': ?optedState};
+    return {if (optedState != null) 'opted_state': optedState};
   }
 }
 
@@ -6191,7 +6167,7 @@ class UsersettingsNotificationRewardExpirations {
 
   core.Map<core.String, core.dynamic> toJson() {
     final optedState = this.optedState;
-    return {'opted_state': ?optedState};
+    return {if (optedState != null) 'opted_state': optedState};
   }
 }
 
@@ -6248,11 +6224,11 @@ class UsersettingsNotification {
     final priceDrop = this.priceDrop;
     final rewardExpirations = this.rewardExpirations;
     return {
-      'matchMyInterests': ?matchMyInterests,
-      'moreFromAuthors': ?moreFromAuthors,
-      'moreFromSeries': ?moreFromSeries,
-      'priceDrop': ?priceDrop,
-      'rewardExpirations': ?rewardExpirations,
+      if (matchMyInterests != null) 'matchMyInterests': matchMyInterests,
+      if (moreFromAuthors != null) 'moreFromAuthors': moreFromAuthors,
+      if (moreFromSeries != null) 'moreFromSeries': moreFromSeries,
+      if (priceDrop != null) 'priceDrop': priceDrop,
+      if (rewardExpirations != null) 'rewardExpirations': rewardExpirations,
     };
   }
 }
@@ -6287,9 +6263,9 @@ class Usersettings {
     final notesExport = this.notesExport;
     final notification = this.notification;
     return {
-      'kind': ?kind,
-      'notesExport': ?notesExport,
-      'notification': ?notification,
+      if (kind != null) 'kind': kind,
+      if (notesExport != null) 'notesExport': notesExport,
+      if (notification != null) 'notification': notification,
     };
   }
 }
@@ -6331,9 +6307,9 @@ class VolumeAccessInfoEpub {
     final downloadLink = this.downloadLink;
     final isAvailable = this.isAvailable;
     return {
-      'acsTokenLink': ?acsTokenLink,
-      'downloadLink': ?downloadLink,
-      'isAvailable': ?isAvailable,
+      if (acsTokenLink != null) 'acsTokenLink': acsTokenLink,
+      if (downloadLink != null) 'downloadLink': downloadLink,
+      if (isAvailable != null) 'isAvailable': isAvailable,
     };
   }
 }
@@ -6371,9 +6347,9 @@ class VolumeAccessInfoPdf {
     final downloadLink = this.downloadLink;
     final isAvailable = this.isAvailable;
     return {
-      'acsTokenLink': ?acsTokenLink,
-      'downloadLink': ?downloadLink,
-      'isAvailable': ?isAvailable,
+      if (acsTokenLink != null) 'acsTokenLink': acsTokenLink,
+      if (downloadLink != null) 'downloadLink': downloadLink,
+      if (isAvailable != null) 'isAvailable': isAvailable,
     };
   }
 }
@@ -6518,20 +6494,20 @@ class VolumeAccessInfo {
     final viewability = this.viewability;
     final webReaderLink = this.webReaderLink;
     return {
-      'accessViewStatus': ?accessViewStatus,
-      'country': ?country,
-      'downloadAccess': ?downloadAccess,
-      'driveImportedContentLink': ?driveImportedContentLink,
-      'embeddable': ?embeddable,
-      'epub': ?epub,
-      'explicitOfflineLicenseManagement': ?explicitOfflineLicenseManagement,
-      'pdf': ?pdf,
-      'publicDomain': ?publicDomain,
-      'quoteSharingAllowed': ?quoteSharingAllowed,
-      'textToSpeechPermission': ?textToSpeechPermission,
-      'viewOrderUrl': ?viewOrderUrl,
-      'viewability': ?viewability,
-      'webReaderLink': ?webReaderLink,
+      if (accessViewStatus != null) 'accessViewStatus': accessViewStatus,
+      if (country != null) 'country': country,
+      if (downloadAccess != null) 'downloadAccess': downloadAccess,
+      if (driveImportedContentLink != null) 'driveImportedContentLink': driveImportedContentLink,
+      if (embeddable != null) 'embeddable': embeddable,
+      if (epub != null) 'epub': epub,
+      if (explicitOfflineLicenseManagement != null) 'explicitOfflineLicenseManagement': explicitOfflineLicenseManagement,
+      if (pdf != null) 'pdf': pdf,
+      if (publicDomain != null) 'publicDomain': publicDomain,
+      if (quoteSharingAllowed != null) 'quoteSharingAllowed': quoteSharingAllowed,
+      if (textToSpeechPermission != null) 'textToSpeechPermission': textToSpeechPermission,
+      if (viewOrderUrl != null) 'viewOrderUrl': viewOrderUrl,
+      if (viewability != null) 'viewability': viewability,
+      if (webReaderLink != null) 'webReaderLink': webReaderLink,
     };
   }
 }
@@ -6560,8 +6536,8 @@ class VolumeLayerInfoLayers {
     final layerId = this.layerId;
     final volumeAnnotationsVersion = this.volumeAnnotationsVersion;
     return {
-      'layerId': ?layerId,
-      'volumeAnnotationsVersion': ?volumeAnnotationsVersion,
+      if (layerId != null) 'layerId': layerId,
+      if (volumeAnnotationsVersion != null) 'volumeAnnotationsVersion': volumeAnnotationsVersion,
     };
   }
 }
@@ -6586,7 +6562,7 @@ class VolumeLayerInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final layers = this.layers;
-    return {'layers': ?layers};
+    return {if (layers != null) 'layers': layers};
   }
 }
 
@@ -6602,7 +6578,7 @@ class VolumeRecommendedInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final explanation = this.explanation;
-    return {'explanation': ?explanation};
+    return {if (explanation != null) 'explanation': explanation};
   }
 }
 
@@ -6631,7 +6607,7 @@ class VolumeSaleInfoListPrice {
   core.Map<core.String, core.dynamic> toJson() {
     final amount = this.amount;
     final currencyCode = this.currencyCode;
-    return {'amount': ?amount, 'currencyCode': ?currencyCode};
+    return {if (amount != null) 'amount': amount, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -6651,7 +6627,7 @@ class VolumeSaleInfoOffersListPrice {
   core.Map<core.String, core.dynamic> toJson() {
     final amountInMicros = this.amountInMicros;
     final currencyCode = this.currencyCode;
-    return {'amountInMicros': ?amountInMicros, 'currencyCode': ?currencyCode};
+    return {if (amountInMicros != null) 'amountInMicros': amountInMicros, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -6671,7 +6647,7 @@ class VolumeSaleInfoOffersRentalDuration {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final unit = this.unit;
-    return {'count': ?count, 'unit': ?unit};
+    return {if (count != null) 'count': count, if (unit != null) 'unit': unit};
   }
 }
 
@@ -6691,7 +6667,7 @@ class VolumeSaleInfoOffersRetailPrice {
   core.Map<core.String, core.dynamic> toJson() {
     final amountInMicros = this.amountInMicros;
     final currencyCode = this.currencyCode;
-    return {'amountInMicros': ?amountInMicros, 'currencyCode': ?currencyCode};
+    return {if (amountInMicros != null) 'amountInMicros': amountInMicros, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -6747,11 +6723,11 @@ class VolumeSaleInfoOffers {
     final rentalDuration = this.rentalDuration;
     final retailPrice = this.retailPrice;
     return {
-      'finskyOfferType': ?finskyOfferType,
-      'giftable': ?giftable,
-      'listPrice': ?listPrice,
-      'rentalDuration': ?rentalDuration,
-      'retailPrice': ?retailPrice,
+      if (finskyOfferType != null) 'finskyOfferType': finskyOfferType,
+      if (giftable != null) 'giftable': giftable,
+      if (listPrice != null) 'listPrice': listPrice,
+      if (rentalDuration != null) 'rentalDuration': rentalDuration,
+      if (retailPrice != null) 'retailPrice': retailPrice,
     };
   }
 }
@@ -6782,7 +6758,7 @@ class VolumeSaleInfoRetailPrice {
   core.Map<core.String, core.dynamic> toJson() {
     final amount = this.amount;
     final currencyCode = this.currencyCode;
-    return {'amount': ?amount, 'currencyCode': ?currencyCode};
+    return {if (amount != null) 'amount': amount, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -6878,14 +6854,14 @@ class VolumeSaleInfo {
     final retailPrice = this.retailPrice;
     final saleability = this.saleability;
     return {
-      'buyLink': ?buyLink,
-      'country': ?country,
-      'isEbook': ?isEbook,
-      'listPrice': ?listPrice,
-      'offers': ?offers,
-      'onSaleDate': ?onSaleDate,
-      'retailPrice': ?retailPrice,
-      'saleability': ?saleability,
+      if (buyLink != null) 'buyLink': buyLink,
+      if (country != null) 'country': country,
+      if (isEbook != null) 'isEbook': isEbook,
+      if (listPrice != null) 'listPrice': listPrice,
+      if (offers != null) 'offers': offers,
+      if (onSaleDate != null) 'onSaleDate': onSaleDate,
+      if (retailPrice != null) 'retailPrice': retailPrice,
+      if (saleability != null) 'saleability': saleability,
     };
   }
 }
@@ -6902,7 +6878,7 @@ class VolumeSearchInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final textSnippet = this.textSnippet;
-    return {'textSnippet': ?textSnippet};
+    return {if (textSnippet != null) 'textSnippet': textSnippet};
   }
 }
 
@@ -6934,10 +6910,10 @@ class VolumeUserInfoCopy {
     final remainingCharacterCount = this.remainingCharacterCount;
     final updated = this.updated;
     return {
-      'allowedCharacterCount': ?allowedCharacterCount,
-      'limitType': ?limitType,
-      'remainingCharacterCount': ?remainingCharacterCount,
-      'updated': ?updated,
+      if (allowedCharacterCount != null) 'allowedCharacterCount': allowedCharacterCount,
+      if (limitType != null) 'limitType': limitType,
+      if (remainingCharacterCount != null) 'remainingCharacterCount': remainingCharacterCount,
+      if (updated != null) 'updated': updated,
     };
   }
 }
@@ -6975,9 +6951,9 @@ class VolumeUserInfoFamilySharing {
     final isSharingAllowed = this.isSharingAllowed;
     final isSharingDisabledByFop = this.isSharingDisabledByFop;
     return {
-      'familyRole': ?familyRole,
-      'isSharingAllowed': ?isSharingAllowed,
-      'isSharingDisabledByFop': ?isSharingDisabledByFop,
+      if (familyRole != null) 'familyRole': familyRole,
+      if (isSharingAllowed != null) 'isSharingAllowed': isSharingAllowed,
+      if (isSharingDisabledByFop != null) 'isSharingDisabledByFop': isSharingDisabledByFop,
     };
   }
 }
@@ -6998,7 +6974,7 @@ class VolumeUserInfoRentalPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final endUtcSec = this.endUtcSec;
     final startUtcSec = this.startUtcSec;
-    return {'endUtcSec': ?endUtcSec, 'startUtcSec': ?startUtcSec};
+    return {if (endUtcSec != null) 'endUtcSec': endUtcSec, if (startUtcSec != null) 'startUtcSec': startUtcSec};
   }
 }
 
@@ -7012,7 +6988,7 @@ class VolumeUserInfoUserUploadedVolumeInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final processingState = this.processingState;
-    return {'processingState': ?processingState};
+    return {if (processingState != null) 'processingState': processingState};
   }
 }
 
@@ -7181,25 +7157,25 @@ class VolumeUserInfo {
     final updated = this.updated;
     final userUploadedVolumeInfo = this.userUploadedVolumeInfo;
     return {
-      'acquiredTime': ?acquiredTime,
-      'acquisitionType': ?acquisitionType,
-      'copy': ?copy,
-      'entitlementType': ?entitlementType,
-      'familySharing': ?familySharing,
-      'isFamilySharedFromUser': ?isFamilySharedFromUser,
-      'isFamilySharedToUser': ?isFamilySharedToUser,
-      'isFamilySharingAllowed': ?isFamilySharingAllowed,
-      'isFamilySharingDisabledByFop': ?isFamilySharingDisabledByFop,
-      'isInMyBooks': ?isInMyBooks,
-      'isPreordered': ?isPreordered,
-      'isPurchased': ?isPurchased,
-      'isUploaded': ?isUploaded,
-      'readingPosition': ?readingPosition,
-      'rentalPeriod': ?rentalPeriod,
-      'rentalState': ?rentalState,
-      'review': ?review,
-      'updated': ?updated,
-      'userUploadedVolumeInfo': ?userUploadedVolumeInfo,
+      if (acquiredTime != null) 'acquiredTime': acquiredTime,
+      if (acquisitionType != null) 'acquisitionType': acquisitionType,
+      if (copy != null) 'copy': copy,
+      if (entitlementType != null) 'entitlementType': entitlementType,
+      if (familySharing != null) 'familySharing': familySharing,
+      if (isFamilySharedFromUser != null) 'isFamilySharedFromUser': isFamilySharedFromUser,
+      if (isFamilySharedToUser != null) 'isFamilySharedToUser': isFamilySharedToUser,
+      if (isFamilySharingAllowed != null) 'isFamilySharingAllowed': isFamilySharingAllowed,
+      if (isFamilySharingDisabledByFop != null) 'isFamilySharingDisabledByFop': isFamilySharingDisabledByFop,
+      if (isInMyBooks != null) 'isInMyBooks': isInMyBooks,
+      if (isPreordered != null) 'isPreordered': isPreordered,
+      if (isPurchased != null) 'isPurchased': isPurchased,
+      if (isUploaded != null) 'isUploaded': isUploaded,
+      if (readingPosition != null) 'readingPosition': readingPosition,
+      if (rentalPeriod != null) 'rentalPeriod': rentalPeriod,
+      if (rentalState != null) 'rentalState': rentalState,
+      if (review != null) 'review': review,
+      if (updated != null) 'updated': updated,
+      if (userUploadedVolumeInfo != null) 'userUploadedVolumeInfo': userUploadedVolumeInfo,
     };
   }
 }
@@ -7228,7 +7204,7 @@ class VolumeVolumeInfoDimensions {
     final height = this.height;
     final thickness = this.thickness;
     final width = this.width;
-    return {'height': ?height, 'thickness': ?thickness, 'width': ?width};
+    return {if (height != null) 'height': height, if (thickness != null) 'thickness': thickness, if (width != null) 'width': width};
   }
 }
 
@@ -7293,12 +7269,12 @@ class VolumeVolumeInfoImageLinks {
     final smallThumbnail = this.smallThumbnail;
     final thumbnail = this.thumbnail;
     return {
-      'extraLarge': ?extraLarge,
-      'large': ?large,
-      'medium': ?medium,
-      'small': ?small,
-      'smallThumbnail': ?smallThumbnail,
-      'thumbnail': ?thumbnail,
+      if (extraLarge != null) 'extraLarge': extraLarge,
+      if (large != null) 'large': large,
+      if (medium != null) 'medium': medium,
+      if (small != null) 'small': small,
+      if (smallThumbnail != null) 'smallThumbnail': smallThumbnail,
+      if (thumbnail != null) 'thumbnail': thumbnail,
     };
   }
 }
@@ -7323,7 +7299,7 @@ class VolumeVolumeInfoIndustryIdentifiers {
   core.Map<core.String, core.dynamic> toJson() {
     final identifier = this.identifier;
     final type = this.type;
-    return {'identifier': ?identifier, 'type': ?type};
+    return {if (identifier != null) 'identifier': identifier, if (type != null) 'type': type};
   }
 }
 
@@ -7355,10 +7331,10 @@ class VolumeVolumeInfoPanelizationSummary {
     final epubBubbleVersion = this.epubBubbleVersion;
     final imageBubbleVersion = this.imageBubbleVersion;
     return {
-      'containsEpubBubbles': ?containsEpubBubbles,
-      'containsImageBubbles': ?containsImageBubbles,
-      'epubBubbleVersion': ?epubBubbleVersion,
-      'imageBubbleVersion': ?imageBubbleVersion,
+      if (containsEpubBubbles != null) 'containsEpubBubbles': containsEpubBubbles,
+      if (containsImageBubbles != null) 'containsImageBubbles': containsImageBubbles,
+      if (epubBubbleVersion != null) 'epubBubbleVersion': epubBubbleVersion,
+      if (imageBubbleVersion != null) 'imageBubbleVersion': imageBubbleVersion,
     };
   }
 }
@@ -7379,7 +7355,7 @@ class VolumeVolumeInfoReadingModes {
   core.Map<core.String, core.dynamic> toJson() {
     final image = this.image;
     final text = this.text;
-    return {'image': ?image, 'text': ?text};
+    return {if (image != null) 'image': image, if (text != null) 'text': text};
   }
 }
 
@@ -7619,34 +7595,34 @@ class VolumeVolumeInfo {
     final subtitle = this.subtitle;
     final title = this.title;
     return {
-      'allowAnonLogging': ?allowAnonLogging,
-      'authors': ?authors,
-      'averageRating': ?averageRating,
-      'canonicalVolumeLink': ?canonicalVolumeLink,
-      'categories': ?categories,
-      'comicsContent': ?comicsContent,
-      'contentVersion': ?contentVersion,
-      'description': ?description,
-      'dimensions': ?dimensions,
-      'imageLinks': ?imageLinks,
-      'industryIdentifiers': ?industryIdentifiers,
-      'infoLink': ?infoLink,
-      'language': ?language,
-      'mainCategory': ?mainCategory,
-      'maturityRating': ?maturityRating,
-      'pageCount': ?pageCount,
-      'panelizationSummary': ?panelizationSummary,
-      'previewLink': ?previewLink,
-      'printType': ?printType,
-      'printedPageCount': ?printedPageCount,
-      'publishedDate': ?publishedDate,
-      'publisher': ?publisher,
-      'ratingsCount': ?ratingsCount,
-      'readingModes': ?readingModes,
-      'samplePageCount': ?samplePageCount,
-      'seriesInfo': ?seriesInfo,
-      'subtitle': ?subtitle,
-      'title': ?title,
+      if (allowAnonLogging != null) 'allowAnonLogging': allowAnonLogging,
+      if (authors != null) 'authors': authors,
+      if (averageRating != null) 'averageRating': averageRating,
+      if (canonicalVolumeLink != null) 'canonicalVolumeLink': canonicalVolumeLink,
+      if (categories != null) 'categories': categories,
+      if (comicsContent != null) 'comicsContent': comicsContent,
+      if (contentVersion != null) 'contentVersion': contentVersion,
+      if (description != null) 'description': description,
+      if (dimensions != null) 'dimensions': dimensions,
+      if (imageLinks != null) 'imageLinks': imageLinks,
+      if (industryIdentifiers != null) 'industryIdentifiers': industryIdentifiers,
+      if (infoLink != null) 'infoLink': infoLink,
+      if (language != null) 'language': language,
+      if (mainCategory != null) 'mainCategory': mainCategory,
+      if (maturityRating != null) 'maturityRating': maturityRating,
+      if (pageCount != null) 'pageCount': pageCount,
+      if (panelizationSummary != null) 'panelizationSummary': panelizationSummary,
+      if (previewLink != null) 'previewLink': previewLink,
+      if (printType != null) 'printType': printType,
+      if (printedPageCount != null) 'printedPageCount': printedPageCount,
+      if (publishedDate != null) 'publishedDate': publishedDate,
+      if (publisher != null) 'publisher': publisher,
+      if (ratingsCount != null) 'ratingsCount': ratingsCount,
+      if (readingModes != null) 'readingModes': readingModes,
+      if (samplePageCount != null) 'samplePageCount': samplePageCount,
+      if (seriesInfo != null) 'seriesInfo': seriesInfo,
+      if (subtitle != null) 'subtitle': subtitle,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -7773,17 +7749,17 @@ class Volume {
     final userInfo = this.userInfo;
     final volumeInfo = this.volumeInfo;
     return {
-      'accessInfo': ?accessInfo,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'layerInfo': ?layerInfo,
-      'recommendedInfo': ?recommendedInfo,
-      'saleInfo': ?saleInfo,
-      'searchInfo': ?searchInfo,
-      'selfLink': ?selfLink,
-      'userInfo': ?userInfo,
-      'volumeInfo': ?volumeInfo,
+      if (accessInfo != null) 'accessInfo': accessInfo,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (layerInfo != null) 'layerInfo': layerInfo,
+      if (recommendedInfo != null) 'recommendedInfo': recommendedInfo,
+      if (saleInfo != null) 'saleInfo': saleInfo,
+      if (searchInfo != null) 'searchInfo': searchInfo,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (userInfo != null) 'userInfo': userInfo,
+      if (volumeInfo != null) 'volumeInfo': volumeInfo,
     };
   }
 }
@@ -7814,7 +7790,7 @@ class Volume2 {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7865,10 +7841,10 @@ class VolumeannotationContentRanges {
     final gbImageRange = this.gbImageRange;
     final gbTextRange = this.gbTextRange;
     return {
-      'cfiRange': ?cfiRange,
-      'contentVersion': ?contentVersion,
-      'gbImageRange': ?gbImageRange,
-      'gbTextRange': ?gbTextRange,
+      if (cfiRange != null) 'cfiRange': cfiRange,
+      if (contentVersion != null) 'contentVersion': contentVersion,
+      if (gbImageRange != null) 'gbImageRange': gbImageRange,
+      if (gbTextRange != null) 'gbTextRange': gbTextRange,
     };
   }
 }
@@ -7975,20 +7951,20 @@ class Volumeannotation {
     final updated = this.updated;
     final volumeId = this.volumeId;
     return {
-      'annotationDataId': ?annotationDataId,
-      'annotationDataLink': ?annotationDataLink,
-      'annotationType': ?annotationType,
-      'contentRanges': ?contentRanges,
-      'data': ?data,
-      'deleted': ?deleted,
-      'id': ?id,
-      'kind': ?kind,
-      'layerId': ?layerId,
-      'pageIds': ?pageIds,
-      'selectedText': ?selectedText,
-      'selfLink': ?selfLink,
-      'updated': ?updated,
-      'volumeId': ?volumeId,
+      if (annotationDataId != null) 'annotationDataId': annotationDataId,
+      if (annotationDataLink != null) 'annotationDataLink': annotationDataLink,
+      if (annotationType != null) 'annotationType': annotationType,
+      if (contentRanges != null) 'contentRanges': contentRanges,
+      if (data != null) 'data': data,
+      if (deleted != null) 'deleted': deleted,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (layerId != null) 'layerId': layerId,
+      if (pageIds != null) 'pageIds': pageIds,
+      if (selectedText != null) 'selectedText': selectedText,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updated != null) 'updated': updated,
+      if (volumeId != null) 'volumeId': volumeId,
     };
   }
 }
@@ -8046,11 +8022,11 @@ class Volumeannotations {
     final totalItems = this.totalItems;
     final version = this.version;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'totalItems': ?totalItems,
-      'version': ?version,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (totalItems != null) 'totalItems': totalItems,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -8086,7 +8062,7 @@ class Volumes {
     final items = this.items;
     final kind = this.kind;
     final totalItems = this.totalItems;
-    return {'items': ?items, 'kind': ?kind, 'totalItems': ?totalItems};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (totalItems != null) 'totalItems': totalItems};
   }
 }
 
@@ -8109,8 +8085,8 @@ class VolumeseriesinfoVolumeSeriesIssue {
     final issueDisplayNumber = this.issueDisplayNumber;
     final issueOrderNumber = this.issueOrderNumber;
     return {
-      'issueDisplayNumber': ?issueDisplayNumber,
-      'issueOrderNumber': ?issueOrderNumber,
+      if (issueDisplayNumber != null) 'issueDisplayNumber': issueDisplayNumber,
+      if (issueOrderNumber != null) 'issueOrderNumber': issueOrderNumber,
     };
   }
 }
@@ -8159,10 +8135,10 @@ class VolumeseriesinfoVolumeSeries {
     final seriesBookType = this.seriesBookType;
     final seriesId = this.seriesId;
     return {
-      'issue': ?issue,
-      'orderNumber': ?orderNumber,
-      'seriesBookType': ?seriesBookType,
-      'seriesId': ?seriesId,
+      if (issue != null) 'issue': issue,
+      if (orderNumber != null) 'orderNumber': orderNumber,
+      if (seriesBookType != null) 'seriesBookType': seriesBookType,
+      if (seriesId != null) 'seriesId': seriesId,
     };
   }
 }
@@ -8208,10 +8184,10 @@ class Volumeseriesinfo {
     final shortSeriesBookTitle = this.shortSeriesBookTitle;
     final volumeSeries = this.volumeSeries;
     return {
-      'bookDisplayNumber': ?bookDisplayNumber,
-      'kind': ?kind,
-      'shortSeriesBookTitle': ?shortSeriesBookTitle,
-      'volumeSeries': ?volumeSeries,
+      if (bookDisplayNumber != null) 'bookDisplayNumber': bookDisplayNumber,
+      if (kind != null) 'kind': kind,
+      if (shortSeriesBookTitle != null) 'shortSeriesBookTitle': shortSeriesBookTitle,
+      if (volumeSeries != null) 'volumeSeries': volumeSeries,
     };
   }
 }

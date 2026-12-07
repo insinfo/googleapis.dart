@@ -45,13 +45,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Firebase App Check works alongside other Firebase services to help protect
@@ -116,7 +116,7 @@ class JwksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -171,7 +171,7 @@ class OauthClientsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -226,7 +226,7 @@ class OauthClientsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -278,7 +278,7 @@ class OauthClientsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$app') + ':exchangeDebugToken';
@@ -330,7 +330,7 @@ class OauthClientsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -409,7 +409,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -464,7 +464,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -514,7 +514,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$app') + ':exchangeCustomToken';
@@ -565,7 +565,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$app') + ':exchangeDebugToken';
@@ -615,7 +615,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -666,7 +666,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -717,7 +717,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -769,7 +769,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -822,7 +822,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -876,7 +876,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -930,7 +930,7 @@ class ProjectsAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$app') + ':mintAppCheckToken';
@@ -987,8 +987,8 @@ class ProjectsAppsAppAttestConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1030,7 +1030,7 @@ class ProjectsAppsAppAttestConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1080,8 +1080,8 @@ class ProjectsAppsAppAttestConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1136,7 +1136,7 @@ class ProjectsAppsDebugTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/debugTokens';
@@ -1190,8 +1190,8 @@ class ProjectsAppsDebugTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1234,7 +1234,7 @@ class ProjectsAppsDebugTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1289,9 +1289,9 @@ class ProjectsAppsDebugTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/debugTokens';
@@ -1343,8 +1343,8 @@ class ProjectsAppsDebugTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1404,8 +1404,8 @@ class ProjectsAppsDeviceCheckConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1451,7 +1451,7 @@ class ProjectsAppsDeviceCheckConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1503,8 +1503,8 @@ class ProjectsAppsDeviceCheckConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1561,8 +1561,8 @@ class ProjectsAppsPlayIntegrityConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1605,7 +1605,7 @@ class ProjectsAppsPlayIntegrityConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1656,8 +1656,8 @@ class ProjectsAppsPlayIntegrityConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1717,8 +1717,8 @@ class ProjectsAppsRecaptchaEnterpriseConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1761,7 +1761,7 @@ class ProjectsAppsRecaptchaEnterpriseConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1812,8 +1812,8 @@ class ProjectsAppsRecaptchaEnterpriseConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1873,8 +1873,8 @@ class ProjectsAppsRecaptchaV3ConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'names': ?names,
-      'fields': ?$fields == null ? null : [$fields],
+      if (names != null) 'names': names,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1920,7 +1920,7 @@ class ProjectsAppsRecaptchaV3ConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1972,8 +1972,8 @@ class ProjectsAppsRecaptchaV3ConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2027,7 +2027,7 @@ class ProjectsServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2069,7 +2069,7 @@ class ProjectsServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2124,9 +2124,9 @@ class ProjectsServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/services';
@@ -2189,8 +2189,8 @@ class ProjectsServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2244,7 +2244,7 @@ class ProjectsServicesResourcePoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2293,7 +2293,7 @@ class ProjectsServicesResourcePoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/resourcePolicies';
@@ -2344,8 +2344,8 @@ class ProjectsServicesResourcePoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2387,7 +2387,7 @@ class ProjectsServicesResourcePoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2454,10 +2454,10 @@ class ProjectsServicesResourcePoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/resourcePolicies';
@@ -2509,8 +2509,8 @@ class ProjectsServicesResourcePoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2560,7 +2560,7 @@ class GoogleFirebaseAppcheckV1AppAttestConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final tokenTtl = this.tokenTtl;
-    return {'name': ?name, 'tokenTtl': ?tokenTtl};
+    return {if (name != null) 'name': name, if (tokenTtl != null) 'tokenTtl': tokenTtl};
   }
 }
 
@@ -2595,7 +2595,7 @@ class GoogleFirebaseAppcheckV1AppCheckToken {
   core.Map<core.String, core.dynamic> toJson() {
     final token = this.token;
     final ttl = this.ttl;
-    return {'token': ?token, 'ttl': ?ttl};
+    return {if (token != null) 'token': token, if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -2620,7 +2620,7 @@ class GoogleFirebaseAppcheckV1BatchGetAppAttestConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configs = this.configs;
-    return {'configs': ?configs};
+    return {if (configs != null) 'configs': configs};
   }
 }
 
@@ -2645,7 +2645,7 @@ class GoogleFirebaseAppcheckV1BatchGetDeviceCheckConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configs = this.configs;
-    return {'configs': ?configs};
+    return {if (configs != null) 'configs': configs};
   }
 }
 
@@ -2670,7 +2670,7 @@ class GoogleFirebaseAppcheckV1BatchGetPlayIntegrityConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configs = this.configs;
-    return {'configs': ?configs};
+    return {if (configs != null) 'configs': configs};
   }
 }
 
@@ -2698,7 +2698,7 @@ class GoogleFirebaseAppcheckV1BatchGetRecaptchaEnterpriseConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configs = this.configs;
-    return {'configs': ?configs};
+    return {if (configs != null) 'configs': configs};
   }
 }
 
@@ -2723,7 +2723,7 @@ class GoogleFirebaseAppcheckV1BatchGetRecaptchaV3ConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final configs = this.configs;
-    return {'configs': ?configs};
+    return {if (configs != null) 'configs': configs};
   }
 }
 
@@ -2768,7 +2768,7 @@ class GoogleFirebaseAppcheckV1BatchUpdateResourcePoliciesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final updateMask = this.updateMask;
-    return {'requests': ?requests, 'updateMask': ?updateMask};
+    return {if (requests != null) 'requests': requests, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2795,7 +2795,7 @@ class GoogleFirebaseAppcheckV1BatchUpdateResourcePoliciesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourcePolicies = this.resourcePolicies;
-    return {'resourcePolicies': ?resourcePolicies};
+    return {if (resourcePolicies != null) 'resourcePolicies': resourcePolicies};
   }
 }
 
@@ -2837,7 +2837,7 @@ class GoogleFirebaseAppcheckV1BatchUpdateServicesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final updateMask = this.updateMask;
-    return {'requests': ?requests, 'updateMask': ?updateMask};
+    return {if (requests != null) 'requests': requests, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2861,7 +2861,7 @@ class GoogleFirebaseAppcheckV1BatchUpdateServicesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final services = this.services;
-    return {'services': ?services};
+    return {if (services != null) 'services': services};
   }
 }
 
@@ -2932,11 +2932,11 @@ class GoogleFirebaseAppcheckV1DebugToken {
     final token = this.token;
     final updateTime = this.updateTime;
     return {
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'name': ?name,
-      'token': ?token,
-      'updateTime': ?updateTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (token != null) 'token': token,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -3010,11 +3010,11 @@ class GoogleFirebaseAppcheckV1DeviceCheckConfig {
     final privateKeySet = this.privateKeySet;
     final tokenTtl = this.tokenTtl;
     return {
-      'keyId': ?keyId,
-      'name': ?name,
-      'privateKey': ?privateKey,
-      'privateKeySet': ?privateKeySet,
-      'tokenTtl': ?tokenTtl,
+      if (keyId != null) 'keyId': keyId,
+      if (name != null) 'name': name,
+      if (privateKey != null) 'privateKey': privateKey,
+      if (privateKeySet != null) 'privateKeySet': privateKeySet,
+      if (tokenTtl != null) 'tokenTtl': tokenTtl,
     };
   }
 }
@@ -3090,10 +3090,10 @@ class GoogleFirebaseAppcheckV1ExchangeAppAttestAssertionRequest {
     final challenge = this.challenge;
     final limitedUse = this.limitedUse;
     return {
-      'artifact': ?artifact,
-      'assertion': ?assertion,
-      'challenge': ?challenge,
-      'limitedUse': ?limitedUse,
+      if (artifact != null) 'artifact': artifact,
+      if (assertion != null) 'assertion': assertion,
+      if (challenge != null) 'challenge': challenge,
+      if (limitedUse != null) 'limitedUse': limitedUse,
     };
   }
 }
@@ -3172,10 +3172,10 @@ class GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationRequest {
     final keyId = this.keyId;
     final limitedUse = this.limitedUse;
     return {
-      'attestationStatement': ?attestationStatement,
-      'challenge': ?challenge,
-      'keyId': ?keyId,
-      'limitedUse': ?limitedUse,
+      if (attestationStatement != null) 'attestationStatement': attestationStatement,
+      if (challenge != null) 'challenge': challenge,
+      if (keyId != null) 'keyId': keyId,
+      if (limitedUse != null) 'limitedUse': limitedUse,
     };
   }
 }
@@ -3216,7 +3216,7 @@ class GoogleFirebaseAppcheckV1ExchangeAppAttestAttestationResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final appCheckToken = this.appCheckToken;
     final artifact = this.artifact;
-    return {'appCheckToken': ?appCheckToken, 'artifact': ?artifact};
+    return {if (appCheckToken != null) 'appCheckToken': appCheckToken, if (artifact != null) 'artifact': artifact};
   }
 }
 
@@ -3273,9 +3273,9 @@ class GoogleFirebaseAppcheckV1ExchangeCustomTokenRequest {
     final jti = this.jti;
     final limitedUse = this.limitedUse;
     return {
-      'customToken': ?customToken,
-      'jti': ?jti,
-      'limitedUse': ?limitedUse,
+      if (customToken != null) 'customToken': customToken,
+      if (jti != null) 'jti': jti,
+      if (limitedUse != null) 'limitedUse': limitedUse,
     };
   }
 }
@@ -3311,7 +3311,7 @@ class GoogleFirebaseAppcheckV1ExchangeDebugTokenRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final debugToken = this.debugToken;
     final limitedUse = this.limitedUse;
-    return {'debugToken': ?debugToken, 'limitedUse': ?limitedUse};
+    return {if (debugToken != null) 'debugToken': debugToken, if (limitedUse != null) 'limitedUse': limitedUse};
   }
 }
 
@@ -3347,7 +3347,7 @@ class GoogleFirebaseAppcheckV1ExchangeDeviceCheckTokenRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final deviceToken = this.deviceToken;
     final limitedUse = this.limitedUse;
-    return {'deviceToken': ?deviceToken, 'limitedUse': ?limitedUse};
+    return {if (deviceToken != null) 'deviceToken': deviceToken, if (limitedUse != null) 'limitedUse': limitedUse};
   }
 }
 
@@ -3383,8 +3383,8 @@ class GoogleFirebaseAppcheckV1ExchangePlayIntegrityTokenRequest {
     final limitedUse = this.limitedUse;
     final playIntegrityToken = this.playIntegrityToken;
     return {
-      'limitedUse': ?limitedUse,
-      'playIntegrityToken': ?playIntegrityToken,
+      if (limitedUse != null) 'limitedUse': limitedUse,
+      if (playIntegrityToken != null) 'playIntegrityToken': playIntegrityToken,
     };
   }
 }
@@ -3421,8 +3421,8 @@ class GoogleFirebaseAppcheckV1ExchangeRecaptchaEnterpriseTokenRequest {
     final limitedUse = this.limitedUse;
     final recaptchaEnterpriseToken = this.recaptchaEnterpriseToken;
     return {
-      'limitedUse': ?limitedUse,
-      'recaptchaEnterpriseToken': ?recaptchaEnterpriseToken,
+      if (limitedUse != null) 'limitedUse': limitedUse,
+      if (recaptchaEnterpriseToken != null) 'recaptchaEnterpriseToken': recaptchaEnterpriseToken,
     };
   }
 }
@@ -3457,7 +3457,7 @@ class GoogleFirebaseAppcheckV1ExchangeRecaptchaV3TokenRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final limitedUse = this.limitedUse;
     final recaptchaV3Token = this.recaptchaV3Token;
-    return {'limitedUse': ?limitedUse, 'recaptchaV3Token': ?recaptchaV3Token};
+    return {if (limitedUse != null) 'limitedUse': limitedUse, if (recaptchaV3Token != null) 'recaptchaV3Token': recaptchaV3Token};
   }
 }
 
@@ -3499,7 +3499,7 @@ class GoogleFirebaseAppcheckV1GenerateAppAttestChallengeResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final challenge = this.challenge;
     final ttl = this.ttl;
-    return {'challenge': ?challenge, 'ttl': ?ttl};
+    return {if (challenge != null) 'challenge': challenge, if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -3535,7 +3535,7 @@ class GoogleFirebaseAppcheckV1GeneratePlayIntegrityChallengeResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final challenge = this.challenge;
     final ttl = this.ttl;
-    return {'challenge': ?challenge, 'ttl': ?ttl};
+    return {if (challenge != null) 'challenge': challenge, if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -3563,7 +3563,7 @@ class GoogleFirebaseAppcheckV1LimitedUseConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final jti = this.jti;
-    return {'jti': ?jti};
+    return {if (jti != null) 'jti': jti};
   }
 }
 
@@ -3601,7 +3601,7 @@ class GoogleFirebaseAppcheckV1ListDebugTokensResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final debugTokens = this.debugTokens;
     final nextPageToken = this.nextPageToken;
-    return {'debugTokens': ?debugTokens, 'nextPageToken': ?nextPageToken};
+    return {if (debugTokens != null) 'debugTokens': debugTokens, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3640,8 +3640,8 @@ class GoogleFirebaseAppcheckV1ListResourcePoliciesResponse {
     final nextPageToken = this.nextPageToken;
     final resourcePolicies = this.resourcePolicies;
     return {
-      'nextPageToken': ?nextPageToken,
-      'resourcePolicies': ?resourcePolicies,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (resourcePolicies != null) 'resourcePolicies': resourcePolicies,
     };
   }
 }
@@ -3680,7 +3680,7 @@ class GoogleFirebaseAppcheckV1ListServicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final services = this.services;
-    return {'nextPageToken': ?nextPageToken, 'services': ?services};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (services != null) 'services': services};
   }
 }
 
@@ -3719,7 +3719,7 @@ class GoogleFirebaseAppcheckV1MintAppCheckTokenRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final limitedUseConfig = this.limitedUseConfig;
     final tokenTtl = this.tokenTtl;
-    return {'limitedUseConfig': ?limitedUseConfig, 'tokenTtl': ?tokenTtl};
+    return {if (limitedUseConfig != null) 'limitedUseConfig': limitedUseConfig, if (tokenTtl != null) 'tokenTtl': tokenTtl};
   }
 }
 
@@ -3754,7 +3754,7 @@ class GoogleFirebaseAppcheckV1MintAppCheckTokenResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final token = this.token;
     final ttl = this.ttl;
-    return {'token': ?token, 'ttl': ?ttl};
+    return {if (token != null) 'token': token, if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -3856,11 +3856,11 @@ class GoogleFirebaseAppcheckV1PlayIntegrityConfig {
     final name = this.name;
     final tokenTtl = this.tokenTtl;
     return {
-      'accountDetails': ?accountDetails,
-      'appIntegrity': ?appIntegrity,
-      'deviceIntegrity': ?deviceIntegrity,
-      'name': ?name,
-      'tokenTtl': ?tokenTtl,
+      if (accountDetails != null) 'accountDetails': accountDetails,
+      if (appIntegrity != null) 'appIntegrity': appIntegrity,
+      if (deviceIntegrity != null) 'deviceIntegrity': deviceIntegrity,
+      if (name != null) 'name': name,
+      if (tokenTtl != null) 'tokenTtl': tokenTtl,
     };
   }
 }
@@ -3896,7 +3896,7 @@ class GoogleFirebaseAppcheckV1PlayIntegrityConfigAccountDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requireLicensed = this.requireLicensed;
-    return {'requireLicensed': ?requireLicensed};
+    return {if (requireLicensed != null) 'requireLicensed': requireLicensed};
   }
 }
 
@@ -3938,7 +3938,7 @@ class GoogleFirebaseAppcheckV1PlayIntegrityConfigAppIntegrity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowUnrecognizedVersion = this.allowUnrecognizedVersion;
-    return {'allowUnrecognizedVersion': ?allowUnrecognizedVersion};
+    return {if (allowUnrecognizedVersion != null) 'allowUnrecognizedVersion': allowUnrecognizedVersion};
   }
 }
 
@@ -4018,7 +4018,7 @@ class GoogleFirebaseAppcheckV1PlayIntegrityConfigDeviceIntegrity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final minDeviceRecognitionLevel = this.minDeviceRecognitionLevel;
-    return {'minDeviceRecognitionLevel': ?minDeviceRecognitionLevel};
+    return {if (minDeviceRecognitionLevel != null) 'minDeviceRecognitionLevel': minDeviceRecognitionLevel};
   }
 }
 
@@ -4077,12 +4077,12 @@ class GoogleFirebaseAppcheckV1PublicJwk {
     final n = this.n;
     final use = this.use;
     return {
-      'alg': ?alg,
-      'e': ?e,
-      'kid': ?kid,
-      'kty': ?kty,
-      'n': ?n,
-      'use': ?use,
+      if (alg != null) 'alg': alg,
+      if (e != null) 'e': e,
+      if (kid != null) 'kid': kid,
+      if (kty != null) 'kty': kty,
+      if (n != null) 'n': n,
+      if (use != null) 'use': use,
     };
   }
 }
@@ -4115,7 +4115,7 @@ class GoogleFirebaseAppcheckV1PublicJwkSet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keys = this.keys;
-    return {'keys': ?keys};
+    return {if (keys != null) 'keys': keys};
   }
 }
 
@@ -4182,10 +4182,10 @@ class GoogleFirebaseAppcheckV1RecaptchaEnterpriseConfig {
     final siteKey = this.siteKey;
     final tokenTtl = this.tokenTtl;
     return {
-      'name': ?name,
-      'riskAnalysis': ?riskAnalysis,
-      'siteKey': ?siteKey,
-      'tokenTtl': ?tokenTtl,
+      if (name != null) 'name': name,
+      if (riskAnalysis != null) 'riskAnalysis': riskAnalysis,
+      if (siteKey != null) 'siteKey': siteKey,
+      if (tokenTtl != null) 'tokenTtl': tokenTtl,
     };
   }
 }
@@ -4216,7 +4216,7 @@ class GoogleFirebaseAppcheckV1RecaptchaEnterpriseConfigRiskAnalysis {
 
   core.Map<core.String, core.dynamic> toJson() {
     final minValidScore = this.minValidScore;
-    return {'minValidScore': ?minValidScore};
+    return {if (minValidScore != null) 'minValidScore': minValidScore};
   }
 }
 
@@ -4289,11 +4289,11 @@ class GoogleFirebaseAppcheckV1RecaptchaV3Config {
     final siteSecretSet = this.siteSecretSet;
     final tokenTtl = this.tokenTtl;
     return {
-      'minValidScore': ?minValidScore,
-      'name': ?name,
-      'siteSecret': ?siteSecret,
-      'siteSecretSet': ?siteSecretSet,
-      'tokenTtl': ?tokenTtl,
+      if (minValidScore != null) 'minValidScore': minValidScore,
+      if (name != null) 'name': name,
+      if (siteSecret != null) 'siteSecret': siteSecret,
+      if (siteSecretSet != null) 'siteSecretSet': siteSecretSet,
+      if (tokenTtl != null) 'tokenTtl': tokenTtl,
     };
   }
 }
@@ -4412,11 +4412,11 @@ class GoogleFirebaseAppcheckV1ResourcePolicy {
     final targetResource = this.targetResource;
     final updateTime = this.updateTime;
     return {
-      'enforcementMode': ?enforcementMode,
-      'etag': ?etag,
-      'name': ?name,
-      'targetResource': ?targetResource,
-      'updateTime': ?updateTime,
+      if (enforcementMode != null) 'enforcementMode': enforcementMode,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (targetResource != null) 'targetResource': targetResource,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4589,11 +4589,11 @@ class GoogleFirebaseAppcheckV1Service {
     final replayProtection = this.replayProtection;
     final updateTime = this.updateTime;
     return {
-      'enforcementMode': ?enforcementMode,
-      'etag': ?etag,
-      'name': ?name,
-      'replayProtection': ?replayProtection,
-      'updateTime': ?updateTime,
+      if (enforcementMode != null) 'enforcementMode': enforcementMode,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (replayProtection != null) 'replayProtection': replayProtection,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4637,7 +4637,7 @@ class GoogleFirebaseAppcheckV1UpdateResourcePolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final resourcePolicy = this.resourcePolicy;
     final updateMask = this.updateMask;
-    return {'resourcePolicy': ?resourcePolicy, 'updateMask': ?updateMask};
+    return {if (resourcePolicy != null) 'resourcePolicy': resourcePolicy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -4676,7 +4676,7 @@ class GoogleFirebaseAppcheckV1UpdateServiceRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final service = this.service;
     final updateMask = this.updateMask;
-    return {'service': ?service, 'updateMask': ?updateMask};
+    return {if (service != null) 'service': service, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 

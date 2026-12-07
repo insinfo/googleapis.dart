@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Air Quality API.
@@ -105,7 +105,7 @@ class CurrentConditionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/currentConditions:lookup';
@@ -150,7 +150,7 @@ class ForecastResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/forecast:lookup';
@@ -195,7 +195,7 @@ class HistoryResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/history:lookup';
@@ -277,7 +277,7 @@ class MapTypesHeatmapTilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -318,7 +318,7 @@ class AdditionalInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final effects = this.effects;
     final sources = this.sources;
-    return {'effects': ?effects, 'sources': ?sources};
+    return {if (effects != null) 'effects': effects, if (sources != null) 'sources': sources};
   }
 }
 
@@ -403,13 +403,13 @@ class AirQualityIndex {
     final displayName = this.displayName;
     final dominantPollutant = this.dominantPollutant;
     return {
-      'aqi': ?aqi,
-      'aqiDisplay': ?aqiDisplay,
-      'category': ?category,
-      'code': ?code,
-      'color': ?color,
-      'displayName': ?displayName,
-      'dominantPollutant': ?dominantPollutant,
+      if (aqi != null) 'aqi': aqi,
+      if (aqiDisplay != null) 'aqiDisplay': aqiDisplay,
+      if (category != null) 'category': category,
+      if (code != null) 'code': code,
+      if (color != null) 'color': color,
+      if (displayName != null) 'displayName': displayName,
+      if (dominantPollutant != null) 'dominantPollutant': dominantPollutant,
     };
   }
 }
@@ -489,7 +489,7 @@ class Concentration {
   core.Map<core.String, core.dynamic> toJson() {
     final units = this.units;
     final value = this.value;
-    return {'units': ?units, 'value': ?value};
+    return {if (units != null) 'units': units, if (value != null) 'value': value};
   }
 }
 
@@ -522,7 +522,7 @@ class CustomLocalAqi {
   core.Map<core.String, core.dynamic> toJson() {
     final aqi = this.aqi;
     final regionCode = this.regionCode;
-    return {'aqi': ?aqi, 'regionCode': ?regionCode};
+    return {if (aqi != null) 'aqi': aqi, if (regionCode != null) 'regionCode': regionCode};
   }
 }
 
@@ -583,13 +583,13 @@ class HealthRecommendations {
     final lungDiseasePopulation = this.lungDiseasePopulation;
     final pregnantWomen = this.pregnantWomen;
     return {
-      'athletes': ?athletes,
-      'children': ?children,
-      'elderly': ?elderly,
-      'generalPopulation': ?generalPopulation,
-      'heartDiseasePopulation': ?heartDiseasePopulation,
-      'lungDiseasePopulation': ?lungDiseasePopulation,
-      'pregnantWomen': ?pregnantWomen,
+      if (athletes != null) 'athletes': athletes,
+      if (children != null) 'children': children,
+      if (elderly != null) 'elderly': elderly,
+      if (generalPopulation != null) 'generalPopulation': generalPopulation,
+      if (heartDiseasePopulation != null) 'heartDiseasePopulation': heartDiseasePopulation,
+      if (lungDiseasePopulation != null) 'lungDiseasePopulation': lungDiseasePopulation,
+      if (pregnantWomen != null) 'pregnantWomen': pregnantWomen,
     };
   }
 }
@@ -665,10 +665,10 @@ class HourInfo {
     final indexes = this.indexes;
     final pollutants = this.pollutants;
     return {
-      'dateTime': ?dateTime,
-      'healthRecommendations': ?healthRecommendations,
-      'indexes': ?indexes,
-      'pollutants': ?pollutants,
+      if (dateTime != null) 'dateTime': dateTime,
+      if (healthRecommendations != null) 'healthRecommendations': healthRecommendations,
+      if (indexes != null) 'indexes': indexes,
+      if (pollutants != null) 'pollutants': pollutants,
     };
   }
 }
@@ -743,10 +743,10 @@ class HourlyForecast {
     final indexes = this.indexes;
     final pollutants = this.pollutants;
     return {
-      'dateTime': ?dateTime,
-      'healthRecommendations': ?healthRecommendations,
-      'indexes': ?indexes,
-      'pollutants': ?pollutants,
+      if (dateTime != null) 'dateTime': dateTime,
+      if (healthRecommendations != null) 'healthRecommendations': healthRecommendations,
+      if (indexes != null) 'indexes': indexes,
+      if (pollutants != null) 'pollutants': pollutants,
     };
   }
 }
@@ -885,12 +885,12 @@ class LookupCurrentConditionsRequest {
     final uaqiColorPalette = this.uaqiColorPalette;
     final universalAqi = this.universalAqi;
     return {
-      'customLocalAqis': ?customLocalAqis,
-      'extraComputations': ?extraComputations,
-      'languageCode': ?languageCode,
-      'location': ?location,
-      'uaqiColorPalette': ?uaqiColorPalette,
-      'universalAqi': ?universalAqi,
+      if (customLocalAqis != null) 'customLocalAqis': customLocalAqis,
+      if (extraComputations != null) 'extraComputations': extraComputations,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (location != null) 'location': location,
+      if (uaqiColorPalette != null) 'uaqiColorPalette': uaqiColorPalette,
+      if (universalAqi != null) 'universalAqi': universalAqi,
     };
   }
 }
@@ -971,11 +971,11 @@ class LookupCurrentConditionsResponse {
     final pollutants = this.pollutants;
     final regionCode = this.regionCode;
     return {
-      'dateTime': ?dateTime,
-      'healthRecommendations': ?healthRecommendations,
-      'indexes': ?indexes,
-      'pollutants': ?pollutants,
-      'regionCode': ?regionCode,
+      if (dateTime != null) 'dateTime': dateTime,
+      if (healthRecommendations != null) 'healthRecommendations': healthRecommendations,
+      if (indexes != null) 'indexes': indexes,
+      if (pollutants != null) 'pollutants': pollutants,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -1119,16 +1119,16 @@ class LookupForecastRequest {
     final uaqiColorPalette = this.uaqiColorPalette;
     final universalAqi = this.universalAqi;
     return {
-      'customLocalAqis': ?customLocalAqis,
-      'dateTime': ?dateTime,
-      'extraComputations': ?extraComputations,
-      'languageCode': ?languageCode,
-      'location': ?location,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'period': ?period,
-      'uaqiColorPalette': ?uaqiColorPalette,
-      'universalAqi': ?universalAqi,
+      if (customLocalAqis != null) 'customLocalAqis': customLocalAqis,
+      if (dateTime != null) 'dateTime': dateTime,
+      if (extraComputations != null) 'extraComputations': extraComputations,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (location != null) 'location': location,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (period != null) 'period': period,
+      if (uaqiColorPalette != null) 'uaqiColorPalette': uaqiColorPalette,
+      if (universalAqi != null) 'universalAqi': universalAqi,
     };
   }
 }
@@ -1181,9 +1181,9 @@ class LookupForecastResponse {
     final nextPageToken = this.nextPageToken;
     final regionCode = this.regionCode;
     return {
-      'hourlyForecasts': ?hourlyForecasts,
-      'nextPageToken': ?nextPageToken,
-      'regionCode': ?regionCode,
+      if (hourlyForecasts != null) 'hourlyForecasts': hourlyForecasts,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -1343,17 +1343,17 @@ class LookupHistoryRequest {
     final uaqiColorPalette = this.uaqiColorPalette;
     final universalAqi = this.universalAqi;
     return {
-      'customLocalAqis': ?customLocalAqis,
-      'dateTime': ?dateTime,
-      'extraComputations': ?extraComputations,
-      'hours': ?hours,
-      'languageCode': ?languageCode,
-      'location': ?location,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'period': ?period,
-      'uaqiColorPalette': ?uaqiColorPalette,
-      'universalAqi': ?universalAqi,
+      if (customLocalAqis != null) 'customLocalAqis': customLocalAqis,
+      if (dateTime != null) 'dateTime': dateTime,
+      if (extraComputations != null) 'extraComputations': extraComputations,
+      if (hours != null) 'hours': hours,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (location != null) 'location': location,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (period != null) 'period': period,
+      if (uaqiColorPalette != null) 'uaqiColorPalette': uaqiColorPalette,
+      if (universalAqi != null) 'universalAqi': universalAqi,
     };
   }
 }
@@ -1401,9 +1401,9 @@ class LookupHistoryResponse {
     final nextPageToken = this.nextPageToken;
     final regionCode = this.regionCode;
     return {
-      'hoursInfo': ?hoursInfo,
-      'nextPageToken': ?nextPageToken,
-      'regionCode': ?regionCode,
+      if (hoursInfo != null) 'hoursInfo': hoursInfo,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -1467,11 +1467,11 @@ class Pollutant {
     final displayName = this.displayName;
     final fullName = this.fullName;
     return {
-      'additionalInfo': ?additionalInfo,
-      'code': ?code,
-      'concentration': ?concentration,
-      'displayName': ?displayName,
-      'fullName': ?fullName,
+      if (additionalInfo != null) 'additionalInfo': additionalInfo,
+      if (code != null) 'code': code,
+      if (concentration != null) 'concentration': concentration,
+      if (displayName != null) 'displayName': displayName,
+      if (fullName != null) 'fullName': fullName,
     };
   }
 }

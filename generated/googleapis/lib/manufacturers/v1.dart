@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Public API for managing Manufacturer Center related data.
@@ -116,7 +116,7 @@ class AccountsLanguagesProductCertificationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -155,7 +155,7 @@ class AccountsLanguagesProductCertificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -208,9 +208,9 @@ class AccountsLanguagesProductCertificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -267,8 +267,8 @@ class AccountsLanguagesProductCertificationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -323,7 +323,7 @@ class AccountsProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -383,8 +383,8 @@ class AccountsProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'include': ?include,
-      'fields': ?$fields == null ? null : [$fields],
+      if (include != null) 'include': include,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -435,10 +435,10 @@ class AccountsProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'include': ?include,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (include != null) 'include': include,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/products';
@@ -503,7 +503,7 @@ class AccountsProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -983,48 +983,48 @@ class Attributes {
     final videoLink = this.videoLink;
     final virtualModelLink = this.virtualModelLink;
     return {
-      'additionalImageLink': ?additionalImageLink,
-      'ageGroup': ?ageGroup,
-      'brand': ?brand,
-      'capacity': ?capacity,
-      'certification': ?certification,
-      'color': ?color,
-      'count': ?count,
-      'description': ?description,
-      'disclosureDate': ?disclosureDate,
-      'excludedDestination': ?excludedDestination,
-      'featureDescription': ?featureDescription,
-      'flavor': ?flavor,
-      'format': ?format,
-      'gender': ?gender,
-      'grocery': ?grocery,
-      'gtin': ?gtin,
-      'imageLink': ?imageLink,
-      'includedDestination': ?includedDestination,
-      'intendedCountry': ?intendedCountry,
-      'itemGroupId': ?itemGroupId,
-      'material': ?material,
-      'mpn': ?mpn,
-      'nutrition': ?nutrition,
-      'pattern': ?pattern,
-      'productDetail': ?productDetail,
-      'productHighlight': ?productHighlight,
-      'productLine': ?productLine,
-      'productName': ?productName,
-      'productPageUrl': ?productPageUrl,
-      'productType': ?productType,
-      'releaseDate': ?releaseDate,
-      'richProductContent': ?richProductContent,
-      'scent': ?scent,
-      'size': ?size,
-      'sizeSystem': ?sizeSystem,
-      'sizeType': ?sizeType,
-      'suggestedRetailPrice': ?suggestedRetailPrice,
-      'targetClientId': ?targetClientId,
-      'theme': ?theme,
-      'title': ?title,
-      'videoLink': ?videoLink,
-      'virtualModelLink': ?virtualModelLink,
+      if (additionalImageLink != null) 'additionalImageLink': additionalImageLink,
+      if (ageGroup != null) 'ageGroup': ageGroup,
+      if (brand != null) 'brand': brand,
+      if (capacity != null) 'capacity': capacity,
+      if (certification != null) 'certification': certification,
+      if (color != null) 'color': color,
+      if (count != null) 'count': count,
+      if (description != null) 'description': description,
+      if (disclosureDate != null) 'disclosureDate': disclosureDate,
+      if (excludedDestination != null) 'excludedDestination': excludedDestination,
+      if (featureDescription != null) 'featureDescription': featureDescription,
+      if (flavor != null) 'flavor': flavor,
+      if (format != null) 'format': format,
+      if (gender != null) 'gender': gender,
+      if (grocery != null) 'grocery': grocery,
+      if (gtin != null) 'gtin': gtin,
+      if (imageLink != null) 'imageLink': imageLink,
+      if (includedDestination != null) 'includedDestination': includedDestination,
+      if (intendedCountry != null) 'intendedCountry': intendedCountry,
+      if (itemGroupId != null) 'itemGroupId': itemGroupId,
+      if (material != null) 'material': material,
+      if (mpn != null) 'mpn': mpn,
+      if (nutrition != null) 'nutrition': nutrition,
+      if (pattern != null) 'pattern': pattern,
+      if (productDetail != null) 'productDetail': productDetail,
+      if (productHighlight != null) 'productHighlight': productHighlight,
+      if (productLine != null) 'productLine': productLine,
+      if (productName != null) 'productName': productName,
+      if (productPageUrl != null) 'productPageUrl': productPageUrl,
+      if (productType != null) 'productType': productType,
+      if (releaseDate != null) 'releaseDate': releaseDate,
+      if (richProductContent != null) 'richProductContent': richProductContent,
+      if (scent != null) 'scent': scent,
+      if (size != null) 'size': size,
+      if (sizeSystem != null) 'sizeSystem': sizeSystem,
+      if (sizeType != null) 'sizeType': sizeType,
+      if (suggestedRetailPrice != null) 'suggestedRetailPrice': suggestedRetailPrice,
+      if (targetClientId != null) 'targetClientId': targetClientId,
+      if (theme != null) 'theme': theme,
+      if (title != null) 'title': title,
+      if (videoLink != null) 'videoLink': videoLink,
+      if (virtualModelLink != null) 'virtualModelLink': virtualModelLink,
     };
   }
 }
@@ -1051,7 +1051,7 @@ class Capacity {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -1080,7 +1080,7 @@ class Count {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -1143,11 +1143,11 @@ class DestinationStatus {
     final pendingCountries = this.pendingCountries;
     final status = this.status;
     return {
-      'approvedCountries': ?approvedCountries,
-      'destination': ?destination,
-      'disapprovedCountries': ?disapprovedCountries,
-      'pendingCountries': ?pendingCountries,
-      'status': ?status,
+      if (approvedCountries != null) 'approvedCountries': approvedCountries,
+      if (destination != null) 'destination': destination,
+      if (disapprovedCountries != null) 'disapprovedCountries': disapprovedCountries,
+      if (pendingCountries != null) 'pendingCountries': pendingCountries,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -1191,7 +1191,7 @@ class FeatureDescription {
     final headline = this.headline;
     final image = this.image;
     final text = this.text;
-    return {'headline': ?headline, 'image': ?image, 'text': ?text};
+    return {if (headline != null) 'headline': headline, if (image != null) 'image': image, if (text != null) 'text': text};
   }
 }
 
@@ -1214,7 +1214,7 @@ class FloatUnit {
   core.Map<core.String, core.dynamic> toJson() {
     final amount = this.amount;
     final unit = this.unit;
-    return {'amount': ?amount, 'unit': ?unit};
+    return {if (amount != null) 'amount': amount, if (unit != null) 'unit': unit};
   }
 }
 
@@ -1289,15 +1289,15 @@ class Grocery {
     final nutritionClaim = this.nutritionClaim;
     final storageInstructions = this.storageInstructions;
     return {
-      'activeIngredients': ?activeIngredients,
-      'alcoholByVolume': ?alcoholByVolume,
-      'allergens': ?allergens,
-      'derivedNutritionClaim': ?derivedNutritionClaim,
-      'directions': ?directions,
-      'indications': ?indications,
-      'ingredients': ?ingredients,
-      'nutritionClaim': ?nutritionClaim,
-      'storageInstructions': ?storageInstructions,
+      if (activeIngredients != null) 'activeIngredients': activeIngredients,
+      if (alcoholByVolume != null) 'alcoholByVolume': alcoholByVolume,
+      if (allergens != null) 'allergens': allergens,
+      if (derivedNutritionClaim != null) 'derivedNutritionClaim': derivedNutritionClaim,
+      if (directions != null) 'directions': directions,
+      if (indications != null) 'indications': indications,
+      if (ingredients != null) 'ingredients': ingredients,
+      if (nutritionClaim != null) 'nutritionClaim': nutritionClaim,
+      if (storageInstructions != null) 'storageInstructions': storageInstructions,
     };
   }
 }
@@ -1356,7 +1356,7 @@ class Image {
     final imageUrl = this.imageUrl;
     final status = this.status;
     final type = this.type;
-    return {'imageUrl': ?imageUrl, 'status': ?status, 'type': ?type};
+    return {if (imageUrl != null) 'imageUrl': imageUrl, if (status != null) 'status': status, if (type != null) 'type': type};
   }
 }
 
@@ -1451,15 +1451,15 @@ class Issue {
     final title = this.title;
     final type = this.type;
     return {
-      'applicableCountries': ?applicableCountries,
-      'attribute': ?attribute,
-      'description': ?description,
-      'destination': ?destination,
-      'resolution': ?resolution,
-      'severity': ?severity,
-      'timestamp': ?timestamp,
-      'title': ?title,
-      'type': ?type,
+      if (applicableCountries != null) 'applicableCountries': applicableCountries,
+      if (attribute != null) 'attribute': attribute,
+      if (description != null) 'description': description,
+      if (destination != null) 'destination': destination,
+      if (resolution != null) 'resolution': resolution,
+      if (severity != null) 'severity': severity,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1495,8 +1495,8 @@ class ListProductCertificationsResponse {
     final nextPageToken = this.nextPageToken;
     final productCertifications = this.productCertifications;
     return {
-      'nextPageToken': ?nextPageToken,
-      'productCertifications': ?productCertifications,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (productCertifications != null) 'productCertifications': productCertifications,
     };
   }
 }
@@ -1525,7 +1525,7 @@ class ListProductsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final products = this.products;
-    return {'nextPageToken': ?nextPageToken, 'products': ?products};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (products != null) 'products': products};
   }
 }
 
@@ -1917,49 +1917,49 @@ class Nutrition {
     final vitaminDDailyPercentage = this.vitaminDDailyPercentage;
     final voluntaryNutritionFact = this.voluntaryNutritionFact;
     return {
-      'addedSugars': ?addedSugars,
-      'addedSugarsDailyPercentage': ?addedSugarsDailyPercentage,
-      'calcium': ?calcium,
-      'calciumDailyPercentage': ?calciumDailyPercentage,
-      'cholesterol': ?cholesterol,
-      'cholesterolDailyPercentage': ?cholesterolDailyPercentage,
-      'dietaryFiber': ?dietaryFiber,
-      'dietaryFiberDailyPercentage': ?dietaryFiberDailyPercentage,
-      'energy': ?energy,
-      'energyFromFat': ?energyFromFat,
-      'folateDailyPercentage': ?folateDailyPercentage,
-      'folateFolicAcid': ?folateFolicAcid,
-      'folateMcgDfe': ?folateMcgDfe,
-      'iron': ?iron,
-      'ironDailyPercentage': ?ironDailyPercentage,
-      'monounsaturatedFat': ?monounsaturatedFat,
-      'nutritionFactMeasure': ?nutritionFactMeasure,
-      'polyols': ?polyols,
-      'polyunsaturatedFat': ?polyunsaturatedFat,
-      'potassium': ?potassium,
-      'potassiumDailyPercentage': ?potassiumDailyPercentage,
-      'preparedSizeDescription': ?preparedSizeDescription,
-      'protein': ?protein,
-      'proteinDailyPercentage': ?proteinDailyPercentage,
-      'saturatedFat': ?saturatedFat,
-      'saturatedFatDailyPercentage': ?saturatedFatDailyPercentage,
-      'servingSizeDescription': ?servingSizeDescription,
-      'servingSizeMeasure': ?servingSizeMeasure,
-      'servingsPerContainer': ?servingsPerContainer,
-      'sodium': ?sodium,
-      'sodiumDailyPercentage': ?sodiumDailyPercentage,
-      'starch': ?starch,
-      'totalCarbohydrate': ?totalCarbohydrate,
-      'totalCarbohydrateDailyPercentage': ?totalCarbohydrateDailyPercentage,
-      'totalFat': ?totalFat,
-      'totalFatDailyPercentage': ?totalFatDailyPercentage,
-      'totalSugars': ?totalSugars,
-      'totalSugarsDailyPercentage': ?totalSugarsDailyPercentage,
-      'transFat': ?transFat,
-      'transFatDailyPercentage': ?transFatDailyPercentage,
-      'vitaminD': ?vitaminD,
-      'vitaminDDailyPercentage': ?vitaminDDailyPercentage,
-      'voluntaryNutritionFact': ?voluntaryNutritionFact,
+      if (addedSugars != null) 'addedSugars': addedSugars,
+      if (addedSugarsDailyPercentage != null) 'addedSugarsDailyPercentage': addedSugarsDailyPercentage,
+      if (calcium != null) 'calcium': calcium,
+      if (calciumDailyPercentage != null) 'calciumDailyPercentage': calciumDailyPercentage,
+      if (cholesterol != null) 'cholesterol': cholesterol,
+      if (cholesterolDailyPercentage != null) 'cholesterolDailyPercentage': cholesterolDailyPercentage,
+      if (dietaryFiber != null) 'dietaryFiber': dietaryFiber,
+      if (dietaryFiberDailyPercentage != null) 'dietaryFiberDailyPercentage': dietaryFiberDailyPercentage,
+      if (energy != null) 'energy': energy,
+      if (energyFromFat != null) 'energyFromFat': energyFromFat,
+      if (folateDailyPercentage != null) 'folateDailyPercentage': folateDailyPercentage,
+      if (folateFolicAcid != null) 'folateFolicAcid': folateFolicAcid,
+      if (folateMcgDfe != null) 'folateMcgDfe': folateMcgDfe,
+      if (iron != null) 'iron': iron,
+      if (ironDailyPercentage != null) 'ironDailyPercentage': ironDailyPercentage,
+      if (monounsaturatedFat != null) 'monounsaturatedFat': monounsaturatedFat,
+      if (nutritionFactMeasure != null) 'nutritionFactMeasure': nutritionFactMeasure,
+      if (polyols != null) 'polyols': polyols,
+      if (polyunsaturatedFat != null) 'polyunsaturatedFat': polyunsaturatedFat,
+      if (potassium != null) 'potassium': potassium,
+      if (potassiumDailyPercentage != null) 'potassiumDailyPercentage': potassiumDailyPercentage,
+      if (preparedSizeDescription != null) 'preparedSizeDescription': preparedSizeDescription,
+      if (protein != null) 'protein': protein,
+      if (proteinDailyPercentage != null) 'proteinDailyPercentage': proteinDailyPercentage,
+      if (saturatedFat != null) 'saturatedFat': saturatedFat,
+      if (saturatedFatDailyPercentage != null) 'saturatedFatDailyPercentage': saturatedFatDailyPercentage,
+      if (servingSizeDescription != null) 'servingSizeDescription': servingSizeDescription,
+      if (servingSizeMeasure != null) 'servingSizeMeasure': servingSizeMeasure,
+      if (servingsPerContainer != null) 'servingsPerContainer': servingsPerContainer,
+      if (sodium != null) 'sodium': sodium,
+      if (sodiumDailyPercentage != null) 'sodiumDailyPercentage': sodiumDailyPercentage,
+      if (starch != null) 'starch': starch,
+      if (totalCarbohydrate != null) 'totalCarbohydrate': totalCarbohydrate,
+      if (totalCarbohydrateDailyPercentage != null) 'totalCarbohydrateDailyPercentage': totalCarbohydrateDailyPercentage,
+      if (totalFat != null) 'totalFat': totalFat,
+      if (totalFatDailyPercentage != null) 'totalFatDailyPercentage': totalFatDailyPercentage,
+      if (totalSugars != null) 'totalSugars': totalSugars,
+      if (totalSugarsDailyPercentage != null) 'totalSugarsDailyPercentage': totalSugarsDailyPercentage,
+      if (transFat != null) 'transFat': transFat,
+      if (transFatDailyPercentage != null) 'transFatDailyPercentage': transFatDailyPercentage,
+      if (vitaminD != null) 'vitaminD': vitaminD,
+      if (vitaminDDailyPercentage != null) 'vitaminDDailyPercentage': vitaminDDailyPercentage,
+      if (voluntaryNutritionFact != null) 'voluntaryNutritionFact': voluntaryNutritionFact,
     };
   }
 }
@@ -1983,7 +1983,7 @@ class Price {
   core.Map<core.String, core.dynamic> toJson() {
     final amount = this.amount;
     final currency = this.currency;
-    return {'amount': ?amount, 'currency': ?currency};
+    return {if (amount != null) 'amount': amount, if (currency != null) 'currency': currency};
   }
 }
 
@@ -2084,15 +2084,15 @@ class Product {
     final productId = this.productId;
     final targetCountry = this.targetCountry;
     return {
-      'attributes': ?attributes,
-      'contentLanguage': ?contentLanguage,
-      'destinationStatuses': ?destinationStatuses,
-      'feedLabel': ?feedLabel,
-      'issues': ?issues,
-      'name': ?name,
-      'parent': ?parent,
-      'productId': ?productId,
-      'targetCountry': ?targetCountry,
+      if (attributes != null) 'attributes': attributes,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (destinationStatuses != null) 'destinationStatuses': destinationStatuses,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (issues != null) 'issues': issues,
+      if (name != null) 'name': name,
+      if (parent != null) 'parent': parent,
+      if (productId != null) 'productId': productId,
+      if (targetCountry != null) 'targetCountry': targetCountry,
     };
   }
 }
@@ -2222,16 +2222,16 @@ class ProductCertification {
     final productType = this.productType;
     final title = this.title;
     return {
-      'brand': ?brand,
-      'certification': ?certification,
-      'countryCode': ?countryCode,
-      'destinationStatuses': ?destinationStatuses,
-      'issues': ?issues,
-      'mpn': ?mpn,
-      'name': ?name,
-      'productCode': ?productCode,
-      'productType': ?productType,
-      'title': ?title,
+      if (brand != null) 'brand': brand,
+      if (certification != null) 'certification': certification,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (destinationStatuses != null) 'destinationStatuses': destinationStatuses,
+      if (issues != null) 'issues': issues,
+      if (mpn != null) 'mpn': mpn,
+      if (name != null) 'name': name,
+      if (productCode != null) 'productCode': productCode,
+      if (productType != null) 'productType': productType,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -2264,9 +2264,9 @@ class ProductDetail {
     final attributeValue = this.attributeValue;
     final sectionName = this.sectionName;
     return {
-      'attributeName': ?attributeName,
-      'attributeValue': ?attributeValue,
-      'sectionName': ?sectionName,
+      if (attributeName != null) 'attributeName': attributeName,
+      if (attributeValue != null) 'attributeValue': attributeValue,
+      if (sectionName != null) 'sectionName': sectionName,
     };
   }
 }
@@ -2300,9 +2300,9 @@ class VoluntaryNutritionFact {
     final name = this.name;
     final value = this.value;
     return {
-      'dailyPercentage': ?dailyPercentage,
-      'name': ?name,
-      'value': ?value,
+      if (dailyPercentage != null) 'dailyPercentage': dailyPercentage,
+      if (name != null) 'name': name,
+      if (value != null) 'value': value,
     };
   }
 }

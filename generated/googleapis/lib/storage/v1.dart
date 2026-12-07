@@ -53,12 +53,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -152,7 +152,7 @@ class AnywhereCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -196,7 +196,7 @@ class AnywhereCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -240,7 +240,7 @@ class AnywhereCachesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/anywhereCaches';
@@ -286,9 +286,9 @@ class AnywhereCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/anywhereCaches';
@@ -327,7 +327,7 @@ class AnywhereCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -371,7 +371,7 @@ class AnywhereCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -419,7 +419,7 @@ class AnywhereCachesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -475,8 +475,8 @@ class BucketAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -523,8 +523,8 @@ class BucketAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -572,8 +572,8 @@ class BucketAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/acl';
@@ -614,8 +614,8 @@ class BucketAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/acl';
@@ -664,8 +664,8 @@ class BucketAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -719,8 +719,8 @@ class BucketAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -779,14 +779,10 @@ class BucketsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket');
@@ -849,17 +845,13 @@ class BucketsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'projection': ?projection == null ? null : [projection],
-      'softDeleted': ?softDeleted == null ? null : ['${softDeleted}'],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (projection != null) 'projection': [projection],
+      if (softDeleted != null) 'softDeleted': ['${softDeleted}'],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket');
@@ -902,11 +894,9 @@ class BucketsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'optionsRequestedPolicyVersion': ?optionsRequestedPolicyVersion == null
-          ? null
-          : ['${optionsRequestedPolicyVersion}'],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (optionsRequestedPolicyVersion != null) 'optionsRequestedPolicyVersion': ['${optionsRequestedPolicyVersion}'],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/iam';
@@ -947,8 +937,8 @@ class BucketsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'prefix': ?prefix == null ? null : [prefix],
-      'fields': ?$fields == null ? null : [$fields],
+      if (prefix != null) 'prefix': [prefix],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/storageLayout';
@@ -1034,16 +1024,12 @@ class BucketsResource {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
       'project': [project],
-      'enableObjectRetention': ?enableObjectRetention == null
-          ? null
-          : ['${enableObjectRetention}'],
-      'predefinedAcl': ?predefinedAcl == null ? null : [predefinedAcl],
-      'predefinedDefaultObjectAcl': ?predefinedDefaultObjectAcl == null
-          ? null
-          : [predefinedDefaultObjectAcl],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (enableObjectRetention != null) 'enableObjectRetention': ['${enableObjectRetention}'],
+      if (predefinedAcl != null) 'predefinedAcl': [predefinedAcl],
+      if (predefinedDefaultObjectAcl != null) 'predefinedDefaultObjectAcl': [predefinedDefaultObjectAcl],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'b';
@@ -1108,16 +1094,14 @@ class BucketsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'project': [project],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'prefix': ?prefix == null ? null : [prefix],
-      'projection': ?projection == null ? null : [projection],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'softDeleted': ?softDeleted == null ? null : ['${softDeleted}'],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (prefix != null) 'prefix': [prefix],
+      if (projection != null) 'projection': [projection],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if (softDeleted != null) 'softDeleted': ['${softDeleted}'],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'b';
@@ -1160,8 +1144,8 @@ class BucketsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'ifMetagenerationMatch': [ifMetagenerationMatch],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1253,19 +1237,13 @@ class BucketsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'predefinedAcl': ?predefinedAcl == null ? null : [predefinedAcl],
-      'predefinedDefaultObjectAcl': ?predefinedDefaultObjectAcl == null
-          ? null
-          : [predefinedDefaultObjectAcl],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (predefinedAcl != null) 'predefinedAcl': [predefinedAcl],
+      if (predefinedDefaultObjectAcl != null) 'predefinedDefaultObjectAcl': [predefinedDefaultObjectAcl],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket');
@@ -1305,7 +1283,7 @@ class BucketsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/relocate';
@@ -1356,9 +1334,9 @@ class BucketsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'generation': [generation],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/restore';
@@ -1400,8 +1378,8 @@ class BucketsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/iam';
@@ -1448,8 +1426,8 @@ class BucketsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'permissions': permissions,
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1543,19 +1521,13 @@ class BucketsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'predefinedAcl': ?predefinedAcl == null ? null : [predefinedAcl],
-      'predefinedDefaultObjectAcl': ?predefinedDefaultObjectAcl == null
-          ? null
-          : [predefinedDefaultObjectAcl],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (predefinedAcl != null) 'predefinedAcl': [predefinedAcl],
+      if (predefinedDefaultObjectAcl != null) 'predefinedDefaultObjectAcl': [predefinedDefaultObjectAcl],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket');
@@ -1605,8 +1577,8 @@ class DefaultObjectAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1654,8 +1626,8 @@ class DefaultObjectAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1703,8 +1675,8 @@ class DefaultObjectAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/defaultObjectAcl';
@@ -1753,14 +1725,10 @@ class DefaultObjectAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/defaultObjectAcl';
@@ -1809,8 +1777,8 @@ class DefaultObjectAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1864,8 +1832,8 @@ class DefaultObjectAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1923,13 +1891,9 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1980,13 +1944,9 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2042,13 +2002,9 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2096,8 +2052,8 @@ class FoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'recursive': ?recursive == null ? null : ['${recursive}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (recursive != null) 'recursive': ['${recursive}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/folders';
@@ -2162,13 +2118,13 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'delimiter': ?delimiter == null ? null : [delimiter],
-      'endOffset': ?endOffset == null ? null : [endOffset],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'prefix': ?prefix == null ? null : [prefix],
-      'startOffset': ?startOffset == null ? null : [startOffset],
-      'fields': ?$fields == null ? null : [$fields],
+      if (delimiter != null) 'delimiter': [delimiter],
+      if (endOffset != null) 'endOffset': [endOffset],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (prefix != null) 'prefix': [prefix],
+      if (startOffset != null) 'startOffset': [startOffset],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/folders';
@@ -2219,13 +2175,9 @@ class FoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifSourceMetagenerationMatch': ?ifSourceMetagenerationMatch == null
-          ? null
-          : [ifSourceMetagenerationMatch],
-      'ifSourceMetagenerationNotMatch': ?ifSourceMetagenerationNotMatch == null
-          ? null
-          : [ifSourceMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifSourceMetagenerationMatch != null) 'ifSourceMetagenerationMatch': [ifSourceMetagenerationMatch],
+      if (ifSourceMetagenerationNotMatch != null) 'ifSourceMetagenerationNotMatch': [ifSourceMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2288,14 +2240,10 @@ class ManagedFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowNonEmpty': ?allowNonEmpty == null ? null : ['${allowNonEmpty}'],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowNonEmpty != null) 'allowNonEmpty': ['${allowNonEmpty}'],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2346,13 +2294,9 @@ class ManagedFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2404,11 +2348,9 @@ class ManagedFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'optionsRequestedPolicyVersion': ?optionsRequestedPolicyVersion == null
-          ? null
-          : ['${optionsRequestedPolicyVersion}'],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (optionsRequestedPolicyVersion != null) 'optionsRequestedPolicyVersion': ['${optionsRequestedPolicyVersion}'],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2451,7 +2393,7 @@ class ManagedFoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/managedFolders';
@@ -2500,10 +2442,10 @@ class ManagedFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'prefix': ?prefix == null ? null : [prefix],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (prefix != null) 'prefix': [prefix],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/managedFolders';
@@ -2550,8 +2492,8 @@ class ManagedFoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2606,8 +2548,8 @@ class ManagedFoldersResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'permissions': permissions,
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2664,13 +2606,9 @@ class ManagedFoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2722,8 +2660,8 @@ class NotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2768,8 +2706,8 @@ class NotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2817,8 +2755,8 @@ class NotificationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2860,8 +2798,8 @@ class NotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2922,9 +2860,9 @@ class ObjectAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2982,9 +2920,9 @@ class ObjectAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3043,9 +2981,9 @@ class ObjectAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3100,9 +3038,9 @@ class ObjectAccessControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3165,9 +3103,9 @@ class ObjectAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3232,9 +3170,9 @@ class ObjectAccessControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3287,7 +3225,7 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/o/bulkRestore';
@@ -3381,19 +3319,13 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'destinationPredefinedAcl': ?destinationPredefinedAcl == null
-          ? null
-          : [destinationPredefinedAcl],
-      'dropContextGroups': ?dropContextGroups,
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'kmsKeyName': ?kmsKeyName == null ? null : [kmsKeyName],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (destinationPredefinedAcl != null) 'destinationPredefinedAcl': [destinationPredefinedAcl],
+      if (dropContextGroups != null) 'dropContextGroups': dropContextGroups,
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (kmsKeyName != null) 'kmsKeyName': [kmsKeyName],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3530,40 +3462,20 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'destinationKmsKeyName': ?destinationKmsKeyName == null
-          ? null
-          : [destinationKmsKeyName],
-      'destinationPredefinedAcl': ?destinationPredefinedAcl == null
-          ? null
-          : [destinationPredefinedAcl],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'ifSourceGenerationMatch': ?ifSourceGenerationMatch == null
-          ? null
-          : [ifSourceGenerationMatch],
-      'ifSourceGenerationNotMatch': ?ifSourceGenerationNotMatch == null
-          ? null
-          : [ifSourceGenerationNotMatch],
-      'ifSourceMetagenerationMatch': ?ifSourceMetagenerationMatch == null
-          ? null
-          : [ifSourceMetagenerationMatch],
-      'ifSourceMetagenerationNotMatch': ?ifSourceMetagenerationNotMatch == null
-          ? null
-          : [ifSourceMetagenerationNotMatch],
-      'projection': ?projection == null ? null : [projection],
-      'sourceGeneration': ?sourceGeneration == null ? null : [sourceGeneration],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (destinationKmsKeyName != null) 'destinationKmsKeyName': [destinationKmsKeyName],
+      if (destinationPredefinedAcl != null) 'destinationPredefinedAcl': [destinationPredefinedAcl],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (ifSourceGenerationMatch != null) 'ifSourceGenerationMatch': [ifSourceGenerationMatch],
+      if (ifSourceGenerationNotMatch != null) 'ifSourceGenerationNotMatch': [ifSourceGenerationNotMatch],
+      if (ifSourceMetagenerationMatch != null) 'ifSourceMetagenerationMatch': [ifSourceMetagenerationMatch],
+      if (ifSourceMetagenerationNotMatch != null) 'ifSourceMetagenerationNotMatch': [ifSourceMetagenerationNotMatch],
+      if (projection != null) 'projection': [projection],
+      if (sourceGeneration != null) 'sourceGeneration': [sourceGeneration],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3639,21 +3551,13 @@ class ObjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3750,24 +3654,16 @@ class ObjectsResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'projection': ?projection == null ? null : [projection],
-      'restoreToken': ?restoreToken == null ? null : [restoreToken],
-      'softDeleted': ?softDeleted == null ? null : ['${softDeleted}'],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (projection != null) 'projection': [projection],
+      if (restoreToken != null) 'restoreToken': [restoreToken],
+      if (softDeleted != null) 'softDeleted': ['${softDeleted}'],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3823,9 +3719,9 @@ class ObjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3942,25 +3838,17 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'contentEncoding': ?contentEncoding == null ? null : [contentEncoding],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'kmsKeyName': ?kmsKeyName == null ? null : [kmsKeyName],
-      'name': ?name == null ? null : [name],
-      'predefinedAcl': ?predefinedAcl == null ? null : [predefinedAcl],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (contentEncoding != null) 'contentEncoding': [contentEncoding],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (kmsKeyName != null) 'kmsKeyName': [kmsKeyName],
+      if (name != null) 'name': [name],
+      if (predefinedAcl != null) 'predefinedAcl': [predefinedAcl],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -4077,25 +3965,21 @@ class ObjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'delimiter': ?delimiter == null ? null : [delimiter],
-      'endOffset': ?endOffset == null ? null : [endOffset],
-      'filter': ?filter == null ? null : [filter],
-      'includeFoldersAsPrefixes': ?includeFoldersAsPrefixes == null
-          ? null
-          : ['${includeFoldersAsPrefixes}'],
-      'includeTrailingDelimiter': ?includeTrailingDelimiter == null
-          ? null
-          : ['${includeTrailingDelimiter}'],
-      'matchGlob': ?matchGlob == null ? null : [matchGlob],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'prefix': ?prefix == null ? null : [prefix],
-      'projection': ?projection == null ? null : [projection],
-      'softDeleted': ?softDeleted == null ? null : ['${softDeleted}'],
-      'startOffset': ?startOffset == null ? null : [startOffset],
-      'userProject': ?userProject == null ? null : [userProject],
-      'versions': ?versions == null ? null : ['${versions}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (delimiter != null) 'delimiter': [delimiter],
+      if (endOffset != null) 'endOffset': [endOffset],
+      if (filter != null) 'filter': [filter],
+      if (includeFoldersAsPrefixes != null) 'includeFoldersAsPrefixes': ['${includeFoldersAsPrefixes}'],
+      if (includeTrailingDelimiter != null) 'includeTrailingDelimiter': ['${includeTrailingDelimiter}'],
+      if (matchGlob != null) 'matchGlob': [matchGlob],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (prefix != null) 'prefix': [prefix],
+      if (projection != null) 'projection': [projection],
+      if (softDeleted != null) 'softDeleted': ['${softDeleted}'],
+      if (startOffset != null) 'startOffset': [startOffset],
+      if (userProject != null) 'userProject': [userProject],
+      if (versions != null) 'versions': ['${versions}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/o';
@@ -4208,33 +4092,17 @@ class ObjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'ifSourceGenerationMatch': ?ifSourceGenerationMatch == null
-          ? null
-          : [ifSourceGenerationMatch],
-      'ifSourceGenerationNotMatch': ?ifSourceGenerationNotMatch == null
-          ? null
-          : [ifSourceGenerationNotMatch],
-      'ifSourceMetagenerationMatch': ?ifSourceMetagenerationMatch == null
-          ? null
-          : [ifSourceMetagenerationMatch],
-      'ifSourceMetagenerationNotMatch': ?ifSourceMetagenerationNotMatch == null
-          ? null
-          : [ifSourceMetagenerationNotMatch],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (ifSourceGenerationMatch != null) 'ifSourceGenerationMatch': [ifSourceGenerationMatch],
+      if (ifSourceGenerationNotMatch != null) 'ifSourceGenerationNotMatch': [ifSourceGenerationNotMatch],
+      if (ifSourceMetagenerationMatch != null) 'ifSourceMetagenerationMatch': [ifSourceMetagenerationMatch],
+      if (ifSourceMetagenerationNotMatch != null) 'ifSourceMetagenerationNotMatch': [ifSourceMetagenerationNotMatch],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4337,26 +4205,16 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'overrideUnlockedRetention': ?overrideUnlockedRetention == null
-          ? null
-          : ['${overrideUnlockedRetention}'],
-      'predefinedAcl': ?predefinedAcl == null ? null : [predefinedAcl],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (overrideUnlockedRetention != null) 'overrideUnlockedRetention': ['${overrideUnlockedRetention}'],
+      if (predefinedAcl != null) 'predefinedAcl': [predefinedAcl],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4444,23 +4302,15 @@ class ObjectsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'generation': [generation],
-      'copySourceAcl': ?copySourceAcl == null ? null : ['${copySourceAcl}'],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'projection': ?projection == null ? null : [projection],
-      'restoreToken': ?restoreToken == null ? null : [restoreToken],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (copySourceAcl != null) 'copySourceAcl': ['${copySourceAcl}'],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (projection != null) 'projection': [projection],
+      if (restoreToken != null) 'restoreToken': [restoreToken],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4621,45 +4471,23 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'destinationKmsKeyName': ?destinationKmsKeyName == null
-          ? null
-          : [destinationKmsKeyName],
-      'destinationPredefinedAcl': ?destinationPredefinedAcl == null
-          ? null
-          : [destinationPredefinedAcl],
-      'dropContextGroups': ?dropContextGroups,
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'ifSourceGenerationMatch': ?ifSourceGenerationMatch == null
-          ? null
-          : [ifSourceGenerationMatch],
-      'ifSourceGenerationNotMatch': ?ifSourceGenerationNotMatch == null
-          ? null
-          : [ifSourceGenerationNotMatch],
-      'ifSourceMetagenerationMatch': ?ifSourceMetagenerationMatch == null
-          ? null
-          : [ifSourceMetagenerationMatch],
-      'ifSourceMetagenerationNotMatch': ?ifSourceMetagenerationNotMatch == null
-          ? null
-          : [ifSourceMetagenerationNotMatch],
-      'maxBytesRewrittenPerCall': ?maxBytesRewrittenPerCall == null
-          ? null
-          : [maxBytesRewrittenPerCall],
-      'projection': ?projection == null ? null : [projection],
-      'rewriteToken': ?rewriteToken == null ? null : [rewriteToken],
-      'sourceGeneration': ?sourceGeneration == null ? null : [sourceGeneration],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (destinationKmsKeyName != null) 'destinationKmsKeyName': [destinationKmsKeyName],
+      if (destinationPredefinedAcl != null) 'destinationPredefinedAcl': [destinationPredefinedAcl],
+      if (dropContextGroups != null) 'dropContextGroups': dropContextGroups,
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (ifSourceGenerationMatch != null) 'ifSourceGenerationMatch': [ifSourceGenerationMatch],
+      if (ifSourceGenerationNotMatch != null) 'ifSourceGenerationNotMatch': [ifSourceGenerationNotMatch],
+      if (ifSourceMetagenerationMatch != null) 'ifSourceMetagenerationMatch': [ifSourceMetagenerationMatch],
+      if (ifSourceMetagenerationNotMatch != null) 'ifSourceMetagenerationNotMatch': [ifSourceMetagenerationNotMatch],
+      if (maxBytesRewrittenPerCall != null) 'maxBytesRewrittenPerCall': [maxBytesRewrittenPerCall],
+      if (projection != null) 'projection': [projection],
+      if (rewriteToken != null) 'rewriteToken': [rewriteToken],
+      if (sourceGeneration != null) 'sourceGeneration': [sourceGeneration],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4721,9 +4549,9 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4784,9 +4612,9 @@ class ObjectsResource {
     }
     final queryParams_ = <core.String, core.List<core.String>>{
       'permissions': permissions,
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4890,26 +4718,16 @@ class ObjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'generation': ?generation == null ? null : [generation],
-      'ifGenerationMatch': ?ifGenerationMatch == null
-          ? null
-          : [ifGenerationMatch],
-      'ifGenerationNotMatch': ?ifGenerationNotMatch == null
-          ? null
-          : [ifGenerationNotMatch],
-      'ifMetagenerationMatch': ?ifMetagenerationMatch == null
-          ? null
-          : [ifMetagenerationMatch],
-      'ifMetagenerationNotMatch': ?ifMetagenerationNotMatch == null
-          ? null
-          : [ifMetagenerationNotMatch],
-      'overrideUnlockedRetention': ?overrideUnlockedRetention == null
-          ? null
-          : ['${overrideUnlockedRetention}'],
-      'predefinedAcl': ?predefinedAcl == null ? null : [predefinedAcl],
-      'projection': ?projection == null ? null : [projection],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (ifGenerationMatch != null) 'ifGenerationMatch': [ifGenerationMatch],
+      if (ifGenerationNotMatch != null) 'ifGenerationNotMatch': [ifGenerationNotMatch],
+      if (ifMetagenerationMatch != null) 'ifMetagenerationMatch': [ifMetagenerationMatch],
+      if (ifMetagenerationNotMatch != null) 'ifMetagenerationNotMatch': [ifMetagenerationNotMatch],
+      if (overrideUnlockedRetention != null) 'overrideUnlockedRetention': ['${overrideUnlockedRetention}'],
+      if (predefinedAcl != null) 'predefinedAcl': [predefinedAcl],
+      if (projection != null) 'projection': [projection],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4966,9 +4784,9 @@ class ObjectsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'contextKey': [contextKey],
-      'generation': ?generation == null ? null : [generation],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (generation != null) 'generation': [generation],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5025,7 +4843,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5069,7 +4887,7 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5111,7 +4929,7 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5165,10 +4983,10 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/operations';
@@ -5227,8 +5045,8 @@ class ProjectsHmacKeysResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'serviceAccountEmail': [serviceAccountEmail],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5267,8 +5085,8 @@ class ProjectsHmacKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5312,8 +5130,8 @@ class ProjectsHmacKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5375,16 +5193,12 @@ class ProjectsHmacKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'serviceAccountEmail': ?serviceAccountEmail == null
-          ? null
-          : [serviceAccountEmail],
-      'showDeletedKeys': ?showDeletedKeys == null
-          ? null
-          : ['${showDeletedKeys}'],
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (serviceAccountEmail != null) 'serviceAccountEmail': [serviceAccountEmail],
+      if (showDeletedKeys != null) 'showDeletedKeys': ['${showDeletedKeys}'],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5435,8 +5249,8 @@ class ProjectsHmacKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5488,8 +5302,8 @@ class ProjectsServiceAccountResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'userProject': ?userProject == null ? null : [userProject],
-      'fields': ?$fields == null ? null : [$fields],
+      if (userProject != null) 'userProject': [userProject],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5535,7 +5349,7 @@ class RapidCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5579,7 +5393,7 @@ class RapidCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5623,7 +5437,7 @@ class RapidCachesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/rapidCaches';
@@ -5668,9 +5482,9 @@ class RapidCachesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'b/' + commons.escapeVariable('$bucket') + '/rapidCaches';
@@ -5713,7 +5527,7 @@ class RapidCachesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -5759,7 +5573,7 @@ class AdvanceRelocateBucketOperationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final expireTime = this.expireTime;
     final ttl = this.ttl;
-    return {'expireTime': ?expireTime?.toUtc().toIso8601String(), 'ttl': ?ttl};
+    return {if (expireTime?.toUtc().toIso8601String() case final v?) 'expireTime': v, if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -5863,19 +5677,19 @@ class AnywhereCache {
     final updateTime = this.updateTime;
     final zone = this.zone;
     return {
-      'admissionPolicy': ?admissionPolicy,
-      'anywhereCacheId': ?anywhereCacheId,
-      'bucket': ?bucket,
-      'createTime': ?createTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'ingestOnWrite': ?ingestOnWrite,
-      'kind': ?kind,
-      'pendingUpdate': ?pendingUpdate,
-      'selfLink': ?selfLink,
-      'state': ?state,
-      'ttl': ?ttl,
-      'updateTime': ?updateTime?.toUtc().toIso8601String(),
-      'zone': ?zone,
+      if (admissionPolicy != null) 'admissionPolicy': admissionPolicy,
+      if (anywhereCacheId != null) 'anywhereCacheId': anywhereCacheId,
+      if (bucket != null) 'bucket': bucket,
+      if (createTime?.toUtc().toIso8601String() case final v?) 'createTime': v,
+      if (id != null) 'id': id,
+      if (ingestOnWrite != null) 'ingestOnWrite': ingestOnWrite,
+      if (kind != null) 'kind': kind,
+      if (pendingUpdate != null) 'pendingUpdate': pendingUpdate,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (state != null) 'state': state,
+      if (ttl != null) 'ttl': ttl,
+      if (updateTime?.toUtc().toIso8601String() case final v?) 'updateTime': v,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -5915,7 +5729,7 @@ class AnywhereCaches {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -5966,12 +5780,12 @@ class BucketAutoclass {
     final terminalStorageClassUpdateTime = this.terminalStorageClassUpdateTime;
     final toggleTime = this.toggleTime;
     return {
-      'enabled': ?enabled,
-      'terminalStorageClass': ?terminalStorageClass,
-      'terminalStorageClassUpdateTime': ?terminalStorageClassUpdateTime
+      if (enabled != null) 'enabled': enabled,
+      if (terminalStorageClass != null) 'terminalStorageClass': terminalStorageClass,
+      if (terminalStorageClassUpdateTime
           ?.toUtc()
-          .toIso8601String(),
-      'toggleTime': ?toggleTime?.toUtc().toIso8601String(),
+          .toIso8601String() case final v?) 'terminalStorageClassUpdateTime': v,
+      if (toggleTime?.toUtc().toIso8601String() case final v?) 'toggleTime': v,
     };
   }
 }
@@ -5988,7 +5802,7 @@ class BucketBilling {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requesterPays = this.requesterPays;
-    return {'requesterPays': ?requesterPays};
+    return {if (requesterPays != null) 'requesterPays': requesterPays};
   }
 }
 
@@ -6038,10 +5852,10 @@ class BucketCors {
     final origin = this.origin;
     final responseHeader = this.responseHeader;
     return {
-      'maxAgeSeconds': ?maxAgeSeconds,
-      'method': ?method,
-      'origin': ?origin,
-      'responseHeader': ?responseHeader,
+      if (maxAgeSeconds != null) 'maxAgeSeconds': maxAgeSeconds,
+      if (method != null) 'method': method,
+      if (origin != null) 'origin': origin,
+      if (responseHeader != null) 'responseHeader': responseHeader,
     };
   }
 }
@@ -6062,7 +5876,7 @@ class BucketCustomPlacementConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataLocations = this.dataLocations;
-    return {'dataLocations': ?dataLocations};
+    return {if (dataLocations != null) 'dataLocations': dataLocations};
   }
 }
 
@@ -6107,8 +5921,8 @@ class BucketEncryptionCustomerManagedEncryptionEnforcementConfig {
     final effectiveTime = this.effectiveTime;
     final restrictionMode = this.restrictionMode;
     return {
-      'effectiveTime': ?effectiveTime?.toUtc().toIso8601String(),
-      'restrictionMode': ?restrictionMode,
+      if (effectiveTime?.toUtc().toIso8601String() case final v?) 'effectiveTime': v,
+      if (restrictionMode != null) 'restrictionMode': restrictionMode,
     };
   }
 }
@@ -6154,8 +5968,8 @@ class BucketEncryptionCustomerSuppliedEncryptionEnforcementConfig {
     final effectiveTime = this.effectiveTime;
     final restrictionMode = this.restrictionMode;
     return {
-      'effectiveTime': ?effectiveTime?.toUtc().toIso8601String(),
-      'restrictionMode': ?restrictionMode,
+      if (effectiveTime?.toUtc().toIso8601String() case final v?) 'effectiveTime': v,
+      if (restrictionMode != null) 'restrictionMode': restrictionMode,
     };
   }
 }
@@ -6201,8 +6015,8 @@ class BucketEncryptionGoogleManagedEncryptionEnforcementConfig {
     final effectiveTime = this.effectiveTime;
     final restrictionMode = this.restrictionMode;
     return {
-      'effectiveTime': ?effectiveTime?.toUtc().toIso8601String(),
-      'restrictionMode': ?restrictionMode,
+      if (effectiveTime?.toUtc().toIso8601String() case final v?) 'effectiveTime': v,
+      if (restrictionMode != null) 'restrictionMode': restrictionMode,
     };
   }
 }
@@ -6282,13 +6096,10 @@ class BucketEncryption {
     final googleManagedEncryptionEnforcementConfig =
         this.googleManagedEncryptionEnforcementConfig;
     return {
-      'customerManagedEncryptionEnforcementConfig':
-          ?customerManagedEncryptionEnforcementConfig,
-      'customerSuppliedEncryptionEnforcementConfig':
-          ?customerSuppliedEncryptionEnforcementConfig,
-      'defaultKmsKeyName': ?defaultKmsKeyName,
-      'googleManagedEncryptionEnforcementConfig':
-          ?googleManagedEncryptionEnforcementConfig,
+      if (customerManagedEncryptionEnforcementConfig != null) 'customerManagedEncryptionEnforcementConfig': customerManagedEncryptionEnforcementConfig,
+      if (customerSuppliedEncryptionEnforcementConfig != null) 'customerSuppliedEncryptionEnforcementConfig': customerSuppliedEncryptionEnforcementConfig,
+      if (defaultKmsKeyName != null) 'defaultKmsKeyName': defaultKmsKeyName,
+      if (googleManagedEncryptionEnforcementConfig != null) 'googleManagedEncryptionEnforcementConfig': googleManagedEncryptionEnforcementConfig,
     };
   }
 }
@@ -6305,7 +6116,7 @@ class BucketHierarchicalNamespace {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -6340,8 +6151,8 @@ class BucketIamConfigurationBucketPolicyOnly {
     final enabled = this.enabled;
     final lockedTime = this.lockedTime;
     return {
-      'enabled': ?enabled,
-      'lockedTime': ?lockedTime?.toUtc().toIso8601String(),
+      if (enabled != null) 'enabled': enabled,
+      if (lockedTime?.toUtc().toIso8601String() case final v?) 'lockedTime': v,
     };
   }
 }
@@ -6376,8 +6187,8 @@ class BucketIamConfigurationUniformBucketLevelAccess {
     final enabled = this.enabled;
     final lockedTime = this.lockedTime;
     return {
-      'enabled': ?enabled,
-      'lockedTime': ?lockedTime?.toUtc().toIso8601String(),
+      if (enabled != null) 'enabled': enabled,
+      if (lockedTime?.toUtc().toIso8601String() case final v?) 'lockedTime': v,
     };
   }
 }
@@ -6428,9 +6239,9 @@ class BucketIamConfiguration {
     final publicAccessPrevention = this.publicAccessPrevention;
     final uniformBucketLevelAccess = this.uniformBucketLevelAccess;
     return {
-      'bucketPolicyOnly': ?bucketPolicyOnly,
-      'publicAccessPrevention': ?publicAccessPrevention,
-      'uniformBucketLevelAccess': ?uniformBucketLevelAccess,
+      if (bucketPolicyOnly != null) 'bucketPolicyOnly': bucketPolicyOnly,
+      if (publicAccessPrevention != null) 'publicAccessPrevention': publicAccessPrevention,
+      if (uniformBucketLevelAccess != null) 'uniformBucketLevelAccess': uniformBucketLevelAccess,
     };
   }
 }
@@ -6452,7 +6263,7 @@ class BucketIpFilterPublicNetworkSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedIpCidrRanges = this.allowedIpCidrRanges;
-    return {'allowedIpCidrRanges': ?allowedIpCidrRanges};
+    return {if (allowedIpCidrRanges != null) 'allowedIpCidrRanges': allowedIpCidrRanges};
   }
 }
 
@@ -6479,7 +6290,7 @@ class BucketIpFilterVpcNetworkSources {
   core.Map<core.String, core.dynamic> toJson() {
     final allowedIpCidrRanges = this.allowedIpCidrRanges;
     final network = this.network;
-    return {'allowedIpCidrRanges': ?allowedIpCidrRanges, 'network': ?network};
+    return {if (allowedIpCidrRanges != null) 'allowedIpCidrRanges': allowedIpCidrRanges, if (network != null) 'network': network};
   }
 }
 
@@ -6544,11 +6355,11 @@ class BucketIpFilter {
     final publicNetworkSource = this.publicNetworkSource;
     final vpcNetworkSources = this.vpcNetworkSources;
     return {
-      'allowAllServiceAgentAccess': ?allowAllServiceAgentAccess,
-      'allowCrossOrgVpcs': ?allowCrossOrgVpcs,
-      'mode': ?mode,
-      'publicNetworkSource': ?publicNetworkSource,
-      'vpcNetworkSources': ?vpcNetworkSources,
+      if (allowAllServiceAgentAccess != null) 'allowAllServiceAgentAccess': allowAllServiceAgentAccess,
+      if (allowCrossOrgVpcs != null) 'allowCrossOrgVpcs': allowCrossOrgVpcs,
+      if (mode != null) 'mode': mode,
+      if (publicNetworkSource != null) 'publicNetworkSource': publicNetworkSource,
+      if (vpcNetworkSources != null) 'vpcNetworkSources': vpcNetworkSources,
     };
   }
 }
@@ -6577,7 +6388,7 @@ class BucketLifecycleRuleAction {
   core.Map<core.String, core.dynamic> toJson() {
     final storageClass = this.storageClass;
     final type = this.type;
-    return {'storageClass': ?storageClass, 'type': ?type};
+    return {if (storageClass != null) 'storageClass': storageClass, if (type != null) 'type': type};
   }
 }
 
@@ -6736,26 +6547,20 @@ class BucketLifecycleRuleCondition {
     final sizeAboveBytes = this.sizeAboveBytes;
     final sizeBelowBytes = this.sizeBelowBytes;
     return {
-      'age': ?age,
-      'createdBefore': ?createdBefore == null
-          ? null
-          : "${createdBefore.year.toString().padLeft(4, '0')}-${createdBefore.month.toString().padLeft(2, '0')}-${createdBefore.day.toString().padLeft(2, '0')}",
-      'customTimeBefore': ?customTimeBefore == null
-          ? null
-          : "${customTimeBefore.year.toString().padLeft(4, '0')}-${customTimeBefore.month.toString().padLeft(2, '0')}-${customTimeBefore.day.toString().padLeft(2, '0')}",
-      'daysSinceCustomTime': ?daysSinceCustomTime,
-      'daysSinceNoncurrentTime': ?daysSinceNoncurrentTime,
-      'isLive': ?isLive,
-      'matchesPattern': ?matchesPattern,
-      'matchesPrefix': ?matchesPrefix,
-      'matchesStorageClass': ?matchesStorageClass,
-      'matchesSuffix': ?matchesSuffix,
-      'noncurrentTimeBefore': ?noncurrentTimeBefore == null
-          ? null
-          : "${noncurrentTimeBefore.year.toString().padLeft(4, '0')}-${noncurrentTimeBefore.month.toString().padLeft(2, '0')}-${noncurrentTimeBefore.day.toString().padLeft(2, '0')}",
-      'numNewerVersions': ?numNewerVersions,
-      'sizeAboveBytes': ?sizeAboveBytes,
-      'sizeBelowBytes': ?sizeBelowBytes,
+      if (age != null) 'age': age,
+      if (createdBefore != null) 'createdBefore': "${createdBefore.year.toString().padLeft(4, '0')}-${createdBefore.month.toString().padLeft(2, '0')}-${createdBefore.day.toString().padLeft(2, '0')}",
+      if (customTimeBefore != null) 'customTimeBefore': "${customTimeBefore.year.toString().padLeft(4, '0')}-${customTimeBefore.month.toString().padLeft(2, '0')}-${customTimeBefore.day.toString().padLeft(2, '0')}",
+      if (daysSinceCustomTime != null) 'daysSinceCustomTime': daysSinceCustomTime,
+      if (daysSinceNoncurrentTime != null) 'daysSinceNoncurrentTime': daysSinceNoncurrentTime,
+      if (isLive != null) 'isLive': isLive,
+      if (matchesPattern != null) 'matchesPattern': matchesPattern,
+      if (matchesPrefix != null) 'matchesPrefix': matchesPrefix,
+      if (matchesStorageClass != null) 'matchesStorageClass': matchesStorageClass,
+      if (matchesSuffix != null) 'matchesSuffix': matchesSuffix,
+      if (noncurrentTimeBefore != null) 'noncurrentTimeBefore': "${noncurrentTimeBefore.year.toString().padLeft(4, '0')}-${noncurrentTimeBefore.month.toString().padLeft(2, '0')}-${noncurrentTimeBefore.day.toString().padLeft(2, '0')}",
+      if (numNewerVersions != null) 'numNewerVersions': numNewerVersions,
+      if (sizeAboveBytes != null) 'sizeAboveBytes': sizeAboveBytes,
+      if (sizeBelowBytes != null) 'sizeBelowBytes': sizeBelowBytes,
     };
   }
 }
@@ -6786,7 +6591,7 @@ class BucketLifecycleRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final condition = this.condition;
-    return {'action': ?action, 'condition': ?condition};
+    return {if (action != null) 'action': action, if (condition != null) 'condition': condition};
   }
 }
 
@@ -6814,7 +6619,7 @@ class BucketLifecycle {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rule = this.rule;
-    return {'rule': ?rule};
+    return {if (rule != null) 'rule': rule};
   }
 }
 
@@ -6838,7 +6643,7 @@ class BucketLogging {
   core.Map<core.String, core.dynamic> toJson() {
     final logBucket = this.logBucket;
     final logObjectPrefix = this.logObjectPrefix;
-    return {'logBucket': ?logBucket, 'logObjectPrefix': ?logObjectPrefix};
+    return {if (logBucket != null) 'logBucket': logBucket, if (logObjectPrefix != null) 'logObjectPrefix': logObjectPrefix};
   }
 }
 
@@ -6856,7 +6661,7 @@ class BucketObjectRetention {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -6881,7 +6686,7 @@ class BucketOwner {
   core.Map<core.String, core.dynamic> toJson() {
     final entity = this.entity;
     final entityId = this.entityId;
-    return {'entity': ?entity, 'entityId': ?entityId};
+    return {if (entity != null) 'entity': entity, if (entityId != null) 'entityId': entityId};
   }
 }
 
@@ -6932,9 +6737,9 @@ class BucketRetentionPolicy {
     final isLocked = this.isLocked;
     final retentionPeriod = this.retentionPeriod;
     return {
-      'effectiveTime': ?effectiveTime?.toUtc().toIso8601String(),
-      'isLocked': ?isLocked,
-      'retentionPeriod': ?retentionPeriod,
+      if (effectiveTime?.toUtc().toIso8601String() case final v?) 'effectiveTime': v,
+      if (isLocked != null) 'isLocked': isLocked,
+      if (retentionPeriod != null) 'retentionPeriod': retentionPeriod,
     };
   }
 }
@@ -6967,8 +6772,8 @@ class BucketSoftDeletePolicyHardDeletePause {
     final effectiveTime = this.effectiveTime;
     final enabled = this.enabled;
     return {
-      'effectiveTime': ?effectiveTime?.toUtc().toIso8601String(),
-      'enabled': ?enabled,
+      if (effectiveTime?.toUtc().toIso8601String() case final v?) 'effectiveTime': v,
+      if (enabled != null) 'enabled': enabled,
     };
   }
 }
@@ -7017,9 +6822,9 @@ class BucketSoftDeletePolicy {
     final hardDeletePause = this.hardDeletePause;
     final retentionDurationSeconds = this.retentionDurationSeconds;
     return {
-      'effectiveTime': ?effectiveTime?.toUtc().toIso8601String(),
-      'hardDeletePause': ?hardDeletePause,
-      'retentionDurationSeconds': ?retentionDurationSeconds,
+      if (effectiveTime?.toUtc().toIso8601String() case final v?) 'effectiveTime': v,
+      if (hardDeletePause != null) 'hardDeletePause': hardDeletePause,
+      if (retentionDurationSeconds != null) 'retentionDurationSeconds': retentionDurationSeconds,
     };
   }
 }
@@ -7036,7 +6841,7 @@ class BucketVersioning {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -7071,7 +6876,7 @@ class BucketWebsite {
   core.Map<core.String, core.dynamic> toJson() {
     final mainPageSuffix = this.mainPageSuffix;
     final notFoundPage = this.notFoundPage;
-    return {'mainPageSuffix': ?mainPageSuffix, 'notFoundPage': ?notFoundPage};
+    return {if (mainPageSuffix != null) 'mainPageSuffix': mainPageSuffix, if (notFoundPage != null) 'notFoundPage': notFoundPage};
   }
 }
 
@@ -7465,44 +7270,44 @@ class Bucket {
     final versioning = this.versioning;
     final website = this.website;
     return {
-      'acl': ?acl,
-      'autoclass': ?autoclass,
-      'billing': ?billing,
-      'cors': ?cors,
-      'customPlacementConfig': ?customPlacementConfig,
-      'defaultEventBasedHold': ?defaultEventBasedHold,
-      'defaultObjectAcl': ?defaultObjectAcl,
-      'encryption': ?encryption,
-      'etag': ?etag,
-      'generation': ?generation,
-      'hardDeleteTime': ?hardDeleteTime?.toUtc().toIso8601String(),
-      'hierarchicalNamespace': ?hierarchicalNamespace,
-      'iamConfiguration': ?iamConfiguration,
-      'id': ?id,
-      'ipFilter': ?ipFilter,
-      'kind': ?kind,
-      'labels': ?labels,
-      'lifecycle': ?lifecycle,
-      'location': ?location,
-      'locationType': ?locationType,
-      'logging': ?logging,
-      'metageneration': ?metageneration,
-      'name': ?name,
-      'objectRetention': ?objectRetention,
-      'owner': ?owner,
-      'projectNumber': ?projectNumber,
-      'retentionPolicy': ?retentionPolicy,
-      'rpo': ?rpo,
-      'satisfiesPZI': ?satisfiesPZI,
-      'satisfiesPZS': ?satisfiesPZS,
-      'selfLink': ?selfLink,
-      'softDeletePolicy': ?softDeletePolicy,
-      'softDeleteTime': ?softDeleteTime?.toUtc().toIso8601String(),
-      'storageClass': ?storageClass,
-      'timeCreated': ?timeCreated?.toUtc().toIso8601String(),
-      'updated': ?updated?.toUtc().toIso8601String(),
-      'versioning': ?versioning,
-      'website': ?website,
+      if (acl != null) 'acl': acl,
+      if (autoclass != null) 'autoclass': autoclass,
+      if (billing != null) 'billing': billing,
+      if (cors != null) 'cors': cors,
+      if (customPlacementConfig != null) 'customPlacementConfig': customPlacementConfig,
+      if (defaultEventBasedHold != null) 'defaultEventBasedHold': defaultEventBasedHold,
+      if (defaultObjectAcl != null) 'defaultObjectAcl': defaultObjectAcl,
+      if (encryption != null) 'encryption': encryption,
+      if (etag != null) 'etag': etag,
+      if (generation != null) 'generation': generation,
+      if (hardDeleteTime?.toUtc().toIso8601String() case final v?) 'hardDeleteTime': v,
+      if (hierarchicalNamespace != null) 'hierarchicalNamespace': hierarchicalNamespace,
+      if (iamConfiguration != null) 'iamConfiguration': iamConfiguration,
+      if (id != null) 'id': id,
+      if (ipFilter != null) 'ipFilter': ipFilter,
+      if (kind != null) 'kind': kind,
+      if (labels != null) 'labels': labels,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (location != null) 'location': location,
+      if (locationType != null) 'locationType': locationType,
+      if (logging != null) 'logging': logging,
+      if (metageneration != null) 'metageneration': metageneration,
+      if (name != null) 'name': name,
+      if (objectRetention != null) 'objectRetention': objectRetention,
+      if (owner != null) 'owner': owner,
+      if (projectNumber != null) 'projectNumber': projectNumber,
+      if (retentionPolicy != null) 'retentionPolicy': retentionPolicy,
+      if (rpo != null) 'rpo': rpo,
+      if (satisfiesPZI != null) 'satisfiesPZI': satisfiesPZI,
+      if (satisfiesPZS != null) 'satisfiesPZS': satisfiesPZS,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (softDeletePolicy != null) 'softDeletePolicy': softDeletePolicy,
+      if (softDeleteTime?.toUtc().toIso8601String() case final v?) 'softDeleteTime': v,
+      if (storageClass != null) 'storageClass': storageClass,
+      if (timeCreated?.toUtc().toIso8601String() case final v?) 'timeCreated': v,
+      if (updated?.toUtc().toIso8601String() case final v?) 'updated': v,
+      if (versioning != null) 'versioning': versioning,
+      if (website != null) 'website': website,
     };
   }
 }
@@ -7526,7 +7331,7 @@ class BucketAccessControlProjectTeam {
   core.Map<core.String, core.dynamic> toJson() {
     final projectNumber = this.projectNumber;
     final team = this.team;
-    return {'projectNumber': ?projectNumber, 'team': ?team};
+    return {if (projectNumber != null) 'projectNumber': projectNumber, if (team != null) 'team': team};
   }
 }
 
@@ -7629,17 +7434,17 @@ class BucketAccessControl {
     final role = this.role;
     final selfLink = this.selfLink;
     return {
-      'bucket': ?bucket,
-      'domain': ?domain,
-      'email': ?email,
-      'entity': ?entity,
-      'entityId': ?entityId,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'projectTeam': ?projectTeam,
-      'role': ?role,
-      'selfLink': ?selfLink,
+      if (bucket != null) 'bucket': bucket,
+      if (domain != null) 'domain': domain,
+      if (email != null) 'email': email,
+      if (entity != null) 'entity': entity,
+      if (entityId != null) 'entityId': entityId,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (projectTeam != null) 'projectTeam': projectTeam,
+      if (role != null) 'role': role,
+      if (selfLink != null) 'selfLink': selfLink,
     };
   }
 }
@@ -7672,7 +7477,7 @@ class BucketAccessControls {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -7692,7 +7497,7 @@ class BucketStorageLayoutCustomPlacementConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataLocations = this.dataLocations;
-    return {'dataLocations': ?dataLocations};
+    return {if (dataLocations != null) 'dataLocations': dataLocations};
   }
 }
 
@@ -7708,7 +7513,7 @@ class BucketStorageLayoutHierarchicalNamespace {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -7771,12 +7576,12 @@ class BucketStorageLayout {
     final location = this.location;
     final locationType = this.locationType;
     return {
-      'bucket': ?bucket,
-      'customPlacementConfig': ?customPlacementConfig,
-      'hierarchicalNamespace': ?hierarchicalNamespace,
-      'kind': ?kind,
-      'location': ?location,
-      'locationType': ?locationType,
+      if (bucket != null) 'bucket': bucket,
+      if (customPlacementConfig != null) 'customPlacementConfig': customPlacementConfig,
+      if (hierarchicalNamespace != null) 'hierarchicalNamespace': hierarchicalNamespace,
+      if (kind != null) 'kind': kind,
+      if (location != null) 'location': location,
+      if (locationType != null) 'locationType': locationType,
     };
   }
 }
@@ -7824,10 +7629,10 @@ class Buckets {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -7908,15 +7713,15 @@ class BulkRestoreObjectsRequest {
     final softDeletedAfterTime = this.softDeletedAfterTime;
     final softDeletedBeforeTime = this.softDeletedBeforeTime;
     return {
-      'allowOverwrite': ?allowOverwrite,
-      'copySourceAcl': ?copySourceAcl,
-      'createdAfterTime': ?createdAfterTime?.toUtc().toIso8601String(),
-      'createdBeforeTime': ?createdBeforeTime?.toUtc().toIso8601String(),
-      'matchGlobs': ?matchGlobs,
-      'softDeletedAfterTime': ?softDeletedAfterTime?.toUtc().toIso8601String(),
-      'softDeletedBeforeTime': ?softDeletedBeforeTime
+      if (allowOverwrite != null) 'allowOverwrite': allowOverwrite,
+      if (copySourceAcl != null) 'copySourceAcl': copySourceAcl,
+      if (createdAfterTime?.toUtc().toIso8601String() case final v?) 'createdAfterTime': v,
+      if (createdBeforeTime?.toUtc().toIso8601String() case final v?) 'createdBeforeTime': v,
+      if (matchGlobs != null) 'matchGlobs': matchGlobs,
+      if (softDeletedAfterTime?.toUtc().toIso8601String() case final v?) 'softDeletedAfterTime': v,
+      if (softDeletedBeforeTime
           ?.toUtc()
-          .toIso8601String(),
+          .toIso8601String() case final v?) 'softDeletedBeforeTime': v,
     };
   }
 }
@@ -7937,7 +7742,7 @@ class ComposeRequestSourceObjectsObjectPreconditions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ifGenerationMatch = this.ifGenerationMatch;
-    return {'ifGenerationMatch': ?ifGenerationMatch};
+    return {if (ifGenerationMatch != null) 'ifGenerationMatch': ifGenerationMatch};
   }
 }
 
@@ -7976,9 +7781,9 @@ class ComposeRequestSourceObjects {
     final name = this.name;
     final objectPreconditions = this.objectPreconditions;
     return {
-      'generation': ?generation,
-      'name': ?name,
-      'objectPreconditions': ?objectPreconditions,
+      if (generation != null) 'generation': generation,
+      if (name != null) 'name': name,
+      if (objectPreconditions != null) 'objectPreconditions': objectPreconditions,
     };
   }
 }
@@ -8028,10 +7833,10 @@ class ComposeRequest {
     final kind = this.kind;
     final sourceObjects = this.sourceObjects;
     return {
-      'deleteSourceObjects': ?deleteSourceObjects,
-      'destination': ?destination,
-      'kind': ?kind,
-      'sourceObjects': ?sourceObjects,
+      if (deleteSourceObjects != null) 'deleteSourceObjects': deleteSourceObjects,
+      if (destination != null) 'destination': destination,
+      if (kind != null) 'kind': kind,
+      if (sourceObjects != null) 'sourceObjects': sourceObjects,
     };
   }
 }
@@ -8080,10 +7885,10 @@ class Expr {
     final location = this.location;
     final title = this.title;
     return {
-      'description': ?description,
-      'expression': ?expression,
-      'location': ?location,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (expression != null) 'expression': expression,
+      if (location != null) 'location': location,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8102,7 +7907,7 @@ class FolderPendingRenameInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operationId = this.operationId;
-    return {'operationId': ?operationId};
+    return {if (operationId != null) 'operationId': operationId};
   }
 }
 
@@ -8190,15 +7995,15 @@ class Folder {
     final selfLink = this.selfLink;
     final updateTime = this.updateTime;
     return {
-      'bucket': ?bucket,
-      'createTime': ?createTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'kind': ?kind,
-      'metageneration': ?metageneration,
-      'name': ?name,
-      'pendingRenameInfo': ?pendingRenameInfo,
-      'selfLink': ?selfLink,
-      'updateTime': ?updateTime?.toUtc().toIso8601String(),
+      if (bucket != null) 'bucket': bucket,
+      if (createTime?.toUtc().toIso8601String() case final v?) 'createTime': v,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (metageneration != null) 'metageneration': metageneration,
+      if (name != null) 'name': name,
+      if (pendingRenameInfo != null) 'pendingRenameInfo': pendingRenameInfo,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updateTime?.toUtc().toIso8601String() case final v?) 'updateTime': v,
     };
   }
 }
@@ -8237,7 +8042,7 @@ class Folders {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8281,9 +8086,9 @@ class GoogleLongrunningListOperationsResponse {
     final nextPageToken = this.nextPageToken;
     final operations = this.operations;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
     };
   }
 }
@@ -8377,13 +8182,13 @@ class GoogleLongrunningOperation {
     final response = this.response;
     final selfLink = this.selfLink;
     return {
-      'done': ?done,
-      'error': ?error,
-      'kind': ?kind,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
-      'selfLink': ?selfLink,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (kind != null) 'kind': kind,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
+      if (selfLink != null) 'selfLink': selfLink,
     };
   }
 }
@@ -8425,7 +8230,7 @@ class GoogleRpcStatus {
     final code = this.code;
     final details = this.details;
     final message = this.message;
-    return {'code': ?code, 'details': ?details, 'message': ?message};
+    return {if (code != null) 'code': code, if (details != null) 'details': details, if (message != null) 'message': message};
   }
 }
 
@@ -8460,7 +8265,7 @@ class HmacKey {
     final kind = this.kind;
     final metadata = this.metadata;
     final secret = this.secret;
-    return {'kind': ?kind, 'metadata': ?metadata, 'secret': ?secret};
+    return {if (kind != null) 'kind': kind, if (metadata != null) 'metadata': metadata, if (secret != null) 'secret': secret};
   }
 }
 
@@ -8543,16 +8348,16 @@ class HmacKeyMetadata {
     final timeCreated = this.timeCreated;
     final updated = this.updated;
     return {
-      'accessId': ?accessId,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'projectId': ?projectId,
-      'selfLink': ?selfLink,
-      'serviceAccountEmail': ?serviceAccountEmail,
-      'state': ?state,
-      'timeCreated': ?timeCreated?.toUtc().toIso8601String(),
-      'updated': ?updated?.toUtc().toIso8601String(),
+      if (accessId != null) 'accessId': accessId,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (projectId != null) 'projectId': projectId,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail,
+      if (state != null) 'state': state,
+      if (timeCreated?.toUtc().toIso8601String() case final v?) 'timeCreated': v,
+      if (updated?.toUtc().toIso8601String() case final v?) 'updated': v,
     };
   }
 }
@@ -8592,7 +8397,7 @@ class HmacKeysMetadata {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8677,15 +8482,15 @@ class ManagedFolder {
     final selfLink = this.selfLink;
     final updateTime = this.updateTime;
     return {
-      'bucket': ?bucket,
-      'createTime': ?createTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'kind': ?kind,
-      'metageneration': ?metageneration,
-      'name': ?name,
-      'rapidCacheConfig': ?rapidCacheConfig,
-      'selfLink': ?selfLink,
-      'updateTime': ?updateTime?.toUtc().toIso8601String(),
+      if (bucket != null) 'bucket': bucket,
+      if (createTime?.toUtc().toIso8601String() case final v?) 'createTime': v,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (metageneration != null) 'metageneration': metageneration,
+      if (name != null) 'name': name,
+      if (rapidCacheConfig != null) 'rapidCacheConfig': rapidCacheConfig,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updateTime?.toUtc().toIso8601String() case final v?) 'updateTime': v,
     };
   }
 }
@@ -8725,7 +8530,7 @@ class ManagedFolders {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8807,15 +8612,15 @@ class Notification {
     final selfLink = this.selfLink;
     final topic = this.topic;
     return {
-      'custom_attributes': ?customAttributes,
-      'etag': ?etag,
-      'event_types': ?eventTypes,
-      'id': ?id,
-      'kind': ?kind,
-      'object_name_prefix': ?objectNamePrefix,
-      'payload_format': ?payloadFormat,
-      'selfLink': ?selfLink,
-      'topic': ?topic,
+      if (customAttributes != null) 'custom_attributes': customAttributes,
+      if (etag != null) 'etag': etag,
+      if (eventTypes != null) 'event_types': eventTypes,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (objectNamePrefix != null) 'object_name_prefix': objectNamePrefix,
+      if (payloadFormat != null) 'payload_format': payloadFormat,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (topic != null) 'topic': topic,
     };
   }
 }
@@ -8847,7 +8652,7 @@ class Notifications {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -8876,7 +8681,7 @@ class ObjectContexts {
 
   core.Map<core.String, core.dynamic> toJson() {
     final custom = this.custom;
-    return {'custom': ?custom};
+    return {if (custom != null) 'custom': custom};
   }
 }
 
@@ -8901,8 +8706,8 @@ class ObjectCustomerEncryption {
     final encryptionAlgorithm = this.encryptionAlgorithm;
     final keySha256 = this.keySha256;
     return {
-      'encryptionAlgorithm': ?encryptionAlgorithm,
-      'keySha256': ?keySha256,
+      if (encryptionAlgorithm != null) 'encryptionAlgorithm': encryptionAlgorithm,
+      if (keySha256 != null) 'keySha256': keySha256,
     };
   }
 }
@@ -8928,7 +8733,7 @@ class ObjectOwner {
   core.Map<core.String, core.dynamic> toJson() {
     final entity = this.entity;
     final entityId = this.entityId;
-    return {'entity': ?entity, 'entityId': ?entityId};
+    return {if (entity != null) 'entity': entity, if (entityId != null) 'entityId': entityId};
   }
 }
 
@@ -8955,8 +8760,8 @@ class ObjectRetention {
     final mode = this.mode;
     final retainUntilTime = this.retainUntilTime;
     return {
-      'mode': ?mode,
-      'retainUntilTime': ?retainUntilTime?.toUtc().toIso8601String(),
+      if (mode != null) 'mode': mode,
+      if (retainUntilTime?.toUtc().toIso8601String() case final v?) 'retainUntilTime': v,
     };
   }
 }
@@ -9326,48 +9131,48 @@ class Object {
     final timeStorageClassUpdated = this.timeStorageClassUpdated;
     final updated = this.updated;
     return {
-      'acl': ?acl,
-      'bucket': ?bucket,
-      'cacheControl': ?cacheControl,
-      'componentCount': ?componentCount,
-      'contentDisposition': ?contentDisposition,
-      'contentEncoding': ?contentEncoding,
-      'contentLanguage': ?contentLanguage,
-      'contentType': ?contentType,
-      'contexts': ?contexts,
-      'crc32c': ?crc32c,
-      'customTime': ?customTime?.toUtc().toIso8601String(),
-      'customerEncryption': ?customerEncryption,
-      'etag': ?etag,
-      'eventBasedHold': ?eventBasedHold,
-      'generation': ?generation,
-      'hardDeleteTime': ?hardDeleteTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'kind': ?kind,
-      'kmsKeyName': ?kmsKeyName,
-      'md5Hash': ?md5Hash,
-      'mediaLink': ?mediaLink,
-      'metadata': ?metadata,
-      'metageneration': ?metageneration,
-      'name': ?name,
-      'owner': ?owner,
-      'restoreToken': ?restoreToken,
-      'retention': ?retention,
-      'retentionExpirationTime': ?retentionExpirationTime
+      if (acl != null) 'acl': acl,
+      if (bucket != null) 'bucket': bucket,
+      if (cacheControl != null) 'cacheControl': cacheControl,
+      if (componentCount != null) 'componentCount': componentCount,
+      if (contentDisposition != null) 'contentDisposition': contentDisposition,
+      if (contentEncoding != null) 'contentEncoding': contentEncoding,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (contentType != null) 'contentType': contentType,
+      if (contexts != null) 'contexts': contexts,
+      if (crc32c != null) 'crc32c': crc32c,
+      if (customTime?.toUtc().toIso8601String() case final v?) 'customTime': v,
+      if (customerEncryption != null) 'customerEncryption': customerEncryption,
+      if (etag != null) 'etag': etag,
+      if (eventBasedHold != null) 'eventBasedHold': eventBasedHold,
+      if (generation != null) 'generation': generation,
+      if (hardDeleteTime?.toUtc().toIso8601String() case final v?) 'hardDeleteTime': v,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (mediaLink != null) 'mediaLink': mediaLink,
+      if (metadata != null) 'metadata': metadata,
+      if (metageneration != null) 'metageneration': metageneration,
+      if (name != null) 'name': name,
+      if (owner != null) 'owner': owner,
+      if (restoreToken != null) 'restoreToken': restoreToken,
+      if (retention != null) 'retention': retention,
+      if (retentionExpirationTime
           ?.toUtc()
-          .toIso8601String(),
-      'selfLink': ?selfLink,
-      'size': ?size,
-      'softDeleteTime': ?softDeleteTime?.toUtc().toIso8601String(),
-      'storageClass': ?storageClass,
-      'temporaryHold': ?temporaryHold,
-      'timeCreated': ?timeCreated?.toUtc().toIso8601String(),
-      'timeDeleted': ?timeDeleted?.toUtc().toIso8601String(),
-      'timeFinalized': ?timeFinalized?.toUtc().toIso8601String(),
-      'timeStorageClassUpdated': ?timeStorageClassUpdated
+          .toIso8601String() case final v?) 'retentionExpirationTime': v,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (size != null) 'size': size,
+      if (softDeleteTime?.toUtc().toIso8601String() case final v?) 'softDeleteTime': v,
+      if (storageClass != null) 'storageClass': storageClass,
+      if (temporaryHold != null) 'temporaryHold': temporaryHold,
+      if (timeCreated?.toUtc().toIso8601String() case final v?) 'timeCreated': v,
+      if (timeDeleted?.toUtc().toIso8601String() case final v?) 'timeDeleted': v,
+      if (timeFinalized?.toUtc().toIso8601String() case final v?) 'timeFinalized': v,
+      if (timeStorageClassUpdated
           ?.toUtc()
-          .toIso8601String(),
-      'updated': ?updated?.toUtc().toIso8601String(),
+          .toIso8601String() case final v?) 'timeStorageClassUpdated': v,
+      if (updated?.toUtc().toIso8601String() case final v?) 'updated': v,
     };
   }
 }
@@ -9391,7 +9196,7 @@ class ObjectAccessControlProjectTeam {
   core.Map<core.String, core.dynamic> toJson() {
     final projectNumber = this.projectNumber;
     final team = this.team;
-    return {'projectNumber': ?projectNumber, 'team': ?team};
+    return {if (projectNumber != null) 'projectNumber': projectNumber, if (team != null) 'team': team};
   }
 }
 
@@ -9506,19 +9311,19 @@ class ObjectAccessControl {
     final role = this.role;
     final selfLink = this.selfLink;
     return {
-      'bucket': ?bucket,
-      'domain': ?domain,
-      'email': ?email,
-      'entity': ?entity,
-      'entityId': ?entityId,
-      'etag': ?etag,
-      'generation': ?generation,
-      'id': ?id,
-      'kind': ?kind,
-      'object': ?object,
-      'projectTeam': ?projectTeam,
-      'role': ?role,
-      'selfLink': ?selfLink,
+      if (bucket != null) 'bucket': bucket,
+      if (domain != null) 'domain': domain,
+      if (email != null) 'email': email,
+      if (entity != null) 'entity': entity,
+      if (entityId != null) 'entityId': entityId,
+      if (etag != null) 'etag': etag,
+      if (generation != null) 'generation': generation,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (object != null) 'object': object,
+      if (projectTeam != null) 'projectTeam': projectTeam,
+      if (role != null) 'role': role,
+      if (selfLink != null) 'selfLink': selfLink,
     };
   }
 }
@@ -9551,7 +9356,7 @@ class ObjectAccessControls {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -9594,10 +9399,10 @@ class ObjectCustomContextPayload {
     final updateTime = this.updateTime;
     final value = this.value;
     return {
-      'createTime': ?createTime?.toUtc().toIso8601String(),
-      'extendedDataTypeUrl': ?extendedDataTypeUrl,
-      'updateTime': ?updateTime?.toUtc().toIso8601String(),
-      'value': ?value,
+      if (createTime?.toUtc().toIso8601String() case final v?) 'createTime': v,
+      if (extendedDataTypeUrl != null) 'extendedDataTypeUrl': extendedDataTypeUrl,
+      if (updateTime?.toUtc().toIso8601String() case final v?) 'updateTime': v,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -9672,13 +9477,13 @@ class ObjectFullContext {
     final updateTime = this.updateTime;
     final value = this.value;
     return {
-      'createTime': ?createTime?.toUtc().toIso8601String(),
-      'extendedData': ?extendedData,
-      'key': ?key,
-      'kind': ?kind,
-      'type': ?type,
-      'updateTime': ?updateTime?.toUtc().toIso8601String(),
-      'value': ?value,
+      if (createTime?.toUtc().toIso8601String() case final v?) 'createTime': v,
+      if (extendedData != null) 'extendedData': extendedData,
+      if (key != null) 'key': key,
+      if (kind != null) 'kind': kind,
+      if (type != null) 'type': type,
+      if (updateTime?.toUtc().toIso8601String() case final v?) 'updateTime': v,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -9726,10 +9531,10 @@ class Objects {
     final nextPageToken = this.nextPageToken;
     final prefixes = this.prefixes;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'prefixes': ?prefixes,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (prefixes != null) 'prefixes': prefixes,
     };
   }
 }
@@ -9814,7 +9619,7 @@ class PolicyBindings {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -9879,11 +9684,11 @@ class Policy {
     final resourceId = this.resourceId;
     final version = this.version;
     return {
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'kind': ?kind,
-      'resourceId': ?resourceId,
-      'version': ?version,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -9996,20 +9801,20 @@ class RapidCache {
     final updateTime = this.updateTime;
     final zone = this.zone;
     return {
-      'admissionPolicy': ?admissionPolicy,
-      'bucket': ?bucket,
-      'cacheType': ?cacheType,
-      'createTime': ?createTime?.toUtc().toIso8601String(),
-      'id': ?id,
-      'ingestOnWrite': ?ingestOnWrite,
-      'kind': ?kind,
-      'pendingUpdate': ?pendingUpdate,
-      'rapidCacheId': ?rapidCacheId,
-      'selfLink': ?selfLink,
-      'state': ?state,
-      'ttl': ?ttl,
-      'updateTime': ?updateTime?.toUtc().toIso8601String(),
-      'zone': ?zone,
+      if (admissionPolicy != null) 'admissionPolicy': admissionPolicy,
+      if (bucket != null) 'bucket': bucket,
+      if (cacheType != null) 'cacheType': cacheType,
+      if (createTime?.toUtc().toIso8601String() case final v?) 'createTime': v,
+      if (id != null) 'id': id,
+      if (ingestOnWrite != null) 'ingestOnWrite': ingestOnWrite,
+      if (kind != null) 'kind': kind,
+      if (pendingUpdate != null) 'pendingUpdate': pendingUpdate,
+      if (rapidCacheId != null) 'rapidCacheId': rapidCacheId,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (state != null) 'state': state,
+      if (ttl != null) 'ttl': ttl,
+      if (updateTime?.toUtc().toIso8601String() case final v?) 'updateTime': v,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -10037,7 +9842,7 @@ class RapidCacheConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policies = this.policies;
-    return {'policies': ?policies};
+    return {if (policies != null) 'policies': policies};
   }
 }
 
@@ -10069,7 +9874,7 @@ class RapidCachePolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final ingestOnWrite = this.ingestOnWrite;
     final rapidCacheId = this.rapidCacheId;
-    return {'ingestOnWrite': ?ingestOnWrite, 'rapidCacheId': ?rapidCacheId};
+    return {if (ingestOnWrite != null) 'ingestOnWrite': ingestOnWrite, if (rapidCacheId != null) 'rapidCacheId': rapidCacheId};
   }
 }
 
@@ -10108,7 +9913,7 @@ class RapidCaches {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -10129,7 +9934,7 @@ class RelocateBucketRequestDestinationCustomPlacementConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataLocations = this.dataLocations;
-    return {'dataLocations': ?dataLocations};
+    return {if (dataLocations != null) 'dataLocations': dataLocations};
   }
 }
 
@@ -10180,10 +9985,10 @@ class RelocateBucketRequest {
     final destinationLocation = this.destinationLocation;
     final validateOnly = this.validateOnly;
     return {
-      'destinationCustomPlacementConfig': ?destinationCustomPlacementConfig,
-      'destinationKmsKeyName': ?destinationKmsKeyName,
-      'destinationLocation': ?destinationLocation,
-      'validateOnly': ?validateOnly,
+      if (destinationCustomPlacementConfig != null) 'destinationCustomPlacementConfig': destinationCustomPlacementConfig,
+      if (destinationKmsKeyName != null) 'destinationKmsKeyName': destinationKmsKeyName,
+      if (destinationLocation != null) 'destinationLocation': destinationLocation,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -10251,12 +10056,12 @@ class RewriteResponse {
     final rewriteToken = this.rewriteToken;
     final totalBytesRewritten = this.totalBytesRewritten;
     return {
-      'done': ?done,
-      'kind': ?kind,
-      'objectSize': ?objectSize,
-      'resource': ?resource,
-      'rewriteToken': ?rewriteToken,
-      'totalBytesRewritten': ?totalBytesRewritten,
+      if (done != null) 'done': done,
+      if (kind != null) 'kind': kind,
+      if (objectSize != null) 'objectSize': objectSize,
+      if (resource != null) 'resource': resource,
+      if (rewriteToken != null) 'rewriteToken': rewriteToken,
+      if (totalBytesRewritten != null) 'totalBytesRewritten': totalBytesRewritten,
     };
   }
 }
@@ -10282,7 +10087,7 @@ class ServiceAccount {
   core.Map<core.String, core.dynamic> toJson() {
     final emailAddress = this.emailAddress;
     final kind = this.kind;
-    return {'email_address': ?emailAddress, 'kind': ?kind};
+    return {if (emailAddress != null) 'email_address': emailAddress, if (kind != null) 'kind': kind};
   }
 }
 
@@ -10331,6 +10136,6 @@ class TestIamPermissionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final permissions = this.permissions;
-    return {'kind': ?kind, 'permissions': ?permissions};
+    return {if (kind != null) 'kind': kind, if (permissions != null) 'permissions': permissions};
   }
 }

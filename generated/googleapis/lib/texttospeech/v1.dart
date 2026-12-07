@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Synthesizes natural-sounding speech by applying powerful neural network
@@ -115,7 +115,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -152,7 +152,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -210,7 +210,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -255,7 +255,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -310,13 +310,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -360,7 +358,7 @@ class TextResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/text:synthesize';
@@ -409,8 +407,8 @@ class VoicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/voices';
@@ -486,10 +484,10 @@ class AdvancedVoiceOptions {
     final relaxSafetyFilters = this.relaxSafetyFilters;
     final safetySettings = this.safetySettings;
     return {
-      'enableTextnorm': ?enableTextnorm,
-      'lowLatencyJourneySynthesis': ?lowLatencyJourneySynthesis,
-      'relaxSafetyFilters': ?relaxSafetyFilters,
-      'safetySettings': ?safetySettings,
+      if (enableTextnorm != null) 'enableTextnorm': enableTextnorm,
+      if (lowLatencyJourneySynthesis != null) 'lowLatencyJourneySynthesis': lowLatencyJourneySynthesis,
+      if (relaxSafetyFilters != null) 'relaxSafetyFilters': relaxSafetyFilters,
+      if (safetySettings != null) 'safetySettings': safetySettings,
     };
   }
 }
@@ -605,12 +603,12 @@ class AudioConfig {
     final speakingRate = this.speakingRate;
     final volumeGainDb = this.volumeGainDb;
     return {
-      'audioEncoding': ?audioEncoding,
-      'effectsProfileId': ?effectsProfileId,
-      'pitch': ?pitch,
-      'sampleRateHertz': ?sampleRateHertz,
-      'speakingRate': ?speakingRate,
-      'volumeGainDb': ?volumeGainDb,
+      if (audioEncoding != null) 'audioEncoding': audioEncoding,
+      if (effectsProfileId != null) 'effectsProfileId': effectsProfileId,
+      if (pitch != null) 'pitch': pitch,
+      if (sampleRateHertz != null) 'sampleRateHertz': sampleRateHertz,
+      if (speakingRate != null) 'speakingRate': speakingRate,
+      if (volumeGainDb != null) 'volumeGainDb': volumeGainDb,
     };
   }
 }
@@ -671,9 +669,9 @@ class CustomPronunciationParams {
     final phrase = this.phrase;
     final pronunciation = this.pronunciation;
     return {
-      'phoneticEncoding': ?phoneticEncoding,
-      'phrase': ?phrase,
-      'pronunciation': ?pronunciation,
+      if (phoneticEncoding != null) 'phoneticEncoding': phoneticEncoding,
+      if (phrase != null) 'phrase': phrase,
+      if (pronunciation != null) 'pronunciation': pronunciation,
     };
   }
 }
@@ -698,7 +696,7 @@ class CustomPronunciations {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pronunciations = this.pronunciations;
-    return {'pronunciations': ?pronunciations};
+    return {if (pronunciations != null) 'pronunciations': pronunciations};
   }
 }
 
@@ -737,7 +735,7 @@ class CustomVoiceParams {
   core.Map<core.String, core.dynamic> toJson() {
     final model = this.model;
     final reportedUsage = this.reportedUsage;
-    return {'model': ?model, 'reportedUsage': ?reportedUsage};
+    return {if (model != null) 'model': model, if (reportedUsage != null) 'reportedUsage': reportedUsage};
   }
 }
 
@@ -791,9 +789,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -817,7 +815,7 @@ class ListVoicesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final voices = this.voices;
-    return {'voices': ?voices};
+    return {if (voices != null) 'voices': voices};
   }
 }
 
@@ -842,7 +840,7 @@ class MultiSpeakerMarkup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final turns = this.turns;
-    return {'turns': ?turns};
+    return {if (turns != null) 'turns': turns};
   }
 }
 
@@ -872,7 +870,7 @@ class MultiSpeakerVoiceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final speakerVoiceConfigs = this.speakerVoiceConfigs;
-    return {'speakerVoiceConfigs': ?speakerVoiceConfigs};
+    return {if (speakerVoiceConfigs != null) 'speakerVoiceConfigs': speakerVoiceConfigs};
   }
 }
 
@@ -907,7 +905,7 @@ class MultispeakerPrebuiltVoice {
   core.Map<core.String, core.dynamic> toJson() {
     final speakerAlias = this.speakerAlias;
     final speakerId = this.speakerId;
-    return {'speakerAlias': ?speakerAlias, 'speakerId': ?speakerId};
+    return {if (speakerAlias != null) 'speakerAlias': speakerAlias, if (speakerId != null) 'speakerId': speakerId};
   }
 }
 
@@ -980,11 +978,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1029,7 +1027,7 @@ class SafetySetting {
   core.Map<core.String, core.dynamic> toJson() {
     final category = this.category;
     final threshold = this.threshold;
-    return {'category': ?category, 'threshold': ?threshold};
+    return {if (category != null) 'category': category, if (threshold != null) 'threshold': threshold};
   }
 }
 
@@ -1053,7 +1051,7 @@ class SafetySettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final settings = this.settings;
-    return {'settings': ?settings};
+    return {if (settings != null) 'settings': settings};
   }
 }
 
@@ -1148,12 +1146,12 @@ class SynthesisInput {
     final ssml = this.ssml;
     final text = this.text;
     return {
-      'customPronunciations': ?customPronunciations,
-      'markup': ?markup,
-      'multiSpeakerMarkup': ?multiSpeakerMarkup,
-      'prompt': ?prompt,
-      'ssml': ?ssml,
-      'text': ?text,
+      if (customPronunciations != null) 'customPronunciations': customPronunciations,
+      if (markup != null) 'markup': markup,
+      if (multiSpeakerMarkup != null) 'multiSpeakerMarkup': multiSpeakerMarkup,
+      if (prompt != null) 'prompt': prompt,
+      if (ssml != null) 'ssml': ssml,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -1217,10 +1215,10 @@ class SynthesizeLongAudioRequest {
     final outputGcsUri = this.outputGcsUri;
     final voice = this.voice;
     return {
-      'audioConfig': ?audioConfig,
-      'input': ?input,
-      'outputGcsUri': ?outputGcsUri,
-      'voice': ?voice,
+      if (audioConfig != null) 'audioConfig': audioConfig,
+      if (input != null) 'input': input,
+      if (outputGcsUri != null) 'outputGcsUri': outputGcsUri,
+      if (voice != null) 'voice': voice,
     };
   }
 }
@@ -1285,10 +1283,10 @@ class SynthesizeSpeechRequest {
     final input = this.input;
     final voice = this.voice;
     return {
-      'advancedVoiceOptions': ?advancedVoiceOptions,
-      'audioConfig': ?audioConfig,
-      'input': ?input,
-      'voice': ?voice,
+      if (advancedVoiceOptions != null) 'advancedVoiceOptions': advancedVoiceOptions,
+      if (audioConfig != null) 'audioConfig': audioConfig,
+      if (input != null) 'input': input,
+      if (voice != null) 'voice': voice,
     };
   }
 }
@@ -1319,7 +1317,7 @@ class SynthesizeSpeechResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final audioContent = this.audioContent;
-    return {'audioContent': ?audioContent};
+    return {if (audioContent != null) 'audioContent': audioContent};
   }
 }
 
@@ -1348,7 +1346,7 @@ class Turn {
   core.Map<core.String, core.dynamic> toJson() {
     final speaker = this.speaker;
     final text = this.text;
-    return {'speaker': ?speaker, 'text': ?text};
+    return {if (speaker != null) 'speaker': speaker, if (text != null) 'text': text};
   }
 }
 
@@ -1402,10 +1400,10 @@ class Voice {
     final naturalSampleRateHertz = this.naturalSampleRateHertz;
     final ssmlGender = this.ssmlGender;
     return {
-      'languageCodes': ?languageCodes,
-      'name': ?name,
-      'naturalSampleRateHertz': ?naturalSampleRateHertz,
-      'ssmlGender': ?ssmlGender,
+      if (languageCodes != null) 'languageCodes': languageCodes,
+      if (name != null) 'name': name,
+      if (naturalSampleRateHertz != null) 'naturalSampleRateHertz': naturalSampleRateHertz,
+      if (ssmlGender != null) 'ssmlGender': ssmlGender,
     };
   }
 }
@@ -1424,7 +1422,7 @@ class VoiceCloneParams {
 
   core.Map<core.String, core.dynamic> toJson() {
     final voiceCloningKey = this.voiceCloningKey;
-    return {'voiceCloningKey': ?voiceCloningKey};
+    return {if (voiceCloningKey != null) 'voiceCloningKey': voiceCloningKey};
   }
 }
 
@@ -1542,13 +1540,13 @@ class VoiceSelectionParams {
     final ssmlGender = this.ssmlGender;
     final voiceClone = this.voiceClone;
     return {
-      'customVoice': ?customVoice,
-      'languageCode': ?languageCode,
-      'modelName': ?modelName,
-      'multiSpeakerVoiceConfig': ?multiSpeakerVoiceConfig,
-      'name': ?name,
-      'ssmlGender': ?ssmlGender,
-      'voiceClone': ?voiceClone,
+      if (customVoice != null) 'customVoice': customVoice,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (modelName != null) 'modelName': modelName,
+      if (multiSpeakerVoiceConfig != null) 'multiSpeakerVoiceConfig': multiSpeakerVoiceConfig,
+      if (name != null) 'name': name,
+      if (ssmlGender != null) 'ssmlGender': ssmlGender,
+      if (voiceClone != null) 'voiceClone': voiceClone,
     };
   }
 }

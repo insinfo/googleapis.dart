@@ -35,12 +35,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Retrieves your YouTube Analytics data.
@@ -122,11 +122,9 @@ class GroupItemsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groupItems';
@@ -175,10 +173,8 @@ class GroupItemsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groupItems';
@@ -226,11 +222,9 @@ class GroupItemsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'groupId': ?groupId == null ? null : [groupId],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (groupId != null) 'groupId': [groupId],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groupItems';
@@ -285,11 +279,9 @@ class GroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groups';
@@ -338,10 +330,8 @@ class GroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groups';
@@ -406,13 +396,11 @@ class GroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'mine': ?mine == null ? null : ['${mine}'],
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if (mine != null) 'mine': ['${mine}'],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groups';
@@ -463,10 +451,8 @@ class GroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'onBehalfOfContentOwner': ?onBehalfOfContentOwner == null
-          ? null
-          : [onBehalfOfContentOwner],
-      'fields': ?$fields == null ? null : [$fields],
+      if (onBehalfOfContentOwner != null) 'onBehalfOfContentOwner': [onBehalfOfContentOwner],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/groups';
@@ -577,20 +563,18 @@ class ReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'currency': ?currency == null ? null : [currency],
-      'dimensions': ?dimensions == null ? null : [dimensions],
-      'endDate': ?endDate == null ? null : [endDate],
-      'filters': ?filters == null ? null : [filters],
-      'ids': ?ids == null ? null : [ids],
-      'includeHistoricalChannelData': ?includeHistoricalChannelData == null
-          ? null
-          : ['${includeHistoricalChannelData}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'metrics': ?metrics == null ? null : [metrics],
-      'sort': ?sort == null ? null : [sort],
-      'startDate': ?startDate == null ? null : [startDate],
-      'startIndex': ?startIndex == null ? null : ['${startIndex}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (currency != null) 'currency': [currency],
+      if (dimensions != null) 'dimensions': [dimensions],
+      if (endDate != null) 'endDate': [endDate],
+      if (filters != null) 'filters': [filters],
+      if (ids != null) 'ids': [ids],
+      if (includeHistoricalChannelData != null) 'includeHistoricalChannelData': ['${includeHistoricalChannelData}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (metrics != null) 'metrics': [metrics],
+      if (sort != null) 'sort': [sort],
+      if (startDate != null) 'startDate': [startDate],
+      if (startIndex != null) 'startIndex': ['${startIndex}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/reports';
@@ -624,7 +608,7 @@ class EmptyResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
-    return {'errors': ?errors};
+    return {if (errors != null) 'errors': errors};
   }
 }
 
@@ -710,13 +694,13 @@ class ErrorProto {
     final location = this.location;
     final locationType = this.locationType;
     return {
-      'argument': ?argument,
-      'code': ?code,
-      'debugInfo': ?debugInfo,
-      'domain': ?domain,
-      'externalErrorMessage': ?externalErrorMessage,
-      'location': ?location,
-      'locationType': ?locationType,
+      if (argument != null) 'argument': argument,
+      if (code != null) 'code': code,
+      if (debugInfo != null) 'debugInfo': debugInfo,
+      if (domain != null) 'domain': domain,
+      if (externalErrorMessage != null) 'externalErrorMessage': externalErrorMessage,
+      if (location != null) 'location': location,
+      if (locationType != null) 'locationType': locationType,
     };
   }
 }
@@ -769,7 +753,7 @@ class Errors {
     final code = this.code;
     final error = this.error;
     final requestId = this.requestId;
-    return {'code': ?code, 'error': ?error, 'requestId': ?requestId};
+    return {if (code != null) 'code': code, if (error != null) 'error': error, if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -836,12 +820,12 @@ class Group {
     final kind = this.kind;
     final snippet = this.snippet;
     return {
-      'contentDetails': ?contentDetails,
-      'errors': ?errors,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'snippet': ?snippet,
+      if (contentDetails != null) 'contentDetails': contentDetails,
+      if (errors != null) 'errors': errors,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (snippet != null) 'snippet': snippet,
     };
   }
 }
@@ -868,7 +852,7 @@ class GroupContentDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final itemCount = this.itemCount;
     final itemType = this.itemType;
-    return {'itemCount': ?itemCount, 'itemType': ?itemType};
+    return {if (itemCount != null) 'itemCount': itemCount, if (itemType != null) 'itemType': itemType};
   }
 }
 
@@ -938,12 +922,12 @@ class GroupItem {
     final kind = this.kind;
     final resource = this.resource;
     return {
-      'errors': ?errors,
-      'etag': ?etag,
-      'groupId': ?groupId,
-      'id': ?id,
-      'kind': ?kind,
-      'resource': ?resource,
+      if (errors != null) 'errors': errors,
+      if (etag != null) 'etag': etag,
+      if (groupId != null) 'groupId': groupId,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (resource != null) 'resource': resource,
     };
   }
 }
@@ -970,7 +954,7 @@ class GroupItemResource {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final kind = this.kind;
-    return {'id': ?id, 'kind': ?kind};
+    return {if (id != null) 'id': id, if (kind != null) 'kind': kind};
   }
 }
 
@@ -997,7 +981,7 @@ class GroupSnippet {
   core.Map<core.String, core.dynamic> toJson() {
     final publishedAt = this.publishedAt;
     final title = this.title;
-    return {'publishedAt': ?publishedAt, 'title': ?title};
+    return {if (publishedAt != null) 'publishedAt': publishedAt, if (title != null) 'title': title};
   }
 }
 
@@ -1044,7 +1028,7 @@ class ListGroupItemsResponse {
     final etag = this.etag;
     final items = this.items;
     final kind = this.kind;
-    return {'errors': ?errors, 'etag': ?etag, 'items': ?items, 'kind': ?kind};
+    return {if (errors != null) 'errors': errors, if (etag != null) 'etag': etag, if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }
 
@@ -1103,11 +1087,11 @@ class ListGroupsResponse {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'errors': ?errors,
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (errors != null) 'errors': errors,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1178,10 +1162,10 @@ class QueryResponse {
     final kind = this.kind;
     final rows = this.rows;
     return {
-      'columnHeaders': ?columnHeaders,
-      'errors': ?errors,
-      'kind': ?kind,
-      'rows': ?rows,
+      if (columnHeaders != null) 'columnHeaders': columnHeaders,
+      if (errors != null) 'errors': errors,
+      if (kind != null) 'kind': kind,
+      if (rows != null) 'rows': rows,
     };
   }
 }
@@ -1210,6 +1194,6 @@ class ResultTableColumnHeader {
     final columnType = this.columnType;
     final dataType = this.dataType;
     final name = this.name;
-    return {'columnType': ?columnType, 'dataType': ?dataType, 'name': ?name};
+    return {if (columnType != null) 'columnType': columnType, if (dataType != null) 'dataType': dataType, if (name != null) 'name': name};
   }
 }

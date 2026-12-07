@@ -37,12 +37,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Perform common functions that are available on the Channel Services console
@@ -111,7 +111,7 @@ class CustomersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -171,10 +171,8 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerAuthToken': ?customerAuthToken == null
-          ? null
-          : [customerAuthToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerAuthToken != null) 'customerAuthToken': [customerAuthToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apps/reseller/v1/customers';
@@ -223,7 +221,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -273,7 +271,7 @@ class CustomersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -312,7 +310,7 @@ class ResellernotifyResource_1 {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apps/reseller/v1/resellernotify/getwatchdetails';
@@ -349,10 +347,8 @@ class ResellernotifyResource_1 {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'serviceAccountEmailAddress': ?serviceAccountEmailAddress == null
-          ? null
-          : [serviceAccountEmailAddress],
-      'fields': ?$fields == null ? null : [$fields],
+      if (serviceAccountEmailAddress != null) 'serviceAccountEmailAddress': [serviceAccountEmailAddress],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apps/reseller/v1/resellernotify/register';
@@ -389,10 +385,8 @@ class ResellernotifyResource_1 {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'serviceAccountEmailAddress': ?serviceAccountEmailAddress == null
-          ? null
-          : [serviceAccountEmailAddress],
-      'fields': ?$fields == null ? null : [$fields],
+      if (serviceAccountEmailAddress != null) 'serviceAccountEmailAddress': [serviceAccountEmailAddress],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apps/reseller/v1/resellernotify/unregister';
@@ -450,7 +444,7 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -513,7 +507,7 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -575,7 +569,7 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -637,7 +631,7 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -703,7 +697,7 @@ class SubscriptionsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'deletionType': [deletionType],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -759,7 +753,7 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -845,12 +839,10 @@ class SubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'action': ?action == null ? null : [action],
-      'customerAuthToken': ?customerAuthToken == null
-          ? null
-          : [customerAuthToken],
-      'sourceSkuId': ?sourceSkuId == null ? null : [sourceSkuId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (action != null) 'action': [action],
+      if (customerAuthToken != null) 'customerAuthToken': [customerAuthToken],
+      if (sourceSkuId != null) 'sourceSkuId': [sourceSkuId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -927,16 +919,12 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerAuthToken': ?customerAuthToken == null
-          ? null
-          : [customerAuthToken],
-      'customerId': ?customerId == null ? null : [customerId],
-      'customerNamePrefix': ?customerNamePrefix == null
-          ? null
-          : [customerNamePrefix],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerAuthToken != null) 'customerAuthToken': [customerAuthToken],
+      if (customerId != null) 'customerId': [customerId],
+      if (customerNamePrefix != null) 'customerNamePrefix': [customerNamePrefix],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'apps/reseller/v1/subscriptions';
@@ -989,7 +977,7 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1053,7 +1041,7 @@ class SubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1159,16 +1147,16 @@ class Address {
     final postalCode = this.postalCode;
     final region = this.region;
     return {
-      'addressLine1': ?addressLine1,
-      'addressLine2': ?addressLine2,
-      'addressLine3': ?addressLine3,
-      'contactName': ?contactName,
-      'countryCode': ?countryCode,
-      'kind': ?kind,
-      'locality': ?locality,
-      'organizationName': ?organizationName,
-      'postalCode': ?postalCode,
-      'region': ?region,
+      if (addressLine1 != null) 'addressLine1': addressLine1,
+      if (addressLine2 != null) 'addressLine2': addressLine2,
+      if (addressLine3 != null) 'addressLine3': addressLine3,
+      if (contactName != null) 'contactName': contactName,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (kind != null) 'kind': kind,
+      if (locality != null) 'locality': locality,
+      if (organizationName != null) 'organizationName': organizationName,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (region != null) 'region': region,
     };
   }
 }
@@ -1244,11 +1232,11 @@ class ChangePlanRequest {
     final purchaseOrderId = this.purchaseOrderId;
     final seats = this.seats;
     return {
-      'dealCode': ?dealCode,
-      'kind': ?kind,
-      'planName': ?planName,
-      'purchaseOrderId': ?purchaseOrderId,
-      'seats': ?seats,
+      if (dealCode != null) 'dealCode': dealCode,
+      if (kind != null) 'kind': kind,
+      if (planName != null) 'planName': planName,
+      if (purchaseOrderId != null) 'purchaseOrderId': purchaseOrderId,
+      if (seats != null) 'seats': seats,
     };
   }
 }
@@ -1370,16 +1358,16 @@ class Customer {
     final primaryAdmin = this.primaryAdmin;
     final resourceUiUrl = this.resourceUiUrl;
     return {
-      'alternateEmail': ?alternateEmail,
-      'customerDomain': ?customerDomain,
-      'customerDomainVerified': ?customerDomainVerified,
-      'customerId': ?customerId,
-      'customerType': ?customerType,
-      'kind': ?kind,
-      'phoneNumber': ?phoneNumber,
-      'postalAddress': ?postalAddress,
-      'primaryAdmin': ?primaryAdmin,
-      'resourceUiUrl': ?resourceUiUrl,
+      if (alternateEmail != null) 'alternateEmail': alternateEmail,
+      if (customerDomain != null) 'customerDomain': customerDomain,
+      if (customerDomainVerified != null) 'customerDomainVerified': customerDomainVerified,
+      if (customerId != null) 'customerId': customerId,
+      if (customerType != null) 'customerType': customerType,
+      if (kind != null) 'kind': kind,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (postalAddress != null) 'postalAddress': postalAddress,
+      if (primaryAdmin != null) 'primaryAdmin': primaryAdmin,
+      if (resourceUiUrl != null) 'resourceUiUrl': resourceUiUrl,
     };
   }
 }
@@ -1401,7 +1389,7 @@ class PrimaryAdmin {
 
   core.Map<core.String, core.dynamic> toJson() {
     final primaryEmail = this.primaryEmail;
-    return {'primaryEmail': ?primaryEmail};
+    return {if (primaryEmail != null) 'primaryEmail': primaryEmail};
   }
 }
 
@@ -1430,7 +1418,7 @@ class RenewalSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final renewalType = this.renewalType;
-    return {'kind': ?kind, 'renewalType': ?renewalType};
+    return {if (kind != null) 'kind': kind, if (renewalType != null) 'renewalType': renewalType};
   }
 }
 
@@ -1460,8 +1448,8 @@ class ResellernotifyGetwatchdetailsResponse {
     final serviceAccountEmailAddresses = this.serviceAccountEmailAddresses;
     final topicName = this.topicName;
     return {
-      'serviceAccountEmailAddresses': ?serviceAccountEmailAddresses,
-      'topicName': ?topicName,
+      if (serviceAccountEmailAddresses != null) 'serviceAccountEmailAddresses': serviceAccountEmailAddresses,
+      if (topicName != null) 'topicName': topicName,
     };
   }
 }
@@ -1478,7 +1466,7 @@ class ResellernotifyResource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topicName = this.topicName;
-    return {'topicName': ?topicName};
+    return {if (topicName != null) 'topicName': topicName};
   }
 }
 
@@ -1539,10 +1527,10 @@ class Seats {
     final maximumNumberOfSeats = this.maximumNumberOfSeats;
     final numberOfSeats = this.numberOfSeats;
     return {
-      'kind': ?kind,
-      'licensedNumberOfSeats': ?licensedNumberOfSeats,
-      'maximumNumberOfSeats': ?maximumNumberOfSeats,
-      'numberOfSeats': ?numberOfSeats,
+      if (kind != null) 'kind': kind,
+      if (licensedNumberOfSeats != null) 'licensedNumberOfSeats': licensedNumberOfSeats,
+      if (maximumNumberOfSeats != null) 'maximumNumberOfSeats': maximumNumberOfSeats,
+      if (numberOfSeats != null) 'numberOfSeats': numberOfSeats,
     };
   }
 }
@@ -1575,7 +1563,7 @@ class SubscriptionPlanCommitmentInterval {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -1637,9 +1625,9 @@ class SubscriptionPlan {
     final isCommitmentPlan = this.isCommitmentPlan;
     final planName = this.planName;
     return {
-      'commitmentInterval': ?commitmentInterval,
-      'isCommitmentPlan': ?isCommitmentPlan,
-      'planName': ?planName,
+      if (commitmentInterval != null) 'commitmentInterval': commitmentInterval,
+      if (isCommitmentPlan != null) 'isCommitmentPlan': isCommitmentPlan,
+      if (planName != null) 'planName': planName,
     };
   }
 }
@@ -1688,9 +1676,9 @@ class SubscriptionTransferInfo {
     final minimumTransferableSeats = this.minimumTransferableSeats;
     final transferabilityExpirationTime = this.transferabilityExpirationTime;
     return {
-      'currentLegacySkuId': ?currentLegacySkuId,
-      'minimumTransferableSeats': ?minimumTransferableSeats,
-      'transferabilityExpirationTime': ?transferabilityExpirationTime,
+      if (currentLegacySkuId != null) 'currentLegacySkuId': currentLegacySkuId,
+      if (minimumTransferableSeats != null) 'minimumTransferableSeats': minimumTransferableSeats,
+      if (transferabilityExpirationTime != null) 'transferabilityExpirationTime': transferabilityExpirationTime,
     };
   }
 }
@@ -1723,7 +1711,7 @@ class SubscriptionTrialSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final isInTrial = this.isInTrial;
     final trialEndTime = this.trialEndTime;
-    return {'isInTrial': ?isInTrial, 'trialEndTime': ?trialEndTime};
+    return {if (isInTrial != null) 'isInTrial': isInTrial, if (trialEndTime != null) 'trialEndTime': trialEndTime};
   }
 }
 
@@ -1933,24 +1921,24 @@ class Subscription {
     final transferInfo = this.transferInfo;
     final trialSettings = this.trialSettings;
     return {
-      'billingMethod': ?billingMethod,
-      'creationTime': ?creationTime,
-      'customerDomain': ?customerDomain,
-      'customerId': ?customerId,
-      'dealCode': ?dealCode,
-      'kind': ?kind,
-      'plan': ?plan,
-      'purchaseOrderId': ?purchaseOrderId,
-      'renewalSettings': ?renewalSettings,
-      'resourceUiUrl': ?resourceUiUrl,
-      'seats': ?seats,
-      'skuId': ?skuId,
-      'skuName': ?skuName,
-      'status': ?status,
-      'subscriptionId': ?subscriptionId,
-      'suspensionReasons': ?suspensionReasons,
-      'transferInfo': ?transferInfo,
-      'trialSettings': ?trialSettings,
+      if (billingMethod != null) 'billingMethod': billingMethod,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (customerDomain != null) 'customerDomain': customerDomain,
+      if (customerId != null) 'customerId': customerId,
+      if (dealCode != null) 'dealCode': dealCode,
+      if (kind != null) 'kind': kind,
+      if (plan != null) 'plan': plan,
+      if (purchaseOrderId != null) 'purchaseOrderId': purchaseOrderId,
+      if (renewalSettings != null) 'renewalSettings': renewalSettings,
+      if (resourceUiUrl != null) 'resourceUiUrl': resourceUiUrl,
+      if (seats != null) 'seats': seats,
+      if (skuId != null) 'skuId': skuId,
+      if (skuName != null) 'skuName': skuName,
+      if (status != null) 'status': status,
+      if (subscriptionId != null) 'subscriptionId': subscriptionId,
+      if (suspensionReasons != null) 'suspensionReasons': suspensionReasons,
+      if (transferInfo != null) 'transferInfo': transferInfo,
+      if (trialSettings != null) 'trialSettings': trialSettings,
     };
   }
 }
@@ -1996,9 +1984,9 @@ class Subscriptions {
     final nextPageToken = this.nextPageToken;
     final subscriptions = this.subscriptions;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'subscriptions': ?subscriptions,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (subscriptions != null) 'subscriptions': subscriptions,
     };
   }
 }

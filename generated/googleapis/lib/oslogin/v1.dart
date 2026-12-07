@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// You can use OS Login to manage access to your VM instances using IAM roles.
@@ -124,7 +124,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':signSshPublicKey';
@@ -181,9 +181,9 @@ class UsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'systemId': ?systemId == null ? null : [systemId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (systemId != null) 'systemId': [systemId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/loginProfile';
@@ -235,9 +235,9 @@ class UsersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'projectId': ?projectId == null ? null : [projectId],
-      'regions': ?regions,
-      'fields': ?$fields == null ? null : [$fields],
+      if (projectId != null) 'projectId': [projectId],
+      if (regions != null) 'regions': regions,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':importSshPublicKey';
@@ -281,7 +281,7 @@ class UsersProjectsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -324,7 +324,7 @@ class UsersProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -372,7 +372,7 @@ class UsersSshPublicKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/sshPublicKeys';
@@ -409,7 +409,7 @@ class UsersSshPublicKeysResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -446,7 +446,7 @@ class UsersSshPublicKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -495,8 +495,8 @@ class UsersSshPublicKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -544,7 +544,7 @@ class ImportSshPublicKeyResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final loginProfile = this.loginProfile;
-    return {'details': ?details, 'loginProfile': ?loginProfile};
+    return {if (details != null) 'details': details, if (loginProfile != null) 'loginProfile': loginProfile};
   }
 }
 
@@ -591,9 +591,9 @@ class LoginProfile {
     final posixAccounts = this.posixAccounts;
     final sshPublicKeys = this.sshPublicKeys;
     return {
-      'name': ?name,
-      'posixAccounts': ?posixAccounts,
-      'sshPublicKeys': ?sshPublicKeys,
+      if (name != null) 'name': name,
+      if (posixAccounts != null) 'posixAccounts': posixAccounts,
+      if (sshPublicKeys != null) 'sshPublicKeys': sshPublicKeys,
     };
   }
 }
@@ -686,17 +686,17 @@ class PosixAccount {
     final uid = this.uid;
     final username = this.username;
     return {
-      'accountId': ?accountId,
-      'gecos': ?gecos,
-      'gid': ?gid,
-      'homeDirectory': ?homeDirectory,
-      'name': ?name,
-      'operatingSystemType': ?operatingSystemType,
-      'primary': ?primary,
-      'shell': ?shell,
-      'systemId': ?systemId,
-      'uid': ?uid,
-      'username': ?username,
+      if (accountId != null) 'accountId': accountId,
+      if (gecos != null) 'gecos': gecos,
+      if (gid != null) 'gid': gid,
+      if (homeDirectory != null) 'homeDirectory': homeDirectory,
+      if (name != null) 'name': name,
+      if (operatingSystemType != null) 'operatingSystemType': operatingSystemType,
+      if (primary != null) 'primary': primary,
+      if (shell != null) 'shell': shell,
+      if (systemId != null) 'systemId': systemId,
+      if (uid != null) 'uid': uid,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -723,7 +723,7 @@ class ProvisionPosixAccountRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final regions = this.regions;
-    return {'regions': ?regions};
+    return {if (regions != null) 'regions': regions};
   }
 }
 
@@ -791,11 +791,11 @@ class SignSshPublicKeyRequest {
     final serviceAccount = this.serviceAccount;
     final sshPublicKey = this.sshPublicKey;
     return {
-      'appEngineInstance': ?appEngineInstance,
-      'cloudRunResource': ?cloudRunResource,
-      'computeInstance': ?computeInstance,
-      'serviceAccount': ?serviceAccount,
-      'sshPublicKey': ?sshPublicKey,
+      if (appEngineInstance != null) 'appEngineInstance': appEngineInstance,
+      if (cloudRunResource != null) 'cloudRunResource': cloudRunResource,
+      if (computeInstance != null) 'computeInstance': computeInstance,
+      if (serviceAccount != null) 'serviceAccount': serviceAccount,
+      if (sshPublicKey != null) 'sshPublicKey': sshPublicKey,
     };
   }
 }
@@ -812,7 +812,7 @@ class SignSshPublicKeyResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final signedSshPublicKey = this.signedSshPublicKey;
-    return {'signedSshPublicKey': ?signedSshPublicKey};
+    return {if (signedSshPublicKey != null) 'signedSshPublicKey': signedSshPublicKey};
   }
 }
 
@@ -858,10 +858,10 @@ class SshPublicKey {
     final key = this.key;
     final name = this.name;
     return {
-      'expirationTimeUsec': ?expirationTimeUsec,
-      'fingerprint': ?fingerprint,
-      'key': ?key,
-      'name': ?name,
+      if (expirationTimeUsec != null) 'expirationTimeUsec': expirationTimeUsec,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (key != null) 'key': key,
+      if (name != null) 'name': name,
     };
   }
 }

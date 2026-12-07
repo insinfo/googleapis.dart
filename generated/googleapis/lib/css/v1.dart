@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Comparison Shopping Service (CSS) account data
@@ -110,8 +110,8 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'parent': ?parent == null ? null : [parent],
-      'fields': ?$fields == null ? null : [$fields],
+      if (parent != null) 'parent': [parent],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -168,11 +168,11 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fullName': ?fullName == null ? null : [fullName],
-      'labelId': ?labelId == null ? null : [labelId],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fullName != null) 'fullName': [fullName],
+      if (labelId != null) 'labelId': [labelId],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':listChildAccounts';
@@ -213,7 +213,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':updateLabels';
@@ -269,10 +269,8 @@ class AccountsCssProductInputsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'supplementalFeedId': ?supplementalFeedId == null
-          ? null
-          : [supplementalFeedId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (supplementalFeedId != null) 'supplementalFeedId': [supplementalFeedId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -325,8 +323,8 @@ class AccountsCssProductInputsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'feedId': ?feedId == null ? null : [feedId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (feedId != null) 'feedId': [feedId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -387,8 +385,8 @@ class AccountsCssProductInputsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -434,7 +432,7 @@ class AccountsCssProductsResource {
   /// this method will complete with the same error.
   async.Future<CssProduct> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -489,9 +487,9 @@ class AccountsCssProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cssProducts';
@@ -538,7 +536,7 @@ class AccountsLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/labels';
@@ -574,7 +572,7 @@ class AccountsLabelsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -621,9 +619,9 @@ class AccountsLabelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/labels';
@@ -665,7 +663,7 @@ class AccountsLabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -722,9 +720,9 @@ class AccountsQuotasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/quotas';
@@ -827,14 +825,14 @@ class Account {
     final name = this.name;
     final parent = this.parent;
     return {
-      'accountType': ?accountType,
-      'automaticLabelIds': ?automaticLabelIds,
-      'displayName': ?displayName,
-      'fullName': ?fullName,
-      'homepageUri': ?homepageUri,
-      'labelIds': ?labelIds,
-      'name': ?name,
-      'parent': ?parent,
+      if (accountType != null) 'accountType': accountType,
+      if (automaticLabelIds != null) 'automaticLabelIds': automaticLabelIds,
+      if (displayName != null) 'displayName': displayName,
+      if (fullName != null) 'fullName': fullName,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (labelIds != null) 'labelIds': labelIds,
+      if (name != null) 'name': name,
+      if (parent != null) 'parent': parent,
     };
   }
 }
@@ -899,12 +897,12 @@ class AccountLabel {
     final labelType = this.labelType;
     final name = this.name;
     return {
-      'accountId': ?accountId,
-      'description': ?description,
-      'displayName': ?displayName,
-      'labelId': ?labelId,
-      'labelType': ?labelType,
-      'name': ?name,
+      if (accountId != null) 'accountId': accountId,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (labelId != null) 'labelId': labelId,
+      if (labelType != null) 'labelType': labelType,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -1375,60 +1373,60 @@ class Attributes {
     final sizeTypes = this.sizeTypes;
     final title = this.title;
     return {
-      'additionalImageLinks': ?additionalImageLinks,
-      'adult': ?adult,
-      'ageGroup': ?ageGroup,
-      'brand': ?brand,
-      'certifications': ?certifications,
-      'color': ?color,
-      'cppAdsRedirect': ?cppAdsRedirect,
-      'cppLink': ?cppLink,
-      'cppMobileLink': ?cppMobileLink,
-      'customLabel0': ?customLabel0,
-      'customLabel1': ?customLabel1,
-      'customLabel2': ?customLabel2,
-      'customLabel3': ?customLabel3,
-      'customLabel4': ?customLabel4,
-      'description': ?description,
-      'excludedDestinations': ?excludedDestinations,
-      'expirationDate': ?expirationDate,
-      'gender': ?gender,
-      'googleProductCategory': ?googleProductCategory,
-      'gtin': ?gtin,
-      'headlineOfferCondition': ?headlineOfferCondition,
-      'headlineOfferInstallment': ?headlineOfferInstallment,
-      'headlineOfferLink': ?headlineOfferLink,
-      'headlineOfferMobileLink': ?headlineOfferMobileLink,
-      'headlineOfferPrice': ?headlineOfferPrice,
-      'headlineOfferShippingPrice': ?headlineOfferShippingPrice,
-      'headlineOfferSubscriptionCost': ?headlineOfferSubscriptionCost,
-      'highPrice': ?highPrice,
-      'imageLink': ?imageLink,
-      'includedDestinations': ?includedDestinations,
-      'isBundle': ?isBundle,
-      'itemGroupId': ?itemGroupId,
-      'lowPrice': ?lowPrice,
-      'material': ?material,
-      'maxRating': ?maxRating,
-      'minRating': ?minRating,
-      'mpn': ?mpn,
-      'multipack': ?multipack,
-      'numberOfOffers': ?numberOfOffers,
-      'pattern': ?pattern,
-      'pause': ?pause,
-      'productDetails': ?productDetails,
-      'productHeight': ?productHeight,
-      'productHighlights': ?productHighlights,
-      'productLength': ?productLength,
-      'productTypes': ?productTypes,
-      'productWeight': ?productWeight,
-      'productWidth': ?productWidth,
-      'rating': ?rating,
-      'reviewCount': ?reviewCount,
-      'size': ?size,
-      'sizeSystem': ?sizeSystem,
-      'sizeTypes': ?sizeTypes,
-      'title': ?title,
+      if (additionalImageLinks != null) 'additionalImageLinks': additionalImageLinks,
+      if (adult != null) 'adult': adult,
+      if (ageGroup != null) 'ageGroup': ageGroup,
+      if (brand != null) 'brand': brand,
+      if (certifications != null) 'certifications': certifications,
+      if (color != null) 'color': color,
+      if (cppAdsRedirect != null) 'cppAdsRedirect': cppAdsRedirect,
+      if (cppLink != null) 'cppLink': cppLink,
+      if (cppMobileLink != null) 'cppMobileLink': cppMobileLink,
+      if (customLabel0 != null) 'customLabel0': customLabel0,
+      if (customLabel1 != null) 'customLabel1': customLabel1,
+      if (customLabel2 != null) 'customLabel2': customLabel2,
+      if (customLabel3 != null) 'customLabel3': customLabel3,
+      if (customLabel4 != null) 'customLabel4': customLabel4,
+      if (description != null) 'description': description,
+      if (excludedDestinations != null) 'excludedDestinations': excludedDestinations,
+      if (expirationDate != null) 'expirationDate': expirationDate,
+      if (gender != null) 'gender': gender,
+      if (googleProductCategory != null) 'googleProductCategory': googleProductCategory,
+      if (gtin != null) 'gtin': gtin,
+      if (headlineOfferCondition != null) 'headlineOfferCondition': headlineOfferCondition,
+      if (headlineOfferInstallment != null) 'headlineOfferInstallment': headlineOfferInstallment,
+      if (headlineOfferLink != null) 'headlineOfferLink': headlineOfferLink,
+      if (headlineOfferMobileLink != null) 'headlineOfferMobileLink': headlineOfferMobileLink,
+      if (headlineOfferPrice != null) 'headlineOfferPrice': headlineOfferPrice,
+      if (headlineOfferShippingPrice != null) 'headlineOfferShippingPrice': headlineOfferShippingPrice,
+      if (headlineOfferSubscriptionCost != null) 'headlineOfferSubscriptionCost': headlineOfferSubscriptionCost,
+      if (highPrice != null) 'highPrice': highPrice,
+      if (imageLink != null) 'imageLink': imageLink,
+      if (includedDestinations != null) 'includedDestinations': includedDestinations,
+      if (isBundle != null) 'isBundle': isBundle,
+      if (itemGroupId != null) 'itemGroupId': itemGroupId,
+      if (lowPrice != null) 'lowPrice': lowPrice,
+      if (material != null) 'material': material,
+      if (maxRating != null) 'maxRating': maxRating,
+      if (minRating != null) 'minRating': minRating,
+      if (mpn != null) 'mpn': mpn,
+      if (multipack != null) 'multipack': multipack,
+      if (numberOfOffers != null) 'numberOfOffers': numberOfOffers,
+      if (pattern != null) 'pattern': pattern,
+      if (pause != null) 'pause': pause,
+      if (productDetails != null) 'productDetails': productDetails,
+      if (productHeight != null) 'productHeight': productHeight,
+      if (productHighlights != null) 'productHighlights': productHighlights,
+      if (productLength != null) 'productLength': productLength,
+      if (productTypes != null) 'productTypes': productTypes,
+      if (productWeight != null) 'productWeight': productWeight,
+      if (productWidth != null) 'productWidth': productWidth,
+      if (rating != null) 'rating': rating,
+      if (reviewCount != null) 'reviewCount': reviewCount,
+      if (size != null) 'size': size,
+      if (sizeSystem != null) 'sizeSystem': sizeSystem,
+      if (sizeTypes != null) 'sizeTypes': sizeTypes,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1472,7 +1470,7 @@ class Certification {
     final authority = this.authority;
     final code = this.code;
     final name = this.name;
-    return {'authority': ?authority, 'code': ?code, 'name': ?name};
+    return {if (authority != null) 'authority': authority, if (code != null) 'code': code, if (name != null) 'name': name};
   }
 }
 
@@ -1565,13 +1563,13 @@ class CssProduct {
     final name = this.name;
     final rawProvidedId = this.rawProvidedId;
     return {
-      'attributes': ?attributes,
-      'contentLanguage': ?contentLanguage,
-      'cssProductStatus': ?cssProductStatus,
-      'customAttributes': ?customAttributes,
-      'feedLabel': ?feedLabel,
-      'name': ?name,
-      'rawProvidedId': ?rawProvidedId,
+      if (attributes != null) 'attributes': attributes,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (cssProductStatus != null) 'cssProductStatus': cssProductStatus,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (name != null) 'name': name,
+      if (rawProvidedId != null) 'rawProvidedId': rawProvidedId,
     };
   }
 }
@@ -1695,14 +1693,14 @@ class CssProductInput {
     final name = this.name;
     final rawProvidedId = this.rawProvidedId;
     return {
-      'attributes': ?attributes,
-      'contentLanguage': ?contentLanguage,
-      'customAttributes': ?customAttributes,
-      'feedLabel': ?feedLabel,
-      'finalName': ?finalName,
-      'freshnessTime': ?freshnessTime,
-      'name': ?name,
-      'rawProvidedId': ?rawProvidedId,
+      if (attributes != null) 'attributes': attributes,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (finalName != null) 'finalName': finalName,
+      if (freshnessTime != null) 'freshnessTime': freshnessTime,
+      if (name != null) 'name': name,
+      if (rawProvidedId != null) 'rawProvidedId': rawProvidedId,
     };
   }
 }
@@ -1764,11 +1762,11 @@ class CssProductStatus {
     final itemLevelIssues = this.itemLevelIssues;
     final lastUpdateDate = this.lastUpdateDate;
     return {
-      'creationDate': ?creationDate,
-      'destinationStatuses': ?destinationStatuses,
-      'googleExpirationDate': ?googleExpirationDate,
-      'itemLevelIssues': ?itemLevelIssues,
-      'lastUpdateDate': ?lastUpdateDate,
+      if (creationDate != null) 'creationDate': creationDate,
+      if (destinationStatuses != null) 'destinationStatuses': destinationStatuses,
+      if (googleExpirationDate != null) 'googleExpirationDate': googleExpirationDate,
+      if (itemLevelIssues != null) 'itemLevelIssues': itemLevelIssues,
+      if (lastUpdateDate != null) 'lastUpdateDate': lastUpdateDate,
     };
   }
 }
@@ -1809,7 +1807,7 @@ class CustomAttribute {
     final groupValues = this.groupValues;
     final name = this.name;
     final value = this.value;
-    return {'groupValues': ?groupValues, 'name': ?name, 'value': ?value};
+    return {if (groupValues != null) 'groupValues': groupValues, if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -1857,10 +1855,10 @@ class DestinationStatus {
     final disapprovedCountries = this.disapprovedCountries;
     final pendingCountries = this.pendingCountries;
     return {
-      'approvedCountries': ?approvedCountries,
-      'destination': ?destination,
-      'disapprovedCountries': ?disapprovedCountries,
-      'pendingCountries': ?pendingCountries,
+      if (approvedCountries != null) 'approvedCountries': approvedCountries,
+      if (destination != null) 'destination': destination,
+      if (disapprovedCountries != null) 'disapprovedCountries': disapprovedCountries,
+      if (pendingCountries != null) 'pendingCountries': pendingCountries,
     };
   }
 }
@@ -1905,7 +1903,7 @@ class HeadlineOfferInstallment {
     final amount = this.amount;
     final downpayment = this.downpayment;
     final months = this.months;
-    return {'amount': ?amount, 'downpayment': ?downpayment, 'months': ?months};
+    return {if (amount != null) 'amount': amount, if (downpayment != null) 'downpayment': downpayment, if (months != null) 'months': months};
   }
 }
 
@@ -1945,9 +1943,9 @@ class HeadlineOfferSubscriptionCost {
     final period = this.period;
     final periodLength = this.periodLength;
     return {
-      'amount': ?amount,
-      'period': ?period,
-      'periodLength': ?periodLength,
+      if (amount != null) 'amount': amount,
+      if (period != null) 'period': period,
+      if (periodLength != null) 'periodLength': periodLength,
     };
   }
 }
@@ -2020,15 +2018,15 @@ class ItemLevelIssue {
     final resolution = this.resolution;
     final servability = this.servability;
     return {
-      'applicableCountries': ?applicableCountries,
-      'attribute': ?attribute,
-      'code': ?code,
-      'description': ?description,
-      'destination': ?destination,
-      'detail': ?detail,
-      'documentation': ?documentation,
-      'resolution': ?resolution,
-      'servability': ?servability,
+      if (applicableCountries != null) 'applicableCountries': applicableCountries,
+      if (attribute != null) 'attribute': attribute,
+      if (code != null) 'code': code,
+      if (description != null) 'description': description,
+      if (destination != null) 'destination': destination,
+      if (detail != null) 'detail': detail,
+      if (documentation != null) 'documentation': documentation,
+      if (resolution != null) 'resolution': resolution,
+      if (servability != null) 'servability': servability,
     };
   }
 }
@@ -2060,7 +2058,7 @@ class ListAccountLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accountLabels = this.accountLabels;
     final nextPageToken = this.nextPageToken;
-    return {'accountLabels': ?accountLabels, 'nextPageToken': ?nextPageToken};
+    return {if (accountLabels != null) 'accountLabels': accountLabels, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2091,7 +2089,7 @@ class ListChildAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
     final nextPageToken = this.nextPageToken;
-    return {'accounts': ?accounts, 'nextPageToken': ?nextPageToken};
+    return {if (accounts != null) 'accounts': accounts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2125,7 +2123,7 @@ class ListCssProductsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cssProducts = this.cssProducts;
     final nextPageToken = this.nextPageToken;
-    return {'cssProducts': ?cssProducts, 'nextPageToken': ?nextPageToken};
+    return {if (cssProducts != null) 'cssProducts': cssProducts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2159,7 +2157,7 @@ class ListQuotaGroupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final quotaGroups = this.quotaGroups;
-    return {'nextPageToken': ?nextPageToken, 'quotaGroups': ?quotaGroups};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (quotaGroups != null) 'quotaGroups': quotaGroups};
   }
 }
 
@@ -2203,10 +2201,10 @@ class MethodDetails {
     final subapi = this.subapi;
     final version = this.version;
     return {
-      'method': ?method,
-      'path': ?path,
-      'subapi': ?subapi,
-      'version': ?version,
+      if (method != null) 'method': method,
+      if (path != null) 'path': path,
+      if (subapi != null) 'subapi': subapi,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2290,11 +2288,11 @@ class QuotaGroup {
     final quotaMinuteLimit = this.quotaMinuteLimit;
     final quotaUsage = this.quotaUsage;
     return {
-      'methodDetails': ?methodDetails,
-      'name': ?name,
-      'quotaLimit': ?quotaLimit,
-      'quotaMinuteLimit': ?quotaMinuteLimit,
-      'quotaUsage': ?quotaUsage,
+      if (methodDetails != null) 'methodDetails': methodDetails,
+      if (name != null) 'name': name,
+      if (quotaLimit != null) 'quotaLimit': quotaLimit,
+      if (quotaMinuteLimit != null) 'quotaMinuteLimit': quotaMinuteLimit,
+      if (quotaUsage != null) 'quotaUsage': quotaUsage,
     };
   }
 }
@@ -2327,6 +2325,6 @@ class UpdateAccountLabelsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final labelIds = this.labelIds;
     final parent = this.parent;
-    return {'labelIds': ?labelIds, 'parent': ?parent};
+    return {if (labelIds != null) 'labelIds': labelIds, if (parent != null) 'parent': parent};
   }
 }

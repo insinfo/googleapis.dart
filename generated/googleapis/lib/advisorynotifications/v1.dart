@@ -38,12 +38,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// An API for accessing Advisory Notifications in Google Cloud
@@ -113,7 +113,7 @@ class OrganizationsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -157,7 +157,7 @@ class OrganizationsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -212,8 +212,8 @@ class OrganizationsLocationsNotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -284,11 +284,11 @@ class OrganizationsLocationsNotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/notifications';
@@ -345,7 +345,7 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -388,7 +388,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -443,8 +443,8 @@ class ProjectsLocationsNotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -515,11 +515,11 @@ class ProjectsLocationsNotificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/notifications';
@@ -560,7 +560,7 @@ class GoogleCloudAdvisorynotificationsV1Attachment {
   core.Map<core.String, core.dynamic> toJson() {
     final csv = this.csv;
     final displayName = this.displayName;
-    return {'csv': ?csv, 'displayName': ?displayName};
+    return {if (csv != null) 'csv': csv, if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -593,7 +593,7 @@ class GoogleCloudAdvisorynotificationsV1Csv {
   core.Map<core.String, core.dynamic> toJson() {
     final dataRows = this.dataRows;
     final headers = this.headers;
-    return {'dataRows': ?dataRows, 'headers': ?headers};
+    return {if (dataRows != null) 'dataRows': dataRows, if (headers != null) 'headers': headers};
   }
 }
 
@@ -614,7 +614,7 @@ class GoogleCloudAdvisorynotificationsV1CsvCsvRow {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entries = this.entries;
-    return {'entries': ?entries};
+    return {if (entries != null) 'entries': entries};
   }
 }
 
@@ -657,9 +657,9 @@ class GoogleCloudAdvisorynotificationsV1ListNotificationsResponse {
     final notifications = this.notifications;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'notifications': ?notifications,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (notifications != null) 'notifications': notifications,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -709,10 +709,10 @@ class GoogleCloudAdvisorynotificationsV1Message {
     final createTime = this.createTime;
     final localizationTime = this.localizationTime;
     return {
-      'attachments': ?attachments,
-      'body': ?body,
-      'createTime': ?createTime,
-      'localizationTime': ?localizationTime,
+      if (attachments != null) 'attachments': attachments,
+      if (body != null) 'body': body,
+      if (createTime != null) 'createTime': createTime,
+      if (localizationTime != null) 'localizationTime': localizationTime,
     };
   }
 }
@@ -735,7 +735,7 @@ class GoogleCloudAdvisorynotificationsV1MessageBody {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -804,11 +804,11 @@ class GoogleCloudAdvisorynotificationsV1Notification {
     final notificationType = this.notificationType;
     final subject = this.subject;
     return {
-      'createTime': ?createTime,
-      'messages': ?messages,
-      'name': ?name,
-      'notificationType': ?notificationType,
-      'subject': ?subject,
+      if (createTime != null) 'createTime': createTime,
+      if (messages != null) 'messages': messages,
+      if (name != null) 'name': name,
+      if (notificationType != null) 'notificationType': notificationType,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -826,7 +826,7 @@ class GoogleCloudAdvisorynotificationsV1NotificationSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -885,9 +885,9 @@ class GoogleCloudAdvisorynotificationsV1Settings {
     final name = this.name;
     final notificationSettings = this.notificationSettings;
     return {
-      'etag': ?etag,
-      'name': ?name,
-      'notificationSettings': ?notificationSettings,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (notificationSettings != null) 'notificationSettings': notificationSettings,
     };
   }
 }
@@ -910,7 +910,7 @@ class GoogleCloudAdvisorynotificationsV1Subject {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -954,9 +954,9 @@ class GoogleCloudAdvisorynotificationsV1Text {
     final localizationState = this.localizationState;
     final localizedText = this.localizedText;
     return {
-      'enText': ?enText,
-      'localizationState': ?localizationState,
-      'localizedText': ?localizedText,
+      if (enText != null) 'enText': enText,
+      if (localizationState != null) 'localizationState': localizationState,
+      if (localizedText != null) 'localizedText': localizedText,
     };
   }
 }

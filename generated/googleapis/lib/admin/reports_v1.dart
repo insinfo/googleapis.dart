@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Admin SDK lets administrators of enterprise domains to view and manage
@@ -429,32 +429,24 @@ class ActivitiesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'actorIpAddress': ?actorIpAddress == null ? null : [actorIpAddress],
-      'agentInfoFilter': ?agentInfoFilter == null ? null : [agentInfoFilter],
-      'applicationInfoFilter': ?applicationInfoFilter == null
-          ? null
-          : [applicationInfoFilter],
-      'customerId': ?customerId == null ? null : [customerId],
-      'deviceFilter': ?deviceFilter == null ? null : [deviceFilter],
-      'endTime': ?endTime == null ? null : [endTime],
-      'eventName': ?eventName == null ? null : [eventName],
-      'filters': ?filters == null ? null : [filters],
-      'groupIdFilter': ?groupIdFilter == null ? null : [groupIdFilter],
-      'includeSensitiveData': ?includeSensitiveData == null
-          ? null
-          : ['${includeSensitiveData}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'networkInfoFilter': ?networkInfoFilter == null
-          ? null
-          : [networkInfoFilter],
-      'orgUnitID': ?orgUnitID == null ? null : [orgUnitID],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'resourceDetailsFilter': ?resourceDetailsFilter == null
-          ? null
-          : [resourceDetailsFilter],
-      'startTime': ?startTime == null ? null : [startTime],
-      'statusFilter': ?statusFilter == null ? null : [statusFilter],
-      'fields': ?$fields == null ? null : [$fields],
+      if (actorIpAddress != null) 'actorIpAddress': [actorIpAddress],
+      if (agentInfoFilter != null) 'agentInfoFilter': [agentInfoFilter],
+      if (applicationInfoFilter != null) 'applicationInfoFilter': [applicationInfoFilter],
+      if (customerId != null) 'customerId': [customerId],
+      if (deviceFilter != null) 'deviceFilter': [deviceFilter],
+      if (endTime != null) 'endTime': [endTime],
+      if (eventName != null) 'eventName': [eventName],
+      if (filters != null) 'filters': [filters],
+      if (groupIdFilter != null) 'groupIdFilter': [groupIdFilter],
+      if (includeSensitiveData != null) 'includeSensitiveData': ['${includeSensitiveData}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (networkInfoFilter != null) 'networkInfoFilter': [networkInfoFilter],
+      if (orgUnitID != null) 'orgUnitID': [orgUnitID],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (resourceDetailsFilter != null) 'resourceDetailsFilter': [resourceDetailsFilter],
+      if (startTime != null) 'startTime': [startTime],
+      if (statusFilter != null) 'statusFilter': [statusFilter],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -683,17 +675,17 @@ class ActivitiesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'actorIpAddress': ?actorIpAddress == null ? null : [actorIpAddress],
-      'customerId': ?customerId == null ? null : [customerId],
-      'endTime': ?endTime == null ? null : [endTime],
-      'eventName': ?eventName == null ? null : [eventName],
-      'filters': ?filters == null ? null : [filters],
-      'groupIdFilter': ?groupIdFilter == null ? null : [groupIdFilter],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orgUnitID': ?orgUnitID == null ? null : [orgUnitID],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'startTime': ?startTime == null ? null : [startTime],
-      'fields': ?$fields == null ? null : [$fields],
+      if (actorIpAddress != null) 'actorIpAddress': [actorIpAddress],
+      if (customerId != null) 'customerId': [customerId],
+      if (endTime != null) 'endTime': [endTime],
+      if (eventName != null) 'eventName': [eventName],
+      if (filters != null) 'filters': [filters],
+      if (groupIdFilter != null) 'groupIdFilter': [groupIdFilter],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orgUnitID != null) 'orgUnitID': [orgUnitID],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (startTime != null) 'startTime': [startTime],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -735,7 +727,7 @@ class ChannelsResource {
   async.Future<void> stop(Channel request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'admin/reports_v1/channels/stop';
@@ -814,10 +806,10 @@ class CustomerUsageReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerId': ?customerId == null ? null : [customerId],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parameters': ?parameters == null ? null : [parameters],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerId != null) 'customerId': [customerId],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parameters != null) 'parameters': [parameters],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -934,12 +926,12 @@ class EntityUsageReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerId': ?customerId == null ? null : [customerId],
-      'filters': ?filters == null ? null : [filters],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parameters': ?parameters == null ? null : [parameters],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerId != null) 'customerId': [customerId],
+      if (filters != null) 'filters': [filters],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parameters != null) 'parameters': [parameters],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1073,14 +1065,14 @@ class UserUsageReportResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerId': ?customerId == null ? null : [customerId],
-      'filters': ?filters == null ? null : [filters],
-      'groupIdFilter': ?groupIdFilter == null ? null : [groupIdFilter],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orgUnitID': ?orgUnitID == null ? null : [orgUnitID],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parameters': ?parameters == null ? null : [parameters],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerId != null) 'customerId': [customerId],
+      if (filters != null) 'filters': [filters],
+      if (groupIdFilter != null) 'groupIdFilter': [groupIdFilter],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orgUnitID != null) 'orgUnitID': [orgUnitID],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parameters != null) 'parameters': [parameters],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1141,10 +1133,10 @@ class Activities {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1178,9 +1170,9 @@ class ActivityActorApplicationInfo {
     final impersonation = this.impersonation;
     final oauthClientId = this.oauthClientId;
     return {
-      'applicationName': ?applicationName,
-      'impersonation': ?impersonation,
-      'oauthClientId': ?oauthClientId,
+      if (applicationName != null) 'applicationName': applicationName,
+      if (impersonation != null) 'impersonation': impersonation,
+      if (oauthClientId != null) 'oauthClientId': oauthClientId,
     };
   }
 }
@@ -1249,12 +1241,12 @@ class ActivityActor {
     final key = this.key;
     final profileId = this.profileId;
     return {
-      'agentAttributionInfo': ?agentAttributionInfo,
-      'applicationInfo': ?applicationInfo,
-      'callerType': ?callerType,
-      'email': ?email,
-      'key': ?key,
-      'profileId': ?profileId,
+      if (agentAttributionInfo != null) 'agentAttributionInfo': agentAttributionInfo,
+      if (applicationInfo != null) 'applicationInfo': applicationInfo,
+      if (callerType != null) 'callerType': callerType,
+      if (email != null) 'email': email,
+      if (key != null) 'key': key,
+      if (profileId != null) 'profileId': profileId,
     };
   }
 }
@@ -1283,7 +1275,7 @@ class ActivityEventsParametersMessageValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameter = this.parameter;
-    return {'parameter': ?parameter};
+    return {if (parameter != null) 'parameter': parameter};
   }
 }
 
@@ -1306,7 +1298,7 @@ class ActivityEventsParametersMultiMessageValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameter = this.parameter;
-    return {'parameter': ?parameter};
+    return {if (parameter != null) 'parameter': parameter};
   }
 }
 
@@ -1386,14 +1378,14 @@ class ActivityEventsParameters {
     final name = this.name;
     final value = this.value;
     return {
-      'boolValue': ?boolValue,
-      'intValue': ?intValue,
-      'messageValue': ?messageValue,
-      'multiIntValue': ?multiIntValue,
-      'multiMessageValue': ?multiMessageValue,
-      'multiValue': ?multiValue,
-      'name': ?name,
-      'value': ?value,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (intValue != null) 'intValue': intValue,
+      if (messageValue != null) 'messageValue': messageValue,
+      if (multiIntValue != null) 'multiIntValue': multiIntValue,
+      if (multiMessageValue != null) 'multiMessageValue': multiMessageValue,
+      if (multiValue != null) 'multiValue': multiValue,
+      if (name != null) 'name': name,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -1422,7 +1414,7 @@ class ActivityEventsSensitiveParametersMessageValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameter = this.parameter;
-    return {'parameter': ?parameter};
+    return {if (parameter != null) 'parameter': parameter};
   }
 }
 
@@ -1445,7 +1437,7 @@ class ActivityEventsSensitiveParametersMultiMessageValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameter = this.parameter;
-    return {'parameter': ?parameter};
+    return {if (parameter != null) 'parameter': parameter};
   }
 }
 
@@ -1527,14 +1519,14 @@ class ActivityEventsSensitiveParameters {
     final name = this.name;
     final value = this.value;
     return {
-      'boolValue': ?boolValue,
-      'intValue': ?intValue,
-      'messageValue': ?messageValue,
-      'multiIntValue': ?multiIntValue,
-      'multiMessageValue': ?multiMessageValue,
-      'multiValue': ?multiValue,
-      'name': ?name,
-      'value': ?value,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (intValue != null) 'intValue': intValue,
+      if (messageValue != null) 'messageValue': messageValue,
+      if (multiIntValue != null) 'multiIntValue': multiIntValue,
+      if (multiMessageValue != null) 'multiMessageValue': multiMessageValue,
+      if (multiValue != null) 'multiValue': multiValue,
+      if (name != null) 'name': name,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -1623,12 +1615,12 @@ class ActivityEvents {
     final status = this.status;
     final type = this.type;
     return {
-      'name': ?name,
-      'parameters': ?parameters,
-      'resourceIds': ?resourceIds,
-      'sensitiveParameters': ?sensitiveParameters,
-      'status': ?status,
-      'type': ?type,
+      if (name != null) 'name': name,
+      if (parameters != null) 'parameters': parameters,
+      if (resourceIds != null) 'resourceIds': resourceIds,
+      if (sensitiveParameters != null) 'sensitiveParameters': sensitiveParameters,
+      if (status != null) 'status': status,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1675,10 +1667,10 @@ class ActivityId {
     final time = this.time;
     final uniqueQualifier = this.uniqueQualifier;
     return {
-      'applicationName': ?applicationName,
-      'customerId': ?customerId,
-      'time': ?time?.toUtc().toIso8601String(),
-      'uniqueQualifier': ?uniqueQualifier,
+      if (applicationName != null) 'applicationName': applicationName,
+      if (customerId != null) 'customerId': customerId,
+      if (time?.toUtc().toIso8601String() case final v?) 'time': v,
+      if (uniqueQualifier != null) 'uniqueQualifier': uniqueQualifier,
     };
   }
 }
@@ -1803,17 +1795,17 @@ class Activity {
     final resourceDetails = this.resourceDetails;
     final userDeviceInfo = this.userDeviceInfo;
     return {
-      'actor': ?actor,
-      'etag': ?etag,
-      'events': ?events,
-      'id': ?id,
-      'ipAddress': ?ipAddress,
-      'isAgenticAction': ?isAgenticAction,
-      'kind': ?kind,
-      'networkInfo': ?networkInfo,
-      'ownerDomain': ?ownerDomain,
-      'resourceDetails': ?resourceDetails,
-      'userDeviceInfo': ?userDeviceInfo,
+      if (actor != null) 'actor': actor,
+      if (etag != null) 'etag': etag,
+      if (events != null) 'events': events,
+      if (id != null) 'id': id,
+      if (ipAddress != null) 'ipAddress': ipAddress,
+      if (isAgenticAction != null) 'isAgenticAction': isAgenticAction,
+      if (kind != null) 'kind': kind,
+      if (networkInfo != null) 'networkInfo': networkInfo,
+      if (ownerDomain != null) 'ownerDomain': ownerDomain,
+      if (resourceDetails != null) 'resourceDetails': resourceDetails,
+      if (userDeviceInfo != null) 'userDeviceInfo': userDeviceInfo,
     };
   }
 }
@@ -1864,10 +1856,10 @@ class ActivityEventsStatus {
     final eventStatus = this.eventStatus;
     final httpStatusCode = this.httpStatusCode;
     return {
-      'errorCode': ?errorCode,
-      'errorMessage': ?errorMessage,
-      'eventStatus': ?eventStatus,
-      'httpStatusCode': ?httpStatusCode,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (eventStatus != null) 'eventStatus': eventStatus,
+      if (httpStatusCode != null) 'httpStatusCode': httpStatusCode,
     };
   }
 }
@@ -1900,9 +1892,9 @@ class ActivityNetworkInfo {
     final regionCode = this.regionCode;
     final subdivisionCode = this.subdivisionCode;
     return {
-      'ipAsn': ?ipAsn,
-      'regionCode': ?regionCode,
-      'subdivisionCode': ?subdivisionCode,
+      if (ipAsn != null) 'ipAsn': ipAsn,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (subdivisionCode != null) 'subdivisionCode': subdivisionCode,
     };
   }
 }
@@ -1942,9 +1934,9 @@ class ActivityUserDeviceInfo {
     final deviceOsVersion = this.deviceOsVersion;
     final deviceType = this.deviceType;
     return {
-      'deviceId': ?deviceId,
-      'deviceOsVersion': ?deviceOsVersion,
-      'deviceType': ?deviceType,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (deviceOsVersion != null) 'deviceOsVersion': deviceOsVersion,
+      if (deviceType != null) 'deviceType': deviceType,
     };
   }
 }
@@ -1988,10 +1980,10 @@ class AgentAttributionInfo {
     final agentOwner = this.agentOwner;
     final agentType = this.agentType;
     return {
-      'agentId': ?agentId,
-      'agentName': ?agentName,
-      'agentOwner': ?agentOwner,
-      'agentType': ?agentType,
+      if (agentId != null) 'agentId': agentId,
+      if (agentName != null) 'agentName': agentName,
+      if (agentOwner != null) 'agentOwner': agentOwner,
+      if (agentType != null) 'agentType': agentType,
     };
   }
 }
@@ -2008,7 +2000,7 @@ class AgentAttributionInfoAgentOwner {
 
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
-    return {'email': ?email};
+    return {if (email != null) 'email': email};
   }
 }
 
@@ -2056,10 +2048,10 @@ class AppliedLabel {
     final reason = this.reason;
     final title = this.title;
     return {
-      'fieldValues': ?fieldValues,
-      'id': ?id,
-      'reason': ?reason,
-      'title': ?title,
+      if (fieldValues != null) 'fieldValues': fieldValues,
+      if (id != null) 'id': id,
+      if (reason != null) 'reason': reason,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -2153,16 +2145,16 @@ class Channel {
     final token = this.token;
     final type = this.type;
     return {
-      'address': ?address,
-      'expiration': ?expiration,
-      'id': ?id,
-      'kind': ?kind,
-      'params': ?params,
-      'payload': ?payload,
-      'resourceId': ?resourceId,
-      'resourceUri': ?resourceUri,
-      'token': ?token,
-      'type': ?type,
+      if (address != null) 'address': address,
+      if (expiration != null) 'expiration': expiration,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (params != null) 'params': params,
+      if (payload != null) 'payload': payload,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (resourceUri != null) 'resourceUri': resourceUri,
+      if (token != null) 'token': token,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -2179,7 +2171,7 @@ class CustomerIdentity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2320,20 +2312,20 @@ class FieldValue {
     final userListValue = this.userListValue;
     final userValue = this.userValue;
     return {
-      'dateValue': ?dateValue,
-      'displayName': ?displayName,
-      'id': ?id,
-      'integerValue': ?integerValue,
-      'longTextValue': ?longTextValue,
-      'reason': ?reason,
-      'selectionListValue': ?selectionListValue,
-      'selectionValue': ?selectionValue,
-      'textListValue': ?textListValue,
-      'textValue': ?textValue,
-      'type': ?type,
-      'unsetValue': ?unsetValue,
-      'userListValue': ?userListValue,
-      'userValue': ?userValue,
+      if (dateValue != null) 'dateValue': dateValue,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (integerValue != null) 'integerValue': integerValue,
+      if (longTextValue != null) 'longTextValue': longTextValue,
+      if (reason != null) 'reason': reason,
+      if (selectionListValue != null) 'selectionListValue': selectionListValue,
+      if (selectionValue != null) 'selectionValue': selectionValue,
+      if (textListValue != null) 'textListValue': textListValue,
+      if (textValue != null) 'textValue': textValue,
+      if (type != null) 'type': type,
+      if (unsetValue != null) 'unsetValue': unsetValue,
+      if (userListValue != null) 'userListValue': userListValue,
+      if (userValue != null) 'userValue': userValue,
     };
   }
 }
@@ -2358,7 +2350,7 @@ class FieldValueSelectionListValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -2386,7 +2378,7 @@ class FieldValueSelectionValue {
     final badged = this.badged;
     final displayName = this.displayName;
     final id = this.id;
-    return {'badged': ?badged, 'displayName': ?displayName, 'id': ?id};
+    return {if (badged != null) 'badged': badged, if (displayName != null) 'displayName': displayName, if (id != null) 'id': id};
   }
 }
 
@@ -2406,7 +2398,7 @@ class FieldValueTextListValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -2430,7 +2422,7 @@ class FieldValueUserListValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -2446,7 +2438,7 @@ class FieldValueUserValue {
 
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
-    return {'email': ?email};
+    return {if (email != null) 'email': email};
   }
 }
 
@@ -2469,7 +2461,7 @@ class GroupIdentity {
   core.Map<core.String, core.dynamic> toJson() {
     final groupEmail = this.groupEmail;
     final id = this.id;
-    return {'groupEmail': ?groupEmail, 'id': ?id};
+    return {if (groupEmail != null) 'groupEmail': groupEmail, if (id != null) 'id': id};
   }
 }
 
@@ -2532,13 +2524,13 @@ class NestedParameter {
     final name = this.name;
     final value = this.value;
     return {
-      'boolValue': ?boolValue,
-      'intValue': ?intValue,
-      'multiBoolValue': ?multiBoolValue,
-      'multiIntValue': ?multiIntValue,
-      'multiValue': ?multiValue,
-      'name': ?name,
-      'value': ?value,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (intValue != null) 'intValue': intValue,
+      if (multiBoolValue != null) 'multiBoolValue': multiBoolValue,
+      if (multiIntValue != null) 'multiIntValue': multiIntValue,
+      if (multiValue != null) 'multiValue': multiValue,
+      if (name != null) 'name': name,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -2568,7 +2560,7 @@ class OwnerDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final ownerIdentity = this.ownerIdentity;
     final ownerType = this.ownerType;
-    return {'ownerIdentity': ?ownerIdentity, 'ownerType': ?ownerType};
+    return {if (ownerIdentity != null) 'ownerIdentity': ownerIdentity, if (ownerType != null) 'ownerType': ownerType};
   }
 }
 
@@ -2625,10 +2617,10 @@ class OwnerIdentity {
     final sharedDriveIdentity = this.sharedDriveIdentity;
     final userIdentity = this.userIdentity;
     return {
-      'customerIdentity': ?customerIdentity,
-      'groupIdentity': ?groupIdentity,
-      'sharedDriveIdentity': ?sharedDriveIdentity,
-      'userIdentity': ?userIdentity,
+      if (customerIdentity != null) 'customerIdentity': customerIdentity,
+      if (groupIdentity != null) 'groupIdentity': groupIdentity,
+      if (sharedDriveIdentity != null) 'sharedDriveIdentity': sharedDriveIdentity,
+      if (userIdentity != null) 'userIdentity': userIdentity,
     };
   }
 }
@@ -2645,7 +2637,7 @@ class Reason {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reasonType = this.reasonType;
-    return {'reasonType': ?reasonType};
+    return {if (reasonType != null) 'reasonType': reasonType};
   }
 }
 
@@ -2711,12 +2703,12 @@ class ResourceDetails {
     final title = this.title;
     final type = this.type;
     return {
-      'appliedLabels': ?appliedLabels,
-      'id': ?id,
-      'ownerDetails': ?ownerDetails,
-      'relation': ?relation,
-      'title': ?title,
-      'type': ?type,
+      if (appliedLabels != null) 'appliedLabels': appliedLabels,
+      if (id != null) 'id': id,
+      if (ownerDetails != null) 'ownerDetails': ownerDetails,
+      if (relation != null) 'relation': relation,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -2740,7 +2732,7 @@ class SharedDriveIdentity {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final sharedDriveName = this.sharedDriveName;
-    return {'id': ?id, 'sharedDriveName': ?sharedDriveName};
+    return {if (id != null) 'id': id, if (sharedDriveName != null) 'sharedDriveName': sharedDriveName};
   }
 }
 
@@ -2804,11 +2796,11 @@ class UsageReportEntity {
     final type = this.type;
     final userEmail = this.userEmail;
     return {
-      'customerId': ?customerId,
-      'entityId': ?entityId,
-      'profileId': ?profileId,
-      'type': ?type,
-      'userEmail': ?userEmail,
+      if (customerId != null) 'customerId': customerId,
+      if (entityId != null) 'entityId': entityId,
+      if (profileId != null) 'profileId': profileId,
+      if (type != null) 'type': type,
+      if (userEmail != null) 'userEmail': userEmail,
     };
   }
 }
@@ -2878,12 +2870,12 @@ class UsageReportParameters {
     final name = this.name;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'datetimeValue': ?datetimeValue?.toUtc().toIso8601String(),
-      'intValue': ?intValue,
-      'msgValue': ?msgValue,
-      'name': ?name,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (datetimeValue?.toUtc().toIso8601String() case final v?) 'datetimeValue': v,
+      if (intValue != null) 'intValue': intValue,
+      if (msgValue != null) 'msgValue': msgValue,
+      if (name != null) 'name': name,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -2944,11 +2936,11 @@ class UsageReport {
     final kind = this.kind;
     final parameters = this.parameters;
     return {
-      'date': ?date,
-      'entity': ?entity,
-      'etag': ?etag,
-      'kind': ?kind,
-      'parameters': ?parameters,
+      if (date != null) 'date': date,
+      if (entity != null) 'entity': entity,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (parameters != null) 'parameters': parameters,
     };
   }
 }
@@ -2973,7 +2965,7 @@ class UsageReportsWarningsData {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -3014,7 +3006,7 @@ class UsageReportsWarnings {
     final code = this.code;
     final data = this.data;
     final message = this.message;
-    return {'code': ?code, 'data': ?data, 'message': ?message};
+    return {if (code != null) 'code': code, if (data != null) 'data': data, if (message != null) 'message': message};
   }
 }
 
@@ -3076,11 +3068,11 @@ class UsageReports {
     final usageReports = this.usageReports;
     final warnings = this.warnings;
     return {
-      'etag': ?etag,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'usageReports': ?usageReports,
-      'warnings': ?warnings,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (usageReports != null) 'usageReports': usageReports,
+      if (warnings != null) 'warnings': warnings,
     };
   }
 }
@@ -3104,6 +3096,6 @@ class UserIdentity {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final userEmail = this.userEmail;
-    return {'id': ?id, 'userEmail': ?userEmail};
+    return {if (id != null) 'id': id, if (userEmail != null) 'userEmail': userEmail};
   }
 }

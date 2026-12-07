@@ -35,12 +35,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Retrieves the list of AMP URLs (and equivalent AMP Cache URLs) for a given
@@ -90,7 +90,7 @@ class AmpUrlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/ampUrls:batchGet';
@@ -133,9 +133,9 @@ class AmpUrl {
     final cdnAmpUrl = this.cdnAmpUrl;
     final originalUrl = this.originalUrl;
     return {
-      'ampUrl': ?ampUrl,
-      'cdnAmpUrl': ?cdnAmpUrl,
-      'originalUrl': ?originalUrl,
+      if (ampUrl != null) 'ampUrl': ampUrl,
+      if (cdnAmpUrl != null) 'cdnAmpUrl': cdnAmpUrl,
+      if (originalUrl != null) 'originalUrl': originalUrl,
     };
   }
 }
@@ -179,9 +179,9 @@ class AmpUrlError {
     final errorMessage = this.errorMessage;
     final originalUrl = this.originalUrl;
     return {
-      'errorCode': ?errorCode,
-      'errorMessage': ?errorMessage,
-      'originalUrl': ?originalUrl,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (originalUrl != null) 'originalUrl': originalUrl,
     };
   }
 }
@@ -220,7 +220,7 @@ class BatchGetAmpUrlsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final lookupStrategy = this.lookupStrategy;
     final urls = this.urls;
-    return {'lookupStrategy': ?lookupStrategy, 'urls': ?urls};
+    return {if (lookupStrategy != null) 'lookupStrategy': lookupStrategy, if (urls != null) 'urls': urls};
   }
 }
 
@@ -258,6 +258,6 @@ class BatchGetAmpUrlsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final ampUrls = this.ampUrls;
     final urlErrors = this.urlErrors;
-    return {'ampUrls': ?ampUrls, 'urlErrors': ?urlErrors};
+    return {if (ampUrls != null) 'ampUrls': ampUrls, if (urlErrors != null) 'urlErrors': urlErrors};
   }
 }

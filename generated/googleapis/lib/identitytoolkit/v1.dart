@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Identity Toolkit API lets you use open standards to verify a
@@ -114,7 +114,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:createAuthUri';
@@ -152,7 +152,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:delete';
@@ -191,7 +191,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:issueSamlResponse';
@@ -233,7 +233,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:lookup';
@@ -275,7 +275,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:resetPassword';
@@ -316,7 +316,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:sendOobCode';
@@ -362,7 +362,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:sendVerificationCode';
@@ -407,7 +407,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signInWithCustomToken';
@@ -453,7 +453,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signInWithEmailLink';
@@ -509,7 +509,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signInWithGameCenter';
@@ -560,7 +560,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signInWithIdp';
@@ -604,7 +604,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signInWithPassword';
@@ -653,7 +653,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signInWithPhoneNumber';
@@ -698,7 +698,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:signUp';
@@ -739,7 +739,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:update';
@@ -787,7 +787,7 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts:verifyIosClient';
@@ -851,7 +851,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -899,7 +899,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -945,7 +945,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1002,7 +1002,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1057,7 +1057,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1123,13 +1123,11 @@ class ProjectsAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'delegatedProjectNumber': ?delegatedProjectNumber == null
-          ? null
-          : [delegatedProjectNumber],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'nextPageToken': ?nextPageToken == null ? null : [nextPageToken],
-      'tenantId': ?tenantId == null ? null : [tenantId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': [delegatedProjectNumber],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (nextPageToken != null) 'nextPageToken': [nextPageToken],
+      if (tenantId != null) 'tenantId': [tenantId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1175,7 +1173,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1228,7 +1226,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1274,7 +1272,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1325,7 +1323,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1377,7 +1375,7 @@ class ProjectsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1449,7 +1447,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1506,7 +1504,7 @@ class ProjectsTenantsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1571,7 +1569,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1634,7 +1632,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1703,12 +1701,10 @@ class ProjectsTenantsAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'delegatedProjectNumber': ?delegatedProjectNumber == null
-          ? null
-          : [delegatedProjectNumber],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'nextPageToken': ?nextPageToken == null ? null : [nextPageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': [delegatedProjectNumber],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (nextPageToken != null) 'nextPageToken': [nextPageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1763,7 +1759,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1823,7 +1819,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1875,7 +1871,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1933,7 +1929,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1993,7 +1989,7 @@ class ProjectsTenantsAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2082,21 +2078,15 @@ class V1Resource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'androidPackageName': ?androidPackageName == null
-          ? null
-          : [androidPackageName],
-      'clientId': ?clientId == null ? null : [clientId],
-      'delegatedProjectNumber': ?delegatedProjectNumber == null
-          ? null
-          : [delegatedProjectNumber],
-      'firebaseAppId': ?firebaseAppId == null ? null : [firebaseAppId],
-      'iosBundleId': ?iosBundleId == null ? null : [iosBundleId],
-      'projectNumber': ?projectNumber == null ? null : [projectNumber],
-      'returnDynamicLink': ?returnDynamicLink == null
-          ? null
-          : ['${returnDynamicLink}'],
-      'sha1Cert': ?sha1Cert == null ? null : [sha1Cert],
-      'fields': ?$fields == null ? null : [$fields],
+      if (androidPackageName != null) 'androidPackageName': [androidPackageName],
+      if (clientId != null) 'clientId': [clientId],
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': [delegatedProjectNumber],
+      if (firebaseAppId != null) 'firebaseAppId': [firebaseAppId],
+      if (iosBundleId != null) 'iosBundleId': [iosBundleId],
+      if (projectNumber != null) 'projectNumber': [projectNumber],
+      if (returnDynamicLink != null) 'returnDynamicLink': ['${returnDynamicLink}'],
+      if (sha1Cert != null) 'sha1Cert': [sha1Cert],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/projects';
@@ -2132,7 +2122,7 @@ class V1Resource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/publicKeys';
@@ -2162,7 +2152,7 @@ class V1Resource {
   async.Future<GoogleCloudIdentitytoolkitV1GetRecaptchaParamResponse>
   getRecaptchaParams({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/recaptchaParams';
@@ -2197,7 +2187,7 @@ class V1Resource {
   async.Future<GoogleCloudIdentitytoolkitV1GetSessionCookiePublicKeysResponse>
   getSessionCookiePublicKeys({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/sessionCookiePublicKeys';
@@ -2307,13 +2297,13 @@ class GoogleCloudIdentitytoolkitV1Argon2Parameters {
     final parallelism = this.parallelism;
     final version = this.version;
     return {
-      'associatedData': ?associatedData,
-      'hashLengthBytes': ?hashLengthBytes,
-      'hashType': ?hashType,
-      'iterations': ?iterations,
-      'memoryCostKib': ?memoryCostKib,
-      'parallelism': ?parallelism,
-      'version': ?version,
+      if (associatedData != null) 'associatedData': associatedData,
+      if (hashLengthBytes != null) 'hashLengthBytes': hashLengthBytes,
+      if (hashType != null) 'hashType': hashType,
+      if (iterations != null) 'iterations': iterations,
+      if (memoryCostKib != null) 'memoryCostKib': memoryCostKib,
+      if (parallelism != null) 'parallelism': parallelism,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2361,7 +2351,7 @@ class GoogleCloudIdentitytoolkitV1BatchDeleteAccountsRequest {
     final force = this.force;
     final localIds = this.localIds;
     final tenantId = this.tenantId;
-    return {'force': ?force, 'localIds': ?localIds, 'tenantId': ?tenantId};
+    return {if (force != null) 'force': force, if (localIds != null) 'localIds': localIds, if (tenantId != null) 'tenantId': tenantId};
   }
 }
 
@@ -2387,7 +2377,7 @@ class GoogleCloudIdentitytoolkitV1BatchDeleteAccountsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final errors = this.errors;
-    return {'errors': ?errors};
+    return {if (errors != null) 'errors': errors};
   }
 }
 
@@ -2419,7 +2409,7 @@ class GoogleCloudIdentitytoolkitV1BatchDeleteErrorInfo {
     final index = this.index;
     final localId = this.localId;
     final message = this.message;
-    return {'index': ?index, 'localId': ?localId, 'message': ?message};
+    return {if (index != null) 'index': index, if (localId != null) 'localId': localId, if (message != null) 'message': message};
   }
 }
 
@@ -2566,20 +2556,20 @@ class GoogleCloudIdentitytoolkitV1CreateAuthUriRequest {
     final sessionId = this.sessionId;
     final tenantId = this.tenantId;
     return {
-      'appId': ?appId,
-      'authFlowType': ?authFlowType,
-      'context': ?context,
-      'continueUri': ?continueUri,
-      'customParameter': ?customParameter,
-      'hostedDomain': ?hostedDomain,
-      'identifier': ?identifier,
-      'oauthConsumerKey': ?oauthConsumerKey,
-      'oauthScope': ?oauthScope,
-      'openidRealm': ?openidRealm,
-      'otaApp': ?otaApp,
-      'providerId': ?providerId,
-      'sessionId': ?sessionId,
-      'tenantId': ?tenantId,
+      if (appId != null) 'appId': appId,
+      if (authFlowType != null) 'authFlowType': authFlowType,
+      if (context != null) 'context': context,
+      if (continueUri != null) 'continueUri': continueUri,
+      if (customParameter != null) 'customParameter': customParameter,
+      if (hostedDomain != null) 'hostedDomain': hostedDomain,
+      if (identifier != null) 'identifier': identifier,
+      if (oauthConsumerKey != null) 'oauthConsumerKey': oauthConsumerKey,
+      if (oauthScope != null) 'oauthScope': oauthScope,
+      if (openidRealm != null) 'openidRealm': openidRealm,
+      if (otaApp != null) 'otaApp': otaApp,
+      if (providerId != null) 'providerId': providerId,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -2675,15 +2665,15 @@ class GoogleCloudIdentitytoolkitV1CreateAuthUriResponse {
     final sessionId = this.sessionId;
     final signinMethods = this.signinMethods;
     return {
-      'allProviders': ?allProviders,
-      'authUri': ?authUri,
-      'captchaRequired': ?captchaRequired,
-      'forExistingProvider': ?forExistingProvider,
-      'kind': ?kind,
-      'providerId': ?providerId,
-      'registered': ?registered,
-      'sessionId': ?sessionId,
-      'signinMethods': ?signinMethods,
+      if (allProviders != null) 'allProviders': allProviders,
+      if (authUri != null) 'authUri': authUri,
+      if (captchaRequired != null) 'captchaRequired': captchaRequired,
+      if (forExistingProvider != null) 'forExistingProvider': forExistingProvider,
+      if (kind != null) 'kind': kind,
+      if (providerId != null) 'providerId': providerId,
+      if (registered != null) 'registered': registered,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (signinMethods != null) 'signinMethods': signinMethods,
     };
   }
 }
@@ -2723,9 +2713,9 @@ class GoogleCloudIdentitytoolkitV1CreateSessionCookieRequest {
     final tenantId = this.tenantId;
     final validDuration = this.validDuration;
     return {
-      'idToken': ?idToken,
-      'tenantId': ?tenantId,
-      'validDuration': ?validDuration,
+      if (idToken != null) 'idToken': idToken,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (validDuration != null) 'validDuration': validDuration,
     };
   }
 }
@@ -2746,7 +2736,7 @@ class GoogleCloudIdentitytoolkitV1CreateSessionCookieResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sessionCookie = this.sessionCookie;
-    return {'sessionCookie': ?sessionCookie};
+    return {if (sessionCookie != null) 'sessionCookie': sessionCookie};
   }
 }
 
@@ -2810,11 +2800,11 @@ class GoogleCloudIdentitytoolkitV1DeleteAccountRequest {
     final targetProjectId = this.targetProjectId;
     final tenantId = this.tenantId;
     return {
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'idToken': ?idToken,
-      'localId': ?localId,
-      'targetProjectId': ?targetProjectId,
-      'tenantId': ?tenantId,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (idToken != null) 'idToken': idToken,
+      if (localId != null) 'localId': localId,
+      if (targetProjectId != null) 'targetProjectId': targetProjectId,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -2833,7 +2823,7 @@ class GoogleCloudIdentitytoolkitV1DeleteAccountResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
-    return {'kind': ?kind};
+    return {if (kind != null) 'kind': kind};
   }
 }
 
@@ -2877,7 +2867,7 @@ class GoogleCloudIdentitytoolkitV1DownloadAccountResponse {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     final users = this.users;
-    return {'kind': ?kind, 'nextPageToken': ?nextPageToken, 'users': ?users};
+    return {if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken, if (users != null) 'users': users};
   }
 }
 
@@ -2893,7 +2883,7 @@ class GoogleCloudIdentitytoolkitV1EmailInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final emailAddress = this.emailAddress;
-    return {'emailAddress': ?emailAddress};
+    return {if (emailAddress != null) 'emailAddress': emailAddress};
   }
 }
 
@@ -2976,16 +2966,16 @@ class GoogleCloudIdentitytoolkitV1EmailTemplate {
     final replyTo = this.replyTo;
     final subject = this.subject;
     return {
-      'body': ?body,
-      'customized': ?customized,
-      'disabled': ?disabled,
-      'format': ?format,
-      'from': ?from,
-      'fromDisplayName': ?fromDisplayName,
-      'fromLocalPart': ?fromLocalPart,
-      'locale': ?locale,
-      'replyTo': ?replyTo,
-      'subject': ?subject,
+      if (body != null) 'body': body,
+      if (customized != null) 'customized': customized,
+      if (disabled != null) 'disabled': disabled,
+      if (format != null) 'format': format,
+      if (from != null) 'from': from,
+      if (fromDisplayName != null) 'fromDisplayName': fromDisplayName,
+      if (fromLocalPart != null) 'fromLocalPart': fromLocalPart,
+      if (locale != null) 'locale': locale,
+      if (replyTo != null) 'replyTo': replyTo,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -3011,7 +3001,7 @@ class GoogleCloudIdentitytoolkitV1ErrorInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final index = this.index;
     final message = this.message;
-    return {'index': ?index, 'message': ?message};
+    return {if (index != null) 'index': index, if (message != null) 'message': message};
   }
 }
 
@@ -3044,7 +3034,7 @@ class GoogleCloudIdentitytoolkitV1FederatedUserIdentifier {
   core.Map<core.String, core.dynamic> toJson() {
     final providerId = this.providerId;
     final rawId = this.rawId;
-    return {'providerId': ?providerId, 'rawId': ?rawId};
+    return {if (providerId != null) 'providerId': providerId, if (rawId != null) 'rawId': rawId};
   }
 }
 
@@ -3161,15 +3151,15 @@ class GoogleCloudIdentitytoolkitV1GetAccountInfoRequest {
     final targetProjectId = this.targetProjectId;
     final tenantId = this.tenantId;
     return {
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'email': ?email,
-      'federatedUserId': ?federatedUserId,
-      'idToken': ?idToken,
-      'initialEmail': ?initialEmail,
-      'localId': ?localId,
-      'phoneNumber': ?phoneNumber,
-      'targetProjectId': ?targetProjectId,
-      'tenantId': ?tenantId,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (email != null) 'email': email,
+      if (federatedUserId != null) 'federatedUserId': federatedUserId,
+      if (idToken != null) 'idToken': idToken,
+      if (initialEmail != null) 'initialEmail': initialEmail,
+      if (localId != null) 'localId': localId,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (targetProjectId != null) 'targetProjectId': targetProjectId,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -3202,7 +3192,7 @@ class GoogleCloudIdentitytoolkitV1GetAccountInfoResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final users = this.users;
-    return {'kind': ?kind, 'users': ?users};
+    return {if (kind != null) 'kind': kind, if (users != null) 'users': users};
   }
 }
 
@@ -3440,27 +3430,27 @@ class GoogleCloudIdentitytoolkitV1GetOobCodeRequest {
     final tenantId = this.tenantId;
     final userIp = this.userIp;
     return {
-      'androidInstallApp': ?androidInstallApp,
-      'androidMinimumVersion': ?androidMinimumVersion,
-      'androidPackageName': ?androidPackageName,
-      'canHandleCodeInApp': ?canHandleCodeInApp,
-      'captchaResp': ?captchaResp,
-      'challenge': ?challenge,
-      'clientType': ?clientType,
-      'continueUrl': ?continueUrl,
-      'dynamicLinkDomain': ?dynamicLinkDomain,
-      'email': ?email,
-      'iOSAppStoreId': ?iOSAppStoreId,
-      'iOSBundleId': ?iOSBundleId,
-      'idToken': ?idToken,
-      'linkDomain': ?linkDomain,
-      'newEmail': ?newEmail,
-      'recaptchaVersion': ?recaptchaVersion,
-      'requestType': ?requestType,
-      'returnOobLink': ?returnOobLink,
-      'targetProjectId': ?targetProjectId,
-      'tenantId': ?tenantId,
-      'userIp': ?userIp,
+      if (androidInstallApp != null) 'androidInstallApp': androidInstallApp,
+      if (androidMinimumVersion != null) 'androidMinimumVersion': androidMinimumVersion,
+      if (androidPackageName != null) 'androidPackageName': androidPackageName,
+      if (canHandleCodeInApp != null) 'canHandleCodeInApp': canHandleCodeInApp,
+      if (captchaResp != null) 'captchaResp': captchaResp,
+      if (challenge != null) 'challenge': challenge,
+      if (clientType != null) 'clientType': clientType,
+      if (continueUrl != null) 'continueUrl': continueUrl,
+      if (dynamicLinkDomain != null) 'dynamicLinkDomain': dynamicLinkDomain,
+      if (email != null) 'email': email,
+      if (iOSAppStoreId != null) 'iOSAppStoreId': iOSAppStoreId,
+      if (iOSBundleId != null) 'iOSBundleId': iOSBundleId,
+      if (idToken != null) 'idToken': idToken,
+      if (linkDomain != null) 'linkDomain': linkDomain,
+      if (newEmail != null) 'newEmail': newEmail,
+      if (recaptchaVersion != null) 'recaptchaVersion': recaptchaVersion,
+      if (requestType != null) 'requestType': requestType,
+      if (returnOobLink != null) 'returnOobLink': returnOobLink,
+      if (targetProjectId != null) 'targetProjectId': targetProjectId,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (userIp != null) 'userIp': userIp,
     };
   }
 }
@@ -3507,10 +3497,10 @@ class GoogleCloudIdentitytoolkitV1GetOobCodeResponse {
     final oobCode = this.oobCode;
     final oobLink = this.oobLink;
     return {
-      'email': ?email,
-      'kind': ?kind,
-      'oobCode': ?oobCode,
-      'oobLink': ?oobLink,
+      if (email != null) 'email': email,
+      if (kind != null) 'kind': kind,
+      if (oobCode != null) 'oobCode': oobCode,
+      if (oobLink != null) 'oobLink': oobLink,
     };
   }
 }
@@ -3661,19 +3651,19 @@ class GoogleCloudIdentitytoolkitV1GetProjectConfigResponse {
     final useEmailSending = this.useEmailSending;
     final verifyEmailTemplate = this.verifyEmailTemplate;
     return {
-      'allowPasswordUser': ?allowPasswordUser,
-      'apiKey': ?apiKey,
-      'authorizedDomains': ?authorizedDomains,
-      'changeEmailTemplate': ?changeEmailTemplate,
-      'dynamicLinksDomain': ?dynamicLinksDomain,
-      'enableAnonymousUser': ?enableAnonymousUser,
-      'idpConfig': ?idpConfig,
-      'legacyResetPasswordTemplate': ?legacyResetPasswordTemplate,
-      'projectId': ?projectId,
-      'resetPasswordTemplate': ?resetPasswordTemplate,
-      'revertSecondFactorAdditionTemplate': ?revertSecondFactorAdditionTemplate,
-      'useEmailSending': ?useEmailSending,
-      'verifyEmailTemplate': ?verifyEmailTemplate,
+      if (allowPasswordUser != null) 'allowPasswordUser': allowPasswordUser,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (authorizedDomains != null) 'authorizedDomains': authorizedDomains,
+      if (changeEmailTemplate != null) 'changeEmailTemplate': changeEmailTemplate,
+      if (dynamicLinksDomain != null) 'dynamicLinksDomain': dynamicLinksDomain,
+      if (enableAnonymousUser != null) 'enableAnonymousUser': enableAnonymousUser,
+      if (idpConfig != null) 'idpConfig': idpConfig,
+      if (legacyResetPasswordTemplate != null) 'legacyResetPasswordTemplate': legacyResetPasswordTemplate,
+      if (projectId != null) 'projectId': projectId,
+      if (resetPasswordTemplate != null) 'resetPasswordTemplate': resetPasswordTemplate,
+      if (revertSecondFactorAdditionTemplate != null) 'revertSecondFactorAdditionTemplate': revertSecondFactorAdditionTemplate,
+      if (useEmailSending != null) 'useEmailSending': useEmailSending,
+      if (verifyEmailTemplate != null) 'verifyEmailTemplate': verifyEmailTemplate,
     };
   }
 }
@@ -3718,10 +3708,10 @@ class GoogleCloudIdentitytoolkitV1GetRecaptchaParamResponse {
     final recaptchaSiteKey = this.recaptchaSiteKey;
     final recaptchaStoken = this.recaptchaStoken;
     return {
-      'kind': ?kind,
-      'producerProjectNumber': ?producerProjectNumber,
-      'recaptchaSiteKey': ?recaptchaSiteKey,
-      'recaptchaStoken': ?recaptchaStoken,
+      if (kind != null) 'kind': kind,
+      if (producerProjectNumber != null) 'producerProjectNumber': producerProjectNumber,
+      if (recaptchaSiteKey != null) 'recaptchaSiteKey': recaptchaSiteKey,
+      if (recaptchaStoken != null) 'recaptchaStoken': recaptchaStoken,
     };
   }
 }
@@ -3748,7 +3738,7 @@ class GoogleCloudIdentitytoolkitV1GetSessionCookiePublicKeysResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final keys = this.keys;
-    return {'keys': ?keys};
+    return {if (keys != null) 'keys': keys};
   }
 }
 
@@ -3815,12 +3805,12 @@ class GoogleCloudIdentitytoolkitV1IdpConfig {
     final secret = this.secret;
     final whitelistedAudiences = this.whitelistedAudiences;
     return {
-      'clientId': ?clientId,
-      'enabled': ?enabled,
-      'experimentPercent': ?experimentPercent,
-      'provider': ?provider,
-      'secret': ?secret,
-      'whitelistedAudiences': ?whitelistedAudiences,
+      if (clientId != null) 'clientId': clientId,
+      if (enabled != null) 'enabled': enabled,
+      if (experimentPercent != null) 'experimentPercent': experimentPercent,
+      if (provider != null) 'provider': provider,
+      if (secret != null) 'secret': secret,
+      if (whitelistedAudiences != null) 'whitelistedAudiences': whitelistedAudiences,
     };
   }
 }
@@ -3861,9 +3851,9 @@ class GoogleCloudIdentitytoolkitV1IssueSamlResponseRequest {
     final rpId = this.rpId;
     final samlAppEntityId = this.samlAppEntityId;
     return {
-      'idToken': ?idToken,
-      'rpId': ?rpId,
-      'samlAppEntityId': ?samlAppEntityId,
+      if (idToken != null) 'idToken': idToken,
+      if (rpId != null) 'rpId': rpId,
+      if (samlAppEntityId != null) 'samlAppEntityId': samlAppEntityId,
     };
   }
 }
@@ -3921,13 +3911,13 @@ class GoogleCloudIdentitytoolkitV1IssueSamlResponseResponse {
     final relayState = this.relayState;
     final samlResponse = this.samlResponse;
     return {
-      'acsEndpoint': ?acsEndpoint,
-      'email': ?email,
-      'firstName': ?firstName,
-      'isNewUser': ?isNewUser,
-      'lastName': ?lastName,
-      'relayState': ?relayState,
-      'samlResponse': ?samlResponse,
+      if (acsEndpoint != null) 'acsEndpoint': acsEndpoint,
+      if (email != null) 'email': email,
+      if (firstName != null) 'firstName': firstName,
+      if (isNewUser != null) 'isNewUser': isNewUser,
+      if (lastName != null) 'lastName': lastName,
+      if (relayState != null) 'relayState': relayState,
+      if (samlResponse != null) 'samlResponse': samlResponse,
     };
   }
 }
@@ -3999,13 +3989,13 @@ class GoogleCloudIdentitytoolkitV1MfaEnrollment {
     final totpInfo = this.totpInfo;
     final unobfuscatedPhoneInfo = this.unobfuscatedPhoneInfo;
     return {
-      'displayName': ?displayName,
-      'emailInfo': ?emailInfo,
-      'enrolledAt': ?enrolledAt,
-      'mfaEnrollmentId': ?mfaEnrollmentId,
-      'phoneInfo': ?phoneInfo,
-      'totpInfo': ?totpInfo,
-      'unobfuscatedPhoneInfo': ?unobfuscatedPhoneInfo,
+      if (displayName != null) 'displayName': displayName,
+      if (emailInfo != null) 'emailInfo': emailInfo,
+      if (enrolledAt != null) 'enrolledAt': enrolledAt,
+      if (mfaEnrollmentId != null) 'mfaEnrollmentId': mfaEnrollmentId,
+      if (phoneInfo != null) 'phoneInfo': phoneInfo,
+      if (totpInfo != null) 'totpInfo': totpInfo,
+      if (unobfuscatedPhoneInfo != null) 'unobfuscatedPhoneInfo': unobfuscatedPhoneInfo,
     };
   }
 }
@@ -4028,7 +4018,7 @@ class GoogleCloudIdentitytoolkitV1MfaFactor {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final phoneInfo = this.phoneInfo;
-    return {'displayName': ?displayName, 'phoneInfo': ?phoneInfo};
+    return {if (displayName != null) 'displayName': displayName, if (phoneInfo != null) 'phoneInfo': phoneInfo};
   }
 }
 
@@ -4052,7 +4042,7 @@ class GoogleCloudIdentitytoolkitV1MfaInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enrollments = this.enrollments;
-    return {'enrollments': ?enrollments};
+    return {if (enrollments != null) 'enrollments': enrollments};
   }
 }
 
@@ -4106,12 +4096,12 @@ class GoogleCloudIdentitytoolkitV1OpenIdConnectKey {
     final n = this.n;
     final use = this.use;
     return {
-      'alg': ?alg,
-      'e': ?e,
-      'kid': ?kid,
-      'kty': ?kty,
-      'n': ?n,
-      'use': ?use,
+      if (alg != null) 'alg': alg,
+      if (e != null) 'e': e,
+      if (kid != null) 'kid': kid,
+      if (kty != null) 'kty': kty,
+      if (n != null) 'n': n,
+      if (use != null) 'use': use,
     };
   }
 }
@@ -4175,14 +4165,14 @@ class GoogleCloudIdentitytoolkitV1ProviderUserInfo {
     final rawId = this.rawId;
     final screenName = this.screenName;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'federatedId': ?federatedId,
-      'phoneNumber': ?phoneNumber,
-      'photoUrl': ?photoUrl,
-      'providerId': ?providerId,
-      'rawId': ?rawId,
-      'screenName': ?screenName,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (federatedId != null) 'federatedId': federatedId,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (providerId != null) 'providerId': providerId,
+      if (rawId != null) 'rawId': rawId,
+      if (screenName != null) 'screenName': screenName,
     };
   }
 }
@@ -4273,13 +4263,13 @@ class GoogleCloudIdentitytoolkitV1QueryUserInfoRequest {
     final sortBy = this.sortBy;
     final tenantId = this.tenantId;
     return {
-      'expression': ?expression,
-      'limit': ?limit,
-      'offset': ?offset,
-      'order': ?order,
-      'returnUserInfo': ?returnUserInfo,
-      'sortBy': ?sortBy,
-      'tenantId': ?tenantId,
+      if (expression != null) 'expression': expression,
+      if (limit != null) 'limit': limit,
+      if (offset != null) 'offset': offset,
+      if (order != null) 'order': order,
+      if (returnUserInfo != null) 'returnUserInfo': returnUserInfo,
+      if (sortBy != null) 'sortBy': sortBy,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -4316,7 +4306,7 @@ class GoogleCloudIdentitytoolkitV1QueryUserInfoResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final recordsCount = this.recordsCount;
     final userInfo = this.userInfo;
-    return {'recordsCount': ?recordsCount, 'userInfo': ?userInfo};
+    return {if (recordsCount != null) 'recordsCount': recordsCount, if (userInfo != null) 'userInfo': userInfo};
   }
 }
 
@@ -4380,11 +4370,11 @@ class GoogleCloudIdentitytoolkitV1ResetPasswordRequest {
     final oobCode = this.oobCode;
     final tenantId = this.tenantId;
     return {
-      'email': ?email,
-      'newPassword': ?newPassword,
-      'oldPassword': ?oldPassword,
-      'oobCode': ?oobCode,
-      'tenantId': ?tenantId,
+      if (email != null) 'email': email,
+      if (newPassword != null) 'newPassword': newPassword,
+      if (oldPassword != null) 'oldPassword': oldPassword,
+      if (oobCode != null) 'oobCode': oobCode,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -4444,11 +4434,11 @@ class GoogleCloudIdentitytoolkitV1ResetPasswordResponse {
     final newEmail = this.newEmail;
     final requestType = this.requestType;
     return {
-      'email': ?email,
-      'kind': ?kind,
-      'mfaInfo': ?mfaInfo,
-      'newEmail': ?newEmail,
-      'requestType': ?requestType,
+      if (email != null) 'email': email,
+      if (kind != null) 'kind': kind,
+      if (mfaInfo != null) 'mfaInfo': mfaInfo,
+      if (newEmail != null) 'newEmail': newEmail,
+      if (requestType != null) 'requestType': requestType,
     };
   }
 }
@@ -4596,17 +4586,17 @@ class GoogleCloudIdentitytoolkitV1SendVerificationCodeRequest {
     final safetyNetToken = this.safetyNetToken;
     final tenantId = this.tenantId;
     return {
-      'autoRetrievalInfo': ?autoRetrievalInfo,
-      'captchaResponse': ?captchaResponse,
-      'clientType': ?clientType,
-      'iosReceipt': ?iosReceipt,
-      'iosSecret': ?iosSecret,
-      'phoneNumber': ?phoneNumber,
-      'playIntegrityToken': ?playIntegrityToken,
-      'recaptchaToken': ?recaptchaToken,
-      'recaptchaVersion': ?recaptchaVersion,
-      'safetyNetToken': ?safetyNetToken,
-      'tenantId': ?tenantId,
+      if (autoRetrievalInfo != null) 'autoRetrievalInfo': autoRetrievalInfo,
+      if (captchaResponse != null) 'captchaResponse': captchaResponse,
+      if (clientType != null) 'clientType': clientType,
+      if (iosReceipt != null) 'iosReceipt': iosReceipt,
+      if (iosSecret != null) 'iosSecret': iosSecret,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (playIntegrityToken != null) 'playIntegrityToken': playIntegrityToken,
+      if (recaptchaToken != null) 'recaptchaToken': recaptchaToken,
+      if (recaptchaVersion != null) 'recaptchaVersion': recaptchaVersion,
+      if (safetyNetToken != null) 'safetyNetToken': safetyNetToken,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -4627,7 +4617,7 @@ class GoogleCloudIdentitytoolkitV1SendVerificationCodeResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sessionInfo = this.sessionInfo;
-    return {'sessionInfo': ?sessionInfo};
+    return {if (sessionInfo != null) 'sessionInfo': sessionInfo};
   }
 }
 
@@ -4876,33 +4866,33 @@ class GoogleCloudIdentitytoolkitV1SetAccountInfoRequest {
     final upgradeToFederatedLogin = this.upgradeToFederatedLogin;
     final validSince = this.validSince;
     return {
-      'captchaChallenge': ?captchaChallenge,
-      'captchaResponse': ?captchaResponse,
-      'createdAt': ?createdAt,
-      'customAttributes': ?customAttributes,
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'deleteAttribute': ?deleteAttribute,
-      'deleteProvider': ?deleteProvider,
-      'disableUser': ?disableUser,
-      'displayName': ?displayName,
-      'email': ?email,
-      'emailVerified': ?emailVerified,
-      'idToken': ?idToken,
-      'instanceId': ?instanceId,
-      'lastLoginAt': ?lastLoginAt,
-      'linkProviderUserInfo': ?linkProviderUserInfo,
-      'localId': ?localId,
-      'mfa': ?mfa,
-      'oobCode': ?oobCode,
-      'password': ?password,
-      'phoneNumber': ?phoneNumber,
-      'photoUrl': ?photoUrl,
-      'provider': ?provider,
-      'returnSecureToken': ?returnSecureToken,
-      'targetProjectId': ?targetProjectId,
-      'tenantId': ?tenantId,
-      'upgradeToFederatedLogin': ?upgradeToFederatedLogin,
-      'validSince': ?validSince,
+      if (captchaChallenge != null) 'captchaChallenge': captchaChallenge,
+      if (captchaResponse != null) 'captchaResponse': captchaResponse,
+      if (createdAt != null) 'createdAt': createdAt,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (deleteAttribute != null) 'deleteAttribute': deleteAttribute,
+      if (deleteProvider != null) 'deleteProvider': deleteProvider,
+      if (disableUser != null) 'disableUser': disableUser,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (emailVerified != null) 'emailVerified': emailVerified,
+      if (idToken != null) 'idToken': idToken,
+      if (instanceId != null) 'instanceId': instanceId,
+      if (lastLoginAt != null) 'lastLoginAt': lastLoginAt,
+      if (linkProviderUserInfo != null) 'linkProviderUserInfo': linkProviderUserInfo,
+      if (localId != null) 'localId': localId,
+      if (mfa != null) 'mfa': mfa,
+      if (oobCode != null) 'oobCode': oobCode,
+      if (password != null) 'password': password,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (provider != null) 'provider': provider,
+      if (returnSecureToken != null) 'returnSecureToken': returnSecureToken,
+      if (targetProjectId != null) 'targetProjectId': targetProjectId,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (upgradeToFederatedLogin != null) 'upgradeToFederatedLogin': upgradeToFederatedLogin,
+      if (validSince != null) 'validSince': validSince,
     };
   }
 }
@@ -5015,18 +5005,18 @@ class GoogleCloudIdentitytoolkitV1SetAccountInfoResponse {
     final providerUserInfo = this.providerUserInfo;
     final refreshToken = this.refreshToken;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'emailVerified': ?emailVerified,
-      'expiresIn': ?expiresIn,
-      'idToken': ?idToken,
-      'kind': ?kind,
-      'localId': ?localId,
-      'newEmail': ?newEmail,
-      'passwordHash': ?passwordHash,
-      'photoUrl': ?photoUrl,
-      'providerUserInfo': ?providerUserInfo,
-      'refreshToken': ?refreshToken,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (emailVerified != null) 'emailVerified': emailVerified,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (idToken != null) 'idToken': idToken,
+      if (kind != null) 'kind': kind,
+      if (localId != null) 'localId': localId,
+      if (newEmail != null) 'newEmail': newEmail,
+      if (passwordHash != null) 'passwordHash': passwordHash,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (providerUserInfo != null) 'providerUserInfo': providerUserInfo,
+      if (refreshToken != null) 'refreshToken': refreshToken,
     };
   }
 }
@@ -5086,11 +5076,11 @@ class GoogleCloudIdentitytoolkitV1SignInWithCustomTokenRequest {
     final tenantId = this.tenantId;
     final token = this.token;
     return {
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'instanceId': ?instanceId,
-      'returnSecureToken': ?returnSecureToken,
-      'tenantId': ?tenantId,
-      'token': ?token,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (instanceId != null) 'instanceId': instanceId,
+      if (returnSecureToken != null) 'returnSecureToken': returnSecureToken,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -5138,11 +5128,11 @@ class GoogleCloudIdentitytoolkitV1SignInWithCustomTokenResponse {
     final kind = this.kind;
     final refreshToken = this.refreshToken;
     return {
-      'expiresIn': ?expiresIn,
-      'idToken': ?idToken,
-      'isNewUser': ?isNewUser,
-      'kind': ?kind,
-      'refreshToken': ?refreshToken,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (idToken != null) 'idToken': idToken,
+      if (isNewUser != null) 'isNewUser': isNewUser,
+      if (kind != null) 'kind': kind,
+      if (refreshToken != null) 'refreshToken': refreshToken,
     };
   }
 }
@@ -5198,10 +5188,10 @@ class GoogleCloudIdentitytoolkitV1SignInWithEmailLinkRequest {
     final oobCode = this.oobCode;
     final tenantId = this.tenantId;
     return {
-      'email': ?email,
-      'idToken': ?idToken,
-      'oobCode': ?oobCode,
-      'tenantId': ?tenantId,
+      if (email != null) 'email': email,
+      if (idToken != null) 'idToken': idToken,
+      if (oobCode != null) 'oobCode': oobCode,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -5287,15 +5277,15 @@ class GoogleCloudIdentitytoolkitV1SignInWithEmailLinkResponse {
     final mfaPendingCredential = this.mfaPendingCredential;
     final refreshToken = this.refreshToken;
     return {
-      'email': ?email,
-      'expiresIn': ?expiresIn,
-      'idToken': ?idToken,
-      'isNewUser': ?isNewUser,
-      'kind': ?kind,
-      'localId': ?localId,
-      'mfaInfo': ?mfaInfo,
-      'mfaPendingCredential': ?mfaPendingCredential,
-      'refreshToken': ?refreshToken,
+      if (email != null) 'email': email,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (idToken != null) 'idToken': idToken,
+      if (isNewUser != null) 'isNewUser': isNewUser,
+      if (kind != null) 'kind': kind,
+      if (localId != null) 'localId': localId,
+      if (mfaInfo != null) 'mfaInfo': mfaInfo,
+      if (mfaPendingCredential != null) 'mfaPendingCredential': mfaPendingCredential,
+      if (refreshToken != null) 'refreshToken': refreshToken,
     };
   }
 }
@@ -5398,16 +5388,16 @@ class GoogleCloudIdentitytoolkitV1SignInWithGameCenterRequest {
     final tenantId = this.tenantId;
     final timestamp = this.timestamp;
     return {
-      'displayName': ?displayName,
-      'gamePlayerId': ?gamePlayerId,
-      'idToken': ?idToken,
-      'playerId': ?playerId,
-      'publicKeyUrl': ?publicKeyUrl,
-      'salt': ?salt,
-      'signature': ?signature,
-      'teamPlayerId': ?teamPlayerId,
-      'tenantId': ?tenantId,
-      'timestamp': ?timestamp,
+      if (displayName != null) 'displayName': displayName,
+      if (gamePlayerId != null) 'gamePlayerId': gamePlayerId,
+      if (idToken != null) 'idToken': idToken,
+      if (playerId != null) 'playerId': playerId,
+      if (publicKeyUrl != null) 'publicKeyUrl': publicKeyUrl,
+      if (salt != null) 'salt': salt,
+      if (signature != null) 'signature': signature,
+      if (teamPlayerId != null) 'teamPlayerId': teamPlayerId,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (timestamp != null) 'timestamp': timestamp,
     };
   }
 }
@@ -5490,15 +5480,15 @@ class GoogleCloudIdentitytoolkitV1SignInWithGameCenterResponse {
     final refreshToken = this.refreshToken;
     final teamPlayerId = this.teamPlayerId;
     return {
-      'displayName': ?displayName,
-      'expiresIn': ?expiresIn,
-      'gamePlayerId': ?gamePlayerId,
-      'idToken': ?idToken,
-      'isNewUser': ?isNewUser,
-      'localId': ?localId,
-      'playerId': ?playerId,
-      'refreshToken': ?refreshToken,
-      'teamPlayerId': ?teamPlayerId,
+      if (displayName != null) 'displayName': displayName,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (gamePlayerId != null) 'gamePlayerId': gamePlayerId,
+      if (idToken != null) 'idToken': idToken,
+      if (isNewUser != null) 'isNewUser': isNewUser,
+      if (localId != null) 'localId': localId,
+      if (playerId != null) 'playerId': playerId,
+      if (refreshToken != null) 'refreshToken': refreshToken,
+      if (teamPlayerId != null) 'teamPlayerId': teamPlayerId,
     };
   }
 }
@@ -5639,18 +5629,18 @@ class GoogleCloudIdentitytoolkitV1SignInWithIdpRequest {
     final sessionId = this.sessionId;
     final tenantId = this.tenantId;
     return {
-      'autoCreate': ?autoCreate,
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'idToken': ?idToken,
-      'pendingIdToken': ?pendingIdToken,
-      'pendingToken': ?pendingToken,
-      'postBody': ?postBody,
-      'requestUri': ?requestUri,
-      'returnIdpCredential': ?returnIdpCredential,
-      'returnRefreshToken': ?returnRefreshToken,
-      'returnSecureToken': ?returnSecureToken,
-      'sessionId': ?sessionId,
-      'tenantId': ?tenantId,
+      if (autoCreate != null) 'autoCreate': autoCreate,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (idToken != null) 'idToken': idToken,
+      if (pendingIdToken != null) 'pendingIdToken': pendingIdToken,
+      if (pendingToken != null) 'pendingToken': pendingToken,
+      if (postBody != null) 'postBody': postBody,
+      if (requestUri != null) 'requestUri': requestUri,
+      if (returnIdpCredential != null) 'returnIdpCredential': returnIdpCredential,
+      if (returnRefreshToken != null) 'returnRefreshToken': returnRefreshToken,
+      if (returnSecureToken != null) 'returnSecureToken': returnSecureToken,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -5957,45 +5947,45 @@ class GoogleCloudIdentitytoolkitV1SignInWithIdpResponse {
     final timeZone = this.timeZone;
     final verifiedProvider = this.verifiedProvider;
     return {
-      'context': ?context,
-      'dateOfBirth': ?dateOfBirth,
-      'displayName': ?displayName,
-      'email': ?email,
-      'emailRecycled': ?emailRecycled,
-      'emailVerified': ?emailVerified,
-      'errorMessage': ?errorMessage,
-      'expiresIn': ?expiresIn,
-      'federatedId': ?federatedId,
-      'firstName': ?firstName,
-      'fullName': ?fullName,
-      'idToken': ?idToken,
-      'inputEmail': ?inputEmail,
-      'isNewUser': ?isNewUser,
-      'kind': ?kind,
-      'language': ?language,
-      'lastName': ?lastName,
-      'localId': ?localId,
-      'mfaInfo': ?mfaInfo,
-      'mfaPendingCredential': ?mfaPendingCredential,
-      'needConfirmation': ?needConfirmation,
-      'needEmail': ?needEmail,
-      'nickName': ?nickName,
-      'oauthAccessToken': ?oauthAccessToken,
-      'oauthAuthorizationCode': ?oauthAuthorizationCode,
-      'oauthExpireIn': ?oauthExpireIn,
-      'oauthIdToken': ?oauthIdToken,
-      'oauthRefreshToken': ?oauthRefreshToken,
-      'oauthTokenSecret': ?oauthTokenSecret,
-      'originalEmail': ?originalEmail,
-      'pendingToken': ?pendingToken,
-      'photoUrl': ?photoUrl,
-      'providerId': ?providerId,
-      'rawUserInfo': ?rawUserInfo,
-      'refreshToken': ?refreshToken,
-      'screenName': ?screenName,
-      'tenantId': ?tenantId,
-      'timeZone': ?timeZone,
-      'verifiedProvider': ?verifiedProvider,
+      if (context != null) 'context': context,
+      if (dateOfBirth != null) 'dateOfBirth': dateOfBirth,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (emailRecycled != null) 'emailRecycled': emailRecycled,
+      if (emailVerified != null) 'emailVerified': emailVerified,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (federatedId != null) 'federatedId': federatedId,
+      if (firstName != null) 'firstName': firstName,
+      if (fullName != null) 'fullName': fullName,
+      if (idToken != null) 'idToken': idToken,
+      if (inputEmail != null) 'inputEmail': inputEmail,
+      if (isNewUser != null) 'isNewUser': isNewUser,
+      if (kind != null) 'kind': kind,
+      if (language != null) 'language': language,
+      if (lastName != null) 'lastName': lastName,
+      if (localId != null) 'localId': localId,
+      if (mfaInfo != null) 'mfaInfo': mfaInfo,
+      if (mfaPendingCredential != null) 'mfaPendingCredential': mfaPendingCredential,
+      if (needConfirmation != null) 'needConfirmation': needConfirmation,
+      if (needEmail != null) 'needEmail': needEmail,
+      if (nickName != null) 'nickName': nickName,
+      if (oauthAccessToken != null) 'oauthAccessToken': oauthAccessToken,
+      if (oauthAuthorizationCode != null) 'oauthAuthorizationCode': oauthAuthorizationCode,
+      if (oauthExpireIn != null) 'oauthExpireIn': oauthExpireIn,
+      if (oauthIdToken != null) 'oauthIdToken': oauthIdToken,
+      if (oauthRefreshToken != null) 'oauthRefreshToken': oauthRefreshToken,
+      if (oauthTokenSecret != null) 'oauthTokenSecret': oauthTokenSecret,
+      if (originalEmail != null) 'originalEmail': originalEmail,
+      if (pendingToken != null) 'pendingToken': pendingToken,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (providerId != null) 'providerId': providerId,
+      if (rawUserInfo != null) 'rawUserInfo': rawUserInfo,
+      if (refreshToken != null) 'refreshToken': refreshToken,
+      if (screenName != null) 'screenName': screenName,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (verifiedProvider != null) 'verifiedProvider': verifiedProvider,
     };
   }
 }
@@ -6114,18 +6104,18 @@ class GoogleCloudIdentitytoolkitV1SignInWithPasswordRequest {
     final returnSecureToken = this.returnSecureToken;
     final tenantId = this.tenantId;
     return {
-      'captchaChallenge': ?captchaChallenge,
-      'captchaResponse': ?captchaResponse,
-      'clientType': ?clientType,
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'email': ?email,
-      'idToken': ?idToken,
-      'instanceId': ?instanceId,
-      'password': ?password,
-      'pendingIdToken': ?pendingIdToken,
-      'recaptchaVersion': ?recaptchaVersion,
-      'returnSecureToken': ?returnSecureToken,
-      'tenantId': ?tenantId,
+      if (captchaChallenge != null) 'captchaChallenge': captchaChallenge,
+      if (captchaResponse != null) 'captchaResponse': captchaResponse,
+      if (clientType != null) 'clientType': clientType,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (email != null) 'email': email,
+      if (idToken != null) 'idToken': idToken,
+      if (instanceId != null) 'instanceId': instanceId,
+      if (password != null) 'password': password,
+      if (pendingIdToken != null) 'pendingIdToken': pendingIdToken,
+      if (recaptchaVersion != null) 'recaptchaVersion': recaptchaVersion,
+      if (returnSecureToken != null) 'returnSecureToken': returnSecureToken,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -6266,21 +6256,21 @@ class GoogleCloudIdentitytoolkitV1SignInWithPasswordResponse {
     final registered = this.registered;
     final userNotifications = this.userNotifications;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'expiresIn': ?expiresIn,
-      'idToken': ?idToken,
-      'kind': ?kind,
-      'localId': ?localId,
-      'mfaInfo': ?mfaInfo,
-      'mfaPendingCredential': ?mfaPendingCredential,
-      'oauthAccessToken': ?oauthAccessToken,
-      'oauthAuthorizationCode': ?oauthAuthorizationCode,
-      'oauthExpireIn': ?oauthExpireIn,
-      'profilePicture': ?profilePicture,
-      'refreshToken': ?refreshToken,
-      'registered': ?registered,
-      'userNotifications': ?userNotifications,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (idToken != null) 'idToken': idToken,
+      if (kind != null) 'kind': kind,
+      if (localId != null) 'localId': localId,
+      if (mfaInfo != null) 'mfaInfo': mfaInfo,
+      if (mfaPendingCredential != null) 'mfaPendingCredential': mfaPendingCredential,
+      if (oauthAccessToken != null) 'oauthAccessToken': oauthAccessToken,
+      if (oauthAuthorizationCode != null) 'oauthAuthorizationCode': oauthAuthorizationCode,
+      if (oauthExpireIn != null) 'oauthExpireIn': oauthExpireIn,
+      if (profilePicture != null) 'profilePicture': profilePicture,
+      if (refreshToken != null) 'refreshToken': refreshToken,
+      if (registered != null) 'registered': registered,
+      if (userNotifications != null) 'userNotifications': userNotifications,
     };
   }
 }
@@ -6373,14 +6363,14 @@ class GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberRequest {
     final tenantId = this.tenantId;
     final verificationProof = this.verificationProof;
     return {
-      'code': ?code,
-      'idToken': ?idToken,
-      'operation': ?operation,
-      'phoneNumber': ?phoneNumber,
-      'sessionInfo': ?sessionInfo,
-      'temporaryProof': ?temporaryProof,
-      'tenantId': ?tenantId,
-      'verificationProof': ?verificationProof,
+      if (code != null) 'code': code,
+      if (idToken != null) 'idToken': idToken,
+      if (operation != null) 'operation': operation,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (sessionInfo != null) 'sessionInfo': sessionInfo,
+      if (temporaryProof != null) 'temporaryProof': temporaryProof,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (verificationProof != null) 'verificationProof': verificationProof,
     };
   }
 }
@@ -6470,16 +6460,16 @@ class GoogleCloudIdentitytoolkitV1SignInWithPhoneNumberResponse {
     final verificationProof = this.verificationProof;
     final verificationProofExpiresIn = this.verificationProofExpiresIn;
     return {
-      'expiresIn': ?expiresIn,
-      'idToken': ?idToken,
-      'isNewUser': ?isNewUser,
-      'localId': ?localId,
-      'phoneNumber': ?phoneNumber,
-      'refreshToken': ?refreshToken,
-      'temporaryProof': ?temporaryProof,
-      'temporaryProofExpiresIn': ?temporaryProofExpiresIn,
-      'verificationProof': ?verificationProof,
-      'verificationProofExpiresIn': ?verificationProofExpiresIn,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (idToken != null) 'idToken': idToken,
+      if (isNewUser != null) 'isNewUser': isNewUser,
+      if (localId != null) 'localId': localId,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (refreshToken != null) 'refreshToken': refreshToken,
+      if (temporaryProof != null) 'temporaryProof': temporaryProof,
+      if (temporaryProofExpiresIn != null) 'temporaryProofExpiresIn': temporaryProofExpiresIn,
+      if (verificationProof != null) 'verificationProof': verificationProof,
+      if (verificationProofExpiresIn != null) 'verificationProofExpiresIn': verificationProofExpiresIn,
     };
   }
 }
@@ -6659,23 +6649,23 @@ class GoogleCloudIdentitytoolkitV1SignUpRequest {
     final targetProjectId = this.targetProjectId;
     final tenantId = this.tenantId;
     return {
-      'captchaChallenge': ?captchaChallenge,
-      'captchaResponse': ?captchaResponse,
-      'clientType': ?clientType,
-      'disabled': ?disabled,
-      'displayName': ?displayName,
-      'email': ?email,
-      'emailVerified': ?emailVerified,
-      'idToken': ?idToken,
-      'instanceId': ?instanceId,
-      'localId': ?localId,
-      'mfaInfo': ?mfaInfo,
-      'password': ?password,
-      'phoneNumber': ?phoneNumber,
-      'photoUrl': ?photoUrl,
-      'recaptchaVersion': ?recaptchaVersion,
-      'targetProjectId': ?targetProjectId,
-      'tenantId': ?tenantId,
+      if (captchaChallenge != null) 'captchaChallenge': captchaChallenge,
+      if (captchaResponse != null) 'captchaResponse': captchaResponse,
+      if (clientType != null) 'clientType': clientType,
+      if (disabled != null) 'disabled': disabled,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (emailVerified != null) 'emailVerified': emailVerified,
+      if (idToken != null) 'idToken': idToken,
+      if (instanceId != null) 'instanceId': instanceId,
+      if (localId != null) 'localId': localId,
+      if (mfaInfo != null) 'mfaInfo': mfaInfo,
+      if (password != null) 'password': password,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (recaptchaVersion != null) 'recaptchaVersion': recaptchaVersion,
+      if (targetProjectId != null) 'targetProjectId': targetProjectId,
+      if (tenantId != null) 'tenantId': tenantId,
     };
   }
 }
@@ -6737,13 +6727,13 @@ class GoogleCloudIdentitytoolkitV1SignUpResponse {
     final localId = this.localId;
     final refreshToken = this.refreshToken;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'expiresIn': ?expiresIn,
-      'idToken': ?idToken,
-      'kind': ?kind,
-      'localId': ?localId,
-      'refreshToken': ?refreshToken,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (expiresIn != null) 'expiresIn': expiresIn,
+      if (idToken != null) 'idToken': idToken,
+      if (kind != null) 'kind': kind,
+      if (localId != null) 'localId': localId,
+      if (refreshToken != null) 'refreshToken': refreshToken,
     };
   }
 }
@@ -6788,7 +6778,7 @@ class GoogleCloudIdentitytoolkitV1SqlExpression {
     final email = this.email;
     final phoneNumber = this.phoneNumber;
     final userId = this.userId;
-    return {'email': ?email, 'phoneNumber': ?phoneNumber, 'userId': ?userId};
+    return {if (email != null) 'email': email, if (phoneNumber != null) 'phoneNumber': phoneNumber, if (userId != null) 'userId': userId};
   }
 }
 
@@ -6981,22 +6971,22 @@ class GoogleCloudIdentitytoolkitV1UploadAccountRequest {
     final tenantId = this.tenantId;
     final users = this.users;
     return {
-      'allowOverwrite': ?allowOverwrite,
-      'argon2Parameters': ?argon2Parameters,
-      'blockSize': ?blockSize,
-      'cpuMemCost': ?cpuMemCost,
-      'delegatedProjectNumber': ?delegatedProjectNumber,
-      'dkLen': ?dkLen,
-      'hashAlgorithm': ?hashAlgorithm,
-      'memoryCost': ?memoryCost,
-      'parallelization': ?parallelization,
-      'passwordHashOrder': ?passwordHashOrder,
-      'rounds': ?rounds,
-      'saltSeparator': ?saltSeparator,
-      'sanityCheck': ?sanityCheck,
-      'signerKey': ?signerKey,
-      'tenantId': ?tenantId,
-      'users': ?users,
+      if (allowOverwrite != null) 'allowOverwrite': allowOverwrite,
+      if (argon2Parameters != null) 'argon2Parameters': argon2Parameters,
+      if (blockSize != null) 'blockSize': blockSize,
+      if (cpuMemCost != null) 'cpuMemCost': cpuMemCost,
+      if (delegatedProjectNumber != null) 'delegatedProjectNumber': delegatedProjectNumber,
+      if (dkLen != null) 'dkLen': dkLen,
+      if (hashAlgorithm != null) 'hashAlgorithm': hashAlgorithm,
+      if (memoryCost != null) 'memoryCost': memoryCost,
+      if (parallelization != null) 'parallelization': parallelization,
+      if (passwordHashOrder != null) 'passwordHashOrder': passwordHashOrder,
+      if (rounds != null) 'rounds': rounds,
+      if (saltSeparator != null) 'saltSeparator': saltSeparator,
+      if (sanityCheck != null) 'sanityCheck': sanityCheck,
+      if (signerKey != null) 'signerKey': signerKey,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (users != null) 'users': users,
     };
   }
 }
@@ -7027,7 +7017,7 @@ class GoogleCloudIdentitytoolkitV1UploadAccountResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final error = this.error;
     final kind = this.kind;
-    return {'error': ?error, 'kind': ?kind};
+    return {if (error != null) 'error': error, if (kind != null) 'kind': kind};
   }
 }
 
@@ -7298,33 +7288,33 @@ class GoogleCloudIdentitytoolkitV1UserInfo {
     final validSince = this.validSince;
     final version = this.version;
     return {
-      'createdAt': ?createdAt,
-      'customAttributes': ?customAttributes,
-      'customAuth': ?customAuth,
-      'dateOfBirth': ?dateOfBirth,
-      'disabled': ?disabled,
-      'displayName': ?displayName,
-      'email': ?email,
-      'emailLinkSignin': ?emailLinkSignin,
-      'emailVerified': ?emailVerified,
-      'initialEmail': ?initialEmail,
-      'language': ?language,
-      'lastLoginAt': ?lastLoginAt,
-      'lastRefreshAt': ?lastRefreshAt,
-      'localId': ?localId,
-      'mfaInfo': ?mfaInfo,
-      'passwordHash': ?passwordHash,
-      'passwordUpdatedAt': ?passwordUpdatedAt,
-      'phoneNumber': ?phoneNumber,
-      'photoUrl': ?photoUrl,
-      'providerUserInfo': ?providerUserInfo,
-      'rawPassword': ?rawPassword,
-      'salt': ?salt,
-      'screenName': ?screenName,
-      'tenantId': ?tenantId,
-      'timeZone': ?timeZone,
-      'validSince': ?validSince,
-      'version': ?version,
+      if (createdAt != null) 'createdAt': createdAt,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (customAuth != null) 'customAuth': customAuth,
+      if (dateOfBirth != null) 'dateOfBirth': dateOfBirth,
+      if (disabled != null) 'disabled': disabled,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (emailLinkSignin != null) 'emailLinkSignin': emailLinkSignin,
+      if (emailVerified != null) 'emailVerified': emailVerified,
+      if (initialEmail != null) 'initialEmail': initialEmail,
+      if (language != null) 'language': language,
+      if (lastLoginAt != null) 'lastLoginAt': lastLoginAt,
+      if (lastRefreshAt != null) 'lastRefreshAt': lastRefreshAt,
+      if (localId != null) 'localId': localId,
+      if (mfaInfo != null) 'mfaInfo': mfaInfo,
+      if (passwordHash != null) 'passwordHash': passwordHash,
+      if (passwordUpdatedAt != null) 'passwordUpdatedAt': passwordUpdatedAt,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (photoUrl != null) 'photoUrl': photoUrl,
+      if (providerUserInfo != null) 'providerUserInfo': providerUserInfo,
+      if (rawPassword != null) 'rawPassword': rawPassword,
+      if (salt != null) 'salt': salt,
+      if (screenName != null) 'screenName': screenName,
+      if (tenantId != null) 'tenantId': tenantId,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (validSince != null) 'validSince': validSince,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -7366,8 +7356,8 @@ class GoogleCloudIdentitytoolkitV1UserNotification {
     final notificationCode = this.notificationCode;
     final notificationMessage = this.notificationMessage;
     return {
-      'notificationCode': ?notificationCode,
-      'notificationMessage': ?notificationMessage,
+      if (notificationCode != null) 'notificationCode': notificationCode,
+      if (notificationMessage != null) 'notificationMessage': notificationMessage,
     };
   }
 }
@@ -7397,7 +7387,7 @@ class GoogleCloudIdentitytoolkitV1VerifyIosClientRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final appToken = this.appToken;
     final isSandbox = this.isSandbox;
-    return {'appToken': ?appToken, 'isSandbox': ?isSandbox};
+    return {if (appToken != null) 'appToken': appToken, if (isSandbox != null) 'isSandbox': isSandbox};
   }
 }
 
@@ -7424,6 +7414,6 @@ class GoogleCloudIdentitytoolkitV1VerifyIosClientResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final receipt = this.receipt;
     final suggestedTimeout = this.suggestedTimeout;
-    return {'receipt': ?receipt, 'suggestedTimeout': ?suggestedTimeout};
+    return {if (receipt != null) 'receipt': receipt, if (suggestedTimeout != null) 'suggestedTimeout': suggestedTimeout};
   }
 }

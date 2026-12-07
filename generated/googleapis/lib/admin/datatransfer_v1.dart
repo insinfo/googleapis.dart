@@ -36,12 +36,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Admin SDK lets administrators of enterprise domains to view and manage
@@ -100,7 +100,7 @@ class ApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -145,10 +145,10 @@ class ApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerId': ?customerId == null ? null : [customerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerId != null) 'customerId': [customerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'admin/datatransfer/v1/applications';
@@ -191,7 +191,7 @@ class TransfersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -234,7 +234,7 @@ class TransfersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'admin/datatransfer/v1/transfers';
@@ -288,13 +288,13 @@ class TransfersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customerId': ?customerId == null ? null : [customerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'newOwnerUserId': ?newOwnerUserId == null ? null : [newOwnerUserId],
-      'oldOwnerUserId': ?oldOwnerUserId == null ? null : [oldOwnerUserId],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'status': ?status == null ? null : [status],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customerId != null) 'customerId': [customerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (newOwnerUserId != null) 'newOwnerUserId': [newOwnerUserId],
+      if (oldOwnerUserId != null) 'oldOwnerUserId': [oldOwnerUserId],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (status != null) 'status': [status],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'admin/datatransfer/v1/transfers';
@@ -358,11 +358,11 @@ class Application {
     final name = this.name;
     final transferParams = this.transferParams;
     return {
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'name': ?name,
-      'transferParams': ?transferParams,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (transferParams != null) 'transferParams': transferParams,
     };
   }
 }
@@ -412,9 +412,9 @@ class ApplicationDataTransfer {
     final applicationTransferParams = this.applicationTransferParams;
     final applicationTransferStatus = this.applicationTransferStatus;
     return {
-      'applicationId': ?applicationId,
-      'applicationTransferParams': ?applicationTransferParams,
-      'applicationTransferStatus': ?applicationTransferStatus,
+      if (applicationId != null) 'applicationId': applicationId,
+      if (applicationTransferParams != null) 'applicationTransferParams': applicationTransferParams,
+      if (applicationTransferStatus != null) 'applicationTransferStatus': applicationTransferStatus,
     };
   }
 }
@@ -440,7 +440,7 @@ class ApplicationTransferParam {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -486,10 +486,10 @@ class ApplicationsListResponse {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'applications': ?applications,
-      'etag': ?etag,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (applications != null) 'applications': applications,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -574,14 +574,14 @@ class DataTransfer {
     final overallTransferStatusCode = this.overallTransferStatusCode;
     final requestTime = this.requestTime;
     return {
-      'applicationDataTransfers': ?applicationDataTransfers,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'newOwnerUserId': ?newOwnerUserId,
-      'oldOwnerUserId': ?oldOwnerUserId,
-      'overallTransferStatusCode': ?overallTransferStatusCode,
-      'requestTime': ?requestTime?.toUtc().toIso8601String(),
+      if (applicationDataTransfers != null) 'applicationDataTransfers': applicationDataTransfers,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (newOwnerUserId != null) 'newOwnerUserId': newOwnerUserId,
+      if (oldOwnerUserId != null) 'oldOwnerUserId': oldOwnerUserId,
+      if (overallTransferStatusCode != null) 'overallTransferStatusCode': overallTransferStatusCode,
+      if (requestTime?.toUtc().toIso8601String() case final v?) 'requestTime': v,
     };
   }
 }
@@ -627,10 +627,10 @@ class DataTransfersListResponse {
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
     return {
-      'dataTransfers': ?dataTransfers,
-      'etag': ?etag,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
+      if (dataTransfers != null) 'dataTransfers': dataTransfers,
+      if (etag != null) 'etag': etag,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }

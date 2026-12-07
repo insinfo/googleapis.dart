@@ -8,11 +8,11 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:googleapis_auth/googleapis_auth.dart';
-import 'package:googleapis_auth/src/known_uris.dart';
-import 'package:googleapis_auth/src/oauth2_flows/auth_code.dart';
-import 'package:googleapis_auth/src/oauth2_flows/authorization_code_grant_manual_flow.dart';
-import 'package:googleapis_auth/src/oauth2_flows/authorization_code_grant_server_flow.dart';
+import 'package:googleapis_auth_compat/googleapis_auth.dart';
+import 'package:googleapis_auth_compat/src/known_uris.dart';
+import 'package:googleapis_auth_compat/src/oauth2_flows/auth_code.dart';
+import 'package:googleapis_auth_compat/src/oauth2_flows/authorization_code_grant_manual_flow.dart';
+import 'package:googleapis_auth_compat/src/oauth2_flows/authorization_code_grant_server_flow.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 

@@ -40,13 +40,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Help protect your website from fraudulent activity, spam, and abuse without
@@ -126,7 +126,7 @@ class ProjectsAssessmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':annotate';
@@ -169,7 +169,7 @@ class ProjectsAssessmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/assessments';
@@ -222,7 +222,7 @@ class ProjectsFirewallpoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/firewallpolicies';
@@ -261,7 +261,7 @@ class ProjectsFirewallpoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -299,7 +299,7 @@ class ProjectsFirewallpoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -347,9 +347,9 @@ class ProjectsFirewallpoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/firewallpolicies';
@@ -395,8 +395,8 @@ class ProjectsFirewallpoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -441,7 +441,7 @@ class ProjectsFirewallpoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -496,7 +496,7 @@ class ProjectsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':addIpOverride';
@@ -539,7 +539,7 @@ class ProjectsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/keys';
@@ -578,7 +578,7 @@ class ProjectsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -616,7 +616,7 @@ class ProjectsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -656,7 +656,7 @@ class ProjectsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -694,7 +694,7 @@ class ProjectsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -740,9 +740,9 @@ class ProjectsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/keys';
@@ -792,9 +792,9 @@ class ProjectsKeysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':listIpOverrides';
@@ -841,7 +841,7 @@ class ProjectsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':migrate';
@@ -888,8 +888,8 @@ class ProjectsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -939,7 +939,7 @@ class ProjectsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':removeIpOverride';
@@ -980,7 +980,7 @@ class ProjectsKeysResource {
   async.Future<GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse>
   retrieveLegacySecretKey(core.String key, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1027,8 +1027,8 @@ class ProjectsKeysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1084,7 +1084,7 @@ class ProjectsRelatedaccountgroupmembershipsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1151,9 +1151,9 @@ class ProjectsRelatedaccountgroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1216,9 +1216,9 @@ class ProjectsRelatedaccountgroupsMembershipsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/memberships';
@@ -1270,8 +1270,8 @@ class GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessment {
     final accountTakeoverVerdict = this.accountTakeoverVerdict;
     final labels = this.labels;
     return {
-      'accountTakeoverVerdict': ?accountTakeoverVerdict,
-      'labels': ?labels,
+      if (accountTakeoverVerdict != null) 'accountTakeoverVerdict': accountTakeoverVerdict,
+      if (labels != null) 'labels': labels,
     };
   }
 }
@@ -1307,7 +1307,7 @@ class GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountRiskReason
 
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
-    return {'reason': ?reason};
+    return {if (reason != null) 'reason': reason};
   }
 }
 
@@ -1377,9 +1377,9 @@ class GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTakeoverVe
     final riskReasons = this.riskReasons;
     final trustReasons = this.trustReasons;
     return {
-      'risk': ?risk,
-      'riskReasons': ?riskReasons,
-      'trustReasons': ?trustReasons,
+      if (risk != null) 'risk': risk,
+      if (riskReasons != null) 'riskReasons': riskReasons,
+      if (trustReasons != null) 'trustReasons': trustReasons,
     };
   }
 }
@@ -1414,7 +1414,7 @@ class GoogleCloudRecaptchaenterpriseV1AccountDefenderAssessmentAccountTrustReaso
 
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
-    return {'reason': ?reason};
+    return {if (reason != null) 'reason': reason};
   }
 }
 
@@ -1499,10 +1499,10 @@ class GoogleCloudRecaptchaenterpriseV1AccountVerificationInfo {
     final latestVerificationResult = this.latestVerificationResult;
     final username = this.username;
     return {
-      'endpoints': ?endpoints,
-      'languageCode': ?languageCode,
-      'latestVerificationResult': ?latestVerificationResult,
-      'username': ?username,
+      if (endpoints != null) 'endpoints': endpoints,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (latestVerificationResult != null) 'latestVerificationResult': latestVerificationResult,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -1527,7 +1527,7 @@ class GoogleCloudRecaptchaenterpriseV1AddIpOverrideRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ipOverrideData = this.ipOverrideData;
-    return {'ipOverrideData': ?ipOverrideData};
+    return {if (ipOverrideData != null) 'ipOverrideData': ipOverrideData};
   }
 }
 
@@ -1580,10 +1580,9 @@ class GoogleCloudRecaptchaenterpriseV1AndroidKeySettings {
     final supportNonGoogleAppStoreDistribution =
         this.supportNonGoogleAppStoreDistribution;
     return {
-      'allowAllPackageNames': ?allowAllPackageNames,
-      'allowedPackageNames': ?allowedPackageNames,
-      'supportNonGoogleAppStoreDistribution':
-          ?supportNonGoogleAppStoreDistribution,
+      if (allowAllPackageNames != null) 'allowAllPackageNames': allowAllPackageNames,
+      if (allowedPackageNames != null) 'allowedPackageNames': allowedPackageNames,
+      if (supportNonGoogleAppStoreDistribution != null) 'supportNonGoogleAppStoreDistribution': supportNonGoogleAppStoreDistribution,
     };
   }
 }
@@ -1696,12 +1695,12 @@ class GoogleCloudRecaptchaenterpriseV1AnnotateAssessmentRequest {
     final reasons = this.reasons;
     final transactionEvent = this.transactionEvent;
     return {
-      'accountId': ?accountId,
-      'annotation': ?annotation,
-      'hashedAccountId': ?hashedAccountId,
-      'phoneAuthenticationEvent': ?phoneAuthenticationEvent,
-      'reasons': ?reasons,
-      'transactionEvent': ?transactionEvent,
+      if (accountId != null) 'accountId': accountId,
+      if (annotation != null) 'annotation': annotation,
+      if (hashedAccountId != null) 'hashedAccountId': hashedAccountId,
+      if (phoneAuthenticationEvent != null) 'phoneAuthenticationEvent': phoneAuthenticationEvent,
+      if (reasons != null) 'reasons': reasons,
+      if (transactionEvent != null) 'transactionEvent': transactionEvent,
     };
   }
 }
@@ -1749,7 +1748,7 @@ class GoogleCloudRecaptchaenterpriseV1AppleDeveloperId {
     final keyId = this.keyId;
     final privateKey = this.privateKey;
     final teamId = this.teamId;
-    return {'keyId': ?keyId, 'privateKey': ?privateKey, 'teamId': ?teamId};
+    return {if (keyId != null) 'keyId': keyId, if (privateKey != null) 'privateKey': privateKey, if (teamId != null) 'teamId': teamId};
   }
 }
 
@@ -1947,19 +1946,19 @@ class GoogleCloudRecaptchaenterpriseV1Assessment {
     final riskAnalysis = this.riskAnalysis;
     final tokenProperties = this.tokenProperties;
     return {
-      'accountDefenderAssessment': ?accountDefenderAssessment,
-      'accountVerification': ?accountVerification,
-      'assessmentEnvironment': ?assessmentEnvironment,
-      'event': ?event,
-      'firewallPolicyAssessment': ?firewallPolicyAssessment,
-      'fraudPreventionAssessment': ?fraudPreventionAssessment,
-      'fraudSignals': ?fraudSignals,
-      'name': ?name,
-      'phoneFraudAssessment': ?phoneFraudAssessment,
-      'policyEvaluation': ?policyEvaluation,
-      'privatePasswordLeakVerification': ?privatePasswordLeakVerification,
-      'riskAnalysis': ?riskAnalysis,
-      'tokenProperties': ?tokenProperties,
+      if (accountDefenderAssessment != null) 'accountDefenderAssessment': accountDefenderAssessment,
+      if (accountVerification != null) 'accountVerification': accountVerification,
+      if (assessmentEnvironment != null) 'assessmentEnvironment': assessmentEnvironment,
+      if (event != null) 'event': event,
+      if (firewallPolicyAssessment != null) 'firewallPolicyAssessment': firewallPolicyAssessment,
+      if (fraudPreventionAssessment != null) 'fraudPreventionAssessment': fraudPreventionAssessment,
+      if (fraudSignals != null) 'fraudSignals': fraudSignals,
+      if (name != null) 'name': name,
+      if (phoneFraudAssessment != null) 'phoneFraudAssessment': phoneFraudAssessment,
+      if (policyEvaluation != null) 'policyEvaluation': policyEvaluation,
+      if (privatePasswordLeakVerification != null) 'privatePasswordLeakVerification': privatePasswordLeakVerification,
+      if (riskAnalysis != null) 'riskAnalysis': riskAnalysis,
+      if (tokenProperties != null) 'tokenProperties': tokenProperties,
     };
   }
 }
@@ -1999,7 +1998,7 @@ class GoogleCloudRecaptchaenterpriseV1AssessmentEnvironment {
   core.Map<core.String, core.dynamic> toJson() {
     final client = this.client;
     final version = this.version;
-    return {'client': ?client, 'version': ?version};
+    return {if (client != null) 'client': client, if (version != null) 'version': version};
   }
 }
 
@@ -2046,7 +2045,7 @@ class GoogleCloudRecaptchaenterpriseV1Bot {
   core.Map<core.String, core.dynamic> toJson() {
     final botType = this.botType;
     final name = this.name;
-    return {'botType': ?botType, 'name': ?name};
+    return {if (botType != null) 'botType': botType, if (name != null) 'name': name};
   }
 }
 
@@ -2091,10 +2090,10 @@ class GoogleCloudRecaptchaenterpriseV1ChallengeMetrics {
     final pageloadCount = this.pageloadCount;
     final passedCount = this.passedCount;
     return {
-      'failedCount': ?failedCount,
-      'nocaptchaCount': ?nocaptchaCount,
-      'pageloadCount': ?pageloadCount,
-      'passedCount': ?passedCount,
+      if (failedCount != null) 'failedCount': failedCount,
+      if (nocaptchaCount != null) 'nocaptchaCount': nocaptchaCount,
+      if (pageloadCount != null) 'pageloadCount': pageloadCount,
+      if (passedCount != null) 'passedCount': passedCount,
     };
   }
 }
@@ -2146,9 +2145,9 @@ class GoogleCloudRecaptchaenterpriseV1ChallengeRule {
     final condition = this.condition;
     final noChallenge = this.noChallenge;
     return {
-      'challenge': ?challenge,
-      'condition': ?condition,
-      'noChallenge': ?noChallenge,
+      if (challenge != null) 'challenge': challenge,
+      if (condition != null) 'condition': condition,
+      if (noChallenge != null) 'noChallenge': noChallenge,
     };
   }
 }
@@ -2180,7 +2179,7 @@ class GoogleCloudRecaptchaenterpriseV1ChallengeRuleChallengeOutcome {
 
   core.Map<core.String, core.dynamic> toJson() {
     final difficulty = this.difficulty;
-    return {'difficulty': ?difficulty};
+    return {if (difficulty != null) 'difficulty': difficulty};
   }
 }
 
@@ -2230,7 +2229,7 @@ class GoogleCloudRecaptchaenterpriseV1ChallengeRuleGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final actions = this.actions;
     final challengeRules = this.challengeRules;
-    return {'actions': ?actions, 'challengeRules': ?challengeRules};
+    return {if (actions != null) 'actions': actions, if (challengeRules != null) 'challengeRules': challengeRules};
   }
 }
 
@@ -2292,9 +2291,9 @@ class GoogleCloudRecaptchaenterpriseV1ClientSettings {
     final allowedDomains = this.allowedDomains;
     final protectedEndpointGroup = this.protectedEndpointGroup;
     return {
-      'allowAllDomains': ?allowAllDomains,
-      'allowedDomains': ?allowedDomains,
-      'protectedEndpointGroup': ?protectedEndpointGroup,
+      if (allowAllDomains != null) 'allowAllDomains': allowAllDomains,
+      if (allowedDomains != null) 'allowedDomains': allowedDomains,
+      if (protectedEndpointGroup != null) 'protectedEndpointGroup': protectedEndpointGroup,
     };
   }
 }
@@ -2343,10 +2342,10 @@ class GoogleCloudRecaptchaenterpriseV1EndpointVerificationInfo {
     final phoneNumber = this.phoneNumber;
     final requestToken = this.requestToken;
     return {
-      'emailAddress': ?emailAddress,
-      'lastVerificationTime': ?lastVerificationTime,
-      'phoneNumber': ?phoneNumber,
-      'requestToken': ?requestToken,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (lastVerificationTime != null) 'lastVerificationTime': lastVerificationTime,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (requestToken != null) 'requestToken': requestToken,
     };
   }
 }
@@ -2554,22 +2553,22 @@ class GoogleCloudRecaptchaenterpriseV1Event {
     final userIpAddress = this.userIpAddress;
     final wafTokenAssessment = this.wafTokenAssessment;
     return {
-      'expectedAction': ?expectedAction,
-      'express': ?express,
-      'firewallPolicyEvaluation': ?firewallPolicyEvaluation,
-      'fraudPrevention': ?fraudPrevention,
-      'hashedAccountId': ?hashedAccountId,
-      'headers': ?headers,
-      'ja3': ?ja3,
-      'ja4': ?ja4,
-      'requestedUri': ?requestedUri,
-      'siteKey': ?siteKey,
-      'token': ?token,
-      'transactionData': ?transactionData,
-      'userAgent': ?userAgent,
-      'userInfo': ?userInfo,
-      'userIpAddress': ?userIpAddress,
-      'wafTokenAssessment': ?wafTokenAssessment,
+      if (expectedAction != null) 'expectedAction': expectedAction,
+      if (express != null) 'express': express,
+      if (firewallPolicyEvaluation != null) 'firewallPolicyEvaluation': firewallPolicyEvaluation,
+      if (fraudPrevention != null) 'fraudPrevention': fraudPrevention,
+      if (hashedAccountId != null) 'hashedAccountId': hashedAccountId,
+      if (headers != null) 'headers': headers,
+      if (ja3 != null) 'ja3': ja3,
+      if (ja4 != null) 'ja4': ja4,
+      if (requestedUri != null) 'requestedUri': requestedUri,
+      if (siteKey != null) 'siteKey': siteKey,
+      if (token != null) 'token': token,
+      if (transactionData != null) 'transactionData': transactionData,
+      if (userAgent != null) 'userAgent': userAgent,
+      if (userInfo != null) 'userInfo': userInfo,
+      if (userIpAddress != null) 'userIpAddress': userIpAddress,
+      if (wafTokenAssessment != null) 'wafTokenAssessment': wafTokenAssessment,
     };
   }
 }
@@ -2658,12 +2657,12 @@ class GoogleCloudRecaptchaenterpriseV1FirewallAction {
     final setHeader = this.setHeader;
     final substitute = this.substitute;
     return {
-      'allow': ?allow,
-      'block': ?block,
-      'includeRecaptchaScript': ?includeRecaptchaScript,
-      'redirect': ?redirect,
-      'setHeader': ?setHeader,
-      'substitute': ?substitute,
+      if (allow != null) 'allow': allow,
+      if (block != null) 'block': block,
+      if (includeRecaptchaScript != null) 'includeRecaptchaScript': includeRecaptchaScript,
+      if (redirect != null) 'redirect': redirect,
+      if (setHeader != null) 'setHeader': setHeader,
+      if (substitute != null) 'substitute': substitute,
     };
   }
 }
@@ -2717,7 +2716,7 @@ class GoogleCloudRecaptchaenterpriseV1FirewallActionSetHeaderAction {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -2740,7 +2739,7 @@ class GoogleCloudRecaptchaenterpriseV1FirewallActionSubstituteAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
-    return {'path': ?path};
+    return {if (path != null) 'path': path};
   }
 }
 
@@ -2825,11 +2824,11 @@ class GoogleCloudRecaptchaenterpriseV1FirewallPolicy {
     final name = this.name;
     final path = this.path;
     return {
-      'actions': ?actions,
-      'condition': ?condition,
-      'description': ?description,
-      'name': ?name,
-      'path': ?path,
+      if (actions != null) 'actions': actions,
+      if (condition != null) 'condition': condition,
+      if (description != null) 'description': description,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
     };
   }
 }
@@ -2873,7 +2872,7 @@ class GoogleCloudRecaptchaenterpriseV1FirewallPolicyAssessment {
   core.Map<core.String, core.dynamic> toJson() {
     final error = this.error;
     final firewallPolicy = this.firewallPolicy;
-    return {'error': ?error, 'firewallPolicy': ?firewallPolicy};
+    return {if (error != null) 'error': error, if (firewallPolicy != null) 'firewallPolicy': firewallPolicy};
   }
 }
 
@@ -2962,11 +2961,11 @@ class GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessment {
     final stolenInstrumentVerdict = this.stolenInstrumentVerdict;
     final transactionRisk = this.transactionRisk;
     return {
-      'behavioralTrustVerdict': ?behavioralTrustVerdict,
-      'cardTestingVerdict': ?cardTestingVerdict,
-      'riskReasons': ?riskReasons,
-      'stolenInstrumentVerdict': ?stolenInstrumentVerdict,
-      'transactionRisk': ?transactionRisk,
+      if (behavioralTrustVerdict != null) 'behavioralTrustVerdict': behavioralTrustVerdict,
+      if (cardTestingVerdict != null) 'cardTestingVerdict': cardTestingVerdict,
+      if (riskReasons != null) 'riskReasons': riskReasons,
+      if (stolenInstrumentVerdict != null) 'stolenInstrumentVerdict': stolenInstrumentVerdict,
+      if (transactionRisk != null) 'transactionRisk': transactionRisk,
     };
   }
 }
@@ -2991,7 +2990,7 @@ class GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentBehavioralTrustVe
 
   core.Map<core.String, core.dynamic> toJson() {
     final trust = this.trust;
-    return {'trust': ?trust};
+    return {if (trust != null) 'trust': trust};
   }
 }
 
@@ -3016,7 +3015,7 @@ class GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentCardTestingVerdic
 
   core.Map<core.String, core.dynamic> toJson() {
     final risk = this.risk;
-    return {'risk': ?risk};
+    return {if (risk != null) 'risk': risk};
   }
 }
 
@@ -3051,7 +3050,7 @@ class GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentRiskReason {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
-    return {'reason': ?reason};
+    return {if (reason != null) 'reason': reason};
   }
 }
 
@@ -3075,7 +3074,7 @@ class GoogleCloudRecaptchaenterpriseV1FraudPreventionAssessmentStolenInstrumentV
 
   core.Map<core.String, core.dynamic> toJson() {
     final risk = this.risk;
-    return {'risk': ?risk};
+    return {if (risk != null) 'risk': risk};
   }
 }
 
@@ -3113,7 +3112,7 @@ class GoogleCloudRecaptchaenterpriseV1FraudSignals {
   core.Map<core.String, core.dynamic> toJson() {
     final cardSignals = this.cardSignals;
     final userSignals = this.userSignals;
-    return {'cardSignals': ?cardSignals, 'userSignals': ?userSignals};
+    return {if (cardSignals != null) 'cardSignals': cardSignals, if (userSignals != null) 'userSignals': userSignals};
   }
 }
 
@@ -3136,7 +3135,7 @@ class GoogleCloudRecaptchaenterpriseV1FraudSignalsCardSignals {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cardLabels = this.cardLabels;
-    return {'cardLabels': ?cardLabels};
+    return {if (cardLabels != null) 'cardLabels': cardLabels};
   }
 }
 
@@ -3171,8 +3170,8 @@ class GoogleCloudRecaptchaenterpriseV1FraudSignalsUserSignals {
     final activeDaysLowerBound = this.activeDaysLowerBound;
     final syntheticRisk = this.syntheticRisk;
     return {
-      'activeDaysLowerBound': ?activeDaysLowerBound,
-      'syntheticRisk': ?syntheticRisk,
+      if (activeDaysLowerBound != null) 'activeDaysLowerBound': activeDaysLowerBound,
+      if (syntheticRisk != null) 'syntheticRisk': syntheticRisk,
     };
   }
 }
@@ -3230,9 +3229,9 @@ class GoogleCloudRecaptchaenterpriseV1IOSKeySettings {
     final allowedBundleIds = this.allowedBundleIds;
     final appleDeveloperId = this.appleDeveloperId;
     return {
-      'allowAllBundleIds': ?allowAllBundleIds,
-      'allowedBundleIds': ?allowedBundleIds,
-      'appleDeveloperId': ?appleDeveloperId,
+      if (allowAllBundleIds != null) 'allowAllBundleIds': allowAllBundleIds,
+      if (allowedBundleIds != null) 'allowedBundleIds': allowedBundleIds,
+      if (appleDeveloperId != null) 'appleDeveloperId': appleDeveloperId,
     };
   }
 }
@@ -3270,7 +3269,7 @@ class GoogleCloudRecaptchaenterpriseV1IpOverrideData {
   core.Map<core.String, core.dynamic> toJson() {
     final ip = this.ip;
     final overrideType = this.overrideType;
-    return {'ip': ?ip, 'overrideType': ?overrideType};
+    return {if (ip != null) 'ip': ip, if (overrideType != null) 'overrideType': overrideType};
   }
 }
 
@@ -3399,17 +3398,17 @@ class GoogleCloudRecaptchaenterpriseV1Key {
     final wafSettings = this.wafSettings;
     final webSettings = this.webSettings;
     return {
-      'androidSettings': ?androidSettings,
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'expressSettings': ?expressSettings,
-      'iosSettings': ?iosSettings,
-      'labels': ?labels,
-      'name': ?name,
-      'testingOptions': ?testingOptions,
-      'universalSettings': ?universalSettings,
-      'wafSettings': ?wafSettings,
-      'webSettings': ?webSettings,
+      if (androidSettings != null) 'androidSettings': androidSettings,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (expressSettings != null) 'expressSettings': expressSettings,
+      if (iosSettings != null) 'iosSettings': iosSettings,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (testingOptions != null) 'testingOptions': testingOptions,
+      if (universalSettings != null) 'universalSettings': universalSettings,
+      if (wafSettings != null) 'wafSettings': wafSettings,
+      if (webSettings != null) 'webSettings': webSettings,
     };
   }
 }
@@ -3447,8 +3446,8 @@ class GoogleCloudRecaptchaenterpriseV1ListFirewallPoliciesResponse {
     final firewallPolicies = this.firewallPolicies;
     final nextPageToken = this.nextPageToken;
     return {
-      'firewallPolicies': ?firewallPolicies,
-      'nextPageToken': ?nextPageToken,
+      if (firewallPolicies != null) 'firewallPolicies': firewallPolicies,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3485,7 +3484,7 @@ class GoogleCloudRecaptchaenterpriseV1ListIpOverridesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final ipOverrides = this.ipOverrides;
     final nextPageToken = this.nextPageToken;
-    return {'ipOverrides': ?ipOverrides, 'nextPageToken': ?nextPageToken};
+    return {if (ipOverrides != null) 'ipOverrides': ipOverrides, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3519,7 +3518,7 @@ class GoogleCloudRecaptchaenterpriseV1ListKeysResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final keys = this.keys;
     final nextPageToken = this.nextPageToken;
-    return {'keys': ?keys, 'nextPageToken': ?nextPageToken};
+    return {if (keys != null) 'keys': keys, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3558,8 +3557,8 @@ class GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupMembershipsResponse
     final nextPageToken = this.nextPageToken;
     final relatedAccountGroupMemberships = this.relatedAccountGroupMemberships;
     return {
-      'nextPageToken': ?nextPageToken,
-      'relatedAccountGroupMemberships': ?relatedAccountGroupMemberships,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (relatedAccountGroupMemberships != null) 'relatedAccountGroupMemberships': relatedAccountGroupMemberships,
     };
   }
 }
@@ -3598,8 +3597,8 @@ class GoogleCloudRecaptchaenterpriseV1ListRelatedAccountGroupsResponse {
     final nextPageToken = this.nextPageToken;
     final relatedAccountGroups = this.relatedAccountGroups;
     return {
-      'nextPageToken': ?nextPageToken,
-      'relatedAccountGroups': ?relatedAccountGroups,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (relatedAccountGroups != null) 'relatedAccountGroups': relatedAccountGroups,
     };
   }
 }
@@ -3664,10 +3663,10 @@ class GoogleCloudRecaptchaenterpriseV1Metrics {
     final scoreMetrics = this.scoreMetrics;
     final startTime = this.startTime;
     return {
-      'challengeMetrics': ?challengeMetrics,
-      'name': ?name,
-      'scoreMetrics': ?scoreMetrics,
-      'startTime': ?startTime,
+      if (challengeMetrics != null) 'challengeMetrics': challengeMetrics,
+      if (name != null) 'name': name,
+      if (scoreMetrics != null) 'scoreMetrics': scoreMetrics,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -3694,7 +3693,7 @@ class GoogleCloudRecaptchaenterpriseV1MigrateKeyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final skipBillingCheck = this.skipBillingCheck;
-    return {'skipBillingCheck': ?skipBillingCheck};
+    return {if (skipBillingCheck != null) 'skipBillingCheck': skipBillingCheck};
   }
 }
 
@@ -3727,7 +3726,7 @@ class GoogleCloudRecaptchaenterpriseV1PhoneAuthenticationEvent {
   core.Map<core.String, core.dynamic> toJson() {
     final eventTime = this.eventTime;
     final phoneNumber = this.phoneNumber;
-    return {'eventTime': ?eventTime, 'phoneNumber': ?phoneNumber};
+    return {if (eventTime != null) 'eventTime': eventTime, if (phoneNumber != null) 'phoneNumber': phoneNumber};
   }
 }
 
@@ -3754,7 +3753,7 @@ class GoogleCloudRecaptchaenterpriseV1PhoneFraudAssessment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final smsTollFraudVerdict = this.smsTollFraudVerdict;
-    return {'smsTollFraudVerdict': ?smsTollFraudVerdict};
+    return {if (smsTollFraudVerdict != null) 'smsTollFraudVerdict': smsTollFraudVerdict};
   }
 }
 
@@ -3810,9 +3809,9 @@ class GoogleCloudRecaptchaenterpriseV1Policy {
     final clientSettings = this.clientSettings;
     final name = this.name;
     return {
-      'challengeRuleGroups': ?challengeRuleGroups,
-      'clientSettings': ?clientSettings,
-      'name': ?name,
+      if (challengeRuleGroups != null) 'challengeRuleGroups': challengeRuleGroups,
+      if (clientSettings != null) 'clientSettings': clientSettings,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -3844,7 +3843,7 @@ class GoogleCloudRecaptchaenterpriseV1PolicyEvaluation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final challengeRuleEvaluation = this.challengeRuleEvaluation;
-    return {'challengeRuleEvaluation': ?challengeRuleEvaluation};
+    return {if (challengeRuleEvaluation != null) 'challengeRuleEvaluation': challengeRuleEvaluation};
   }
 }
 
@@ -3937,10 +3936,10 @@ class GoogleCloudRecaptchaenterpriseV1PrivatePasswordLeakVerification {
     final lookupHashPrefix = this.lookupHashPrefix;
     final reencryptedUserCredentialsHash = this.reencryptedUserCredentialsHash;
     return {
-      'encryptedLeakMatchPrefixes': ?encryptedLeakMatchPrefixes,
-      'encryptedUserCredentialsHash': ?encryptedUserCredentialsHash,
-      'lookupHashPrefix': ?lookupHashPrefix,
-      'reencryptedUserCredentialsHash': ?reencryptedUserCredentialsHash,
+      if (encryptedLeakMatchPrefixes != null) 'encryptedLeakMatchPrefixes': encryptedLeakMatchPrefixes,
+      if (encryptedUserCredentialsHash != null) 'encryptedUserCredentialsHash': encryptedUserCredentialsHash,
+      if (lookupHashPrefix != null) 'lookupHashPrefix': lookupHashPrefix,
+      if (reencryptedUserCredentialsHash != null) 'reencryptedUserCredentialsHash': reencryptedUserCredentialsHash,
     };
   }
 }
@@ -3985,7 +3984,7 @@ class GoogleCloudRecaptchaenterpriseV1ProtectedEndpoint {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final path = this.path;
-    return {'action': ?action, 'path': ?path};
+    return {if (action != null) 'action': action, if (path != null) 'path': path};
   }
 }
 
@@ -4021,7 +4020,7 @@ class GoogleCloudRecaptchaenterpriseV1ProtectedEndpointGroup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final protectedEndpoints = this.protectedEndpoints;
-    return {'protectedEndpoints': ?protectedEndpoints};
+    return {if (protectedEndpoints != null) 'protectedEndpoints': protectedEndpoints};
   }
 }
 
@@ -4042,7 +4041,7 @@ class GoogleCloudRecaptchaenterpriseV1RelatedAccountGroup {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -4100,9 +4099,9 @@ class GoogleCloudRecaptchaenterpriseV1RelatedAccountGroupMembership {
     final hashedAccountId = this.hashedAccountId;
     final name = this.name;
     return {
-      'accountId': ?accountId,
-      'hashedAccountId': ?hashedAccountId,
-      'name': ?name,
+      if (accountId != null) 'accountId': accountId,
+      if (hashedAccountId != null) 'hashedAccountId': hashedAccountId,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -4130,7 +4129,7 @@ class GoogleCloudRecaptchaenterpriseV1RemoveIpOverrideRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ipOverrideData = this.ipOverrideData;
-    return {'ipOverrideData': ?ipOverrideData};
+    return {if (ipOverrideData != null) 'ipOverrideData': ipOverrideData};
   }
 }
 
@@ -4159,7 +4158,7 @@ class GoogleCloudRecaptchaenterpriseV1ReorderFirewallPoliciesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -4188,7 +4187,7 @@ class GoogleCloudRecaptchaenterpriseV1RetrieveLegacySecretKeyResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final legacySecretKey = this.legacySecretKey;
-    return {'legacySecretKey': ?legacySecretKey};
+    return {if (legacySecretKey != null) 'legacySecretKey': legacySecretKey};
   }
 }
 
@@ -4285,12 +4284,12 @@ class GoogleCloudRecaptchaenterpriseV1RiskAnalysis {
     final score = this.score;
     final verifiedBots = this.verifiedBots;
     return {
-      'challenge': ?challenge,
-      'extendedVerdictReasons': ?extendedVerdictReasons,
-      'lastChallengeType': ?lastChallengeType,
-      'reasons': ?reasons,
-      'score': ?score,
-      'verifiedBots': ?verifiedBots,
+      if (challenge != null) 'challenge': challenge,
+      if (extendedVerdictReasons != null) 'extendedVerdictReasons': extendedVerdictReasons,
+      if (lastChallengeType != null) 'lastChallengeType': lastChallengeType,
+      if (reasons != null) 'reasons': reasons,
+      if (score != null) 'score': score,
+      if (verifiedBots != null) 'verifiedBots': verifiedBots,
     };
   }
 }
@@ -4314,7 +4313,7 @@ class GoogleCloudRecaptchaenterpriseV1ScoreDistribution {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scoreBuckets = this.scoreBuckets;
-    return {'scoreBuckets': ?scoreBuckets};
+    return {if (scoreBuckets != null) 'scoreBuckets': scoreBuckets};
   }
 }
 
@@ -4357,7 +4356,7 @@ class GoogleCloudRecaptchaenterpriseV1ScoreMetrics {
   core.Map<core.String, core.dynamic> toJson() {
     final actionMetrics = this.actionMetrics;
     final overallMetrics = this.overallMetrics;
-    return {'actionMetrics': ?actionMetrics, 'overallMetrics': ?overallMetrics};
+    return {if (actionMetrics != null) 'actionMetrics': actionMetrics, if (overallMetrics != null) 'overallMetrics': overallMetrics};
   }
 }
 
@@ -4435,10 +4434,10 @@ class GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsReques
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
     return {
-      'accountId': ?accountId,
-      'hashedAccountId': ?hashedAccountId,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
+      if (accountId != null) 'accountId': accountId,
+      if (hashedAccountId != null) 'hashedAccountId': hashedAccountId,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
     };
   }
 }
@@ -4478,8 +4477,8 @@ class GoogleCloudRecaptchaenterpriseV1SearchRelatedAccountGroupMembershipsRespon
     final nextPageToken = this.nextPageToken;
     final relatedAccountGroupMemberships = this.relatedAccountGroupMemberships;
     return {
-      'nextPageToken': ?nextPageToken,
-      'relatedAccountGroupMemberships': ?relatedAccountGroupMemberships,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (relatedAccountGroupMemberships != null) 'relatedAccountGroupMemberships': relatedAccountGroupMemberships,
     };
   }
 }
@@ -4514,7 +4513,7 @@ class GoogleCloudRecaptchaenterpriseV1SmsTollFraudVerdict {
   core.Map<core.String, core.dynamic> toJson() {
     final reasons = this.reasons;
     final risk = this.risk;
-    return {'reasons': ?reasons, 'risk': ?risk};
+    return {if (reasons != null) 'reasons': reasons, if (risk != null) 'risk': risk};
   }
 }
 
@@ -4558,8 +4557,8 @@ class GoogleCloudRecaptchaenterpriseV1TestingOptions {
     final testingChallenge = this.testingChallenge;
     final testingScore = this.testingScore;
     return {
-      'testingChallenge': ?testingChallenge,
-      'testingScore': ?testingScore,
+      if (testingChallenge != null) 'testingChallenge': testingChallenge,
+      if (testingScore != null) 'testingScore': testingScore,
     };
   }
 }
@@ -4682,15 +4681,15 @@ class GoogleCloudRecaptchaenterpriseV1TokenProperties {
     final iosBundleId = this.iosBundleId;
     final valid = this.valid;
     return {
-      'action': ?action,
-      'androidPackageName': ?androidPackageName,
-      'clientProperties': ?clientProperties,
-      'clientSignalsFailed': ?clientSignalsFailed,
-      'createTime': ?createTime,
-      'hostname': ?hostname,
-      'invalidReason': ?invalidReason,
-      'iosBundleId': ?iosBundleId,
-      'valid': ?valid,
+      if (action != null) 'action': action,
+      if (androidPackageName != null) 'androidPackageName': androidPackageName,
+      if (clientProperties != null) 'clientProperties': clientProperties,
+      if (clientSignalsFailed != null) 'clientSignalsFailed': clientSignalsFailed,
+      if (createTime != null) 'createTime': createTime,
+      if (hostname != null) 'hostname': hostname,
+      if (invalidReason != null) 'invalidReason': invalidReason,
+      if (iosBundleId != null) 'iosBundleId': iosBundleId,
+      if (valid != null) 'valid': valid,
     };
   }
 }
@@ -4730,7 +4729,7 @@ class GoogleCloudRecaptchaenterpriseV1TokenPropertiesClientProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final userAgent = this.userAgent;
     final userIpAddress = this.userIpAddress;
-    return {'userAgent': ?userAgent, 'userIpAddress': ?userIpAddress};
+    return {if (userAgent != null) 'userAgent': userAgent, if (userIpAddress != null) 'userIpAddress': userIpAddress};
   }
 }
 
@@ -4890,19 +4889,19 @@ class GoogleCloudRecaptchaenterpriseV1TransactionData {
     final user = this.user;
     final value = this.value;
     return {
-      'billingAddress': ?billingAddress,
-      'cardBin': ?cardBin,
-      'cardLastFour': ?cardLastFour,
-      'currencyCode': ?currencyCode,
-      'gatewayInfo': ?gatewayInfo,
-      'items': ?items,
-      'merchants': ?merchants,
-      'paymentMethod': ?paymentMethod,
-      'shippingAddress': ?shippingAddress,
-      'shippingValue': ?shippingValue,
-      'transactionId': ?transactionId,
-      'user': ?user,
-      'value': ?value,
+      if (billingAddress != null) 'billingAddress': billingAddress,
+      if (cardBin != null) 'cardBin': cardBin,
+      if (cardLastFour != null) 'cardLastFour': cardLastFour,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (gatewayInfo != null) 'gatewayInfo': gatewayInfo,
+      if (items != null) 'items': items,
+      if (merchants != null) 'merchants': merchants,
+      if (paymentMethod != null) 'paymentMethod': paymentMethod,
+      if (shippingAddress != null) 'shippingAddress': shippingAddress,
+      if (shippingValue != null) 'shippingValue': shippingValue,
+      if (transactionId != null) 'transactionId': transactionId,
+      if (user != null) 'user': user,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -4972,12 +4971,12 @@ class GoogleCloudRecaptchaenterpriseV1TransactionDataAddress {
     final recipient = this.recipient;
     final regionCode = this.regionCode;
     return {
-      'address': ?address,
-      'administrativeArea': ?administrativeArea,
-      'locality': ?locality,
-      'postalCode': ?postalCode,
-      'recipient': ?recipient,
-      'regionCode': ?regionCode,
+      if (address != null) 'address': address,
+      if (administrativeArea != null) 'administrativeArea': administrativeArea,
+      if (locality != null) 'locality': locality,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (recipient != null) 'recipient': recipient,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -5028,10 +5027,10 @@ class GoogleCloudRecaptchaenterpriseV1TransactionDataGatewayInfo {
     final gatewayResponseCode = this.gatewayResponseCode;
     final name = this.name;
     return {
-      'avsResponseCode': ?avsResponseCode,
-      'cvvResponseCode': ?cvvResponseCode,
-      'gatewayResponseCode': ?gatewayResponseCode,
-      'name': ?name,
+      if (avsResponseCode != null) 'avsResponseCode': avsResponseCode,
+      if (cvvResponseCode != null) 'cvvResponseCode': cvvResponseCode,
+      if (gatewayResponseCode != null) 'gatewayResponseCode': gatewayResponseCode,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -5082,10 +5081,10 @@ class GoogleCloudRecaptchaenterpriseV1TransactionDataItem {
     final quantity = this.quantity;
     final value = this.value;
     return {
-      'merchantAccountId': ?merchantAccountId,
-      'name': ?name,
-      'quantity': ?quantity,
-      'value': ?value,
+      if (merchantAccountId != null) 'merchantAccountId': merchantAccountId,
+      if (name != null) 'name': name,
+      if (quantity != null) 'quantity': quantity,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -5154,12 +5153,12 @@ class GoogleCloudRecaptchaenterpriseV1TransactionDataUser {
     final phoneNumber = this.phoneNumber;
     final phoneVerified = this.phoneVerified;
     return {
-      'accountId': ?accountId,
-      'creationMs': ?creationMs,
-      'email': ?email,
-      'emailVerified': ?emailVerified,
-      'phoneNumber': ?phoneNumber,
-      'phoneVerified': ?phoneVerified,
+      if (accountId != null) 'accountId': accountId,
+      if (creationMs != null) 'creationMs': creationMs,
+      if (email != null) 'email': email,
+      if (emailVerified != null) 'emailVerified': emailVerified,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (phoneVerified != null) 'phoneVerified': phoneVerified,
     };
   }
 }
@@ -5278,10 +5277,10 @@ class GoogleCloudRecaptchaenterpriseV1TransactionEvent {
     final reason = this.reason;
     final value = this.value;
     return {
-      'eventTime': ?eventTime,
-      'eventType': ?eventType,
-      'reason': ?reason,
-      'value': ?value,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (eventType != null) 'eventType': eventType,
+      if (reason != null) 'reason': reason,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -5329,9 +5328,9 @@ class GoogleCloudRecaptchaenterpriseV1UserId {
     final phoneNumber = this.phoneNumber;
     final username = this.username;
     return {
-      'email': ?email,
-      'phoneNumber': ?phoneNumber,
-      'username': ?username,
+      if (email != null) 'email': email,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -5386,9 +5385,9 @@ class GoogleCloudRecaptchaenterpriseV1UserInfo {
     final createAccountTime = this.createAccountTime;
     final userIds = this.userIds;
     return {
-      'accountId': ?accountId,
-      'createAccountTime': ?createAccountTime,
-      'userIds': ?userIds,
+      if (accountId != null) 'accountId': accountId,
+      if (createAccountTime != null) 'createAccountTime': createAccountTime,
+      if (userIds != null) 'userIds': userIds,
     };
   }
 }
@@ -5433,7 +5432,7 @@ class GoogleCloudRecaptchaenterpriseV1WafSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final wafFeature = this.wafFeature;
     final wafService = this.wafService;
-    return {'wafFeature': ?wafFeature, 'wafService': ?wafService};
+    return {if (wafFeature != null) 'wafFeature': wafFeature, if (wafService != null) 'wafService': wafService};
   }
 }
 
@@ -5540,12 +5539,12 @@ class GoogleCloudRecaptchaenterpriseV1WebKeySettings {
     final challengeSettings = this.challengeSettings;
     final integrationType = this.integrationType;
     return {
-      'allowAllDomains': ?allowAllDomains,
-      'allowAmpTraffic': ?allowAmpTraffic,
-      'allowedDomains': ?allowedDomains,
-      'challengeSecurityPreference': ?challengeSecurityPreference,
-      'challengeSettings': ?challengeSettings,
-      'integrationType': ?integrationType,
+      if (allowAllDomains != null) 'allowAllDomains': allowAllDomains,
+      if (allowAmpTraffic != null) 'allowAmpTraffic': allowAmpTraffic,
+      if (allowedDomains != null) 'allowedDomains': allowedDomains,
+      if (challengeSecurityPreference != null) 'challengeSecurityPreference': challengeSecurityPreference,
+      if (challengeSettings != null) 'challengeSettings': challengeSettings,
+      if (integrationType != null) 'integrationType': integrationType,
     };
   }
 }
@@ -5569,7 +5568,7 @@ class GoogleCloudRecaptchaenterpriseV1WebKeySettingsActionSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scoreThreshold = this.scoreThreshold;
-    return {'scoreThreshold': ?scoreThreshold};
+    return {if (scoreThreshold != null) 'scoreThreshold': scoreThreshold};
   }
 }
 
@@ -5625,8 +5624,8 @@ class GoogleCloudRecaptchaenterpriseV1WebKeySettingsChallengeSettings {
     final actionSettings = this.actionSettings;
     final defaultSettings = this.defaultSettings;
     return {
-      'actionSettings': ?actionSettings,
-      'defaultSettings': ?defaultSettings,
+      if (actionSettings != null) 'actionSettings': actionSettings,
+      if (defaultSettings != null) 'defaultSettings': defaultSettings,
     };
   }
 }

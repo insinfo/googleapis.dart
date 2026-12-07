@@ -31,13 +31,13 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class LocalservicesApi {
@@ -137,18 +137,16 @@ class AccountReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endDate.day': ?endDate_day == null ? null : ['${endDate_day}'],
-      'endDate.month': ?endDate_month == null ? null : ['${endDate_month}'],
-      'endDate.year': ?endDate_year == null ? null : ['${endDate_year}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'startDate.day': ?startDate_day == null ? null : ['${startDate_day}'],
-      'startDate.month': ?startDate_month == null
-          ? null
-          : ['${startDate_month}'],
-      'startDate.year': ?startDate_year == null ? null : ['${startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endDate_day != null) 'endDate.day': ['${endDate_day}'],
+      if (endDate_month != null) 'endDate.month': ['${endDate_month}'],
+      if (endDate_year != null) 'endDate.year': ['${endDate_year}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if (startDate_day != null) 'startDate.day': ['${startDate_day}'],
+      if (startDate_month != null) 'startDate.month': ['${startDate_month}'],
+      if (startDate_year != null) 'startDate.year': ['${startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accountReports:search';
@@ -241,18 +239,16 @@ class DetailedLeadReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endDate.day': ?endDate_day == null ? null : ['${endDate_day}'],
-      'endDate.month': ?endDate_month == null ? null : ['${endDate_month}'],
-      'endDate.year': ?endDate_year == null ? null : ['${endDate_year}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'startDate.day': ?startDate_day == null ? null : ['${startDate_day}'],
-      'startDate.month': ?startDate_month == null
-          ? null
-          : ['${startDate_month}'],
-      'startDate.year': ?startDate_year == null ? null : ['${startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endDate_day != null) 'endDate.day': ['${endDate_day}'],
+      if (endDate_month != null) 'endDate.month': ['${endDate_month}'],
+      if (endDate_year != null) 'endDate.year': ['${endDate_year}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if (startDate_day != null) 'startDate.day': ['${startDate_day}'],
+      if (startDate_month != null) 'startDate.month': ['${startDate_month}'],
+      if (startDate_year != null) 'startDate.year': ['${startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/detailedLeadReports:search';
@@ -411,23 +407,23 @@ class GoogleAdsHomeservicesLocalservicesV1AccountReport {
     final previousPeriodTotalCost = this.previousPeriodTotalCost;
     final totalReview = this.totalReview;
     return {
-      'accountId': ?accountId,
-      'aggregatorInfo': ?aggregatorInfo,
-      'averageFiveStarRating': ?averageFiveStarRating,
-      'averageWeeklyBudget': ?averageWeeklyBudget,
-      'businessName': ?businessName,
-      'currencyCode': ?currencyCode,
-      'currentPeriodChargedLeads': ?currentPeriodChargedLeads,
-      'currentPeriodConnectedPhoneCalls': ?currentPeriodConnectedPhoneCalls,
-      'currentPeriodPhoneCalls': ?currentPeriodPhoneCalls,
-      'currentPeriodTotalCost': ?currentPeriodTotalCost,
-      'impressionsLastTwoDays': ?impressionsLastTwoDays,
-      'phoneLeadResponsiveness': ?phoneLeadResponsiveness,
-      'previousPeriodChargedLeads': ?previousPeriodChargedLeads,
-      'previousPeriodConnectedPhoneCalls': ?previousPeriodConnectedPhoneCalls,
-      'previousPeriodPhoneCalls': ?previousPeriodPhoneCalls,
-      'previousPeriodTotalCost': ?previousPeriodTotalCost,
-      'totalReview': ?totalReview,
+      if (accountId != null) 'accountId': accountId,
+      if (aggregatorInfo != null) 'aggregatorInfo': aggregatorInfo,
+      if (averageFiveStarRating != null) 'averageFiveStarRating': averageFiveStarRating,
+      if (averageWeeklyBudget != null) 'averageWeeklyBudget': averageWeeklyBudget,
+      if (businessName != null) 'businessName': businessName,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (currentPeriodChargedLeads != null) 'currentPeriodChargedLeads': currentPeriodChargedLeads,
+      if (currentPeriodConnectedPhoneCalls != null) 'currentPeriodConnectedPhoneCalls': currentPeriodConnectedPhoneCalls,
+      if (currentPeriodPhoneCalls != null) 'currentPeriodPhoneCalls': currentPeriodPhoneCalls,
+      if (currentPeriodTotalCost != null) 'currentPeriodTotalCost': currentPeriodTotalCost,
+      if (impressionsLastTwoDays != null) 'impressionsLastTwoDays': impressionsLastTwoDays,
+      if (phoneLeadResponsiveness != null) 'phoneLeadResponsiveness': phoneLeadResponsiveness,
+      if (previousPeriodChargedLeads != null) 'previousPeriodChargedLeads': previousPeriodChargedLeads,
+      if (previousPeriodConnectedPhoneCalls != null) 'previousPeriodConnectedPhoneCalls': previousPeriodConnectedPhoneCalls,
+      if (previousPeriodPhoneCalls != null) 'previousPeriodPhoneCalls': previousPeriodPhoneCalls,
+      if (previousPeriodTotalCost != null) 'previousPeriodTotalCost': previousPeriodTotalCost,
+      if (totalReview != null) 'totalReview': totalReview,
     };
   }
 }
@@ -448,7 +444,7 @@ class GoogleAdsHomeservicesLocalservicesV1AggregatorInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final aggregatorProviderId = this.aggregatorProviderId;
-    return {'aggregatorProviderId': ?aggregatorProviderId};
+    return {if (aggregatorProviderId != null) 'aggregatorProviderId': aggregatorProviderId};
   }
 }
 
@@ -494,11 +490,11 @@ class GoogleAdsHomeservicesLocalservicesV1BookingLead {
     final customerName = this.customerName;
     final jobType = this.jobType;
     return {
-      'bookingAppointmentTimestamp': ?bookingAppointmentTimestamp,
-      'consumerEmail': ?consumerEmail,
-      'consumerPhoneNumber': ?consumerPhoneNumber,
-      'customerName': ?customerName,
-      'jobType': ?jobType,
+      if (bookingAppointmentTimestamp != null) 'bookingAppointmentTimestamp': bookingAppointmentTimestamp,
+      if (consumerEmail != null) 'consumerEmail': consumerEmail,
+      if (consumerPhoneNumber != null) 'consumerPhoneNumber': consumerPhoneNumber,
+      if (customerName != null) 'customerName': customerName,
+      if (jobType != null) 'jobType': jobType,
     };
   }
 }
@@ -649,23 +645,23 @@ class GoogleAdsHomeservicesLocalservicesV1DetailedLeadReport {
     final phoneLead = this.phoneLead;
     final timezone = this.timezone;
     return {
-      'accountId': ?accountId,
-      'aggregatorInfo': ?aggregatorInfo,
-      'bookingLead': ?bookingLead,
-      'businessName': ?businessName,
-      'chargeStatus': ?chargeStatus,
-      'currencyCode': ?currencyCode,
-      'disputeStatus': ?disputeStatus,
-      'geo': ?geo,
-      'googleAdsLeadId': ?googleAdsLeadId,
-      'leadCategory': ?leadCategory,
-      'leadCreationTimestamp': ?leadCreationTimestamp,
-      'leadId': ?leadId,
-      'leadPrice': ?leadPrice,
-      'leadType': ?leadType,
-      'messageLead': ?messageLead,
-      'phoneLead': ?phoneLead,
-      'timezone': ?timezone,
+      if (accountId != null) 'accountId': accountId,
+      if (aggregatorInfo != null) 'aggregatorInfo': aggregatorInfo,
+      if (bookingLead != null) 'bookingLead': bookingLead,
+      if (businessName != null) 'businessName': businessName,
+      if (chargeStatus != null) 'chargeStatus': chargeStatus,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (disputeStatus != null) 'disputeStatus': disputeStatus,
+      if (geo != null) 'geo': geo,
+      if (googleAdsLeadId != null) 'googleAdsLeadId': googleAdsLeadId,
+      if (leadCategory != null) 'leadCategory': leadCategory,
+      if (leadCreationTimestamp != null) 'leadCreationTimestamp': leadCreationTimestamp,
+      if (leadId != null) 'leadId': leadId,
+      if (leadPrice != null) 'leadPrice': leadPrice,
+      if (leadType != null) 'leadType': leadType,
+      if (messageLead != null) 'messageLead': messageLead,
+      if (phoneLead != null) 'phoneLead': phoneLead,
+      if (timezone != null) 'timezone': timezone,
     };
   }
 }
@@ -705,10 +701,10 @@ class GoogleAdsHomeservicesLocalservicesV1MessageLead {
     final jobType = this.jobType;
     final postalCode = this.postalCode;
     return {
-      'consumerPhoneNumber': ?consumerPhoneNumber,
-      'customerName': ?customerName,
-      'jobType': ?jobType,
-      'postalCode': ?postalCode,
+      if (consumerPhoneNumber != null) 'consumerPhoneNumber': consumerPhoneNumber,
+      if (customerName != null) 'customerName': customerName,
+      if (jobType != null) 'jobType': jobType,
+      if (postalCode != null) 'postalCode': postalCode,
     };
   }
 }
@@ -744,10 +740,9 @@ class GoogleAdsHomeservicesLocalservicesV1PhoneLead {
         this.chargedConnectedCallDurationSeconds;
     final consumerPhoneNumber = this.consumerPhoneNumber;
     return {
-      'chargedCallTimestamp': ?chargedCallTimestamp,
-      'chargedConnectedCallDurationSeconds':
-          ?chargedConnectedCallDurationSeconds,
-      'consumerPhoneNumber': ?consumerPhoneNumber,
+      if (chargedCallTimestamp != null) 'chargedCallTimestamp': chargedCallTimestamp,
+      if (chargedConnectedCallDurationSeconds != null) 'chargedConnectedCallDurationSeconds': chargedConnectedCallDurationSeconds,
+      if (consumerPhoneNumber != null) 'consumerPhoneNumber': consumerPhoneNumber,
     };
   }
 }
@@ -789,7 +784,7 @@ class GoogleAdsHomeservicesLocalservicesV1SearchAccountReportsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accountReports = this.accountReports;
     final nextPageToken = this.nextPageToken;
-    return {'accountReports': ?accountReports, 'nextPageToken': ?nextPageToken};
+    return {if (accountReports != null) 'accountReports': accountReports, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -832,8 +827,8 @@ class GoogleAdsHomeservicesLocalservicesV1SearchDetailedLeadReportsResponse {
     final detailedLeadReports = this.detailedLeadReports;
     final nextPageToken = this.nextPageToken;
     return {
-      'detailedLeadReports': ?detailedLeadReports,
-      'nextPageToken': ?nextPageToken,
+      if (detailedLeadReports != null) 'detailedLeadReports': detailedLeadReports,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }

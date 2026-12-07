@@ -10,9 +10,9 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:googleapis_auth/src/adc_utils.dart'
+import 'package:googleapis_auth_compat/src/adc_utils.dart'
     show fromApplicationsCredentialsFile;
-import 'package:googleapis_auth/src/known_uris.dart';
+import 'package:googleapis_auth_compat/src/known_uris.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -35,9 +35,9 @@ Map<String, Object?> _impersonatedJson({
   'type': 'impersonated_service_account',
   'service_account_impersonation_url': impersonationUrl,
   'source_credentials': sourceCredentials,
-  'delegates': ?delegates,
-  'quota_project_id': ?quotaProjectId,
-  'universe_domain': ?universeDomain,
+  if (delegates != null) 'delegates': delegates,
+  if (quotaProjectId != null) 'quota_project_id': quotaProjectId,
+  if (universeDomain != null) 'universe_domain': universeDomain,
 };
 
 void main() {

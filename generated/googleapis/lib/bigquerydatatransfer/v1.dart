@@ -45,13 +45,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Schedule queries or transfer external data from SaaS applications to Google
@@ -134,7 +134,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':enrollDataSources';
@@ -187,7 +187,7 @@ class ProjectsDataSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':checkValidCreds';
@@ -227,7 +227,7 @@ class ProjectsDataSourcesResource {
   /// this method will complete with the same error.
   async.Future<DataSource> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -276,9 +276,9 @@ class ProjectsDataSourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dataSources';
@@ -339,7 +339,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':enrollDataSources';
@@ -372,7 +372,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -435,11 +435,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -487,7 +487,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenrollDataSources';
@@ -541,7 +541,7 @@ class ProjectsLocationsDataSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':checkValidCreds';
@@ -582,7 +582,7 @@ class ProjectsLocationsDataSourcesResource {
   /// this method will complete with the same error.
   async.Future<DataSource> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -631,9 +631,9 @@ class ProjectsLocationsDataSourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dataSources';
@@ -726,14 +726,10 @@ class ProjectsLocationsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'authorizationCode': ?authorizationCode == null
-          ? null
-          : [authorizationCode],
-      'serviceAccountName': ?serviceAccountName == null
-          ? null
-          : [serviceAccountName],
-      'versionInfo': ?versionInfo == null ? null : [versionInfo],
-      'fields': ?$fields == null ? null : [$fields],
+      if (authorizationCode != null) 'authorizationCode': [authorizationCode],
+      if (serviceAccountName != null) 'serviceAccountName': [serviceAccountName],
+      if (versionInfo != null) 'versionInfo': [versionInfo],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferConfigs';
@@ -775,7 +771,7 @@ class ProjectsLocationsTransferConfigsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -816,7 +812,7 @@ class ProjectsLocationsTransferConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -873,10 +869,10 @@ class ProjectsLocationsTransferConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSourceIds': ?dataSourceIds,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSourceIds != null) 'dataSourceIds': dataSourceIds,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferConfigs';
@@ -964,15 +960,11 @@ class ProjectsLocationsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'authorizationCode': ?authorizationCode == null
-          ? null
-          : [authorizationCode],
-      'serviceAccountName': ?serviceAccountName == null
-          ? null
-          : [serviceAccountName],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'versionInfo': ?versionInfo == null ? null : [versionInfo],
-      'fields': ?$fields == null ? null : [$fields],
+      if (authorizationCode != null) 'authorizationCode': [authorizationCode],
+      if (serviceAccountName != null) 'serviceAccountName': [serviceAccountName],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (versionInfo != null) 'versionInfo': [versionInfo],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1027,7 +1019,7 @@ class ProjectsLocationsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':scheduleRuns';
@@ -1082,7 +1074,7 @@ class ProjectsLocationsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':startManualRuns';
@@ -1134,7 +1126,7 @@ class ProjectsLocationsTransferConfigsRunsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1176,7 +1168,7 @@ class ProjectsLocationsTransferConfigsRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1239,11 +1231,11 @@ class ProjectsLocationsTransferConfigsRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'runAttempt': ?runAttempt == null ? null : [runAttempt],
-      'states': ?states,
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (runAttempt != null) 'runAttempt': [runAttempt],
+      if (states != null) 'states': states,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/runs';
@@ -1308,10 +1300,10 @@ class ProjectsLocationsTransferConfigsRunsTransferLogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'messageTypes': ?messageTypes,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (messageTypes != null) 'messageTypes': messageTypes,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferLogs';
@@ -1360,7 +1352,7 @@ class ProjectsLocationsTransferConfigsTransferResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1424,10 +1416,10 @@ class ProjectsLocationsTransferConfigsTransferResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferResources';
@@ -1519,14 +1511,10 @@ class ProjectsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'authorizationCode': ?authorizationCode == null
-          ? null
-          : [authorizationCode],
-      'serviceAccountName': ?serviceAccountName == null
-          ? null
-          : [serviceAccountName],
-      'versionInfo': ?versionInfo == null ? null : [versionInfo],
-      'fields': ?$fields == null ? null : [$fields],
+      if (authorizationCode != null) 'authorizationCode': [authorizationCode],
+      if (serviceAccountName != null) 'serviceAccountName': [serviceAccountName],
+      if (versionInfo != null) 'versionInfo': [versionInfo],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferConfigs';
@@ -1567,7 +1555,7 @@ class ProjectsTransferConfigsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1607,7 +1595,7 @@ class ProjectsTransferConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1664,10 +1652,10 @@ class ProjectsTransferConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSourceIds': ?dataSourceIds,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSourceIds != null) 'dataSourceIds': dataSourceIds,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferConfigs';
@@ -1754,15 +1742,11 @@ class ProjectsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'authorizationCode': ?authorizationCode == null
-          ? null
-          : [authorizationCode],
-      'serviceAccountName': ?serviceAccountName == null
-          ? null
-          : [serviceAccountName],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'versionInfo': ?versionInfo == null ? null : [versionInfo],
-      'fields': ?$fields == null ? null : [$fields],
+      if (authorizationCode != null) 'authorizationCode': [authorizationCode],
+      if (serviceAccountName != null) 'serviceAccountName': [serviceAccountName],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (versionInfo != null) 'versionInfo': [versionInfo],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1816,7 +1800,7 @@ class ProjectsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':scheduleRuns';
@@ -1870,7 +1854,7 @@ class ProjectsTransferConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':startManualRuns';
@@ -1922,7 +1906,7 @@ class ProjectsTransferConfigsRunsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1964,7 +1948,7 @@ class ProjectsTransferConfigsRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2026,11 +2010,11 @@ class ProjectsTransferConfigsRunsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'runAttempt': ?runAttempt == null ? null : [runAttempt],
-      'states': ?states,
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (runAttempt != null) 'runAttempt': [runAttempt],
+      if (states != null) 'states': states,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/runs';
@@ -2094,10 +2078,10 @@ class ProjectsTransferConfigsRunsTransferLogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'messageTypes': ?messageTypes,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (messageTypes != null) 'messageTypes': messageTypes,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferLogs';
@@ -2145,7 +2129,7 @@ class ProjectsTransferConfigsTransferResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2208,10 +2192,10 @@ class ProjectsTransferConfigsTransferResourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/transferResources';
@@ -2248,7 +2232,7 @@ class CheckValidCredsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final hasValidCreds = this.hasValidCreds;
-    return {'hasValidCreds': ?hasValidCreds};
+    return {if (hasValidCreds != null) 'hasValidCreds': hasValidCreds};
   }
 }
 
@@ -2433,24 +2417,24 @@ class DataSource {
     final transferType = this.transferType;
     final updateDeadlineSeconds = this.updateDeadlineSeconds;
     return {
-      'authorizationType': ?authorizationType,
-      'clientId': ?clientId,
-      'dataRefreshType': ?dataRefreshType,
-      'dataSourceId': ?dataSourceId,
-      'defaultDataRefreshWindowDays': ?defaultDataRefreshWindowDays,
-      'defaultSchedule': ?defaultSchedule,
-      'description': ?description,
-      'displayName': ?displayName,
-      'helpUrl': ?helpUrl,
-      'manualRunsDisabled': ?manualRunsDisabled,
-      'minimumScheduleInterval': ?minimumScheduleInterval,
-      'name': ?name,
-      'parameters': ?parameters,
-      'scopes': ?scopes,
-      'supportsCustomSchedule': ?supportsCustomSchedule,
-      'supportsMultipleTransfers': ?supportsMultipleTransfers,
-      'transferType': ?transferType,
-      'updateDeadlineSeconds': ?updateDeadlineSeconds,
+      if (authorizationType != null) 'authorizationType': authorizationType,
+      if (clientId != null) 'clientId': clientId,
+      if (dataRefreshType != null) 'dataRefreshType': dataRefreshType,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (defaultDataRefreshWindowDays != null) 'defaultDataRefreshWindowDays': defaultDataRefreshWindowDays,
+      if (defaultSchedule != null) 'defaultSchedule': defaultSchedule,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (helpUrl != null) 'helpUrl': helpUrl,
+      if (manualRunsDisabled != null) 'manualRunsDisabled': manualRunsDisabled,
+      if (minimumScheduleInterval != null) 'minimumScheduleInterval': minimumScheduleInterval,
+      if (name != null) 'name': name,
+      if (parameters != null) 'parameters': parameters,
+      if (scopes != null) 'scopes': scopes,
+      if (supportsCustomSchedule != null) 'supportsCustomSchedule': supportsCustomSchedule,
+      if (supportsMultipleTransfers != null) 'supportsMultipleTransfers': supportsMultipleTransfers,
+      if (transferType != null) 'transferType': transferType,
+      if (updateDeadlineSeconds != null) 'updateDeadlineSeconds': updateDeadlineSeconds,
     };
   }
 }
@@ -2602,24 +2586,24 @@ class DataSourceParameter {
     final validationHelpUrl = this.validationHelpUrl;
     final validationRegex = this.validationRegex;
     return {
-      'allowedValues': ?allowedValues,
-      'deprecated': ?deprecated,
-      'description': ?description,
-      'displayName': ?displayName,
-      'fields': ?fields,
-      'immutable': ?immutable,
-      'maxListSize': ?maxListSize,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-      'paramId': ?paramId,
-      'recurse': ?recurse,
-      'repeated': ?repeated,
-      'required': ?required,
-      'secretManagerAllowed': ?secretManagerAllowed,
-      'type': ?type,
-      'validationDescription': ?validationDescription,
-      'validationHelpUrl': ?validationHelpUrl,
-      'validationRegex': ?validationRegex,
+      if (allowedValues != null) 'allowedValues': allowedValues,
+      if (deprecated != null) 'deprecated': deprecated,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (fields != null) 'fields': fields,
+      if (immutable != null) 'immutable': immutable,
+      if (maxListSize != null) 'maxListSize': maxListSize,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
+      if (paramId != null) 'paramId': paramId,
+      if (recurse != null) 'recurse': recurse,
+      if (repeated != null) 'repeated': repeated,
+      if (required != null) 'required': required,
+      if (secretManagerAllowed != null) 'secretManagerAllowed': secretManagerAllowed,
+      if (type != null) 'type': type,
+      if (validationDescription != null) 'validationDescription': validationDescription,
+      if (validationHelpUrl != null) 'validationHelpUrl': validationHelpUrl,
+      if (validationRegex != null) 'validationRegex': validationRegex,
     };
   }
 }
@@ -2641,7 +2625,7 @@ class DataplexConfiguration {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entryGroup = this.entryGroup;
-    return {'entryGroup': ?entryGroup};
+    return {if (entryGroup != null) 'entryGroup': entryGroup};
   }
 }
 
@@ -2658,7 +2642,7 @@ class EmailPreferences {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableFailureEmail = this.enableFailureEmail;
-    return {'enableFailureEmail': ?enableFailureEmail};
+    return {if (enableFailureEmail != null) 'enableFailureEmail': enableFailureEmail};
   }
 }
 
@@ -2682,7 +2666,7 @@ class EncryptionConfiguration {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kmsKeyName = this.kmsKeyName;
-    return {'kmsKeyName': ?kmsKeyName};
+    return {if (kmsKeyName != null) 'kmsKeyName': kmsKeyName};
   }
 }
 
@@ -2705,7 +2689,7 @@ class EnrollDataSourcesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataSourceIds = this.dataSourceIds;
-    return {'dataSourceIds': ?dataSourceIds};
+    return {if (dataSourceIds != null) 'dataSourceIds': dataSourceIds};
   }
 }
 
@@ -2724,7 +2708,7 @@ class EventDrivenSchedule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pubsubSubscription = this.pubsubSubscription;
-    return {'pubsubSubscription': ?pubsubSubscription};
+    return {if (pubsubSubscription != null) 'pubsubSubscription': pubsubSubscription};
   }
 }
 
@@ -2759,7 +2743,7 @@ class HierarchyDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final partitionDetail = this.partitionDetail;
     final tableDetail = this.tableDetail;
-    return {'partitionDetail': ?partitionDetail, 'tableDetail': ?tableDetail};
+    return {if (partitionDetail != null) 'partitionDetail': partitionDetail, if (tableDetail != null) 'tableDetail': tableDetail};
   }
 }
 
@@ -2794,7 +2778,7 @@ class ListDataSourcesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataSources = this.dataSources;
     final nextPageToken = this.nextPageToken;
-    return {'dataSources': ?dataSources, 'nextPageToken': ?nextPageToken};
+    return {if (dataSources != null) 'dataSources': dataSources, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2823,7 +2807,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2861,8 +2845,8 @@ class ListTransferConfigsResponse {
     final nextPageToken = this.nextPageToken;
     final transferConfigs = this.transferConfigs;
     return {
-      'nextPageToken': ?nextPageToken,
-      'transferConfigs': ?transferConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (transferConfigs != null) 'transferConfigs': transferConfigs,
     };
   }
 }
@@ -2901,8 +2885,8 @@ class ListTransferLogsResponse {
     final nextPageToken = this.nextPageToken;
     final transferMessages = this.transferMessages;
     return {
-      'nextPageToken': ?nextPageToken,
-      'transferMessages': ?transferMessages,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (transferMessages != null) 'transferMessages': transferMessages,
     };
   }
 }
@@ -2939,8 +2923,8 @@ class ListTransferResourcesResponse {
     final nextPageToken = this.nextPageToken;
     final transferResources = this.transferResources;
     return {
-      'nextPageToken': ?nextPageToken,
-      'transferResources': ?transferResources,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (transferResources != null) 'transferResources': transferResources,
     };
   }
 }
@@ -2978,7 +2962,7 @@ class ListTransferRunsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final transferRuns = this.transferRuns;
-    return {'nextPageToken': ?nextPageToken, 'transferRuns': ?transferRuns};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (transferRuns != null) 'transferRuns': transferRuns};
   }
 }
 
@@ -3007,7 +2991,7 @@ class MetadataDestination {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataplexConfiguration = this.dataplexConfiguration;
-    return {'dataplexConfiguration': ?dataplexConfiguration};
+    return {if (dataplexConfiguration != null) 'dataplexConfiguration': dataplexConfiguration};
   }
 }
 
@@ -3034,7 +3018,7 @@ class ParameterConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final secretManagerManagedParams = this.secretManagerManagedParams;
-    return {'secretManagerManagedParams': ?secretManagerManagedParams};
+    return {if (secretManagerManagedParams != null) 'secretManagerManagedParams': secretManagerManagedParams};
   }
 }
 
@@ -3052,7 +3036,7 @@ class PartitionDetail {
 
   core.Map<core.String, core.dynamic> toJson() {
     final table = this.table;
-    return {'table': ?table};
+    return {if (table != null) 'table': table};
   }
 }
 
@@ -3095,9 +3079,9 @@ class ScheduleOptions {
     final endTime = this.endTime;
     final startTime = this.startTime;
     return {
-      'disableAutoScheduling': ?disableAutoScheduling,
-      'endTime': ?endTime,
-      'startTime': ?startTime,
+      if (disableAutoScheduling != null) 'disableAutoScheduling': disableAutoScheduling,
+      if (endTime != null) 'endTime': endTime,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -3157,9 +3141,9 @@ class ScheduleOptionsV2 {
     final manualSchedule = this.manualSchedule;
     final timeBasedSchedule = this.timeBasedSchedule;
     return {
-      'eventDrivenSchedule': ?eventDrivenSchedule,
-      'manualSchedule': ?manualSchedule,
-      'timeBasedSchedule': ?timeBasedSchedule,
+      if (eventDrivenSchedule != null) 'eventDrivenSchedule': eventDrivenSchedule,
+      if (manualSchedule != null) 'manualSchedule': manualSchedule,
+      if (timeBasedSchedule != null) 'timeBasedSchedule': timeBasedSchedule,
     };
   }
 }
@@ -3191,7 +3175,7 @@ class ScheduleTransferRunsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -3215,7 +3199,7 @@ class ScheduleTransferRunsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final runs = this.runs;
-    return {'runs': ?runs};
+    return {if (runs != null) 'runs': runs};
   }
 }
 
@@ -3255,8 +3239,8 @@ class StartManualTransferRunsRequest {
     final requestedRunTime = this.requestedRunTime;
     final requestedTimeRange = this.requestedTimeRange;
     return {
-      'requestedRunTime': ?requestedRunTime,
-      'requestedTimeRange': ?requestedTimeRange,
+      if (requestedRunTime != null) 'requestedRunTime': requestedRunTime,
+      if (requestedTimeRange != null) 'requestedTimeRange': requestedTimeRange,
     };
   }
 }
@@ -3281,7 +3265,7 @@ class StartManualTransferRunsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final runs = this.runs;
-    return {'runs': ?runs};
+    return {if (runs != null) 'runs': runs};
   }
 }
 
@@ -3308,7 +3292,7 @@ class TableDetail {
 
   core.Map<core.String, core.dynamic> toJson() {
     final partitionCount = this.partitionCount;
-    return {'partitionCount': ?partitionCount};
+    return {if (partitionCount != null) 'partitionCount': partitionCount};
   }
 }
 
@@ -3355,9 +3339,9 @@ class TimeBasedSchedule {
     final schedule = this.schedule;
     final startTime = this.startTime;
     return {
-      'endTime': ?endTime,
-      'schedule': ?schedule,
-      'startTime': ?startTime,
+      if (endTime != null) 'endTime': endTime,
+      if (schedule != null) 'schedule': schedule,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -3390,7 +3374,7 @@ class TimeRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -3674,29 +3658,29 @@ class TransferConfig {
     final updateTime = this.updateTime;
     final userId = this.userId;
     return {
-      'dataRefreshWindowDays': ?dataRefreshWindowDays,
-      'dataSourceId': ?dataSourceId,
-      'datasetRegion': ?datasetRegion,
-      'destinationDatasetId': ?destinationDatasetId,
-      'disabled': ?disabled,
-      'displayName': ?displayName,
-      'emailPreferences': ?emailPreferences,
-      'encryptionConfiguration': ?encryptionConfiguration,
-      'error': ?error,
-      'managedTableType': ?managedTableType,
-      'metadataDestination': ?metadataDestination,
-      'name': ?name,
-      'nextRunTime': ?nextRunTime,
-      'notificationPubsubTopic': ?notificationPubsubTopic,
-      'ownerInfo': ?ownerInfo,
-      'paramConfig': ?paramConfig,
-      'params': ?params,
-      'schedule': ?schedule,
-      'scheduleOptions': ?scheduleOptions,
-      'scheduleOptionsV2': ?scheduleOptionsV2,
-      'state': ?state,
-      'updateTime': ?updateTime,
-      'userId': ?userId,
+      if (dataRefreshWindowDays != null) 'dataRefreshWindowDays': dataRefreshWindowDays,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (datasetRegion != null) 'datasetRegion': datasetRegion,
+      if (destinationDatasetId != null) 'destinationDatasetId': destinationDatasetId,
+      if (disabled != null) 'disabled': disabled,
+      if (displayName != null) 'displayName': displayName,
+      if (emailPreferences != null) 'emailPreferences': emailPreferences,
+      if (encryptionConfiguration != null) 'encryptionConfiguration': encryptionConfiguration,
+      if (error != null) 'error': error,
+      if (managedTableType != null) 'managedTableType': managedTableType,
+      if (metadataDestination != null) 'metadataDestination': metadataDestination,
+      if (name != null) 'name': name,
+      if (nextRunTime != null) 'nextRunTime': nextRunTime,
+      if (notificationPubsubTopic != null) 'notificationPubsubTopic': notificationPubsubTopic,
+      if (ownerInfo != null) 'ownerInfo': ownerInfo,
+      if (paramConfig != null) 'paramConfig': paramConfig,
+      if (params != null) 'params': params,
+      if (schedule != null) 'schedule': schedule,
+      if (scheduleOptions != null) 'scheduleOptions': scheduleOptions,
+      if (scheduleOptionsV2 != null) 'scheduleOptionsV2': scheduleOptionsV2,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -3731,9 +3715,9 @@ class TransferMessage {
     final messageTime = this.messageTime;
     final severity = this.severity;
     return {
-      'messageText': ?messageText,
-      'messageTime': ?messageTime,
-      'severity': ?severity,
+      if (messageText != null) 'messageText': messageText,
+      if (messageTime != null) 'messageTime': messageTime,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -3842,14 +3826,14 @@ class TransferResource {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'destination': ?destination,
-      'hierarchyDetail': ?hierarchyDetail,
-      'lastSuccessfulRun': ?lastSuccessfulRun,
-      'latestRun': ?latestRun,
-      'latestStatusDetail': ?latestStatusDetail,
-      'name': ?name,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (destination != null) 'destination': destination,
+      if (hierarchyDetail != null) 'hierarchyDetail': hierarchyDetail,
+      if (lastSuccessfulRun != null) 'lastSuccessfulRun': lastSuccessfulRun,
+      if (latestRun != null) 'latestRun': latestRun,
+      if (latestStatusDetail != null) 'latestStatusDetail': latestStatusDetail,
+      if (name != null) 'name': name,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -3915,10 +3899,10 @@ class TransferResourceStatusDetail {
     final state = this.state;
     final summary = this.summary;
     return {
-      'completedPercentage': ?completedPercentage,
-      'error': ?error,
-      'state': ?state,
-      'summary': ?summary,
+      if (completedPercentage != null) 'completedPercentage': completedPercentage,
+      if (error != null) 'error': error,
+      if (state != null) 'state': state,
+      if (summary != null) 'summary': summary,
     };
   }
 }
@@ -4106,22 +4090,22 @@ class TransferRun {
     final updateTime = this.updateTime;
     final userId = this.userId;
     return {
-      'dataSourceId': ?dataSourceId,
-      'destinationDatasetId': ?destinationDatasetId,
-      'emailPreferences': ?emailPreferences,
-      'endTime': ?endTime,
-      'errorStatus': ?errorStatus,
-      'name': ?name,
-      'notificationPubsubTopic': ?notificationPubsubTopic,
-      'parameterConfig': ?parameterConfig,
-      'params': ?params,
-      'runTime': ?runTime,
-      'schedule': ?schedule,
-      'scheduleTime': ?scheduleTime,
-      'startTime': ?startTime,
-      'state': ?state,
-      'updateTime': ?updateTime,
-      'userId': ?userId,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (destinationDatasetId != null) 'destinationDatasetId': destinationDatasetId,
+      if (emailPreferences != null) 'emailPreferences': emailPreferences,
+      if (endTime != null) 'endTime': endTime,
+      if (errorStatus != null) 'errorStatus': errorStatus,
+      if (name != null) 'name': name,
+      if (notificationPubsubTopic != null) 'notificationPubsubTopic': notificationPubsubTopic,
+      if (parameterConfig != null) 'parameterConfig': parameterConfig,
+      if (params != null) 'params': params,
+      if (runTime != null) 'runTime': runTime,
+      if (schedule != null) 'schedule': schedule,
+      if (scheduleTime != null) 'scheduleTime': scheduleTime,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -4152,7 +4136,7 @@ class TransferRunBrief {
   core.Map<core.String, core.dynamic> toJson() {
     final run = this.run;
     final startTime = this.startTime;
-    return {'run': ?run, 'startTime': ?startTime};
+    return {if (run != null) 'run': run, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -4211,11 +4195,11 @@ class TransferStatusMetric {
     final total = this.total;
     final unit = this.unit;
     return {
-      'completed': ?completed,
-      'failed': ?failed,
-      'pending': ?pending,
-      'total': ?total,
-      'unit': ?unit,
+      if (completed != null) 'completed': completed,
+      if (failed != null) 'failed': failed,
+      if (pending != null) 'pending': pending,
+      if (total != null) 'total': total,
+      if (unit != null) 'unit': unit,
     };
   }
 }
@@ -4253,7 +4237,7 @@ class TransferStatusSummary {
   core.Map<core.String, core.dynamic> toJson() {
     final metrics = this.metrics;
     final progressUnit = this.progressUnit;
-    return {'metrics': ?metrics, 'progressUnit': ?progressUnit};
+    return {if (metrics != null) 'metrics': metrics, if (progressUnit != null) 'progressUnit': progressUnit};
   }
 }
 
@@ -4276,7 +4260,7 @@ class UnenrollDataSourcesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataSourceIds = this.dataSourceIds;
-    return {'dataSourceIds': ?dataSourceIds};
+    return {if (dataSourceIds != null) 'dataSourceIds': dataSourceIds};
   }
 }
 
@@ -4292,6 +4276,6 @@ class UserInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
-    return {'email': ?email};
+    return {if (email != null) 'email': email};
   }
 }

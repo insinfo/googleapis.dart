@@ -33,13 +33,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Reads and writes Google Docs documents.
@@ -122,7 +122,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -166,7 +166,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/documents';
@@ -262,14 +262,10 @@ class DocumentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'commentsViewMode': ?commentsViewMode == null ? null : [commentsViewMode],
-      'includeTabsContent': ?includeTabsContent == null
-          ? null
-          : ['${includeTabsContent}'],
-      'suggestionsViewMode': ?suggestionsViewMode == null
-          ? null
-          : [suggestionsViewMode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (commentsViewMode != null) 'commentsViewMode': [commentsViewMode],
+      if (includeTabsContent != null) 'includeTabsContent': ['${includeTabsContent}'],
+      if (suggestionsViewMode != null) 'suggestionsViewMode': [suggestionsViewMode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/documents/' + commons.escapeVariable('$documentId');
@@ -318,9 +314,9 @@ class AddCommentReplyRequest {
     final post = this.post;
     final suggestionId = this.suggestionId;
     return {
-      'commentId': ?commentId,
-      'post': ?post,
-      'suggestionId': ?suggestionId,
+      if (commentId != null) 'commentId': commentId,
+      if (post != null) 'post': post,
+      if (suggestionId != null) 'suggestionId': suggestionId,
     };
   }
 }
@@ -343,7 +339,7 @@ class AddCommentReplyResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final post = this.post;
-    return {'post': ?post};
+    return {if (post != null) 'post': post};
   }
 }
 
@@ -370,7 +366,7 @@ class AddDocumentTabRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tabProperties = this.tabProperties;
-    return {'tabProperties': ?tabProperties};
+    return {if (tabProperties != null) 'tabProperties': tabProperties};
   }
 }
 
@@ -392,7 +388,7 @@ class AddDocumentTabResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tabProperties = this.tabProperties;
-    return {'tabProperties': ?tabProperties};
+    return {if (tabProperties != null) 'tabProperties': tabProperties};
   }
 }
 
@@ -467,11 +463,11 @@ class AutoText {
     final textStyle = this.textStyle;
     final type = this.type;
     return {
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
-      'type': ?type,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -494,7 +490,7 @@ class Background {
 
   core.Map<core.String, core.dynamic> toJson() {
     final color = this.color;
-    return {'color': ?color};
+    return {if (color != null) 'color': color};
   }
 }
 
@@ -517,7 +513,7 @@ class BackgroundSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final backgroundColorSuggested = this.backgroundColorSuggested;
-    return {'backgroundColorSuggested': ?backgroundColorSuggested};
+    return {if (backgroundColorSuggested != null) 'backgroundColorSuggested': backgroundColorSuggested};
   }
 }
 
@@ -550,7 +546,7 @@ class BatchUpdateDocumentRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final writeControl = this.writeControl;
-    return {'requests': ?requests, 'writeControl': ?writeControl};
+    return {if (requests != null) 'requests': requests, if (writeControl != null) 'writeControl': writeControl};
   }
 }
 
@@ -624,11 +620,11 @@ class BatchUpdateDocumentResponse {
     final suggestionResponses = this.suggestionResponses;
     final writeControl = this.writeControl;
     return {
-      'commentUpdateState': ?commentUpdateState,
-      'documentId': ?documentId,
-      'replies': ?replies,
-      'suggestionResponses': ?suggestionResponses,
-      'writeControl': ?writeControl,
+      if (commentUpdateState != null) 'commentUpdateState': commentUpdateState,
+      if (documentId != null) 'documentId': documentId,
+      if (replies != null) 'replies': replies,
+      if (suggestionResponses != null) 'suggestionResponses': suggestionResponses,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -658,7 +654,7 @@ class Body {
 
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
-    return {'content': ?content};
+    return {if (content != null) 'content': content};
   }
 }
 
@@ -681,7 +677,7 @@ class BookmarkLink {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final tabId = this.tabId;
-    return {'id': ?id, 'tabId': ?tabId};
+    return {if (id != null) 'id': id, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -714,9 +710,9 @@ class Bullet {
     final nestingLevel = this.nestingLevel;
     final textStyle = this.textStyle;
     return {
-      'listId': ?listId,
-      'nestingLevel': ?nestingLevel,
-      'textStyle': ?textStyle,
+      if (listId != null) 'listId': listId,
+      if (nestingLevel != null) 'nestingLevel': nestingLevel,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -759,9 +755,9 @@ class BulletSuggestionState {
     final nestingLevelSuggested = this.nestingLevelSuggested;
     final textStyleSuggestionState = this.textStyleSuggestionState;
     return {
-      'listIdSuggested': ?listIdSuggested,
-      'nestingLevelSuggested': ?nestingLevelSuggested,
-      'textStyleSuggestionState': ?textStyleSuggestionState,
+      if (listIdSuggested != null) 'listIdSuggested': listIdSuggested,
+      if (nestingLevelSuggested != null) 'nestingLevelSuggested': nestingLevelSuggested,
+      if (textStyleSuggestionState != null) 'textStyleSuggestionState': textStyleSuggestionState,
     };
   }
 }
@@ -784,7 +780,7 @@ class Color {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rgbColor = this.rgbColor;
-    return {'rgbColor': ?rgbColor};
+    return {if (rgbColor != null) 'rgbColor': rgbColor};
   }
 }
 
@@ -854,10 +850,10 @@ class ColumnBreak {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -889,7 +885,7 @@ class CommentAnchor {
   core.Map<core.String, core.dynamic> toJson() {
     final anchorId = this.anchorId;
     final ranges = this.ranges;
-    return {'anchorId': ?anchorId, 'ranges': ?ranges};
+    return {if (anchorId != null) 'anchorId': anchorId, if (ranges != null) 'ranges': ranges};
   }
 }
 
@@ -956,12 +952,12 @@ class CommentThread {
     final replies = this.replies;
     final status = this.status;
     return {
-      'anchorId': ?anchorId,
-      'commentId': ?commentId,
-      'headPost': ?headPost,
-      'plainTextQuote': ?plainTextQuote,
-      'replies': ?replies,
-      'status': ?status,
+      if (anchorId != null) 'anchorId': anchorId,
+      if (commentId != null) 'commentId': commentId,
+      if (headPost != null) 'headPost': headPost,
+      if (plainTextQuote != null) 'plainTextQuote': plainTextQuote,
+      if (replies != null) 'replies': replies,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -999,7 +995,7 @@ class CreateDropdownDefinitionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dropdownDefinition = this.dropdownDefinition;
     final tabId = this.tabId;
-    return {'dropdownDefinition': ?dropdownDefinition, 'tabId': ?tabId};
+    return {if (dropdownDefinition != null) 'dropdownDefinition': dropdownDefinition, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -1022,7 +1018,7 @@ class CreateDropdownDefinitionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dropdownDefinition = this.dropdownDefinition;
-    return {'dropdownDefinition': ?dropdownDefinition};
+    return {if (dropdownDefinition != null) 'dropdownDefinition': dropdownDefinition};
   }
 }
 
@@ -1063,7 +1059,7 @@ class CreateFooterRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final sectionBreakLocation = this.sectionBreakLocation;
     final type = this.type;
-    return {'sectionBreakLocation': ?sectionBreakLocation, 'type': ?type};
+    return {if (sectionBreakLocation != null) 'sectionBreakLocation': sectionBreakLocation, if (type != null) 'type': type};
   }
 }
 
@@ -1079,7 +1075,7 @@ class CreateFooterResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final footerId = this.footerId;
-    return {'footerId': ?footerId};
+    return {if (footerId != null) 'footerId': footerId};
   }
 }
 
@@ -1127,8 +1123,8 @@ class CreateFootnoteRequest {
     final endOfSegmentLocation = this.endOfSegmentLocation;
     final location = this.location;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
     };
   }
 }
@@ -1145,7 +1141,7 @@ class CreateFootnoteResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final footnoteId = this.footnoteId;
-    return {'footnoteId': ?footnoteId};
+    return {if (footnoteId != null) 'footnoteId': footnoteId};
   }
 }
 
@@ -1186,7 +1182,7 @@ class CreateHeaderRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final sectionBreakLocation = this.sectionBreakLocation;
     final type = this.type;
-    return {'sectionBreakLocation': ?sectionBreakLocation, 'type': ?type};
+    return {if (sectionBreakLocation != null) 'sectionBreakLocation': sectionBreakLocation, if (type != null) 'type': type};
   }
 }
 
@@ -1202,7 +1198,7 @@ class CreateHeaderResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final headerId = this.headerId;
-    return {'headerId': ?headerId};
+    return {if (headerId != null) 'headerId': headerId};
   }
 }
 
@@ -1232,7 +1228,7 @@ class CreateNamedRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final range = this.range;
-    return {'name': ?name, 'range': ?range};
+    return {if (name != null) 'name': name, if (range != null) 'range': range};
   }
 }
 
@@ -1248,7 +1244,7 @@ class CreateNamedRangeResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final namedRangeId = this.namedRangeId;
-    return {'namedRangeId': ?namedRangeId};
+    return {if (namedRangeId != null) 'namedRangeId': namedRangeId};
   }
 }
 
@@ -1324,7 +1320,7 @@ class CreateParagraphBulletsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final bulletPreset = this.bulletPreset;
     final range = this.range;
-    return {'bulletPreset': ?bulletPreset, 'range': ?range};
+    return {if (bulletPreset != null) 'bulletPreset': bulletPreset, if (range != null) 'range': range};
   }
 }
 
@@ -1388,11 +1384,11 @@ class CropProperties {
     final offsetRight = this.offsetRight;
     final offsetTop = this.offsetTop;
     return {
-      'angle': ?angle,
-      'offsetBottom': ?offsetBottom,
-      'offsetLeft': ?offsetLeft,
-      'offsetRight': ?offsetRight,
-      'offsetTop': ?offsetTop,
+      if (angle != null) 'angle': angle,
+      if (offsetBottom != null) 'offsetBottom': offsetBottom,
+      if (offsetLeft != null) 'offsetLeft': offsetLeft,
+      if (offsetRight != null) 'offsetRight': offsetRight,
+      if (offsetTop != null) 'offsetTop': offsetTop,
     };
   }
 }
@@ -1441,11 +1437,11 @@ class CropPropertiesSuggestionState {
     final offsetRightSuggested = this.offsetRightSuggested;
     final offsetTopSuggested = this.offsetTopSuggested;
     return {
-      'angleSuggested': ?angleSuggested,
-      'offsetBottomSuggested': ?offsetBottomSuggested,
-      'offsetLeftSuggested': ?offsetLeftSuggested,
-      'offsetRightSuggested': ?offsetRightSuggested,
-      'offsetTopSuggested': ?offsetTopSuggested,
+      if (angleSuggested != null) 'angleSuggested': angleSuggested,
+      if (offsetBottomSuggested != null) 'offsetBottomSuggested': offsetBottomSuggested,
+      if (offsetLeftSuggested != null) 'offsetLeftSuggested': offsetLeftSuggested,
+      if (offsetRightSuggested != null) 'offsetRightSuggested': offsetRightSuggested,
+      if (offsetTopSuggested != null) 'offsetTopSuggested': offsetTopSuggested,
     };
   }
 }
@@ -1550,14 +1546,13 @@ class DateElement {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'dateElementProperties': ?dateElementProperties,
-      'dateId': ?dateId,
-      'suggestedDateElementPropertiesChanges':
-          ?suggestedDateElementPropertiesChanges,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (dateElementProperties != null) 'dateElementProperties': dateElementProperties,
+      if (dateId != null) 'dateId': dateId,
+      if (suggestedDateElementPropertiesChanges != null) 'suggestedDateElementPropertiesChanges': suggestedDateElementPropertiesChanges,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -1663,12 +1658,12 @@ class DateElementProperties {
     final timeZoneId = this.timeZoneId;
     final timestamp = this.timestamp;
     return {
-      'dateFormat': ?dateFormat,
-      'displayText': ?displayText,
-      'locale': ?locale,
-      'timeFormat': ?timeFormat,
-      'timeZoneId': ?timeZoneId,
-      'timestamp': ?timestamp,
+      if (dateFormat != null) 'dateFormat': dateFormat,
+      if (displayText != null) 'displayText': displayText,
+      if (locale != null) 'locale': locale,
+      if (timeFormat != null) 'timeFormat': timeFormat,
+      if (timeZoneId != null) 'timeZoneId': timeZoneId,
+      if (timestamp != null) 'timestamp': timestamp,
     };
   }
 }
@@ -1717,11 +1712,11 @@ class DateElementPropertiesSuggestionState {
     final timeZoneIdSuggested = this.timeZoneIdSuggested;
     final timestampSuggested = this.timestampSuggested;
     return {
-      'dateFormatSuggested': ?dateFormatSuggested,
-      'localeSuggested': ?localeSuggested,
-      'timeFormatSuggested': ?timeFormatSuggested,
-      'timeZoneIdSuggested': ?timeZoneIdSuggested,
-      'timestampSuggested': ?timestampSuggested,
+      if (dateFormatSuggested != null) 'dateFormatSuggested': dateFormatSuggested,
+      if (localeSuggested != null) 'localeSuggested': localeSuggested,
+      if (timeFormatSuggested != null) 'timeFormatSuggested': timeFormatSuggested,
+      if (timeZoneIdSuggested != null) 'timeZoneIdSuggested': timeZoneIdSuggested,
+      if (timestampSuggested != null) 'timestampSuggested': timestampSuggested,
     };
   }
 }
@@ -1755,9 +1750,9 @@ class DeleteCommentReplyRequest {
     final postId = this.postId;
     final suggestionId = this.suggestionId;
     return {
-      'commentId': ?commentId,
-      'postId': ?postId,
-      'suggestionId': ?suggestionId,
+      if (commentId != null) 'commentId': commentId,
+      if (postId != null) 'postId': postId,
+      if (suggestionId != null) 'suggestionId': suggestionId,
     };
   }
 }
@@ -1799,7 +1794,7 @@ class DeleteContentRangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -1832,7 +1827,7 @@ class DeleteDropdownDefinitionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dropdownDefinitionId = this.dropdownDefinitionId;
     final tabId = this.tabId;
-    return {'dropdownDefinitionId': ?dropdownDefinitionId, 'tabId': ?tabId};
+    return {if (dropdownDefinitionId != null) 'dropdownDefinitionId': dropdownDefinitionId, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -1868,7 +1863,7 @@ class DeleteFooterRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final footerId = this.footerId;
     final tabId = this.tabId;
-    return {'footerId': ?footerId, 'tabId': ?tabId};
+    return {if (footerId != null) 'footerId': footerId, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -1904,7 +1899,7 @@ class DeleteHeaderRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final headerId = this.headerId;
     final tabId = this.tabId;
-    return {'headerId': ?headerId, 'tabId': ?tabId};
+    return {if (headerId != null) 'headerId': headerId, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -1949,9 +1944,9 @@ class DeleteNamedRangeRequest {
     final namedRangeId = this.namedRangeId;
     final tabsCriteria = this.tabsCriteria;
     return {
-      'name': ?name,
-      'namedRangeId': ?namedRangeId,
-      'tabsCriteria': ?tabsCriteria,
+      if (name != null) 'name': name,
+      if (namedRangeId != null) 'namedRangeId': namedRangeId,
+      if (tabsCriteria != null) 'tabsCriteria': tabsCriteria,
     };
   }
 }
@@ -1978,7 +1973,7 @@ class DeleteParagraphBulletsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -2008,7 +2003,7 @@ class DeletePositionedObjectRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
     final tabId = this.tabId;
-    return {'objectId': ?objectId, 'tabId': ?tabId};
+    return {if (objectId != null) 'objectId': objectId, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -2032,7 +2027,7 @@ class DeleteTabRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tabId = this.tabId;
-    return {'tabId': ?tabId};
+    return {if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -2060,7 +2055,7 @@ class DeleteTableColumnRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableCellLocation = this.tableCellLocation;
-    return {'tableCellLocation': ?tableCellLocation};
+    return {if (tableCellLocation != null) 'tableCellLocation': tableCellLocation};
   }
 }
 
@@ -2087,7 +2082,7 @@ class DeleteTableRowRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableCellLocation = this.tableCellLocation;
-    return {'tableCellLocation': ?tableCellLocation};
+    return {if (tableCellLocation != null) 'tableCellLocation': tableCellLocation};
   }
 }
 
@@ -2113,7 +2108,7 @@ class Dimension {
   core.Map<core.String, core.dynamic> toJson() {
     final magnitude = this.magnitude;
     final unit = this.unit;
-    return {'magnitude': ?magnitude, 'unit': ?unit};
+    return {if (magnitude != null) 'magnitude': magnitude, if (unit != null) 'unit': unit};
   }
 }
 
@@ -2502,26 +2497,26 @@ class Document {
     final tabs = this.tabs;
     final title = this.title;
     return {
-      'body': ?body,
-      'comments': ?comments,
-      'commentsViewMode': ?commentsViewMode,
-      'documentId': ?documentId,
-      'documentStyle': ?documentStyle,
-      'footers': ?footers,
-      'footnotes': ?footnotes,
-      'headers': ?headers,
-      'inlineObjects': ?inlineObjects,
-      'lists': ?lists,
-      'namedRanges': ?namedRanges,
-      'namedStyles': ?namedStyles,
-      'positionedObjects': ?positionedObjects,
-      'revisionId': ?revisionId,
-      'suggestedDocumentStyleChanges': ?suggestedDocumentStyleChanges,
-      'suggestedNamedStylesChanges': ?suggestedNamedStylesChanges,
-      'suggestions': ?suggestions,
-      'suggestionsViewMode': ?suggestionsViewMode,
-      'tabs': ?tabs,
-      'title': ?title,
+      if (body != null) 'body': body,
+      if (comments != null) 'comments': comments,
+      if (commentsViewMode != null) 'commentsViewMode': commentsViewMode,
+      if (documentId != null) 'documentId': documentId,
+      if (documentStyle != null) 'documentStyle': documentStyle,
+      if (footers != null) 'footers': footers,
+      if (footnotes != null) 'footnotes': footnotes,
+      if (headers != null) 'headers': headers,
+      if (inlineObjects != null) 'inlineObjects': inlineObjects,
+      if (lists != null) 'lists': lists,
+      if (namedRanges != null) 'namedRanges': namedRanges,
+      if (namedStyles != null) 'namedStyles': namedStyles,
+      if (positionedObjects != null) 'positionedObjects': positionedObjects,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (suggestedDocumentStyleChanges != null) 'suggestedDocumentStyleChanges': suggestedDocumentStyleChanges,
+      if (suggestedNamedStylesChanges != null) 'suggestedNamedStylesChanges': suggestedNamedStylesChanges,
+      if (suggestions != null) 'suggestions': suggestions,
+      if (suggestionsViewMode != null) 'suggestionsViewMode': suggestionsViewMode,
+      if (tabs != null) 'tabs': tabs,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -2542,7 +2537,7 @@ class DocumentFormat {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documentMode = this.documentMode;
-    return {'documentMode': ?documentMode};
+    return {if (documentMode != null) 'documentMode': documentMode};
   }
 }
 
@@ -2788,26 +2783,26 @@ class DocumentStyle {
     final useEvenPageHeaderFooter = this.useEvenPageHeaderFooter;
     final useFirstPageHeaderFooter = this.useFirstPageHeaderFooter;
     return {
-      'background': ?background,
-      'defaultFooterId': ?defaultFooterId,
-      'defaultHeaderId': ?defaultHeaderId,
-      'documentFormat': ?documentFormat,
-      'evenPageFooterId': ?evenPageFooterId,
-      'evenPageHeaderId': ?evenPageHeaderId,
-      'firstPageFooterId': ?firstPageFooterId,
-      'firstPageHeaderId': ?firstPageHeaderId,
-      'flipPageOrientation': ?flipPageOrientation,
-      'marginBottom': ?marginBottom,
-      'marginFooter': ?marginFooter,
-      'marginHeader': ?marginHeader,
-      'marginLeft': ?marginLeft,
-      'marginRight': ?marginRight,
-      'marginTop': ?marginTop,
-      'pageNumberStart': ?pageNumberStart,
-      'pageSize': ?pageSize,
-      'useCustomHeaderFooterMargins': ?useCustomHeaderFooterMargins,
-      'useEvenPageHeaderFooter': ?useEvenPageHeaderFooter,
-      'useFirstPageHeaderFooter': ?useFirstPageHeaderFooter,
+      if (background != null) 'background': background,
+      if (defaultFooterId != null) 'defaultFooterId': defaultFooterId,
+      if (defaultHeaderId != null) 'defaultHeaderId': defaultHeaderId,
+      if (documentFormat != null) 'documentFormat': documentFormat,
+      if (evenPageFooterId != null) 'evenPageFooterId': evenPageFooterId,
+      if (evenPageHeaderId != null) 'evenPageHeaderId': evenPageHeaderId,
+      if (firstPageFooterId != null) 'firstPageFooterId': firstPageFooterId,
+      if (firstPageHeaderId != null) 'firstPageHeaderId': firstPageHeaderId,
+      if (flipPageOrientation != null) 'flipPageOrientation': flipPageOrientation,
+      if (marginBottom != null) 'marginBottom': marginBottom,
+      if (marginFooter != null) 'marginFooter': marginFooter,
+      if (marginHeader != null) 'marginHeader': marginHeader,
+      if (marginLeft != null) 'marginLeft': marginLeft,
+      if (marginRight != null) 'marginRight': marginRight,
+      if (marginTop != null) 'marginTop': marginTop,
+      if (pageNumberStart != null) 'pageNumberStart': pageNumberStart,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (useCustomHeaderFooterMargins != null) 'useCustomHeaderFooterMargins': useCustomHeaderFooterMargins,
+      if (useEvenPageHeaderFooter != null) 'useEvenPageHeaderFooter': useEvenPageHeaderFooter,
+      if (useFirstPageHeaderFooter != null) 'useFirstPageHeaderFooter': useFirstPageHeaderFooter,
     };
   }
 }
@@ -2970,26 +2965,25 @@ class DocumentStyleSuggestionState {
     final useFirstPageHeaderFooterSuggested =
         this.useFirstPageHeaderFooterSuggested;
     return {
-      'backgroundSuggestionState': ?backgroundSuggestionState,
-      'defaultFooterIdSuggested': ?defaultFooterIdSuggested,
-      'defaultHeaderIdSuggested': ?defaultHeaderIdSuggested,
-      'evenPageFooterIdSuggested': ?evenPageFooterIdSuggested,
-      'evenPageHeaderIdSuggested': ?evenPageHeaderIdSuggested,
-      'firstPageFooterIdSuggested': ?firstPageFooterIdSuggested,
-      'firstPageHeaderIdSuggested': ?firstPageHeaderIdSuggested,
-      'flipPageOrientationSuggested': ?flipPageOrientationSuggested,
-      'marginBottomSuggested': ?marginBottomSuggested,
-      'marginFooterSuggested': ?marginFooterSuggested,
-      'marginHeaderSuggested': ?marginHeaderSuggested,
-      'marginLeftSuggested': ?marginLeftSuggested,
-      'marginRightSuggested': ?marginRightSuggested,
-      'marginTopSuggested': ?marginTopSuggested,
-      'pageNumberStartSuggested': ?pageNumberStartSuggested,
-      'pageSizeSuggestionState': ?pageSizeSuggestionState,
-      'useCustomHeaderFooterMarginsSuggested':
-          ?useCustomHeaderFooterMarginsSuggested,
-      'useEvenPageHeaderFooterSuggested': ?useEvenPageHeaderFooterSuggested,
-      'useFirstPageHeaderFooterSuggested': ?useFirstPageHeaderFooterSuggested,
+      if (backgroundSuggestionState != null) 'backgroundSuggestionState': backgroundSuggestionState,
+      if (defaultFooterIdSuggested != null) 'defaultFooterIdSuggested': defaultFooterIdSuggested,
+      if (defaultHeaderIdSuggested != null) 'defaultHeaderIdSuggested': defaultHeaderIdSuggested,
+      if (evenPageFooterIdSuggested != null) 'evenPageFooterIdSuggested': evenPageFooterIdSuggested,
+      if (evenPageHeaderIdSuggested != null) 'evenPageHeaderIdSuggested': evenPageHeaderIdSuggested,
+      if (firstPageFooterIdSuggested != null) 'firstPageFooterIdSuggested': firstPageFooterIdSuggested,
+      if (firstPageHeaderIdSuggested != null) 'firstPageHeaderIdSuggested': firstPageHeaderIdSuggested,
+      if (flipPageOrientationSuggested != null) 'flipPageOrientationSuggested': flipPageOrientationSuggested,
+      if (marginBottomSuggested != null) 'marginBottomSuggested': marginBottomSuggested,
+      if (marginFooterSuggested != null) 'marginFooterSuggested': marginFooterSuggested,
+      if (marginHeaderSuggested != null) 'marginHeaderSuggested': marginHeaderSuggested,
+      if (marginLeftSuggested != null) 'marginLeftSuggested': marginLeftSuggested,
+      if (marginRightSuggested != null) 'marginRightSuggested': marginRightSuggested,
+      if (marginTopSuggested != null) 'marginTopSuggested': marginTopSuggested,
+      if (pageNumberStartSuggested != null) 'pageNumberStartSuggested': pageNumberStartSuggested,
+      if (pageSizeSuggestionState != null) 'pageSizeSuggestionState': pageSizeSuggestionState,
+      if (useCustomHeaderFooterMarginsSuggested != null) 'useCustomHeaderFooterMarginsSuggested': useCustomHeaderFooterMarginsSuggested,
+      if (useEvenPageHeaderFooterSuggested != null) 'useEvenPageHeaderFooterSuggested': useEvenPageHeaderFooterSuggested,
+      if (useFirstPageHeaderFooterSuggested != null) 'useFirstPageHeaderFooterSuggested': useFirstPageHeaderFooterSuggested,
     };
   }
 }
@@ -3195,20 +3189,20 @@ class DocumentTab {
     final suggestedDocumentStyleChanges = this.suggestedDocumentStyleChanges;
     final suggestedNamedStylesChanges = this.suggestedNamedStylesChanges;
     return {
-      'body': ?body,
-      'commentAnchors': ?commentAnchors,
-      'documentStyle': ?documentStyle,
-      'dropdownDefinitions': ?dropdownDefinitions,
-      'footers': ?footers,
-      'footnotes': ?footnotes,
-      'headers': ?headers,
-      'inlineObjects': ?inlineObjects,
-      'lists': ?lists,
-      'namedRanges': ?namedRanges,
-      'namedStyles': ?namedStyles,
-      'positionedObjects': ?positionedObjects,
-      'suggestedDocumentStyleChanges': ?suggestedDocumentStyleChanges,
-      'suggestedNamedStylesChanges': ?suggestedNamedStylesChanges,
+      if (body != null) 'body': body,
+      if (commentAnchors != null) 'commentAnchors': commentAnchors,
+      if (documentStyle != null) 'documentStyle': documentStyle,
+      if (dropdownDefinitions != null) 'dropdownDefinitions': dropdownDefinitions,
+      if (footers != null) 'footers': footers,
+      if (footnotes != null) 'footnotes': footnotes,
+      if (headers != null) 'headers': headers,
+      if (inlineObjects != null) 'inlineObjects': inlineObjects,
+      if (lists != null) 'lists': lists,
+      if (namedRanges != null) 'namedRanges': namedRanges,
+      if (namedStyles != null) 'namedStyles': namedStyles,
+      if (positionedObjects != null) 'positionedObjects': positionedObjects,
+      if (suggestedDocumentStyleChanges != null) 'suggestedDocumentStyleChanges': suggestedDocumentStyleChanges,
+      if (suggestedNamedStylesChanges != null) 'suggestedNamedStylesChanges': suggestedNamedStylesChanges,
     };
   }
 }
@@ -3308,13 +3302,13 @@ class Dropdown {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'dropdownId': ?dropdownId,
-      'dropdownProperties': ?dropdownProperties,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedDropdownPropertiesChanges': ?suggestedDropdownPropertiesChanges,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (dropdownId != null) 'dropdownId': dropdownId,
+      if (dropdownProperties != null) 'dropdownProperties': dropdownProperties,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedDropdownPropertiesChanges != null) 'suggestedDropdownPropertiesChanges': suggestedDropdownPropertiesChanges,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -3383,12 +3377,11 @@ class DropdownDefinition {
         this.suggestedDropdownDefinitionPropertiesChanges;
     final suggestedInsertionId = this.suggestedInsertionId;
     return {
-      'dropdownDefinitionId': ?dropdownDefinitionId,
-      'dropdownDefinitionProperties': ?dropdownDefinitionProperties,
-      'suggestedDeletionId': ?suggestedDeletionId,
-      'suggestedDropdownDefinitionPropertiesChanges':
-          ?suggestedDropdownDefinitionPropertiesChanges,
-      'suggestedInsertionId': ?suggestedInsertionId,
+      if (dropdownDefinitionId != null) 'dropdownDefinitionId': dropdownDefinitionId,
+      if (dropdownDefinitionProperties != null) 'dropdownDefinitionProperties': dropdownDefinitionProperties,
+      if (suggestedDeletionId != null) 'suggestedDeletionId': suggestedDeletionId,
+      if (suggestedDropdownDefinitionPropertiesChanges != null) 'suggestedDropdownDefinitionPropertiesChanges': suggestedDropdownDefinitionPropertiesChanges,
+      if (suggestedInsertionId != null) 'suggestedInsertionId': suggestedInsertionId,
     };
   }
 }
@@ -3420,7 +3413,7 @@ class DropdownDefinitionProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
     final title = this.title;
-    return {'options': ?options, 'title': ?title};
+    return {if (options != null) 'options': options, if (title != null) 'title': title};
   }
 }
 
@@ -3450,8 +3443,8 @@ class DropdownDefinitionPropertiesSuggestionState {
     final optionsSuggested = this.optionsSuggested;
     final titleSuggested = this.titleSuggested;
     return {
-      'optionsSuggested': ?optionsSuggested,
-      'titleSuggested': ?titleSuggested,
+      if (optionsSuggested != null) 'optionsSuggested': optionsSuggested,
+      if (titleSuggested != null) 'titleSuggested': titleSuggested,
     };
   }
 }
@@ -3494,9 +3487,9 @@ class DropdownOption {
     final optionId = this.optionId;
     final textStyle = this.textStyle;
     return {
-      'displayValue': ?displayValue,
-      'optionId': ?optionId,
-      'textStyle': ?textStyle,
+      if (displayValue != null) 'displayValue': displayValue,
+      if (optionId != null) 'optionId': optionId,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -3536,9 +3529,9 @@ class DropdownProperties {
     final dropdownDefinitionId = this.dropdownDefinitionId;
     final selectedOptionId = this.selectedOptionId;
     return {
-      'displayValue': ?displayValue,
-      'dropdownDefinitionId': ?dropdownDefinitionId,
-      'selectedOptionId': ?selectedOptionId,
+      if (displayValue != null) 'displayValue': displayValue,
+      if (dropdownDefinitionId != null) 'dropdownDefinitionId': dropdownDefinitionId,
+      if (selectedOptionId != null) 'selectedOptionId': selectedOptionId,
     };
   }
 }
@@ -3561,7 +3554,7 @@ class DropdownPropertiesSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final selectedOptionIdSuggested = this.selectedOptionIdSuggested;
-    return {'selectedOptionIdSuggested': ?selectedOptionIdSuggested};
+    return {if (selectedOptionIdSuggested != null) 'selectedOptionIdSuggested': selectedOptionIdSuggested};
   }
 }
 
@@ -3703,17 +3696,17 @@ class EmbeddedObject {
     final size = this.size;
     final title = this.title;
     return {
-      'description': ?description,
-      'embeddedDrawingProperties': ?embeddedDrawingProperties,
-      'embeddedObjectBorder': ?embeddedObjectBorder,
-      'imageProperties': ?imageProperties,
-      'linkedContentReference': ?linkedContentReference,
-      'marginBottom': ?marginBottom,
-      'marginLeft': ?marginLeft,
-      'marginRight': ?marginRight,
-      'marginTop': ?marginTop,
-      'size': ?size,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (embeddedDrawingProperties != null) 'embeddedDrawingProperties': embeddedDrawingProperties,
+      if (embeddedObjectBorder != null) 'embeddedObjectBorder': embeddedObjectBorder,
+      if (imageProperties != null) 'imageProperties': imageProperties,
+      if (linkedContentReference != null) 'linkedContentReference': linkedContentReference,
+      if (marginBottom != null) 'marginBottom': marginBottom,
+      if (marginLeft != null) 'marginLeft': marginLeft,
+      if (marginRight != null) 'marginRight': marginRight,
+      if (marginTop != null) 'marginTop': marginTop,
+      if (size != null) 'size': size,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -3775,10 +3768,10 @@ class EmbeddedObjectBorder {
     final propertyState = this.propertyState;
     final width = this.width;
     return {
-      'color': ?color,
-      'dashStyle': ?dashStyle,
-      'propertyState': ?propertyState,
-      'width': ?width,
+      if (color != null) 'color': color,
+      if (dashStyle != null) 'dashStyle': dashStyle,
+      if (propertyState != null) 'propertyState': propertyState,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -3821,10 +3814,10 @@ class EmbeddedObjectBorderSuggestionState {
     final propertyStateSuggested = this.propertyStateSuggested;
     final widthSuggested = this.widthSuggested;
     return {
-      'colorSuggested': ?colorSuggested,
-      'dashStyleSuggested': ?dashStyleSuggested,
-      'propertyStateSuggested': ?propertyStateSuggested,
-      'widthSuggested': ?widthSuggested,
+      if (colorSuggested != null) 'colorSuggested': colorSuggested,
+      if (dashStyleSuggested != null) 'dashStyleSuggested': dashStyleSuggested,
+      if (propertyStateSuggested != null) 'propertyStateSuggested': propertyStateSuggested,
+      if (widthSuggested != null) 'widthSuggested': widthSuggested,
     };
   }
 }
@@ -3947,20 +3940,17 @@ class EmbeddedObjectSuggestionState {
     final sizeSuggestionState = this.sizeSuggestionState;
     final titleSuggested = this.titleSuggested;
     return {
-      'descriptionSuggested': ?descriptionSuggested,
-      'embeddedDrawingPropertiesSuggestionState':
-          ?embeddedDrawingPropertiesSuggestionState,
-      'embeddedObjectBorderSuggestionState':
-          ?embeddedObjectBorderSuggestionState,
-      'imagePropertiesSuggestionState': ?imagePropertiesSuggestionState,
-      'linkedContentReferenceSuggestionState':
-          ?linkedContentReferenceSuggestionState,
-      'marginBottomSuggested': ?marginBottomSuggested,
-      'marginLeftSuggested': ?marginLeftSuggested,
-      'marginRightSuggested': ?marginRightSuggested,
-      'marginTopSuggested': ?marginTopSuggested,
-      'sizeSuggestionState': ?sizeSuggestionState,
-      'titleSuggested': ?titleSuggested,
+      if (descriptionSuggested != null) 'descriptionSuggested': descriptionSuggested,
+      if (embeddedDrawingPropertiesSuggestionState != null) 'embeddedDrawingPropertiesSuggestionState': embeddedDrawingPropertiesSuggestionState,
+      if (embeddedObjectBorderSuggestionState != null) 'embeddedObjectBorderSuggestionState': embeddedObjectBorderSuggestionState,
+      if (imagePropertiesSuggestionState != null) 'imagePropertiesSuggestionState': imagePropertiesSuggestionState,
+      if (linkedContentReferenceSuggestionState != null) 'linkedContentReferenceSuggestionState': linkedContentReferenceSuggestionState,
+      if (marginBottomSuggested != null) 'marginBottomSuggested': marginBottomSuggested,
+      if (marginLeftSuggested != null) 'marginLeftSuggested': marginLeftSuggested,
+      if (marginRightSuggested != null) 'marginRightSuggested': marginRightSuggested,
+      if (marginTopSuggested != null) 'marginTopSuggested': marginTopSuggested,
+      if (sizeSuggestionState != null) 'sizeSuggestionState': sizeSuggestionState,
+      if (titleSuggested != null) 'titleSuggested': titleSuggested,
     };
   }
 }
@@ -3995,7 +3985,7 @@ class EndOfSegmentLocation {
   core.Map<core.String, core.dynamic> toJson() {
     final segmentId = this.segmentId;
     final tabId = this.tabId;
-    return {'segmentId': ?segmentId, 'tabId': ?tabId};
+    return {if (segmentId != null) 'segmentId': segmentId, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -4028,8 +4018,8 @@ class Equation {
     final suggestedDeletionIds = this.suggestedDeletionIds;
     final suggestedInsertionIds = this.suggestedInsertionIds;
     return {
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
     };
   }
 }
@@ -4061,7 +4051,7 @@ class Footer {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final footerId = this.footerId;
-    return {'content': ?content, 'footerId': ?footerId};
+    return {if (content != null) 'content': content, if (footerId != null) 'footerId': footerId};
   }
 }
 
@@ -4092,7 +4082,7 @@ class Footnote {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final footnoteId = this.footnoteId;
-    return {'content': ?content, 'footnoteId': ?footnoteId};
+    return {if (content != null) 'content': content, if (footnoteId != null) 'footnoteId': footnoteId};
   }
 }
 
@@ -4171,12 +4161,12 @@ class FootnoteReference {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'footnoteId': ?footnoteId,
-      'footnoteNumber': ?footnoteNumber,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (footnoteId != null) 'footnoteId': footnoteId,
+      if (footnoteNumber != null) 'footnoteNumber': footnoteNumber,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -4208,7 +4198,7 @@ class Header {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final headerId = this.headerId;
-    return {'content': ?content, 'headerId': ?headerId};
+    return {if (content != null) 'content': content, if (headerId != null) 'headerId': headerId};
   }
 }
 
@@ -4231,7 +4221,7 @@ class HeadingLink {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final tabId = this.tabId;
-    return {'id': ?id, 'tabId': ?tabId};
+    return {if (id != null) 'id': id, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -4298,10 +4288,10 @@ class HorizontalRule {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -4378,13 +4368,13 @@ class ImageProperties {
     final sourceUri = this.sourceUri;
     final transparency = this.transparency;
     return {
-      'angle': ?angle,
-      'brightness': ?brightness,
-      'contentUri': ?contentUri,
-      'contrast': ?contrast,
-      'cropProperties': ?cropProperties,
-      'sourceUri': ?sourceUri,
-      'transparency': ?transparency,
+      if (angle != null) 'angle': angle,
+      if (brightness != null) 'brightness': brightness,
+      if (contentUri != null) 'contentUri': contentUri,
+      if (contrast != null) 'contrast': contrast,
+      if (cropProperties != null) 'cropProperties': cropProperties,
+      if (sourceUri != null) 'sourceUri': sourceUri,
+      if (transparency != null) 'transparency': transparency,
     };
   }
 }
@@ -4452,13 +4442,13 @@ class ImagePropertiesSuggestionState {
     final sourceUriSuggested = this.sourceUriSuggested;
     final transparencySuggested = this.transparencySuggested;
     return {
-      'angleSuggested': ?angleSuggested,
-      'brightnessSuggested': ?brightnessSuggested,
-      'contentUriSuggested': ?contentUriSuggested,
-      'contrastSuggested': ?contrastSuggested,
-      'cropPropertiesSuggestionState': ?cropPropertiesSuggestionState,
-      'sourceUriSuggested': ?sourceUriSuggested,
-      'transparencySuggested': ?transparencySuggested,
+      if (angleSuggested != null) 'angleSuggested': angleSuggested,
+      if (brightnessSuggested != null) 'brightnessSuggested': brightnessSuggested,
+      if (contentUriSuggested != null) 'contentUriSuggested': contentUriSuggested,
+      if (contrastSuggested != null) 'contrastSuggested': contrastSuggested,
+      if (cropPropertiesSuggestionState != null) 'cropPropertiesSuggestionState': cropPropertiesSuggestionState,
+      if (sourceUriSuggested != null) 'sourceUriSuggested': sourceUriSuggested,
+      if (transparencySuggested != null) 'transparencySuggested': transparencySuggested,
     };
   }
 }
@@ -4532,12 +4522,11 @@ class InlineObject {
         this.suggestedInlineObjectPropertiesChanges;
     final suggestedInsertionId = this.suggestedInsertionId;
     return {
-      'inlineObjectProperties': ?inlineObjectProperties,
-      'objectId': ?objectId,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInlineObjectPropertiesChanges':
-          ?suggestedInlineObjectPropertiesChanges,
-      'suggestedInsertionId': ?suggestedInsertionId,
+      if (inlineObjectProperties != null) 'inlineObjectProperties': inlineObjectProperties,
+      if (objectId != null) 'objectId': objectId,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInlineObjectPropertiesChanges != null) 'suggestedInlineObjectPropertiesChanges': suggestedInlineObjectPropertiesChanges,
+      if (suggestedInsertionId != null) 'suggestedInsertionId': suggestedInsertionId,
     };
   }
 }
@@ -4611,11 +4600,11 @@ class InlineObjectElement {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'inlineObjectId': ?inlineObjectId,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (inlineObjectId != null) 'inlineObjectId': inlineObjectId,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -4638,7 +4627,7 @@ class InlineObjectProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final embeddedObject = this.embeddedObject;
-    return {'embeddedObject': ?embeddedObject};
+    return {if (embeddedObject != null) 'embeddedObject': embeddedObject};
   }
 }
 
@@ -4666,7 +4655,7 @@ class InlineObjectPropertiesSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final embeddedObjectSuggestionState = this.embeddedObjectSuggestionState;
-    return {'embeddedObjectSuggestionState': ?embeddedObjectSuggestionState};
+    return {if (embeddedObjectSuggestionState != null) 'embeddedObjectSuggestionState': embeddedObjectSuggestionState};
   }
 }
 
@@ -4709,9 +4698,9 @@ class InsertCommentRequest {
     final content = this.content;
     final range = this.range;
     return {
-      'assigneeEmailAddress': ?assigneeEmailAddress,
-      'content': ?content,
-      'range': ?range,
+      if (assigneeEmailAddress != null) 'assigneeEmailAddress': assigneeEmailAddress,
+      if (content != null) 'content': content,
+      if (range != null) 'range': range,
     };
   }
 }
@@ -4734,7 +4723,7 @@ class InsertCommentResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final commentThread = this.commentThread;
-    return {'commentThread': ?commentThread};
+    return {if (commentThread != null) 'commentThread': commentThread};
   }
 }
 
@@ -4785,9 +4774,9 @@ class InsertDateRequest {
     final endOfSegmentLocation = this.endOfSegmentLocation;
     final location = this.location;
     return {
-      'dateElementProperties': ?dateElementProperties,
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
+      if (dateElementProperties != null) 'dateElementProperties': dateElementProperties,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
     };
   }
 }
@@ -4843,10 +4832,10 @@ class InsertDropdownRequest {
     final location = this.location;
     final selectedOptionId = this.selectedOptionId;
     return {
-      'dropdownDefinitionId': ?dropdownDefinitionId,
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'selectedOptionId': ?selectedOptionId,
+      if (dropdownDefinitionId != null) 'dropdownDefinitionId': dropdownDefinitionId,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (selectedOptionId != null) 'selectedOptionId': selectedOptionId,
     };
   }
 }
@@ -4869,7 +4858,7 @@ class InsertDropdownResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dropdown = this.dropdown;
-    return {'dropdown': ?dropdown};
+    return {if (dropdown != null) 'dropdown': dropdown};
   }
 }
 
@@ -4943,10 +4932,10 @@ class InsertInlineImageRequest {
     final objectSize = this.objectSize;
     final uri = this.uri;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'objectSize': ?objectSize,
-      'uri': ?uri,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (objectSize != null) 'objectSize': objectSize,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -4963,7 +4952,7 @@ class InsertInlineImageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -4979,7 +4968,7 @@ class InsertInlineSheetsChartResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -5023,8 +5012,8 @@ class InsertPageBreakRequest {
     final endOfSegmentLocation = this.endOfSegmentLocation;
     final location = this.location;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
     };
   }
 }
@@ -5078,9 +5067,9 @@ class InsertPersonRequest {
     final location = this.location;
     final personProperties = this.personProperties;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'personProperties': ?personProperties,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (personProperties != null) 'personProperties': personProperties,
     };
   }
 }
@@ -5134,9 +5123,9 @@ class InsertRichLinkRequest {
     final location = this.location;
     final richLinkProperties = this.richLinkProperties;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'richLinkProperties': ?richLinkProperties,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (richLinkProperties != null) 'richLinkProperties': richLinkProperties,
     };
   }
 }
@@ -5197,9 +5186,9 @@ class InsertSectionBreakRequest {
     final location = this.location;
     final sectionType = this.sectionType;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'sectionType': ?sectionType,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (sectionType != null) 'sectionType': sectionType,
     };
   }
 }
@@ -5235,8 +5224,8 @@ class InsertTableColumnRequest {
     final insertRight = this.insertRight;
     final tableCellLocation = this.tableCellLocation;
     return {
-      'insertRight': ?insertRight,
-      'tableCellLocation': ?tableCellLocation,
+      if (insertRight != null) 'insertRight': insertRight,
+      if (tableCellLocation != null) 'tableCellLocation': tableCellLocation,
     };
   }
 }
@@ -5297,10 +5286,10 @@ class InsertTableRequest {
     final location = this.location;
     final rows = this.rows;
     return {
-      'columns': ?columns,
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'rows': ?rows,
+      if (columns != null) 'columns': columns,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (rows != null) 'rows': rows,
     };
   }
 }
@@ -5336,8 +5325,8 @@ class InsertTableRowRequest {
     final insertBelow = this.insertBelow;
     final tableCellLocation = this.tableCellLocation;
     return {
-      'insertBelow': ?insertBelow,
-      'tableCellLocation': ?tableCellLocation,
+      if (insertBelow != null) 'insertBelow': insertBelow,
+      if (tableCellLocation != null) 'tableCellLocation': tableCellLocation,
     };
   }
 }
@@ -5392,9 +5381,9 @@ class InsertTextRequest {
     final location = this.location;
     final text = this.text;
     return {
-      'endOfSegmentLocation': ?endOfSegmentLocation,
-      'location': ?location,
-      'text': ?text,
+      if (endOfSegmentLocation != null) 'endOfSegmentLocation': endOfSegmentLocation,
+      if (location != null) 'location': location,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -5481,12 +5470,12 @@ class Link {
     final tabId = this.tabId;
     final url = this.url;
     return {
-      'bookmark': ?bookmark,
-      'bookmarkId': ?bookmarkId,
-      'heading': ?heading,
-      'headingId': ?headingId,
-      'tabId': ?tabId,
-      'url': ?url,
+      if (bookmark != null) 'bookmark': bookmark,
+      if (bookmarkId != null) 'bookmarkId': bookmarkId,
+      if (heading != null) 'heading': heading,
+      if (headingId != null) 'headingId': headingId,
+      if (tabId != null) 'tabId': tabId,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -5510,7 +5499,7 @@ class LinkedContentReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sheetsChartReference = this.sheetsChartReference;
-    return {'sheetsChartReference': ?sheetsChartReference};
+    return {if (sheetsChartReference != null) 'sheetsChartReference': sheetsChartReference};
   }
 }
 
@@ -5542,8 +5531,7 @@ class LinkedContentReferenceSuggestionState {
     final sheetsChartReferenceSuggestionState =
         this.sheetsChartReferenceSuggestionState;
     return {
-      'sheetsChartReferenceSuggestionState':
-          ?sheetsChartReferenceSuggestionState,
+      if (sheetsChartReferenceSuggestionState != null) 'sheetsChartReferenceSuggestionState': sheetsChartReferenceSuggestionState,
     };
   }
 }
@@ -5608,10 +5596,10 @@ class List {
     final suggestedInsertionId = this.suggestedInsertionId;
     final suggestedListPropertiesChanges = this.suggestedListPropertiesChanges;
     return {
-      'listProperties': ?listProperties,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionId': ?suggestedInsertionId,
-      'suggestedListPropertiesChanges': ?suggestedListPropertiesChanges,
+      if (listProperties != null) 'listProperties': listProperties,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionId != null) 'suggestedInsertionId': suggestedInsertionId,
+      if (suggestedListPropertiesChanges != null) 'suggestedListPropertiesChanges': suggestedListPropertiesChanges,
     };
   }
 }
@@ -5642,7 +5630,7 @@ class ListProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nestingLevels = this.nestingLevels;
-    return {'nestingLevels': ?nestingLevels};
+    return {if (nestingLevels != null) 'nestingLevels': nestingLevels};
   }
 }
 
@@ -5674,7 +5662,7 @@ class ListPropertiesSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nestingLevelsSuggestionStates = this.nestingLevelsSuggestionStates;
-    return {'nestingLevelsSuggestionStates': ?nestingLevelsSuggestionStates};
+    return {if (nestingLevelsSuggestionStates != null) 'nestingLevelsSuggestionStates': nestingLevelsSuggestionStates};
   }
 }
 
@@ -5714,7 +5702,7 @@ class Location {
     final index = this.index;
     final segmentId = this.segmentId;
     final tabId = this.tabId;
-    return {'index': ?index, 'segmentId': ?segmentId, 'tabId': ?tabId};
+    return {if (index != null) 'index': index, if (segmentId != null) 'segmentId': segmentId, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -5743,7 +5731,7 @@ class MergeTableCellsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableRange = this.tableRange;
-    return {'tableRange': ?tableRange};
+    return {if (tableRange != null) 'tableRange': tableRange};
   }
 }
 
@@ -5785,7 +5773,7 @@ class NamedRange {
     final name = this.name;
     final namedRangeId = this.namedRangeId;
     final ranges = this.ranges;
-    return {'name': ?name, 'namedRangeId': ?namedRangeId, 'ranges': ?ranges};
+    return {if (name != null) 'name': name, if (namedRangeId != null) 'namedRangeId': namedRangeId, if (ranges != null) 'ranges': ranges};
   }
 }
 
@@ -5814,7 +5802,7 @@ class NamedRanges {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final namedRanges = this.namedRanges;
-    return {'name': ?name, 'namedRanges': ?namedRanges};
+    return {if (name != null) 'name': name, if (namedRanges != null) 'namedRanges': namedRanges};
   }
 }
 
@@ -5865,9 +5853,9 @@ class NamedStyle {
     final paragraphStyle = this.paragraphStyle;
     final textStyle = this.textStyle;
     return {
-      'namedStyleType': ?namedStyleType,
-      'paragraphStyle': ?paragraphStyle,
-      'textStyle': ?textStyle,
+      if (namedStyleType != null) 'namedStyleType': namedStyleType,
+      if (paragraphStyle != null) 'paragraphStyle': paragraphStyle,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -5928,9 +5916,9 @@ class NamedStyleSuggestionState {
     final paragraphStyleSuggestionState = this.paragraphStyleSuggestionState;
     final textStyleSuggestionState = this.textStyleSuggestionState;
     return {
-      'namedStyleType': ?namedStyleType,
-      'paragraphStyleSuggestionState': ?paragraphStyleSuggestionState,
-      'textStyleSuggestionState': ?textStyleSuggestionState,
+      if (namedStyleType != null) 'namedStyleType': namedStyleType,
+      if (paragraphStyleSuggestionState != null) 'paragraphStyleSuggestionState': paragraphStyleSuggestionState,
+      if (textStyleSuggestionState != null) 'textStyleSuggestionState': textStyleSuggestionState,
     };
   }
 }
@@ -5960,7 +5948,7 @@ class NamedStyles {
 
   core.Map<core.String, core.dynamic> toJson() {
     final styles = this.styles;
-    return {'styles': ?styles};
+    return {if (styles != null) 'styles': styles};
   }
 }
 
@@ -5988,7 +5976,7 @@ class NamedStylesSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final stylesSuggestionStates = this.stylesSuggestionStates;
-    return {'stylesSuggestionStates': ?stylesSuggestionStates};
+    return {if (stylesSuggestionStates != null) 'stylesSuggestionStates': stylesSuggestionStates};
   }
 }
 
@@ -6126,14 +6114,14 @@ class NestingLevel {
     final startNumber = this.startNumber;
     final textStyle = this.textStyle;
     return {
-      'bulletAlignment': ?bulletAlignment,
-      'glyphFormat': ?glyphFormat,
-      'glyphSymbol': ?glyphSymbol,
-      'glyphType': ?glyphType,
-      'indentFirstLine': ?indentFirstLine,
-      'indentStart': ?indentStart,
-      'startNumber': ?startNumber,
-      'textStyle': ?textStyle,
+      if (bulletAlignment != null) 'bulletAlignment': bulletAlignment,
+      if (glyphFormat != null) 'glyphFormat': glyphFormat,
+      if (glyphSymbol != null) 'glyphSymbol': glyphSymbol,
+      if (glyphType != null) 'glyphType': glyphType,
+      if (indentFirstLine != null) 'indentFirstLine': indentFirstLine,
+      if (indentStart != null) 'indentStart': indentStart,
+      if (startNumber != null) 'startNumber': startNumber,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -6208,14 +6196,14 @@ class NestingLevelSuggestionState {
     final startNumberSuggested = this.startNumberSuggested;
     final textStyleSuggestionState = this.textStyleSuggestionState;
     return {
-      'bulletAlignmentSuggested': ?bulletAlignmentSuggested,
-      'glyphFormatSuggested': ?glyphFormatSuggested,
-      'glyphSymbolSuggested': ?glyphSymbolSuggested,
-      'glyphTypeSuggested': ?glyphTypeSuggested,
-      'indentFirstLineSuggested': ?indentFirstLineSuggested,
-      'indentStartSuggested': ?indentStartSuggested,
-      'startNumberSuggested': ?startNumberSuggested,
-      'textStyleSuggestionState': ?textStyleSuggestionState,
+      if (bulletAlignmentSuggested != null) 'bulletAlignmentSuggested': bulletAlignmentSuggested,
+      if (glyphFormatSuggested != null) 'glyphFormatSuggested': glyphFormatSuggested,
+      if (glyphSymbolSuggested != null) 'glyphSymbolSuggested': glyphSymbolSuggested,
+      if (glyphTypeSuggested != null) 'glyphTypeSuggested': glyphTypeSuggested,
+      if (indentFirstLineSuggested != null) 'indentFirstLineSuggested': indentFirstLineSuggested,
+      if (indentStartSuggested != null) 'indentStartSuggested': indentStartSuggested,
+      if (startNumberSuggested != null) 'startNumberSuggested': startNumberSuggested,
+      if (textStyleSuggestionState != null) 'textStyleSuggestionState': textStyleSuggestionState,
     };
   }
 }
@@ -6236,7 +6224,7 @@ class ObjectReferences {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectIds = this.objectIds;
-    return {'objectIds': ?objectIds};
+    return {if (objectIds != null) 'objectIds': objectIds};
   }
 }
 
@@ -6260,7 +6248,7 @@ class OptionalColor {
 
   core.Map<core.String, core.dynamic> toJson() {
     final color = this.color;
-    return {'color': ?color};
+    return {if (color != null) 'color': color};
   }
 }
 
@@ -6329,10 +6317,10 @@ class PageBreak {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -6444,13 +6432,13 @@ class Paragraph {
     final suggestedParagraphStyleChanges = this.suggestedParagraphStyleChanges;
     final suggestedPositionedObjectIds = this.suggestedPositionedObjectIds;
     return {
-      'bullet': ?bullet,
-      'elements': ?elements,
-      'paragraphStyle': ?paragraphStyle,
-      'positionedObjectIds': ?positionedObjectIds,
-      'suggestedBulletChanges': ?suggestedBulletChanges,
-      'suggestedParagraphStyleChanges': ?suggestedParagraphStyleChanges,
-      'suggestedPositionedObjectIds': ?suggestedPositionedObjectIds,
+      if (bullet != null) 'bullet': bullet,
+      if (elements != null) 'elements': elements,
+      if (paragraphStyle != null) 'paragraphStyle': paragraphStyle,
+      if (positionedObjectIds != null) 'positionedObjectIds': positionedObjectIds,
+      if (suggestedBulletChanges != null) 'suggestedBulletChanges': suggestedBulletChanges,
+      if (suggestedParagraphStyleChanges != null) 'suggestedParagraphStyleChanges': suggestedParagraphStyleChanges,
+      if (suggestedPositionedObjectIds != null) 'suggestedPositionedObjectIds': suggestedPositionedObjectIds,
     };
   }
 }
@@ -6505,10 +6493,10 @@ class ParagraphBorder {
     final padding = this.padding;
     final width = this.width;
     return {
-      'color': ?color,
-      'dashStyle': ?dashStyle,
-      'padding': ?padding,
-      'width': ?width,
+      if (color != null) 'color': color,
+      if (dashStyle != null) 'dashStyle': dashStyle,
+      if (padding != null) 'padding': padding,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -6661,20 +6649,20 @@ class ParagraphElement {
     final startIndex = this.startIndex;
     final textRun = this.textRun;
     return {
-      'autoText': ?autoText,
-      'columnBreak': ?columnBreak,
-      'dateElement': ?dateElement,
-      'dropdown': ?dropdown,
-      'endIndex': ?endIndex,
-      'equation': ?equation,
-      'footnoteReference': ?footnoteReference,
-      'horizontalRule': ?horizontalRule,
-      'inlineObjectElement': ?inlineObjectElement,
-      'pageBreak': ?pageBreak,
-      'person': ?person,
-      'richLink': ?richLink,
-      'startIndex': ?startIndex,
-      'textRun': ?textRun,
+      if (autoText != null) 'autoText': autoText,
+      if (columnBreak != null) 'columnBreak': columnBreak,
+      if (dateElement != null) 'dateElement': dateElement,
+      if (dropdown != null) 'dropdown': dropdown,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (equation != null) 'equation': equation,
+      if (footnoteReference != null) 'footnoteReference': footnoteReference,
+      if (horizontalRule != null) 'horizontalRule': horizontalRule,
+      if (inlineObjectElement != null) 'inlineObjectElement': inlineObjectElement,
+      if (pageBreak != null) 'pageBreak': pageBreak,
+      if (person != null) 'person': person,
+      if (richLink != null) 'richLink': richLink,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (textRun != null) 'textRun': textRun,
     };
   }
 }
@@ -6978,28 +6966,28 @@ class ParagraphStyle {
     final spacingMode = this.spacingMode;
     final tabStops = this.tabStops;
     return {
-      'alignment': ?alignment,
-      'avoidWidowAndOrphan': ?avoidWidowAndOrphan,
-      'borderBetween': ?borderBetween,
-      'borderBottom': ?borderBottom,
-      'borderLeft': ?borderLeft,
-      'borderRight': ?borderRight,
-      'borderTop': ?borderTop,
-      'direction': ?direction,
-      'headingId': ?headingId,
-      'indentEnd': ?indentEnd,
-      'indentFirstLine': ?indentFirstLine,
-      'indentStart': ?indentStart,
-      'keepLinesTogether': ?keepLinesTogether,
-      'keepWithNext': ?keepWithNext,
-      'lineSpacing': ?lineSpacing,
-      'namedStyleType': ?namedStyleType,
-      'pageBreakBefore': ?pageBreakBefore,
-      'shading': ?shading,
-      'spaceAbove': ?spaceAbove,
-      'spaceBelow': ?spaceBelow,
-      'spacingMode': ?spacingMode,
-      'tabStops': ?tabStops,
+      if (alignment != null) 'alignment': alignment,
+      if (avoidWidowAndOrphan != null) 'avoidWidowAndOrphan': avoidWidowAndOrphan,
+      if (borderBetween != null) 'borderBetween': borderBetween,
+      if (borderBottom != null) 'borderBottom': borderBottom,
+      if (borderLeft != null) 'borderLeft': borderLeft,
+      if (borderRight != null) 'borderRight': borderRight,
+      if (borderTop != null) 'borderTop': borderTop,
+      if (direction != null) 'direction': direction,
+      if (headingId != null) 'headingId': headingId,
+      if (indentEnd != null) 'indentEnd': indentEnd,
+      if (indentFirstLine != null) 'indentFirstLine': indentFirstLine,
+      if (indentStart != null) 'indentStart': indentStart,
+      if (keepLinesTogether != null) 'keepLinesTogether': keepLinesTogether,
+      if (keepWithNext != null) 'keepWithNext': keepWithNext,
+      if (lineSpacing != null) 'lineSpacing': lineSpacing,
+      if (namedStyleType != null) 'namedStyleType': namedStyleType,
+      if (pageBreakBefore != null) 'pageBreakBefore': pageBreakBefore,
+      if (shading != null) 'shading': shading,
+      if (spaceAbove != null) 'spaceAbove': spaceAbove,
+      if (spaceBelow != null) 'spaceBelow': spaceBelow,
+      if (spacingMode != null) 'spacingMode': spacingMode,
+      if (tabStops != null) 'tabStops': tabStops,
     };
   }
 }
@@ -7154,27 +7142,27 @@ class ParagraphStyleSuggestionState {
     final spaceBelowSuggested = this.spaceBelowSuggested;
     final spacingModeSuggested = this.spacingModeSuggested;
     return {
-      'alignmentSuggested': ?alignmentSuggested,
-      'avoidWidowAndOrphanSuggested': ?avoidWidowAndOrphanSuggested,
-      'borderBetweenSuggested': ?borderBetweenSuggested,
-      'borderBottomSuggested': ?borderBottomSuggested,
-      'borderLeftSuggested': ?borderLeftSuggested,
-      'borderRightSuggested': ?borderRightSuggested,
-      'borderTopSuggested': ?borderTopSuggested,
-      'directionSuggested': ?directionSuggested,
-      'headingIdSuggested': ?headingIdSuggested,
-      'indentEndSuggested': ?indentEndSuggested,
-      'indentFirstLineSuggested': ?indentFirstLineSuggested,
-      'indentStartSuggested': ?indentStartSuggested,
-      'keepLinesTogetherSuggested': ?keepLinesTogetherSuggested,
-      'keepWithNextSuggested': ?keepWithNextSuggested,
-      'lineSpacingSuggested': ?lineSpacingSuggested,
-      'namedStyleTypeSuggested': ?namedStyleTypeSuggested,
-      'pageBreakBeforeSuggested': ?pageBreakBeforeSuggested,
-      'shadingSuggestionState': ?shadingSuggestionState,
-      'spaceAboveSuggested': ?spaceAboveSuggested,
-      'spaceBelowSuggested': ?spaceBelowSuggested,
-      'spacingModeSuggested': ?spacingModeSuggested,
+      if (alignmentSuggested != null) 'alignmentSuggested': alignmentSuggested,
+      if (avoidWidowAndOrphanSuggested != null) 'avoidWidowAndOrphanSuggested': avoidWidowAndOrphanSuggested,
+      if (borderBetweenSuggested != null) 'borderBetweenSuggested': borderBetweenSuggested,
+      if (borderBottomSuggested != null) 'borderBottomSuggested': borderBottomSuggested,
+      if (borderLeftSuggested != null) 'borderLeftSuggested': borderLeftSuggested,
+      if (borderRightSuggested != null) 'borderRightSuggested': borderRightSuggested,
+      if (borderTopSuggested != null) 'borderTopSuggested': borderTopSuggested,
+      if (directionSuggested != null) 'directionSuggested': directionSuggested,
+      if (headingIdSuggested != null) 'headingIdSuggested': headingIdSuggested,
+      if (indentEndSuggested != null) 'indentEndSuggested': indentEndSuggested,
+      if (indentFirstLineSuggested != null) 'indentFirstLineSuggested': indentFirstLineSuggested,
+      if (indentStartSuggested != null) 'indentStartSuggested': indentStartSuggested,
+      if (keepLinesTogetherSuggested != null) 'keepLinesTogetherSuggested': keepLinesTogetherSuggested,
+      if (keepWithNextSuggested != null) 'keepWithNextSuggested': keepWithNextSuggested,
+      if (lineSpacingSuggested != null) 'lineSpacingSuggested': lineSpacingSuggested,
+      if (namedStyleTypeSuggested != null) 'namedStyleTypeSuggested': namedStyleTypeSuggested,
+      if (pageBreakBeforeSuggested != null) 'pageBreakBeforeSuggested': pageBreakBeforeSuggested,
+      if (shadingSuggestionState != null) 'shadingSuggestionState': shadingSuggestionState,
+      if (spaceAboveSuggested != null) 'spaceAboveSuggested': spaceAboveSuggested,
+      if (spaceBelowSuggested != null) 'spaceBelowSuggested': spaceBelowSuggested,
+      if (spacingModeSuggested != null) 'spacingModeSuggested': spacingModeSuggested,
     };
   }
 }
@@ -7266,12 +7254,12 @@ class Person {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'personId': ?personId,
-      'personProperties': ?personProperties,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (personId != null) 'personId': personId,
+      if (personProperties != null) 'personProperties': personProperties,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -7298,7 +7286,7 @@ class PersonProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
     final name = this.name;
-    return {'email': ?email, 'name': ?name};
+    return {if (email != null) 'email': email, if (name != null) 'name': name};
   }
 }
 
@@ -7331,8 +7319,8 @@ class PinTableHeaderRowsRequest {
     final pinnedHeaderRowsCount = this.pinnedHeaderRowsCount;
     final tableStartLocation = this.tableStartLocation;
     return {
-      'pinnedHeaderRowsCount': ?pinnedHeaderRowsCount,
-      'tableStartLocation': ?tableStartLocation,
+      if (pinnedHeaderRowsCount != null) 'pinnedHeaderRowsCount': pinnedHeaderRowsCount,
+      if (tableStartLocation != null) 'tableStartLocation': tableStartLocation,
     };
   }
 }
@@ -7406,12 +7394,11 @@ class PositionedObject {
     final suggestedPositionedObjectPropertiesChanges =
         this.suggestedPositionedObjectPropertiesChanges;
     return {
-      'objectId': ?objectId,
-      'positionedObjectProperties': ?positionedObjectProperties,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionId': ?suggestedInsertionId,
-      'suggestedPositionedObjectPropertiesChanges':
-          ?suggestedPositionedObjectPropertiesChanges,
+      if (objectId != null) 'objectId': objectId,
+      if (positionedObjectProperties != null) 'positionedObjectProperties': positionedObjectProperties,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionId != null) 'suggestedInsertionId': suggestedInsertionId,
+      if (suggestedPositionedObjectPropertiesChanges != null) 'suggestedPositionedObjectPropertiesChanges': suggestedPositionedObjectPropertiesChanges,
     };
   }
 }
@@ -7471,9 +7458,9 @@ class PositionedObjectPositioning {
     final leftOffset = this.leftOffset;
     final topOffset = this.topOffset;
     return {
-      'layout': ?layout,
-      'leftOffset': ?leftOffset,
-      'topOffset': ?topOffset,
+      if (layout != null) 'layout': layout,
+      if (leftOffset != null) 'leftOffset': leftOffset,
+      if (topOffset != null) 'topOffset': topOffset,
     };
   }
 }
@@ -7510,9 +7497,9 @@ class PositionedObjectPositioningSuggestionState {
     final leftOffsetSuggested = this.leftOffsetSuggested;
     final topOffsetSuggested = this.topOffsetSuggested;
     return {
-      'layoutSuggested': ?layoutSuggested,
-      'leftOffsetSuggested': ?leftOffsetSuggested,
-      'topOffsetSuggested': ?topOffsetSuggested,
+      if (layoutSuggested != null) 'layoutSuggested': layoutSuggested,
+      if (leftOffsetSuggested != null) 'leftOffsetSuggested': leftOffsetSuggested,
+      if (topOffsetSuggested != null) 'topOffsetSuggested': topOffsetSuggested,
     };
   }
 }
@@ -7545,7 +7532,7 @@ class PositionedObjectProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final embeddedObject = this.embeddedObject;
     final positioning = this.positioning;
-    return {'embeddedObject': ?embeddedObject, 'positioning': ?positioning};
+    return {if (embeddedObject != null) 'embeddedObject': embeddedObject, if (positioning != null) 'positioning': positioning};
   }
 }
 
@@ -7589,8 +7576,8 @@ class PositionedObjectPropertiesSuggestionState {
     final embeddedObjectSuggestionState = this.embeddedObjectSuggestionState;
     final positioningSuggestionState = this.positioningSuggestionState;
     return {
-      'embeddedObjectSuggestionState': ?embeddedObjectSuggestionState,
-      'positioningSuggestionState': ?positioningSuggestionState,
+      if (embeddedObjectSuggestionState != null) 'embeddedObjectSuggestionState': embeddedObjectSuggestionState,
+      if (positioningSuggestionState != null) 'positioningSuggestionState': positioningSuggestionState,
     };
   }
 }
@@ -7742,19 +7729,19 @@ class Post {
     final suggestionAction = this.suggestionAction;
     final updateTime = this.updateTime;
     return {
-      'assigneeEmail': ?assigneeEmail,
-      'author': ?author,
-      'commentAction': ?commentAction,
-      'content': ?content,
-      'contentHtml': ?contentHtml,
-      'createTime': ?createTime,
-      'deleted': ?deleted,
-      'fromCopiedDocument': ?fromCopiedDocument,
-      'fromDocumentComparison': ?fromDocumentComparison,
-      'fromImportedDocument': ?fromImportedDocument,
-      'postId': ?postId,
-      'suggestionAction': ?suggestionAction,
-      'updateTime': ?updateTime,
+      if (assigneeEmail != null) 'assigneeEmail': assigneeEmail,
+      if (author != null) 'author': author,
+      if (commentAction != null) 'commentAction': commentAction,
+      if (content != null) 'content': content,
+      if (contentHtml != null) 'contentHtml': contentHtml,
+      if (createTime != null) 'createTime': createTime,
+      if (deleted != null) 'deleted': deleted,
+      if (fromCopiedDocument != null) 'fromCopiedDocument': fromCopiedDocument,
+      if (fromDocumentComparison != null) 'fromDocumentComparison': fromDocumentComparison,
+      if (fromImportedDocument != null) 'fromImportedDocument': fromImportedDocument,
+      if (postId != null) 'postId': postId,
+      if (suggestionAction != null) 'suggestionAction': suggestionAction,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7796,10 +7783,10 @@ class PostAuthor {
     final me = this.me;
     final user = this.user;
     return {
-      'anonymous': ?anonymous,
-      'displayName': ?displayName,
-      'me': ?me,
-      'user': ?user,
+      if (anonymous != null) 'anonymous': anonymous,
+      if (displayName != null) 'displayName': displayName,
+      if (me != null) 'me': me,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -7851,10 +7838,10 @@ class Range {
     final startIndex = this.startIndex;
     final tabId = this.tabId;
     return {
-      'endIndex': ?endIndex,
-      'segmentId': ?segmentId,
-      'startIndex': ?startIndex,
-      'tabId': ?tabId,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (segmentId != null) 'segmentId': segmentId,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (tabId != null) 'tabId': tabId,
     };
   }
 }
@@ -7910,9 +7897,9 @@ class ReplaceAllTextRequest {
     final replaceText = this.replaceText;
     final tabsCriteria = this.tabsCriteria;
     return {
-      'containsText': ?containsText,
-      'replaceText': ?replaceText,
-      'tabsCriteria': ?tabsCriteria,
+      if (containsText != null) 'containsText': containsText,
+      if (replaceText != null) 'replaceText': replaceText,
+      if (tabsCriteria != null) 'tabsCriteria': tabsCriteria,
     };
   }
 }
@@ -7980,10 +7967,10 @@ class ReplaceImageRequest {
     final tabId = this.tabId;
     final uri = this.uri;
     return {
-      'imageObjectId': ?imageObjectId,
-      'imageReplaceMethod': ?imageReplaceMethod,
-      'tabId': ?tabId,
-      'uri': ?uri,
+      if (imageObjectId != null) 'imageObjectId': imageObjectId,
+      if (imageReplaceMethod != null) 'imageReplaceMethod': imageReplaceMethod,
+      if (tabId != null) 'tabId': tabId,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -8049,10 +8036,10 @@ class ReplaceNamedRangeContentRequest {
     final tabsCriteria = this.tabsCriteria;
     final text = this.text;
     return {
-      'namedRangeId': ?namedRangeId,
-      'namedRangeName': ?namedRangeName,
-      'tabsCriteria': ?tabsCriteria,
-      'text': ?text,
+      if (namedRangeId != null) 'namedRangeId': namedRangeId,
+      if (namedRangeName != null) 'namedRangeName': namedRangeName,
+      if (tabsCriteria != null) 'tabsCriteria': tabsCriteria,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -8633,59 +8620,59 @@ class Request {
     final updateTableRowStyle = this.updateTableRowStyle;
     final updateTextStyle = this.updateTextStyle;
     return {
-      'acceptSuggestion': ?acceptSuggestion,
-      'addCommentReply': ?addCommentReply,
-      'addDocumentTab': ?addDocumentTab,
-      'createDropdownDefinition': ?createDropdownDefinition,
-      'createFooter': ?createFooter,
-      'createFootnote': ?createFootnote,
-      'createHeader': ?createHeader,
-      'createNamedRange': ?createNamedRange,
-      'createParagraphBullets': ?createParagraphBullets,
-      'deleteComment': ?deleteComment,
-      'deleteCommentReply': ?deleteCommentReply,
-      'deleteContentRange': ?deleteContentRange,
-      'deleteDropdownDefinition': ?deleteDropdownDefinition,
-      'deleteFooter': ?deleteFooter,
-      'deleteHeader': ?deleteHeader,
-      'deleteNamedRange': ?deleteNamedRange,
-      'deleteParagraphBullets': ?deleteParagraphBullets,
-      'deletePositionedObject': ?deletePositionedObject,
-      'deleteSuggestion': ?deleteSuggestion,
-      'deleteTab': ?deleteTab,
-      'deleteTableColumn': ?deleteTableColumn,
-      'deleteTableRow': ?deleteTableRow,
-      'insertComment': ?insertComment,
-      'insertDate': ?insertDate,
-      'insertDropdown': ?insertDropdown,
-      'insertInlineImage': ?insertInlineImage,
-      'insertPageBreak': ?insertPageBreak,
-      'insertPerson': ?insertPerson,
-      'insertRichLink': ?insertRichLink,
-      'insertSectionBreak': ?insertSectionBreak,
-      'insertTable': ?insertTable,
-      'insertTableColumn': ?insertTableColumn,
-      'insertTableRow': ?insertTableRow,
-      'insertText': ?insertText,
-      'mergeTableCells': ?mergeTableCells,
-      'pinTableHeaderRows': ?pinTableHeaderRows,
-      'rejectSuggestion': ?rejectSuggestion,
-      'replaceAllText': ?replaceAllText,
-      'replaceImage': ?replaceImage,
-      'replaceNamedRangeContent': ?replaceNamedRangeContent,
-      'unmergeTableCells': ?unmergeTableCells,
-      'updateCommentPost': ?updateCommentPost,
-      'updateDocumentStyle': ?updateDocumentStyle,
-      'updateDocumentTabProperties': ?updateDocumentTabProperties,
-      'updateDropdownDefinitionProperties': ?updateDropdownDefinitionProperties,
-      'updateDropdownProperties': ?updateDropdownProperties,
-      'updateNamedStyle': ?updateNamedStyle,
-      'updateParagraphStyle': ?updateParagraphStyle,
-      'updateSectionStyle': ?updateSectionStyle,
-      'updateTableCellStyle': ?updateTableCellStyle,
-      'updateTableColumnProperties': ?updateTableColumnProperties,
-      'updateTableRowStyle': ?updateTableRowStyle,
-      'updateTextStyle': ?updateTextStyle,
+      if (acceptSuggestion != null) 'acceptSuggestion': acceptSuggestion,
+      if (addCommentReply != null) 'addCommentReply': addCommentReply,
+      if (addDocumentTab != null) 'addDocumentTab': addDocumentTab,
+      if (createDropdownDefinition != null) 'createDropdownDefinition': createDropdownDefinition,
+      if (createFooter != null) 'createFooter': createFooter,
+      if (createFootnote != null) 'createFootnote': createFootnote,
+      if (createHeader != null) 'createHeader': createHeader,
+      if (createNamedRange != null) 'createNamedRange': createNamedRange,
+      if (createParagraphBullets != null) 'createParagraphBullets': createParagraphBullets,
+      if (deleteComment != null) 'deleteComment': deleteComment,
+      if (deleteCommentReply != null) 'deleteCommentReply': deleteCommentReply,
+      if (deleteContentRange != null) 'deleteContentRange': deleteContentRange,
+      if (deleteDropdownDefinition != null) 'deleteDropdownDefinition': deleteDropdownDefinition,
+      if (deleteFooter != null) 'deleteFooter': deleteFooter,
+      if (deleteHeader != null) 'deleteHeader': deleteHeader,
+      if (deleteNamedRange != null) 'deleteNamedRange': deleteNamedRange,
+      if (deleteParagraphBullets != null) 'deleteParagraphBullets': deleteParagraphBullets,
+      if (deletePositionedObject != null) 'deletePositionedObject': deletePositionedObject,
+      if (deleteSuggestion != null) 'deleteSuggestion': deleteSuggestion,
+      if (deleteTab != null) 'deleteTab': deleteTab,
+      if (deleteTableColumn != null) 'deleteTableColumn': deleteTableColumn,
+      if (deleteTableRow != null) 'deleteTableRow': deleteTableRow,
+      if (insertComment != null) 'insertComment': insertComment,
+      if (insertDate != null) 'insertDate': insertDate,
+      if (insertDropdown != null) 'insertDropdown': insertDropdown,
+      if (insertInlineImage != null) 'insertInlineImage': insertInlineImage,
+      if (insertPageBreak != null) 'insertPageBreak': insertPageBreak,
+      if (insertPerson != null) 'insertPerson': insertPerson,
+      if (insertRichLink != null) 'insertRichLink': insertRichLink,
+      if (insertSectionBreak != null) 'insertSectionBreak': insertSectionBreak,
+      if (insertTable != null) 'insertTable': insertTable,
+      if (insertTableColumn != null) 'insertTableColumn': insertTableColumn,
+      if (insertTableRow != null) 'insertTableRow': insertTableRow,
+      if (insertText != null) 'insertText': insertText,
+      if (mergeTableCells != null) 'mergeTableCells': mergeTableCells,
+      if (pinTableHeaderRows != null) 'pinTableHeaderRows': pinTableHeaderRows,
+      if (rejectSuggestion != null) 'rejectSuggestion': rejectSuggestion,
+      if (replaceAllText != null) 'replaceAllText': replaceAllText,
+      if (replaceImage != null) 'replaceImage': replaceImage,
+      if (replaceNamedRangeContent != null) 'replaceNamedRangeContent': replaceNamedRangeContent,
+      if (unmergeTableCells != null) 'unmergeTableCells': unmergeTableCells,
+      if (updateCommentPost != null) 'updateCommentPost': updateCommentPost,
+      if (updateDocumentStyle != null) 'updateDocumentStyle': updateDocumentStyle,
+      if (updateDocumentTabProperties != null) 'updateDocumentTabProperties': updateDocumentTabProperties,
+      if (updateDropdownDefinitionProperties != null) 'updateDropdownDefinitionProperties': updateDropdownDefinitionProperties,
+      if (updateDropdownProperties != null) 'updateDropdownProperties': updateDropdownProperties,
+      if (updateNamedStyle != null) 'updateNamedStyle': updateNamedStyle,
+      if (updateParagraphStyle != null) 'updateParagraphStyle': updateParagraphStyle,
+      if (updateSectionStyle != null) 'updateSectionStyle': updateSectionStyle,
+      if (updateTableCellStyle != null) 'updateTableCellStyle': updateTableCellStyle,
+      if (updateTableColumnProperties != null) 'updateTableColumnProperties': updateTableColumnProperties,
+      if (updateTableRowStyle != null) 'updateTableRowStyle': updateTableRowStyle,
+      if (updateTextStyle != null) 'updateTextStyle': updateTextStyle,
     };
   }
 }
@@ -8825,18 +8812,18 @@ class Response {
     final insertInlineSheetsChart = this.insertInlineSheetsChart;
     final replaceAllText = this.replaceAllText;
     return {
-      'addCommentReply': ?addCommentReply,
-      'addDocumentTab': ?addDocumentTab,
-      'createDropdownDefinition': ?createDropdownDefinition,
-      'createFooter': ?createFooter,
-      'createFootnote': ?createFootnote,
-      'createHeader': ?createHeader,
-      'createNamedRange': ?createNamedRange,
-      'insertComment': ?insertComment,
-      'insertDropdown': ?insertDropdown,
-      'insertInlineImage': ?insertInlineImage,
-      'insertInlineSheetsChart': ?insertInlineSheetsChart,
-      'replaceAllText': ?replaceAllText,
+      if (addCommentReply != null) 'addCommentReply': addCommentReply,
+      if (addDocumentTab != null) 'addDocumentTab': addDocumentTab,
+      if (createDropdownDefinition != null) 'createDropdownDefinition': createDropdownDefinition,
+      if (createFooter != null) 'createFooter': createFooter,
+      if (createFootnote != null) 'createFootnote': createFootnote,
+      if (createHeader != null) 'createHeader': createHeader,
+      if (createNamedRange != null) 'createNamedRange': createNamedRange,
+      if (insertComment != null) 'insertComment': insertComment,
+      if (insertDropdown != null) 'insertDropdown': insertDropdown,
+      if (insertInlineImage != null) 'insertInlineImage': insertInlineImage,
+      if (insertInlineSheetsChart != null) 'insertInlineSheetsChart': insertInlineSheetsChart,
+      if (replaceAllText != null) 'replaceAllText': replaceAllText,
     };
   }
 }
@@ -8929,12 +8916,12 @@ class RichLink {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'richLinkId': ?richLinkId,
-      'richLinkProperties': ?richLinkProperties,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (richLinkId != null) 'richLinkId': richLinkId,
+      if (richLinkProperties != null) 'richLinkProperties': richLinkProperties,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -8969,7 +8956,7 @@ class RichLinkProperties {
     final mimeType = this.mimeType;
     final title = this.title;
     final uri = this.uri;
-    return {'mimeType': ?mimeType, 'title': ?title, 'uri': ?uri};
+    return {if (mimeType != null) 'mimeType': mimeType, if (title != null) 'title': title, if (uri != null) 'uri': uri};
   }
 }
 
@@ -9020,9 +9007,9 @@ class SectionBreak {
     final suggestedDeletionIds = this.suggestedDeletionIds;
     final suggestedInsertionIds = this.suggestedInsertionIds;
     return {
-      'sectionStyle': ?sectionStyle,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
+      if (sectionStyle != null) 'sectionStyle': sectionStyle,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
     };
   }
 }
@@ -9056,7 +9043,7 @@ class SectionColumnProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final paddingEnd = this.paddingEnd;
     final width = this.width;
-    return {'paddingEnd': ?paddingEnd, 'width': ?width};
+    return {if (paddingEnd != null) 'paddingEnd': paddingEnd, if (width != null) 'width': width};
   }
 }
 
@@ -9352,25 +9339,25 @@ class SectionStyle {
     final sectionType = this.sectionType;
     final useFirstPageHeaderFooter = this.useFirstPageHeaderFooter;
     return {
-      'columnProperties': ?columnProperties,
-      'columnSeparatorStyle': ?columnSeparatorStyle,
-      'contentDirection': ?contentDirection,
-      'defaultFooterId': ?defaultFooterId,
-      'defaultHeaderId': ?defaultHeaderId,
-      'evenPageFooterId': ?evenPageFooterId,
-      'evenPageHeaderId': ?evenPageHeaderId,
-      'firstPageFooterId': ?firstPageFooterId,
-      'firstPageHeaderId': ?firstPageHeaderId,
-      'flipPageOrientation': ?flipPageOrientation,
-      'marginBottom': ?marginBottom,
-      'marginFooter': ?marginFooter,
-      'marginHeader': ?marginHeader,
-      'marginLeft': ?marginLeft,
-      'marginRight': ?marginRight,
-      'marginTop': ?marginTop,
-      'pageNumberStart': ?pageNumberStart,
-      'sectionType': ?sectionType,
-      'useFirstPageHeaderFooter': ?useFirstPageHeaderFooter,
+      if (columnProperties != null) 'columnProperties': columnProperties,
+      if (columnSeparatorStyle != null) 'columnSeparatorStyle': columnSeparatorStyle,
+      if (contentDirection != null) 'contentDirection': contentDirection,
+      if (defaultFooterId != null) 'defaultFooterId': defaultFooterId,
+      if (defaultHeaderId != null) 'defaultHeaderId': defaultHeaderId,
+      if (evenPageFooterId != null) 'evenPageFooterId': evenPageFooterId,
+      if (evenPageHeaderId != null) 'evenPageHeaderId': evenPageHeaderId,
+      if (firstPageFooterId != null) 'firstPageFooterId': firstPageFooterId,
+      if (firstPageHeaderId != null) 'firstPageHeaderId': firstPageHeaderId,
+      if (flipPageOrientation != null) 'flipPageOrientation': flipPageOrientation,
+      if (marginBottom != null) 'marginBottom': marginBottom,
+      if (marginFooter != null) 'marginFooter': marginFooter,
+      if (marginHeader != null) 'marginHeader': marginHeader,
+      if (marginLeft != null) 'marginLeft': marginLeft,
+      if (marginRight != null) 'marginRight': marginRight,
+      if (marginTop != null) 'marginTop': marginTop,
+      if (pageNumberStart != null) 'pageNumberStart': pageNumberStart,
+      if (sectionType != null) 'sectionType': sectionType,
+      if (useFirstPageHeaderFooter != null) 'useFirstPageHeaderFooter': useFirstPageHeaderFooter,
     };
   }
 }
@@ -9393,7 +9380,7 @@ class Shading {
 
   core.Map<core.String, core.dynamic> toJson() {
     final backgroundColor = this.backgroundColor;
-    return {'backgroundColor': ?backgroundColor};
+    return {if (backgroundColor != null) 'backgroundColor': backgroundColor};
   }
 }
 
@@ -9415,7 +9402,7 @@ class ShadingSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final backgroundColorSuggested = this.backgroundColorSuggested;
-    return {'backgroundColorSuggested': ?backgroundColorSuggested};
+    return {if (backgroundColorSuggested != null) 'backgroundColorSuggested': backgroundColorSuggested};
   }
 }
 
@@ -9439,7 +9426,7 @@ class SheetsChartReference {
   core.Map<core.String, core.dynamic> toJson() {
     final chartId = this.chartId;
     final spreadsheetId = this.spreadsheetId;
-    return {'chartId': ?chartId, 'spreadsheetId': ?spreadsheetId};
+    return {if (chartId != null) 'chartId': chartId, if (spreadsheetId != null) 'spreadsheetId': spreadsheetId};
   }
 }
 
@@ -9469,8 +9456,8 @@ class SheetsChartReferenceSuggestionState {
     final chartIdSuggested = this.chartIdSuggested;
     final spreadsheetIdSuggested = this.spreadsheetIdSuggested;
     return {
-      'chartIdSuggested': ?chartIdSuggested,
-      'spreadsheetIdSuggested': ?spreadsheetIdSuggested,
+      if (chartIdSuggested != null) 'chartIdSuggested': chartIdSuggested,
+      if (spreadsheetIdSuggested != null) 'spreadsheetIdSuggested': spreadsheetIdSuggested,
     };
   }
 }
@@ -9502,7 +9489,7 @@ class Size {
   core.Map<core.String, core.dynamic> toJson() {
     final height = this.height;
     final width = this.width;
-    return {'height': ?height, 'width': ?width};
+    return {if (height != null) 'height': height, if (width != null) 'width': width};
   }
 }
 
@@ -9529,8 +9516,8 @@ class SizeSuggestionState {
     final heightSuggested = this.heightSuggested;
     final widthSuggested = this.widthSuggested;
     return {
-      'heightSuggested': ?heightSuggested,
-      'widthSuggested': ?widthSuggested,
+      if (heightSuggested != null) 'heightSuggested': heightSuggested,
+      if (widthSuggested != null) 'widthSuggested': widthSuggested,
     };
   }
 }
@@ -9601,12 +9588,12 @@ class StructuralElement {
     final table = this.table;
     final tableOfContents = this.tableOfContents;
     return {
-      'endIndex': ?endIndex,
-      'paragraph': ?paragraph,
-      'sectionBreak': ?sectionBreak,
-      'startIndex': ?startIndex,
-      'table': ?table,
-      'tableOfContents': ?tableOfContents,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (paragraph != null) 'paragraph': paragraph,
+      if (sectionBreak != null) 'sectionBreak': sectionBreak,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (table != null) 'table': table,
+      if (tableOfContents != null) 'tableOfContents': tableOfContents,
     };
   }
 }
@@ -9645,9 +9632,9 @@ class SubstringMatchCriteria {
     final searchByRegex = this.searchByRegex;
     final text = this.text;
     return {
-      'matchCase': ?matchCase,
-      'searchByRegex': ?searchByRegex,
-      'text': ?text,
+      if (matchCase != null) 'matchCase': matchCase,
+      if (searchByRegex != null) 'searchByRegex': searchByRegex,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -9684,7 +9671,7 @@ class SuggestedBullet {
   core.Map<core.String, core.dynamic> toJson() {
     final bullet = this.bullet;
     final bulletSuggestionState = this.bulletSuggestionState;
-    return {'bullet': ?bullet, 'bulletSuggestionState': ?bulletSuggestionState};
+    return {if (bullet != null) 'bullet': bullet, if (bulletSuggestionState != null) 'bulletSuggestionState': bulletSuggestionState};
   }
 }
 
@@ -9728,9 +9715,8 @@ class SuggestedDateElementProperties {
     final dateElementPropertiesSuggestionState =
         this.dateElementPropertiesSuggestionState;
     return {
-      'dateElementProperties': ?dateElementProperties,
-      'dateElementPropertiesSuggestionState':
-          ?dateElementPropertiesSuggestionState,
+      if (dateElementProperties != null) 'dateElementProperties': dateElementProperties,
+      if (dateElementPropertiesSuggestionState != null) 'dateElementPropertiesSuggestionState': dateElementPropertiesSuggestionState,
     };
   }
 }
@@ -9772,8 +9758,8 @@ class SuggestedDocumentStyle {
     final documentStyle = this.documentStyle;
     final documentStyleSuggestionState = this.documentStyleSuggestionState;
     return {
-      'documentStyle': ?documentStyle,
-      'documentStyleSuggestionState': ?documentStyleSuggestionState,
+      if (documentStyle != null) 'documentStyle': documentStyle,
+      if (documentStyleSuggestionState != null) 'documentStyleSuggestionState': documentStyleSuggestionState,
     };
   }
 }
@@ -9821,9 +9807,8 @@ class SuggestedDropdownDefinitionProperties {
     final dropdownDefinitionPropertiesSuggestionState =
         this.dropdownDefinitionPropertiesSuggestionState;
     return {
-      'dropdownDefinitionProperties': ?dropdownDefinitionProperties,
-      'dropdownDefinitionPropertiesSuggestionState':
-          ?dropdownDefinitionPropertiesSuggestionState,
+      if (dropdownDefinitionProperties != null) 'dropdownDefinitionProperties': dropdownDefinitionProperties,
+      if (dropdownDefinitionPropertiesSuggestionState != null) 'dropdownDefinitionPropertiesSuggestionState': dropdownDefinitionPropertiesSuggestionState,
     };
   }
 }
@@ -9868,8 +9853,8 @@ class SuggestedDropdownProperties {
     final dropdownPropertiesSuggestionState =
         this.dropdownPropertiesSuggestionState;
     return {
-      'dropdownProperties': ?dropdownProperties,
-      'dropdownPropertiesSuggestionState': ?dropdownPropertiesSuggestionState,
+      if (dropdownProperties != null) 'dropdownProperties': dropdownProperties,
+      if (dropdownPropertiesSuggestionState != null) 'dropdownPropertiesSuggestionState': dropdownPropertiesSuggestionState,
     };
   }
 }
@@ -9914,9 +9899,8 @@ class SuggestedInlineObjectProperties {
     final inlineObjectPropertiesSuggestionState =
         this.inlineObjectPropertiesSuggestionState;
     return {
-      'inlineObjectProperties': ?inlineObjectProperties,
-      'inlineObjectPropertiesSuggestionState':
-          ?inlineObjectPropertiesSuggestionState,
+      if (inlineObjectProperties != null) 'inlineObjectProperties': inlineObjectProperties,
+      if (inlineObjectPropertiesSuggestionState != null) 'inlineObjectPropertiesSuggestionState': inlineObjectPropertiesSuggestionState,
     };
   }
 }
@@ -9958,8 +9942,8 @@ class SuggestedListProperties {
     final listProperties = this.listProperties;
     final listPropertiesSuggestionState = this.listPropertiesSuggestionState;
     return {
-      'listProperties': ?listProperties,
-      'listPropertiesSuggestionState': ?listPropertiesSuggestionState,
+      if (listProperties != null) 'listProperties': listProperties,
+      if (listPropertiesSuggestionState != null) 'listPropertiesSuggestionState': listPropertiesSuggestionState,
     };
   }
 }
@@ -9998,8 +9982,8 @@ class SuggestedNamedStyles {
     final namedStyles = this.namedStyles;
     final namedStylesSuggestionState = this.namedStylesSuggestionState;
     return {
-      'namedStyles': ?namedStyles,
-      'namedStylesSuggestionState': ?namedStylesSuggestionState,
+      if (namedStyles != null) 'namedStyles': namedStyles,
+      if (namedStylesSuggestionState != null) 'namedStylesSuggestionState': namedStylesSuggestionState,
     };
   }
 }
@@ -10041,8 +10025,8 @@ class SuggestedParagraphStyle {
     final paragraphStyle = this.paragraphStyle;
     final paragraphStyleSuggestionState = this.paragraphStyleSuggestionState;
     return {
-      'paragraphStyle': ?paragraphStyle,
-      'paragraphStyleSuggestionState': ?paragraphStyleSuggestionState,
+      if (paragraphStyle != null) 'paragraphStyle': paragraphStyle,
+      if (paragraphStyleSuggestionState != null) 'paragraphStyleSuggestionState': paragraphStyleSuggestionState,
     };
   }
 }
@@ -10090,9 +10074,8 @@ class SuggestedPositionedObjectProperties {
     final positionedObjectPropertiesSuggestionState =
         this.positionedObjectPropertiesSuggestionState;
     return {
-      'positionedObjectProperties': ?positionedObjectProperties,
-      'positionedObjectPropertiesSuggestionState':
-          ?positionedObjectPropertiesSuggestionState,
+      if (positionedObjectProperties != null) 'positionedObjectProperties': positionedObjectProperties,
+      if (positionedObjectPropertiesSuggestionState != null) 'positionedObjectPropertiesSuggestionState': positionedObjectPropertiesSuggestionState,
     };
   }
 }
@@ -10134,8 +10117,8 @@ class SuggestedTableCellStyle {
     final tableCellStyle = this.tableCellStyle;
     final tableCellStyleSuggestionState = this.tableCellStyleSuggestionState;
     return {
-      'tableCellStyle': ?tableCellStyle,
-      'tableCellStyleSuggestionState': ?tableCellStyleSuggestionState,
+      if (tableCellStyle != null) 'tableCellStyle': tableCellStyle,
+      if (tableCellStyleSuggestionState != null) 'tableCellStyleSuggestionState': tableCellStyleSuggestionState,
     };
   }
 }
@@ -10177,8 +10160,8 @@ class SuggestedTableRowStyle {
     final tableRowStyle = this.tableRowStyle;
     final tableRowStyleSuggestionState = this.tableRowStyleSuggestionState;
     return {
-      'tableRowStyle': ?tableRowStyle,
-      'tableRowStyleSuggestionState': ?tableRowStyleSuggestionState,
+      if (tableRowStyle != null) 'tableRowStyle': tableRowStyle,
+      if (tableRowStyleSuggestionState != null) 'tableRowStyleSuggestionState': tableRowStyleSuggestionState,
     };
   }
 }
@@ -10216,8 +10199,8 @@ class SuggestedTextStyle {
     final textStyle = this.textStyle;
     final textStyleSuggestionState = this.textStyleSuggestionState;
     return {
-      'textStyle': ?textStyle,
-      'textStyleSuggestionState': ?textStyleSuggestionState,
+      if (textStyle != null) 'textStyle': textStyle,
+      if (textStyleSuggestionState != null) 'textStyleSuggestionState': textStyleSuggestionState,
     };
   }
 }
@@ -10274,11 +10257,11 @@ class SuggestionResponse {
     final rejectedSuggestionIds = this.rejectedSuggestionIds;
     final updatedSummarySuggestionIds = this.updatedSummarySuggestionIds;
     return {
-      'acceptedSuggestionIds': ?acceptedSuggestionIds,
-      'createdSuggestionIds': ?createdSuggestionIds,
-      'deletedSuggestionIds': ?deletedSuggestionIds,
-      'rejectedSuggestionIds': ?rejectedSuggestionIds,
-      'updatedSummarySuggestionIds': ?updatedSummarySuggestionIds,
+      if (acceptedSuggestionIds != null) 'acceptedSuggestionIds': acceptedSuggestionIds,
+      if (createdSuggestionIds != null) 'createdSuggestionIds': createdSuggestionIds,
+      if (deletedSuggestionIds != null) 'deletedSuggestionIds': deletedSuggestionIds,
+      if (rejectedSuggestionIds != null) 'rejectedSuggestionIds': rejectedSuggestionIds,
+      if (updatedSummarySuggestionIds != null) 'updatedSummarySuggestionIds': updatedSummarySuggestionIds,
     };
   }
 }
@@ -10351,12 +10334,12 @@ class SuggestionThread {
     final summaryHtml = this.summaryHtml;
     final summaryText = this.summaryText;
     return {
-      'headPost': ?headPost,
-      'replies': ?replies,
-      'status': ?status,
-      'suggestionId': ?suggestionId,
-      'summaryHtml': ?summaryHtml,
-      'summaryText': ?summaryText,
+      if (headPost != null) 'headPost': headPost,
+      if (replies != null) 'replies': replies,
+      if (status != null) 'status': status,
+      if (suggestionId != null) 'suggestionId': suggestionId,
+      if (summaryHtml != null) 'summaryHtml': summaryHtml,
+      if (summaryText != null) 'summaryText': summaryText,
     };
   }
 }
@@ -10399,9 +10382,9 @@ class Tab {
     final documentTab = this.documentTab;
     final tabProperties = this.tabProperties;
     return {
-      'childTabs': ?childTabs,
-      'documentTab': ?documentTab,
-      'tabProperties': ?tabProperties,
+      if (childTabs != null) 'childTabs': childTabs,
+      if (documentTab != null) 'documentTab': documentTab,
+      if (tabProperties != null) 'tabProperties': tabProperties,
     };
   }
 }
@@ -10469,12 +10452,12 @@ class TabProperties {
     final tabId = this.tabId;
     final title = this.title;
     return {
-      'iconEmoji': ?iconEmoji,
-      'index': ?index,
-      'nestingLevel': ?nestingLevel,
-      'parentTabId': ?parentTabId,
-      'tabId': ?tabId,
-      'title': ?title,
+      if (iconEmoji != null) 'iconEmoji': iconEmoji,
+      if (index != null) 'index': index,
+      if (nestingLevel != null) 'nestingLevel': nestingLevel,
+      if (parentTabId != null) 'parentTabId': parentTabId,
+      if (tabId != null) 'tabId': tabId,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -10511,7 +10494,7 @@ class TabStop {
   core.Map<core.String, core.dynamic> toJson() {
     final alignment = this.alignment;
     final offset = this.offset;
-    return {'alignment': ?alignment, 'offset': ?offset};
+    return {if (alignment != null) 'alignment': alignment, if (offset != null) 'offset': offset};
   }
 }
 
@@ -10584,12 +10567,12 @@ class Table {
     final tableRows = this.tableRows;
     final tableStyle = this.tableStyle;
     return {
-      'columns': ?columns,
-      'rows': ?rows,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'tableRows': ?tableRows,
-      'tableStyle': ?tableStyle,
+      if (columns != null) 'columns': columns,
+      if (rows != null) 'rows': rows,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (tableRows != null) 'tableRows': tableRows,
+      if (tableStyle != null) 'tableStyle': tableStyle,
     };
   }
 }
@@ -10677,13 +10660,13 @@ class TableCell {
     final suggestedTableCellStyleChanges = this.suggestedTableCellStyleChanges;
     final tableCellStyle = this.tableCellStyle;
     return {
-      'content': ?content,
-      'endIndex': ?endIndex,
-      'startIndex': ?startIndex,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTableCellStyleChanges': ?suggestedTableCellStyleChanges,
-      'tableCellStyle': ?tableCellStyle,
+      if (content != null) 'content': content,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTableCellStyleChanges != null) 'suggestedTableCellStyleChanges': suggestedTableCellStyleChanges,
+      if (tableCellStyle != null) 'tableCellStyle': tableCellStyle,
     };
   }
 }
@@ -10733,7 +10716,7 @@ class TableCellBorder {
     final color = this.color;
     final dashStyle = this.dashStyle;
     final width = this.width;
-    return {'color': ?color, 'dashStyle': ?dashStyle, 'width': ?width};
+    return {if (color != null) 'color': color, if (dashStyle != null) 'dashStyle': dashStyle, if (width != null) 'width': width};
   }
 }
 
@@ -10771,9 +10754,9 @@ class TableCellLocation {
     final rowIndex = this.rowIndex;
     final tableStartLocation = this.tableStartLocation;
     return {
-      'columnIndex': ?columnIndex,
-      'rowIndex': ?rowIndex,
-      'tableStartLocation': ?tableStartLocation,
+      if (columnIndex != null) 'columnIndex': columnIndex,
+      if (rowIndex != null) 'rowIndex': rowIndex,
+      if (tableStartLocation != null) 'tableStartLocation': tableStartLocation,
     };
   }
 }
@@ -10917,18 +10900,18 @@ class TableCellStyle {
     final paddingTop = this.paddingTop;
     final rowSpan = this.rowSpan;
     return {
-      'backgroundColor': ?backgroundColor,
-      'borderBottom': ?borderBottom,
-      'borderLeft': ?borderLeft,
-      'borderRight': ?borderRight,
-      'borderTop': ?borderTop,
-      'columnSpan': ?columnSpan,
-      'contentAlignment': ?contentAlignment,
-      'paddingBottom': ?paddingBottom,
-      'paddingLeft': ?paddingLeft,
-      'paddingRight': ?paddingRight,
-      'paddingTop': ?paddingTop,
-      'rowSpan': ?rowSpan,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (borderBottom != null) 'borderBottom': borderBottom,
+      if (borderLeft != null) 'borderLeft': borderLeft,
+      if (borderRight != null) 'borderRight': borderRight,
+      if (borderTop != null) 'borderTop': borderTop,
+      if (columnSpan != null) 'columnSpan': columnSpan,
+      if (contentAlignment != null) 'contentAlignment': contentAlignment,
+      if (paddingBottom != null) 'paddingBottom': paddingBottom,
+      if (paddingLeft != null) 'paddingLeft': paddingLeft,
+      if (paddingRight != null) 'paddingRight': paddingRight,
+      if (paddingTop != null) 'paddingTop': paddingTop,
+      if (rowSpan != null) 'rowSpan': rowSpan,
     };
   }
 }
@@ -11021,18 +11004,18 @@ class TableCellStyleSuggestionState {
     final paddingTopSuggested = this.paddingTopSuggested;
     final rowSpanSuggested = this.rowSpanSuggested;
     return {
-      'backgroundColorSuggested': ?backgroundColorSuggested,
-      'borderBottomSuggested': ?borderBottomSuggested,
-      'borderLeftSuggested': ?borderLeftSuggested,
-      'borderRightSuggested': ?borderRightSuggested,
-      'borderTopSuggested': ?borderTopSuggested,
-      'columnSpanSuggested': ?columnSpanSuggested,
-      'contentAlignmentSuggested': ?contentAlignmentSuggested,
-      'paddingBottomSuggested': ?paddingBottomSuggested,
-      'paddingLeftSuggested': ?paddingLeftSuggested,
-      'paddingRightSuggested': ?paddingRightSuggested,
-      'paddingTopSuggested': ?paddingTopSuggested,
-      'rowSpanSuggested': ?rowSpanSuggested,
+      if (backgroundColorSuggested != null) 'backgroundColorSuggested': backgroundColorSuggested,
+      if (borderBottomSuggested != null) 'borderBottomSuggested': borderBottomSuggested,
+      if (borderLeftSuggested != null) 'borderLeftSuggested': borderLeftSuggested,
+      if (borderRightSuggested != null) 'borderRightSuggested': borderRightSuggested,
+      if (borderTopSuggested != null) 'borderTopSuggested': borderTopSuggested,
+      if (columnSpanSuggested != null) 'columnSpanSuggested': columnSpanSuggested,
+      if (contentAlignmentSuggested != null) 'contentAlignmentSuggested': contentAlignmentSuggested,
+      if (paddingBottomSuggested != null) 'paddingBottomSuggested': paddingBottomSuggested,
+      if (paddingLeftSuggested != null) 'paddingLeftSuggested': paddingLeftSuggested,
+      if (paddingRightSuggested != null) 'paddingRightSuggested': paddingRightSuggested,
+      if (paddingTopSuggested != null) 'paddingTopSuggested': paddingTopSuggested,
+      if (rowSpanSuggested != null) 'rowSpanSuggested': rowSpanSuggested,
     };
   }
 }
@@ -11070,7 +11053,7 @@ class TableColumnProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final width = this.width;
     final widthType = this.widthType;
-    return {'width': ?width, 'widthType': ?widthType};
+    return {if (width != null) 'width': width, if (widthType != null) 'widthType': widthType};
   }
 }
 
@@ -11118,9 +11101,9 @@ class TableOfContents {
     final suggestedDeletionIds = this.suggestedDeletionIds;
     final suggestedInsertionIds = this.suggestedInsertionIds;
     return {
-      'content': ?content,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
+      if (content != null) 'content': content,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
     };
   }
 }
@@ -11162,9 +11145,9 @@ class TableRange {
     final rowSpan = this.rowSpan;
     final tableCellLocation = this.tableCellLocation;
     return {
-      'columnSpan': ?columnSpan,
-      'rowSpan': ?rowSpan,
-      'tableCellLocation': ?tableCellLocation,
+      if (columnSpan != null) 'columnSpan': columnSpan,
+      if (rowSpan != null) 'rowSpan': rowSpan,
+      if (tableCellLocation != null) 'tableCellLocation': tableCellLocation,
     };
   }
 }
@@ -11254,13 +11237,13 @@ class TableRow {
     final tableCells = this.tableCells;
     final tableRowStyle = this.tableRowStyle;
     return {
-      'endIndex': ?endIndex,
-      'startIndex': ?startIndex,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTableRowStyleChanges': ?suggestedTableRowStyleChanges,
-      'tableCells': ?tableCells,
-      'tableRowStyle': ?tableRowStyle,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTableRowStyleChanges != null) 'suggestedTableRowStyleChanges': suggestedTableRowStyleChanges,
+      if (tableCells != null) 'tableCells': tableCells,
+      if (tableRowStyle != null) 'tableRowStyle': tableRowStyle,
     };
   }
 }
@@ -11298,9 +11281,9 @@ class TableRowStyle {
     final preventOverflow = this.preventOverflow;
     final tableHeader = this.tableHeader;
     return {
-      'minRowHeight': ?minRowHeight,
-      'preventOverflow': ?preventOverflow,
-      'tableHeader': ?tableHeader,
+      if (minRowHeight != null) 'minRowHeight': minRowHeight,
+      if (preventOverflow != null) 'preventOverflow': preventOverflow,
+      if (tableHeader != null) 'tableHeader': tableHeader,
     };
   }
 }
@@ -11320,7 +11303,7 @@ class TableRowStyleSuggestionState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final minRowHeightSuggested = this.minRowHeightSuggested;
-    return {'minRowHeightSuggested': ?minRowHeightSuggested};
+    return {if (minRowHeightSuggested != null) 'minRowHeightSuggested': minRowHeightSuggested};
   }
 }
 
@@ -11348,7 +11331,7 @@ class TableStyle {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableColumnProperties = this.tableColumnProperties;
-    return {'tableColumnProperties': ?tableColumnProperties};
+    return {if (tableColumnProperties != null) 'tableColumnProperties': tableColumnProperties};
   }
 }
 
@@ -11368,7 +11351,7 @@ class TabsCriteria {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tabIds = this.tabIds;
-    return {'tabIds': ?tabIds};
+    return {if (tabIds != null) 'tabIds': tabIds};
   }
 }
 
@@ -11440,11 +11423,11 @@ class TextRun {
     final suggestedTextStyleChanges = this.suggestedTextStyleChanges;
     final textStyle = this.textStyle;
     return {
-      'content': ?content,
-      'suggestedDeletionIds': ?suggestedDeletionIds,
-      'suggestedInsertionIds': ?suggestedInsertionIds,
-      'suggestedTextStyleChanges': ?suggestedTextStyleChanges,
-      'textStyle': ?textStyle,
+      if (content != null) 'content': content,
+      if (suggestedDeletionIds != null) 'suggestedDeletionIds': suggestedDeletionIds,
+      if (suggestedInsertionIds != null) 'suggestedInsertionIds': suggestedInsertionIds,
+      if (suggestedTextStyleChanges != null) 'suggestedTextStyleChanges': suggestedTextStyleChanges,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -11597,17 +11580,17 @@ class TextStyle {
     final underline = this.underline;
     final weightedFontFamily = this.weightedFontFamily;
     return {
-      'backgroundColor': ?backgroundColor,
-      'baselineOffset': ?baselineOffset,
-      'bold': ?bold,
-      'fontSize': ?fontSize,
-      'foregroundColor': ?foregroundColor,
-      'italic': ?italic,
-      'link': ?link,
-      'smallCaps': ?smallCaps,
-      'strikethrough': ?strikethrough,
-      'underline': ?underline,
-      'weightedFontFamily': ?weightedFontFamily,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (baselineOffset != null) 'baselineOffset': baselineOffset,
+      if (bold != null) 'bold': bold,
+      if (fontSize != null) 'fontSize': fontSize,
+      if (foregroundColor != null) 'foregroundColor': foregroundColor,
+      if (italic != null) 'italic': italic,
+      if (link != null) 'link': link,
+      if (smallCaps != null) 'smallCaps': smallCaps,
+      if (strikethrough != null) 'strikethrough': strikethrough,
+      if (underline != null) 'underline': underline,
+      if (weightedFontFamily != null) 'weightedFontFamily': weightedFontFamily,
     };
   }
 }
@@ -11695,17 +11678,17 @@ class TextStyleSuggestionState {
     final underlineSuggested = this.underlineSuggested;
     final weightedFontFamilySuggested = this.weightedFontFamilySuggested;
     return {
-      'backgroundColorSuggested': ?backgroundColorSuggested,
-      'baselineOffsetSuggested': ?baselineOffsetSuggested,
-      'boldSuggested': ?boldSuggested,
-      'fontSizeSuggested': ?fontSizeSuggested,
-      'foregroundColorSuggested': ?foregroundColorSuggested,
-      'italicSuggested': ?italicSuggested,
-      'linkSuggested': ?linkSuggested,
-      'smallCapsSuggested': ?smallCapsSuggested,
-      'strikethroughSuggested': ?strikethroughSuggested,
-      'underlineSuggested': ?underlineSuggested,
-      'weightedFontFamilySuggested': ?weightedFontFamilySuggested,
+      if (backgroundColorSuggested != null) 'backgroundColorSuggested': backgroundColorSuggested,
+      if (baselineOffsetSuggested != null) 'baselineOffsetSuggested': baselineOffsetSuggested,
+      if (boldSuggested != null) 'boldSuggested': boldSuggested,
+      if (fontSizeSuggested != null) 'fontSizeSuggested': fontSizeSuggested,
+      if (foregroundColorSuggested != null) 'foregroundColorSuggested': foregroundColorSuggested,
+      if (italicSuggested != null) 'italicSuggested': italicSuggested,
+      if (linkSuggested != null) 'linkSuggested': linkSuggested,
+      if (smallCapsSuggested != null) 'smallCapsSuggested': smallCapsSuggested,
+      if (strikethroughSuggested != null) 'strikethroughSuggested': strikethroughSuggested,
+      if (underlineSuggested != null) 'underlineSuggested': underlineSuggested,
+      if (weightedFontFamilySuggested != null) 'weightedFontFamilySuggested': weightedFontFamilySuggested,
     };
   }
 }
@@ -11735,7 +11718,7 @@ class UnmergeTableCellsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableRange = this.tableRange;
-    return {'tableRange': ?tableRange};
+    return {if (tableRange != null) 'tableRange': tableRange};
   }
 }
 
@@ -11782,10 +11765,10 @@ class UpdateCommentPostRequest {
     final postId = this.postId;
     final suggestionId = this.suggestionId;
     return {
-      'commentId': ?commentId,
-      'content': ?content,
-      'postId': ?postId,
-      'suggestionId': ?suggestionId,
+      if (commentId != null) 'commentId': commentId,
+      if (content != null) 'content': content,
+      if (postId != null) 'postId': postId,
+      if (suggestionId != null) 'suggestionId': suggestionId,
     };
   }
 }
@@ -11835,9 +11818,9 @@ class UpdateDocumentStyleRequest {
     final fields = this.fields;
     final tabId = this.tabId;
     return {
-      'documentStyle': ?documentStyle,
-      'fields': ?fields,
-      'tabId': ?tabId,
+      if (documentStyle != null) 'documentStyle': documentStyle,
+      if (fields != null) 'fields': fields,
+      if (tabId != null) 'tabId': tabId,
     };
   }
 }
@@ -11869,7 +11852,7 @@ class UpdateDocumentTabPropertiesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final tabProperties = this.tabProperties;
-    return {'fields': ?fields, 'tabProperties': ?tabProperties};
+    return {if (fields != null) 'fields': fields, if (tabProperties != null) 'tabProperties': tabProperties};
   }
 }
 
@@ -11948,11 +11931,11 @@ class UpdateDropdownDefinitionPropertiesRequest {
     final selectedOptionIdReplacements = this.selectedOptionIdReplacements;
     final tabId = this.tabId;
     return {
-      'dropdownDefinitionId': ?dropdownDefinitionId,
-      'dropdownDefinitionProperties': ?dropdownDefinitionProperties,
-      'fields': ?fields,
-      'selectedOptionIdReplacements': ?selectedOptionIdReplacements,
-      'tabId': ?tabId,
+      if (dropdownDefinitionId != null) 'dropdownDefinitionId': dropdownDefinitionId,
+      if (dropdownDefinitionProperties != null) 'dropdownDefinitionProperties': dropdownDefinitionProperties,
+      if (fields != null) 'fields': fields,
+      if (selectedOptionIdReplacements != null) 'selectedOptionIdReplacements': selectedOptionIdReplacements,
+      if (tabId != null) 'tabId': tabId,
     };
   }
 }
@@ -12010,10 +11993,10 @@ class UpdateDropdownPropertiesRequest {
     final fields = this.fields;
     final tabId = this.tabId;
     return {
-      'dropdownId': ?dropdownId,
-      'dropdownProperties': ?dropdownProperties,
-      'fields': ?fields,
-      'tabId': ?tabId,
+      if (dropdownId != null) 'dropdownId': dropdownId,
+      if (dropdownProperties != null) 'dropdownProperties': dropdownProperties,
+      if (fields != null) 'fields': fields,
+      if (tabId != null) 'tabId': tabId,
     };
   }
 }
@@ -12059,7 +12042,7 @@ class UpdateNamedStyleRequest {
     final fields = this.fields;
     final namedStyle = this.namedStyle;
     final tabId = this.tabId;
-    return {'fields': ?fields, 'namedStyle': ?namedStyle, 'tabId': ?tabId};
+    return {if (fields != null) 'fields': fields, if (namedStyle != null) 'namedStyle': namedStyle, if (tabId != null) 'tabId': tabId};
   }
 }
 
@@ -12107,9 +12090,9 @@ class UpdateParagraphStyleRequest {
     final paragraphStyle = this.paragraphStyle;
     final range = this.range;
     return {
-      'fields': ?fields,
-      'paragraphStyle': ?paragraphStyle,
-      'range': ?range,
+      if (fields != null) 'fields': fields,
+      if (paragraphStyle != null) 'paragraphStyle': paragraphStyle,
+      if (range != null) 'range': range,
     };
   }
 }
@@ -12158,7 +12141,7 @@ class UpdateSectionStyleRequest {
     final fields = this.fields;
     final range = this.range;
     final sectionStyle = this.sectionStyle;
-    return {'fields': ?fields, 'range': ?range, 'sectionStyle': ?sectionStyle};
+    return {if (fields != null) 'fields': fields, if (range != null) 'range': range, if (sectionStyle != null) 'sectionStyle': sectionStyle};
   }
 }
 
@@ -12227,10 +12210,10 @@ class UpdateTableCellStyleRequest {
     final tableRange = this.tableRange;
     final tableStartLocation = this.tableStartLocation;
     return {
-      'fields': ?fields,
-      'tableCellStyle': ?tableCellStyle,
-      'tableRange': ?tableRange,
-      'tableStartLocation': ?tableStartLocation,
+      if (fields != null) 'fields': fields,
+      if (tableCellStyle != null) 'tableCellStyle': tableCellStyle,
+      if (tableRange != null) 'tableRange': tableRange,
+      if (tableStartLocation != null) 'tableStartLocation': tableStartLocation,
     };
   }
 }
@@ -12292,10 +12275,10 @@ class UpdateTableColumnPropertiesRequest {
     final tableColumnProperties = this.tableColumnProperties;
     final tableStartLocation = this.tableStartLocation;
     return {
-      'columnIndices': ?columnIndices,
-      'fields': ?fields,
-      'tableColumnProperties': ?tableColumnProperties,
-      'tableStartLocation': ?tableStartLocation,
+      if (columnIndices != null) 'columnIndices': columnIndices,
+      if (fields != null) 'fields': fields,
+      if (tableColumnProperties != null) 'tableColumnProperties': tableColumnProperties,
+      if (tableStartLocation != null) 'tableStartLocation': tableStartLocation,
     };
   }
 }
@@ -12353,10 +12336,10 @@ class UpdateTableRowStyleRequest {
     final tableRowStyle = this.tableRowStyle;
     final tableStartLocation = this.tableStartLocation;
     return {
-      'fields': ?fields,
-      'rowIndices': ?rowIndices,
-      'tableRowStyle': ?tableRowStyle,
-      'tableStartLocation': ?tableStartLocation,
+      if (fields != null) 'fields': fields,
+      if (rowIndices != null) 'rowIndices': rowIndices,
+      if (tableRowStyle != null) 'tableRowStyle': tableRowStyle,
+      if (tableStartLocation != null) 'tableStartLocation': tableStartLocation,
     };
   }
 }
@@ -12409,7 +12392,7 @@ class UpdateTextStyleRequest {
     final fields = this.fields;
     final range = this.range;
     final textStyle = this.textStyle;
-    return {'fields': ?fields, 'range': ?range, 'textStyle': ?textStyle};
+    return {if (fields != null) 'fields': fields, if (range != null) 'range': range, if (textStyle != null) 'textStyle': textStyle};
   }
 }
 
@@ -12451,7 +12434,7 @@ class WeightedFontFamily {
   core.Map<core.String, core.dynamic> toJson() {
     final fontFamily = this.fontFamily;
     final weight = this.weight;
-    return {'fontFamily': ?fontFamily, 'weight': ?weight};
+    return {if (fontFamily != null) 'fontFamily': fontFamily, if (weight != null) 'weight': weight};
   }
 }
 
@@ -12511,9 +12494,9 @@ class WriteControl {
     final targetRevisionId = this.targetRevisionId;
     final writeMode = this.writeMode;
     return {
-      'requiredRevisionId': ?requiredRevisionId,
-      'targetRevisionId': ?targetRevisionId,
-      'writeMode': ?writeMode,
+      if (requiredRevisionId != null) 'requiredRevisionId': requiredRevisionId,
+      if (targetRevisionId != null) 'targetRevisionId': targetRevisionId,
+      if (writeMode != null) 'writeMode': writeMode,
     };
   }
 }

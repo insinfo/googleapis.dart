@@ -44,13 +44,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Android Management API provides remote enterprise management of Android
@@ -151,13 +151,11 @@ class EnterprisesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'agreementAccepted': ?agreementAccepted == null
-          ? null
-          : ['${agreementAccepted}'],
-      'enterpriseToken': ?enterpriseToken == null ? null : [enterpriseToken],
-      'projectId': ?projectId == null ? null : [projectId],
-      'signupUrlName': ?signupUrlName == null ? null : [signupUrlName],
-      'fields': ?$fields == null ? null : [$fields],
+      if (agreementAccepted != null) 'agreementAccepted': ['${agreementAccepted}'],
+      if (enterpriseToken != null) 'enterpriseToken': [enterpriseToken],
+      if (projectId != null) 'projectId': [projectId],
+      if (signupUrlName != null) 'signupUrlName': [signupUrlName],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/enterprises';
@@ -198,7 +196,7 @@ class EnterprisesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -244,7 +242,7 @@ class EnterprisesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -281,7 +279,7 @@ class EnterprisesResource {
   /// this method will complete with the same error.
   async.Future<Enterprise> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -336,11 +334,11 @@ class EnterprisesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'projectId': ?projectId == null ? null : [projectId],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (projectId != null) 'projectId': [projectId],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/enterprises';
@@ -388,8 +386,8 @@ class EnterprisesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -440,8 +438,8 @@ class EnterprisesApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -501,11 +499,9 @@ class EnterprisesDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'wipeDataFlags': ?wipeDataFlags,
-      'wipeReasonMessage': ?wipeReasonMessage == null
-          ? null
-          : [wipeReasonMessage],
-      'fields': ?$fields == null ? null : [$fields],
+      if (wipeDataFlags != null) 'wipeDataFlags': wipeDataFlags,
+      if (wipeReasonMessage != null) 'wipeReasonMessage': [wipeReasonMessage],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -540,7 +536,7 @@ class EnterprisesDevicesResource {
   /// this method will complete with the same error.
   async.Future<Device> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -583,7 +579,7 @@ class EnterprisesDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':issueCommand';
@@ -631,9 +627,9 @@ class EnterprisesDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/devices';
@@ -679,8 +675,8 @@ class EnterprisesDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -730,7 +726,7 @@ class EnterprisesDevicesOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> cancel(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -766,7 +762,7 @@ class EnterprisesDevicesOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -822,13 +818,11 @@ class EnterprisesDevicesOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -881,7 +875,7 @@ class EnterprisesEnrollmentTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/enrollmentTokens';
@@ -919,7 +913,7 @@ class EnterprisesEnrollmentTokensResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -961,7 +955,7 @@ class EnterprisesEnrollmentTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1015,9 +1009,9 @@ class EnterprisesEnrollmentTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/enrollmentTokens';
@@ -1073,7 +1067,7 @@ class EnterprisesMigrationTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/migrationTokens';
@@ -1112,7 +1106,7 @@ class EnterprisesMigrationTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1162,9 +1156,9 @@ class EnterprisesMigrationTokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/migrationTokens';
@@ -1209,7 +1203,7 @@ class EnterprisesPoliciesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1242,7 +1236,7 @@ class EnterprisesPoliciesResource {
   /// this method will complete with the same error.
   async.Future<Policy> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1286,9 +1280,9 @@ class EnterprisesPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -1331,7 +1325,7 @@ class EnterprisesPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1379,8 +1373,8 @@ class EnterprisesPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1422,7 +1416,7 @@ class EnterprisesPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1472,7 +1466,7 @@ class EnterprisesWebAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/webApps';
@@ -1506,7 +1500,7 @@ class EnterprisesWebAppsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1539,7 +1533,7 @@ class EnterprisesWebAppsResource {
   /// this method will complete with the same error.
   async.Future<WebApp> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1583,9 +1577,9 @@ class EnterprisesWebAppsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/webApps';
@@ -1631,8 +1625,8 @@ class EnterprisesWebAppsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1681,7 +1675,7 @@ class EnterprisesWebTokensResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/webTokens';
@@ -1725,7 +1719,7 @@ class ProvisioningInfoResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1792,11 +1786,11 @@ class SignupUrlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'adminEmail': ?adminEmail == null ? null : [adminEmail],
-      'allowedDomains': ?allowedDomains,
-      'callbackUrl': ?callbackUrl == null ? null : [callbackUrl],
-      'projectId': ?projectId == null ? null : [projectId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (adminEmail != null) 'adminEmail': [adminEmail],
+      if (allowedDomains != null) 'allowedDomains': allowedDomains,
+      if (callbackUrl != null) 'callbackUrl': [callbackUrl],
+      if (projectId != null) 'projectId': [projectId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/signupUrls';
@@ -1844,8 +1838,8 @@ class AddEsimParams {
     final activationCode = this.activationCode;
     final activationState = this.activationState;
     return {
-      'activationCode': ?activationCode,
-      'activationState': ?activationState,
+      if (activationCode != null) 'activationCode': activationCode,
+      if (activationState != null) 'activationState': activationState,
     };
   }
 }
@@ -2023,14 +2017,13 @@ class AdvancedSecurityOverrides {
         this.personalAppsThatCanReadWorkNotifications;
     final untrustedAppsPolicy = this.untrustedAppsPolicy;
     return {
-      'commonCriteriaMode': ?commonCriteriaMode,
-      'contentProtectionPolicy': ?contentProtectionPolicy,
-      'developerSettings': ?developerSettings,
-      'googlePlayProtectVerifyApps': ?googlePlayProtectVerifyApps,
-      'mtePolicy': ?mtePolicy,
-      'personalAppsThatCanReadWorkNotifications':
-          ?personalAppsThatCanReadWorkNotifications,
-      'untrustedAppsPolicy': ?untrustedAppsPolicy,
+      if (commonCriteriaMode != null) 'commonCriteriaMode': commonCriteriaMode,
+      if (contentProtectionPolicy != null) 'contentProtectionPolicy': contentProtectionPolicy,
+      if (developerSettings != null) 'developerSettings': developerSettings,
+      if (googlePlayProtectVerifyApps != null) 'googlePlayProtectVerifyApps': googlePlayProtectVerifyApps,
+      if (mtePolicy != null) 'mtePolicy': mtePolicy,
+      if (personalAppsThatCanReadWorkNotifications != null) 'personalAppsThatCanReadWorkNotifications': personalAppsThatCanReadWorkNotifications,
+      if (untrustedAppsPolicy != null) 'untrustedAppsPolicy': untrustedAppsPolicy,
     };
   }
 }
@@ -2054,7 +2047,7 @@ class AlwaysOnVpnPackage {
   core.Map<core.String, core.dynamic> toJson() {
     final lockdownEnabled = this.lockdownEnabled;
     final packageName = this.packageName;
-    return {'lockdownEnabled': ?lockdownEnabled, 'packageName': ?packageName};
+    return {if (lockdownEnabled != null) 'lockdownEnabled': lockdownEnabled, if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -2076,7 +2069,7 @@ class ApiLevelCondition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final minApiLevel = this.minApiLevel;
-    return {'minApiLevel': ?minApiLevel};
+    return {if (minApiLevel != null) 'minApiLevel': minApiLevel};
   }
 }
 
@@ -2142,7 +2135,7 @@ class ApnPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final apnSettings = this.apnSettings;
     final overrideApns = this.overrideApns;
-    return {'apnSettings': ?apnSettings, 'overrideApns': ?overrideApns};
+    return {if (apnSettings != null) 'apnSettings': apnSettings, if (overrideApns != null) 'overrideApns': overrideApns};
   }
 }
 
@@ -2407,26 +2400,26 @@ class ApnSetting {
     final roamingProtocol = this.roamingProtocol;
     final username = this.username;
     return {
-      'alwaysOnSetting': ?alwaysOnSetting,
-      'apn': ?apn,
-      'apnTypes': ?apnTypes,
-      'authType': ?authType,
-      'carrierId': ?carrierId,
-      'displayName': ?displayName,
-      'mmsProxyAddress': ?mmsProxyAddress,
-      'mmsProxyPort': ?mmsProxyPort,
-      'mmsc': ?mmsc,
-      'mtuV4': ?mtuV4,
-      'mtuV6': ?mtuV6,
-      'mvnoType': ?mvnoType,
-      'networkTypes': ?networkTypes,
-      'numericOperatorId': ?numericOperatorId,
-      'password': ?password,
-      'protocol': ?protocol,
-      'proxyAddress': ?proxyAddress,
-      'proxyPort': ?proxyPort,
-      'roamingProtocol': ?roamingProtocol,
-      'username': ?username,
+      if (alwaysOnSetting != null) 'alwaysOnSetting': alwaysOnSetting,
+      if (apn != null) 'apn': apn,
+      if (apnTypes != null) 'apnTypes': apnTypes,
+      if (authType != null) 'authType': authType,
+      if (carrierId != null) 'carrierId': carrierId,
+      if (displayName != null) 'displayName': displayName,
+      if (mmsProxyAddress != null) 'mmsProxyAddress': mmsProxyAddress,
+      if (mmsProxyPort != null) 'mmsProxyPort': mmsProxyPort,
+      if (mmsc != null) 'mmsc': mmsc,
+      if (mtuV4 != null) 'mtuV4': mtuV4,
+      if (mtuV6 != null) 'mtuV6': mtuV6,
+      if (mvnoType != null) 'mvnoType': mvnoType,
+      if (networkTypes != null) 'networkTypes': networkTypes,
+      if (numericOperatorId != null) 'numericOperatorId': numericOperatorId,
+      if (password != null) 'password': password,
+      if (protocol != null) 'protocol': protocol,
+      if (proxyAddress != null) 'proxyAddress': proxyAddress,
+      if (proxyPort != null) 'proxyPort': proxyPort,
+      if (roamingProtocol != null) 'roamingProtocol': roamingProtocol,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -2454,7 +2447,7 @@ class AppTrackInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final trackAlias = this.trackAlias;
     final trackId = this.trackId;
-    return {'trackAlias': ?trackAlias, 'trackId': ?trackId};
+    return {if (trackAlias != null) 'trackAlias': trackAlias, if (trackId != null) 'trackId': trackId};
   }
 }
 
@@ -2502,10 +2495,10 @@ class AppVersion {
     final versionCode = this.versionCode;
     final versionString = this.versionString;
     return {
-      'production': ?production,
-      'trackIds': ?trackIds,
-      'versionCode': ?versionCode,
-      'versionString': ?versionString,
+      if (production != null) 'production': production,
+      if (trackIds != null) 'trackIds': trackIds,
+      if (versionCode != null) 'versionCode': versionCode,
+      if (versionString != null) 'versionString': versionString,
     };
   }
 }
@@ -2718,28 +2711,28 @@ class Application {
     final title = this.title;
     final updateTime = this.updateTime;
     return {
-      'appPricing': ?appPricing,
-      'appTracks': ?appTracks,
-      'appVersions': ?appVersions,
-      'author': ?author,
-      'availableCountries': ?availableCountries,
-      'category': ?category,
-      'contentRating': ?contentRating,
-      'description': ?description,
-      'distributionChannel': ?distributionChannel,
-      'features': ?features,
-      'fullDescription': ?fullDescription,
-      'iconUrl': ?iconUrl,
-      'managedProperties': ?managedProperties,
-      'minAndroidSdkVersion': ?minAndroidSdkVersion,
-      'name': ?name,
-      'permissions': ?permissions,
-      'playStoreUrl': ?playStoreUrl,
-      'recentChanges': ?recentChanges,
-      'screenshotUrls': ?screenshotUrls,
-      'smallIconUrl': ?smallIconUrl,
-      'title': ?title,
-      'updateTime': ?updateTime,
+      if (appPricing != null) 'appPricing': appPricing,
+      if (appTracks != null) 'appTracks': appTracks,
+      if (appVersions != null) 'appVersions': appVersions,
+      if (author != null) 'author': author,
+      if (availableCountries != null) 'availableCountries': availableCountries,
+      if (category != null) 'category': category,
+      if (contentRating != null) 'contentRating': contentRating,
+      if (description != null) 'description': description,
+      if (distributionChannel != null) 'distributionChannel': distributionChannel,
+      if (features != null) 'features': features,
+      if (fullDescription != null) 'fullDescription': fullDescription,
+      if (iconUrl != null) 'iconUrl': iconUrl,
+      if (managedProperties != null) 'managedProperties': managedProperties,
+      if (minAndroidSdkVersion != null) 'minAndroidSdkVersion': minAndroidSdkVersion,
+      if (name != null) 'name': name,
+      if (permissions != null) 'permissions': permissions,
+      if (playStoreUrl != null) 'playStoreUrl': playStoreUrl,
+      if (recentChanges != null) 'recentChanges': recentChanges,
+      if (screenshotUrls != null) 'screenshotUrls': screenshotUrls,
+      if (smallIconUrl != null) 'smallIconUrl': smallIconUrl,
+      if (title != null) 'title': title,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2775,7 +2768,7 @@ class ApplicationEvent {
   core.Map<core.String, core.dynamic> toJson() {
     final createTime = this.createTime;
     final eventType = this.eventType;
-    return {'createTime': ?createTime, 'eventType': ?eventType};
+    return {if (createTime != null) 'createTime': createTime, if (eventType != null) 'eventType': eventType};
   }
 }
 
@@ -2811,9 +2804,9 @@ class ApplicationPermission {
     final name = this.name;
     final permissionId = this.permissionId;
     return {
-      'description': ?description,
-      'name': ?name,
-      'permissionId': ?permissionId,
+      if (description != null) 'description': description,
+      if (name != null) 'name': name,
+      if (permissionId != null) 'permissionId': permissionId,
     };
   }
 }
@@ -3323,30 +3316,30 @@ class ApplicationPolicy {
     final userControlSettings = this.userControlSettings;
     final workProfileWidgets = this.workProfileWidgets;
     return {
-      'accessibleTrackIds': ?accessibleTrackIds,
-      'alwaysOnVpnLockdownExemption': ?alwaysOnVpnLockdownExemption,
-      'autoUpdateMode': ?autoUpdateMode,
-      'connectedWorkAndPersonalApp': ?connectedWorkAndPersonalApp,
-      'credentialProviderPolicy': ?credentialProviderPolicy,
-      'customAppConfig': ?customAppConfig,
-      'defaultPermissionPolicy': ?defaultPermissionPolicy,
-      'delegatedScopes': ?delegatedScopes,
-      'disabled': ?disabled,
-      'extensionConfig': ?extensionConfig,
-      'installConstraint': ?installConstraint,
-      'installPriority': ?installPriority,
-      'installType': ?installType,
-      'lockTaskAllowed': ?lockTaskAllowed,
-      'managedConfiguration': ?managedConfiguration,
-      'managedConfigurationTemplate': ?managedConfigurationTemplate,
-      'minimumVersionCode': ?minimumVersionCode,
-      'packageName': ?packageName,
-      'permissionGrants': ?permissionGrants,
-      'preferentialNetworkId': ?preferentialNetworkId,
-      'roles': ?roles,
-      'signingKeyCerts': ?signingKeyCerts,
-      'userControlSettings': ?userControlSettings,
-      'workProfileWidgets': ?workProfileWidgets,
+      if (accessibleTrackIds != null) 'accessibleTrackIds': accessibleTrackIds,
+      if (alwaysOnVpnLockdownExemption != null) 'alwaysOnVpnLockdownExemption': alwaysOnVpnLockdownExemption,
+      if (autoUpdateMode != null) 'autoUpdateMode': autoUpdateMode,
+      if (connectedWorkAndPersonalApp != null) 'connectedWorkAndPersonalApp': connectedWorkAndPersonalApp,
+      if (credentialProviderPolicy != null) 'credentialProviderPolicy': credentialProviderPolicy,
+      if (customAppConfig != null) 'customAppConfig': customAppConfig,
+      if (defaultPermissionPolicy != null) 'defaultPermissionPolicy': defaultPermissionPolicy,
+      if (delegatedScopes != null) 'delegatedScopes': delegatedScopes,
+      if (disabled != null) 'disabled': disabled,
+      if (extensionConfig != null) 'extensionConfig': extensionConfig,
+      if (installConstraint != null) 'installConstraint': installConstraint,
+      if (installPriority != null) 'installPriority': installPriority,
+      if (installType != null) 'installType': installType,
+      if (lockTaskAllowed != null) 'lockTaskAllowed': lockTaskAllowed,
+      if (managedConfiguration != null) 'managedConfiguration': managedConfiguration,
+      if (managedConfigurationTemplate != null) 'managedConfigurationTemplate': managedConfigurationTemplate,
+      if (minimumVersionCode != null) 'minimumVersionCode': minimumVersionCode,
+      if (packageName != null) 'packageName': packageName,
+      if (permissionGrants != null) 'permissionGrants': permissionGrants,
+      if (preferentialNetworkId != null) 'preferentialNetworkId': preferentialNetworkId,
+      if (roles != null) 'roles': roles,
+      if (signingKeyCerts != null) 'signingKeyCerts': signingKeyCerts,
+      if (userControlSettings != null) 'userControlSettings': userControlSettings,
+      if (workProfileWidgets != null) 'workProfileWidgets': workProfileWidgets,
     };
   }
 }
@@ -3379,7 +3372,7 @@ class ApplicationPolicyChange {
   core.Map<core.String, core.dynamic> toJson() {
     final application = this.application;
     final updateMask = this.updateMask;
-    return {'application': ?application, 'updateMask': ?updateMask};
+    return {if (application != null) 'application': application, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -3529,19 +3522,19 @@ class ApplicationReport {
     final versionCode = this.versionCode;
     final versionName = this.versionName;
     return {
-      'applicationSource': ?applicationSource,
-      'displayName': ?displayName,
-      'events': ?events,
-      'installerPackageName': ?installerPackageName,
-      'keyedAppStates': ?keyedAppStates,
-      'packageName': ?packageName,
-      'packageSha256Hash': ?packageSha256Hash,
-      'signingKeyCertFingerprints': ?signingKeyCertFingerprints,
-      'signingKeyCerts': ?signingKeyCerts,
-      'state': ?state,
-      'userFacingType': ?userFacingType,
-      'versionCode': ?versionCode,
-      'versionName': ?versionName,
+      if (applicationSource != null) 'applicationSource': applicationSource,
+      if (displayName != null) 'displayName': displayName,
+      if (events != null) 'events': events,
+      if (installerPackageName != null) 'installerPackageName': installerPackageName,
+      if (keyedAppStates != null) 'keyedAppStates': keyedAppStates,
+      if (packageName != null) 'packageName': packageName,
+      if (packageSha256Hash != null) 'packageSha256Hash': packageSha256Hash,
+      if (signingKeyCertFingerprints != null) 'signingKeyCertFingerprints': signingKeyCertFingerprints,
+      if (signingKeyCerts != null) 'signingKeyCerts': signingKeyCerts,
+      if (state != null) 'state': state,
+      if (userFacingType != null) 'userFacingType': userFacingType,
+      if (versionCode != null) 'versionCode': versionCode,
+      if (versionName != null) 'versionName': versionName,
     };
   }
 }
@@ -3558,7 +3551,7 @@ class ApplicationReportingSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final includeRemovedApps = this.includeRemovedApps;
-    return {'includeRemovedApps': ?includeRemovedApps};
+    return {if (includeRemovedApps != null) 'includeRemovedApps': includeRemovedApps};
   }
 }
 
@@ -3592,7 +3585,7 @@ class ApplicationSigningKeyCert {
     final signingKeyCertFingerprintSha256 =
         this.signingKeyCertFingerprintSha256;
     return {
-      'signingKeyCertFingerprintSha256': ?signingKeyCertFingerprintSha256,
+      if (signingKeyCertFingerprintSha256 != null) 'signingKeyCertFingerprintSha256': signingKeyCertFingerprintSha256,
     };
   }
 }
@@ -3634,7 +3627,7 @@ class BlockAction {
   core.Map<core.String, core.dynamic> toJson() {
     final blockAfterDays = this.blockAfterDays;
     final blockScope = this.blockScope;
-    return {'blockAfterDays': ?blockAfterDays, 'blockScope': ?blockScope};
+    return {if (blockAfterDays != null) 'blockAfterDays': blockAfterDays, if (blockScope != null) 'blockScope': blockScope};
   }
 }
 
@@ -3696,9 +3689,9 @@ class ChoosePrivateKeyRule {
     final privateKeyAlias = this.privateKeyAlias;
     final urlPattern = this.urlPattern;
     return {
-      'packageNames': ?packageNames,
-      'privateKeyAlias': ?privateKeyAlias,
-      'urlPattern': ?urlPattern,
+      if (packageNames != null) 'packageNames': packageNames,
+      if (privateKeyAlias != null) 'privateKeyAlias': privateKeyAlias,
+      if (urlPattern != null) 'urlPattern': urlPattern,
     };
   }
 }
@@ -3721,7 +3714,7 @@ class ClearAppsDataParams {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageNames = this.packageNames;
-    return {'packageNames': ?packageNames};
+    return {if (packageNames != null) 'packageNames': packageNames};
   }
 }
 
@@ -3749,7 +3742,7 @@ class ClearAppsDataStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -4070,25 +4063,25 @@ class Command {
     final userName = this.userName;
     final wipeParams = this.wipeParams;
     return {
-      'addEsimParams': ?addEsimParams,
-      'clearAppsDataParams': ?clearAppsDataParams,
-      'clearAppsDataStatus': ?clearAppsDataStatus,
-      'createTime': ?createTime,
-      'duration': ?duration,
-      'errorCode': ?errorCode,
-      'esimStatus': ?esimStatus,
-      'newPassword': ?newPassword,
-      'removeEsimParams': ?removeEsimParams,
-      'requestDeviceInfoParams': ?requestDeviceInfoParams,
-      'requestDeviceInfoStatus': ?requestDeviceInfoStatus,
-      'resetPasswordFlags': ?resetPasswordFlags,
-      'startLostModeParams': ?startLostModeParams,
-      'startLostModeStatus': ?startLostModeStatus,
-      'stopLostModeParams': ?stopLostModeParams,
-      'stopLostModeStatus': ?stopLostModeStatus,
-      'type': ?type,
-      'userName': ?userName,
-      'wipeParams': ?wipeParams,
+      if (addEsimParams != null) 'addEsimParams': addEsimParams,
+      if (clearAppsDataParams != null) 'clearAppsDataParams': clearAppsDataParams,
+      if (clearAppsDataStatus != null) 'clearAppsDataStatus': clearAppsDataStatus,
+      if (createTime != null) 'createTime': createTime,
+      if (duration != null) 'duration': duration,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (esimStatus != null) 'esimStatus': esimStatus,
+      if (newPassword != null) 'newPassword': newPassword,
+      if (removeEsimParams != null) 'removeEsimParams': removeEsimParams,
+      if (requestDeviceInfoParams != null) 'requestDeviceInfoParams': requestDeviceInfoParams,
+      if (requestDeviceInfoStatus != null) 'requestDeviceInfoStatus': requestDeviceInfoStatus,
+      if (resetPasswordFlags != null) 'resetPasswordFlags': resetPasswordFlags,
+      if (startLostModeParams != null) 'startLostModeParams': startLostModeParams,
+      if (startLostModeStatus != null) 'startLostModeStatus': startLostModeStatus,
+      if (stopLostModeParams != null) 'stopLostModeParams': stopLostModeParams,
+      if (stopLostModeStatus != null) 'stopLostModeStatus': stopLostModeStatus,
+      if (type != null) 'type': type,
+      if (userName != null) 'userName': userName,
+      if (wipeParams != null) 'wipeParams': wipeParams,
     };
   }
 }
@@ -4145,8 +4138,8 @@ class CommonCriteriaModeInfo {
     final policySignatureVerificationStatus =
         this.policySignatureVerificationStatus;
     return {
-      'commonCriteriaModeStatus': ?commonCriteriaModeStatus,
-      'policySignatureVerificationStatus': ?policySignatureVerificationStatus,
+      if (commonCriteriaModeStatus != null) 'commonCriteriaModeStatus': commonCriteriaModeStatus,
+      if (policySignatureVerificationStatus != null) 'policySignatureVerificationStatus': policySignatureVerificationStatus,
     };
   }
 }
@@ -4213,10 +4206,10 @@ class ComplianceRule {
     final nonComplianceDetailCondition = this.nonComplianceDetailCondition;
     final packageNamesToDisable = this.packageNamesToDisable;
     return {
-      'apiLevelCondition': ?apiLevelCondition,
-      'disableApps': ?disableApps,
-      'nonComplianceDetailCondition': ?nonComplianceDetailCondition,
-      'packageNamesToDisable': ?packageNamesToDisable,
+      if (apiLevelCondition != null) 'apiLevelCondition': apiLevelCondition,
+      if (disableApps != null) 'disableApps': disableApps,
+      if (nonComplianceDetailCondition != null) 'nonComplianceDetailCondition': nonComplianceDetailCondition,
+      if (packageNamesToDisable != null) 'packageNamesToDisable': packageNamesToDisable,
     };
   }
 }
@@ -4285,13 +4278,13 @@ class ContactInfo {
     final euRepresentativeName = this.euRepresentativeName;
     final euRepresentativePhone = this.euRepresentativePhone;
     return {
-      'contactEmail': ?contactEmail,
-      'dataProtectionOfficerEmail': ?dataProtectionOfficerEmail,
-      'dataProtectionOfficerName': ?dataProtectionOfficerName,
-      'dataProtectionOfficerPhone': ?dataProtectionOfficerPhone,
-      'euRepresentativeEmail': ?euRepresentativeEmail,
-      'euRepresentativeName': ?euRepresentativeName,
-      'euRepresentativePhone': ?euRepresentativePhone,
+      if (contactEmail != null) 'contactEmail': contactEmail,
+      if (dataProtectionOfficerEmail != null) 'dataProtectionOfficerEmail': dataProtectionOfficerEmail,
+      if (dataProtectionOfficerName != null) 'dataProtectionOfficerName': dataProtectionOfficerName,
+      if (dataProtectionOfficerPhone != null) 'dataProtectionOfficerPhone': dataProtectionOfficerPhone,
+      if (euRepresentativeEmail != null) 'euRepresentativeEmail': euRepresentativeEmail,
+      if (euRepresentativeName != null) 'euRepresentativeName': euRepresentativeName,
+      if (euRepresentativePhone != null) 'euRepresentativePhone': euRepresentativePhone,
     };
   }
 }
@@ -4329,9 +4322,9 @@ class ContentProviderEndpoint {
     final signingCertsSha256 = this.signingCertsSha256;
     final uri = this.uri;
     return {
-      'packageName': ?packageName,
-      'signingCertsSha256': ?signingCertsSha256,
-      'uri': ?uri,
+      if (packageName != null) 'packageName': packageName,
+      if (signingCertsSha256 != null) 'signingCertsSha256': signingCertsSha256,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -4415,9 +4408,9 @@ class CrossDevicePolicies {
     final nearbyNotificationStreaming = this.nearbyNotificationStreaming;
     final taskContinuityHandoff = this.taskContinuityHandoff;
     return {
-      'nearbyAppStreaming': ?nearbyAppStreaming,
-      'nearbyNotificationStreaming': ?nearbyNotificationStreaming,
-      'taskContinuityHandoff': ?taskContinuityHandoff,
+      if (nearbyAppStreaming != null) 'nearbyAppStreaming': nearbyAppStreaming,
+      if (nearbyNotificationStreaming != null) 'nearbyNotificationStreaming': nearbyNotificationStreaming,
+      if (taskContinuityHandoff != null) 'taskContinuityHandoff': taskContinuityHandoff,
     };
   }
 }
@@ -4592,13 +4585,12 @@ class CrossProfilePolicies {
         this.showWorkContactsInPersonalProfile;
     final workProfileWidgetsDefault = this.workProfileWidgetsDefault;
     return {
-      'crossProfileAppFunctions': ?crossProfileAppFunctions,
-      'crossProfileCopyPaste': ?crossProfileCopyPaste,
-      'crossProfileDataSharing': ?crossProfileDataSharing,
-      'exemptionsToShowWorkContactsInPersonalProfile':
-          ?exemptionsToShowWorkContactsInPersonalProfile,
-      'showWorkContactsInPersonalProfile': ?showWorkContactsInPersonalProfile,
-      'workProfileWidgetsDefault': ?workProfileWidgetsDefault,
+      if (crossProfileAppFunctions != null) 'crossProfileAppFunctions': crossProfileAppFunctions,
+      if (crossProfileCopyPaste != null) 'crossProfileCopyPaste': crossProfileCopyPaste,
+      if (crossProfileDataSharing != null) 'crossProfileDataSharing': crossProfileDataSharing,
+      if (exemptionsToShowWorkContactsInPersonalProfile != null) 'exemptionsToShowWorkContactsInPersonalProfile': exemptionsToShowWorkContactsInPersonalProfile,
+      if (showWorkContactsInPersonalProfile != null) 'showWorkContactsInPersonalProfile': showWorkContactsInPersonalProfile,
+      if (workProfileWidgetsDefault != null) 'workProfileWidgetsDefault': workProfileWidgetsDefault,
     };
   }
 }
@@ -4625,7 +4617,7 @@ class CustomAppConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userUninstallSettings = this.userUninstallSettings;
-    return {'userUninstallSettings': ?userUninstallSettings};
+    return {if (userUninstallSettings != null) 'userUninstallSettings': userUninstallSettings};
   }
 }
 
@@ -4656,7 +4648,7 @@ class DefaultApplication {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageName = this.packageName;
-    return {'packageName': ?packageName};
+    return {if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -4690,7 +4682,7 @@ class DefaultApplicationContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final defaultApplicationScope = this.defaultApplicationScope;
-    return {'defaultApplicationScope': ?defaultApplicationScope};
+    return {if (defaultApplicationScope != null) 'defaultApplicationScope': defaultApplicationScope};
   }
 }
 
@@ -4785,9 +4777,9 @@ class DefaultApplicationInfo {
     final defaultApplicationType = this.defaultApplicationType;
     final packageName = this.packageName;
     return {
-      'defaultApplicationSettingAttempts': ?defaultApplicationSettingAttempts,
-      'defaultApplicationType': ?defaultApplicationType,
-      'packageName': ?packageName,
+      if (defaultApplicationSettingAttempts != null) 'defaultApplicationSettingAttempts': defaultApplicationSettingAttempts,
+      if (defaultApplicationType != null) 'defaultApplicationType': defaultApplicationType,
+      if (packageName != null) 'packageName': packageName,
     };
   }
 }
@@ -4911,9 +4903,9 @@ class DefaultApplicationSetting {
     final defaultApplicationType = this.defaultApplicationType;
     final defaultApplications = this.defaultApplications;
     return {
-      'defaultApplicationScopes': ?defaultApplicationScopes,
-      'defaultApplicationType': ?defaultApplicationType,
-      'defaultApplications': ?defaultApplications,
+      if (defaultApplicationScopes != null) 'defaultApplicationScopes': defaultApplicationScopes,
+      if (defaultApplicationType != null) 'defaultApplicationType': defaultApplicationType,
+      if (defaultApplications != null) 'defaultApplications': defaultApplications,
     };
   }
 }
@@ -4950,7 +4942,7 @@ class DefaultApplicationSettingAttempt {
   core.Map<core.String, core.dynamic> toJson() {
     final attemptOutcome = this.attemptOutcome;
     final packageName = this.packageName;
-    return {'attemptOutcome': ?attemptOutcome, 'packageName': ?packageName};
+    return {if (attemptOutcome != null) 'attemptOutcome': attemptOutcome, if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -5423,43 +5415,43 @@ class Device {
     final user = this.user;
     final userName = this.userName;
     return {
-      'apiLevel': ?apiLevel,
-      'applicationReports': ?applicationReports,
-      'appliedPasswordPolicies': ?appliedPasswordPolicies,
-      'appliedPolicyName': ?appliedPolicyName,
-      'appliedPolicyVersion': ?appliedPolicyVersion,
-      'appliedState': ?appliedState,
-      'commonCriteriaModeInfo': ?commonCriteriaModeInfo,
-      'defaultApplicationInfo': ?defaultApplicationInfo,
-      'deviceSettings': ?deviceSettings,
-      'disabledReason': ?disabledReason,
-      'displays': ?displays,
-      'dpcMigrationInfo': ?dpcMigrationInfo,
-      'enrollmentTime': ?enrollmentTime,
-      'enrollmentTokenData': ?enrollmentTokenData,
-      'enrollmentTokenName': ?enrollmentTokenName,
-      'hardwareInfo': ?hardwareInfo,
-      'hardwareStatusSamples': ?hardwareStatusSamples,
-      'lastPolicyComplianceReportTime': ?lastPolicyComplianceReportTime,
-      'lastPolicySyncTime': ?lastPolicySyncTime,
-      'lastStatusReportTime': ?lastStatusReportTime,
-      'managementMode': ?managementMode,
-      'memoryEvents': ?memoryEvents,
-      'memoryInfo': ?memoryInfo,
-      'name': ?name,
-      'networkInfo': ?networkInfo,
-      'nonComplianceDetails': ?nonComplianceDetails,
-      'ownership': ?ownership,
-      'policyCompliant': ?policyCompliant,
-      'policyName': ?policyName,
-      'powerManagementEvents': ?powerManagementEvents,
-      'previousDeviceNames': ?previousDeviceNames,
-      'securityPosture': ?securityPosture,
-      'softwareInfo': ?softwareInfo,
-      'state': ?state,
-      'systemProperties': ?systemProperties,
-      'user': ?user,
-      'userName': ?userName,
+      if (apiLevel != null) 'apiLevel': apiLevel,
+      if (applicationReports != null) 'applicationReports': applicationReports,
+      if (appliedPasswordPolicies != null) 'appliedPasswordPolicies': appliedPasswordPolicies,
+      if (appliedPolicyName != null) 'appliedPolicyName': appliedPolicyName,
+      if (appliedPolicyVersion != null) 'appliedPolicyVersion': appliedPolicyVersion,
+      if (appliedState != null) 'appliedState': appliedState,
+      if (commonCriteriaModeInfo != null) 'commonCriteriaModeInfo': commonCriteriaModeInfo,
+      if (defaultApplicationInfo != null) 'defaultApplicationInfo': defaultApplicationInfo,
+      if (deviceSettings != null) 'deviceSettings': deviceSettings,
+      if (disabledReason != null) 'disabledReason': disabledReason,
+      if (displays != null) 'displays': displays,
+      if (dpcMigrationInfo != null) 'dpcMigrationInfo': dpcMigrationInfo,
+      if (enrollmentTime != null) 'enrollmentTime': enrollmentTime,
+      if (enrollmentTokenData != null) 'enrollmentTokenData': enrollmentTokenData,
+      if (enrollmentTokenName != null) 'enrollmentTokenName': enrollmentTokenName,
+      if (hardwareInfo != null) 'hardwareInfo': hardwareInfo,
+      if (hardwareStatusSamples != null) 'hardwareStatusSamples': hardwareStatusSamples,
+      if (lastPolicyComplianceReportTime != null) 'lastPolicyComplianceReportTime': lastPolicyComplianceReportTime,
+      if (lastPolicySyncTime != null) 'lastPolicySyncTime': lastPolicySyncTime,
+      if (lastStatusReportTime != null) 'lastStatusReportTime': lastStatusReportTime,
+      if (managementMode != null) 'managementMode': managementMode,
+      if (memoryEvents != null) 'memoryEvents': memoryEvents,
+      if (memoryInfo != null) 'memoryInfo': memoryInfo,
+      if (name != null) 'name': name,
+      if (networkInfo != null) 'networkInfo': networkInfo,
+      if (nonComplianceDetails != null) 'nonComplianceDetails': nonComplianceDetails,
+      if (ownership != null) 'ownership': ownership,
+      if (policyCompliant != null) 'policyCompliant': policyCompliant,
+      if (policyName != null) 'policyName': policyName,
+      if (powerManagementEvents != null) 'powerManagementEvents': powerManagementEvents,
+      if (previousDeviceNames != null) 'previousDeviceNames': previousDeviceNames,
+      if (securityPosture != null) 'securityPosture': securityPosture,
+      if (softwareInfo != null) 'softwareInfo': softwareInfo,
+      if (state != null) 'state': state,
+      if (systemProperties != null) 'systemProperties': systemProperties,
+      if (user != null) 'user': user,
+      if (userName != null) 'userName': userName,
     };
   }
 }
@@ -5682,16 +5674,16 @@ class DeviceConnectivityManagement {
     final wifiRoamingPolicy = this.wifiRoamingPolicy;
     final wifiSsidPolicy = this.wifiSsidPolicy;
     return {
-      'apnPolicy': ?apnPolicy,
-      'bluetoothSharing': ?bluetoothSharing,
-      'configureWifi': ?configureWifi,
-      'preferentialNetworkServiceSettings': ?preferentialNetworkServiceSettings,
-      'privateDnsSettings': ?privateDnsSettings,
-      'tetheringSettings': ?tetheringSettings,
-      'usbDataAccess': ?usbDataAccess,
-      'wifiDirectSettings': ?wifiDirectSettings,
-      'wifiRoamingPolicy': ?wifiRoamingPolicy,
-      'wifiSsidPolicy': ?wifiSsidPolicy,
+      if (apnPolicy != null) 'apnPolicy': apnPolicy,
+      if (bluetoothSharing != null) 'bluetoothSharing': bluetoothSharing,
+      if (configureWifi != null) 'configureWifi': configureWifi,
+      if (preferentialNetworkServiceSettings != null) 'preferentialNetworkServiceSettings': preferentialNetworkServiceSettings,
+      if (privateDnsSettings != null) 'privateDnsSettings': privateDnsSettings,
+      if (tetheringSettings != null) 'tetheringSettings': tetheringSettings,
+      if (usbDataAccess != null) 'usbDataAccess': usbDataAccess,
+      if (wifiDirectSettings != null) 'wifiDirectSettings': wifiDirectSettings,
+      if (wifiRoamingPolicy != null) 'wifiRoamingPolicy': wifiRoamingPolicy,
+      if (wifiSsidPolicy != null) 'wifiSsidPolicy': wifiSsidPolicy,
     };
   }
 }
@@ -5854,13 +5846,13 @@ class DeviceRadioState {
     final userInitiatedAddEsimSettings = this.userInitiatedAddEsimSettings;
     final wifiState = this.wifiState;
     return {
-      'airplaneModeState': ?airplaneModeState,
-      'cellularTwoGState': ?cellularTwoGState,
-      'minimumWifiSecurityLevel': ?minimumWifiSecurityLevel,
-      'nfc': ?nfc,
-      'ultraWidebandState': ?ultraWidebandState,
-      'userInitiatedAddEsimSettings': ?userInitiatedAddEsimSettings,
-      'wifiState': ?wifiState,
+      if (airplaneModeState != null) 'airplaneModeState': airplaneModeState,
+      if (cellularTwoGState != null) 'cellularTwoGState': cellularTwoGState,
+      if (minimumWifiSecurityLevel != null) 'minimumWifiSecurityLevel': minimumWifiSecurityLevel,
+      if (nfc != null) 'nfc': nfc,
+      if (ultraWidebandState != null) 'ultraWidebandState': ultraWidebandState,
+      if (userInitiatedAddEsimSettings != null) 'userInitiatedAddEsimSettings': userInitiatedAddEsimSettings,
+      if (wifiState != null) 'wifiState': wifiState,
     };
   }
 }
@@ -5935,13 +5927,13 @@ class DeviceSettings {
     final unknownSourcesEnabled = this.unknownSourcesEnabled;
     final verifyAppsEnabled = this.verifyAppsEnabled;
     return {
-      'adbEnabled': ?adbEnabled,
-      'developmentSettingsEnabled': ?developmentSettingsEnabled,
-      'encryptionStatus': ?encryptionStatus,
-      'isDeviceSecure': ?isDeviceSecure,
-      'isEncrypted': ?isEncrypted,
-      'unknownSourcesEnabled': ?unknownSourcesEnabled,
-      'verifyAppsEnabled': ?verifyAppsEnabled,
+      if (adbEnabled != null) 'adbEnabled': adbEnabled,
+      if (developmentSettingsEnabled != null) 'developmentSettingsEnabled': developmentSettingsEnabled,
+      if (encryptionStatus != null) 'encryptionStatus': encryptionStatus,
+      if (isDeviceSecure != null) 'isDeviceSecure': isDeviceSecure,
+      if (isEncrypted != null) 'isEncrypted': isEncrypted,
+      if (unknownSourcesEnabled != null) 'unknownSourcesEnabled': unknownSourcesEnabled,
+      if (verifyAppsEnabled != null) 'verifyAppsEnabled': verifyAppsEnabled,
     };
   }
 }
@@ -5967,7 +5959,7 @@ class DeviceWidePolicies {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceRadioState = this.deviceRadioState;
-    return {'deviceRadioState': ?deviceRadioState};
+    return {if (deviceRadioState != null) 'deviceRadioState': deviceRadioState};
   }
 }
 
@@ -6000,7 +5992,7 @@ class DeviceWideRadioState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nfc = this.nfc;
-    return {'nfc': ?nfc};
+    return {if (nfc != null) 'nfc': nfc};
   }
 }
 
@@ -6063,13 +6055,13 @@ class Display {
     final state = this.state;
     final width = this.width;
     return {
-      'density': ?density,
-      'displayId': ?displayId,
-      'height': ?height,
-      'name': ?name,
-      'refreshRate': ?refreshRate,
-      'state': ?state,
-      'width': ?width,
+      if (density != null) 'density': density,
+      if (displayId != null) 'displayId': displayId,
+      if (height != null) 'height': height,
+      if (name != null) 'name': name,
+      if (refreshRate != null) 'refreshRate': refreshRate,
+      if (state != null) 'state': state,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -6108,8 +6100,8 @@ class DisplaySettings {
     final screenBrightnessSettings = this.screenBrightnessSettings;
     final screenTimeoutSettings = this.screenTimeoutSettings;
     return {
-      'screenBrightnessSettings': ?screenBrightnessSettings,
-      'screenTimeoutSettings': ?screenTimeoutSettings,
+      if (screenBrightnessSettings != null) 'screenBrightnessSettings': screenBrightnessSettings,
+      if (screenTimeoutSettings != null) 'screenTimeoutSettings': screenTimeoutSettings,
     };
   }
 }
@@ -6141,7 +6133,7 @@ class DpcMigrationInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final additionalData = this.additionalData;
     final previousDpc = this.previousDpc;
-    return {'additionalData': ?additionalData, 'previousDpc': ?previousDpc};
+    return {if (additionalData != null) 'additionalData': additionalData, if (previousDpc != null) 'previousDpc': previousDpc};
   }
 }
 
@@ -6158,7 +6150,7 @@ class Eid {
 
   core.Map<core.String, core.dynamic> toJson() {
     final eid = this.eid;
-    return {'eid': ?eid};
+    return {if (eid != null) 'eid': eid};
   }
 }
 
@@ -6183,7 +6175,7 @@ class EidInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final eids = this.eids;
-    return {'eids': ?eids};
+    return {if (eids != null) 'eids': eids};
   }
 }
 
@@ -6343,17 +6335,17 @@ class EnrollmentToken {
     final user = this.user;
     final value = this.value;
     return {
-      'additionalData': ?additionalData,
-      'allowPersonalUsage': ?allowPersonalUsage,
-      'duration': ?duration,
-      'expirationTimestamp': ?expirationTimestamp,
-      'googleAuthenticationOptions': ?googleAuthenticationOptions,
-      'name': ?name,
-      'oneTimeOnly': ?oneTimeOnly,
-      'policyName': ?policyName,
-      'qrCode': ?qrCode,
-      'user': ?user,
-      'value': ?value,
+      if (additionalData != null) 'additionalData': additionalData,
+      if (allowPersonalUsage != null) 'allowPersonalUsage': allowPersonalUsage,
+      if (duration != null) 'duration': duration,
+      if (expirationTimestamp != null) 'expirationTimestamp': expirationTimestamp,
+      if (googleAuthenticationOptions != null) 'googleAuthenticationOptions': googleAuthenticationOptions,
+      if (name != null) 'name': name,
+      if (oneTimeOnly != null) 'oneTimeOnly': oneTimeOnly,
+      if (policyName != null) 'policyName': policyName,
+      if (qrCode != null) 'qrCode': qrCode,
+      if (user != null) 'user': user,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -6528,21 +6520,20 @@ class Enterprise {
     final signinDetails = this.signinDetails;
     final termsAndConditions = this.termsAndConditions;
     return {
-      'appAutoApprovalEnabled': ?appAutoApprovalEnabled,
-      'contactInfo': ?contactInfo,
-      'enabledNotificationTypes': ?enabledNotificationTypes,
-      'enterpriseDisplayName': ?enterpriseDisplayName,
-      'enterpriseType': ?enterpriseType,
-      'googleAuthenticationSettings': ?googleAuthenticationSettings,
-      'logo': ?logo,
-      'managedGoogleDomainType': ?managedGoogleDomainType,
-      'managedGooglePlayAccountsEnterpriseType':
-          ?managedGooglePlayAccountsEnterpriseType,
-      'name': ?name,
-      'primaryColor': ?primaryColor,
-      'pubsubTopic': ?pubsubTopic,
-      'signinDetails': ?signinDetails,
-      'termsAndConditions': ?termsAndConditions,
+      if (appAutoApprovalEnabled != null) 'appAutoApprovalEnabled': appAutoApprovalEnabled,
+      if (contactInfo != null) 'contactInfo': contactInfo,
+      if (enabledNotificationTypes != null) 'enabledNotificationTypes': enabledNotificationTypes,
+      if (enterpriseDisplayName != null) 'enterpriseDisplayName': enterpriseDisplayName,
+      if (enterpriseType != null) 'enterpriseType': enterpriseType,
+      if (googleAuthenticationSettings != null) 'googleAuthenticationSettings': googleAuthenticationSettings,
+      if (logo != null) 'logo': logo,
+      if (managedGoogleDomainType != null) 'managedGoogleDomainType': managedGoogleDomainType,
+      if (managedGooglePlayAccountsEnterpriseType != null) 'managedGooglePlayAccountsEnterpriseType': managedGooglePlayAccountsEnterpriseType,
+      if (name != null) 'name': name,
+      if (primaryColor != null) 'primaryColor': primaryColor,
+      if (pubsubTopic != null) 'pubsubTopic': pubsubTopic,
+      if (signinDetails != null) 'signinDetails': signinDetails,
+      if (termsAndConditions != null) 'termsAndConditions': termsAndConditions,
     };
   }
 }
@@ -6614,9 +6605,9 @@ class EsimCommandStatus {
     final internalErrorDetails = this.internalErrorDetails;
     final status = this.status;
     return {
-      'esimInfo': ?esimInfo,
-      'internalErrorDetails': ?internalErrorDetails,
-      'status': ?status,
+      if (esimInfo != null) 'esimInfo': esimInfo,
+      if (internalErrorDetails != null) 'internalErrorDetails': internalErrorDetails,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -6635,7 +6626,7 @@ class EsimInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final iccId = this.iccId;
-    return {'iccId': ?iccId};
+    return {if (iccId != null) 'iccId': iccId};
   }
 }
 
@@ -6656,7 +6647,7 @@ class EuiccChipInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final eid = this.eid;
-    return {'eid': ?eid};
+    return {if (eid != null) 'eid': eid};
   }
 }
 
@@ -6722,8 +6713,8 @@ class ExtensionConfig {
     final notificationReceiver = this.notificationReceiver;
     final signingKeyFingerprintsSha256 = this.signingKeyFingerprintsSha256;
     return {
-      'notificationReceiver': ?notificationReceiver,
-      'signingKeyFingerprintsSha256': ?signingKeyFingerprintsSha256,
+      if (notificationReceiver != null) 'notificationReceiver': notificationReceiver,
+      if (signingKeyFingerprintsSha256 != null) 'signingKeyFingerprintsSha256': signingKeyFingerprintsSha256,
     };
   }
 }
@@ -6758,7 +6749,7 @@ class ExternalData {
   core.Map<core.String, core.dynamic> toJson() {
     final sha256Hash = this.sha256Hash;
     final url = this.url;
-    return {'sha256Hash': ?sha256Hash, 'url': ?url};
+    return {if (sha256Hash != null) 'sha256Hash': sha256Hash, if (url != null) 'url': url};
   }
 }
 
@@ -6788,7 +6779,7 @@ class ExtraCapabilities {
 
   core.Map<core.String, core.dynamic> toJson() {
     final localDeviceWipeCommand = this.localDeviceWipeCommand;
-    return {'localDeviceWipeCommand': ?localDeviceWipeCommand};
+    return {if (localDeviceWipeCommand != null) 'localDeviceWipeCommand': localDeviceWipeCommand};
   }
 }
 
@@ -6840,7 +6831,7 @@ class FreezePeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final endDate = this.endDate;
     final startDate = this.startDate;
-    return {'endDate': ?endDate, 'startDate': ?startDate};
+    return {if (endDate != null) 'endDate': endDate, if (startDate != null) 'startDate': startDate};
   }
 }
 
@@ -6883,7 +6874,7 @@ class GenerateEnterpriseUpgradeUrlRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final adminEmail = this.adminEmail;
     final allowedDomains = this.allowedDomains;
-    return {'adminEmail': ?adminEmail, 'allowedDomains': ?allowedDomains};
+    return {if (adminEmail != null) 'adminEmail': adminEmail, if (allowedDomains != null) 'allowedDomains': allowedDomains};
   }
 }
 
@@ -6950,8 +6941,8 @@ class GoogleAuthenticationOptions {
     final authenticationRequirement = this.authenticationRequirement;
     final requiredAccountEmail = this.requiredAccountEmail;
     return {
-      'authenticationRequirement': ?authenticationRequirement,
-      'requiredAccountEmail': ?requiredAccountEmail,
+      if (authenticationRequirement != null) 'authenticationRequirement': authenticationRequirement,
+      if (requiredAccountEmail != null) 'requiredAccountEmail': requiredAccountEmail,
     };
   }
 }
@@ -6988,7 +6979,7 @@ class GoogleAuthenticationSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final googleAuthenticationRequired = this.googleAuthenticationRequired;
-    return {'googleAuthenticationRequired': ?googleAuthenticationRequired};
+    return {if (googleAuthenticationRequired != null) 'googleAuthenticationRequired': googleAuthenticationRequired};
   }
 }
 
@@ -7159,22 +7150,22 @@ class HardwareInfo {
     final skinShutdownTemperatures = this.skinShutdownTemperatures;
     final skinThrottlingTemperatures = this.skinThrottlingTemperatures;
     return {
-      'batteryShutdownTemperatures': ?batteryShutdownTemperatures,
-      'batteryThrottlingTemperatures': ?batteryThrottlingTemperatures,
-      'brand': ?brand,
-      'cpuShutdownTemperatures': ?cpuShutdownTemperatures,
-      'cpuThrottlingTemperatures': ?cpuThrottlingTemperatures,
-      'deviceBasebandVersion': ?deviceBasebandVersion,
-      'enterpriseSpecificId': ?enterpriseSpecificId,
-      'euiccChipInfo': ?euiccChipInfo,
-      'gpuShutdownTemperatures': ?gpuShutdownTemperatures,
-      'gpuThrottlingTemperatures': ?gpuThrottlingTemperatures,
-      'hardware': ?hardware,
-      'manufacturer': ?manufacturer,
-      'model': ?model,
-      'serialNumber': ?serialNumber,
-      'skinShutdownTemperatures': ?skinShutdownTemperatures,
-      'skinThrottlingTemperatures': ?skinThrottlingTemperatures,
+      if (batteryShutdownTemperatures != null) 'batteryShutdownTemperatures': batteryShutdownTemperatures,
+      if (batteryThrottlingTemperatures != null) 'batteryThrottlingTemperatures': batteryThrottlingTemperatures,
+      if (brand != null) 'brand': brand,
+      if (cpuShutdownTemperatures != null) 'cpuShutdownTemperatures': cpuShutdownTemperatures,
+      if (cpuThrottlingTemperatures != null) 'cpuThrottlingTemperatures': cpuThrottlingTemperatures,
+      if (deviceBasebandVersion != null) 'deviceBasebandVersion': deviceBasebandVersion,
+      if (enterpriseSpecificId != null) 'enterpriseSpecificId': enterpriseSpecificId,
+      if (euiccChipInfo != null) 'euiccChipInfo': euiccChipInfo,
+      if (gpuShutdownTemperatures != null) 'gpuShutdownTemperatures': gpuShutdownTemperatures,
+      if (gpuThrottlingTemperatures != null) 'gpuThrottlingTemperatures': gpuThrottlingTemperatures,
+      if (hardware != null) 'hardware': hardware,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (model != null) 'model': model,
+      if (serialNumber != null) 'serialNumber': serialNumber,
+      if (skinShutdownTemperatures != null) 'skinShutdownTemperatures': skinShutdownTemperatures,
+      if (skinThrottlingTemperatures != null) 'skinThrottlingTemperatures': skinThrottlingTemperatures,
     };
   }
 }
@@ -7253,13 +7244,13 @@ class HardwareStatus {
     final gpuTemperatures = this.gpuTemperatures;
     final skinTemperatures = this.skinTemperatures;
     return {
-      'batteryTemperatures': ?batteryTemperatures,
-      'cpuTemperatures': ?cpuTemperatures,
-      'cpuUsages': ?cpuUsages,
-      'createTime': ?createTime,
-      'fanSpeeds': ?fanSpeeds,
-      'gpuTemperatures': ?gpuTemperatures,
-      'skinTemperatures': ?skinTemperatures,
+      if (batteryTemperatures != null) 'batteryTemperatures': batteryTemperatures,
+      if (cpuTemperatures != null) 'cpuTemperatures': cpuTemperatures,
+      if (cpuUsages != null) 'cpuUsages': cpuUsages,
+      if (createTime != null) 'createTime': createTime,
+      if (fanSpeeds != null) 'fanSpeeds': fanSpeeds,
+      if (gpuTemperatures != null) 'gpuTemperatures': gpuTemperatures,
+      if (skinTemperatures != null) 'skinTemperatures': skinTemperatures,
     };
   }
 }
@@ -7320,9 +7311,9 @@ class InstallConstraint {
     final deviceIdleConstraint = this.deviceIdleConstraint;
     final networkTypeConstraint = this.networkTypeConstraint;
     return {
-      'chargingConstraint': ?chargingConstraint,
-      'deviceIdleConstraint': ?deviceIdleConstraint,
-      'networkTypeConstraint': ?networkTypeConstraint,
+      if (chargingConstraint != null) 'chargingConstraint': chargingConstraint,
+      if (deviceIdleConstraint != null) 'deviceIdleConstraint': deviceIdleConstraint,
+      if (networkTypeConstraint != null) 'networkTypeConstraint': networkTypeConstraint,
     };
   }
 }
@@ -7488,10 +7479,10 @@ class InternalErrorDetails {
     final operationCode = this.operationCode;
     final operationCodeDetail = this.operationCodeDetail;
     return {
-      'errorCode': ?errorCode,
-      'errorCodeDetail': ?errorCodeDetail,
-      'operationCode': ?operationCode,
-      'operationCodeDetail': ?operationCodeDetail,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (errorCodeDetail != null) 'errorCodeDetail': errorCodeDetail,
+      if (operationCode != null) 'operationCode': operationCode,
+      if (operationCodeDetail != null) 'operationCodeDetail': operationCodeDetail,
     };
   }
 }
@@ -7559,12 +7550,12 @@ class KeyedAppState {
     final message = this.message;
     final severity = this.severity;
     return {
-      'createTime': ?createTime,
-      'data': ?data,
-      'key': ?key,
-      'lastUpdateTime': ?lastUpdateTime,
-      'message': ?message,
-      'severity': ?severity,
+      if (createTime != null) 'createTime': createTime,
+      if (data != null) 'data': data,
+      if (key != null) 'key': key,
+      if (lastUpdateTime != null) 'lastUpdateTime': lastUpdateTime,
+      if (message != null) 'message': message,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -7670,11 +7661,11 @@ class KioskCustomization {
     final systemErrorWarnings = this.systemErrorWarnings;
     final systemNavigation = this.systemNavigation;
     return {
-      'deviceSettings': ?deviceSettings,
-      'powerButtonActions': ?powerButtonActions,
-      'statusBar': ?statusBar,
-      'systemErrorWarnings': ?systemErrorWarnings,
-      'systemNavigation': ?systemNavigation,
+      if (deviceSettings != null) 'deviceSettings': deviceSettings,
+      if (powerButtonActions != null) 'powerButtonActions': powerButtonActions,
+      if (statusBar != null) 'statusBar': statusBar,
+      if (systemErrorWarnings != null) 'systemErrorWarnings': systemErrorWarnings,
+      if (systemNavigation != null) 'systemNavigation': systemNavigation,
     };
   }
 }
@@ -7691,7 +7682,7 @@ class LaunchAppAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageName = this.packageName;
-    return {'packageName': ?packageName};
+    return {if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -7719,7 +7710,7 @@ class ListDevicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
     final nextPageToken = this.nextPageToken;
-    return {'devices': ?devices, 'nextPageToken': ?nextPageToken};
+    return {if (devices != null) 'devices': devices, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7749,8 +7740,8 @@ class ListEnrollmentTokensResponse {
     final enrollmentTokens = this.enrollmentTokens;
     final nextPageToken = this.nextPageToken;
     return {
-      'enrollmentTokens': ?enrollmentTokens,
-      'nextPageToken': ?nextPageToken,
+      if (enrollmentTokens != null) 'enrollmentTokens': enrollmentTokens,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -7780,7 +7771,7 @@ class ListEnterprisesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final enterprises = this.enterprises;
     final nextPageToken = this.nextPageToken;
-    return {'enterprises': ?enterprises, 'nextPageToken': ?nextPageToken};
+    return {if (enterprises != null) 'enterprises': enterprises, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7812,8 +7803,8 @@ class ListMigrationTokensResponse {
     final migrationTokens = this.migrationTokens;
     final nextPageToken = this.nextPageToken;
     return {
-      'migrationTokens': ?migrationTokens,
-      'nextPageToken': ?nextPageToken,
+      if (migrationTokens != null) 'migrationTokens': migrationTokens,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -7860,9 +7851,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -7891,7 +7882,7 @@ class ListPoliciesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final policies = this.policies;
-    return {'nextPageToken': ?nextPageToken, 'policies': ?policies};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (policies != null) 'policies': policies};
   }
 }
 
@@ -7919,7 +7910,7 @@ class ListWebAppsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final webApps = this.webApps;
-    return {'nextPageToken': ?nextPageToken, 'webApps': ?webApps};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (webApps != null) 'webApps': webApps};
   }
 }
 
@@ -7951,8 +7942,8 @@ class ManagedConfigurationTemplate {
     final configurationVariables = this.configurationVariables;
     final templateId = this.templateId;
     return {
-      'configurationVariables': ?configurationVariables,
-      'templateId': ?templateId,
+      if (configurationVariables != null) 'configurationVariables': configurationVariables,
+      if (templateId != null) 'templateId': templateId,
     };
   }
 }
@@ -8047,13 +8038,13 @@ class ManagedProperty {
     final title = this.title;
     final type = this.type;
     return {
-      'defaultValue': ?defaultValue,
-      'description': ?description,
-      'entries': ?entries,
-      'key': ?key,
-      'nestedProperties': ?nestedProperties,
-      'title': ?title,
-      'type': ?type,
+      if (defaultValue != null) 'defaultValue': defaultValue,
+      if (description != null) 'description': description,
+      if (entries != null) 'entries': entries,
+      if (key != null) 'key': key,
+      if (nestedProperties != null) 'nestedProperties': nestedProperties,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -8082,7 +8073,7 @@ class ManagedPropertyEntry {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -8125,9 +8116,9 @@ class MemoryEvent {
     final createTime = this.createTime;
     final eventType = this.eventType;
     return {
-      'byteCount': ?byteCount,
-      'createTime': ?createTime,
-      'eventType': ?eventType,
+      if (byteCount != null) 'byteCount': byteCount,
+      if (createTime != null) 'createTime': createTime,
+      if (eventType != null) 'eventType': eventType,
     };
   }
 }
@@ -8152,8 +8143,8 @@ class MemoryInfo {
     final totalInternalStorage = this.totalInternalStorage;
     final totalRam = this.totalRam;
     return {
-      'totalInternalStorage': ?totalInternalStorage,
-      'totalRam': ?totalRam,
+      if (totalInternalStorage != null) 'totalInternalStorage': totalInternalStorage,
+      if (totalRam != null) 'totalRam': totalRam,
     };
   }
 }
@@ -8293,17 +8284,17 @@ class MigrationToken {
     final userId = this.userId;
     final value = this.value;
     return {
-      'additionalData': ?additionalData,
-      'createTime': ?createTime,
-      'device': ?device,
-      'deviceId': ?deviceId,
-      'expireTime': ?expireTime,
-      'managementMode': ?managementMode,
-      'name': ?name,
-      'policy': ?policy,
-      'ttl': ?ttl,
-      'userId': ?userId,
-      'value': ?value,
+      if (additionalData != null) 'additionalData': additionalData,
+      if (createTime != null) 'createTime': createTime,
+      if (device != null) 'device': device,
+      if (deviceId != null) 'deviceId': deviceId,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (managementMode != null) 'managementMode': managementMode,
+      if (name != null) 'name': name,
+      if (policy != null) 'policy': policy,
+      if (ttl != null) 'ttl': ttl,
+      if (userId != null) 'userId': userId,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -8332,7 +8323,7 @@ class ModifyPolicyApplicationsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final changes = this.changes;
-    return {'changes': ?changes};
+    return {if (changes != null) 'changes': changes};
   }
 }
 
@@ -8355,7 +8346,7 @@ class ModifyPolicyApplicationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 
@@ -8420,11 +8411,11 @@ class NetworkInfo {
     final telephonyInfos = this.telephonyInfos;
     final wifiMacAddress = this.wifiMacAddress;
     return {
-      'imei': ?imei,
-      'meid': ?meid,
-      'networkOperatorName': ?networkOperatorName,
-      'telephonyInfos': ?telephonyInfos,
-      'wifiMacAddress': ?wifiMacAddress,
+      if (imei != null) 'imei': imei,
+      if (meid != null) 'meid': meid,
+      if (networkOperatorName != null) 'networkOperatorName': networkOperatorName,
+      if (telephonyInfos != null) 'telephonyInfos': telephonyInfos,
+      if (wifiMacAddress != null) 'wifiMacAddress': wifiMacAddress,
     };
   }
 }
@@ -8638,14 +8629,14 @@ class NonComplianceDetail {
     final specificNonComplianceContext = this.specificNonComplianceContext;
     final specificNonComplianceReason = this.specificNonComplianceReason;
     return {
-      'currentValue': ?currentValue,
-      'fieldPath': ?fieldPath,
-      'installationFailureReason': ?installationFailureReason,
-      'nonComplianceReason': ?nonComplianceReason,
-      'packageName': ?packageName,
-      'settingName': ?settingName,
-      'specificNonComplianceContext': ?specificNonComplianceContext,
-      'specificNonComplianceReason': ?specificNonComplianceReason,
+      if (currentValue != null) 'currentValue': currentValue,
+      if (fieldPath != null) 'fieldPath': fieldPath,
+      if (installationFailureReason != null) 'installationFailureReason': installationFailureReason,
+      if (nonComplianceReason != null) 'nonComplianceReason': nonComplianceReason,
+      if (packageName != null) 'packageName': packageName,
+      if (settingName != null) 'settingName': settingName,
+      if (specificNonComplianceContext != null) 'specificNonComplianceContext': specificNonComplianceContext,
+      if (specificNonComplianceReason != null) 'specificNonComplianceReason': specificNonComplianceReason,
     };
   }
 }
@@ -8719,9 +8710,9 @@ class NonComplianceDetailCondition {
     final packageName = this.packageName;
     final settingName = this.settingName;
     return {
-      'nonComplianceReason': ?nonComplianceReason,
-      'packageName': ?packageName,
-      'settingName': ?settingName,
+      if (nonComplianceReason != null) 'nonComplianceReason': nonComplianceReason,
+      if (packageName != null) 'packageName': packageName,
+      if (settingName != null) 'settingName': settingName,
     };
   }
 }
@@ -8756,8 +8747,8 @@ class OncCertificateProvider {
     final certificateReferences = this.certificateReferences;
     final contentProviderEndpoint = this.contentProviderEndpoint;
     return {
-      'certificateReferences': ?certificateReferences,
-      'contentProviderEndpoint': ?contentProviderEndpoint,
+      if (certificateReferences != null) 'certificateReferences': certificateReferences,
+      if (contentProviderEndpoint != null) 'contentProviderEndpoint': contentProviderEndpoint,
     };
   }
 }
@@ -8774,7 +8765,7 @@ class OncWifiContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final wifiGuid = this.wifiGuid;
-    return {'wifiGuid': ?wifiGuid};
+    return {if (wifiGuid != null) 'wifiGuid': wifiGuid};
   }
 }
 
@@ -8847,11 +8838,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -8889,7 +8880,7 @@ class Outcome {
 
   core.Map<core.String, core.dynamic> toJson() {
     final outcomeType = this.outcomeType;
-    return {'outcomeType': ?outcomeType};
+    return {if (outcomeType != null) 'outcomeType': outcomeType};
   }
 }
 
@@ -8909,7 +8900,7 @@ class PackageNameList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageNames = this.packageNames;
-    return {'packageNames': ?packageNames};
+    return {if (packageNames != null) 'packageNames': packageNames};
   }
 }
 
@@ -8933,7 +8924,7 @@ class PasswordPoliciesContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final passwordPolicyScope = this.passwordPolicyScope;
-    return {'passwordPolicyScope': ?passwordPolicyScope};
+    return {if (passwordPolicyScope != null) 'passwordPolicyScope': passwordPolicyScope};
   }
 }
 
@@ -9178,20 +9169,20 @@ class PasswordRequirements {
     final requirePasswordUnlock = this.requirePasswordUnlock;
     final unifiedLockSettings = this.unifiedLockSettings;
     return {
-      'maximumFailedPasswordsForWipe': ?maximumFailedPasswordsForWipe,
-      'passwordExpirationTimeout': ?passwordExpirationTimeout,
-      'passwordHistoryLength': ?passwordHistoryLength,
-      'passwordMinimumLength': ?passwordMinimumLength,
-      'passwordMinimumLetters': ?passwordMinimumLetters,
-      'passwordMinimumLowerCase': ?passwordMinimumLowerCase,
-      'passwordMinimumNonLetter': ?passwordMinimumNonLetter,
-      'passwordMinimumNumeric': ?passwordMinimumNumeric,
-      'passwordMinimumSymbols': ?passwordMinimumSymbols,
-      'passwordMinimumUpperCase': ?passwordMinimumUpperCase,
-      'passwordQuality': ?passwordQuality,
-      'passwordScope': ?passwordScope,
-      'requirePasswordUnlock': ?requirePasswordUnlock,
-      'unifiedLockSettings': ?unifiedLockSettings,
+      if (maximumFailedPasswordsForWipe != null) 'maximumFailedPasswordsForWipe': maximumFailedPasswordsForWipe,
+      if (passwordExpirationTimeout != null) 'passwordExpirationTimeout': passwordExpirationTimeout,
+      if (passwordHistoryLength != null) 'passwordHistoryLength': passwordHistoryLength,
+      if (passwordMinimumLength != null) 'passwordMinimumLength': passwordMinimumLength,
+      if (passwordMinimumLetters != null) 'passwordMinimumLetters': passwordMinimumLetters,
+      if (passwordMinimumLowerCase != null) 'passwordMinimumLowerCase': passwordMinimumLowerCase,
+      if (passwordMinimumNonLetter != null) 'passwordMinimumNonLetter': passwordMinimumNonLetter,
+      if (passwordMinimumNumeric != null) 'passwordMinimumNumeric': passwordMinimumNumeric,
+      if (passwordMinimumSymbols != null) 'passwordMinimumSymbols': passwordMinimumSymbols,
+      if (passwordMinimumUpperCase != null) 'passwordMinimumUpperCase': passwordMinimumUpperCase,
+      if (passwordQuality != null) 'passwordQuality': passwordQuality,
+      if (passwordScope != null) 'passwordScope': passwordScope,
+      if (requirePasswordUnlock != null) 'requirePasswordUnlock': requirePasswordUnlock,
+      if (unifiedLockSettings != null) 'unifiedLockSettings': unifiedLockSettings,
     };
   }
 }
@@ -9218,7 +9209,7 @@ class PerAppResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final clearingResult = this.clearingResult;
-    return {'clearingResult': ?clearingResult};
+    return {if (clearingResult != null) 'clearingResult': clearingResult};
   }
 }
 
@@ -9266,7 +9257,7 @@ class PermissionGrant {
   core.Map<core.String, core.dynamic> toJson() {
     final permission = this.permission;
     final policy = this.policy;
-    return {'permission': ?permission, 'policy': ?policy};
+    return {if (permission != null) 'permission': permission, if (policy != null) 'policy': policy};
   }
 }
 
@@ -9321,9 +9312,9 @@ class PersistentPreferredActivity {
     final categories = this.categories;
     final receiverActivity = this.receiverActivity;
     return {
-      'actions': ?actions,
-      'categories': ?categories,
-      'receiverActivity': ?receiverActivity,
+      if (actions != null) 'actions': actions,
+      if (categories != null) 'categories': categories,
+      if (receiverActivity != null) 'receiverActivity': receiverActivity,
     };
   }
 }
@@ -9354,7 +9345,7 @@ class PersonalApplicationPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final installType = this.installType;
     final packageName = this.packageName;
-    return {'installType': ?installType, 'packageName': ?packageName};
+    return {if (installType != null) 'installType': installType, if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -9391,7 +9382,7 @@ class PersonalCrossDevicePolicies {
 
   core.Map<core.String, core.dynamic> toJson() {
     final taskContinuityHandoff = this.taskContinuityHandoff;
-    return {'taskContinuityHandoff': ?taskContinuityHandoff};
+    return {if (taskContinuityHandoff != null) 'taskContinuityHandoff': taskContinuityHandoff};
   }
 }
 
@@ -9522,15 +9513,15 @@ class PersonalUsagePolicies {
     final privateSpacePolicy = this.privateSpacePolicy;
     final screenCaptureDisabled = this.screenCaptureDisabled;
     return {
-      'accountTypesWithManagementDisabled': ?accountTypesWithManagementDisabled,
-      'bluetoothSharing': ?bluetoothSharing,
-      'cameraDisabled': ?cameraDisabled,
-      'crossDevicePolicies': ?crossDevicePolicies,
-      'maxDaysWithWorkOff': ?maxDaysWithWorkOff,
-      'personalApplications': ?personalApplications,
-      'personalPlayStoreMode': ?personalPlayStoreMode,
-      'privateSpacePolicy': ?privateSpacePolicy,
-      'screenCaptureDisabled': ?screenCaptureDisabled,
+      if (accountTypesWithManagementDisabled != null) 'accountTypesWithManagementDisabled': accountTypesWithManagementDisabled,
+      if (bluetoothSharing != null) 'bluetoothSharing': bluetoothSharing,
+      if (cameraDisabled != null) 'cameraDisabled': cameraDisabled,
+      if (crossDevicePolicies != null) 'crossDevicePolicies': crossDevicePolicies,
+      if (maxDaysWithWorkOff != null) 'maxDaysWithWorkOff': maxDaysWithWorkOff,
+      if (personalApplications != null) 'personalApplications': personalApplications,
+      if (personalPlayStoreMode != null) 'personalPlayStoreMode': personalPlayStoreMode,
+      if (privateSpacePolicy != null) 'privateSpacePolicy': privateSpacePolicy,
+      if (screenCaptureDisabled != null) 'screenCaptureDisabled': screenCaptureDisabled,
     };
   }
 }
@@ -10914,110 +10905,110 @@ class Policy {
     final wipeDataFlags = this.wipeDataFlags;
     final workAccountSetupConfig = this.workAccountSetupConfig;
     return {
-      'accountTypesWithManagementDisabled': ?accountTypesWithManagementDisabled,
-      'addUserDisabled': ?addUserDisabled,
-      'adjustVolumeDisabled': ?adjustVolumeDisabled,
-      'advancedSecurityOverrides': ?advancedSecurityOverrides,
-      'alwaysOnVpnPackage': ?alwaysOnVpnPackage,
-      'androidDevicePolicyTracks': ?androidDevicePolicyTracks,
-      'appAutoUpdatePolicy': ?appAutoUpdatePolicy,
-      'appFunctions': ?appFunctions,
-      'applications': ?applications,
-      'assistContentPolicy': ?assistContentPolicy,
-      'autoDateAndTimeZone': ?autoDateAndTimeZone,
-      'autoTimeRequired': ?autoTimeRequired,
-      'autofillPolicy': ?autofillPolicy,
-      'backupService': ?backupService,
-      'blockApplicationsEnabled': ?blockApplicationsEnabled,
-      'bluetoothConfigDisabled': ?bluetoothConfigDisabled,
-      'bluetoothContactSharingDisabled': ?bluetoothContactSharingDisabled,
-      'bluetoothDisabled': ?bluetoothDisabled,
-      'cameraAccess': ?cameraAccess,
-      'cameraDisabled': ?cameraDisabled,
-      'cellBroadcastsConfigDisabled': ?cellBroadcastsConfigDisabled,
-      'choosePrivateKeyRules': ?choosePrivateKeyRules,
-      'complianceRules': ?complianceRules,
-      'createWindowsDisabled': ?createWindowsDisabled,
-      'credentialProviderPolicyDefault': ?credentialProviderPolicyDefault,
-      'credentialsConfigDisabled': ?credentialsConfigDisabled,
-      'crossDevicePolicies': ?crossDevicePolicies,
-      'crossProfilePolicies': ?crossProfilePolicies,
-      'dataRoamingDisabled': ?dataRoamingDisabled,
-      'debuggingFeaturesAllowed': ?debuggingFeaturesAllowed,
-      'defaultApplicationSettings': ?defaultApplicationSettings,
-      'defaultPermissionPolicy': ?defaultPermissionPolicy,
-      'deviceConnectivityManagement': ?deviceConnectivityManagement,
-      'deviceOwnerLockScreenInfo': ?deviceOwnerLockScreenInfo,
-      'deviceRadioState': ?deviceRadioState,
-      'deviceWidePolicies': ?deviceWidePolicies,
-      'displaySettings': ?displaySettings,
-      'encryptionPolicy': ?encryptionPolicy,
-      'ensureVerifyAppsEnabled': ?ensureVerifyAppsEnabled,
-      'enterpriseDisplayNameVisibility': ?enterpriseDisplayNameVisibility,
-      'factoryResetDisabled': ?factoryResetDisabled,
-      'frpAdminEmails': ?frpAdminEmails,
-      'funDisabled': ?funDisabled,
-      'installAppsDisabled': ?installAppsDisabled,
-      'installUnknownSourcesAllowed': ?installUnknownSourcesAllowed,
-      'keyguardDisabled': ?keyguardDisabled,
-      'keyguardDisabledFeatures': ?keyguardDisabledFeatures,
-      'kioskCustomLauncherEnabled': ?kioskCustomLauncherEnabled,
-      'kioskCustomization': ?kioskCustomization,
-      'locationMode': ?locationMode,
-      'longSupportMessage': ?longSupportMessage,
-      'maximumTimeToLock': ?maximumTimeToLock,
-      'microphoneAccess': ?microphoneAccess,
-      'minimumApiLevel': ?minimumApiLevel,
-      'mobileNetworksConfigDisabled': ?mobileNetworksConfigDisabled,
-      'modifyAccountsDisabled': ?modifyAccountsDisabled,
-      'mountPhysicalMediaDisabled': ?mountPhysicalMediaDisabled,
-      'name': ?name,
-      'networkEscapeHatchEnabled': ?networkEscapeHatchEnabled,
-      'networkResetDisabled': ?networkResetDisabled,
-      'oncCertificateProviders': ?oncCertificateProviders,
-      'openNetworkConfiguration': ?openNetworkConfiguration,
-      'outgoingBeamDisabled': ?outgoingBeamDisabled,
-      'outgoingCallsDisabled': ?outgoingCallsDisabled,
-      'passwordPolicies': ?passwordPolicies,
-      'passwordRequirements': ?passwordRequirements,
-      'permissionGrants': ?permissionGrants,
-      'permittedAccessibilityServices': ?permittedAccessibilityServices,
-      'permittedInputMethods': ?permittedInputMethods,
-      'persistentPreferredActivities': ?persistentPreferredActivities,
-      'personalUsagePolicies': ?personalUsagePolicies,
-      'playStoreMode': ?playStoreMode,
-      'policyEnforcementRules': ?policyEnforcementRules,
-      'preferentialNetworkService': ?preferentialNetworkService,
-      'printingPolicy': ?printingPolicy,
-      'privateKeySelectionEnabled': ?privateKeySelectionEnabled,
-      'recommendedGlobalProxy': ?recommendedGlobalProxy,
-      'removeUserDisabled': ?removeUserDisabled,
-      'safeBootDisabled': ?safeBootDisabled,
-      'screenCaptureDisabled': ?screenCaptureDisabled,
-      'setUserIconDisabled': ?setUserIconDisabled,
-      'setWallpaperDisabled': ?setWallpaperDisabled,
-      'setupActions': ?setupActions,
-      'shareLocationDisabled': ?shareLocationDisabled,
-      'shortSupportMessage': ?shortSupportMessage,
-      'skipFirstUseHintsEnabled': ?skipFirstUseHintsEnabled,
-      'smsDisabled': ?smsDisabled,
-      'statusBarDisabled': ?statusBarDisabled,
-      'statusReportingSettings': ?statusReportingSettings,
-      'stayOnPluggedModes': ?stayOnPluggedModes,
-      'systemUpdate': ?systemUpdate,
-      'tetheringConfigDisabled': ?tetheringConfigDisabled,
-      'unifiedUpdatePolicy': ?unifiedUpdatePolicy,
-      'uninstallAppsDisabled': ?uninstallAppsDisabled,
-      'unmuteMicrophoneDisabled': ?unmuteMicrophoneDisabled,
-      'usageLog': ?usageLog,
-      'usbFileTransferDisabled': ?usbFileTransferDisabled,
-      'usbMassStorageEnabled': ?usbMassStorageEnabled,
-      'version': ?version,
-      'vpnConfigDisabled': ?vpnConfigDisabled,
-      'wifiConfigDisabled': ?wifiConfigDisabled,
-      'wifiConfigsLockdownEnabled': ?wifiConfigsLockdownEnabled,
-      'wipeDataFlags': ?wipeDataFlags,
-      'workAccountSetupConfig': ?workAccountSetupConfig,
+      if (accountTypesWithManagementDisabled != null) 'accountTypesWithManagementDisabled': accountTypesWithManagementDisabled,
+      if (addUserDisabled != null) 'addUserDisabled': addUserDisabled,
+      if (adjustVolumeDisabled != null) 'adjustVolumeDisabled': adjustVolumeDisabled,
+      if (advancedSecurityOverrides != null) 'advancedSecurityOverrides': advancedSecurityOverrides,
+      if (alwaysOnVpnPackage != null) 'alwaysOnVpnPackage': alwaysOnVpnPackage,
+      if (androidDevicePolicyTracks != null) 'androidDevicePolicyTracks': androidDevicePolicyTracks,
+      if (appAutoUpdatePolicy != null) 'appAutoUpdatePolicy': appAutoUpdatePolicy,
+      if (appFunctions != null) 'appFunctions': appFunctions,
+      if (applications != null) 'applications': applications,
+      if (assistContentPolicy != null) 'assistContentPolicy': assistContentPolicy,
+      if (autoDateAndTimeZone != null) 'autoDateAndTimeZone': autoDateAndTimeZone,
+      if (autoTimeRequired != null) 'autoTimeRequired': autoTimeRequired,
+      if (autofillPolicy != null) 'autofillPolicy': autofillPolicy,
+      if (backupService != null) 'backupService': backupService,
+      if (blockApplicationsEnabled != null) 'blockApplicationsEnabled': blockApplicationsEnabled,
+      if (bluetoothConfigDisabled != null) 'bluetoothConfigDisabled': bluetoothConfigDisabled,
+      if (bluetoothContactSharingDisabled != null) 'bluetoothContactSharingDisabled': bluetoothContactSharingDisabled,
+      if (bluetoothDisabled != null) 'bluetoothDisabled': bluetoothDisabled,
+      if (cameraAccess != null) 'cameraAccess': cameraAccess,
+      if (cameraDisabled != null) 'cameraDisabled': cameraDisabled,
+      if (cellBroadcastsConfigDisabled != null) 'cellBroadcastsConfigDisabled': cellBroadcastsConfigDisabled,
+      if (choosePrivateKeyRules != null) 'choosePrivateKeyRules': choosePrivateKeyRules,
+      if (complianceRules != null) 'complianceRules': complianceRules,
+      if (createWindowsDisabled != null) 'createWindowsDisabled': createWindowsDisabled,
+      if (credentialProviderPolicyDefault != null) 'credentialProviderPolicyDefault': credentialProviderPolicyDefault,
+      if (credentialsConfigDisabled != null) 'credentialsConfigDisabled': credentialsConfigDisabled,
+      if (crossDevicePolicies != null) 'crossDevicePolicies': crossDevicePolicies,
+      if (crossProfilePolicies != null) 'crossProfilePolicies': crossProfilePolicies,
+      if (dataRoamingDisabled != null) 'dataRoamingDisabled': dataRoamingDisabled,
+      if (debuggingFeaturesAllowed != null) 'debuggingFeaturesAllowed': debuggingFeaturesAllowed,
+      if (defaultApplicationSettings != null) 'defaultApplicationSettings': defaultApplicationSettings,
+      if (defaultPermissionPolicy != null) 'defaultPermissionPolicy': defaultPermissionPolicy,
+      if (deviceConnectivityManagement != null) 'deviceConnectivityManagement': deviceConnectivityManagement,
+      if (deviceOwnerLockScreenInfo != null) 'deviceOwnerLockScreenInfo': deviceOwnerLockScreenInfo,
+      if (deviceRadioState != null) 'deviceRadioState': deviceRadioState,
+      if (deviceWidePolicies != null) 'deviceWidePolicies': deviceWidePolicies,
+      if (displaySettings != null) 'displaySettings': displaySettings,
+      if (encryptionPolicy != null) 'encryptionPolicy': encryptionPolicy,
+      if (ensureVerifyAppsEnabled != null) 'ensureVerifyAppsEnabled': ensureVerifyAppsEnabled,
+      if (enterpriseDisplayNameVisibility != null) 'enterpriseDisplayNameVisibility': enterpriseDisplayNameVisibility,
+      if (factoryResetDisabled != null) 'factoryResetDisabled': factoryResetDisabled,
+      if (frpAdminEmails != null) 'frpAdminEmails': frpAdminEmails,
+      if (funDisabled != null) 'funDisabled': funDisabled,
+      if (installAppsDisabled != null) 'installAppsDisabled': installAppsDisabled,
+      if (installUnknownSourcesAllowed != null) 'installUnknownSourcesAllowed': installUnknownSourcesAllowed,
+      if (keyguardDisabled != null) 'keyguardDisabled': keyguardDisabled,
+      if (keyguardDisabledFeatures != null) 'keyguardDisabledFeatures': keyguardDisabledFeatures,
+      if (kioskCustomLauncherEnabled != null) 'kioskCustomLauncherEnabled': kioskCustomLauncherEnabled,
+      if (kioskCustomization != null) 'kioskCustomization': kioskCustomization,
+      if (locationMode != null) 'locationMode': locationMode,
+      if (longSupportMessage != null) 'longSupportMessage': longSupportMessage,
+      if (maximumTimeToLock != null) 'maximumTimeToLock': maximumTimeToLock,
+      if (microphoneAccess != null) 'microphoneAccess': microphoneAccess,
+      if (minimumApiLevel != null) 'minimumApiLevel': minimumApiLevel,
+      if (mobileNetworksConfigDisabled != null) 'mobileNetworksConfigDisabled': mobileNetworksConfigDisabled,
+      if (modifyAccountsDisabled != null) 'modifyAccountsDisabled': modifyAccountsDisabled,
+      if (mountPhysicalMediaDisabled != null) 'mountPhysicalMediaDisabled': mountPhysicalMediaDisabled,
+      if (name != null) 'name': name,
+      if (networkEscapeHatchEnabled != null) 'networkEscapeHatchEnabled': networkEscapeHatchEnabled,
+      if (networkResetDisabled != null) 'networkResetDisabled': networkResetDisabled,
+      if (oncCertificateProviders != null) 'oncCertificateProviders': oncCertificateProviders,
+      if (openNetworkConfiguration != null) 'openNetworkConfiguration': openNetworkConfiguration,
+      if (outgoingBeamDisabled != null) 'outgoingBeamDisabled': outgoingBeamDisabled,
+      if (outgoingCallsDisabled != null) 'outgoingCallsDisabled': outgoingCallsDisabled,
+      if (passwordPolicies != null) 'passwordPolicies': passwordPolicies,
+      if (passwordRequirements != null) 'passwordRequirements': passwordRequirements,
+      if (permissionGrants != null) 'permissionGrants': permissionGrants,
+      if (permittedAccessibilityServices != null) 'permittedAccessibilityServices': permittedAccessibilityServices,
+      if (permittedInputMethods != null) 'permittedInputMethods': permittedInputMethods,
+      if (persistentPreferredActivities != null) 'persistentPreferredActivities': persistentPreferredActivities,
+      if (personalUsagePolicies != null) 'personalUsagePolicies': personalUsagePolicies,
+      if (playStoreMode != null) 'playStoreMode': playStoreMode,
+      if (policyEnforcementRules != null) 'policyEnforcementRules': policyEnforcementRules,
+      if (preferentialNetworkService != null) 'preferentialNetworkService': preferentialNetworkService,
+      if (printingPolicy != null) 'printingPolicy': printingPolicy,
+      if (privateKeySelectionEnabled != null) 'privateKeySelectionEnabled': privateKeySelectionEnabled,
+      if (recommendedGlobalProxy != null) 'recommendedGlobalProxy': recommendedGlobalProxy,
+      if (removeUserDisabled != null) 'removeUserDisabled': removeUserDisabled,
+      if (safeBootDisabled != null) 'safeBootDisabled': safeBootDisabled,
+      if (screenCaptureDisabled != null) 'screenCaptureDisabled': screenCaptureDisabled,
+      if (setUserIconDisabled != null) 'setUserIconDisabled': setUserIconDisabled,
+      if (setWallpaperDisabled != null) 'setWallpaperDisabled': setWallpaperDisabled,
+      if (setupActions != null) 'setupActions': setupActions,
+      if (shareLocationDisabled != null) 'shareLocationDisabled': shareLocationDisabled,
+      if (shortSupportMessage != null) 'shortSupportMessage': shortSupportMessage,
+      if (skipFirstUseHintsEnabled != null) 'skipFirstUseHintsEnabled': skipFirstUseHintsEnabled,
+      if (smsDisabled != null) 'smsDisabled': smsDisabled,
+      if (statusBarDisabled != null) 'statusBarDisabled': statusBarDisabled,
+      if (statusReportingSettings != null) 'statusReportingSettings': statusReportingSettings,
+      if (stayOnPluggedModes != null) 'stayOnPluggedModes': stayOnPluggedModes,
+      if (systemUpdate != null) 'systemUpdate': systemUpdate,
+      if (tetheringConfigDisabled != null) 'tetheringConfigDisabled': tetheringConfigDisabled,
+      if (unifiedUpdatePolicy != null) 'unifiedUpdatePolicy': unifiedUpdatePolicy,
+      if (uninstallAppsDisabled != null) 'uninstallAppsDisabled': uninstallAppsDisabled,
+      if (unmuteMicrophoneDisabled != null) 'unmuteMicrophoneDisabled': unmuteMicrophoneDisabled,
+      if (usageLog != null) 'usageLog': usageLog,
+      if (usbFileTransferDisabled != null) 'usbFileTransferDisabled': usbFileTransferDisabled,
+      if (usbMassStorageEnabled != null) 'usbMassStorageEnabled': usbMassStorageEnabled,
+      if (version != null) 'version': version,
+      if (vpnConfigDisabled != null) 'vpnConfigDisabled': vpnConfigDisabled,
+      if (wifiConfigDisabled != null) 'wifiConfigDisabled': wifiConfigDisabled,
+      if (wifiConfigsLockdownEnabled != null) 'wifiConfigsLockdownEnabled': wifiConfigsLockdownEnabled,
+      if (wipeDataFlags != null) 'wipeDataFlags': wipeDataFlags,
+      if (workAccountSetupConfig != null) 'workAccountSetupConfig': workAccountSetupConfig,
     };
   }
 }
@@ -11072,9 +11063,9 @@ class PolicyEnforcementRule {
     final settingName = this.settingName;
     final wipeAction = this.wipeAction;
     return {
-      'blockAction': ?blockAction,
-      'settingName': ?settingName,
-      'wipeAction': ?wipeAction,
+      if (blockAction != null) 'blockAction': blockAction,
+      if (settingName != null) 'settingName': settingName,
+      if (wipeAction != null) 'wipeAction': wipeAction,
     };
   }
 }
@@ -11116,7 +11107,7 @@ class PostureDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final advice = this.advice;
     final securityRisk = this.securityRisk;
-    return {'advice': ?advice, 'securityRisk': ?securityRisk};
+    return {if (advice != null) 'advice': advice, if (securityRisk != null) 'securityRisk': securityRisk};
   }
 }
 
@@ -11155,9 +11146,9 @@ class PowerManagementEvent {
     final createTime = this.createTime;
     final eventType = this.eventType;
     return {
-      'batteryLevel': ?batteryLevel,
-      'createTime': ?createTime,
-      'eventType': ?eventType,
+      if (batteryLevel != null) 'batteryLevel': batteryLevel,
+      if (createTime != null) 'createTime': createTime,
+      if (eventType != null) 'eventType': eventType,
     };
   }
 }
@@ -11284,13 +11275,13 @@ class Predicate {
     final updateAgeLowerBound = this.updateAgeLowerBound;
     final updateAgeUpperBound = this.updateAgeUpperBound;
     return {
-      'dateLowerBound': ?dateLowerBound,
-      'dateUpperBound': ?dateUpperBound,
-      'daysOfWeek': ?daysOfWeek,
-      'timeOfDayLowerBound': ?timeOfDayLowerBound,
-      'timeOfDayUpperBound': ?timeOfDayUpperBound,
-      'updateAgeLowerBound': ?updateAgeLowerBound,
-      'updateAgeUpperBound': ?updateAgeUpperBound,
+      if (dateLowerBound != null) 'dateLowerBound': dateLowerBound,
+      if (dateUpperBound != null) 'dateUpperBound': dateUpperBound,
+      if (daysOfWeek != null) 'daysOfWeek': daysOfWeek,
+      if (timeOfDayLowerBound != null) 'timeOfDayLowerBound': timeOfDayLowerBound,
+      if (timeOfDayUpperBound != null) 'timeOfDayUpperBound': timeOfDayUpperBound,
+      if (updateAgeLowerBound != null) 'updateAgeLowerBound': updateAgeLowerBound,
+      if (updateAgeUpperBound != null) 'updateAgeUpperBound': updateAgeUpperBound,
     };
   }
 }
@@ -11378,9 +11369,9 @@ class PreferentialNetworkServiceConfig {
     final nonMatchingNetworks = this.nonMatchingNetworks;
     final preferentialNetworkId = this.preferentialNetworkId;
     return {
-      'fallbackToDefaultConnection': ?fallbackToDefaultConnection,
-      'nonMatchingNetworks': ?nonMatchingNetworks,
-      'preferentialNetworkId': ?preferentialNetworkId,
+      if (fallbackToDefaultConnection != null) 'fallbackToDefaultConnection': fallbackToDefaultConnection,
+      if (nonMatchingNetworks != null) 'nonMatchingNetworks': nonMatchingNetworks,
+      if (preferentialNetworkId != null) 'preferentialNetworkId': preferentialNetworkId,
     };
   }
 }
@@ -11455,8 +11446,8 @@ class PreferentialNetworkServiceSettings {
     final preferentialNetworkServiceConfigs =
         this.preferentialNetworkServiceConfigs;
     return {
-      'defaultPreferentialNetworkId': ?defaultPreferentialNetworkId,
-      'preferentialNetworkServiceConfigs': ?preferentialNetworkServiceConfigs,
+      if (defaultPreferentialNetworkId != null) 'defaultPreferentialNetworkId': defaultPreferentialNetworkId,
+      if (preferentialNetworkServiceConfigs != null) 'preferentialNetworkServiceConfigs': preferentialNetworkServiceConfigs,
     };
   }
 }
@@ -11524,8 +11515,8 @@ class PrivateDnsSettings {
     final privateDnsHost = this.privateDnsHost;
     final privateDnsMode = this.privateDnsMode;
     return {
-      'privateDnsHost': ?privateDnsHost,
-      'privateDnsMode': ?privateDnsMode,
+      if (privateDnsHost != null) 'privateDnsHost': privateDnsHost,
+      if (privateDnsMode != null) 'privateDnsMode': privateDnsMode,
     };
   }
 }
@@ -11627,17 +11618,17 @@ class ProvisioningInfo {
     final ownership = this.ownership;
     final serialNumber = this.serialNumber;
     return {
-      'apiLevel': ?apiLevel,
-      'authenticatedUserEmail': ?authenticatedUserEmail,
-      'brand': ?brand,
-      'enterprise': ?enterprise,
-      'imei': ?imei,
-      'managementMode': ?managementMode,
-      'meid': ?meid,
-      'model': ?model,
-      'name': ?name,
-      'ownership': ?ownership,
-      'serialNumber': ?serialNumber,
+      if (apiLevel != null) 'apiLevel': apiLevel,
+      if (authenticatedUserEmail != null) 'authenticatedUserEmail': authenticatedUserEmail,
+      if (brand != null) 'brand': brand,
+      if (enterprise != null) 'enterprise': enterprise,
+      if (imei != null) 'imei': imei,
+      if (managementMode != null) 'managementMode': managementMode,
+      if (meid != null) 'meid': meid,
+      if (model != null) 'model': model,
+      if (name != null) 'name': name,
+      if (ownership != null) 'ownership': ownership,
+      if (serialNumber != null) 'serialNumber': serialNumber,
     };
   }
 }
@@ -11679,10 +11670,10 @@ class ProxyInfo {
     final pacUri = this.pacUri;
     final port = this.port;
     return {
-      'excludedHosts': ?excludedHosts,
-      'host': ?host,
-      'pacUri': ?pacUri,
-      'port': ?port,
+      if (excludedHosts != null) 'excludedHosts': excludedHosts,
+      if (host != null) 'host': host,
+      if (pacUri != null) 'pacUri': pacUri,
+      if (port != null) 'port': port,
     };
   }
 }
@@ -11702,7 +11693,7 @@ class RemoveEsimParams {
 
   core.Map<core.String, core.dynamic> toJson() {
     final iccId = this.iccId;
-    return {'iccId': ?iccId};
+    return {if (iccId != null) 'iccId': iccId};
   }
 }
 
@@ -11727,7 +11718,7 @@ class RemovePolicyApplicationsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageNames = this.packageNames;
-    return {'packageNames': ?packageNames};
+    return {if (packageNames != null) 'packageNames': packageNames};
   }
 }
 
@@ -11750,7 +11741,7 @@ class RemovePolicyApplicationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 
@@ -11776,7 +11767,7 @@ class RequestDeviceInfoParams {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceInfo = this.deviceInfo;
-    return {'deviceInfo': ?deviceInfo};
+    return {if (deviceInfo != null) 'deviceInfo': deviceInfo};
   }
 }
 
@@ -11813,7 +11804,7 @@ class RequestDeviceInfoStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final eidInfo = this.eidInfo;
     final status = this.status;
-    return {'eidInfo': ?eidInfo, 'status': ?status};
+    return {if (eidInfo != null) 'eidInfo': eidInfo, if (status != null) 'status': status};
   }
 }
 
@@ -11885,7 +11876,7 @@ class Role {
   core.Map<core.String, core.dynamic> toJson() {
     final extraCapabilities = this.extraCapabilities;
     final roleType = this.roleType;
-    return {'extraCapabilities': ?extraCapabilities, 'roleType': ?roleType};
+    return {if (extraCapabilities != null) 'extraCapabilities': extraCapabilities, if (roleType != null) 'roleType': roleType};
   }
 }
 
@@ -11968,11 +11959,11 @@ class Rule {
     final stages = this.stages;
     final targets = this.targets;
     return {
-      'id': ?id,
-      'outcome': ?outcome,
-      'predicate': ?predicate,
-      'stages': ?stages,
-      'targets': ?targets,
+      if (id != null) 'id': id,
+      if (outcome != null) 'outcome': outcome,
+      if (predicate != null) 'predicate': predicate,
+      if (stages != null) 'stages': stages,
+      if (targets != null) 'targets': targets,
     };
   }
 }
@@ -12029,8 +12020,8 @@ class ScreenBrightnessSettings {
     final screenBrightness = this.screenBrightness;
     final screenBrightnessMode = this.screenBrightnessMode;
     return {
-      'screenBrightness': ?screenBrightness,
-      'screenBrightnessMode': ?screenBrightnessMode,
+      if (screenBrightness != null) 'screenBrightness': screenBrightness,
+      if (screenBrightnessMode != null) 'screenBrightnessMode': screenBrightnessMode,
     };
   }
 }
@@ -12082,8 +12073,8 @@ class ScreenTimeoutSettings {
     final screenTimeout = this.screenTimeout;
     final screenTimeoutMode = this.screenTimeoutMode;
     return {
-      'screenTimeout': ?screenTimeout,
-      'screenTimeoutMode': ?screenTimeoutMode,
+      if (screenTimeout != null) 'screenTimeout': screenTimeout,
+      if (screenTimeoutMode != null) 'screenTimeoutMode': screenTimeoutMode,
     };
   }
 }
@@ -12122,7 +12113,7 @@ class SecurityPosture {
   core.Map<core.String, core.dynamic> toJson() {
     final devicePosture = this.devicePosture;
     final postureDetails = this.postureDetails;
-    return {'devicePosture': ?devicePosture, 'postureDetails': ?postureDetails};
+    return {if (devicePosture != null) 'devicePosture': devicePosture, if (postureDetails != null) 'postureDetails': postureDetails};
   }
 }
 
@@ -12170,9 +12161,9 @@ class SetupAction {
     final launchApp = this.launchApp;
     final title = this.title;
     return {
-      'description': ?description,
-      'launchApp': ?launchApp,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (launchApp != null) 'launchApp': launchApp,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -12307,13 +12298,13 @@ class SigninDetail {
     final signinUrl = this.signinUrl;
     final tokenTag = this.tokenTag;
     return {
-      'allowPersonalUsage': ?allowPersonalUsage,
-      'defaultStatus': ?defaultStatus,
-      'googleAuthenticationOptions': ?googleAuthenticationOptions,
-      'qrCode': ?qrCode,
-      'signinEnrollmentToken': ?signinEnrollmentToken,
-      'signinUrl': ?signinUrl,
-      'tokenTag': ?tokenTag,
+      if (allowPersonalUsage != null) 'allowPersonalUsage': allowPersonalUsage,
+      if (defaultStatus != null) 'defaultStatus': defaultStatus,
+      if (googleAuthenticationOptions != null) 'googleAuthenticationOptions': googleAuthenticationOptions,
+      if (qrCode != null) 'qrCode': qrCode,
+      if (signinEnrollmentToken != null) 'signinEnrollmentToken': signinEnrollmentToken,
+      if (signinUrl != null) 'signinUrl': signinUrl,
+      if (tokenTag != null) 'tokenTag': tokenTag,
     };
   }
 }
@@ -12355,7 +12346,7 @@ class SigninDetailGoogleAuthenticationOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final authenticationRequirement = this.authenticationRequirement;
-    return {'authenticationRequirement': ?authenticationRequirement};
+    return {if (authenticationRequirement != null) 'authenticationRequirement': authenticationRequirement};
   }
 }
 
@@ -12383,7 +12374,7 @@ class SignupUrl {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final url = this.url;
-    return {'name': ?name, 'url': ?url};
+    return {if (name != null) 'name': name, if (url != null) 'url': url};
   }
 }
 
@@ -12403,7 +12394,7 @@ class SingleApp {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageName = this.packageName;
-    return {'packageName': ?packageName};
+    return {if (packageName != null) 'packageName': packageName};
   }
 }
 
@@ -12498,17 +12489,17 @@ class SoftwareInfo {
     final securityPatchLevel = this.securityPatchLevel;
     final systemUpdateInfo = this.systemUpdateInfo;
     return {
-      'androidBuildNumber': ?androidBuildNumber,
-      'androidBuildTime': ?androidBuildTime,
-      'androidDevicePolicyVersionCode': ?androidDevicePolicyVersionCode,
-      'androidDevicePolicyVersionName': ?androidDevicePolicyVersionName,
-      'androidVersion': ?androidVersion,
-      'bootloaderVersion': ?bootloaderVersion,
-      'deviceBuildSignature': ?deviceBuildSignature,
-      'deviceKernelVersion': ?deviceKernelVersion,
-      'primaryLanguageCode': ?primaryLanguageCode,
-      'securityPatchLevel': ?securityPatchLevel,
-      'systemUpdateInfo': ?systemUpdateInfo,
+      if (androidBuildNumber != null) 'androidBuildNumber': androidBuildNumber,
+      if (androidBuildTime != null) 'androidBuildTime': androidBuildTime,
+      if (androidDevicePolicyVersionCode != null) 'androidDevicePolicyVersionCode': androidDevicePolicyVersionCode,
+      if (androidDevicePolicyVersionName != null) 'androidDevicePolicyVersionName': androidDevicePolicyVersionName,
+      if (androidVersion != null) 'androidVersion': androidVersion,
+      if (bootloaderVersion != null) 'bootloaderVersion': bootloaderVersion,
+      if (deviceBuildSignature != null) 'deviceBuildSignature': deviceBuildSignature,
+      if (deviceKernelVersion != null) 'deviceKernelVersion': deviceKernelVersion,
+      if (primaryLanguageCode != null) 'primaryLanguageCode': primaryLanguageCode,
+      if (securityPatchLevel != null) 'securityPatchLevel': securityPatchLevel,
+      if (systemUpdateInfo != null) 'systemUpdateInfo': systemUpdateInfo,
     };
   }
 }
@@ -12567,9 +12558,9 @@ class SpecificNonComplianceContext {
     final oncWifiContext = this.oncWifiContext;
     final passwordPoliciesContext = this.passwordPoliciesContext;
     return {
-      'defaultApplicationContext': ?defaultApplicationContext,
-      'oncWifiContext': ?oncWifiContext,
-      'passwordPoliciesContext': ?passwordPoliciesContext,
+      if (defaultApplicationContext != null) 'defaultApplicationContext': defaultApplicationContext,
+      if (oncWifiContext != null) 'oncWifiContext': oncWifiContext,
+      if (passwordPoliciesContext != null) 'passwordPoliciesContext': passwordPoliciesContext,
     };
   }
 }
@@ -12639,11 +12630,11 @@ class StartLostModeParams {
     final lostPhoneNumber = this.lostPhoneNumber;
     final lostStreetAddress = this.lostStreetAddress;
     return {
-      'lostEmailAddress': ?lostEmailAddress,
-      'lostMessage': ?lostMessage,
-      'lostOrganization': ?lostOrganization,
-      'lostPhoneNumber': ?lostPhoneNumber,
-      'lostStreetAddress': ?lostStreetAddress,
+      if (lostEmailAddress != null) 'lostEmailAddress': lostEmailAddress,
+      if (lostMessage != null) 'lostMessage': lostMessage,
+      if (lostOrganization != null) 'lostOrganization': lostOrganization,
+      if (lostPhoneNumber != null) 'lostPhoneNumber': lostPhoneNumber,
+      if (lostStreetAddress != null) 'lostStreetAddress': lostStreetAddress,
     };
   }
 }
@@ -12670,7 +12661,7 @@ class StartLostModeStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
-    return {'status': ?status};
+    return {if (status != null) 'status': status};
   }
 }
 
@@ -12792,19 +12783,18 @@ class StatusReportingSettings {
     final softwareInfoEnabled = this.softwareInfoEnabled;
     final systemPropertiesEnabled = this.systemPropertiesEnabled;
     return {
-      'applicationReportingSettings': ?applicationReportingSettings,
-      'applicationReportsEnabled': ?applicationReportsEnabled,
-      'commonCriteriaModeEnabled': ?commonCriteriaModeEnabled,
-      'defaultApplicationInfoReportingEnabled':
-          ?defaultApplicationInfoReportingEnabled,
-      'deviceSettingsEnabled': ?deviceSettingsEnabled,
-      'displayInfoEnabled': ?displayInfoEnabled,
-      'hardwareStatusEnabled': ?hardwareStatusEnabled,
-      'memoryInfoEnabled': ?memoryInfoEnabled,
-      'networkInfoEnabled': ?networkInfoEnabled,
-      'powerManagementEventsEnabled': ?powerManagementEventsEnabled,
-      'softwareInfoEnabled': ?softwareInfoEnabled,
-      'systemPropertiesEnabled': ?systemPropertiesEnabled,
+      if (applicationReportingSettings != null) 'applicationReportingSettings': applicationReportingSettings,
+      if (applicationReportsEnabled != null) 'applicationReportsEnabled': applicationReportsEnabled,
+      if (commonCriteriaModeEnabled != null) 'commonCriteriaModeEnabled': commonCriteriaModeEnabled,
+      if (defaultApplicationInfoReportingEnabled != null) 'defaultApplicationInfoReportingEnabled': defaultApplicationInfoReportingEnabled,
+      if (deviceSettingsEnabled != null) 'deviceSettingsEnabled': deviceSettingsEnabled,
+      if (displayInfoEnabled != null) 'displayInfoEnabled': displayInfoEnabled,
+      if (hardwareStatusEnabled != null) 'hardwareStatusEnabled': hardwareStatusEnabled,
+      if (memoryInfoEnabled != null) 'memoryInfoEnabled': memoryInfoEnabled,
+      if (networkInfoEnabled != null) 'networkInfoEnabled': networkInfoEnabled,
+      if (powerManagementEventsEnabled != null) 'powerManagementEventsEnabled': powerManagementEventsEnabled,
+      if (softwareInfoEnabled != null) 'softwareInfoEnabled': softwareInfoEnabled,
+      if (systemPropertiesEnabled != null) 'systemPropertiesEnabled': systemPropertiesEnabled,
     };
   }
 }
@@ -12831,7 +12821,7 @@ class StopLostModeStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
-    return {'status': ?status};
+    return {if (status != null) 'status': status};
   }
 }
 
@@ -12910,10 +12900,10 @@ class SystemUpdate {
     final startMinutes = this.startMinutes;
     final type = this.type;
     return {
-      'endMinutes': ?endMinutes,
-      'freezePeriods': ?freezePeriods,
-      'startMinutes': ?startMinutes,
-      'type': ?type,
+      if (endMinutes != null) 'endMinutes': endMinutes,
+      if (freezePeriods != null) 'freezePeriods': freezePeriods,
+      if (startMinutes != null) 'startMinutes': startMinutes,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -12953,8 +12943,8 @@ class SystemUpdateInfo {
     final updateReceivedTime = this.updateReceivedTime;
     final updateStatus = this.updateStatus;
     return {
-      'updateReceivedTime': ?updateReceivedTime,
-      'updateStatus': ?updateStatus,
+      if (updateReceivedTime != null) 'updateReceivedTime': updateReceivedTime,
+      if (updateStatus != null) 'updateStatus': updateStatus,
     };
   }
 }
@@ -12998,7 +12988,7 @@ class Target {
   core.Map<core.String, core.dynamic> toJson() {
     final singleApp = this.singleApp;
     final targetType = this.targetType;
-    return {'singleApp': ?singleApp, 'targetType': ?targetType};
+    return {if (singleApp != null) 'singleApp': singleApp, if (targetType != null) 'targetType': targetType};
   }
 }
 
@@ -13069,11 +13059,11 @@ class TelephonyInfo {
     final iccId = this.iccId;
     final phoneNumber = this.phoneNumber;
     return {
-      'activationState': ?activationState,
-      'carrierName': ?carrierName,
-      'configMode': ?configMode,
-      'iccId': ?iccId,
-      'phoneNumber': ?phoneNumber,
+      if (activationState != null) 'activationState': activationState,
+      if (carrierName != null) 'carrierName': carrierName,
+      if (configMode != null) 'configMode': configMode,
+      if (iccId != null) 'iccId': iccId,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
     };
   }
 }
@@ -13107,7 +13097,7 @@ class TermsAndConditions {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final header = this.header;
-    return {'content': ?content, 'header': ?header};
+    return {if (content != null) 'content': content, if (header != null) 'header': header};
   }
 }
 
@@ -13150,7 +13140,7 @@ class UnifiedUpdatePolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rules = this.rules;
-    return {'rules': ?rules};
+    return {if (rules != null) 'rules': rules};
   }
 }
 
@@ -13190,8 +13180,8 @@ class UsageLog {
     final enabledLogTypes = this.enabledLogTypes;
     final uploadOnCellularAllowed = this.uploadOnCellularAllowed;
     return {
-      'enabledLogTypes': ?enabledLogTypes,
-      'uploadOnCellularAllowed': ?uploadOnCellularAllowed,
+      if (enabledLogTypes != null) 'enabledLogTypes': enabledLogTypes,
+      if (uploadOnCellularAllowed != null) 'uploadOnCellularAllowed': uploadOnCellularAllowed,
     };
   }
 }
@@ -13214,7 +13204,7 @@ class User {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accountIdentifier = this.accountIdentifier;
-    return {'accountIdentifier': ?accountIdentifier};
+    return {if (accountIdentifier != null) 'accountIdentifier': accountIdentifier};
   }
 }
 
@@ -13247,8 +13237,8 @@ class UserFacingMessage {
     final defaultMessage = this.defaultMessage;
     final localizedMessages = this.localizedMessages;
     return {
-      'defaultMessage': ?defaultMessage,
-      'localizedMessages': ?localizedMessages,
+      if (defaultMessage != null) 'defaultMessage': defaultMessage,
+      if (localizedMessages != null) 'localizedMessages': localizedMessages,
     };
   }
 }
@@ -13324,12 +13314,12 @@ class WebApp {
     final title = this.title;
     final versionCode = this.versionCode;
     return {
-      'displayMode': ?displayMode,
-      'icons': ?icons,
-      'name': ?name,
-      'startUrl': ?startUrl,
-      'title': ?title,
-      'versionCode': ?versionCode,
+      if (displayMode != null) 'displayMode': displayMode,
+      if (icons != null) 'icons': icons,
+      if (name != null) 'name': name,
+      if (startUrl != null) 'startUrl': startUrl,
+      if (title != null) 'title': title,
+      if (versionCode != null) 'versionCode': versionCode,
     };
   }
 }
@@ -13404,11 +13394,11 @@ class WebToken {
     final permissions = this.permissions;
     final value = this.value;
     return {
-      'enabledFeatures': ?enabledFeatures,
-      'name': ?name,
-      'parentFrameUrl': ?parentFrameUrl,
-      'permissions': ?permissions,
-      'value': ?value,
+      if (enabledFeatures != null) 'enabledFeatures': enabledFeatures,
+      if (name != null) 'name': name,
+      if (parentFrameUrl != null) 'parentFrameUrl': parentFrameUrl,
+      if (permissions != null) 'permissions': permissions,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -13438,7 +13428,7 @@ class WifiRoamingPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final wifiRoamingSettings = this.wifiRoamingSettings;
-    return {'wifiRoamingSettings': ?wifiRoamingSettings};
+    return {if (wifiRoamingSettings != null) 'wifiRoamingSettings': wifiRoamingSettings};
   }
 }
 
@@ -13481,7 +13471,7 @@ class WifiRoamingSetting {
   core.Map<core.String, core.dynamic> toJson() {
     final wifiRoamingMode = this.wifiRoamingMode;
     final wifiSsid = this.wifiSsid;
-    return {'wifiRoamingMode': ?wifiRoamingMode, 'wifiSsid': ?wifiSsid};
+    return {if (wifiRoamingMode != null) 'wifiRoamingMode': wifiRoamingMode, if (wifiSsid != null) 'wifiSsid': wifiSsid};
   }
 }
 
@@ -13499,7 +13489,7 @@ class WifiSsid {
 
   core.Map<core.String, core.dynamic> toJson() {
     final wifiSsid = this.wifiSsid;
-    return {'wifiSsid': ?wifiSsid};
+    return {if (wifiSsid != null) 'wifiSsid': wifiSsid};
   }
 }
 
@@ -13548,7 +13538,7 @@ class WifiSsidPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final wifiSsidPolicyType = this.wifiSsidPolicyType;
     final wifiSsids = this.wifiSsids;
-    return {'wifiSsidPolicyType': ?wifiSsidPolicyType, 'wifiSsids': ?wifiSsids};
+    return {if (wifiSsidPolicyType != null) 'wifiSsidPolicyType': wifiSsidPolicyType, if (wifiSsids != null) 'wifiSsids': wifiSsids};
   }
 }
 
@@ -13579,7 +13569,7 @@ class WipeAction {
   core.Map<core.String, core.dynamic> toJson() {
     final preserveFrp = this.preserveFrp;
     final wipeAfterDays = this.wipeAfterDays;
-    return {'preserveFrp': ?preserveFrp, 'wipeAfterDays': ?wipeAfterDays};
+    return {if (preserveFrp != null) 'preserveFrp': preserveFrp, if (wipeAfterDays != null) 'wipeAfterDays': wipeAfterDays};
   }
 }
 
@@ -13616,7 +13606,7 @@ class WipeParams {
   core.Map<core.String, core.dynamic> toJson() {
     final wipeDataFlags = this.wipeDataFlags;
     final wipeReason = this.wipeReason;
-    return {'wipeDataFlags': ?wipeDataFlags, 'wipeReason': ?wipeReason};
+    return {if (wipeDataFlags != null) 'wipeDataFlags': wipeDataFlags, if (wipeReason != null) 'wipeReason': wipeReason};
   }
 }
 
@@ -13658,8 +13648,8 @@ class WorkAccountSetupConfig {
     final authenticationType = this.authenticationType;
     final requiredAccountEmail = this.requiredAccountEmail;
     return {
-      'authenticationType': ?authenticationType,
-      'requiredAccountEmail': ?requiredAccountEmail,
+      if (authenticationType != null) 'authenticationType': authenticationType,
+      if (requiredAccountEmail != null) 'requiredAccountEmail': requiredAccountEmail,
     };
   }
 }

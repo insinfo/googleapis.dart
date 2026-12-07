@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// A service to scan container images for vulnerabilities.
@@ -125,7 +125,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> cancel(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -162,7 +162,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -198,7 +198,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -253,13 +253,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -312,8 +310,8 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'timeout': ?timeout == null ? null : [timeout],
-      'fields': ?$fields == null ? null : [$fields],
+      if (timeout != null) 'timeout': [timeout],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':wait';
@@ -363,7 +361,7 @@ class ProjectsLocationsScansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -417,9 +415,9 @@ class ProjectsLocationsScansVulnerabilitiesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/vulnerabilities';
@@ -488,10 +486,10 @@ class AISkillAnalysisOccurrence {
     final perScannerVerdict = this.perScannerVerdict;
     final skillName = this.skillName;
     return {
-      'findings': ?findings,
-      'maxSeverity': ?maxSeverity,
-      'perScannerVerdict': ?perScannerVerdict,
-      'skillName': ?skillName,
+      if (findings != null) 'findings': findings,
+      if (maxSeverity != null) 'maxSeverity': maxSeverity,
+      if (perScannerVerdict != null) 'perScannerVerdict': perScannerVerdict,
+      if (skillName != null) 'skillName': skillName,
     };
   }
 }
@@ -550,9 +548,9 @@ class AnalyzePackagesRequestV1 {
     final packages = this.packages;
     final resourceUri = this.resourceUri;
     return {
-      'includeOsvData': ?includeOsvData,
-      'packages': ?packages,
-      'resourceUri': ?resourceUri,
+      if (includeOsvData != null) 'includeOsvData': includeOsvData,
+      if (packages != null) 'packages': packages,
+      if (resourceUri != null) 'resourceUri': resourceUri,
     };
   }
 }
@@ -627,9 +625,9 @@ class AttestationOccurrence {
     final serializedPayload = this.serializedPayload;
     final signatures = this.signatures;
     return {
-      'jwts': ?jwts,
-      'serializedPayload': ?serializedPayload,
-      'signatures': ?signatures,
+      if (jwts != null) 'jwts': jwts,
+      if (serializedPayload != null) 'serializedPayload': serializedPayload,
+      if (signatures != null) 'signatures': signatures,
     };
   }
 }
@@ -673,7 +671,7 @@ class BinarySourceInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final binaryVersion = this.binaryVersion;
     final sourceVersion = this.sourceVersion;
-    return {'binaryVersion': ?binaryVersion, 'sourceVersion': ?sourceVersion};
+    return {if (binaryVersion != null) 'binaryVersion': binaryVersion, if (sourceVersion != null) 'sourceVersion': sourceVersion};
   }
 }
 
@@ -724,10 +722,10 @@ class BuildDefinition {
     final internalParameters = this.internalParameters;
     final resolvedDependencies = this.resolvedDependencies;
     return {
-      'buildType': ?buildType,
-      'externalParameters': ?externalParameters,
-      'internalParameters': ?internalParameters,
-      'resolvedDependencies': ?resolvedDependencies,
+      if (buildType != null) 'buildType': buildType,
+      if (externalParameters != null) 'externalParameters': externalParameters,
+      if (internalParameters != null) 'internalParameters': internalParameters,
+      if (resolvedDependencies != null) 'resolvedDependencies': resolvedDependencies,
     };
   }
 }
@@ -814,11 +812,11 @@ class BuildOccurrence {
     final provenance = this.provenance;
     final provenanceBytes = this.provenanceBytes;
     return {
-      'inTotoSlsaProvenanceV1': ?inTotoSlsaProvenanceV1,
-      'intotoProvenance': ?intotoProvenance,
-      'intotoStatement': ?intotoStatement,
-      'provenance': ?provenance,
-      'provenanceBytes': ?provenanceBytes,
+      if (inTotoSlsaProvenanceV1 != null) 'inTotoSlsaProvenanceV1': inTotoSlsaProvenanceV1,
+      if (intotoProvenance != null) 'intotoProvenance': intotoProvenance,
+      if (intotoStatement != null) 'intotoStatement': intotoStatement,
+      if (provenance != null) 'provenance': provenance,
+      if (provenanceBytes != null) 'provenanceBytes': provenanceBytes,
     };
   }
 }
@@ -942,19 +940,19 @@ class BuildProvenance {
     final startTime = this.startTime;
     final triggerId = this.triggerId;
     return {
-      'buildOptions': ?buildOptions,
-      'builderVersion': ?builderVersion,
-      'builtArtifacts': ?builtArtifacts,
-      'commands': ?commands,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'endTime': ?endTime,
-      'id': ?id,
-      'logsUri': ?logsUri,
-      'projectId': ?projectId,
-      'sourceProvenance': ?sourceProvenance,
-      'startTime': ?startTime,
-      'triggerId': ?triggerId,
+      if (buildOptions != null) 'buildOptions': buildOptions,
+      if (builderVersion != null) 'builderVersion': builderVersion,
+      if (builtArtifacts != null) 'builtArtifacts': builtArtifacts,
+      if (commands != null) 'commands': commands,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (endTime != null) 'endTime': endTime,
+      if (id != null) 'id': id,
+      if (logsUri != null) 'logsUri': logsUri,
+      if (projectId != null) 'projectId': projectId,
+      if (sourceProvenance != null) 'sourceProvenance': sourceProvenance,
+      if (startTime != null) 'startTime': startTime,
+      if (triggerId != null) 'triggerId': triggerId,
     };
   }
 }
@@ -1006,9 +1004,9 @@ class CloudRepoSourceContext {
     final repoId = this.repoId;
     final revisionId = this.revisionId;
     return {
-      'aliasContext': ?aliasContext,
-      'repoId': ?repoId,
-      'revisionId': ?revisionId,
+      if (aliasContext != null) 'aliasContext': aliasContext,
+      if (repoId != null) 'repoId': repoId,
+      if (revisionId != null) 'revisionId': revisionId,
     };
   }
 }
@@ -1057,9 +1055,9 @@ class ComplianceOccurrence {
     final nonCompliantFiles = this.nonCompliantFiles;
     final version = this.version;
     return {
-      'nonComplianceReason': ?nonComplianceReason,
-      'nonCompliantFiles': ?nonCompliantFiles,
-      'version': ?version,
+      if (nonComplianceReason != null) 'nonComplianceReason': nonComplianceReason,
+      if (nonCompliantFiles != null) 'nonCompliantFiles': nonCompliantFiles,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1097,7 +1095,7 @@ class DSSEAttestationOccurrence {
   core.Map<core.String, core.dynamic> toJson() {
     final envelope = this.envelope;
     final statement = this.statement;
-    return {'envelope': ?envelope, 'statement': ?statement};
+    return {if (envelope != null) 'envelope': envelope, if (statement != null) 'statement': statement};
   }
 }
 
@@ -1225,17 +1223,17 @@ class DiscoveryOccurrence {
     final lastVulnerabilityUpdateTime = this.lastVulnerabilityUpdateTime;
     final sbomStatus = this.sbomStatus;
     return {
-      'analysisCompleted': ?analysisCompleted,
-      'analysisError': ?analysisError,
-      'analysisStatus': ?analysisStatus,
-      'analysisStatusError': ?analysisStatusError,
-      'archiveTime': ?archiveTime,
-      'continuousAnalysis': ?continuousAnalysis,
-      'cpe': ?cpe,
-      'files': ?files,
-      'lastScanTime': ?lastScanTime,
-      'lastVulnerabilityUpdateTime': ?lastVulnerabilityUpdateTime,
-      'sbomStatus': ?sbomStatus,
+      if (analysisCompleted != null) 'analysisCompleted': analysisCompleted,
+      if (analysisError != null) 'analysisError': analysisError,
+      if (analysisStatus != null) 'analysisStatus': analysisStatus,
+      if (analysisStatusError != null) 'analysisStatusError': analysisStatusError,
+      if (archiveTime != null) 'archiveTime': archiveTime,
+      if (continuousAnalysis != null) 'continuousAnalysis': continuousAnalysis,
+      if (cpe != null) 'cpe': cpe,
+      if (files != null) 'files': files,
+      if (lastScanTime != null) 'lastScanTime': lastScanTime,
+      if (lastVulnerabilityUpdateTime != null) 'lastVulnerabilityUpdateTime': lastVulnerabilityUpdateTime,
+      if (sbomStatus != null) 'sbomStatus': sbomStatus,
     };
   }
 }
@@ -1286,9 +1284,9 @@ class Envelope {
     final payloadType = this.payloadType;
     final signatures = this.signatures;
     return {
-      'payload': ?payload,
-      'payloadType': ?payloadType,
-      'signatures': ?signatures,
+      if (payload != null) 'payload': payload,
+      if (payloadType != null) 'payloadType': payloadType,
+      if (signatures != null) 'signatures': signatures,
     };
   }
 }
@@ -1328,7 +1326,7 @@ class Exploitability {
   core.Map<core.String, core.dynamic> toJson() {
     final signals = this.signals;
     final summary = this.summary;
-    return {'signals': ?signals, 'summary': ?summary};
+    return {if (signals != null) 'signals': signals, if (summary != null) 'summary': summary};
   }
 }
 
@@ -1394,10 +1392,10 @@ class ExploitabilitySignal {
     final vexJustification = this.vexJustification;
     final vexStatus = this.vexStatus;
     return {
-      'rationale': ?rationale,
-      'source': ?source,
-      'vexJustification': ?vexJustification,
-      'vexStatus': ?vexStatus,
+      if (rationale != null) 'rationale': rationale,
+      if (source != null) 'source': source,
+      if (vexJustification != null) 'vexJustification': vexJustification,
+      if (vexStatus != null) 'vexStatus': vexStatus,
     };
   }
 }
@@ -1432,7 +1430,7 @@ class ExploitabilitySummary {
   core.Map<core.String, core.dynamic> toJson() {
     final rationale = this.rationale;
     final vexStatus = this.vexStatus;
-    return {'rationale': ?rationale, 'vexStatus': ?vexStatus};
+    return {if (rationale != null) 'rationale': rationale, if (vexStatus != null) 'vexStatus': vexStatus};
   }
 }
 
@@ -1460,7 +1458,7 @@ class FileHashes {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fileHash = this.fileHash;
-    return {'fileHash': ?fileHash};
+    return {if (fileHash != null) 'fileHash': fileHash};
   }
 }
 
@@ -1496,9 +1494,9 @@ class FileLocation {
     final layerDetails = this.layerDetails;
     final lineNumber = this.lineNumber;
     return {
-      'filePath': ?filePath,
-      'layerDetails': ?layerDetails,
-      'lineNumber': ?lineNumber,
+      if (filePath != null) 'filePath': filePath,
+      if (layerDetails != null) 'layerDetails': layerDetails,
+      if (lineNumber != null) 'lineNumber': lineNumber,
     };
   }
 }
@@ -1559,11 +1557,11 @@ class Finding {
     final scanner = this.scanner;
     final severity = this.severity;
     return {
-      'category': ?category,
-      'details': ?details,
-      'location': ?location,
-      'scanner': ?scanner,
-      'severity': ?severity,
+      if (category != null) 'category': category,
+      if (details != null) 'details': details,
+      if (location != null) 'location': location,
+      if (scanner != null) 'scanner': scanner,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -1616,10 +1614,10 @@ class GerritSourceContext {
     final hostUri = this.hostUri;
     final revisionId = this.revisionId;
     return {
-      'aliasContext': ?aliasContext,
-      'gerritProject': ?gerritProject,
-      'hostUri': ?hostUri,
-      'revisionId': ?revisionId,
+      if (aliasContext != null) 'aliasContext': aliasContext,
+      if (gerritProject != null) 'gerritProject': gerritProject,
+      if (hostUri != null) 'hostUri': hostUri,
+      if (revisionId != null) 'revisionId': revisionId,
     };
   }
 }
@@ -1664,9 +1662,9 @@ class GrafeasV1FileLocation {
     final layerDetails = this.layerDetails;
     final lineNumber = this.lineNumber;
     return {
-      'filePath': ?filePath,
-      'layerDetails': ?layerDetails,
-      'lineNumber': ?lineNumber,
+      if (filePath != null) 'filePath': filePath,
+      if (layerDetails != null) 'layerDetails': layerDetails,
+      if (lineNumber != null) 'lineNumber': lineNumber,
     };
   }
 }
@@ -1739,12 +1737,12 @@ class GrafeasV1LayerDetails {
     final diffId = this.diffId;
     final index = this.index;
     return {
-      'attributes': ?attributes,
-      'baseImages': ?baseImages,
-      'chainId': ?chainId,
-      'command': ?command,
-      'diffId': ?diffId,
-      'index': ?index,
+      if (attributes != null) 'attributes': attributes,
+      if (baseImages != null) 'baseImages': baseImages,
+      if (chainId != null) 'chainId': chainId,
+      if (command != null) 'command': command,
+      if (diffId != null) 'diffId': diffId,
+      if (index != null) 'index': index,
     };
   }
 }
@@ -1806,9 +1804,9 @@ class GrafeasV1SlsaProvenanceZeroTwoSlsaInvocation {
     final environment = this.environment;
     final parameters = this.parameters;
     return {
-      'configSource': ?configSource,
-      'environment': ?environment,
-      'parameters': ?parameters,
+      if (configSource != null) 'configSource': configSource,
+      if (environment != null) 'environment': environment,
+      if (parameters != null) 'parameters': parameters,
     };
   }
 }
@@ -1853,11 +1851,11 @@ class GrafeasV1SlsaProvenanceZeroTwoSlsaMetadata {
     final completeness = this.completeness;
     final reproducible = this.reproducible;
     return {
-      'buildFinishedOn': ?buildFinishedOn,
-      'buildInvocationId': ?buildInvocationId,
-      'buildStartedOn': ?buildStartedOn,
-      'completeness': ?completeness,
-      'reproducible': ?reproducible,
+      if (buildFinishedOn != null) 'buildFinishedOn': buildFinishedOn,
+      if (buildInvocationId != null) 'buildInvocationId': buildInvocationId,
+      if (buildStartedOn != null) 'buildStartedOn': buildStartedOn,
+      if (completeness != null) 'completeness': completeness,
+      if (reproducible != null) 'reproducible': reproducible,
     };
   }
 }
@@ -1923,10 +1921,10 @@ class ImageOccurrence {
     final fingerprint = this.fingerprint;
     final layerInfo = this.layerInfo;
     return {
-      'baseResourceUrl': ?baseResourceUrl,
-      'distance': ?distance,
-      'fingerprint': ?fingerprint,
-      'layerInfo': ?layerInfo,
+      if (baseResourceUrl != null) 'baseResourceUrl': baseResourceUrl,
+      if (distance != null) 'distance': distance,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (layerInfo != null) 'layerInfo': layerInfo,
     };
   }
 }
@@ -1985,10 +1983,10 @@ class InTotoProvenance {
     final metadata = this.metadata;
     final recipe = this.recipe;
     return {
-      'builderConfig': ?builderConfig,
-      'materials': ?materials,
-      'metadata': ?metadata,
-      'recipe': ?recipe,
+      if (builderConfig != null) 'builderConfig': builderConfig,
+      if (materials != null) 'materials': materials,
+      if (metadata != null) 'metadata': metadata,
+      if (recipe != null) 'recipe': recipe,
     };
   }
 }
@@ -2032,10 +2030,10 @@ class InTotoSlsaProvenanceV1 {
     final predicateType = this.predicateType;
     final subject = this.subject;
     return {
-      '_type': ?P_type,
-      'predicate': ?predicate,
-      'predicateType': ?predicateType,
-      'subject': ?subject,
+      if (P_type != null) '_type': P_type,
+      if (predicate != null) 'predicate': predicate,
+      if (predicateType != null) 'predicateType': predicateType,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -2102,12 +2100,12 @@ class InTotoStatement {
     final slsaProvenanceZeroTwo = this.slsaProvenanceZeroTwo;
     final subject = this.subject;
     return {
-      '_type': ?P_type,
-      'predicateType': ?predicateType,
-      'provenance': ?provenance,
-      'slsaProvenance': ?slsaProvenance,
-      'slsaProvenanceZeroTwo': ?slsaProvenanceZeroTwo,
-      'subject': ?subject,
+      if (P_type != null) '_type': P_type,
+      if (predicateType != null) 'predicateType': predicateType,
+      if (provenance != null) 'provenance': provenance,
+      if (slsaProvenance != null) 'slsaProvenance': slsaProvenance,
+      if (slsaProvenanceZeroTwo != null) 'slsaProvenanceZeroTwo': slsaProvenanceZeroTwo,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -2141,9 +2139,9 @@ class IngestionSource {
     final resourceUrl = this.resourceUrl;
     final source = this.source;
     return {
-      'attachmentUri': ?attachmentUri,
-      'resourceUrl': ?resourceUrl,
-      'source': ?source,
+      if (attachmentUri != null) 'attachmentUri': attachmentUri,
+      if (resourceUrl != null) 'resourceUrl': resourceUrl,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -2170,7 +2168,7 @@ class LanguagePackageDependency {
   core.Map<core.String, core.dynamic> toJson() {
     final package = this.package;
     final version = this.version;
-    return {'package': ?package, 'version': ?version};
+    return {if (package != null) 'package': package, if (version != null) 'version': version};
   }
 }
 
@@ -2244,12 +2242,12 @@ class LayerDetails {
     final diffId = this.diffId;
     final index = this.index;
     return {
-      'attributes': ?attributes,
-      'baseImages': ?baseImages,
-      'chainId': ?chainId,
-      'command': ?command,
-      'diffId': ?diffId,
-      'index': ?index,
+      if (attributes != null) 'attributes': attributes,
+      if (baseImages != null) 'baseImages': baseImages,
+      if (chainId != null) 'chainId': chainId,
+      if (command != null) 'command': command,
+      if (diffId != null) 'diffId': diffId,
+      if (index != null) 'index': index,
     };
   }
 }
@@ -2299,9 +2297,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2333,7 +2331,7 @@ class ListVulnerabilitiesResponseV1 {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final occurrences = this.occurrences;
-    return {'nextPageToken': ?nextPageToken, 'occurrences': ?occurrences};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (occurrences != null) 'occurrences': occurrences};
   }
 }
 
@@ -2372,7 +2370,7 @@ class Location {
     final cpeUri = this.cpeUri;
     final path = this.path;
     final version = this.version;
-    return {'cpeUri': ?cpeUri, 'path': ?path, 'version': ?version};
+    return {if (cpeUri != null) 'cpeUri': cpeUri, if (path != null) 'path': path, if (version != null) 'version': version};
   }
 }
 
@@ -2397,7 +2395,7 @@ class Maintainer {
     final kind = this.kind;
     final name = this.name;
     final url = this.url;
-    return {'email': ?email, 'kind': ?kind, 'name': ?name, 'url': ?url};
+    return {if (email != null) 'email': email, if (kind != null) 'kind': kind, if (name != null) 'name': name, if (url != null) 'url': url};
   }
 }
 
@@ -2448,10 +2446,10 @@ class MaliciousContentLLMResult {
     final scanStatus = this.scanStatus;
     final tokenUsage = this.tokenUsage;
     return {
-      'maxSeverity': ?maxSeverity,
-      'modelId': ?modelId,
-      'scanStatus': ?scanStatus,
-      'tokenUsage': ?tokenUsage,
+      if (maxSeverity != null) 'maxSeverity': maxSeverity,
+      if (modelId != null) 'modelId': modelId,
+      if (scanStatus != null) 'scanStatus': scanStatus,
+      if (tokenUsage != null) 'tokenUsage': tokenUsage,
     };
   }
 }
@@ -2513,11 +2511,11 @@ class Metadata {
     final completeness = this.completeness;
     final reproducible = this.reproducible;
     return {
-      'buildFinishedOn': ?buildFinishedOn,
-      'buildInvocationId': ?buildInvocationId,
-      'buildStartedOn': ?buildStartedOn,
-      'completeness': ?completeness,
-      'reproducible': ?reproducible,
+      if (buildFinishedOn != null) 'buildFinishedOn': buildFinishedOn,
+      if (buildInvocationId != null) 'buildInvocationId': buildInvocationId,
+      if (buildStartedOn != null) 'buildStartedOn': buildStartedOn,
+      if (completeness != null) 'completeness': completeness,
+      if (reproducible != null) 'reproducible': reproducible,
     };
   }
 }
@@ -2768,28 +2766,28 @@ class Occurrence {
     final upgrade = this.upgrade;
     final vulnerability = this.vulnerability;
     return {
-      'advisoryPublishTime': ?advisoryPublishTime,
-      'aiSkillAnalysis': ?aiSkillAnalysis,
-      'attestation': ?attestation,
-      'build': ?build,
-      'compliance': ?compliance,
-      'createTime': ?createTime,
-      'deployment': ?deployment,
-      'discovery': ?discovery,
-      'dsseAttestation': ?dsseAttestation,
-      'envelope': ?envelope,
-      'image': ?image,
-      'kind': ?kind,
-      'name': ?name,
-      'noteName': ?noteName,
-      'package': ?package,
-      'remediation': ?remediation,
-      'resourceUri': ?resourceUri,
-      'sbomReference': ?sbomReference,
-      'secret': ?secret,
-      'updateTime': ?updateTime,
-      'upgrade': ?upgrade,
-      'vulnerability': ?vulnerability,
+      if (advisoryPublishTime != null) 'advisoryPublishTime': advisoryPublishTime,
+      if (aiSkillAnalysis != null) 'aiSkillAnalysis': aiSkillAnalysis,
+      if (attestation != null) 'attestation': attestation,
+      if (build != null) 'build': build,
+      if (compliance != null) 'compliance': compliance,
+      if (createTime != null) 'createTime': createTime,
+      if (deployment != null) 'deployment': deployment,
+      if (discovery != null) 'discovery': discovery,
+      if (dsseAttestation != null) 'dsseAttestation': dsseAttestation,
+      if (envelope != null) 'envelope': envelope,
+      if (image != null) 'image': image,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (noteName != null) 'noteName': noteName,
+      if (package != null) 'package': package,
+      if (remediation != null) 'remediation': remediation,
+      if (resourceUri != null) 'resourceUri': resourceUri,
+      if (sbomReference != null) 'sbomReference': sbomReference,
+      if (secret != null) 'secret': secret,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (upgrade != null) 'upgrade': upgrade,
+      if (vulnerability != null) 'vulnerability': vulnerability,
     };
   }
 }
@@ -2863,11 +2861,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -3076,25 +3074,25 @@ class PackageData {
     final unused = this.unused;
     final version = this.version;
     return {
-      'architecture': ?architecture,
-      'binarySourceInfo': ?binarySourceInfo,
-      'binaryVersion': ?binaryVersion,
-      'cpeUri': ?cpeUri,
-      'dependencyChain': ?dependencyChain,
-      'fileLocation': ?fileLocation,
-      'hashDigest': ?hashDigest,
-      'ingestionSources': ?ingestionSources,
-      'layerDetails': ?layerDetails,
-      'licenses': ?licenses,
-      'maintainer': ?maintainer,
-      'os': ?os,
-      'osVersion': ?osVersion,
-      'package': ?package,
-      'packageType': ?packageType,
-      'patchedCve': ?patchedCve,
-      'sourceVersion': ?sourceVersion,
-      'unused': ?unused,
-      'version': ?version,
+      if (architecture != null) 'architecture': architecture,
+      if (binarySourceInfo != null) 'binarySourceInfo': binarySourceInfo,
+      if (binaryVersion != null) 'binaryVersion': binaryVersion,
+      if (cpeUri != null) 'cpeUri': cpeUri,
+      if (dependencyChain != null) 'dependencyChain': dependencyChain,
+      if (fileLocation != null) 'fileLocation': fileLocation,
+      if (hashDigest != null) 'hashDigest': hashDigest,
+      if (ingestionSources != null) 'ingestionSources': ingestionSources,
+      if (layerDetails != null) 'layerDetails': layerDetails,
+      if (licenses != null) 'licenses': licenses,
+      if (maintainer != null) 'maintainer': maintainer,
+      if (os != null) 'os': os,
+      if (osVersion != null) 'osVersion': osVersion,
+      if (package != null) 'package': package,
+      if (packageType != null) 'packageType': packageType,
+      if (patchedCve != null) 'patchedCve': patchedCve,
+      if (sourceVersion != null) 'sourceVersion': sourceVersion,
+      if (unused != null) 'unused': unused,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -3227,17 +3225,17 @@ class PackageIssue {
     final fixedVersion = this.fixedVersion;
     final packageType = this.packageType;
     return {
-      'affectedCpeUri': ?affectedCpeUri,
-      'affectedPackage': ?affectedPackage,
-      'affectedVersion': ?affectedVersion,
-      'effectiveSeverity': ?effectiveSeverity,
-      'exploitability': ?exploitability,
-      'fileLocation': ?fileLocation,
-      'fixAvailable': ?fixAvailable,
-      'fixedCpeUri': ?fixedCpeUri,
-      'fixedPackage': ?fixedPackage,
-      'fixedVersion': ?fixedVersion,
-      'packageType': ?packageType,
+      if (affectedCpeUri != null) 'affectedCpeUri': affectedCpeUri,
+      if (affectedPackage != null) 'affectedPackage': affectedPackage,
+      if (affectedVersion != null) 'affectedVersion': affectedVersion,
+      if (effectiveSeverity != null) 'effectiveSeverity': effectiveSeverity,
+      if (exploitability != null) 'exploitability': exploitability,
+      if (fileLocation != null) 'fileLocation': fileLocation,
+      if (fixAvailable != null) 'fixAvailable': fixAvailable,
+      if (fixedCpeUri != null) 'fixedCpeUri': fixedCpeUri,
+      if (fixedPackage != null) 'fixedPackage': fixedPackage,
+      if (fixedVersion != null) 'fixedVersion': fixedVersion,
+      if (packageType != null) 'packageType': packageType,
     };
   }
 }
@@ -3331,13 +3329,13 @@ class PackageOccurrence {
     final packageType = this.packageType;
     final version = this.version;
     return {
-      'architecture': ?architecture,
-      'cpeUri': ?cpeUri,
-      'license': ?license,
-      'location': ?location,
-      'name': ?name,
-      'packageType': ?packageType,
-      'version': ?version,
+      if (architecture != null) 'architecture': architecture,
+      if (cpeUri != null) 'cpeUri': cpeUri,
+      if (license != null) 'license': license,
+      if (location != null) 'location': location,
+      if (name != null) 'name': name,
+      if (packageType != null) 'packageType': packageType,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -3368,7 +3366,7 @@ class PackageVersion {
     final licenses = this.licenses;
     final name = this.name;
     final version = this.version;
-    return {'licenses': ?licenses, 'name': ?name, 'version': ?version};
+    return {if (licenses != null) 'licenses': licenses, if (name != null) 'name': name, if (version != null) 'version': version};
   }
 }
 
@@ -3426,10 +3424,10 @@ class PerScannerVerdict {
     final malwareScan = this.malwareScan;
     final workspacePolicy = this.workspacePolicy;
     return {
-      'maliciousContentLlmResult': ?maliciousContentLlmResult,
-      'maliciousContentStaticResult': ?maliciousContentStaticResult,
-      'malwareScan': ?malwareScan,
-      'workspacePolicy': ?workspacePolicy,
+      if (maliciousContentLlmResult != null) 'maliciousContentLlmResult': maliciousContentLlmResult,
+      if (maliciousContentStaticResult != null) 'maliciousContentStaticResult': maliciousContentStaticResult,
+      if (malwareScan != null) 'malwareScan': malwareScan,
+      if (workspacePolicy != null) 'workspacePolicy': workspacePolicy,
     };
   }
 }
@@ -3464,9 +3462,9 @@ class ProvenanceBuilder {
     final id = this.id;
     final version = this.version;
     return {
-      'builderDependencies': ?builderDependencies,
-      'id': ?id,
-      'version': ?version,
+      if (builderDependencies != null) 'builderDependencies': builderDependencies,
+      if (id != null) 'id': id,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -3516,9 +3514,9 @@ class Remediation {
     final remediationType = this.remediationType;
     final remediationUri = this.remediationUri;
     return {
-      'details': ?details,
-      'remediationType': ?remediationType,
-      'remediationUri': ?remediationUri,
+      if (details != null) 'details': details,
+      if (remediationType != null) 'remediationType': remediationType,
+      if (remediationUri != null) 'remediationUri': remediationUri,
     };
   }
 }
@@ -3546,7 +3544,7 @@ class RepoId {
   core.Map<core.String, core.dynamic> toJson() {
     final projectRepoId = this.projectRepoId;
     final uid = this.uid;
-    return {'projectRepoId': ?projectRepoId, 'uid': ?uid};
+    return {if (projectRepoId != null) 'projectRepoId': projectRepoId, if (uid != null) 'uid': uid};
   }
 }
 
@@ -3580,7 +3578,7 @@ class Risk {
   core.Map<core.String, core.dynamic> toJson() {
     final cisaKev = this.cisaKev;
     final epss = this.epss;
-    return {'cisaKev': ?cisaKev, 'epss': ?epss};
+    return {if (cisaKev != null) 'cisaKev': cisaKev, if (epss != null) 'epss': epss};
   }
 }
 
@@ -3617,9 +3615,9 @@ class RunDetails {
     final byproducts = this.byproducts;
     final metadata = this.metadata;
     return {
-      'builder': ?builder,
-      'byproducts': ?byproducts,
-      'metadata': ?metadata,
+      if (builder != null) 'builder': builder,
+      if (byproducts != null) 'byproducts': byproducts,
+      if (metadata != null) 'metadata': metadata,
     };
   }
 }
@@ -3667,9 +3665,9 @@ class SBOMReferenceOccurrence {
     final payloadType = this.payloadType;
     final signatures = this.signatures;
     return {
-      'payload': ?payload,
-      'payloadType': ?payloadType,
-      'signatures': ?signatures,
+      if (payload != null) 'payload': payload,
+      if (payloadType != null) 'payloadType': payloadType,
+      if (signatures != null) 'signatures': signatures,
     };
   }
 }
@@ -3730,10 +3728,10 @@ class SbomReferenceIntotoPayload {
     final predicateType = this.predicateType;
     final subject = this.subject;
     return {
-      '_type': ?P_type,
-      'predicate': ?predicate,
-      'predicateType': ?predicateType,
-      'subject': ?subject,
+      if (P_type != null) '_type': P_type,
+      if (predicate != null) 'predicate': predicate,
+      if (predicateType != null) 'predicateType': predicateType,
+      if (subject != null) 'subject': subject,
     };
   }
 }
@@ -3759,7 +3757,7 @@ class SecretLocation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fileLocation = this.fileLocation;
-    return {'fileLocation': ?fileLocation};
+    return {if (fileLocation != null) 'fileLocation': fileLocation};
   }
 }
 
@@ -3841,7 +3839,7 @@ class SecretOccurrence {
     final kind = this.kind;
     final locations = this.locations;
     final statuses = this.statuses;
-    return {'kind': ?kind, 'locations': ?locations, 'statuses': ?statuses};
+    return {if (kind != null) 'kind': kind, if (locations != null) 'locations': locations, if (statuses != null) 'statuses': statuses};
   }
 }
 
@@ -3924,11 +3922,11 @@ class SlsaMetadata {
     final completeness = this.completeness;
     final reproducible = this.reproducible;
     return {
-      'buildFinishedOn': ?buildFinishedOn,
-      'buildInvocationId': ?buildInvocationId,
-      'buildStartedOn': ?buildStartedOn,
-      'completeness': ?completeness,
-      'reproducible': ?reproducible,
+      if (buildFinishedOn != null) 'buildFinishedOn': buildFinishedOn,
+      if (buildInvocationId != null) 'buildInvocationId': buildInvocationId,
+      if (buildStartedOn != null) 'buildStartedOn': buildStartedOn,
+      if (completeness != null) 'completeness': completeness,
+      if (reproducible != null) 'reproducible': reproducible,
     };
   }
 }
@@ -3986,10 +3984,10 @@ class SlsaProvenance {
     final metadata = this.metadata;
     final recipe = this.recipe;
     return {
-      'builder': ?builder,
-      'materials': ?materials,
-      'metadata': ?metadata,
-      'recipe': ?recipe,
+      if (builder != null) 'builder': builder,
+      if (materials != null) 'materials': materials,
+      if (metadata != null) 'metadata': metadata,
+      if (recipe != null) 'recipe': recipe,
     };
   }
 }
@@ -4020,7 +4018,7 @@ class SlsaProvenanceV1 {
   core.Map<core.String, core.dynamic> toJson() {
     final buildDefinition = this.buildDefinition;
     final runDetails = this.runDetails;
-    return {'buildDefinition': ?buildDefinition, 'runDetails': ?runDetails};
+    return {if (buildDefinition != null) 'buildDefinition': buildDefinition, if (runDetails != null) 'runDetails': runDetails};
   }
 }
 
@@ -4084,12 +4082,12 @@ class SlsaProvenanceZeroTwo {
     final materials = this.materials;
     final metadata = this.metadata;
     return {
-      'buildConfig': ?buildConfig,
-      'buildType': ?buildType,
-      'builder': ?builder,
-      'invocation': ?invocation,
-      'materials': ?materials,
-      'metadata': ?metadata,
+      if (buildConfig != null) 'buildConfig': buildConfig,
+      if (buildType != null) 'buildType': buildType,
+      if (builder != null) 'builder': builder,
+      if (invocation != null) 'invocation': invocation,
+      if (materials != null) 'materials': materials,
+      if (metadata != null) 'metadata': metadata,
     };
   }
 }
@@ -4165,10 +4163,10 @@ class Source {
     final context = this.context;
     final fileHashes = this.fileHashes;
     return {
-      'additionalContexts': ?additionalContexts,
-      'artifactStorageSourceUri': ?artifactStorageSourceUri,
-      'context': ?context,
-      'fileHashes': ?fileHashes,
+      if (additionalContexts != null) 'additionalContexts': additionalContexts,
+      if (artifactStorageSourceUri != null) 'artifactStorageSourceUri': artifactStorageSourceUri,
+      if (context != null) 'context': context,
+      if (fileHashes != null) 'fileHashes': fileHashes,
     };
   }
 }
@@ -4220,10 +4218,10 @@ class SourceContext {
     final git = this.git;
     final labels = this.labels;
     return {
-      'cloudRepo': ?cloudRepo,
-      'gerrit': ?gerrit,
-      'git': ?git,
-      'labels': ?labels,
+      if (cloudRepo != null) 'cloudRepo': cloudRepo,
+      if (gerrit != null) 'gerrit': gerrit,
+      if (git != null) 'git': git,
+      if (labels != null) 'labels': labels,
     };
   }
 }
@@ -4311,10 +4309,10 @@ class UpgradeOccurrence {
     final parsedVersion = this.parsedVersion;
     final windowsUpdate = this.windowsUpdate;
     return {
-      'distribution': ?distribution,
-      'package': ?package,
-      'parsedVersion': ?parsedVersion,
-      'windowsUpdate': ?windowsUpdate,
+      if (distribution != null) 'distribution': distribution,
+      if (package != null) 'package': package,
+      if (parsedVersion != null) 'parsedVersion': parsedVersion,
+      if (windowsUpdate != null) 'windowsUpdate': windowsUpdate,
     };
   }
 }
@@ -4423,14 +4421,14 @@ class VexAssessment {
     final state = this.state;
     final vulnerabilityId = this.vulnerabilityId;
     return {
-      'cve': ?cve,
-      'impacts': ?impacts,
-      'justification': ?justification,
-      'noteName': ?noteName,
-      'relatedUris': ?relatedUris,
-      'remediations': ?remediations,
-      'state': ?state,
-      'vulnerabilityId': ?vulnerabilityId,
+      if (cve != null) 'cve': cve,
+      if (impacts != null) 'impacts': impacts,
+      if (justification != null) 'justification': justification,
+      if (noteName != null) 'noteName': noteName,
+      if (relatedUris != null) 'relatedUris': relatedUris,
+      if (remediations != null) 'remediations': remediations,
+      if (state != null) 'state': state,
+      if (vulnerabilityId != null) 'vulnerabilityId': vulnerabilityId,
     };
   }
 }
@@ -4633,23 +4631,23 @@ class VulnerabilityOccurrence {
     final type = this.type;
     final vexAssessment = this.vexAssessment;
     return {
-      'cvssScore': ?cvssScore,
-      'cvssV2': ?cvssV2,
-      'cvssV4': ?cvssV4,
-      'cvssVersion': ?cvssVersion,
-      'cvssv3': ?cvssv3,
-      'effectiveSeverity': ?effectiveSeverity,
-      'exploitability': ?exploitability,
-      'extraDetails': ?extraDetails,
-      'fixAvailable': ?fixAvailable,
-      'longDescription': ?longDescription,
-      'packageIssue': ?packageIssue,
-      'relatedUrls': ?relatedUrls,
-      'risk': ?risk,
-      'severity': ?severity,
-      'shortDescription': ?shortDescription,
-      'type': ?type,
-      'vexAssessment': ?vexAssessment,
+      if (cvssScore != null) 'cvssScore': cvssScore,
+      if (cvssV2 != null) 'cvssV2': cvssV2,
+      if (cvssV4 != null) 'cvssV4': cvssV4,
+      if (cvssVersion != null) 'cvssVersion': cvssVersion,
+      if (cvssv3 != null) 'cvssv3': cvssv3,
+      if (effectiveSeverity != null) 'effectiveSeverity': effectiveSeverity,
+      if (exploitability != null) 'exploitability': exploitability,
+      if (extraDetails != null) 'extraDetails': extraDetails,
+      if (fixAvailable != null) 'fixAvailable': fixAvailable,
+      if (longDescription != null) 'longDescription': longDescription,
+      if (packageIssue != null) 'packageIssue': packageIssue,
+      if (relatedUrls != null) 'relatedUrls': relatedUrls,
+      if (risk != null) 'risk': risk,
+      if (severity != null) 'severity': severity,
+      if (shortDescription != null) 'shortDescription': shortDescription,
+      if (type != null) 'type': type,
+      if (vexAssessment != null) 'vexAssessment': vexAssessment,
     };
   }
 }
@@ -4724,13 +4722,13 @@ class WindowsUpdate {
     final supportUrl = this.supportUrl;
     final title = this.title;
     return {
-      'categories': ?categories,
-      'description': ?description,
-      'identity': ?identity,
-      'kbArticleIds': ?kbArticleIds,
-      'lastPublishedTimestamp': ?lastPublishedTimestamp,
-      'supportUrl': ?supportUrl,
-      'title': ?title,
+      if (categories != null) 'categories': categories,
+      if (description != null) 'description': description,
+      if (identity != null) 'identity': identity,
+      if (kbArticleIds != null) 'kbArticleIds': kbArticleIds,
+      if (lastPublishedTimestamp != null) 'lastPublishedTimestamp': lastPublishedTimestamp,
+      if (supportUrl != null) 'supportUrl': supportUrl,
+      if (title != null) 'title': title,
     };
   }
 }

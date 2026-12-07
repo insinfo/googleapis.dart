@@ -11,9 +11,9 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:isolate';
 
-import 'package:googleapis_auth/src/adc_utils.dart'
+import 'package:googleapis_auth_compat/src/adc_utils.dart'
     show fromApplicationsCredentialsFile;
-import 'package:googleapis_auth/src/known_uris.dart';
+import 'package:googleapis_auth_compat/src/known_uris.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 import 'package:test_descriptor/test_descriptor.dart' as d;
@@ -94,7 +94,7 @@ void main() {
 
     setUpAll(() async {
       final packageUri = await Isolate.resolvePackageUri(
-        Uri.parse('package:googleapis_auth/'),
+        Uri.parse('package:googleapis_auth_compat/'),
       );
       quotaProjectPrint = packageUri!
           .resolve('../test/src/quota_project_print.dart')
@@ -109,7 +109,7 @@ void main() {
             'client_secret': 'secret',
             'refresh_token': 'refresh',
             'type': 'authorized_user',
-            'quota_project_id': ?quotaProjectId,
+            if (quotaProjectId != null) 'quota_project_id': quotaProjectId,
           }),
         )
         .create();

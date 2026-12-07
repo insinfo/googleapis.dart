@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Data Pipelines provides an interface for creating, updating, and managing
@@ -130,7 +130,7 @@ class ProjectsLocationsPipelinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/pipelines';
@@ -172,7 +172,7 @@ class ProjectsLocationsPipelinesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -214,7 +214,7 @@ class ProjectsLocationsPipelinesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -277,10 +277,10 @@ class ProjectsLocationsPipelinesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/pipelines';
@@ -342,8 +342,8 @@ class ProjectsLocationsPipelinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -393,7 +393,7 @@ class ProjectsLocationsPipelinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':run';
@@ -440,7 +440,7 @@ class ProjectsLocationsPipelinesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':stop';
@@ -502,9 +502,9 @@ class ProjectsLocationsPipelinesJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/jobs';
@@ -570,9 +570,9 @@ class GoogleCloudDatapipelinesV1DataflowJobDetails {
     final resourceInfo = this.resourceInfo;
     final sdkVersion = this.sdkVersion;
     return {
-      'currentWorkers': ?currentWorkers,
-      'resourceInfo': ?resourceInfo,
-      'sdkVersion': ?sdkVersion,
+      if (currentWorkers != null) 'currentWorkers': currentWorkers,
+      if (resourceInfo != null) 'resourceInfo': resourceInfo,
+      if (sdkVersion != null) 'sdkVersion': sdkVersion,
     };
   }
 }
@@ -736,22 +736,22 @@ class GoogleCloudDatapipelinesV1FlexTemplateRuntimeEnvironment {
     final workerZone = this.workerZone;
     final zone = this.zone;
     return {
-      'additionalExperiments': ?additionalExperiments,
-      'additionalUserLabels': ?additionalUserLabels,
-      'enableStreamingEngine': ?enableStreamingEngine,
-      'flexrsGoal': ?flexrsGoal,
-      'ipConfiguration': ?ipConfiguration,
-      'kmsKeyName': ?kmsKeyName,
-      'machineType': ?machineType,
-      'maxWorkers': ?maxWorkers,
-      'network': ?network,
-      'numWorkers': ?numWorkers,
-      'serviceAccountEmail': ?serviceAccountEmail,
-      'subnetwork': ?subnetwork,
-      'tempLocation': ?tempLocation,
-      'workerRegion': ?workerRegion,
-      'workerZone': ?workerZone,
-      'zone': ?zone,
+      if (additionalExperiments != null) 'additionalExperiments': additionalExperiments,
+      if (additionalUserLabels != null) 'additionalUserLabels': additionalUserLabels,
+      if (enableStreamingEngine != null) 'enableStreamingEngine': enableStreamingEngine,
+      if (flexrsGoal != null) 'flexrsGoal': flexrsGoal,
+      if (ipConfiguration != null) 'ipConfiguration': ipConfiguration,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (machineType != null) 'machineType': machineType,
+      if (maxWorkers != null) 'maxWorkers': maxWorkers,
+      if (network != null) 'network': network,
+      if (numWorkers != null) 'numWorkers': numWorkers,
+      if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail,
+      if (subnetwork != null) 'subnetwork': subnetwork,
+      if (tempLocation != null) 'tempLocation': tempLocation,
+      if (workerRegion != null) 'workerRegion': workerRegion,
+      if (workerZone != null) 'workerZone': workerZone,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -839,13 +839,13 @@ class GoogleCloudDatapipelinesV1Job {
     final state = this.state;
     final status = this.status;
     return {
-      'createTime': ?createTime,
-      'dataflowJobDetails': ?dataflowJobDetails,
-      'endTime': ?endTime,
-      'id': ?id,
-      'name': ?name,
-      'state': ?state,
-      'status': ?status,
+      if (createTime != null) 'createTime': createTime,
+      if (dataflowJobDetails != null) 'dataflowJobDetails': dataflowJobDetails,
+      if (endTime != null) 'endTime': endTime,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -931,13 +931,13 @@ class GoogleCloudDatapipelinesV1LaunchFlexTemplateParameter {
     final transformNameMappings = this.transformNameMappings;
     final update = this.update;
     return {
-      'containerSpecGcsPath': ?containerSpecGcsPath,
-      'environment': ?environment,
-      'jobName': ?jobName,
-      'launchOptions': ?launchOptions,
-      'parameters': ?parameters,
-      'transformNameMappings': ?transformNameMappings,
-      'update': ?update,
+      if (containerSpecGcsPath != null) 'containerSpecGcsPath': containerSpecGcsPath,
+      if (environment != null) 'environment': environment,
+      if (jobName != null) 'jobName': jobName,
+      if (launchOptions != null) 'launchOptions': launchOptions,
+      if (parameters != null) 'parameters': parameters,
+      if (transformNameMappings != null) 'transformNameMappings': transformNameMappings,
+      if (update != null) 'update': update,
     };
   }
 }
@@ -993,10 +993,10 @@ class GoogleCloudDatapipelinesV1LaunchFlexTemplateRequest {
     final projectId = this.projectId;
     final validateOnly = this.validateOnly;
     return {
-      'launchParameter': ?launchParameter,
-      'location': ?location,
-      'projectId': ?projectId,
-      'validateOnly': ?validateOnly,
+      if (launchParameter != null) 'launchParameter': launchParameter,
+      if (location != null) 'location': location,
+      if (projectId != null) 'projectId': projectId,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -1058,11 +1058,11 @@ class GoogleCloudDatapipelinesV1LaunchTemplateParameters {
     final transformNameMapping = this.transformNameMapping;
     final update = this.update;
     return {
-      'environment': ?environment,
-      'jobName': ?jobName,
-      'parameters': ?parameters,
-      'transformNameMapping': ?transformNameMapping,
-      'update': ?update,
+      if (environment != null) 'environment': environment,
+      if (jobName != null) 'jobName': jobName,
+      if (parameters != null) 'parameters': parameters,
+      if (transformNameMapping != null) 'transformNameMapping': transformNameMapping,
+      if (update != null) 'update': update,
     };
   }
 }
@@ -1123,11 +1123,11 @@ class GoogleCloudDatapipelinesV1LaunchTemplateRequest {
     final projectId = this.projectId;
     final validateOnly = this.validateOnly;
     return {
-      'gcsPath': ?gcsPath,
-      'launchParameters': ?launchParameters,
-      'location': ?location,
-      'projectId': ?projectId,
-      'validateOnly': ?validateOnly,
+      if (gcsPath != null) 'gcsPath': gcsPath,
+      if (launchParameters != null) 'launchParameters': launchParameters,
+      if (location != null) 'location': location,
+      if (projectId != null) 'projectId': projectId,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -1161,7 +1161,7 @@ class GoogleCloudDatapipelinesV1ListJobsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final jobs = this.jobs;
     final nextPageToken = this.nextPageToken;
-    return {'jobs': ?jobs, 'nextPageToken': ?nextPageToken};
+    return {if (jobs != null) 'jobs': jobs, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1198,7 +1198,7 @@ class GoogleCloudDatapipelinesV1ListPipelinesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final pipelines = this.pipelines;
-    return {'nextPageToken': ?nextPageToken, 'pipelines': ?pipelines};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (pipelines != null) 'pipelines': pipelines};
   }
 }
 
@@ -1367,17 +1367,17 @@ class GoogleCloudDatapipelinesV1Pipeline {
     final type = this.type;
     final workload = this.workload;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'jobCount': ?jobCount,
-      'lastUpdateTime': ?lastUpdateTime,
-      'name': ?name,
-      'pipelineSources': ?pipelineSources,
-      'scheduleInfo': ?scheduleInfo,
-      'schedulerServiceAccountEmail': ?schedulerServiceAccountEmail,
-      'state': ?state,
-      'type': ?type,
-      'workload': ?workload,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (jobCount != null) 'jobCount': jobCount,
+      if (lastUpdateTime != null) 'lastUpdateTime': lastUpdateTime,
+      if (name != null) 'name': name,
+      if (pipelineSources != null) 'pipelineSources': pipelineSources,
+      if (scheduleInfo != null) 'scheduleInfo': scheduleInfo,
+      if (schedulerServiceAccountEmail != null) 'schedulerServiceAccountEmail': schedulerServiceAccountEmail,
+      if (state != null) 'state': state,
+      if (type != null) 'type': type,
+      if (workload != null) 'workload': workload,
     };
   }
 }
@@ -1403,7 +1403,7 @@ class GoogleCloudDatapipelinesV1RunPipelineResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final job = this.job;
-    return {'job': ?job};
+    return {if (job != null) 'job': job};
   }
 }
 
@@ -1561,22 +1561,22 @@ class GoogleCloudDatapipelinesV1RuntimeEnvironment {
     final workerZone = this.workerZone;
     final zone = this.zone;
     return {
-      'additionalExperiments': ?additionalExperiments,
-      'additionalUserLabels': ?additionalUserLabels,
-      'bypassTempDirValidation': ?bypassTempDirValidation,
-      'enableStreamingEngine': ?enableStreamingEngine,
-      'ipConfiguration': ?ipConfiguration,
-      'kmsKeyName': ?kmsKeyName,
-      'machineType': ?machineType,
-      'maxWorkers': ?maxWorkers,
-      'network': ?network,
-      'numWorkers': ?numWorkers,
-      'serviceAccountEmail': ?serviceAccountEmail,
-      'subnetwork': ?subnetwork,
-      'tempLocation': ?tempLocation,
-      'workerRegion': ?workerRegion,
-      'workerZone': ?workerZone,
-      'zone': ?zone,
+      if (additionalExperiments != null) 'additionalExperiments': additionalExperiments,
+      if (additionalUserLabels != null) 'additionalUserLabels': additionalUserLabels,
+      if (bypassTempDirValidation != null) 'bypassTempDirValidation': bypassTempDirValidation,
+      if (enableStreamingEngine != null) 'enableStreamingEngine': enableStreamingEngine,
+      if (ipConfiguration != null) 'ipConfiguration': ipConfiguration,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (machineType != null) 'machineType': machineType,
+      if (maxWorkers != null) 'maxWorkers': maxWorkers,
+      if (network != null) 'network': network,
+      if (numWorkers != null) 'numWorkers': numWorkers,
+      if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail,
+      if (subnetwork != null) 'subnetwork': subnetwork,
+      if (tempLocation != null) 'tempLocation': tempLocation,
+      if (workerRegion != null) 'workerRegion': workerRegion,
+      if (workerZone != null) 'workerZone': workerZone,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -1617,9 +1617,9 @@ class GoogleCloudDatapipelinesV1ScheduleSpec {
     final schedule = this.schedule;
     final timeZone = this.timeZone;
     return {
-      'nextJobTime': ?nextJobTime,
-      'schedule': ?schedule,
-      'timeZone': ?timeZone,
+      if (nextJobTime != null) 'nextJobTime': nextJobTime,
+      if (schedule != null) 'schedule': schedule,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -1662,9 +1662,9 @@ class GoogleCloudDatapipelinesV1SdkVersion {
     final version = this.version;
     final versionDisplayName = this.versionDisplayName;
     return {
-      'sdkSupportStatus': ?sdkSupportStatus,
-      'version': ?version,
-      'versionDisplayName': ?versionDisplayName,
+      if (sdkSupportStatus != null) 'sdkSupportStatus': sdkSupportStatus,
+      if (version != null) 'version': version,
+      if (versionDisplayName != null) 'versionDisplayName': versionDisplayName,
     };
   }
 }
@@ -1711,8 +1711,8 @@ class GoogleCloudDatapipelinesV1Workload {
     final dataflowFlexTemplateRequest = this.dataflowFlexTemplateRequest;
     final dataflowLaunchTemplateRequest = this.dataflowLaunchTemplateRequest;
     return {
-      'dataflowFlexTemplateRequest': ?dataflowFlexTemplateRequest,
-      'dataflowLaunchTemplateRequest': ?dataflowLaunchTemplateRequest,
+      if (dataflowFlexTemplateRequest != null) 'dataflowFlexTemplateRequest': dataflowFlexTemplateRequest,
+      if (dataflowLaunchTemplateRequest != null) 'dataflowLaunchTemplateRequest': dataflowLaunchTemplateRequest,
     };
   }
 }

@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Reads and writes Google Slides presentations.
@@ -135,7 +135,7 @@ class PresentationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -181,7 +181,7 @@ class PresentationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/presentations';
@@ -236,8 +236,8 @@ class PresentationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'commentsViewMode': ?commentsViewMode == null ? null : [commentsViewMode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (commentsViewMode != null) 'commentsViewMode': [commentsViewMode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/presentations/' + core.Uri.encodeFull('$presentationId');
@@ -299,8 +299,8 @@ class PresentationsPagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'commentsViewMode': ?commentsViewMode == null ? null : [commentsViewMode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (commentsViewMode != null) 'commentsViewMode': [commentsViewMode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -365,14 +365,9 @@ class PresentationsPagesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'thumbnailProperties.mimeType': ?thumbnailProperties_mimeType == null
-          ? null
-          : [thumbnailProperties_mimeType],
-      'thumbnailProperties.thumbnailSize':
-          ?thumbnailProperties_thumbnailSize == null
-          ? null
-          : [thumbnailProperties_thumbnailSize],
-      'fields': ?$fields == null ? null : [$fields],
+      if (thumbnailProperties_mimeType != null) 'thumbnailProperties.mimeType': [thumbnailProperties_mimeType],
+      if (thumbnailProperties_thumbnailSize != null) 'thumbnailProperties.thumbnailSize': [thumbnailProperties_thumbnailSize],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -414,7 +409,7 @@ class AddCommentReplyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final commentId = this.commentId;
     final post = this.post;
-    return {'commentId': ?commentId, 'post': ?post};
+    return {if (commentId != null) 'commentId': commentId, if (post != null) 'post': post};
   }
 }
 
@@ -436,7 +431,7 @@ class AddCommentReplyResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final post = this.post;
-    return {'post': ?post};
+    return {if (post != null) 'post': post};
   }
 }
 
@@ -504,13 +499,13 @@ class AffineTransform {
     final translateY = this.translateY;
     final unit = this.unit;
     return {
-      'scaleX': ?scaleX,
-      'scaleY': ?scaleY,
-      'shearX': ?shearX,
-      'shearY': ?shearY,
-      'translateX': ?translateX,
-      'translateY': ?translateY,
-      'unit': ?unit,
+      if (scaleX != null) 'scaleX': scaleX,
+      if (scaleY != null) 'scaleY': scaleY,
+      if (shearX != null) 'shearX': shearX,
+      if (shearY != null) 'shearY': shearY,
+      if (translateX != null) 'translateX': translateX,
+      if (translateY != null) 'translateY': translateY,
+      if (unit != null) 'unit': unit,
     };
   }
 }
@@ -547,7 +542,7 @@ class AutoText {
     final content = this.content;
     final style = this.style;
     final type = this.type;
-    return {'content': ?content, 'style': ?style, 'type': ?type};
+    return {if (content != null) 'content': content, if (style != null) 'style': style, if (type != null) 'type': type};
   }
 }
 
@@ -601,9 +596,9 @@ class Autofit {
     final fontScale = this.fontScale;
     final lineSpacingReduction = this.lineSpacingReduction;
     return {
-      'autofitType': ?autofitType,
-      'fontScale': ?fontScale,
-      'lineSpacingReduction': ?lineSpacingReduction,
+      if (autofitType != null) 'autofitType': autofitType,
+      if (fontScale != null) 'fontScale': fontScale,
+      if (lineSpacingReduction != null) 'lineSpacingReduction': lineSpacingReduction,
     };
   }
 }
@@ -637,7 +632,7 @@ class BatchUpdatePresentationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final writeControl = this.writeControl;
-    return {'requests': ?requests, 'writeControl': ?writeControl};
+    return {if (requests != null) 'requests': requests, if (writeControl != null) 'writeControl': writeControl};
   }
 }
 
@@ -697,10 +692,10 @@ class BatchUpdatePresentationResponse {
     final replies = this.replies;
     final writeControl = this.writeControl;
     return {
-      'commentUpdateState': ?commentUpdateState,
-      'presentationId': ?presentationId,
-      'replies': ?replies,
-      'writeControl': ?writeControl,
+      if (commentUpdateState != null) 'commentUpdateState': commentUpdateState,
+      if (presentationId != null) 'presentationId': presentationId,
+      if (replies != null) 'replies': replies,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -739,10 +734,10 @@ class Bullet {
     final listId = this.listId;
     final nestingLevel = this.nestingLevel;
     return {
-      'bulletStyle': ?bulletStyle,
-      'glyph': ?glyph,
-      'listId': ?listId,
-      'nestingLevel': ?nestingLevel,
+      if (bulletStyle != null) 'bulletStyle': bulletStyle,
+      if (glyph != null) 'glyph': glyph,
+      if (listId != null) 'listId': listId,
+      if (nestingLevel != null) 'nestingLevel': nestingLevel,
     };
   }
 }
@@ -767,7 +762,7 @@ class ColorScheme {
 
   core.Map<core.String, core.dynamic> toJson() {
     final colors = this.colors;
-    return {'colors': ?colors};
+    return {if (colors != null) 'colors': colors};
   }
 }
 
@@ -804,7 +799,7 @@ class ColorStop {
     final alpha = this.alpha;
     final color = this.color;
     final position = this.position;
-    return {'alpha': ?alpha, 'color': ?color, 'position': ?position};
+    return {if (alpha != null) 'alpha': alpha, if (color != null) 'color': color, if (position != null) 'position': position};
   }
 }
 
@@ -841,7 +836,7 @@ class CommentAnchor {
   core.Map<core.String, core.dynamic> toJson() {
     final anchorId = this.anchorId;
     final objectAnchors = this.objectAnchors;
-    return {'anchorId': ?anchorId, 'objectAnchors': ?objectAnchors};
+    return {if (anchorId != null) 'anchorId': anchorId, if (objectAnchors != null) 'objectAnchors': objectAnchors};
   }
 }
 
@@ -907,12 +902,12 @@ class CommentThread {
     final replies = this.replies;
     final status = this.status;
     return {
-      'anchorId': ?anchorId,
-      'commentId': ?commentId,
-      'headPost': ?headPost,
-      'plainTextQuote': ?plainTextQuote,
-      'replies': ?replies,
-      'status': ?status,
+      if (anchorId != null) 'anchorId': anchorId,
+      if (commentId != null) 'commentId': commentId,
+      if (headPost != null) 'headPost': headPost,
+      if (plainTextQuote != null) 'plainTextQuote': plainTextQuote,
+      if (replies != null) 'replies': replies,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -969,9 +964,9 @@ class CreateImageRequest {
     final objectId = this.objectId;
     final url = this.url;
     return {
-      'elementProperties': ?elementProperties,
-      'objectId': ?objectId,
-      'url': ?url,
+      if (elementProperties != null) 'elementProperties': elementProperties,
+      if (objectId != null) 'objectId': objectId,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -988,7 +983,7 @@ class CreateImageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1064,10 +1059,10 @@ class CreateLineRequest {
     final lineCategory = this.lineCategory;
     final objectId = this.objectId;
     return {
-      'category': ?category,
-      'elementProperties': ?elementProperties,
-      'lineCategory': ?lineCategory,
-      'objectId': ?objectId,
+      if (category != null) 'category': category,
+      if (elementProperties != null) 'elementProperties': elementProperties,
+      if (lineCategory != null) 'lineCategory': lineCategory,
+      if (objectId != null) 'objectId': objectId,
     };
   }
 }
@@ -1084,7 +1079,7 @@ class CreateLineResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1184,10 +1179,10 @@ class CreateParagraphBulletsRequest {
     final objectId = this.objectId;
     final textRange = this.textRange;
     return {
-      'bulletPreset': ?bulletPreset,
-      'cellLocation': ?cellLocation,
-      'objectId': ?objectId,
-      'textRange': ?textRange,
+      if (bulletPreset != null) 'bulletPreset': bulletPreset,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (objectId != null) 'objectId': objectId,
+      if (textRange != null) 'textRange': textRange,
     };
   }
 }
@@ -1491,9 +1486,9 @@ class CreateShapeRequest {
     final objectId = this.objectId;
     final shapeType = this.shapeType;
     return {
-      'elementProperties': ?elementProperties,
-      'objectId': ?objectId,
-      'shapeType': ?shapeType,
+      if (elementProperties != null) 'elementProperties': elementProperties,
+      if (objectId != null) 'objectId': objectId,
+      if (shapeType != null) 'shapeType': shapeType,
     };
   }
 }
@@ -1510,7 +1505,7 @@ class CreateShapeResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1586,11 +1581,11 @@ class CreateSheetsChartRequest {
     final objectId = this.objectId;
     final spreadsheetId = this.spreadsheetId;
     return {
-      'chartId': ?chartId,
-      'elementProperties': ?elementProperties,
-      'linkingMode': ?linkingMode,
-      'objectId': ?objectId,
-      'spreadsheetId': ?spreadsheetId,
+      if (chartId != null) 'chartId': chartId,
+      if (elementProperties != null) 'elementProperties': elementProperties,
+      if (linkingMode != null) 'linkingMode': linkingMode,
+      if (objectId != null) 'objectId': objectId,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
     };
   }
 }
@@ -1607,7 +1602,7 @@ class CreateSheetsChartResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1678,10 +1673,10 @@ class CreateSlideRequest {
     final placeholderIdMappings = this.placeholderIdMappings;
     final slideLayoutReference = this.slideLayoutReference;
     return {
-      'insertionIndex': ?insertionIndex,
-      'objectId': ?objectId,
-      'placeholderIdMappings': ?placeholderIdMappings,
-      'slideLayoutReference': ?slideLayoutReference,
+      if (insertionIndex != null) 'insertionIndex': insertionIndex,
+      if (objectId != null) 'objectId': objectId,
+      if (placeholderIdMappings != null) 'placeholderIdMappings': placeholderIdMappings,
+      if (slideLayoutReference != null) 'slideLayoutReference': slideLayoutReference,
     };
   }
 }
@@ -1698,7 +1693,7 @@ class CreateSlideResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1754,10 +1749,10 @@ class CreateTableRequest {
     final objectId = this.objectId;
     final rows = this.rows;
     return {
-      'columns': ?columns,
-      'elementProperties': ?elementProperties,
-      'objectId': ?objectId,
-      'rows': ?rows,
+      if (columns != null) 'columns': columns,
+      if (elementProperties != null) 'elementProperties': elementProperties,
+      if (objectId != null) 'objectId': objectId,
+      if (rows != null) 'rows': rows,
     };
   }
 }
@@ -1774,7 +1769,7 @@ class CreateTableResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1846,10 +1841,10 @@ class CreateVideoRequest {
     final objectId = this.objectId;
     final source = this.source;
     return {
-      'elementProperties': ?elementProperties,
-      'id': ?id,
-      'objectId': ?objectId,
-      'source': ?source,
+      if (elementProperties != null) 'elementProperties': elementProperties,
+      if (id != null) 'id': id,
+      if (objectId != null) 'objectId': objectId,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -1866,7 +1861,7 @@ class CreateVideoResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -1936,11 +1931,11 @@ class CropProperties {
     final rightOffset = this.rightOffset;
     final topOffset = this.topOffset;
     return {
-      'angle': ?angle,
-      'bottomOffset': ?bottomOffset,
-      'leftOffset': ?leftOffset,
-      'rightOffset': ?rightOffset,
-      'topOffset': ?topOffset,
+      if (angle != null) 'angle': angle,
+      if (bottomOffset != null) 'bottomOffset': bottomOffset,
+      if (leftOffset != null) 'leftOffset': leftOffset,
+      if (rightOffset != null) 'rightOffset': rightOffset,
+      if (topOffset != null) 'topOffset': topOffset,
     };
   }
 }
@@ -1974,7 +1969,7 @@ class DeleteObjectRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -2023,9 +2018,9 @@ class DeleteParagraphBulletsRequest {
     final objectId = this.objectId;
     final textRange = this.textRange;
     return {
-      'cellLocation': ?cellLocation,
-      'objectId': ?objectId,
-      'textRange': ?textRange,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (objectId != null) 'objectId': objectId,
+      if (textRange != null) 'textRange': textRange,
     };
   }
 }
@@ -2057,7 +2052,7 @@ class DeleteTableColumnRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final cellLocation = this.cellLocation;
     final tableObjectId = this.tableObjectId;
-    return {'cellLocation': ?cellLocation, 'tableObjectId': ?tableObjectId};
+    return {if (cellLocation != null) 'cellLocation': cellLocation, if (tableObjectId != null) 'tableObjectId': tableObjectId};
   }
 }
 
@@ -2088,7 +2083,7 @@ class DeleteTableRowRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final cellLocation = this.cellLocation;
     final tableObjectId = this.tableObjectId;
-    return {'cellLocation': ?cellLocation, 'tableObjectId': ?tableObjectId};
+    return {if (cellLocation != null) 'cellLocation': cellLocation, if (tableObjectId != null) 'tableObjectId': tableObjectId};
   }
 }
 
@@ -2139,9 +2134,9 @@ class DeleteTextRequest {
     final objectId = this.objectId;
     final textRange = this.textRange;
     return {
-      'cellLocation': ?cellLocation,
-      'objectId': ?objectId,
-      'textRange': ?textRange,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (objectId != null) 'objectId': objectId,
+      if (textRange != null) 'textRange': textRange,
     };
   }
 }
@@ -2171,7 +2166,7 @@ class Dimension {
   core.Map<core.String, core.dynamic> toJson() {
     final magnitude = this.magnitude;
     final unit = this.unit;
-    return {'magnitude': ?magnitude, 'unit': ?unit};
+    return {if (magnitude != null) 'magnitude': magnitude, if (unit != null) 'unit': unit};
   }
 }
 
@@ -2215,7 +2210,7 @@ class DuplicateObjectRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
     final objectIds = this.objectIds;
-    return {'objectId': ?objectId, 'objectIds': ?objectIds};
+    return {if (objectId != null) 'objectId': objectId, if (objectIds != null) 'objectIds': objectIds};
   }
 }
 
@@ -2231,7 +2226,7 @@ class DuplicateObjectResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -2257,7 +2252,7 @@ class Group {
 
   core.Map<core.String, core.dynamic> toJson() {
     final children = this.children;
-    return {'children': ?children};
+    return {if (children != null) 'children': children};
   }
 }
 
@@ -2297,8 +2292,8 @@ class GroupObjectsRequest {
     final childrenObjectIds = this.childrenObjectIds;
     final groupObjectId = this.groupObjectId;
     return {
-      'childrenObjectIds': ?childrenObjectIds,
-      'groupObjectId': ?groupObjectId,
+      if (childrenObjectIds != null) 'childrenObjectIds': childrenObjectIds,
+      if (groupObjectId != null) 'groupObjectId': groupObjectId,
     };
   }
 }
@@ -2315,7 +2310,7 @@ class GroupObjectsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -2373,10 +2368,10 @@ class Image {
     final placeholder = this.placeholder;
     final sourceUrl = this.sourceUrl;
     return {
-      'contentUrl': ?contentUrl,
-      'imageProperties': ?imageProperties,
-      'placeholder': ?placeholder,
-      'sourceUrl': ?sourceUrl,
+      if (contentUrl != null) 'contentUrl': contentUrl,
+      if (imageProperties != null) 'imageProperties': imageProperties,
+      if (placeholder != null) 'placeholder': placeholder,
+      if (sourceUrl != null) 'sourceUrl': sourceUrl,
     };
   }
 }
@@ -2479,14 +2474,14 @@ class ImageProperties {
     final shadow = this.shadow;
     final transparency = this.transparency;
     return {
-      'brightness': ?brightness,
-      'contrast': ?contrast,
-      'cropProperties': ?cropProperties,
-      'link': ?link,
-      'outline': ?outline,
-      'recolor': ?recolor,
-      'shadow': ?shadow,
-      'transparency': ?transparency,
+      if (brightness != null) 'brightness': brightness,
+      if (contrast != null) 'contrast': contrast,
+      if (cropProperties != null) 'cropProperties': cropProperties,
+      if (link != null) 'link': link,
+      if (outline != null) 'outline': outline,
+      if (recolor != null) 'recolor': recolor,
+      if (shadow != null) 'shadow': shadow,
+      if (transparency != null) 'transparency': transparency,
     };
   }
 }
@@ -2567,12 +2562,12 @@ class InsertCommentRequest {
     final tableAnchor = this.tableAnchor;
     final tableCellTextAnchor = this.tableCellTextAnchor;
     return {
-      'assigneeEmailAddress': ?assigneeEmailAddress,
-      'content': ?content,
-      'objectId': ?objectId,
-      'shapeTextAnchor': ?shapeTextAnchor,
-      'tableAnchor': ?tableAnchor,
-      'tableCellTextAnchor': ?tableCellTextAnchor,
+      if (assigneeEmailAddress != null) 'assigneeEmailAddress': assigneeEmailAddress,
+      if (content != null) 'content': content,
+      if (objectId != null) 'objectId': objectId,
+      if (shapeTextAnchor != null) 'shapeTextAnchor': shapeTextAnchor,
+      if (tableAnchor != null) 'tableAnchor': tableAnchor,
+      if (tableCellTextAnchor != null) 'tableCellTextAnchor': tableCellTextAnchor,
     };
   }
 }
@@ -2595,7 +2590,7 @@ class InsertCommentResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final commentThread = this.commentThread;
-    return {'commentThread': ?commentThread};
+    return {if (commentThread != null) 'commentThread': commentThread};
   }
 }
 
@@ -2648,10 +2643,10 @@ class InsertTableColumnsRequest {
     final number = this.number;
     final tableObjectId = this.tableObjectId;
     return {
-      'cellLocation': ?cellLocation,
-      'insertRight': ?insertRight,
-      'number': ?number,
-      'tableObjectId': ?tableObjectId,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (insertRight != null) 'insertRight': insertRight,
+      if (number != null) 'number': number,
+      if (tableObjectId != null) 'tableObjectId': tableObjectId,
     };
   }
 }
@@ -2703,10 +2698,10 @@ class InsertTableRowsRequest {
     final number = this.number;
     final tableObjectId = this.tableObjectId;
     return {
-      'cellLocation': ?cellLocation,
-      'insertBelow': ?insertBelow,
-      'number': ?number,
-      'tableObjectId': ?tableObjectId,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (insertBelow != null) 'insertBelow': insertBelow,
+      if (number != null) 'number': number,
+      if (tableObjectId != null) 'tableObjectId': tableObjectId,
     };
   }
 }
@@ -2769,10 +2764,10 @@ class InsertTextRequest {
     final objectId = this.objectId;
     final text = this.text;
     return {
-      'cellLocation': ?cellLocation,
-      'insertionIndex': ?insertionIndex,
-      'objectId': ?objectId,
-      'text': ?text,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (insertionIndex != null) 'insertionIndex': insertionIndex,
+      if (objectId != null) 'objectId': objectId,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -2826,9 +2821,9 @@ class LayoutPlaceholderIdMapping {
     final layoutPlaceholderObjectId = this.layoutPlaceholderObjectId;
     final objectId = this.objectId;
     return {
-      'layoutPlaceholder': ?layoutPlaceholder,
-      'layoutPlaceholderObjectId': ?layoutPlaceholderObjectId,
-      'objectId': ?objectId,
+      if (layoutPlaceholder != null) 'layoutPlaceholder': layoutPlaceholder,
+      if (layoutPlaceholderObjectId != null) 'layoutPlaceholderObjectId': layoutPlaceholderObjectId,
+      if (objectId != null) 'objectId': objectId,
     };
   }
 }
@@ -2858,9 +2853,9 @@ class LayoutProperties {
     final masterObjectId = this.masterObjectId;
     final name = this.name;
     return {
-      'displayName': ?displayName,
-      'masterObjectId': ?masterObjectId,
-      'name': ?name,
+      if (displayName != null) 'displayName': displayName,
+      if (masterObjectId != null) 'masterObjectId': masterObjectId,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -2902,7 +2897,7 @@ class LayoutReference {
   core.Map<core.String, core.dynamic> toJson() {
     final layoutId = this.layoutId;
     final predefinedLayout = this.predefinedLayout;
-    return {'layoutId': ?layoutId, 'predefinedLayout': ?predefinedLayout};
+    return {if (layoutId != null) 'layoutId': layoutId, if (predefinedLayout != null) 'predefinedLayout': predefinedLayout};
   }
 }
 
@@ -2966,9 +2961,9 @@ class Line {
     final lineProperties = this.lineProperties;
     final lineType = this.lineType;
     return {
-      'lineCategory': ?lineCategory,
-      'lineProperties': ?lineProperties,
-      'lineType': ?lineType,
+      if (lineCategory != null) 'lineCategory': lineCategory,
+      if (lineProperties != null) 'lineProperties': lineProperties,
+      if (lineType != null) 'lineType': lineType,
     };
   }
 }
@@ -3006,8 +3001,8 @@ class LineConnection {
     final connectedObjectId = this.connectedObjectId;
     final connectionSiteIndex = this.connectionSiteIndex;
     return {
-      'connectedObjectId': ?connectedObjectId,
-      'connectionSiteIndex': ?connectionSiteIndex,
+      if (connectedObjectId != null) 'connectedObjectId': connectedObjectId,
+      if (connectionSiteIndex != null) 'connectionSiteIndex': connectionSiteIndex,
     };
   }
 }
@@ -3030,7 +3025,7 @@ class LineFill {
 
   core.Map<core.String, core.dynamic> toJson() {
     final solidFill = this.solidFill;
-    return {'solidFill': ?solidFill};
+    return {if (solidFill != null) 'solidFill': solidFill};
   }
 }
 
@@ -3173,14 +3168,14 @@ class LineProperties {
     final startConnection = this.startConnection;
     final weight = this.weight;
     return {
-      'dashStyle': ?dashStyle,
-      'endArrow': ?endArrow,
-      'endConnection': ?endConnection,
-      'lineFill': ?lineFill,
-      'link': ?link,
-      'startArrow': ?startArrow,
-      'startConnection': ?startConnection,
-      'weight': ?weight,
+      if (dashStyle != null) 'dashStyle': dashStyle,
+      if (endArrow != null) 'endArrow': endArrow,
+      if (endConnection != null) 'endConnection': endConnection,
+      if (lineFill != null) 'lineFill': lineFill,
+      if (link != null) 'link': link,
+      if (startArrow != null) 'startArrow': startArrow,
+      if (startConnection != null) 'startConnection': startConnection,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -3228,10 +3223,10 @@ class Link {
     final slideIndex = this.slideIndex;
     final url = this.url;
     return {
-      'pageObjectId': ?pageObjectId,
-      'relativeLink': ?relativeLink,
-      'slideIndex': ?slideIndex,
-      'url': ?url,
+      if (pageObjectId != null) 'pageObjectId': pageObjectId,
+      if (relativeLink != null) 'relativeLink': relativeLink,
+      if (slideIndex != null) 'slideIndex': slideIndex,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -3272,7 +3267,7 @@ class List {
   core.Map<core.String, core.dynamic> toJson() {
     final listId = this.listId;
     final nestingLevel = this.nestingLevel;
-    return {'listId': ?listId, 'nestingLevel': ?nestingLevel};
+    return {if (listId != null) 'listId': listId, if (nestingLevel != null) 'nestingLevel': nestingLevel};
   }
 }
 
@@ -3289,7 +3284,7 @@ class MasterProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -3321,7 +3316,7 @@ class MergeTableCellsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
     final tableRange = this.tableRange;
-    return {'objectId': ?objectId, 'tableRange': ?tableRange};
+    return {if (objectId != null) 'objectId': objectId, if (tableRange != null) 'tableRange': tableRange};
   }
 }
 
@@ -3344,7 +3339,7 @@ class NestingLevel {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bulletStyle = this.bulletStyle;
-    return {'bulletStyle': ?bulletStyle};
+    return {if (bulletStyle != null) 'bulletStyle': bulletStyle};
   }
 }
 
@@ -3367,7 +3362,7 @@ class NotesProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final speakerNotesObjectId = this.speakerNotesObjectId;
-    return {'speakerNotesObjectId': ?speakerNotesObjectId};
+    return {if (speakerNotesObjectId != null) 'speakerNotesObjectId': speakerNotesObjectId};
   }
 }
 
@@ -3411,9 +3406,9 @@ class ObjectAnchor {
     final shapeTextAnchors = this.shapeTextAnchors;
     final tableCellAnchors = this.tableCellAnchors;
     return {
-      'objectId': ?objectId,
-      'shapeTextAnchors': ?shapeTextAnchors,
-      'tableCellAnchors': ?tableCellAnchors,
+      if (objectId != null) 'objectId': objectId,
+      if (shapeTextAnchors != null) 'shapeTextAnchors': shapeTextAnchors,
+      if (tableCellAnchors != null) 'tableCellAnchors': tableCellAnchors,
     };
   }
 }
@@ -3461,7 +3456,7 @@ class OpaqueColor {
   core.Map<core.String, core.dynamic> toJson() {
     final rgbColor = this.rgbColor;
     final themeColor = this.themeColor;
-    return {'rgbColor': ?rgbColor, 'themeColor': ?themeColor};
+    return {if (rgbColor != null) 'rgbColor': rgbColor, if (themeColor != null) 'themeColor': themeColor};
   }
 }
 
@@ -3485,7 +3480,7 @@ class OptionalColor {
 
   core.Map<core.String, core.dynamic> toJson() {
     final opaqueColor = this.opaqueColor;
-    return {'opaqueColor': ?opaqueColor};
+    return {if (opaqueColor != null) 'opaqueColor': opaqueColor};
   }
 }
 
@@ -3569,10 +3564,10 @@ class Outline {
     final propertyState = this.propertyState;
     final weight = this.weight;
     return {
-      'dashStyle': ?dashStyle,
-      'outlineFill': ?outlineFill,
-      'propertyState': ?propertyState,
-      'weight': ?weight,
+      if (dashStyle != null) 'dashStyle': dashStyle,
+      if (outlineFill != null) 'outlineFill': outlineFill,
+      if (propertyState != null) 'propertyState': propertyState,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -3595,7 +3590,7 @@ class OutlineFill {
 
   core.Map<core.String, core.dynamic> toJson() {
     final solidFill = this.solidFill;
-    return {'solidFill': ?solidFill};
+    return {if (solidFill != null) 'solidFill': solidFill};
   }
 }
 
@@ -3776,18 +3771,18 @@ class Page {
     final revisionId = this.revisionId;
     final slideProperties = this.slideProperties;
     return {
-      'commentAnchors': ?commentAnchors,
-      'comments': ?comments,
-      'commentsViewMode': ?commentsViewMode,
-      'layoutProperties': ?layoutProperties,
-      'masterProperties': ?masterProperties,
-      'notesProperties': ?notesProperties,
-      'objectId': ?objectId,
-      'pageElements': ?pageElements,
-      'pageProperties': ?pageProperties,
-      'pageType': ?pageType,
-      'revisionId': ?revisionId,
-      'slideProperties': ?slideProperties,
+      if (commentAnchors != null) 'commentAnchors': commentAnchors,
+      if (comments != null) 'comments': comments,
+      if (commentsViewMode != null) 'commentsViewMode': commentsViewMode,
+      if (layoutProperties != null) 'layoutProperties': layoutProperties,
+      if (masterProperties != null) 'masterProperties': masterProperties,
+      if (notesProperties != null) 'notesProperties': notesProperties,
+      if (objectId != null) 'objectId': objectId,
+      if (pageElements != null) 'pageElements': pageElements,
+      if (pageProperties != null) 'pageProperties': pageProperties,
+      if (pageType != null) 'pageType': pageType,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (slideProperties != null) 'slideProperties': slideProperties,
     };
   }
 }
@@ -3852,9 +3847,9 @@ class PageBackgroundFill {
     final solidFill = this.solidFill;
     final stretchedPictureFill = this.stretchedPictureFill;
     return {
-      'propertyState': ?propertyState,
-      'solidFill': ?solidFill,
-      'stretchedPictureFill': ?stretchedPictureFill,
+      if (propertyState != null) 'propertyState': propertyState,
+      if (solidFill != null) 'solidFill': solidFill,
+      if (stretchedPictureFill != null) 'stretchedPictureFill': stretchedPictureFill,
     };
   }
 }
@@ -4017,20 +4012,20 @@ class PageElement {
     final video = this.video;
     final wordArt = this.wordArt;
     return {
-      'description': ?description,
-      'elementGroup': ?elementGroup,
-      'image': ?image,
-      'line': ?line,
-      'objectId': ?objectId,
-      'shape': ?shape,
-      'sheetsChart': ?sheetsChart,
-      'size': ?size,
-      'speakerSpotlight': ?speakerSpotlight,
-      'table': ?table,
-      'title': ?title,
-      'transform': ?transform,
-      'video': ?video,
-      'wordArt': ?wordArt,
+      if (description != null) 'description': description,
+      if (elementGroup != null) 'elementGroup': elementGroup,
+      if (image != null) 'image': image,
+      if (line != null) 'line': line,
+      if (objectId != null) 'objectId': objectId,
+      if (shape != null) 'shape': shape,
+      if (sheetsChart != null) 'sheetsChart': sheetsChart,
+      if (size != null) 'size': size,
+      if (speakerSpotlight != null) 'speakerSpotlight': speakerSpotlight,
+      if (table != null) 'table': table,
+      if (title != null) 'title': title,
+      if (transform != null) 'transform': transform,
+      if (video != null) 'video': video,
+      if (wordArt != null) 'wordArt': wordArt,
     };
   }
 }
@@ -4071,9 +4066,9 @@ class PageElementProperties {
     final size = this.size;
     final transform = this.transform;
     return {
-      'pageObjectId': ?pageObjectId,
-      'size': ?size,
-      'transform': ?transform,
+      if (pageObjectId != null) 'pageObjectId': pageObjectId,
+      if (size != null) 'size': size,
+      if (transform != null) 'transform': transform,
     };
   }
 }
@@ -4123,8 +4118,8 @@ class PageProperties {
     final colorScheme = this.colorScheme;
     final pageBackgroundFill = this.pageBackgroundFill;
     return {
-      'colorScheme': ?colorScheme,
-      'pageBackgroundFill': ?pageBackgroundFill,
+      if (colorScheme != null) 'colorScheme': colorScheme,
+      if (pageBackgroundFill != null) 'pageBackgroundFill': pageBackgroundFill,
     };
   }
 }
@@ -4158,7 +4153,7 @@ class ParagraphMarker {
   core.Map<core.String, core.dynamic> toJson() {
     final bullet = this.bullet;
     final style = this.style;
-    return {'bullet': ?bullet, 'style': ?style};
+    return {if (bullet != null) 'bullet': bullet, if (style != null) 'style': style};
   }
 }
 
@@ -4294,15 +4289,15 @@ class ParagraphStyle {
     final spaceBelow = this.spaceBelow;
     final spacingMode = this.spacingMode;
     return {
-      'alignment': ?alignment,
-      'direction': ?direction,
-      'indentEnd': ?indentEnd,
-      'indentFirstLine': ?indentFirstLine,
-      'indentStart': ?indentStart,
-      'lineSpacing': ?lineSpacing,
-      'spaceAbove': ?spaceAbove,
-      'spaceBelow': ?spaceBelow,
-      'spacingMode': ?spacingMode,
+      if (alignment != null) 'alignment': alignment,
+      if (direction != null) 'direction': direction,
+      if (indentEnd != null) 'indentEnd': indentEnd,
+      if (indentFirstLine != null) 'indentFirstLine': indentFirstLine,
+      if (indentStart != null) 'indentStart': indentStart,
+      if (lineSpacing != null) 'lineSpacing': lineSpacing,
+      if (spaceAbove != null) 'spaceAbove': spaceAbove,
+      if (spaceBelow != null) 'spaceBelow': spaceBelow,
+      if (spacingMode != null) 'spacingMode': spacingMode,
     };
   }
 }
@@ -4355,7 +4350,7 @@ class Placeholder {
     final index = this.index;
     final parentObjectId = this.parentObjectId;
     final type = this.type;
-    return {'index': ?index, 'parentObjectId': ?parentObjectId, 'type': ?type};
+    return {if (index != null) 'index': index, if (parentObjectId != null) 'parentObjectId': parentObjectId, if (type != null) 'type': type};
   }
 }
 
@@ -4480,17 +4475,17 @@ class Post {
     final postId = this.postId;
     final updateTime = this.updateTime;
     return {
-      'assigneeEmail': ?assigneeEmail,
-      'author': ?author,
-      'commentAction': ?commentAction,
-      'content': ?content,
-      'contentHtml': ?contentHtml,
-      'createTime': ?createTime,
-      'deleted': ?deleted,
-      'fromCopiedPresentation': ?fromCopiedPresentation,
-      'fromImportedPresentation': ?fromImportedPresentation,
-      'postId': ?postId,
-      'updateTime': ?updateTime,
+      if (assigneeEmail != null) 'assigneeEmail': assigneeEmail,
+      if (author != null) 'author': author,
+      if (commentAction != null) 'commentAction': commentAction,
+      if (content != null) 'content': content,
+      if (contentHtml != null) 'contentHtml': contentHtml,
+      if (createTime != null) 'createTime': createTime,
+      if (deleted != null) 'deleted': deleted,
+      if (fromCopiedPresentation != null) 'fromCopiedPresentation': fromCopiedPresentation,
+      if (fromImportedPresentation != null) 'fromImportedPresentation': fromImportedPresentation,
+      if (postId != null) 'postId': postId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4532,10 +4527,10 @@ class PostAuthor {
     final me = this.me;
     final user = this.user;
     return {
-      'anonymous': ?anonymous,
-      'displayName': ?displayName,
-      'me': ?me,
-      'user': ?user,
+      if (anonymous != null) 'anonymous': anonymous,
+      if (displayName != null) 'displayName': displayName,
+      if (me != null) 'me': me,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -4697,17 +4692,17 @@ class Presentation {
     final slides = this.slides;
     final title = this.title;
     return {
-      'comments': ?comments,
-      'commentsViewMode': ?commentsViewMode,
-      'layouts': ?layouts,
-      'locale': ?locale,
-      'masters': ?masters,
-      'notesMaster': ?notesMaster,
-      'pageSize': ?pageSize,
-      'presentationId': ?presentationId,
-      'revisionId': ?revisionId,
-      'slides': ?slides,
-      'title': ?title,
+      if (comments != null) 'comments': comments,
+      if (commentsViewMode != null) 'commentsViewMode': commentsViewMode,
+      if (layouts != null) 'layouts': layouts,
+      if (locale != null) 'locale': locale,
+      if (masters != null) 'masters': masters,
+      if (notesMaster != null) 'notesMaster': notesMaster,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (presentationId != null) 'presentationId': presentationId,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (slides != null) 'slides': slides,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -4750,7 +4745,7 @@ class Range {
     final endIndex = this.endIndex;
     final startIndex = this.startIndex;
     final type = this.type;
-    return {'endIndex': ?endIndex, 'startIndex': ?startIndex, 'type': ?type};
+    return {if (endIndex != null) 'endIndex': endIndex, if (startIndex != null) 'startIndex': startIndex, if (type != null) 'type': type};
   }
 }
 
@@ -4837,7 +4832,7 @@ class Recolor {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final recolorStops = this.recolorStops;
-    return {'name': ?name, 'recolorStops': ?recolorStops};
+    return {if (name != null) 'name': name, if (recolorStops != null) 'recolorStops': recolorStops};
   }
 }
 
@@ -4857,7 +4852,7 @@ class RefreshSheetsChartRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -4953,11 +4948,11 @@ class ReplaceAllShapesWithImageRequest {
     final pageObjectIds = this.pageObjectIds;
     final replaceMethod = this.replaceMethod;
     return {
-      'containsText': ?containsText,
-      'imageReplaceMethod': ?imageReplaceMethod,
-      'imageUrl': ?imageUrl,
-      'pageObjectIds': ?pageObjectIds,
-      'replaceMethod': ?replaceMethod,
+      if (containsText != null) 'containsText': containsText,
+      if (imageReplaceMethod != null) 'imageReplaceMethod': imageReplaceMethod,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (pageObjectIds != null) 'pageObjectIds': pageObjectIds,
+      if (replaceMethod != null) 'replaceMethod': replaceMethod,
     };
   }
 }
@@ -4974,7 +4969,7 @@ class ReplaceAllShapesWithImageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final occurrencesChanged = this.occurrencesChanged;
-    return {'occurrencesChanged': ?occurrencesChanged};
+    return {if (occurrencesChanged != null) 'occurrencesChanged': occurrencesChanged};
   }
 }
 
@@ -5045,11 +5040,11 @@ class ReplaceAllShapesWithSheetsChartRequest {
     final pageObjectIds = this.pageObjectIds;
     final spreadsheetId = this.spreadsheetId;
     return {
-      'chartId': ?chartId,
-      'containsText': ?containsText,
-      'linkingMode': ?linkingMode,
-      'pageObjectIds': ?pageObjectIds,
-      'spreadsheetId': ?spreadsheetId,
+      if (chartId != null) 'chartId': chartId,
+      if (containsText != null) 'containsText': containsText,
+      if (linkingMode != null) 'linkingMode': linkingMode,
+      if (pageObjectIds != null) 'pageObjectIds': pageObjectIds,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
     };
   }
 }
@@ -5066,7 +5061,7 @@ class ReplaceAllShapesWithSheetsChartResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final occurrencesChanged = this.occurrencesChanged;
-    return {'occurrencesChanged': ?occurrencesChanged};
+    return {if (occurrencesChanged != null) 'occurrencesChanged': occurrencesChanged};
   }
 }
 
@@ -5109,9 +5104,9 @@ class ReplaceAllTextRequest {
     final pageObjectIds = this.pageObjectIds;
     final replaceText = this.replaceText;
     return {
-      'containsText': ?containsText,
-      'pageObjectIds': ?pageObjectIds,
-      'replaceText': ?replaceText,
+      if (containsText != null) 'containsText': containsText,
+      if (pageObjectIds != null) 'pageObjectIds': pageObjectIds,
+      if (replaceText != null) 'replaceText': replaceText,
     };
   }
 }
@@ -5164,9 +5159,9 @@ class ReplaceImageRequest {
     final imageReplaceMethod = this.imageReplaceMethod;
     final url = this.url;
     return {
-      'imageObjectId': ?imageObjectId,
-      'imageReplaceMethod': ?imageReplaceMethod,
-      'url': ?url,
+      if (imageObjectId != null) 'imageObjectId': imageObjectId,
+      if (imageReplaceMethod != null) 'imageReplaceMethod': imageReplaceMethod,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -5707,55 +5702,55 @@ class Request {
     final updateTextStyle = this.updateTextStyle;
     final updateVideoProperties = this.updateVideoProperties;
     return {
-      'addCommentReply': ?addCommentReply,
-      'createImage': ?createImage,
-      'createLine': ?createLine,
-      'createParagraphBullets': ?createParagraphBullets,
-      'createShape': ?createShape,
-      'createSheetsChart': ?createSheetsChart,
-      'createSlide': ?createSlide,
-      'createTable': ?createTable,
-      'createVideo': ?createVideo,
-      'deleteComment': ?deleteComment,
-      'deleteCommentReply': ?deleteCommentReply,
-      'deleteObject': ?deleteObject,
-      'deleteParagraphBullets': ?deleteParagraphBullets,
-      'deleteTableColumn': ?deleteTableColumn,
-      'deleteTableRow': ?deleteTableRow,
-      'deleteText': ?deleteText,
-      'duplicateObject': ?duplicateObject,
-      'groupObjects': ?groupObjects,
-      'insertComment': ?insertComment,
-      'insertTableColumns': ?insertTableColumns,
-      'insertTableRows': ?insertTableRows,
-      'insertText': ?insertText,
-      'mergeTableCells': ?mergeTableCells,
-      'refreshSheetsChart': ?refreshSheetsChart,
-      'replaceAllShapesWithImage': ?replaceAllShapesWithImage,
-      'replaceAllShapesWithSheetsChart': ?replaceAllShapesWithSheetsChart,
-      'replaceAllText': ?replaceAllText,
-      'replaceImage': ?replaceImage,
-      'rerouteLine': ?rerouteLine,
-      'ungroupObjects': ?ungroupObjects,
-      'unmergeTableCells': ?unmergeTableCells,
-      'updateCommentPost': ?updateCommentPost,
-      'updateImageProperties': ?updateImageProperties,
-      'updateLineCategory': ?updateLineCategory,
-      'updateLineProperties': ?updateLineProperties,
-      'updatePageElementAltText': ?updatePageElementAltText,
-      'updatePageElementTransform': ?updatePageElementTransform,
-      'updatePageElementsZOrder': ?updatePageElementsZOrder,
-      'updatePageProperties': ?updatePageProperties,
-      'updateParagraphStyle': ?updateParagraphStyle,
-      'updateShapeProperties': ?updateShapeProperties,
-      'updateSlideProperties': ?updateSlideProperties,
-      'updateSlidesPosition': ?updateSlidesPosition,
-      'updateTableBorderProperties': ?updateTableBorderProperties,
-      'updateTableCellProperties': ?updateTableCellProperties,
-      'updateTableColumnProperties': ?updateTableColumnProperties,
-      'updateTableRowProperties': ?updateTableRowProperties,
-      'updateTextStyle': ?updateTextStyle,
-      'updateVideoProperties': ?updateVideoProperties,
+      if (addCommentReply != null) 'addCommentReply': addCommentReply,
+      if (createImage != null) 'createImage': createImage,
+      if (createLine != null) 'createLine': createLine,
+      if (createParagraphBullets != null) 'createParagraphBullets': createParagraphBullets,
+      if (createShape != null) 'createShape': createShape,
+      if (createSheetsChart != null) 'createSheetsChart': createSheetsChart,
+      if (createSlide != null) 'createSlide': createSlide,
+      if (createTable != null) 'createTable': createTable,
+      if (createVideo != null) 'createVideo': createVideo,
+      if (deleteComment != null) 'deleteComment': deleteComment,
+      if (deleteCommentReply != null) 'deleteCommentReply': deleteCommentReply,
+      if (deleteObject != null) 'deleteObject': deleteObject,
+      if (deleteParagraphBullets != null) 'deleteParagraphBullets': deleteParagraphBullets,
+      if (deleteTableColumn != null) 'deleteTableColumn': deleteTableColumn,
+      if (deleteTableRow != null) 'deleteTableRow': deleteTableRow,
+      if (deleteText != null) 'deleteText': deleteText,
+      if (duplicateObject != null) 'duplicateObject': duplicateObject,
+      if (groupObjects != null) 'groupObjects': groupObjects,
+      if (insertComment != null) 'insertComment': insertComment,
+      if (insertTableColumns != null) 'insertTableColumns': insertTableColumns,
+      if (insertTableRows != null) 'insertTableRows': insertTableRows,
+      if (insertText != null) 'insertText': insertText,
+      if (mergeTableCells != null) 'mergeTableCells': mergeTableCells,
+      if (refreshSheetsChart != null) 'refreshSheetsChart': refreshSheetsChart,
+      if (replaceAllShapesWithImage != null) 'replaceAllShapesWithImage': replaceAllShapesWithImage,
+      if (replaceAllShapesWithSheetsChart != null) 'replaceAllShapesWithSheetsChart': replaceAllShapesWithSheetsChart,
+      if (replaceAllText != null) 'replaceAllText': replaceAllText,
+      if (replaceImage != null) 'replaceImage': replaceImage,
+      if (rerouteLine != null) 'rerouteLine': rerouteLine,
+      if (ungroupObjects != null) 'ungroupObjects': ungroupObjects,
+      if (unmergeTableCells != null) 'unmergeTableCells': unmergeTableCells,
+      if (updateCommentPost != null) 'updateCommentPost': updateCommentPost,
+      if (updateImageProperties != null) 'updateImageProperties': updateImageProperties,
+      if (updateLineCategory != null) 'updateLineCategory': updateLineCategory,
+      if (updateLineProperties != null) 'updateLineProperties': updateLineProperties,
+      if (updatePageElementAltText != null) 'updatePageElementAltText': updatePageElementAltText,
+      if (updatePageElementTransform != null) 'updatePageElementTransform': updatePageElementTransform,
+      if (updatePageElementsZOrder != null) 'updatePageElementsZOrder': updatePageElementsZOrder,
+      if (updatePageProperties != null) 'updatePageProperties': updatePageProperties,
+      if (updateParagraphStyle != null) 'updateParagraphStyle': updateParagraphStyle,
+      if (updateShapeProperties != null) 'updateShapeProperties': updateShapeProperties,
+      if (updateSlideProperties != null) 'updateSlideProperties': updateSlideProperties,
+      if (updateSlidesPosition != null) 'updateSlidesPosition': updateSlidesPosition,
+      if (updateTableBorderProperties != null) 'updateTableBorderProperties': updateTableBorderProperties,
+      if (updateTableCellProperties != null) 'updateTableCellProperties': updateTableCellProperties,
+      if (updateTableColumnProperties != null) 'updateTableColumnProperties': updateTableColumnProperties,
+      if (updateTableRowProperties != null) 'updateTableRowProperties': updateTableRowProperties,
+      if (updateTextStyle != null) 'updateTextStyle': updateTextStyle,
+      if (updateVideoProperties != null) 'updateVideoProperties': updateVideoProperties,
     };
   }
 }
@@ -5777,7 +5772,7 @@ class RerouteLineRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -5939,20 +5934,20 @@ class Response {
         this.replaceAllShapesWithSheetsChart;
     final replaceAllText = this.replaceAllText;
     return {
-      'addCommentReply': ?addCommentReply,
-      'createImage': ?createImage,
-      'createLine': ?createLine,
-      'createShape': ?createShape,
-      'createSheetsChart': ?createSheetsChart,
-      'createSlide': ?createSlide,
-      'createTable': ?createTable,
-      'createVideo': ?createVideo,
-      'duplicateObject': ?duplicateObject,
-      'groupObjects': ?groupObjects,
-      'insertComment': ?insertComment,
-      'replaceAllShapesWithImage': ?replaceAllShapesWithImage,
-      'replaceAllShapesWithSheetsChart': ?replaceAllShapesWithSheetsChart,
-      'replaceAllText': ?replaceAllText,
+      if (addCommentReply != null) 'addCommentReply': addCommentReply,
+      if (createImage != null) 'createImage': createImage,
+      if (createLine != null) 'createLine': createLine,
+      if (createShape != null) 'createShape': createShape,
+      if (createSheetsChart != null) 'createSheetsChart': createSheetsChart,
+      if (createSlide != null) 'createSlide': createSlide,
+      if (createTable != null) 'createTable': createTable,
+      if (createVideo != null) 'createVideo': createVideo,
+      if (duplicateObject != null) 'duplicateObject': duplicateObject,
+      if (groupObjects != null) 'groupObjects': groupObjects,
+      if (insertComment != null) 'insertComment': insertComment,
+      if (replaceAllShapesWithImage != null) 'replaceAllShapesWithImage': replaceAllShapesWithImage,
+      if (replaceAllShapesWithSheetsChart != null) 'replaceAllShapesWithSheetsChart': replaceAllShapesWithSheetsChart,
+      if (replaceAllText != null) 'replaceAllText': replaceAllText,
     };
   }
 }
@@ -6082,14 +6077,14 @@ class Shadow {
     final transform = this.transform;
     final type = this.type;
     return {
-      'alignment': ?alignment,
-      'alpha': ?alpha,
-      'blurRadius': ?blurRadius,
-      'color': ?color,
-      'propertyState': ?propertyState,
-      'rotateWithShape': ?rotateWithShape,
-      'transform': ?transform,
-      'type': ?type,
+      if (alignment != null) 'alignment': alignment,
+      if (alpha != null) 'alpha': alpha,
+      if (blurRadius != null) 'blurRadius': blurRadius,
+      if (color != null) 'color': color,
+      if (propertyState != null) 'propertyState': propertyState,
+      if (rotateWithShape != null) 'rotateWithShape': rotateWithShape,
+      if (transform != null) 'transform': transform,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -6407,10 +6402,10 @@ class Shape {
     final shapeType = this.shapeType;
     final text = this.text;
     return {
-      'placeholder': ?placeholder,
-      'shapeProperties': ?shapeProperties,
-      'shapeType': ?shapeType,
-      'text': ?text,
+      if (placeholder != null) 'placeholder': placeholder,
+      if (shapeProperties != null) 'shapeProperties': shapeProperties,
+      if (shapeType != null) 'shapeType': shapeType,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -6460,7 +6455,7 @@ class ShapeBackgroundFill {
   core.Map<core.String, core.dynamic> toJson() {
     final propertyState = this.propertyState;
     final solidFill = this.solidFill;
-    return {'propertyState': ?propertyState, 'solidFill': ?solidFill};
+    return {if (propertyState != null) 'propertyState': propertyState, if (solidFill != null) 'solidFill': solidFill};
   }
 }
 
@@ -6571,12 +6566,12 @@ class ShapeProperties {
     final shadow = this.shadow;
     final shapeBackgroundFill = this.shapeBackgroundFill;
     return {
-      'autofit': ?autofit,
-      'contentAlignment': ?contentAlignment,
-      'link': ?link,
-      'outline': ?outline,
-      'shadow': ?shadow,
-      'shapeBackgroundFill': ?shapeBackgroundFill,
+      if (autofit != null) 'autofit': autofit,
+      if (contentAlignment != null) 'contentAlignment': contentAlignment,
+      if (link != null) 'link': link,
+      if (outline != null) 'outline': outline,
+      if (shadow != null) 'shadow': shadow,
+      if (shapeBackgroundFill != null) 'shapeBackgroundFill': shapeBackgroundFill,
     };
   }
 }
@@ -6607,7 +6602,7 @@ class ShapeTextAnchor {
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
     final textRange = this.textRange;
-    return {'objectId': ?objectId, 'textRange': ?textRange};
+    return {if (objectId != null) 'objectId': objectId, if (textRange != null) 'textRange': textRange};
   }
 }
 
@@ -6631,7 +6626,7 @@ class ShapeTextAnchors {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ranges = this.ranges;
-    return {'ranges': ?ranges};
+    return {if (ranges != null) 'ranges': ranges};
   }
 }
 
@@ -6681,10 +6676,10 @@ class SheetsChart {
     final sheetsChartProperties = this.sheetsChartProperties;
     final spreadsheetId = this.spreadsheetId;
     return {
-      'chartId': ?chartId,
-      'contentUrl': ?contentUrl,
-      'sheetsChartProperties': ?sheetsChartProperties,
-      'spreadsheetId': ?spreadsheetId,
+      if (chartId != null) 'chartId': chartId,
+      if (contentUrl != null) 'contentUrl': contentUrl,
+      if (sheetsChartProperties != null) 'sheetsChartProperties': sheetsChartProperties,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
     };
   }
 }
@@ -6708,7 +6703,7 @@ class SheetsChartProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final chartImageProperties = this.chartImageProperties;
-    return {'chartImageProperties': ?chartImageProperties};
+    return {if (chartImageProperties != null) 'chartImageProperties': chartImageProperties};
   }
 }
 
@@ -6739,7 +6734,7 @@ class Size {
   core.Map<core.String, core.dynamic> toJson() {
     final height = this.height;
     final width = this.width;
-    return {'height': ?height, 'width': ?width};
+    return {if (height != null) 'height': height, if (width != null) 'width': width};
   }
 }
 
@@ -6797,10 +6792,10 @@ class SlideProperties {
     final masterObjectId = this.masterObjectId;
     final notesPage = this.notesPage;
     return {
-      'isSkipped': ?isSkipped,
-      'layoutObjectId': ?layoutObjectId,
-      'masterObjectId': ?masterObjectId,
-      'notesPage': ?notesPage,
+      if (isSkipped != null) 'isSkipped': isSkipped,
+      if (layoutObjectId != null) 'layoutObjectId': layoutObjectId,
+      if (masterObjectId != null) 'masterObjectId': masterObjectId,
+      if (notesPage != null) 'notesPage': notesPage,
     };
   }
 }
@@ -6837,7 +6832,7 @@ class SolidFill {
   core.Map<core.String, core.dynamic> toJson() {
     final alpha = this.alpha;
     final color = this.color;
-    return {'alpha': ?alpha, 'color': ?color};
+    return {if (alpha != null) 'alpha': alpha, if (color != null) 'color': color};
   }
 }
 
@@ -6861,7 +6856,7 @@ class SpeakerSpotlight {
 
   core.Map<core.String, core.dynamic> toJson() {
     final speakerSpotlightProperties = this.speakerSpotlightProperties;
-    return {'speakerSpotlightProperties': ?speakerSpotlightProperties};
+    return {if (speakerSpotlightProperties != null) 'speakerSpotlightProperties': speakerSpotlightProperties};
   }
 }
 
@@ -6896,7 +6891,7 @@ class SpeakerSpotlightProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final outline = this.outline;
     final shadow = this.shadow;
-    return {'outline': ?outline, 'shadow': ?shadow};
+    return {if (outline != null) 'outline': outline, if (shadow != null) 'shadow': shadow};
   }
 }
 
@@ -6937,7 +6932,7 @@ class StretchedPictureFill {
   core.Map<core.String, core.dynamic> toJson() {
     final contentUrl = this.contentUrl;
     final size = this.size;
-    return {'contentUrl': ?contentUrl, 'size': ?size};
+    return {if (contentUrl != null) 'contentUrl': contentUrl, if (size != null) 'size': size};
   }
 }
 
@@ -6975,9 +6970,9 @@ class SubstringMatchCriteria {
     final searchByRegex = this.searchByRegex;
     final text = this.text;
     return {
-      'matchCase': ?matchCase,
-      'searchByRegex': ?searchByRegex,
-      'text': ?text,
+      if (matchCase != null) 'matchCase': matchCase,
+      if (searchByRegex != null) 'searchByRegex': searchByRegex,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -7066,12 +7061,12 @@ class Table {
     final tableRows = this.tableRows;
     final verticalBorderRows = this.verticalBorderRows;
     return {
-      'columns': ?columns,
-      'horizontalBorderRows': ?horizontalBorderRows,
-      'rows': ?rows,
-      'tableColumns': ?tableColumns,
-      'tableRows': ?tableRows,
-      'verticalBorderRows': ?verticalBorderRows,
+      if (columns != null) 'columns': columns,
+      if (horizontalBorderRows != null) 'horizontalBorderRows': horizontalBorderRows,
+      if (rows != null) 'rows': rows,
+      if (tableColumns != null) 'tableColumns': tableColumns,
+      if (tableRows != null) 'tableRows': tableRows,
+      if (verticalBorderRows != null) 'verticalBorderRows': verticalBorderRows,
     };
   }
 }
@@ -7104,7 +7099,7 @@ class TableAnchor {
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
     final tableRange = this.tableRange;
-    return {'objectId': ?objectId, 'tableRange': ?tableRange};
+    return {if (objectId != null) 'objectId': objectId, if (tableRange != null) 'tableRange': tableRange};
   }
 }
 
@@ -7137,8 +7132,8 @@ class TableBorderCell {
     final location = this.location;
     final tableBorderProperties = this.tableBorderProperties;
     return {
-      'location': ?location,
-      'tableBorderProperties': ?tableBorderProperties,
+      if (location != null) 'location': location,
+      if (tableBorderProperties != null) 'tableBorderProperties': tableBorderProperties,
     };
   }
 }
@@ -7161,7 +7156,7 @@ class TableBorderFill {
 
   core.Map<core.String, core.dynamic> toJson() {
     final solidFill = this.solidFill;
-    return {'solidFill': ?solidFill};
+    return {if (solidFill != null) 'solidFill': solidFill};
   }
 }
 
@@ -7212,9 +7207,9 @@ class TableBorderProperties {
     final tableBorderFill = this.tableBorderFill;
     final weight = this.weight;
     return {
-      'dashStyle': ?dashStyle,
-      'tableBorderFill': ?tableBorderFill,
-      'weight': ?weight,
+      if (dashStyle != null) 'dashStyle': dashStyle,
+      if (tableBorderFill != null) 'tableBorderFill': tableBorderFill,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -7242,7 +7237,7 @@ class TableBorderRow {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableBorderCells = this.tableBorderCells;
-    return {'tableBorderCells': ?tableBorderCells};
+    return {if (tableBorderCells != null) 'tableBorderCells': tableBorderCells};
   }
 }
 
@@ -7300,11 +7295,11 @@ class TableCell {
     final tableCellProperties = this.tableCellProperties;
     final text = this.text;
     return {
-      'columnSpan': ?columnSpan,
-      'location': ?location,
-      'rowSpan': ?rowSpan,
-      'tableCellProperties': ?tableCellProperties,
-      'text': ?text,
+      if (columnSpan != null) 'columnSpan': columnSpan,
+      if (location != null) 'location': location,
+      if (rowSpan != null) 'rowSpan': rowSpan,
+      if (tableCellProperties != null) 'tableCellProperties': tableCellProperties,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -7330,7 +7325,7 @@ class TableCellAnchors {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cellRanges = this.cellRanges;
-    return {'cellRanges': ?cellRanges};
+    return {if (cellRanges != null) 'cellRanges': cellRanges};
   }
 }
 
@@ -7379,7 +7374,7 @@ class TableCellBackgroundFill {
   core.Map<core.String, core.dynamic> toJson() {
     final propertyState = this.propertyState;
     final solidFill = this.solidFill;
-    return {'propertyState': ?propertyState, 'solidFill': ?solidFill};
+    return {if (propertyState != null) 'propertyState': propertyState, if (solidFill != null) 'solidFill': solidFill};
   }
 }
 
@@ -7402,7 +7397,7 @@ class TableCellLocation {
   core.Map<core.String, core.dynamic> toJson() {
     final columnIndex = this.columnIndex;
     final rowIndex = this.rowIndex;
-    return {'columnIndex': ?columnIndex, 'rowIndex': ?rowIndex};
+    return {if (columnIndex != null) 'columnIndex': columnIndex, if (rowIndex != null) 'rowIndex': rowIndex};
   }
 }
 
@@ -7447,8 +7442,8 @@ class TableCellProperties {
     final contentAlignment = this.contentAlignment;
     final tableCellBackgroundFill = this.tableCellBackgroundFill;
     return {
-      'contentAlignment': ?contentAlignment,
-      'tableCellBackgroundFill': ?tableCellBackgroundFill,
+      if (contentAlignment != null) 'contentAlignment': contentAlignment,
+      if (tableCellBackgroundFill != null) 'tableCellBackgroundFill': tableCellBackgroundFill,
     };
   }
 }
@@ -7486,9 +7481,9 @@ class TableCellTextAnchor {
     final objectId = this.objectId;
     final textRange = this.textRange;
     return {
-      'cellLocation': ?cellLocation,
-      'objectId': ?objectId,
-      'textRange': ?textRange,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (objectId != null) 'objectId': objectId,
+      if (textRange != null) 'textRange': textRange,
     };
   }
 }
@@ -7522,7 +7517,7 @@ class TableCellTextRanges {
   core.Map<core.String, core.dynamic> toJson() {
     final cellLocation = this.cellLocation;
     final ranges = this.ranges;
-    return {'cellLocation': ?cellLocation, 'ranges': ?ranges};
+    return {if (cellLocation != null) 'cellLocation': cellLocation, if (ranges != null) 'ranges': ranges};
   }
 }
 
@@ -7544,7 +7539,7 @@ class TableColumnProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final columnWidth = this.columnWidth;
-    return {'columnWidth': ?columnWidth};
+    return {if (columnWidth != null) 'columnWidth': columnWidth};
   }
 }
 
@@ -7583,9 +7578,9 @@ class TableRange {
     final location = this.location;
     final rowSpan = this.rowSpan;
     return {
-      'columnSpan': ?columnSpan,
-      'location': ?location,
-      'rowSpan': ?rowSpan,
+      if (columnSpan != null) 'columnSpan': columnSpan,
+      if (location != null) 'location': location,
+      if (rowSpan != null) 'rowSpan': rowSpan,
     };
   }
 }
@@ -7634,9 +7629,9 @@ class TableRow {
     final tableCells = this.tableCells;
     final tableRowProperties = this.tableRowProperties;
     return {
-      'rowHeight': ?rowHeight,
-      'tableCells': ?tableCells,
-      'tableRowProperties': ?tableRowProperties,
+      if (rowHeight != null) 'rowHeight': rowHeight,
+      if (tableCells != null) 'tableCells': tableCells,
+      if (tableRowProperties != null) 'tableRowProperties': tableRowProperties,
     };
   }
 }
@@ -7663,7 +7658,7 @@ class TableRowProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final minRowHeight = this.minRowHeight;
-    return {'minRowHeight': ?minRowHeight};
+    return {if (minRowHeight != null) 'minRowHeight': minRowHeight};
   }
 }
 
@@ -7703,7 +7698,7 @@ class TextContent {
   core.Map<core.String, core.dynamic> toJson() {
     final lists = this.lists;
     final textElements = this.textElements;
-    return {'lists': ?lists, 'textElements': ?textElements};
+    return {if (lists != null) 'lists': lists, if (textElements != null) 'textElements': textElements};
   }
 }
 
@@ -7773,11 +7768,11 @@ class TextElement {
     final startIndex = this.startIndex;
     final textRun = this.textRun;
     return {
-      'autoText': ?autoText,
-      'endIndex': ?endIndex,
-      'paragraphMarker': ?paragraphMarker,
-      'startIndex': ?startIndex,
-      'textRun': ?textRun,
+      if (autoText != null) 'autoText': autoText,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (paragraphMarker != null) 'paragraphMarker': paragraphMarker,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (textRun != null) 'textRun': textRun,
     };
   }
 }
@@ -7807,7 +7802,7 @@ class TextRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endIndex = this.endIndex;
     final startIndex = this.startIndex;
-    return {'endIndex': ?endIndex, 'startIndex': ?startIndex};
+    return {if (endIndex != null) 'endIndex': endIndex, if (startIndex != null) 'startIndex': startIndex};
   }
 }
 
@@ -7835,7 +7830,7 @@ class TextRun {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final style = this.style;
-    return {'content': ?content, 'style': ?style};
+    return {if (content != null) 'content': content, if (style != null) 'style': style};
   }
 }
 
@@ -8019,18 +8014,18 @@ class TextStyle {
     final underline = this.underline;
     final weightedFontFamily = this.weightedFontFamily;
     return {
-      'backgroundColor': ?backgroundColor,
-      'baselineOffset': ?baselineOffset,
-      'bold': ?bold,
-      'fontFamily': ?fontFamily,
-      'fontSize': ?fontSize,
-      'foregroundColor': ?foregroundColor,
-      'italic': ?italic,
-      'link': ?link,
-      'smallCaps': ?smallCaps,
-      'strikethrough': ?strikethrough,
-      'underline': ?underline,
-      'weightedFontFamily': ?weightedFontFamily,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (baselineOffset != null) 'baselineOffset': baselineOffset,
+      if (bold != null) 'bold': bold,
+      if (fontFamily != null) 'fontFamily': fontFamily,
+      if (fontSize != null) 'fontSize': fontSize,
+      if (foregroundColor != null) 'foregroundColor': foregroundColor,
+      if (italic != null) 'italic': italic,
+      if (link != null) 'link': link,
+      if (smallCaps != null) 'smallCaps': smallCaps,
+      if (strikethrough != null) 'strikethrough': strikethrough,
+      if (underline != null) 'underline': underline,
+      if (weightedFontFamily != null) 'weightedFontFamily': weightedFontFamily,
     };
   }
 }
@@ -8078,7 +8073,7 @@ class ThemeColorPair {
   core.Map<core.String, core.dynamic> toJson() {
     final color = this.color;
     final type = this.type;
-    return {'color': ?color, 'type': ?type};
+    return {if (color != null) 'color': color, if (type != null) 'type': type};
   }
 }
 
@@ -8112,7 +8107,7 @@ class Thumbnail {
     final contentUrl = this.contentUrl;
     final height = this.height;
     final width = this.width;
-    return {'contentUrl': ?contentUrl, 'height': ?height, 'width': ?width};
+    return {if (contentUrl != null) 'contentUrl': contentUrl, if (height != null) 'height': height, if (width != null) 'width': width};
   }
 }
 
@@ -8136,7 +8131,7 @@ class UngroupObjectsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectIds = this.objectIds;
-    return {'objectIds': ?objectIds};
+    return {if (objectIds != null) 'objectIds': objectIds};
   }
 }
 
@@ -8169,7 +8164,7 @@ class UnmergeTableCellsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
     final tableRange = this.tableRange;
-    return {'objectId': ?objectId, 'tableRange': ?tableRange};
+    return {if (objectId != null) 'objectId': objectId, if (tableRange != null) 'tableRange': tableRange};
   }
 }
 
@@ -8205,7 +8200,7 @@ class UpdateCommentPostRequest {
     final commentId = this.commentId;
     final content = this.content;
     final postId = this.postId;
-    return {'commentId': ?commentId, 'content': ?content, 'postId': ?postId};
+    return {if (commentId != null) 'commentId': commentId, if (content != null) 'content': content, if (postId != null) 'postId': postId};
   }
 }
 
@@ -8249,9 +8244,9 @@ class UpdateImagePropertiesRequest {
     final imageProperties = this.imageProperties;
     final objectId = this.objectId;
     return {
-      'fields': ?fields,
-      'imageProperties': ?imageProperties,
-      'objectId': ?objectId,
+      if (fields != null) 'fields': fields,
+      if (imageProperties != null) 'imageProperties': imageProperties,
+      if (objectId != null) 'objectId': objectId,
     };
   }
 }
@@ -8286,7 +8281,7 @@ class UpdateLineCategoryRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final lineCategory = this.lineCategory;
     final objectId = this.objectId;
-    return {'lineCategory': ?lineCategory, 'objectId': ?objectId};
+    return {if (lineCategory != null) 'lineCategory': lineCategory, if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -8330,9 +8325,9 @@ class UpdateLinePropertiesRequest {
     final lineProperties = this.lineProperties;
     final objectId = this.objectId;
     return {
-      'fields': ?fields,
-      'lineProperties': ?lineProperties,
-      'objectId': ?objectId,
+      if (fields != null) 'fields': fields,
+      if (lineProperties != null) 'lineProperties': lineProperties,
+      if (objectId != null) 'objectId': objectId,
     };
   }
 }
@@ -8374,9 +8369,9 @@ class UpdatePageElementAltTextRequest {
     final objectId = this.objectId;
     final title = this.title;
     return {
-      'description': ?description,
-      'objectId': ?objectId,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (objectId != null) 'objectId': objectId,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8424,9 +8419,9 @@ class UpdatePageElementTransformRequest {
     final objectId = this.objectId;
     final transform = this.transform;
     return {
-      'applyMode': ?applyMode,
-      'objectId': ?objectId,
-      'transform': ?transform,
+      if (applyMode != null) 'applyMode': applyMode,
+      if (objectId != null) 'objectId': objectId,
+      if (transform != null) 'transform': transform,
     };
   }
 }
@@ -8470,8 +8465,8 @@ class UpdatePageElementsZOrderRequest {
     final operation = this.operation;
     final pageElementObjectIds = this.pageElementObjectIds;
     return {
-      'operation': ?operation,
-      'pageElementObjectIds': ?pageElementObjectIds,
+      if (operation != null) 'operation': operation,
+      if (pageElementObjectIds != null) 'pageElementObjectIds': pageElementObjectIds,
     };
   }
 }
@@ -8516,9 +8511,9 @@ class UpdatePagePropertiesRequest {
     final objectId = this.objectId;
     final pageProperties = this.pageProperties;
     return {
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'pageProperties': ?pageProperties,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (pageProperties != null) 'pageProperties': pageProperties,
     };
   }
 }
@@ -8587,11 +8582,11 @@ class UpdateParagraphStyleRequest {
     final style = this.style;
     final textRange = this.textRange;
     return {
-      'cellLocation': ?cellLocation,
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'style': ?style,
-      'textRange': ?textRange,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (style != null) 'style': style,
+      if (textRange != null) 'textRange': textRange,
     };
   }
 }
@@ -8637,9 +8632,9 @@ class UpdateShapePropertiesRequest {
     final objectId = this.objectId;
     final shapeProperties = this.shapeProperties;
     return {
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'shapeProperties': ?shapeProperties,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (shapeProperties != null) 'shapeProperties': shapeProperties,
     };
   }
 }
@@ -8684,9 +8679,9 @@ class UpdateSlidePropertiesRequest {
     final objectId = this.objectId;
     final slideProperties = this.slideProperties;
     return {
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'slideProperties': ?slideProperties,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (slideProperties != null) 'slideProperties': slideProperties,
     };
   }
 }
@@ -8720,8 +8715,8 @@ class UpdateSlidesPositionRequest {
     final insertionIndex = this.insertionIndex;
     final slideObjectIds = this.slideObjectIds;
     return {
-      'insertionIndex': ?insertionIndex,
-      'slideObjectIds': ?slideObjectIds,
+      if (insertionIndex != null) 'insertionIndex': insertionIndex,
+      if (slideObjectIds != null) 'slideObjectIds': slideObjectIds,
     };
   }
 }
@@ -8800,11 +8795,11 @@ class UpdateTableBorderPropertiesRequest {
     final tableBorderProperties = this.tableBorderProperties;
     final tableRange = this.tableRange;
     return {
-      'borderPosition': ?borderPosition,
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'tableBorderProperties': ?tableBorderProperties,
-      'tableRange': ?tableRange,
+      if (borderPosition != null) 'borderPosition': borderPosition,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (tableBorderProperties != null) 'tableBorderProperties': tableBorderProperties,
+      if (tableRange != null) 'tableRange': tableRange,
     };
   }
 }
@@ -8865,10 +8860,10 @@ class UpdateTableCellPropertiesRequest {
     final tableCellProperties = this.tableCellProperties;
     final tableRange = this.tableRange;
     return {
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'tableCellProperties': ?tableCellProperties,
-      'tableRange': ?tableRange,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (tableCellProperties != null) 'tableCellProperties': tableCellProperties,
+      if (tableRange != null) 'tableRange': tableRange,
     };
   }
 }
@@ -8927,10 +8922,10 @@ class UpdateTableColumnPropertiesRequest {
     final objectId = this.objectId;
     final tableColumnProperties = this.tableColumnProperties;
     return {
-      'columnIndices': ?columnIndices,
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'tableColumnProperties': ?tableColumnProperties,
+      if (columnIndices != null) 'columnIndices': columnIndices,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (tableColumnProperties != null) 'tableColumnProperties': tableColumnProperties,
     };
   }
 }
@@ -8986,10 +8981,10 @@ class UpdateTableRowPropertiesRequest {
     final rowIndices = this.rowIndices;
     final tableRowProperties = this.tableRowProperties;
     return {
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'rowIndices': ?rowIndices,
-      'tableRowProperties': ?tableRowProperties,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (rowIndices != null) 'rowIndices': rowIndices,
+      if (tableRowProperties != null) 'tableRowProperties': tableRowProperties,
     };
   }
 }
@@ -9065,11 +9060,11 @@ class UpdateTextStyleRequest {
     final style = this.style;
     final textRange = this.textRange;
     return {
-      'cellLocation': ?cellLocation,
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'style': ?style,
-      'textRange': ?textRange,
+      if (cellLocation != null) 'cellLocation': cellLocation,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (style != null) 'style': style,
+      if (textRange != null) 'textRange': textRange,
     };
   }
 }
@@ -9114,9 +9109,9 @@ class UpdateVideoPropertiesRequest {
     final objectId = this.objectId;
     final videoProperties = this.videoProperties;
     return {
-      'fields': ?fields,
-      'objectId': ?objectId,
-      'videoProperties': ?videoProperties,
+      if (fields != null) 'fields': fields,
+      if (objectId != null) 'objectId': objectId,
+      if (videoProperties != null) 'videoProperties': videoProperties,
     };
   }
 }
@@ -9162,10 +9157,10 @@ class Video {
     final url = this.url;
     final videoProperties = this.videoProperties;
     return {
-      'id': ?id,
-      'source': ?source,
-      'url': ?url,
-      'videoProperties': ?videoProperties,
+      if (id != null) 'id': id,
+      if (source != null) 'source': source,
+      if (url != null) 'url': url,
+      if (videoProperties != null) 'videoProperties': videoProperties,
     };
   }
 }
@@ -9234,11 +9229,11 @@ class VideoProperties {
     final outline = this.outline;
     final start = this.start;
     return {
-      'autoPlay': ?autoPlay,
-      'end': ?end,
-      'mute': ?mute,
-      'outline': ?outline,
-      'start': ?start,
+      if (autoPlay != null) 'autoPlay': autoPlay,
+      if (end != null) 'end': end,
+      if (mute != null) 'mute': mute,
+      if (outline != null) 'outline': outline,
+      if (start != null) 'start': start,
     };
   }
 }
@@ -9274,7 +9269,7 @@ class WeightedFontFamily {
   core.Map<core.String, core.dynamic> toJson() {
     final fontFamily = this.fontFamily;
     final weight = this.weight;
-    return {'fontFamily': ?fontFamily, 'weight': ?weight};
+    return {if (fontFamily != null) 'fontFamily': fontFamily, if (weight != null) 'weight': weight};
   }
 }
 
@@ -9290,7 +9285,7 @@ class WordArt {
 
   core.Map<core.String, core.dynamic> toJson() {
     final renderedText = this.renderedText;
-    return {'renderedText': ?renderedText};
+    return {if (renderedText != null) 'renderedText': renderedText};
   }
 }
 
@@ -9311,6 +9306,6 @@ class WriteControl {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requiredRevisionId = this.requiredRevisionId;
-    return {'requiredRevisionId': ?requiredRevisionId};
+    return {if (requiredRevisionId != null) 'requiredRevisionId': requiredRevisionId};
   }
 }

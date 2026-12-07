@@ -35,12 +35,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Play Game Services Publishing API allows developers to configure
@@ -94,7 +94,7 @@ class AchievementConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -130,7 +130,7 @@ class AchievementConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -173,7 +173,7 @@ class AchievementConfigurationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -222,9 +222,9 @@ class AchievementConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -267,7 +267,7 @@ class AchievementConfigurationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -311,7 +311,7 @@ class LeaderboardConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -347,7 +347,7 @@ class LeaderboardConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -390,7 +390,7 @@ class LeaderboardConfigurationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -439,9 +439,9 @@ class LeaderboardConfigurationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -484,7 +484,7 @@ class LeaderboardConfigurationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -583,14 +583,14 @@ class AchievementConfiguration {
     final stepsToUnlock = this.stepsToUnlock;
     final token = this.token;
     return {
-      'achievementType': ?achievementType,
-      'draft': ?draft,
-      'id': ?id,
-      'initialState': ?initialState,
-      'kind': ?kind,
-      'published': ?published,
-      'stepsToUnlock': ?stepsToUnlock,
-      'token': ?token,
+      if (achievementType != null) 'achievementType': achievementType,
+      if (draft != null) 'draft': draft,
+      if (id != null) 'id': id,
+      if (initialState != null) 'initialState': initialState,
+      if (kind != null) 'kind': kind,
+      if (published != null) 'published': published,
+      if (stepsToUnlock != null) 'stepsToUnlock': stepsToUnlock,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -657,12 +657,12 @@ class AchievementConfigurationDetail {
     final pointValue = this.pointValue;
     final sortRank = this.sortRank;
     return {
-      'description': ?description,
-      'iconUrl': ?iconUrl,
-      'kind': ?kind,
-      'name': ?name,
-      'pointValue': ?pointValue,
-      'sortRank': ?sortRank,
+      if (description != null) 'description': description,
+      if (iconUrl != null) 'iconUrl': iconUrl,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (pointValue != null) 'pointValue': pointValue,
+      if (sortRank != null) 'sortRank': sortRank,
     };
   }
 }
@@ -704,7 +704,7 @@ class AchievementConfigurationListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -787,12 +787,12 @@ class GamesNumberAffixConfiguration {
     final two = this.two;
     final zero = this.zero;
     return {
-      'few': ?few,
-      'many': ?many,
-      'one': ?one,
-      'other': ?other,
-      'two': ?two,
-      'zero': ?zero,
+      if (few != null) 'few': few,
+      if (many != null) 'many': many,
+      if (one != null) 'one': one,
+      if (other != null) 'other': other,
+      if (two != null) 'two': two,
+      if (zero != null) 'zero': zero,
     };
   }
 }
@@ -850,10 +850,10 @@ class GamesNumberFormatConfiguration {
     final numberFormatType = this.numberFormatType;
     final suffix = this.suffix;
     return {
-      'currencyCode': ?currencyCode,
-      'numDecimalPlaces': ?numDecimalPlaces,
-      'numberFormatType': ?numberFormatType,
-      'suffix': ?suffix,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (numDecimalPlaces != null) 'numDecimalPlaces': numDecimalPlaces,
+      if (numberFormatType != null) 'numberFormatType': numberFormatType,
+      if (suffix != null) 'suffix': suffix,
     };
   }
 }
@@ -932,14 +932,14 @@ class LeaderboardConfiguration {
     final scoreOrder = this.scoreOrder;
     final token = this.token;
     return {
-      'draft': ?draft,
-      'id': ?id,
-      'kind': ?kind,
-      'published': ?published,
-      'scoreMax': ?scoreMax,
-      'scoreMin': ?scoreMin,
-      'scoreOrder': ?scoreOrder,
-      'token': ?token,
+      if (draft != null) 'draft': draft,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (published != null) 'published': published,
+      if (scoreMax != null) 'scoreMax': scoreMax,
+      if (scoreMin != null) 'scoreMin': scoreMin,
+      if (scoreOrder != null) 'scoreOrder': scoreOrder,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -1000,11 +1000,11 @@ class LeaderboardConfigurationDetail {
     final scoreFormat = this.scoreFormat;
     final sortRank = this.sortRank;
     return {
-      'iconUrl': ?iconUrl,
-      'kind': ?kind,
-      'name': ?name,
-      'scoreFormat': ?scoreFormat,
-      'sortRank': ?sortRank,
+      if (iconUrl != null) 'iconUrl': iconUrl,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (scoreFormat != null) 'scoreFormat': scoreFormat,
+      if (sortRank != null) 'sortRank': sortRank,
     };
   }
 }
@@ -1046,7 +1046,7 @@ class LeaderboardConfigurationListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1076,7 +1076,7 @@ class LocalizedString {
     final kind = this.kind;
     final locale = this.locale;
     final value = this.value;
-    return {'kind': ?kind, 'locale': ?locale, 'value': ?value};
+    return {if (kind != null) 'kind': kind, if (locale != null) 'locale': locale, if (value != null) 'value': value};
   }
 }
 
@@ -1108,6 +1108,6 @@ class LocalizedStringBundle {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final translations = this.translations;
-    return {'kind': ?kind, 'translations': ?translations};
+    return {if (kind != null) 'kind': kind, if (translations != null) 'translations': translations};
   }
 }

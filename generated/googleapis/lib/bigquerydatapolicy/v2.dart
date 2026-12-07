@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Allows users to manage BigQuery data policies.
@@ -130,7 +130,7 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$dataPolicy') + ':addGrantees';
@@ -175,7 +175,7 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/dataPolicies';
@@ -212,7 +212,7 @@ class ProjectsLocationsDataPoliciesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -246,7 +246,7 @@ class ProjectsLocationsDataPoliciesResource {
   /// this method will complete with the same error.
   async.Future<DataPolicy> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -291,7 +291,7 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -344,10 +344,10 @@ class ProjectsLocationsDataPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/dataPolicies';
@@ -404,9 +404,9 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -454,7 +454,7 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$dataPolicy') + ':removeGrantees';
@@ -500,7 +500,7 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -544,7 +544,7 @@ class ProjectsLocationsDataPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -585,7 +585,7 @@ class AddGranteesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final grantees = this.grantees;
-    return {'grantees': ?grantees};
+    return {if (grantees != null) 'grantees': grantees};
   }
 }
 
@@ -633,7 +633,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -744,7 +744,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -781,7 +781,7 @@ class CreateDataPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dataPolicy = this.dataPolicy;
     final dataPolicyId = this.dataPolicyId;
-    return {'dataPolicy': ?dataPolicy, 'dataPolicyId': ?dataPolicyId};
+    return {if (dataPolicy != null) 'dataPolicy': dataPolicy, if (dataPolicyId != null) 'dataPolicyId': dataPolicyId};
   }
 }
 
@@ -814,7 +814,7 @@ class DataGovernanceTag {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -880,7 +880,7 @@ class DataMaskingPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final predefinedExpression = this.predefinedExpression;
     final routine = this.routine;
-    return {'predefinedExpression': ?predefinedExpression, 'routine': ?routine};
+    return {if (predefinedExpression != null) 'predefinedExpression': predefinedExpression, if (routine != null) 'routine': routine};
   }
 }
 
@@ -1028,16 +1028,16 @@ class DataPolicy {
     final policyTag = this.policyTag;
     final version = this.version;
     return {
-      'dataGovernanceTag': ?dataGovernanceTag,
-      'dataMaskingPolicy': ?dataMaskingPolicy,
-      'dataPolicyId': ?dataPolicyId,
-      'dataPolicyType': ?dataPolicyType,
-      'etag': ?etag,
-      'grantees': ?grantees,
-      'matchingCondition': ?matchingCondition,
-      'name': ?name,
-      'policyTag': ?policyTag,
-      'version': ?version,
+      if (dataGovernanceTag != null) 'dataGovernanceTag': dataGovernanceTag,
+      if (dataMaskingPolicy != null) 'dataMaskingPolicy': dataMaskingPolicy,
+      if (dataPolicyId != null) 'dataPolicyId': dataPolicyId,
+      if (dataPolicyType != null) 'dataPolicyType': dataPolicyType,
+      if (etag != null) 'etag': etag,
+      if (grantees != null) 'grantees': grantees,
+      if (matchingCondition != null) 'matchingCondition': matchingCondition,
+      if (name != null) 'name': name,
+      if (policyTag != null) 'policyTag': policyTag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1089,7 +1089,7 @@ class GetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final options = this.options;
-    return {'options': ?options};
+    return {if (options != null) 'options': options};
   }
 }
 
@@ -1122,7 +1122,7 @@ class ListDataPoliciesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataPolicies = this.dataPolicies;
     final nextPageToken = this.nextPageToken;
-    return {'dataPolicies': ?dataPolicies, 'nextPageToken': ?nextPageToken};
+    return {if (dataPolicies != null) 'dataPolicies': dataPolicies, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1242,10 +1242,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -1273,7 +1273,7 @@ class RemoveGranteesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final grantees = this.grantees;
-    return {'grantees': ?grantees};
+    return {if (grantees != null) 'grantees': grantees};
   }
 }
 
@@ -1307,7 +1307,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 

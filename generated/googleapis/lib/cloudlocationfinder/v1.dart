@@ -32,13 +32,13 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class CloudLocationFinderApi {
@@ -99,7 +99,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -162,11 +162,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -211,7 +211,7 @@ class ProjectsLocationsCloudLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -271,10 +271,10 @@ class ProjectsLocationsCloudLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/cloudLocations';
@@ -335,13 +335,11 @@ class ProjectsLocationsCloudLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'sourceCloudLocation': ?sourceCloudLocation == null
-          ? null
-          : [sourceCloudLocation],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if (sourceCloudLocation != null) 'sourceCloudLocation': [sourceCloudLocation],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -470,14 +468,14 @@ class CloudLocation {
     final name = this.name;
     final territoryCode = this.territoryCode;
     return {
-      'carbonFreeEnergyPercentage': ?carbonFreeEnergyPercentage,
-      'cloudLocationType': ?cloudLocationType,
-      'cloudProvider': ?cloudProvider,
-      'containingCloudLocation': ?containingCloudLocation,
-      'displayName': ?displayName,
-      'gcpAttributes': ?gcpAttributes,
-      'name': ?name,
-      'territoryCode': ?territoryCode,
+      if (carbonFreeEnergyPercentage != null) 'carbonFreeEnergyPercentage': carbonFreeEnergyPercentage,
+      if (cloudLocationType != null) 'cloudLocationType': cloudLocationType,
+      if (cloudProvider != null) 'cloudProvider': cloudProvider,
+      if (containingCloudLocation != null) 'containingCloudLocation': containingCloudLocation,
+      if (displayName != null) 'displayName': displayName,
+      if (gcpAttributes != null) 'gcpAttributes': gcpAttributes,
+      if (name != null) 'name': name,
+      if (territoryCode != null) 'territoryCode': territoryCode,
     };
   }
 }
@@ -500,7 +498,7 @@ class GcpAttributes {
 
   core.Map<core.String, core.dynamic> toJson() {
     final zoneType = this.zoneType;
-    return {'zoneType': ?zoneType};
+    return {if (zoneType != null) 'zoneType': zoneType};
   }
 }
 
@@ -537,7 +535,7 @@ class ListCloudLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cloudLocations = this.cloudLocations;
     final nextPageToken = this.nextPageToken;
-    return {'cloudLocations': ?cloudLocations, 'nextPageToken': ?nextPageToken};
+    return {if (cloudLocations != null) 'cloudLocations': cloudLocations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -566,7 +564,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -606,6 +604,6 @@ class SearchCloudLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cloudLocations = this.cloudLocations;
     final nextPageToken = this.nextPageToken;
-    return {'cloudLocations': ?cloudLocations, 'nextPageToken': ?nextPageToken};
+    return {if (cloudLocations != null) 'cloudLocations': cloudLocations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }

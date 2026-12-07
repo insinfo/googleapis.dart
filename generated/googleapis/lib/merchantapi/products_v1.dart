@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -137,8 +137,8 @@ class AccountsProductInputsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSource': ?dataSource == null ? null : [dataSource],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSource != null) 'dataSource': [dataSource],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'products/v1/' + core.Uri.encodeFull('$name');
@@ -198,8 +198,8 @@ class AccountsProductInputsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSource': ?dataSource == null ? null : [dataSource],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSource != null) 'dataSource': [dataSource],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -292,9 +292,9 @@ class AccountsProductInputsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataSource': ?dataSource == null ? null : [dataSource],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataSource != null) 'dataSource': [dataSource],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'products/v1/' + core.Uri.encodeFull('$name');
@@ -364,7 +364,7 @@ class AccountsProductsResource {
   /// this method will complete with the same error.
   async.Future<Product> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'products/v1/' + core.Uri.encodeFull('$name');
@@ -417,9 +417,9 @@ class AccountsProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'products/v1/' + core.Uri.encodeFull('$parent') + '/products';
@@ -487,9 +487,9 @@ class AutomatedDiscounts {
     final priorPrice = this.priorPrice;
     final priorPriceProgressive = this.priorPriceProgressive;
     return {
-      'gadPrice': ?gadPrice,
-      'priorPrice': ?priorPrice,
-      'priorPriceProgressive': ?priorPriceProgressive,
+      if (gadPrice != null) 'gadPrice': gadPrice,
+      if (priorPrice != null) 'priorPrice': priorPrice,
+      if (priorPriceProgressive != null) 'priorPriceProgressive': priorPriceProgressive,
     };
   }
 }
@@ -782,19 +782,19 @@ class CarrierShipping {
     final postalCode = this.postalCode;
     final region = this.region;
     return {
-      'carrierPrice': ?carrierPrice,
-      'carrierPriceFlatAdjustment': ?carrierPriceFlatAdjustment,
-      'carrierPricePercentageAdjustment': ?carrierPricePercentageAdjustment,
-      'carrierTransitTime': ?carrierTransitTime,
-      'country': ?country,
-      'fixedMaxTransitTime': ?fixedMaxTransitTime,
-      'fixedMinTransitTime': ?fixedMinTransitTime,
-      'flatPrice': ?flatPrice,
-      'maxHandlingTime': ?maxHandlingTime,
-      'minHandlingTime': ?minHandlingTime,
-      'originPostalCode': ?originPostalCode,
-      'postalCode': ?postalCode,
-      'region': ?region,
+      if (carrierPrice != null) 'carrierPrice': carrierPrice,
+      if (carrierPriceFlatAdjustment != null) 'carrierPriceFlatAdjustment': carrierPriceFlatAdjustment,
+      if (carrierPricePercentageAdjustment != null) 'carrierPricePercentageAdjustment': carrierPricePercentageAdjustment,
+      if (carrierTransitTime != null) 'carrierTransitTime': carrierTransitTime,
+      if (country != null) 'country': country,
+      if (fixedMaxTransitTime != null) 'fixedMaxTransitTime': fixedMaxTransitTime,
+      if (fixedMinTransitTime != null) 'fixedMinTransitTime': fixedMinTransitTime,
+      if (flatPrice != null) 'flatPrice': flatPrice,
+      if (maxHandlingTime != null) 'maxHandlingTime': maxHandlingTime,
+      if (minHandlingTime != null) 'minHandlingTime': minHandlingTime,
+      if (originPostalCode != null) 'originPostalCode': originPostalCode,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (region != null) 'region': region,
     };
   }
 }
@@ -889,14 +889,14 @@ class CloudExportAdditionalProperties {
     final textValue = this.textValue;
     final unitCode = this.unitCode;
     return {
-      'boolValue': ?boolValue,
-      'floatValue': ?floatValue,
-      'intValue': ?intValue,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-      'propertyName': ?propertyName,
-      'textValue': ?textValue,
-      'unitCode': ?unitCode,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (floatValue != null) 'floatValue': floatValue,
+      if (intValue != null) 'intValue': intValue,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
+      if (propertyName != null) 'propertyName': propertyName,
+      if (textValue != null) 'textValue': textValue,
+      if (unitCode != null) 'unitCode': unitCode,
     };
   }
 }
@@ -923,7 +923,7 @@ class Co2Emissions {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -963,7 +963,7 @@ class CustomAttribute {
     final groupValues = this.groupValues;
     final name = this.name;
     final value = this.value;
-    return {'groupValues': ?groupValues, 'name': ?name, 'value': ?value};
+    return {if (groupValues != null) 'groupValues': groupValues, if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -1051,10 +1051,10 @@ class DestinationStatus {
     final pendingCountries = this.pendingCountries;
     final reportingContext = this.reportingContext;
     return {
-      'approvedCountries': ?approvedCountries,
-      'disapprovedCountries': ?disapprovedCountries,
-      'pendingCountries': ?pendingCountries,
-      'reportingContext': ?reportingContext,
+      if (approvedCountries != null) 'approvedCountries': approvedCountries,
+      if (disapprovedCountries != null) 'disapprovedCountries': disapprovedCountries,
+      if (pendingCountries != null) 'pendingCountries': pendingCountries,
+      if (reportingContext != null) 'reportingContext': reportingContext,
     };
   }
 }
@@ -1100,11 +1100,11 @@ class DisplayAddress {
     final streetName = this.streetName;
     final streetNumber = this.streetNumber;
     return {
-      'city': ?city,
-      'postalCode': ?postalCode,
-      'region': ?region,
-      'streetName': ?streetName,
-      'streetNumber': ?streetNumber,
+      if (city != null) 'city': city,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (region != null) 'region': region,
+      if (streetName != null) 'streetName': streetName,
+      if (streetNumber != null) 'streetNumber': streetNumber,
     };
   }
 }
@@ -1139,7 +1139,7 @@ class EnergyConsumption {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -1170,7 +1170,7 @@ class FreeShippingThreshold {
   core.Map<core.String, core.dynamic> toJson() {
     final country = this.country;
     final priceThreshold = this.priceThreshold;
-    return {'country': ?country, 'priceThreshold': ?priceThreshold};
+    return {if (country != null) 'country': country, if (priceThreshold != null) 'priceThreshold': priceThreshold};
   }
 }
 
@@ -1197,7 +1197,7 @@ class FuelConsumption {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -1251,10 +1251,10 @@ class HandlingCutoffTime {
     final cutoffTimezone = this.cutoffTimezone;
     final disableDeliveryAfterCutoff = this.disableDeliveryAfterCutoff;
     return {
-      'country': ?country,
-      'cutoffTime': ?cutoffTime,
-      'cutoffTimezone': ?cutoffTimezone,
-      'disableDeliveryAfterCutoff': ?disableDeliveryAfterCutoff,
+      if (country != null) 'country': country,
+      if (cutoffTime != null) 'cutoffTime': cutoffTime,
+      if (cutoffTimezone != null) 'cutoffTimezone': cutoffTimezone,
+      if (disableDeliveryAfterCutoff != null) 'disableDeliveryAfterCutoff': disableDeliveryAfterCutoff,
     };
   }
 }
@@ -1382,15 +1382,15 @@ class ItemLevelIssue {
     final resolution = this.resolution;
     final severity = this.severity;
     return {
-      'applicableCountries': ?applicableCountries,
-      'attribute': ?attribute,
-      'code': ?code,
-      'description': ?description,
-      'detail': ?detail,
-      'documentation': ?documentation,
-      'reportingContext': ?reportingContext,
-      'resolution': ?resolution,
-      'severity': ?severity,
+      if (applicableCountries != null) 'applicableCountries': applicableCountries,
+      if (attribute != null) 'attribute': attribute,
+      if (code != null) 'code': code,
+      if (description != null) 'description': description,
+      if (detail != null) 'detail': detail,
+      if (documentation != null) 'documentation': documentation,
+      if (reportingContext != null) 'reportingContext': reportingContext,
+      if (resolution != null) 'resolution': resolution,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -1427,9 +1427,9 @@ class LeaseTerm {
     final durationValue = this.durationValue;
     final type = this.type;
     return {
-      'durationUnit': ?durationUnit,
-      'durationValue': ?durationValue,
-      'type': ?type,
+      if (durationUnit != null) 'durationUnit': durationUnit,
+      if (durationValue != null) 'durationValue': durationValue,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1464,7 +1464,7 @@ class ListProductsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final products = this.products;
-    return {'nextPageToken': ?nextPageToken, 'products': ?products};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (products != null) 'products': products};
   }
 }
 
@@ -1498,7 +1498,7 @@ class LoyaltyPoints {
     final name = this.name;
     final pointsValue = this.pointsValue;
     final ratio = this.ratio;
-    return {'name': ?name, 'pointsValue': ?pointsValue, 'ratio': ?ratio};
+    return {if (name != null) 'name': name, if (pointsValue != null) 'pointsValue': pointsValue, if (ratio != null) 'ratio': ratio};
   }
 }
 
@@ -1591,13 +1591,13 @@ class LoyaltyProgram {
     final shippingLabel = this.shippingLabel;
     final tierLabel = this.tierLabel;
     return {
-      'cashbackForFutureUse': ?cashbackForFutureUse,
-      'loyaltyPoints': ?loyaltyPoints,
-      'memberPriceEffectiveDate': ?memberPriceEffectiveDate,
-      'price': ?price,
-      'programLabel': ?programLabel,
-      'shippingLabel': ?shippingLabel,
-      'tierLabel': ?tierLabel,
+      if (cashbackForFutureUse != null) 'cashbackForFutureUse': cashbackForFutureUse,
+      if (loyaltyPoints != null) 'loyaltyPoints': loyaltyPoints,
+      if (memberPriceEffectiveDate != null) 'memberPriceEffectiveDate': memberPriceEffectiveDate,
+      if (price != null) 'price': price,
+      if (programLabel != null) 'programLabel': programLabel,
+      if (shippingLabel != null) 'shippingLabel': shippingLabel,
+      if (tierLabel != null) 'tierLabel': tierLabel,
     };
   }
 }
@@ -1625,7 +1625,7 @@ class Mileage {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -1650,7 +1650,7 @@ class PetPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final petTypes = this.petTypes;
     final petsAllowed = this.petsAllowed;
-    return {'petTypes': ?petTypes, 'petsAllowed': ?petsAllowed};
+    return {if (petTypes != null) 'petTypes': petTypes, if (petsAllowed != null) 'petsAllowed': petsAllowed};
   }
 }
 
@@ -1685,7 +1685,7 @@ class PickupCost {
   core.Map<core.String, core.dynamic> toJson() {
     final flatRate = this.flatRate;
     final freeThreshold = this.freeThreshold;
-    return {'flatRate': ?flatRate, 'freeThreshold': ?freeThreshold};
+    return {if (flatRate != null) 'flatRate': flatRate, if (freeThreshold != null) 'freeThreshold': freeThreshold};
   }
 }
 
@@ -1888,19 +1888,19 @@ class Product {
     final productStatus = this.productStatus;
     final versionNumber = this.versionNumber;
     return {
-      'archived': ?archived,
-      'automatedDiscounts': ?automatedDiscounts,
-      'base64EncodedName': ?base64EncodedName,
-      'contentLanguage': ?contentLanguage,
-      'customAttributes': ?customAttributes,
-      'dataSource': ?dataSource,
-      'feedLabel': ?feedLabel,
-      'legacyLocal': ?legacyLocal,
-      'name': ?name,
-      'offerId': ?offerId,
-      'productAttributes': ?productAttributes,
-      'productStatus': ?productStatus,
-      'versionNumber': ?versionNumber,
+      if (archived != null) 'archived': archived,
+      if (automatedDiscounts != null) 'automatedDiscounts': automatedDiscounts,
+      if (base64EncodedName != null) 'base64EncodedName': base64EncodedName,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (dataSource != null) 'dataSource': dataSource,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (legacyLocal != null) 'legacyLocal': legacyLocal,
+      if (name != null) 'name': name,
+      if (offerId != null) 'offerId': offerId,
+      if (productAttributes != null) 'productAttributes': productAttributes,
+      if (productStatus != null) 'productStatus': productStatus,
+      if (versionNumber != null) 'versionNumber': versionNumber,
     };
   }
 }
@@ -3562,151 +3562,151 @@ class ProductAttributes {
     final warranty = this.warranty;
     final year = this.year;
     return {
-      'additionalImageLinks': ?additionalImageLinks,
-      'adsGrouping': ?adsGrouping,
-      'adsLabels': ?adsLabels,
-      'adsRedirect': ?adsRedirect,
-      'adult': ?adult,
-      'ageGroup': ?ageGroup,
-      'amenityFeature': ?amenityFeature,
-      'autoPricingMinPrice': ?autoPricingMinPrice,
-      'availability': ?availability,
-      'availabilityDate': ?availabilityDate,
-      'bodyStyle': ?bodyStyle,
-      'brand': ?brand,
-      'canonicalLink': ?canonicalLink,
-      'carrierShipping': ?carrierShipping,
-      'certifications': ?certifications,
-      'certifiedPreOwned': ?certifiedPreOwned,
-      'cloudExportAdditionalProperties': ?cloudExportAdditionalProperties,
-      'co2Emissions': ?co2Emissions,
-      'color': ?color,
-      'condition': ?condition,
-      'costOfGoodsSold': ?costOfGoodsSold,
-      'customLabel0': ?customLabel0,
-      'customLabel1': ?customLabel1,
-      'customLabel2': ?customLabel2,
-      'customLabel3': ?customLabel3,
-      'customLabel4': ?customLabel4,
-      'dateFirstRegistered': ?dateFirstRegistered,
-      'description': ?description,
-      'disclosureDate': ?disclosureDate,
-      'displayAddress': ?displayAddress,
-      'displayAdsId': ?displayAdsId,
-      'displayAdsLink': ?displayAdsLink,
-      'displayAdsSimilarIds': ?displayAdsSimilarIds,
-      'displayAdsTitle': ?displayAdsTitle,
-      'displayAdsValue': ?displayAdsValue,
-      'documentLinks': ?documentLinks,
-      'electricRange': ?electricRange,
-      'emissionsStandard': ?emissionsStandard,
-      'energyConsumption': ?energyConsumption,
-      'energyEfficiencyClass': ?energyEfficiencyClass,
-      'engine': ?engine,
-      'excludedDestinations': ?excludedDestinations,
-      'expirationDate': ?expirationDate,
-      'externalSellerId': ?externalSellerId,
-      'freeShippingThreshold': ?freeShippingThreshold,
-      'fuelConsumption': ?fuelConsumption,
-      'fuelConsumptionDischargedBattery': ?fuelConsumptionDischargedBattery,
-      'gender': ?gender,
-      'googleProductCategory': ?googleProductCategory,
-      'gtins': ?gtins,
-      'handlingCutoffTimes': ?handlingCutoffTimes,
-      'identifierExists': ?identifierExists,
-      'imageLink': ?imageLink,
-      'includedDestinations': ?includedDestinations,
-      'installment': ?installment,
-      'isBundle': ?isBundle,
-      'itemGroupId': ?itemGroupId,
-      'itemGroupTitle': ?itemGroupTitle,
-      'latitude': ?latitude,
-      'leaseTerm': ?leaseTerm,
-      'lifestyleImageLinks': ?lifestyleImageLinks,
-      'link': ?link,
-      'linkTemplate': ?linkTemplate,
-      'longitude': ?longitude,
-      'loyaltyPoints': ?loyaltyPoints,
-      'loyaltyPrograms': ?loyaltyPrograms,
-      'material': ?material,
-      'maxEnergyEfficiencyClass': ?maxEnergyEfficiencyClass,
-      'maxHandlingTime': ?maxHandlingTime,
-      'maximumRetailPrice': ?maximumRetailPrice,
-      'mileage': ?mileage,
-      'minEnergyEfficiencyClass': ?minEnergyEfficiencyClass,
-      'minHandlingTime': ?minHandlingTime,
-      'minimumOrderValues': ?minimumOrderValues,
-      'mobileLink': ?mobileLink,
-      'mobileLinkTemplate': ?mobileLinkTemplate,
-      'model': ?model,
-      'mpn': ?mpn,
-      'multipack': ?multipack,
-      'neighborhood': ?neighborhood,
-      'numberOfBathrooms': ?numberOfBathrooms,
-      'numberOfBedrooms': ?numberOfBedrooms,
-      'numberOfUnits': ?numberOfUnits,
-      'pattern': ?pattern,
-      'pause': ?pause,
-      'petPolicy': ?petPolicy,
-      'pickupCost': ?pickupCost,
-      'pickupMethod': ?pickupMethod,
-      'pickupSla': ?pickupSla,
-      'popularityRank': ?popularityRank,
-      'price': ?price,
-      'productDetails': ?productDetails,
-      'productFee': ?productFee,
-      'productHeight': ?productHeight,
-      'productHighlights': ?productHighlights,
-      'productLength': ?productLength,
-      'productTypes': ?productTypes,
-      'productWeight': ?productWeight,
-      'productWidth': ?productWidth,
-      'promotionIds': ?promotionIds,
-      'propertyName': ?propertyName,
-      'propertyType': ?propertyType,
-      'questionsAndAnswers': ?questionsAndAnswers,
-      'relatedProducts': ?relatedProducts,
-      'returnPolicyLabel': ?returnPolicyLabel,
-      'returns': ?returns,
-      'salePrice': ?salePrice,
-      'salePriceEffectiveDate': ?salePriceEffectiveDate,
-      'sellOnGoogleQuantity': ?sellOnGoogleQuantity,
-      'shipping': ?shipping,
-      'shippingHandlingBusinessDays': ?shippingHandlingBusinessDays,
-      'shippingHeight': ?shippingHeight,
-      'shippingLabel': ?shippingLabel,
-      'shippingLength': ?shippingLength,
-      'shippingTransitBusinessDays': ?shippingTransitBusinessDays,
-      'shippingWeight': ?shippingWeight,
-      'shippingWidth': ?shippingWidth,
-      'shoppingAdsExcludedCountries': ?shoppingAdsExcludedCountries,
-      'shortTitle': ?shortTitle,
-      'size': ?size,
-      'sizeSystem': ?sizeSystem,
-      'sizeTypes': ?sizeTypes,
-      'specialtyHousingType': ?specialtyHousingType,
-      'structuredDescription': ?structuredDescription,
-      'structuredTitle': ?structuredTitle,
-      'subscriptionCost': ?subscriptionCost,
-      'sustainabilityIncentives': ?sustainabilityIncentives,
-      'title': ?title,
-      'transitTimeLabel': ?transitTimeLabel,
-      'trim': ?trim,
-      'unitArea': ?unitArea,
-      'unitPricingBaseMeasure': ?unitPricingBaseMeasure,
-      'unitPricingMeasure': ?unitPricingMeasure,
-      'utilitiesIncluded': ?utilitiesIncluded,
-      'variantOptions': ?variantOptions,
-      'vehicleAllInPrice': ?vehicleAllInPrice,
-      'vehicleExpenses': ?vehicleExpenses,
-      'vehicleMandatoryInspectionIncluded': ?vehicleMandatoryInspectionIncluded,
-      'vehicleMsrp': ?vehicleMsrp,
-      'vehiclePriceType': ?vehiclePriceType,
-      'videoLinks': ?videoLinks,
-      'vin': ?vin,
-      'virtualModelLink': ?virtualModelLink,
-      'warranty': ?warranty,
-      'year': ?year,
+      if (additionalImageLinks != null) 'additionalImageLinks': additionalImageLinks,
+      if (adsGrouping != null) 'adsGrouping': adsGrouping,
+      if (adsLabels != null) 'adsLabels': adsLabels,
+      if (adsRedirect != null) 'adsRedirect': adsRedirect,
+      if (adult != null) 'adult': adult,
+      if (ageGroup != null) 'ageGroup': ageGroup,
+      if (amenityFeature != null) 'amenityFeature': amenityFeature,
+      if (autoPricingMinPrice != null) 'autoPricingMinPrice': autoPricingMinPrice,
+      if (availability != null) 'availability': availability,
+      if (availabilityDate != null) 'availabilityDate': availabilityDate,
+      if (bodyStyle != null) 'bodyStyle': bodyStyle,
+      if (brand != null) 'brand': brand,
+      if (canonicalLink != null) 'canonicalLink': canonicalLink,
+      if (carrierShipping != null) 'carrierShipping': carrierShipping,
+      if (certifications != null) 'certifications': certifications,
+      if (certifiedPreOwned != null) 'certifiedPreOwned': certifiedPreOwned,
+      if (cloudExportAdditionalProperties != null) 'cloudExportAdditionalProperties': cloudExportAdditionalProperties,
+      if (co2Emissions != null) 'co2Emissions': co2Emissions,
+      if (color != null) 'color': color,
+      if (condition != null) 'condition': condition,
+      if (costOfGoodsSold != null) 'costOfGoodsSold': costOfGoodsSold,
+      if (customLabel0 != null) 'customLabel0': customLabel0,
+      if (customLabel1 != null) 'customLabel1': customLabel1,
+      if (customLabel2 != null) 'customLabel2': customLabel2,
+      if (customLabel3 != null) 'customLabel3': customLabel3,
+      if (customLabel4 != null) 'customLabel4': customLabel4,
+      if (dateFirstRegistered != null) 'dateFirstRegistered': dateFirstRegistered,
+      if (description != null) 'description': description,
+      if (disclosureDate != null) 'disclosureDate': disclosureDate,
+      if (displayAddress != null) 'displayAddress': displayAddress,
+      if (displayAdsId != null) 'displayAdsId': displayAdsId,
+      if (displayAdsLink != null) 'displayAdsLink': displayAdsLink,
+      if (displayAdsSimilarIds != null) 'displayAdsSimilarIds': displayAdsSimilarIds,
+      if (displayAdsTitle != null) 'displayAdsTitle': displayAdsTitle,
+      if (displayAdsValue != null) 'displayAdsValue': displayAdsValue,
+      if (documentLinks != null) 'documentLinks': documentLinks,
+      if (electricRange != null) 'electricRange': electricRange,
+      if (emissionsStandard != null) 'emissionsStandard': emissionsStandard,
+      if (energyConsumption != null) 'energyConsumption': energyConsumption,
+      if (energyEfficiencyClass != null) 'energyEfficiencyClass': energyEfficiencyClass,
+      if (engine != null) 'engine': engine,
+      if (excludedDestinations != null) 'excludedDestinations': excludedDestinations,
+      if (expirationDate != null) 'expirationDate': expirationDate,
+      if (externalSellerId != null) 'externalSellerId': externalSellerId,
+      if (freeShippingThreshold != null) 'freeShippingThreshold': freeShippingThreshold,
+      if (fuelConsumption != null) 'fuelConsumption': fuelConsumption,
+      if (fuelConsumptionDischargedBattery != null) 'fuelConsumptionDischargedBattery': fuelConsumptionDischargedBattery,
+      if (gender != null) 'gender': gender,
+      if (googleProductCategory != null) 'googleProductCategory': googleProductCategory,
+      if (gtins != null) 'gtins': gtins,
+      if (handlingCutoffTimes != null) 'handlingCutoffTimes': handlingCutoffTimes,
+      if (identifierExists != null) 'identifierExists': identifierExists,
+      if (imageLink != null) 'imageLink': imageLink,
+      if (includedDestinations != null) 'includedDestinations': includedDestinations,
+      if (installment != null) 'installment': installment,
+      if (isBundle != null) 'isBundle': isBundle,
+      if (itemGroupId != null) 'itemGroupId': itemGroupId,
+      if (itemGroupTitle != null) 'itemGroupTitle': itemGroupTitle,
+      if (latitude != null) 'latitude': latitude,
+      if (leaseTerm != null) 'leaseTerm': leaseTerm,
+      if (lifestyleImageLinks != null) 'lifestyleImageLinks': lifestyleImageLinks,
+      if (link != null) 'link': link,
+      if (linkTemplate != null) 'linkTemplate': linkTemplate,
+      if (longitude != null) 'longitude': longitude,
+      if (loyaltyPoints != null) 'loyaltyPoints': loyaltyPoints,
+      if (loyaltyPrograms != null) 'loyaltyPrograms': loyaltyPrograms,
+      if (material != null) 'material': material,
+      if (maxEnergyEfficiencyClass != null) 'maxEnergyEfficiencyClass': maxEnergyEfficiencyClass,
+      if (maxHandlingTime != null) 'maxHandlingTime': maxHandlingTime,
+      if (maximumRetailPrice != null) 'maximumRetailPrice': maximumRetailPrice,
+      if (mileage != null) 'mileage': mileage,
+      if (minEnergyEfficiencyClass != null) 'minEnergyEfficiencyClass': minEnergyEfficiencyClass,
+      if (minHandlingTime != null) 'minHandlingTime': minHandlingTime,
+      if (minimumOrderValues != null) 'minimumOrderValues': minimumOrderValues,
+      if (mobileLink != null) 'mobileLink': mobileLink,
+      if (mobileLinkTemplate != null) 'mobileLinkTemplate': mobileLinkTemplate,
+      if (model != null) 'model': model,
+      if (mpn != null) 'mpn': mpn,
+      if (multipack != null) 'multipack': multipack,
+      if (neighborhood != null) 'neighborhood': neighborhood,
+      if (numberOfBathrooms != null) 'numberOfBathrooms': numberOfBathrooms,
+      if (numberOfBedrooms != null) 'numberOfBedrooms': numberOfBedrooms,
+      if (numberOfUnits != null) 'numberOfUnits': numberOfUnits,
+      if (pattern != null) 'pattern': pattern,
+      if (pause != null) 'pause': pause,
+      if (petPolicy != null) 'petPolicy': petPolicy,
+      if (pickupCost != null) 'pickupCost': pickupCost,
+      if (pickupMethod != null) 'pickupMethod': pickupMethod,
+      if (pickupSla != null) 'pickupSla': pickupSla,
+      if (popularityRank != null) 'popularityRank': popularityRank,
+      if (price != null) 'price': price,
+      if (productDetails != null) 'productDetails': productDetails,
+      if (productFee != null) 'productFee': productFee,
+      if (productHeight != null) 'productHeight': productHeight,
+      if (productHighlights != null) 'productHighlights': productHighlights,
+      if (productLength != null) 'productLength': productLength,
+      if (productTypes != null) 'productTypes': productTypes,
+      if (productWeight != null) 'productWeight': productWeight,
+      if (productWidth != null) 'productWidth': productWidth,
+      if (promotionIds != null) 'promotionIds': promotionIds,
+      if (propertyName != null) 'propertyName': propertyName,
+      if (propertyType != null) 'propertyType': propertyType,
+      if (questionsAndAnswers != null) 'questionsAndAnswers': questionsAndAnswers,
+      if (relatedProducts != null) 'relatedProducts': relatedProducts,
+      if (returnPolicyLabel != null) 'returnPolicyLabel': returnPolicyLabel,
+      if (returns != null) 'returns': returns,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (salePriceEffectiveDate != null) 'salePriceEffectiveDate': salePriceEffectiveDate,
+      if (sellOnGoogleQuantity != null) 'sellOnGoogleQuantity': sellOnGoogleQuantity,
+      if (shipping != null) 'shipping': shipping,
+      if (shippingHandlingBusinessDays != null) 'shippingHandlingBusinessDays': shippingHandlingBusinessDays,
+      if (shippingHeight != null) 'shippingHeight': shippingHeight,
+      if (shippingLabel != null) 'shippingLabel': shippingLabel,
+      if (shippingLength != null) 'shippingLength': shippingLength,
+      if (shippingTransitBusinessDays != null) 'shippingTransitBusinessDays': shippingTransitBusinessDays,
+      if (shippingWeight != null) 'shippingWeight': shippingWeight,
+      if (shippingWidth != null) 'shippingWidth': shippingWidth,
+      if (shoppingAdsExcludedCountries != null) 'shoppingAdsExcludedCountries': shoppingAdsExcludedCountries,
+      if (shortTitle != null) 'shortTitle': shortTitle,
+      if (size != null) 'size': size,
+      if (sizeSystem != null) 'sizeSystem': sizeSystem,
+      if (sizeTypes != null) 'sizeTypes': sizeTypes,
+      if (specialtyHousingType != null) 'specialtyHousingType': specialtyHousingType,
+      if (structuredDescription != null) 'structuredDescription': structuredDescription,
+      if (structuredTitle != null) 'structuredTitle': structuredTitle,
+      if (subscriptionCost != null) 'subscriptionCost': subscriptionCost,
+      if (sustainabilityIncentives != null) 'sustainabilityIncentives': sustainabilityIncentives,
+      if (title != null) 'title': title,
+      if (transitTimeLabel != null) 'transitTimeLabel': transitTimeLabel,
+      if (trim != null) 'trim': trim,
+      if (unitArea != null) 'unitArea': unitArea,
+      if (unitPricingBaseMeasure != null) 'unitPricingBaseMeasure': unitPricingBaseMeasure,
+      if (unitPricingMeasure != null) 'unitPricingMeasure': unitPricingMeasure,
+      if (utilitiesIncluded != null) 'utilitiesIncluded': utilitiesIncluded,
+      if (variantOptions != null) 'variantOptions': variantOptions,
+      if (vehicleAllInPrice != null) 'vehicleAllInPrice': vehicleAllInPrice,
+      if (vehicleExpenses != null) 'vehicleExpenses': vehicleExpenses,
+      if (vehicleMandatoryInspectionIncluded != null) 'vehicleMandatoryInspectionIncluded': vehicleMandatoryInspectionIncluded,
+      if (vehicleMsrp != null) 'vehicleMsrp': vehicleMsrp,
+      if (vehiclePriceType != null) 'vehiclePriceType': vehiclePriceType,
+      if (videoLinks != null) 'videoLinks': videoLinks,
+      if (vin != null) 'vin': vin,
+      if (virtualModelLink != null) 'virtualModelLink': virtualModelLink,
+      if (warranty != null) 'warranty': warranty,
+      if (year != null) 'year': year,
     };
   }
 }
@@ -3800,12 +3800,12 @@ class ProductCertification {
     final certificationName = this.certificationName;
     final certificationValue = this.certificationValue;
     return {
-      'certificationAuthority': ?certificationAuthority,
-      'certificationCode': ?certificationCode,
-      'certificationDocumentLink': ?certificationDocumentLink,
-      'certificationLabelLink': ?certificationLabelLink,
-      'certificationName': ?certificationName,
-      'certificationValue': ?certificationValue,
+      if (certificationAuthority != null) 'certificationAuthority': certificationAuthority,
+      if (certificationCode != null) 'certificationCode': certificationCode,
+      if (certificationDocumentLink != null) 'certificationDocumentLink': certificationDocumentLink,
+      if (certificationLabelLink != null) 'certificationLabelLink': certificationLabelLink,
+      if (certificationName != null) 'certificationName': certificationName,
+      if (certificationValue != null) 'certificationValue': certificationValue,
     };
   }
 }
@@ -3844,7 +3844,7 @@ class ProductFee {
   core.Map<core.String, core.dynamic> toJson() {
     final amount = this.amount;
     final type = this.type;
-    return {'amount': ?amount, 'type': ?type};
+    return {if (amount != null) 'amount': amount, if (type != null) 'type': type};
   }
 }
 
@@ -4059,17 +4059,17 @@ class ProductInput {
     final productAttributes = this.productAttributes;
     final versionNumber = this.versionNumber;
     return {
-      'base64EncodedName': ?base64EncodedName,
-      'base64EncodedProduct': ?base64EncodedProduct,
-      'contentLanguage': ?contentLanguage,
-      'customAttributes': ?customAttributes,
-      'feedLabel': ?feedLabel,
-      'legacyLocal': ?legacyLocal,
-      'name': ?name,
-      'offerId': ?offerId,
-      'product': ?product,
-      'productAttributes': ?productAttributes,
-      'versionNumber': ?versionNumber,
+      if (base64EncodedName != null) 'base64EncodedName': base64EncodedName,
+      if (base64EncodedProduct != null) 'base64EncodedProduct': base64EncodedProduct,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (legacyLocal != null) 'legacyLocal': legacyLocal,
+      if (name != null) 'name': name,
+      if (offerId != null) 'offerId': offerId,
+      if (product != null) 'product': product,
+      if (productAttributes != null) 'productAttributes': productAttributes,
+      if (versionNumber != null) 'versionNumber': versionNumber,
     };
   }
 }
@@ -4157,13 +4157,13 @@ class ProductInstallment {
     final months = this.months;
     final totalAmount = this.totalAmount;
     return {
-      'amount': ?amount,
-      'annualPercentageRate': ?annualPercentageRate,
-      'creditType': ?creditType,
-      'downpayment': ?downpayment,
-      'mileageAllowance': ?mileageAllowance,
-      'months': ?months,
-      'totalAmount': ?totalAmount,
+      if (amount != null) 'amount': amount,
+      if (annualPercentageRate != null) 'annualPercentageRate': annualPercentageRate,
+      if (creditType != null) 'creditType': creditType,
+      if (downpayment != null) 'downpayment': downpayment,
+      if (mileageAllowance != null) 'mileageAllowance': mileageAllowance,
+      if (months != null) 'months': months,
+      if (totalAmount != null) 'totalAmount': totalAmount,
     };
   }
 }
@@ -4223,10 +4223,10 @@ class ProductMinimumOrderValue {
     final service = this.service;
     final surface = this.surface;
     return {
-      'country': ?country,
-      'price': ?price,
-      'service': ?service,
-      'surface': ?surface,
+      if (country != null) 'country': country,
+      if (price != null) 'price': price,
+      if (service != null) 'service': service,
+      if (surface != null) 'surface': surface,
     };
   }
 }
@@ -4288,11 +4288,11 @@ class ProductStatus {
     final itemLevelIssues = this.itemLevelIssues;
     final lastUpdateDate = this.lastUpdateDate;
     return {
-      'creationDate': ?creationDate,
-      'destinationStatuses': ?destinationStatuses,
-      'googleExpirationDate': ?googleExpirationDate,
-      'itemLevelIssues': ?itemLevelIssues,
-      'lastUpdateDate': ?lastUpdateDate,
+      if (creationDate != null) 'creationDate': creationDate,
+      if (destinationStatuses != null) 'destinationStatuses': destinationStatuses,
+      if (googleExpirationDate != null) 'googleExpirationDate': googleExpirationDate,
+      if (itemLevelIssues != null) 'itemLevelIssues': itemLevelIssues,
+      if (lastUpdateDate != null) 'lastUpdateDate': lastUpdateDate,
     };
   }
 }
@@ -4336,7 +4336,7 @@ class ProductSustainabilityIncentive {
     final amount = this.amount;
     final percentage = this.percentage;
     final type = this.type;
-    return {'amount': ?amount, 'percentage': ?percentage, 'type': ?type};
+    return {if (amount != null) 'amount': amount, if (percentage != null) 'percentage': percentage, if (type != null) 'type': type};
   }
 }
 
@@ -4366,7 +4366,7 @@ class QuestionAndAnswer {
   core.Map<core.String, core.dynamic> toJson() {
     final answer = this.answer;
     final question = this.question;
-    return {'answer': ?answer, 'question': ?question};
+    return {if (answer != null) 'answer': answer, if (question != null) 'question': question};
   }
 }
 
@@ -4422,9 +4422,9 @@ class RelatedProduct {
     final idType = this.idType;
     final relationshipType = this.relationshipType;
     return {
-      'id': ?id,
-      'idType': ?idType,
-      'relationshipType': ?relationshipType,
+      if (id != null) 'id': id,
+      if (idType != null) 'idType': idType,
+      if (relationshipType != null) 'relationshipType': relationshipType,
     };
   }
 }
@@ -4538,17 +4538,17 @@ class Returns {
     final windowDays = this.windowDays;
     final windowType = this.windowType;
     return {
-      'countries': ?countries,
-      'itemConditions': ?itemConditions,
-      'methods': ?methods,
-      'outcomes': ?outcomes,
-      'policyUrl': ?policyUrl,
-      'restockingFee': ?restockingFee,
-      'restockingPercentageFee': ?restockingPercentageFee,
-      'shippingFee': ?shippingFee,
-      'shippingFeeType': ?shippingFeeType,
-      'windowDays': ?windowDays,
-      'windowType': ?windowType,
+      if (countries != null) 'countries': countries,
+      if (itemConditions != null) 'itemConditions': itemConditions,
+      if (methods != null) 'methods': methods,
+      if (outcomes != null) 'outcomes': outcomes,
+      if (policyUrl != null) 'policyUrl': policyUrl,
+      if (restockingFee != null) 'restockingFee': restockingFee,
+      if (restockingPercentageFee != null) 'restockingPercentageFee': restockingPercentageFee,
+      if (shippingFee != null) 'shippingFee': shippingFee,
+      if (shippingFeeType != null) 'shippingFeeType': shippingFeeType,
+      if (windowDays != null) 'windowDays': windowDays,
+      if (windowType != null) 'windowType': windowType,
     };
   }
 }
@@ -4720,21 +4720,21 @@ class Shipping {
     final region = this.region;
     final service = this.service;
     return {
-      'country': ?country,
-      'handlingCutoffTime': ?handlingCutoffTime,
-      'handlingCutoffTimezone': ?handlingCutoffTimezone,
-      'locationGroupName': ?locationGroupName,
-      'locationId': ?locationId,
-      'loyaltyProgramLabel': ?loyaltyProgramLabel,
-      'loyaltyTierLabel': ?loyaltyTierLabel,
-      'maxHandlingTime': ?maxHandlingTime,
-      'maxTransitTime': ?maxTransitTime,
-      'minHandlingTime': ?minHandlingTime,
-      'minTransitTime': ?minTransitTime,
-      'postalCode': ?postalCode,
-      'price': ?price,
-      'region': ?region,
-      'service': ?service,
+      if (country != null) 'country': country,
+      if (handlingCutoffTime != null) 'handlingCutoffTime': handlingCutoffTime,
+      if (handlingCutoffTimezone != null) 'handlingCutoffTimezone': handlingCutoffTimezone,
+      if (locationGroupName != null) 'locationGroupName': locationGroupName,
+      if (locationId != null) 'locationId': locationId,
+      if (loyaltyProgramLabel != null) 'loyaltyProgramLabel': loyaltyProgramLabel,
+      if (loyaltyTierLabel != null) 'loyaltyTierLabel': loyaltyTierLabel,
+      if (maxHandlingTime != null) 'maxHandlingTime': maxHandlingTime,
+      if (maxTransitTime != null) 'maxTransitTime': maxTransitTime,
+      if (minHandlingTime != null) 'minHandlingTime': minHandlingTime,
+      if (minTransitTime != null) 'minTransitTime': minTransitTime,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (price != null) 'price': price,
+      if (region != null) 'region': region,
+      if (service != null) 'service': service,
     };
   }
 }
@@ -4767,7 +4767,7 @@ class ShippingBusinessDaysConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final businessDays = this.businessDays;
     final country = this.country;
-    return {'businessDays': ?businessDays, 'country': ?country};
+    return {if (businessDays != null) 'businessDays': businessDays, if (country != null) 'country': country};
   }
 }
 
@@ -4791,7 +4791,7 @@ class ShippingDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -4814,7 +4814,7 @@ class ShippingWeight {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -4845,7 +4845,7 @@ class StructuredDescription {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final digitalSourceType = this.digitalSourceType;
-    return {'content': ?content, 'digitalSourceType': ?digitalSourceType};
+    return {if (content != null) 'content': content, if (digitalSourceType != null) 'digitalSourceType': digitalSourceType};
   }
 }
 
@@ -4876,7 +4876,7 @@ class StructuredTitle {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final digitalSourceType = this.digitalSourceType;
-    return {'content': ?content, 'digitalSourceType': ?digitalSourceType};
+    return {if (content != null) 'content': content, if (digitalSourceType != null) 'digitalSourceType': digitalSourceType};
   }
 }
 
@@ -4917,9 +4917,9 @@ class SubscriptionCost {
     final period = this.period;
     final periodLength = this.periodLength;
     return {
-      'amount': ?amount,
-      'period': ?period,
-      'periodLength': ?periodLength,
+      if (amount != null) 'amount': amount,
+      if (period != null) 'period': period,
+      if (periodLength != null) 'periodLength': periodLength,
     };
   }
 }
@@ -4947,7 +4947,7 @@ class UnitArea {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -4970,7 +4970,7 @@ class UnitPricingBaseMeasure {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -4993,7 +4993,7 @@ class UnitPricingMeasure {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -5024,7 +5024,7 @@ class VariantOption {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -5066,9 +5066,9 @@ class Warranty {
     final durationUnit = this.durationUnit;
     final mileage = this.mileage;
     return {
-      'duration': ?duration,
-      'durationUnit': ?durationUnit,
-      'mileage': ?mileage,
+      if (duration != null) 'duration': duration,
+      if (durationUnit != null) 'durationUnit': durationUnit,
+      if (mileage != null) 'mileage': mileage,
     };
   }
 }

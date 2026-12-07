@@ -88,7 +88,7 @@ Future<({String signedBlob, String keyId})> signBlob(
 
   final requestBody = jsonEncode({
     'payload': base64Encode(data),
-    'delegates': ?delegates,
+    if (delegates != null) 'delegates': delegates,
   });
 
   final response = await client.post(

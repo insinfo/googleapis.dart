@@ -9,9 +9,9 @@
 // For details of how to use this package in Flutter, see
 // https://flutter.dev/docs/development/data-and-backend/google-apis
 
-// ignore: deprecated_member_use
-import 'package:googleapis/storage/v1.dart';
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
+// ignore: deprecated_member_use, deprecated_member_use_from_same_package
+import 'package:googleapis_compat/storage/v1.dart';
 
 Future<void> main() async {
   final httpClient = await clientViaApplicationDefaultCredentials(

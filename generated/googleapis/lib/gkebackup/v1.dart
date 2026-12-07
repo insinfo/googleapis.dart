@@ -47,13 +47,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Backup for GKE is a managed Kubernetes workload backup and restore service
@@ -124,7 +124,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -187,11 +187,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -252,8 +252,8 @@ class ProjectsLocationsBackupChannelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'backupChannelId': ?backupChannelId == null ? null : [backupChannelId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (backupChannelId != null) 'backupChannelId': [backupChannelId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backupChannels';
@@ -302,9 +302,9 @@ class ProjectsLocationsBackupChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -343,7 +343,7 @@ class ProjectsLocationsBackupChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -401,11 +401,11 @@ class ProjectsLocationsBackupChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backupChannels';
@@ -458,8 +458,8 @@ class ProjectsLocationsBackupChannelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -507,7 +507,7 @@ class ProjectsLocationsBackupChannelsBackupPlanBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -567,11 +567,11 @@ class ProjectsLocationsBackupChannelsBackupPlanBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backupPlanBindings';
@@ -630,8 +630,8 @@ class ProjectsLocationsBackupPlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'backupPlanId': ?backupPlanId == null ? null : [backupPlanId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (backupPlanId != null) 'backupPlanId': [backupPlanId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backupPlans';
@@ -675,8 +675,8 @@ class ProjectsLocationsBackupPlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -712,7 +712,7 @@ class ProjectsLocationsBackupPlansResource {
   /// this method will complete with the same error.
   async.Future<BackupPlan> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -769,10 +769,8 @@ class ProjectsLocationsBackupPlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -808,7 +806,7 @@ class ProjectsLocationsBackupPlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':getTags';
@@ -866,11 +864,11 @@ class ProjectsLocationsBackupPlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backupPlans';
@@ -924,8 +922,8 @@ class ProjectsLocationsBackupPlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -974,7 +972,7 @@ class ProjectsLocationsBackupPlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1015,7 +1013,7 @@ class ProjectsLocationsBackupPlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setTags';
@@ -1066,7 +1064,7 @@ class ProjectsLocationsBackupPlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1128,8 +1126,8 @@ class ProjectsLocationsBackupPlansBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'backupId': ?backupId == null ? null : [backupId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (backupId != null) 'backupId': [backupId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backups';
@@ -1178,9 +1176,9 @@ class ProjectsLocationsBackupPlansBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1216,7 +1214,7 @@ class ProjectsLocationsBackupPlansBackupsResource {
   /// this method will complete with the same error.
   async.Future<Backup> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1253,7 +1251,7 @@ class ProjectsLocationsBackupPlansBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1311,10 +1309,8 @@ class ProjectsLocationsBackupPlansBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1376,14 +1372,12 @@ class ProjectsLocationsBackupPlansBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backups';
@@ -1435,8 +1429,8 @@ class ProjectsLocationsBackupPlansBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1485,7 +1479,7 @@ class ProjectsLocationsBackupPlansBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1534,7 +1528,7 @@ class ProjectsLocationsBackupPlansBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1584,7 +1578,7 @@ class ProjectsLocationsBackupPlansBackupsVolumeBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1641,10 +1635,8 @@ class ProjectsLocationsBackupPlansBackupsVolumeBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1701,11 +1693,11 @@ class ProjectsLocationsBackupPlansBackupsVolumeBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/volumeBackups';
@@ -1753,7 +1745,7 @@ class ProjectsLocationsBackupPlansBackupsVolumeBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1802,7 +1794,7 @@ class ProjectsLocationsBackupPlansBackupsVolumeBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1862,7 +1854,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -1900,7 +1892,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1939,7 +1931,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1996,13 +1988,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2063,8 +2053,8 @@ class ProjectsLocationsRestoreChannelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'restoreChannelId': ?restoreChannelId == null ? null : [restoreChannelId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (restoreChannelId != null) 'restoreChannelId': [restoreChannelId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/restoreChannels';
@@ -2108,8 +2098,8 @@ class ProjectsLocationsRestoreChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2148,7 +2138,7 @@ class ProjectsLocationsRestoreChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2206,11 +2196,11 @@ class ProjectsLocationsRestoreChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/restoreChannels';
@@ -2264,8 +2254,8 @@ class ProjectsLocationsRestoreChannelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2314,7 +2304,7 @@ class ProjectsLocationsRestoreChannelsRestorePlanBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2374,11 +2364,11 @@ class ProjectsLocationsRestoreChannelsRestorePlanBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2438,8 +2428,8 @@ class ProjectsLocationsRestorePlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'restorePlanId': ?restorePlanId == null ? null : [restorePlanId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (restorePlanId != null) 'restorePlanId': [restorePlanId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/restorePlans';
@@ -2488,9 +2478,9 @@ class ProjectsLocationsRestorePlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2529,7 +2519,7 @@ class ProjectsLocationsRestorePlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2586,10 +2576,8 @@ class ProjectsLocationsRestorePlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -2625,7 +2613,7 @@ class ProjectsLocationsRestorePlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':getTags';
@@ -2683,11 +2671,11 @@ class ProjectsLocationsRestorePlansResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/restorePlans';
@@ -2740,8 +2728,8 @@ class ProjectsLocationsRestorePlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2790,7 +2778,7 @@ class ProjectsLocationsRestorePlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -2831,7 +2819,7 @@ class ProjectsLocationsRestorePlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':setTags';
@@ -2882,7 +2870,7 @@ class ProjectsLocationsRestorePlansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2945,8 +2933,8 @@ class ProjectsLocationsRestorePlansRestoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'restoreId': ?restoreId == null ? null : [restoreId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (restoreId != null) 'restoreId': [restoreId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/restores';
@@ -2995,9 +2983,9 @@ class ProjectsLocationsRestorePlansRestoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3033,7 +3021,7 @@ class ProjectsLocationsRestorePlansRestoresResource {
   /// this method will complete with the same error.
   async.Future<Restore> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3088,10 +3076,8 @@ class ProjectsLocationsRestorePlansRestoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -3148,11 +3134,11 @@ class ProjectsLocationsRestorePlansRestoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/restores';
@@ -3204,8 +3190,8 @@ class ProjectsLocationsRestorePlansRestoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3254,7 +3240,7 @@ class ProjectsLocationsRestorePlansRestoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -3303,7 +3289,7 @@ class ProjectsLocationsRestorePlansRestoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3353,7 +3339,7 @@ class ProjectsLocationsRestorePlansRestoresVolumeRestoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3410,10 +3396,8 @@ class ProjectsLocationsRestorePlansRestoresVolumeRestoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -3470,11 +3454,11 @@ class ProjectsLocationsRestorePlansRestoresVolumeRestoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/volumeRestores';
@@ -3522,7 +3506,7 @@ class ProjectsLocationsRestorePlansRestoresVolumeRestoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -3571,7 +3555,7 @@ class ProjectsLocationsRestorePlansRestoresVolumeRestoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3633,7 +3617,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -4011,39 +3995,39 @@ class Backup {
     final updateTime = this.updateTime;
     final volumeCount = this.volumeCount;
     return {
-      'allNamespaces': ?allNamespaces,
-      'clusterMetadata': ?clusterMetadata,
-      'completeTime': ?completeTime,
-      'configBackupSizeBytes': ?configBackupSizeBytes,
-      'containsSecrets': ?containsSecrets,
-      'containsVolumeData': ?containsVolumeData,
-      'createTime': ?createTime,
-      'deleteLockDays': ?deleteLockDays,
-      'deleteLockExpireTime': ?deleteLockExpireTime,
-      'description': ?description,
-      'encryptionKey': ?encryptionKey,
-      'etag': ?etag,
-      'labels': ?labels,
-      'manual': ?manual,
-      'name': ?name,
-      'namespaceCount': ?namespaceCount,
-      'permissiveMode': ?permissiveMode,
-      'podCount': ?podCount,
-      'resourceCount': ?resourceCount,
-      'retainDays': ?retainDays,
-      'retainExpireTime': ?retainExpireTime,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'selectedApplications': ?selectedApplications,
-      'selectedNamespaceLabels': ?selectedNamespaceLabels,
-      'selectedNamespaces': ?selectedNamespaces,
-      'sizeBytes': ?sizeBytes,
-      'state': ?state,
-      'stateReason': ?stateReason,
-      'troubleshootingInfo': ?troubleshootingInfo,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'volumeCount': ?volumeCount,
+      if (allNamespaces != null) 'allNamespaces': allNamespaces,
+      if (clusterMetadata != null) 'clusterMetadata': clusterMetadata,
+      if (completeTime != null) 'completeTime': completeTime,
+      if (configBackupSizeBytes != null) 'configBackupSizeBytes': configBackupSizeBytes,
+      if (containsSecrets != null) 'containsSecrets': containsSecrets,
+      if (containsVolumeData != null) 'containsVolumeData': containsVolumeData,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteLockDays != null) 'deleteLockDays': deleteLockDays,
+      if (deleteLockExpireTime != null) 'deleteLockExpireTime': deleteLockExpireTime,
+      if (description != null) 'description': description,
+      if (encryptionKey != null) 'encryptionKey': encryptionKey,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (manual != null) 'manual': manual,
+      if (name != null) 'name': name,
+      if (namespaceCount != null) 'namespaceCount': namespaceCount,
+      if (permissiveMode != null) 'permissiveMode': permissiveMode,
+      if (podCount != null) 'podCount': podCount,
+      if (resourceCount != null) 'resourceCount': resourceCount,
+      if (retainDays != null) 'retainDays': retainDays,
+      if (retainExpireTime != null) 'retainExpireTime': retainExpireTime,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (selectedApplications != null) 'selectedApplications': selectedApplications,
+      if (selectedNamespaceLabels != null) 'selectedNamespaceLabels': selectedNamespaceLabels,
+      if (selectedNamespaces != null) 'selectedNamespaces': selectedNamespaces,
+      if (sizeBytes != null) 'sizeBytes': sizeBytes,
+      if (state != null) 'state': state,
+      if (stateReason != null) 'stateReason': stateReason,
+      if (troubleshootingInfo != null) 'troubleshootingInfo': troubleshootingInfo,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (volumeCount != null) 'volumeCount': volumeCount,
     };
   }
 }
@@ -4152,15 +4136,15 @@ class BackupChannel {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'destinationProject': ?destinationProject,
-      'destinationProjectId': ?destinationProjectId,
-      'etag': ?etag,
-      'labels': ?labels,
-      'name': ?name,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (destinationProject != null) 'destinationProject': destinationProject,
+      if (destinationProjectId != null) 'destinationProjectId': destinationProjectId,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4268,14 +4252,14 @@ class BackupConfig {
     final selectedNamespaceLabels = this.selectedNamespaceLabels;
     final selectedNamespaces = this.selectedNamespaces;
     return {
-      'allNamespaces': ?allNamespaces,
-      'encryptionKey': ?encryptionKey,
-      'includeSecrets': ?includeSecrets,
-      'includeVolumeData': ?includeVolumeData,
-      'permissiveMode': ?permissiveMode,
-      'selectedApplications': ?selectedApplications,
-      'selectedNamespaceLabels': ?selectedNamespaceLabels,
-      'selectedNamespaces': ?selectedNamespaces,
+      if (allNamespaces != null) 'allNamespaces': allNamespaces,
+      if (encryptionKey != null) 'encryptionKey': encryptionKey,
+      if (includeSecrets != null) 'includeSecrets': includeSecrets,
+      if (includeVolumeData != null) 'includeVolumeData': includeVolumeData,
+      if (permissiveMode != null) 'permissiveMode': permissiveMode,
+      if (selectedApplications != null) 'selectedApplications': selectedApplications,
+      if (selectedNamespaceLabels != null) 'selectedNamespaceLabels': selectedNamespaceLabels,
+      if (selectedNamespaces != null) 'selectedNamespaces': selectedNamespaces,
     };
   }
 }
@@ -4365,12 +4349,12 @@ class BackupConfigDetails {
     final selectedApplications = this.selectedApplications;
     final selectedNamespaces = this.selectedNamespaces;
     return {
-      'allNamespaces': ?allNamespaces,
-      'encryptionKey': ?encryptionKey,
-      'includeSecrets': ?includeSecrets,
-      'includeVolumeData': ?includeVolumeData,
-      'selectedApplications': ?selectedApplications,
-      'selectedNamespaces': ?selectedNamespaces,
+      if (allNamespaces != null) 'allNamespaces': allNamespaces,
+      if (encryptionKey != null) 'encryptionKey': encryptionKey,
+      if (includeSecrets != null) 'includeSecrets': includeSecrets,
+      if (includeVolumeData != null) 'includeVolumeData': includeVolumeData,
+      if (selectedApplications != null) 'selectedApplications': selectedApplications,
+      if (selectedNamespaces != null) 'selectedNamespaces': selectedNamespaces,
     };
   }
 }
@@ -4610,26 +4594,26 @@ class BackupPlan {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'backupChannel': ?backupChannel,
-      'backupConfig': ?backupConfig,
-      'backupSchedule': ?backupSchedule,
-      'cluster': ?cluster,
-      'createTime': ?createTime,
-      'deactivated': ?deactivated,
-      'description': ?description,
-      'etag': ?etag,
-      'labels': ?labels,
-      'lastSuccessfulBackupTime': ?lastSuccessfulBackupTime,
-      'name': ?name,
-      'protectedNamespaceCount': ?protectedNamespaceCount,
-      'protectedPodCount': ?protectedPodCount,
-      'retentionPolicy': ?retentionPolicy,
-      'rpoRiskLevel': ?rpoRiskLevel,
-      'rpoRiskReason': ?rpoRiskReason,
-      'state': ?state,
-      'stateReason': ?stateReason,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (backupChannel != null) 'backupChannel': backupChannel,
+      if (backupConfig != null) 'backupConfig': backupConfig,
+      if (backupSchedule != null) 'backupSchedule': backupSchedule,
+      if (cluster != null) 'cluster': cluster,
+      if (createTime != null) 'createTime': createTime,
+      if (deactivated != null) 'deactivated': deactivated,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (lastSuccessfulBackupTime != null) 'lastSuccessfulBackupTime': lastSuccessfulBackupTime,
+      if (name != null) 'name': name,
+      if (protectedNamespaceCount != null) 'protectedNamespaceCount': protectedNamespaceCount,
+      if (protectedPodCount != null) 'protectedPodCount': protectedPodCount,
+      if (retentionPolicy != null) 'retentionPolicy': retentionPolicy,
+      if (rpoRiskLevel != null) 'rpoRiskLevel': rpoRiskLevel,
+      if (rpoRiskReason != null) 'rpoRiskReason': rpoRiskReason,
+      if (state != null) 'state': state,
+      if (stateReason != null) 'stateReason': stateReason,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4734,14 +4718,14 @@ class BackupPlanBinding {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'backupPlan': ?backupPlan,
-      'backupPlanDetails': ?backupPlanDetails,
-      'cluster': ?cluster,
-      'createTime': ?createTime,
-      'etag': ?etag,
-      'name': ?name,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (backupPlan != null) 'backupPlan': backupPlan,
+      if (backupPlanDetails != null) 'backupPlanDetails': backupPlanDetails,
+      if (cluster != null) 'cluster': cluster,
+      if (createTime != null) 'createTime': createTime,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -4854,14 +4838,14 @@ class BackupPlanDetails {
     final rpoRiskLevel = this.rpoRiskLevel;
     final state = this.state;
     return {
-      'backupConfigDetails': ?backupConfigDetails,
-      'lastSuccessfulBackup': ?lastSuccessfulBackup,
-      'lastSuccessfulBackupTime': ?lastSuccessfulBackupTime,
-      'nextScheduledBackupTime': ?nextScheduledBackupTime,
-      'protectedPodCount': ?protectedPodCount,
-      'retentionPolicyDetails': ?retentionPolicyDetails,
-      'rpoRiskLevel': ?rpoRiskLevel,
-      'state': ?state,
+      if (backupConfigDetails != null) 'backupConfigDetails': backupConfigDetails,
+      if (lastSuccessfulBackup != null) 'lastSuccessfulBackup': lastSuccessfulBackup,
+      if (lastSuccessfulBackupTime != null) 'lastSuccessfulBackupTime': lastSuccessfulBackupTime,
+      if (nextScheduledBackupTime != null) 'nextScheduledBackupTime': nextScheduledBackupTime,
+      if (protectedPodCount != null) 'protectedPodCount': protectedPodCount,
+      if (retentionPolicyDetails != null) 'retentionPolicyDetails': retentionPolicyDetails,
+      if (rpoRiskLevel != null) 'rpoRiskLevel': rpoRiskLevel,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -4965,7 +4949,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -5026,11 +5010,11 @@ class ClusterMetadata {
     final gkeVersion = this.gkeVersion;
     final k8sVersion = this.k8sVersion;
     return {
-      'anthosVersion': ?anthosVersion,
-      'backupCrdVersions': ?backupCrdVersions,
-      'cluster': ?cluster,
-      'gkeVersion': ?gkeVersion,
-      'k8sVersion': ?k8sVersion,
+      if (anthosVersion != null) 'anthosVersion': anthosVersion,
+      if (backupCrdVersions != null) 'backupCrdVersions': backupCrdVersions,
+      if (cluster != null) 'cluster': cluster,
+      if (gkeVersion != null) 'gkeVersion': gkeVersion,
+      if (k8sVersion != null) 'k8sVersion': k8sVersion,
     };
   }
 }
@@ -5114,10 +5098,10 @@ class ClusterResourceRestoreScope {
     final noGroupKinds = this.noGroupKinds;
     final selectedGroupKinds = this.selectedGroupKinds;
     return {
-      'allGroupKinds': ?allGroupKinds,
-      'excludedGroupKinds': ?excludedGroupKinds,
-      'noGroupKinds': ?noGroupKinds,
-      'selectedGroupKinds': ?selectedGroupKinds,
+      if (allGroupKinds != null) 'allGroupKinds': allGroupKinds,
+      if (excludedGroupKinds != null) 'excludedGroupKinds': excludedGroupKinds,
+      if (noGroupKinds != null) 'noGroupKinds': noGroupKinds,
+      if (selectedGroupKinds != null) 'selectedGroupKinds': selectedGroupKinds,
     };
   }
 }
@@ -5152,7 +5136,7 @@ class DayOfWeekList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final daysOfWeek = this.daysOfWeek;
-    return {'daysOfWeek': ?daysOfWeek};
+    return {if (daysOfWeek != null) 'daysOfWeek': daysOfWeek};
   }
 }
 
@@ -5181,7 +5165,7 @@ class EncryptionKey {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcpKmsEncryptionKey = this.gcpKmsEncryptionKey;
-    return {'gcpKmsEncryptionKey': ?gcpKmsEncryptionKey};
+    return {if (gcpKmsEncryptionKey != null) 'gcpKmsEncryptionKey': gcpKmsEncryptionKey};
   }
 }
 
@@ -5257,11 +5241,11 @@ class ExclusionWindow {
     final singleOccurrenceDate = this.singleOccurrenceDate;
     final startTime = this.startTime;
     return {
-      'daily': ?daily,
-      'daysOfWeek': ?daysOfWeek,
-      'duration': ?duration,
-      'singleOccurrenceDate': ?singleOccurrenceDate,
-      'startTime': ?startTime,
+      if (daily != null) 'daily': daily,
+      if (daysOfWeek != null) 'daysOfWeek': daysOfWeek,
+      if (duration != null) 'duration': duration,
+      if (singleOccurrenceDate != null) 'singleOccurrenceDate': singleOccurrenceDate,
+      if (startTime != null) 'startTime': startTime,
     };
   }
 }
@@ -5335,8 +5319,8 @@ class Filter {
     final exclusionFilters = this.exclusionFilters;
     final inclusionFilters = this.inclusionFilters;
     return {
-      'exclusionFilters': ?exclusionFilters,
-      'inclusionFilters': ?inclusionFilters,
+      if (exclusionFilters != null) 'exclusionFilters': exclusionFilters,
+      if (inclusionFilters != null) 'inclusionFilters': inclusionFilters,
     };
   }
 }
@@ -5355,7 +5339,7 @@ class GetBackupIndexDownloadUrlResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final signedUrl = this.signedUrl;
-    return {'signedUrl': ?signedUrl};
+    return {if (signedUrl != null) 'signedUrl': signedUrl};
   }
 }
 
@@ -5407,9 +5391,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5489,11 +5473,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -5538,7 +5522,7 @@ class GroupKind {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceGroup = this.resourceGroup;
     final resourceKind = this.resourceKind;
-    return {'resourceGroup': ?resourceGroup, 'resourceKind': ?resourceKind};
+    return {if (resourceGroup != null) 'resourceGroup': resourceGroup, if (resourceKind != null) 'resourceKind': resourceKind};
   }
 }
 
@@ -5575,7 +5559,7 @@ class GroupKindDependency {
   core.Map<core.String, core.dynamic> toJson() {
     final requiring = this.requiring;
     final satisfying = this.satisfying;
-    return {'requiring': ?requiring, 'satisfying': ?satisfying};
+    return {if (requiring != null) 'requiring': requiring, if (satisfying != null) 'satisfying': satisfying};
   }
 }
 
@@ -5602,7 +5586,7 @@ class Label {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -5647,9 +5631,9 @@ class ListBackupChannelsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'backupChannels': ?backupChannels,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (backupChannels != null) 'backupChannels': backupChannels,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5695,9 +5679,9 @@ class ListBackupPlanBindingsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'backupPlanBindings': ?backupPlanBindings,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (backupPlanBindings != null) 'backupPlanBindings': backupPlanBindings,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5743,9 +5727,9 @@ class ListBackupPlansResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'backupPlans': ?backupPlans,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (backupPlans != null) 'backupPlans': backupPlans,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5786,9 +5770,9 @@ class ListBackupsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'backups': ?backups,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (backups != null) 'backups': backups,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5818,7 +5802,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -5863,9 +5847,9 @@ class ListRestoreChannelsResponse {
     final restoreChannels = this.restoreChannels;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'restoreChannels': ?restoreChannels,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (restoreChannels != null) 'restoreChannels': restoreChannels,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5913,9 +5897,9 @@ class ListRestorePlanBindingsResponse {
     final restorePlanBindings = this.restorePlanBindings;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'restorePlanBindings': ?restorePlanBindings,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (restorePlanBindings != null) 'restorePlanBindings': restorePlanBindings,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -5961,9 +5945,9 @@ class ListRestorePlansResponse {
     final restorePlans = this.restorePlans;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'restorePlans': ?restorePlans,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (restorePlans != null) 'restorePlans': restorePlans,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -6005,9 +5989,9 @@ class ListRestoresResponse {
     final restores = this.restores;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'restores': ?restores,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (restores != null) 'restores': restores,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -6041,7 +6025,7 @@ class ListVolumeBackupsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final volumeBackups = this.volumeBackups;
-    return {'nextPageToken': ?nextPageToken, 'volumeBackups': ?volumeBackups};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (volumeBackups != null) 'volumeBackups': volumeBackups};
   }
 }
 
@@ -6074,7 +6058,7 @@ class ListVolumeRestoresResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final volumeRestores = this.volumeRestores;
-    return {'nextPageToken': ?nextPageToken, 'volumeRestores': ?volumeRestores};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (volumeRestores != null) 'volumeRestores': volumeRestores};
   }
 }
 
@@ -6104,7 +6088,7 @@ class NamespacedName {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final namespace = this.namespace;
-    return {'name': ?name, 'namespace': ?namespace};
+    return {if (name != null) 'name': name, if (namespace != null) 'namespace': namespace};
   }
 }
 
@@ -6130,7 +6114,7 @@ class NamespacedNames {
 
   core.Map<core.String, core.dynamic> toJson() {
     final namespacedNames = this.namespacedNames;
-    return {'namespacedNames': ?namespacedNames};
+    return {if (namespacedNames != null) 'namespacedNames': namespacedNames};
   }
 }
 
@@ -6152,7 +6136,7 @@ class Namespaces {
 
   core.Map<core.String, core.dynamic> toJson() {
     final namespaces = this.namespaces;
-    return {'namespaces': ?namespaces};
+    return {if (namespaces != null) 'namespaces': namespaces};
   }
 }
 
@@ -6272,10 +6256,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -6335,9 +6319,9 @@ class ResourceFilter {
     final jsonPath = this.jsonPath;
     final namespaces = this.namespaces;
     return {
-      'groupKinds': ?groupKinds,
-      'jsonPath': ?jsonPath,
-      'namespaces': ?namespaces,
+      if (groupKinds != null) 'groupKinds': groupKinds,
+      if (jsonPath != null) 'jsonPath': jsonPath,
+      if (namespaces != null) 'namespaces': namespaces,
     };
   }
 }
@@ -6363,7 +6347,7 @@ class ResourceLabels {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceLabels = this.resourceLabels;
-    return {'resourceLabels': ?resourceLabels};
+    return {if (resourceLabels != null) 'resourceLabels': resourceLabels};
   }
 }
 
@@ -6432,10 +6416,10 @@ class ResourceSelector {
     final name = this.name;
     final namespace = this.namespace;
     return {
-      'groupKind': ?groupKind,
-      'labels': ?labels,
-      'name': ?name,
-      'namespace': ?namespace,
+      if (groupKind != null) 'groupKind': groupKind,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (namespace != null) 'namespace': namespace,
     };
   }
 }
@@ -6684,26 +6668,26 @@ class Restore {
         this.volumeDataRestorePolicyOverrides;
     final volumesRestoredCount = this.volumesRestoredCount;
     return {
-      'backup': ?backup,
-      'cluster': ?cluster,
-      'completeTime': ?completeTime,
-      'createTime': ?createTime,
-      'description': ?description,
-      'etag': ?etag,
-      'filter': ?filter,
-      'labels': ?labels,
-      'name': ?name,
-      'resourcesExcludedCount': ?resourcesExcludedCount,
-      'resourcesFailedCount': ?resourcesFailedCount,
-      'resourcesRestoredCount': ?resourcesRestoredCount,
-      'restoreConfig': ?restoreConfig,
-      'state': ?state,
-      'stateReason': ?stateReason,
-      'troubleshootingInfo': ?troubleshootingInfo,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'volumeDataRestorePolicyOverrides': ?volumeDataRestorePolicyOverrides,
-      'volumesRestoredCount': ?volumesRestoredCount,
+      if (backup != null) 'backup': backup,
+      if (cluster != null) 'cluster': cluster,
+      if (completeTime != null) 'completeTime': completeTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (filter != null) 'filter': filter,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (resourcesExcludedCount != null) 'resourcesExcludedCount': resourcesExcludedCount,
+      if (resourcesFailedCount != null) 'resourcesFailedCount': resourcesFailedCount,
+      if (resourcesRestoredCount != null) 'resourcesRestoredCount': resourcesRestoredCount,
+      if (restoreConfig != null) 'restoreConfig': restoreConfig,
+      if (state != null) 'state': state,
+      if (stateReason != null) 'stateReason': stateReason,
+      if (troubleshootingInfo != null) 'troubleshootingInfo': troubleshootingInfo,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (volumeDataRestorePolicyOverrides != null) 'volumeDataRestorePolicyOverrides': volumeDataRestorePolicyOverrides,
+      if (volumesRestoredCount != null) 'volumesRestoredCount': volumesRestoredCount,
     };
   }
 }
@@ -6812,15 +6796,15 @@ class RestoreChannel {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'destinationProject': ?destinationProject,
-      'destinationProjectId': ?destinationProjectId,
-      'etag': ?etag,
-      'labels': ?labels,
-      'name': ?name,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (destinationProject != null) 'destinationProject': destinationProject,
+      if (destinationProjectId != null) 'destinationProjectId': destinationProjectId,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7081,19 +7065,19 @@ class RestoreConfig {
     final volumeDataRestorePolicyBindings =
         this.volumeDataRestorePolicyBindings;
     return {
-      'allNamespaces': ?allNamespaces,
-      'clusterResourceConflictPolicy': ?clusterResourceConflictPolicy,
-      'clusterResourceRestoreScope': ?clusterResourceRestoreScope,
-      'excludedNamespaces': ?excludedNamespaces,
-      'namespacedResourceRestoreMode': ?namespacedResourceRestoreMode,
-      'noNamespaces': ?noNamespaces,
-      'restoreOrder': ?restoreOrder,
-      'selectedApplications': ?selectedApplications,
-      'selectedNamespaces': ?selectedNamespaces,
-      'substitutionRules': ?substitutionRules,
-      'transformationRules': ?transformationRules,
-      'volumeDataRestorePolicy': ?volumeDataRestorePolicy,
-      'volumeDataRestorePolicyBindings': ?volumeDataRestorePolicyBindings,
+      if (allNamespaces != null) 'allNamespaces': allNamespaces,
+      if (clusterResourceConflictPolicy != null) 'clusterResourceConflictPolicy': clusterResourceConflictPolicy,
+      if (clusterResourceRestoreScope != null) 'clusterResourceRestoreScope': clusterResourceRestoreScope,
+      if (excludedNamespaces != null) 'excludedNamespaces': excludedNamespaces,
+      if (namespacedResourceRestoreMode != null) 'namespacedResourceRestoreMode': namespacedResourceRestoreMode,
+      if (noNamespaces != null) 'noNamespaces': noNamespaces,
+      if (restoreOrder != null) 'restoreOrder': restoreOrder,
+      if (selectedApplications != null) 'selectedApplications': selectedApplications,
+      if (selectedNamespaces != null) 'selectedNamespaces': selectedNamespaces,
+      if (substitutionRules != null) 'substitutionRules': substitutionRules,
+      if (transformationRules != null) 'transformationRules': transformationRules,
+      if (volumeDataRestorePolicy != null) 'volumeDataRestorePolicy': volumeDataRestorePolicy,
+      if (volumeDataRestorePolicyBindings != null) 'volumeDataRestorePolicyBindings': volumeDataRestorePolicyBindings,
     };
   }
 }
@@ -7122,7 +7106,7 @@ class RestoreOrder {
 
   core.Map<core.String, core.dynamic> toJson() {
     final groupKindDependencies = this.groupKindDependencies;
-    return {'groupKindDependencies': ?groupKindDependencies};
+    return {if (groupKindDependencies != null) 'groupKindDependencies': groupKindDependencies};
   }
 }
 
@@ -7287,19 +7271,19 @@ class RestorePlan {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'backupPlan': ?backupPlan,
-      'cluster': ?cluster,
-      'createTime': ?createTime,
-      'description': ?description,
-      'etag': ?etag,
-      'labels': ?labels,
-      'name': ?name,
-      'restoreChannel': ?restoreChannel,
-      'restoreConfig': ?restoreConfig,
-      'state': ?state,
-      'stateReason': ?stateReason,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (backupPlan != null) 'backupPlan': backupPlan,
+      if (cluster != null) 'cluster': cluster,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (restoreChannel != null) 'restoreChannel': restoreChannel,
+      if (restoreConfig != null) 'restoreConfig': restoreConfig,
+      if (state != null) 'state': state,
+      if (stateReason != null) 'stateReason': stateReason,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7391,13 +7375,13 @@ class RestorePlanBinding {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'backupPlan': ?backupPlan,
-      'createTime': ?createTime,
-      'etag': ?etag,
-      'name': ?name,
-      'restorePlan': ?restorePlan,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (backupPlan != null) 'backupPlan': backupPlan,
+      if (createTime != null) 'createTime': createTime,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (restorePlan != null) 'restorePlan': restorePlan,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7459,9 +7443,9 @@ class RetentionPolicy {
     final backupRetainDays = this.backupRetainDays;
     final locked = this.locked;
     return {
-      'backupDeleteLockDays': ?backupDeleteLockDays,
-      'backupRetainDays': ?backupRetainDays,
-      'locked': ?locked,
+      if (backupDeleteLockDays != null) 'backupDeleteLockDays': backupDeleteLockDays,
+      if (backupRetainDays != null) 'backupRetainDays': backupRetainDays,
+      if (locked != null) 'locked': locked,
     };
   }
 }
@@ -7503,8 +7487,8 @@ class RetentionPolicyDetails {
     final backupDeleteLockDays = this.backupDeleteLockDays;
     final backupRetainDays = this.backupRetainDays;
     return {
-      'backupDeleteLockDays': ?backupDeleteLockDays,
-      'backupRetainDays': ?backupRetainDays,
+      if (backupDeleteLockDays != null) 'backupDeleteLockDays': backupDeleteLockDays,
+      if (backupRetainDays != null) 'backupRetainDays': backupRetainDays,
     };
   }
 }
@@ -7552,8 +7536,8 @@ class RpoConfig {
     final exclusionWindows = this.exclusionWindows;
     final targetRpoMinutes = this.targetRpoMinutes;
     return {
-      'exclusionWindows': ?exclusionWindows,
-      'targetRpoMinutes': ?targetRpoMinutes,
+      if (exclusionWindows != null) 'exclusionWindows': exclusionWindows,
+      if (targetRpoMinutes != null) 'targetRpoMinutes': targetRpoMinutes,
     };
   }
 }
@@ -7622,10 +7606,10 @@ class Schedule {
     final paused = this.paused;
     final rpoConfig = this.rpoConfig;
     return {
-      'cronSchedule': ?cronSchedule,
-      'nextScheduledBackupTime': ?nextScheduledBackupTime,
-      'paused': ?paused,
-      'rpoConfig': ?rpoConfig,
+      if (cronSchedule != null) 'cronSchedule': cronSchedule,
+      if (nextScheduledBackupTime != null) 'nextScheduledBackupTime': nextScheduledBackupTime,
+      if (paused != null) 'paused': paused,
+      if (rpoConfig != null) 'rpoConfig': rpoConfig,
     };
   }
 }
@@ -7660,7 +7644,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -7714,10 +7698,10 @@ class SetTagsRequest {
     final requestId = this.requestId;
     final tags = this.tags;
     return {
-      'etag': ?etag,
-      'name': ?name,
-      'requestId': ?requestId,
-      'tags': ?tags,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (requestId != null) 'requestId': requestId,
+      if (tags != null) 'tags': tags,
     };
   }
 }
@@ -7819,11 +7803,11 @@ class SubstitutionRule {
     final targetJsonPath = this.targetJsonPath;
     final targetNamespaces = this.targetNamespaces;
     return {
-      'newValue': ?newValue,
-      'originalValuePattern': ?originalValuePattern,
-      'targetGroupKinds': ?targetGroupKinds,
-      'targetJsonPath': ?targetJsonPath,
-      'targetNamespaces': ?targetNamespaces,
+      if (newValue != null) 'newValue': newValue,
+      if (originalValuePattern != null) 'originalValuePattern': originalValuePattern,
+      if (targetGroupKinds != null) 'targetGroupKinds': targetGroupKinds,
+      if (targetJsonPath != null) 'targetJsonPath': targetJsonPath,
+      if (targetNamespaces != null) 'targetNamespaces': targetNamespaces,
     };
   }
 }
@@ -7898,9 +7882,9 @@ class TransformationRule {
     final fieldActions = this.fieldActions;
     final resourceFilter = this.resourceFilter;
     return {
-      'description': ?description,
-      'fieldActions': ?fieldActions,
-      'resourceFilter': ?resourceFilter,
+      if (description != null) 'description': description,
+      if (fieldActions != null) 'fieldActions': fieldActions,
+      if (resourceFilter != null) 'resourceFilter': resourceFilter,
     };
   }
 }
@@ -7966,7 +7950,7 @@ class TransformationRuleAction {
     final op = this.op;
     final path = this.path;
     final value = this.value;
-    return {'fromPath': ?fromPath, 'op': ?op, 'path': ?path, 'value': ?value};
+    return {if (fromPath != null) 'fromPath': fromPath, if (op != null) 'op': op, if (path != null) 'path': path, if (value != null) 'value': value};
   }
 }
 
@@ -8000,8 +7984,8 @@ class TroubleshootingInfo {
     final stateReasonCode = this.stateReasonCode;
     final stateReasonUri = this.stateReasonUri;
     return {
-      'stateReasonCode': ?stateReasonCode,
-      'stateReasonUri': ?stateReasonUri,
+      if (stateReasonCode != null) 'stateReasonCode': stateReasonCode,
+      if (stateReasonUri != null) 'stateReasonUri': stateReasonUri,
     };
   }
 }
@@ -8186,21 +8170,21 @@ class VolumeBackup {
     final updateTime = this.updateTime;
     final volumeBackupHandle = this.volumeBackupHandle;
     return {
-      'completeTime': ?completeTime,
-      'createTime': ?createTime,
-      'diskSizeBytes': ?diskSizeBytes,
-      'etag': ?etag,
-      'format': ?format,
-      'name': ?name,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'sourcePvc': ?sourcePvc,
-      'state': ?state,
-      'stateMessage': ?stateMessage,
-      'storageBytes': ?storageBytes,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'volumeBackupHandle': ?volumeBackupHandle,
+      if (completeTime != null) 'completeTime': completeTime,
+      if (createTime != null) 'createTime': createTime,
+      if (diskSizeBytes != null) 'diskSizeBytes': diskSizeBytes,
+      if (etag != null) 'etag': etag,
+      if (format != null) 'format': format,
+      if (name != null) 'name': name,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (sourcePvc != null) 'sourcePvc': sourcePvc,
+      if (state != null) 'state': state,
+      if (stateMessage != null) 'stateMessage': stateMessage,
+      if (storageBytes != null) 'storageBytes': storageBytes,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (volumeBackupHandle != null) 'volumeBackupHandle': volumeBackupHandle,
     };
   }
 }
@@ -8244,7 +8228,7 @@ class VolumeDataRestorePolicyBinding {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final volumeType = this.volumeType;
-    return {'policy': ?policy, 'volumeType': ?volumeType};
+    return {if (policy != null) 'policy': policy, if (volumeType != null) 'volumeType': volumeType};
   }
 }
 
@@ -8287,7 +8271,7 @@ class VolumeDataRestorePolicyOverride {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final selectedPvcs = this.selectedPvcs;
-    return {'policy': ?policy, 'selectedPvcs': ?selectedPvcs};
+    return {if (policy != null) 'policy': policy, if (selectedPvcs != null) 'selectedPvcs': selectedPvcs};
   }
 }
 
@@ -8430,18 +8414,18 @@ class VolumeRestore {
     final volumeHandle = this.volumeHandle;
     final volumeType = this.volumeType;
     return {
-      'completeTime': ?completeTime,
-      'createTime': ?createTime,
-      'etag': ?etag,
-      'name': ?name,
-      'state': ?state,
-      'stateMessage': ?stateMessage,
-      'targetPvc': ?targetPvc,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'volumeBackup': ?volumeBackup,
-      'volumeHandle': ?volumeHandle,
-      'volumeType': ?volumeType,
+      if (completeTime != null) 'completeTime': completeTime,
+      if (createTime != null) 'createTime': createTime,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (stateMessage != null) 'stateMessage': stateMessage,
+      if (targetPvc != null) 'targetPvc': targetPvc,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (volumeBackup != null) 'volumeBackup': volumeBackup,
+      if (volumeHandle != null) 'volumeHandle': volumeHandle,
+      if (volumeType != null) 'volumeType': volumeType,
     };
   }
 }

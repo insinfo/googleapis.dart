@@ -9,11 +9,11 @@ import 'dart:convert' hide Base64Encoder;
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:_discoveryapis_commons/src/api_requester.dart';
-import 'package:_discoveryapis_commons/src/multipart_media_uploader.dart';
-import 'package:_discoveryapis_commons/src/requests.dart';
-import 'package:_discoveryapis_commons/src/resumable_media_uploader.dart';
-import 'package:_discoveryapis_commons/src/utils.dart';
+import 'package:discoveryapis_commons_compat/src/api_requester.dart';
+import 'package:discoveryapis_commons_compat/src/multipart_media_uploader.dart';
+import 'package:discoveryapis_commons_compat/src/requests.dart';
+import 'package:discoveryapis_commons_compat/src/resumable_media_uploader.dart';
+import 'package:discoveryapis_commons_compat/src/utils.dart';
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart';
 

@@ -46,13 +46,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Integrates text translation into your website or application.
@@ -123,7 +123,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':detectLanguage';
@@ -181,11 +181,9 @@ class ProjectsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'displayLanguageCode': ?displayLanguageCode == null
-          ? null
-          : [displayLanguageCode],
-      'model': ?model == null ? null : [model],
-      'fields': ?$fields == null ? null : [$fields],
+      if (displayLanguageCode != null) 'displayLanguageCode': [displayLanguageCode],
+      if (model != null) 'model': [model],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/supportedLanguages';
@@ -231,7 +229,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':romanizeText';
@@ -280,7 +278,7 @@ class ProjectsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':translateText';
@@ -340,7 +338,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -393,7 +391,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -445,7 +443,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':batchTranslateText';
@@ -492,7 +490,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':detectLanguage';
@@ -527,7 +525,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -582,11 +580,9 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'displayLanguageCode': ?displayLanguageCode == null
-          ? null
-          : [displayLanguageCode],
-      'model': ?model == null ? null : [model],
-      'fields': ?$fields == null ? null : [$fields],
+      if (displayLanguageCode != null) 'displayLanguageCode': [displayLanguageCode],
+      if (model != null) 'model': [model],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/supportedLanguages';
@@ -651,11 +647,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name') + '/locations';
@@ -700,7 +696,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':refineText';
@@ -747,7 +743,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':romanizeText';
@@ -795,7 +791,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':translateDocument';
@@ -844,7 +840,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + ':translateText';
@@ -903,7 +899,7 @@ class ProjectsLocationsAdaptiveMtDatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/adaptiveMtDatasets';
@@ -941,7 +937,7 @@ class ProjectsLocationsAdaptiveMtDatasetsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -978,7 +974,7 @@ class ProjectsLocationsAdaptiveMtDatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1022,7 +1018,7 @@ class ProjectsLocationsAdaptiveMtDatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1079,10 +1075,10 @@ class ProjectsLocationsAdaptiveMtDatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/adaptiveMtDatasets';
@@ -1132,7 +1128,7 @@ class ProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1169,7 +1165,7 @@ class ProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1219,9 +1215,9 @@ class ProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/adaptiveMtFiles';
@@ -1282,9 +1278,9 @@ class ProjectsLocationsAdaptiveMtDatasetsAdaptiveMtFilesAdaptiveMtSentencesResou
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1346,9 +1342,9 @@ class ProjectsLocationsAdaptiveMtDatasetsAdaptiveMtSentencesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1400,7 +1396,7 @@ class ProjectsLocationsDatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/datasets';
@@ -1437,7 +1433,7 @@ class ProjectsLocationsDatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1478,7 +1474,7 @@ class ProjectsLocationsDatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$dataset') + ':exportData';
@@ -1512,7 +1508,7 @@ class ProjectsLocationsDatasetsResource {
   /// this method will complete with the same error.
   async.Future<Dataset> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1553,7 +1549,7 @@ class ProjectsLocationsDatasetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$dataset') + ':importData';
@@ -1599,9 +1595,9 @@ class ProjectsLocationsDatasetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/datasets';
@@ -1660,10 +1656,10 @@ class ProjectsLocationsDatasetsExamplesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/examples';
@@ -1716,7 +1712,7 @@ class ProjectsLocationsGlossariesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/glossaries';
@@ -1756,7 +1752,7 @@ class ProjectsLocationsGlossariesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1791,7 +1787,7 @@ class ProjectsLocationsGlossariesResource {
   /// this method will complete with the same error.
   async.Future<Glossary> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1858,10 +1854,10 @@ class ProjectsLocationsGlossariesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/glossaries';
@@ -1912,8 +1908,8 @@ class ProjectsLocationsGlossariesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -1963,7 +1959,7 @@ class ProjectsLocationsGlossariesGlossaryEntriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/glossaryEntries';
@@ -1999,7 +1995,7 @@ class ProjectsLocationsGlossariesGlossaryEntriesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2035,7 +2031,7 @@ class ProjectsLocationsGlossariesGlossaryEntriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2085,9 +2081,9 @@ class ProjectsLocationsGlossariesGlossaryEntriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/glossaryEntries';
@@ -2130,7 +2126,7 @@ class ProjectsLocationsGlossariesGlossaryEntriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2180,7 +2176,7 @@ class ProjectsLocationsModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/models';
@@ -2217,7 +2213,7 @@ class ProjectsLocationsModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2250,7 +2246,7 @@ class ProjectsLocationsModelsResource {
   /// this method will complete with the same error.
   async.Future<Model> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2299,10 +2295,10 @@ class ProjectsLocationsModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$parent') + '/models';
@@ -2360,7 +2356,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -2398,7 +2394,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2434,7 +2430,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name');
@@ -2489,13 +2485,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2546,7 +2540,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v3/' + core.Uri.encodeFull('$name') + ':wait';
@@ -2624,13 +2618,13 @@ class AdaptiveMtDataset {
     final targetLanguageCode = this.targetLanguageCode;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'exampleCount': ?exampleCount,
-      'name': ?name,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (exampleCount != null) 'exampleCount': exampleCount,
+      if (name != null) 'name': name,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2683,11 +2677,11 @@ class AdaptiveMtFile {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'entryCount': ?entryCount,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (entryCount != null) 'entryCount': entryCount,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2744,11 +2738,11 @@ class AdaptiveMtSentence {
     final targetSentence = this.targetSentence;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'name': ?name,
-      'sourceSentence': ?sourceSentence,
-      'targetSentence': ?targetSentence,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (sourceSentence != null) 'sourceSentence': sourceSentence,
+      if (targetSentence != null) 'targetSentence': targetSentence,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2818,11 +2812,11 @@ class AdaptiveMtTranslateRequest {
     final mimeType = this.mimeType;
     final referenceSentenceConfig = this.referenceSentenceConfig;
     return {
-      'content': ?content,
-      'dataset': ?dataset,
-      'glossaryConfig': ?glossaryConfig,
-      'mimeType': ?mimeType,
-      'referenceSentenceConfig': ?referenceSentenceConfig,
+      if (content != null) 'content': content,
+      if (dataset != null) 'dataset': dataset,
+      if (glossaryConfig != null) 'glossaryConfig': glossaryConfig,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (referenceSentenceConfig != null) 'referenceSentenceConfig': referenceSentenceConfig,
     };
   }
 }
@@ -2874,9 +2868,9 @@ class AdaptiveMtTranslateResponse {
     final languageCode = this.languageCode;
     final translations = this.translations;
     return {
-      'glossaryTranslations': ?glossaryTranslations,
-      'languageCode': ?languageCode,
-      'translations': ?translations,
+      if (glossaryTranslations != null) 'glossaryTranslations': glossaryTranslations,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (translations != null) 'translations': translations,
     };
   }
 }
@@ -2895,7 +2889,7 @@ class AdaptiveMtTranslation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final translatedText = this.translatedText;
-    return {'translatedText': ?translatedText};
+    return {if (translatedText != null) 'translatedText': translatedText};
   }
 }
 
@@ -2931,7 +2925,7 @@ class BatchDocumentInputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsSource = this.gcsSource;
-    return {'gcsSource': ?gcsSource};
+    return {if (gcsSource != null) 'gcsSource': gcsSource};
   }
 }
 
@@ -2988,7 +2982,7 @@ class BatchDocumentOutputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsDestination = this.gcsDestination;
-    return {'gcsDestination': ?gcsDestination};
+    return {if (gcsDestination != null) 'gcsDestination': gcsDestination};
   }
 }
 
@@ -3157,17 +3151,17 @@ class BatchTranslateDocumentRequest {
     final sourceLanguageCode = this.sourceLanguageCode;
     final targetLanguageCodes = this.targetLanguageCodes;
     return {
-      'customizedAttribution': ?customizedAttribution,
-      'enableRotationCorrection': ?enableRotationCorrection,
-      'enableShadowRemovalNativePdf': ?enableShadowRemovalNativePdf,
-      'formatConversions': ?formatConversions,
-      'glossaries': ?glossaries,
-      'inputConfigs': ?inputConfigs,
-      'models': ?models,
-      'outputConfig': ?outputConfig,
-      'pdfNativeOnly': ?pdfNativeOnly,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCodes': ?targetLanguageCodes,
+      if (customizedAttribution != null) 'customizedAttribution': customizedAttribution,
+      if (enableRotationCorrection != null) 'enableRotationCorrection': enableRotationCorrection,
+      if (enableShadowRemovalNativePdf != null) 'enableShadowRemovalNativePdf': enableShadowRemovalNativePdf,
+      if (formatConversions != null) 'formatConversions': formatConversions,
+      if (glossaries != null) 'glossaries': glossaries,
+      if (inputConfigs != null) 'inputConfigs': inputConfigs,
+      if (models != null) 'models': models,
+      if (outputConfig != null) 'outputConfig': outputConfig,
+      if (pdfNativeOnly != null) 'pdfNativeOnly': pdfNativeOnly,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCodes != null) 'targetLanguageCodes': targetLanguageCodes,
     };
   }
 }
@@ -3294,13 +3288,13 @@ class BatchTranslateTextRequest {
     final sourceLanguageCode = this.sourceLanguageCode;
     final targetLanguageCodes = this.targetLanguageCodes;
     return {
-      'glossaries': ?glossaries,
-      'inputConfigs': ?inputConfigs,
-      'labels': ?labels,
-      'models': ?models,
-      'outputConfig': ?outputConfig,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCodes': ?targetLanguageCodes,
+      if (glossaries != null) 'glossaries': glossaries,
+      if (inputConfigs != null) 'inputConfigs': inputConfigs,
+      if (labels != null) 'labels': labels,
+      if (models != null) 'models': models,
+      if (outputConfig != null) 'outputConfig': outputConfig,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCodes != null) 'targetLanguageCodes': targetLanguageCodes,
     };
   }
 }
@@ -3396,16 +3390,16 @@ class Dataset {
     final updateTime = this.updateTime;
     final validateExampleCount = this.validateExampleCount;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'exampleCount': ?exampleCount,
-      'name': ?name,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
-      'testExampleCount': ?testExampleCount,
-      'trainExampleCount': ?trainExampleCount,
-      'updateTime': ?updateTime,
-      'validateExampleCount': ?validateExampleCount,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (exampleCount != null) 'exampleCount': exampleCount,
+      if (name != null) 'name': name,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
+      if (testExampleCount != null) 'testExampleCount': testExampleCount,
+      if (trainExampleCount != null) 'trainExampleCount': trainExampleCount,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (validateExampleCount != null) 'validateExampleCount': validateExampleCount,
     };
   }
 }
@@ -3430,7 +3424,7 @@ class DatasetInputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inputFiles = this.inputFiles;
-    return {'inputFiles': ?inputFiles};
+    return {if (inputFiles != null) 'inputFiles': inputFiles};
   }
 }
 
@@ -3452,7 +3446,7 @@ class DatasetOutputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsDestination = this.gcsDestination;
-    return {'gcsDestination': ?gcsDestination};
+    return {if (gcsDestination != null) 'gcsDestination': gcsDestination};
   }
 }
 
@@ -3527,11 +3521,11 @@ class DetectLanguageRequest {
     final mimeType = this.mimeType;
     final model = this.model;
     return {
-      'content': ?content,
-      'documentInputConfig': ?documentInputConfig,
-      'labels': ?labels,
-      'mimeType': ?mimeType,
-      'model': ?model,
+      if (content != null) 'content': content,
+      if (documentInputConfig != null) 'documentInputConfig': documentInputConfig,
+      if (labels != null) 'labels': labels,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (model != null) 'model': model,
     };
   }
 }
@@ -3558,7 +3552,7 @@ class DetectLanguageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final languages = this.languages;
-    return {'languages': ?languages};
+    return {if (languages != null) 'languages': languages};
   }
 }
 
@@ -3582,7 +3576,7 @@ class DetectedLanguage {
   core.Map<core.String, core.dynamic> toJson() {
     final confidence = this.confidence;
     final languageCode = this.languageCode;
-    return {'confidence': ?confidence, 'languageCode': ?languageCode};
+    return {if (confidence != null) 'confidence': confidence, if (languageCode != null) 'languageCode': languageCode};
   }
 }
 
@@ -3634,9 +3628,9 @@ class DocumentInputConfig {
     final gcsSource = this.gcsSource;
     final mimeType = this.mimeType;
     return {
-      'content': ?content,
-      'gcsSource': ?gcsSource,
-      'mimeType': ?mimeType,
+      if (content != null) 'content': content,
+      if (gcsSource != null) 'gcsSource': gcsSource,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -3705,7 +3699,7 @@ class DocumentOutputConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final gcsDestination = this.gcsDestination;
     final mimeType = this.mimeType;
-    return {'gcsDestination': ?gcsDestination, 'mimeType': ?mimeType};
+    return {if (gcsDestination != null) 'gcsDestination': gcsDestination, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -3748,9 +3742,9 @@ class DocumentTranslation {
     final detectedLanguageCode = this.detectedLanguageCode;
     final mimeType = this.mimeType;
     return {
-      'byteStreamOutputs': ?byteStreamOutputs,
-      'detectedLanguageCode': ?detectedLanguageCode,
-      'mimeType': ?mimeType,
+      if (byteStreamOutputs != null) 'byteStreamOutputs': byteStreamOutputs,
+      if (detectedLanguageCode != null) 'detectedLanguageCode': detectedLanguageCode,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -3800,10 +3794,10 @@ class Example {
     final targetText = this.targetText;
     final usage = this.usage;
     return {
-      'name': ?name,
-      'sourceText': ?sourceText,
-      'targetText': ?targetText,
-      'usage': ?usage,
+      if (name != null) 'name': name,
+      if (sourceText != null) 'sourceText': sourceText,
+      if (targetText != null) 'targetText': targetText,
+      if (usage != null) 'usage': usage,
     };
   }
 }
@@ -3828,7 +3822,7 @@ class ExportDataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final outputConfig = this.outputConfig;
-    return {'outputConfig': ?outputConfig};
+    return {if (outputConfig != null) 'outputConfig': outputConfig};
   }
 }
 
@@ -3871,9 +3865,9 @@ class FileInputSource {
     final displayName = this.displayName;
     final mimeType = this.mimeType;
     return {
-      'content': ?content,
-      'displayName': ?displayName,
-      'mimeType': ?mimeType,
+      if (content != null) 'content': content,
+      if (displayName != null) 'displayName': displayName,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -3897,7 +3891,7 @@ class GcsDestination {
 
   core.Map<core.String, core.dynamic> toJson() {
     final outputUriPrefix = this.outputUriPrefix;
-    return {'outputUriPrefix': ?outputUriPrefix};
+    return {if (outputUriPrefix != null) 'outputUriPrefix': outputUriPrefix};
   }
 }
 
@@ -3922,7 +3916,7 @@ class GcsOutputDestination {
 
   core.Map<core.String, core.dynamic> toJson() {
     final outputUriPrefix = this.outputUriPrefix;
-    return {'outputUriPrefix': ?outputUriPrefix};
+    return {if (outputUriPrefix != null) 'outputUriPrefix': outputUriPrefix};
   }
 }
 
@@ -4016,14 +4010,14 @@ class Glossary {
     final name = this.name;
     final submitTime = this.submitTime;
     return {
-      'displayName': ?displayName,
-      'endTime': ?endTime,
-      'entryCount': ?entryCount,
-      'inputConfig': ?inputConfig,
-      'languageCodesSet': ?languageCodesSet,
-      'languagePair': ?languagePair,
-      'name': ?name,
-      'submitTime': ?submitTime,
+      if (displayName != null) 'displayName': displayName,
+      if (endTime != null) 'endTime': endTime,
+      if (entryCount != null) 'entryCount': entryCount,
+      if (inputConfig != null) 'inputConfig': inputConfig,
+      if (languageCodesSet != null) 'languageCodesSet': languageCodesSet,
+      if (languagePair != null) 'languagePair': languagePair,
+      if (name != null) 'name': name,
+      if (submitTime != null) 'submitTime': submitTime,
     };
   }
 }
@@ -4073,10 +4067,10 @@ class GlossaryEntry {
     final termsPair = this.termsPair;
     final termsSet = this.termsSet;
     return {
-      'description': ?description,
-      'name': ?name,
-      'termsPair': ?termsPair,
-      'termsSet': ?termsSet,
+      if (description != null) 'description': description,
+      if (name != null) 'name': name,
+      if (termsPair != null) 'termsPair': termsPair,
+      if (termsSet != null) 'termsSet': termsSet,
     };
   }
 }
@@ -4114,7 +4108,7 @@ class GlossaryInputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsSource = this.gcsSource;
-    return {'gcsSource': ?gcsSource};
+    return {if (gcsSource != null) 'gcsSource': gcsSource};
   }
 }
 
@@ -4137,7 +4131,7 @@ class GlossaryTerm {
   core.Map<core.String, core.dynamic> toJson() {
     final languageCode = this.languageCode;
     final text = this.text;
-    return {'languageCode': ?languageCode, 'text': ?text};
+    return {if (languageCode != null) 'languageCode': languageCode, if (text != null) 'text': text};
   }
 }
 
@@ -4168,7 +4162,7 @@ class GlossaryTermsPair {
   core.Map<core.String, core.dynamic> toJson() {
     final sourceTerm = this.sourceTerm;
     final targetTerm = this.targetTerm;
-    return {'sourceTerm': ?sourceTerm, 'targetTerm': ?targetTerm};
+    return {if (sourceTerm != null) 'sourceTerm': sourceTerm, if (targetTerm != null) 'targetTerm': targetTerm};
   }
 }
 
@@ -4196,7 +4190,7 @@ class GlossaryTermsSet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final terms = this.terms;
-    return {'terms': ?terms};
+    return {if (terms != null) 'terms': terms};
   }
 }
 
@@ -4228,8 +4222,8 @@ class ImportAdaptiveMtFileRequest {
     final fileInputSource = this.fileInputSource;
     final gcsInputSource = this.gcsInputSource;
     return {
-      'fileInputSource': ?fileInputSource,
-      'gcsInputSource': ?gcsInputSource,
+      if (fileInputSource != null) 'fileInputSource': fileInputSource,
+      if (gcsInputSource != null) 'gcsInputSource': gcsInputSource,
     };
   }
 }
@@ -4254,7 +4248,7 @@ class ImportAdaptiveMtFileResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adaptiveMtFile = this.adaptiveMtFile;
-    return {'adaptiveMtFile': ?adaptiveMtFile};
+    return {if (adaptiveMtFile != null) 'adaptiveMtFile': adaptiveMtFile};
   }
 }
 
@@ -4278,7 +4272,7 @@ class ImportDataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inputConfig = this.inputConfig;
-    return {'inputConfig': ?inputConfig};
+    return {if (inputConfig != null) 'inputConfig': inputConfig};
   }
 }
 
@@ -4326,7 +4320,7 @@ class InputConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final gcsSource = this.gcsSource;
     final mimeType = this.mimeType;
-    return {'gcsSource': ?gcsSource, 'mimeType': ?mimeType};
+    return {if (gcsSource != null) 'gcsSource': gcsSource, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -4358,7 +4352,7 @@ class InputFile {
   core.Map<core.String, core.dynamic> toJson() {
     final gcsSource = this.gcsSource;
     final usage = this.usage;
-    return {'gcsSource': ?gcsSource, 'usage': ?usage};
+    return {if (gcsSource != null) 'gcsSource': gcsSource, if (usage != null) 'usage': usage};
   }
 }
 
@@ -4390,8 +4384,8 @@ class LanguageCodePair {
     final sourceLanguageCode = this.sourceLanguageCode;
     final targetLanguageCode = this.targetLanguageCode;
     return {
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
     };
   }
 }
@@ -4417,7 +4411,7 @@ class LanguageCodesSet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final languageCodes = this.languageCodes;
-    return {'languageCodes': ?languageCodes};
+    return {if (languageCodes != null) 'languageCodes': languageCodes};
   }
 }
 
@@ -4455,8 +4449,8 @@ class ListAdaptiveMtDatasetsResponse {
     final adaptiveMtDatasets = this.adaptiveMtDatasets;
     final nextPageToken = this.nextPageToken;
     return {
-      'adaptiveMtDatasets': ?adaptiveMtDatasets,
-      'nextPageToken': ?nextPageToken,
+      if (adaptiveMtDatasets != null) 'adaptiveMtDatasets': adaptiveMtDatasets,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -4495,8 +4489,8 @@ class ListAdaptiveMtFilesResponse {
     final adaptiveMtFiles = this.adaptiveMtFiles;
     final nextPageToken = this.nextPageToken;
     return {
-      'adaptiveMtFiles': ?adaptiveMtFiles,
-      'nextPageToken': ?nextPageToken,
+      if (adaptiveMtFiles != null) 'adaptiveMtFiles': adaptiveMtFiles,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -4534,8 +4528,8 @@ class ListAdaptiveMtSentencesResponse {
     final adaptiveMtSentences = this.adaptiveMtSentences;
     final nextPageToken = this.nextPageToken;
     return {
-      'adaptiveMtSentences': ?adaptiveMtSentences,
-      'nextPageToken': ?nextPageToken,
+      if (adaptiveMtSentences != null) 'adaptiveMtSentences': adaptiveMtSentences,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -4568,7 +4562,7 @@ class ListDatasetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final datasets = this.datasets;
     final nextPageToken = this.nextPageToken;
-    return {'datasets': ?datasets, 'nextPageToken': ?nextPageToken};
+    return {if (datasets != null) 'datasets': datasets, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4600,7 +4594,7 @@ class ListExamplesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final examples = this.examples;
     final nextPageToken = this.nextPageToken;
-    return {'examples': ?examples, 'nextPageToken': ?nextPageToken};
+    return {if (examples != null) 'examples': examples, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4633,7 +4627,7 @@ class ListGlossariesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final glossaries = this.glossaries;
     final nextPageToken = this.nextPageToken;
-    return {'glossaries': ?glossaries, 'nextPageToken': ?nextPageToken};
+    return {if (glossaries != null) 'glossaries': glossaries, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4670,8 +4664,8 @@ class ListGlossaryEntriesResponse {
     final glossaryEntries = this.glossaryEntries;
     final nextPageToken = this.nextPageToken;
     return {
-      'glossaryEntries': ?glossaryEntries,
-      'nextPageToken': ?nextPageToken,
+      if (glossaryEntries != null) 'glossaryEntries': glossaryEntries,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -4701,7 +4695,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4732,7 +4726,7 @@ class ListModelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final models = this.models;
     final nextPageToken = this.nextPageToken;
-    return {'models': ?models, 'nextPageToken': ?nextPageToken};
+    return {if (models != null) 'models': models, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4778,9 +4772,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -4881,16 +4875,16 @@ class Model {
     final updateTime = this.updateTime;
     final validateExampleCount = this.validateExampleCount;
     return {
-      'createTime': ?createTime,
-      'dataset': ?dataset,
-      'displayName': ?displayName,
-      'name': ?name,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
-      'testExampleCount': ?testExampleCount,
-      'trainExampleCount': ?trainExampleCount,
-      'updateTime': ?updateTime,
-      'validateExampleCount': ?validateExampleCount,
+      if (createTime != null) 'createTime': createTime,
+      if (dataset != null) 'dataset': dataset,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
+      if (testExampleCount != null) 'testExampleCount': testExampleCount,
+      if (trainExampleCount != null) 'trainExampleCount': trainExampleCount,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (validateExampleCount != null) 'validateExampleCount': validateExampleCount,
     };
   }
 }
@@ -4964,11 +4958,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -5039,7 +5033,7 @@ class OutputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsDestination = this.gcsDestination;
-    return {'gcsDestination': ?gcsDestination};
+    return {if (gcsDestination != null) 'gcsDestination': gcsDestination};
   }
 }
 
@@ -5083,9 +5077,9 @@ class ReferenceSentenceConfig {
     final sourceLanguageCode = this.sourceLanguageCode;
     final targetLanguageCode = this.targetLanguageCode;
     return {
-      'referenceSentencePairLists': ?referenceSentencePairLists,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
+      if (referenceSentencePairLists != null) 'referenceSentencePairLists': referenceSentencePairLists,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
     };
   }
 }
@@ -5110,8 +5104,8 @@ class ReferenceSentencePair {
     final sourceSentence = this.sourceSentence;
     final targetSentence = this.targetSentence;
     return {
-      'sourceSentence': ?sourceSentence,
-      'targetSentence': ?targetSentence,
+      if (sourceSentence != null) 'sourceSentence': sourceSentence,
+      if (targetSentence != null) 'targetSentence': targetSentence,
     };
   }
 }
@@ -5136,7 +5130,7 @@ class ReferenceSentencePairList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final referenceSentencePairs = this.referenceSentencePairs;
-    return {'referenceSentencePairs': ?referenceSentencePairs};
+    return {if (referenceSentencePairs != null) 'referenceSentencePairs': referenceSentencePairs};
   }
 }
 
@@ -5183,9 +5177,9 @@ class RefineTextRequest {
     final sourceLanguageCode = this.sourceLanguageCode;
     final targetLanguageCode = this.targetLanguageCode;
     return {
-      'refinementEntries': ?refinementEntries,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
+      if (refinementEntries != null) 'refinementEntries': refinementEntries,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
     };
   }
 }
@@ -5206,7 +5200,7 @@ class RefineTextResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final refinedTranslations = this.refinedTranslations;
-    return {'refinedTranslations': ?refinedTranslations};
+    return {if (refinedTranslations != null) 'refinedTranslations': refinedTranslations};
   }
 }
 
@@ -5234,8 +5228,8 @@ class RefinementEntry {
     final originalTranslation = this.originalTranslation;
     final sourceText = this.sourceText;
     return {
-      'originalTranslation': ?originalTranslation,
-      'sourceText': ?sourceText,
+      if (originalTranslation != null) 'originalTranslation': originalTranslation,
+      if (sourceText != null) 'sourceText': sourceText,
     };
   }
 }
@@ -5268,8 +5262,8 @@ class Romanization {
     final detectedLanguageCode = this.detectedLanguageCode;
     final romanizedText = this.romanizedText;
     return {
-      'detectedLanguageCode': ?detectedLanguageCode,
-      'romanizedText': ?romanizedText,
+      if (detectedLanguageCode != null) 'detectedLanguageCode': detectedLanguageCode,
+      if (romanizedText != null) 'romanizedText': romanizedText,
     };
   }
 }
@@ -5306,7 +5300,7 @@ class RomanizeTextRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final contents = this.contents;
     final sourceLanguageCode = this.sourceLanguageCode;
-    return {'contents': ?contents, 'sourceLanguageCode': ?sourceLanguageCode};
+    return {if (contents != null) 'contents': contents, if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode};
   }
 }
 
@@ -5332,7 +5326,7 @@ class RomanizeTextResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final romanizations = this.romanizations;
-    return {'romanizations': ?romanizations};
+    return {if (romanizations != null) 'romanizations': romanizations};
   }
 }
 
@@ -5386,10 +5380,10 @@ class SupportedLanguage {
     final supportSource = this.supportSource;
     final supportTarget = this.supportTarget;
     return {
-      'displayName': ?displayName,
-      'languageCode': ?languageCode,
-      'supportSource': ?supportSource,
-      'supportTarget': ?supportTarget,
+      if (displayName != null) 'displayName': displayName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (supportSource != null) 'supportSource': supportSource,
+      if (supportTarget != null) 'supportTarget': supportTarget,
     };
   }
 }
@@ -5417,7 +5411,7 @@ class SupportedLanguages {
 
   core.Map<core.String, core.dynamic> toJson() {
     final languages = this.languages;
-    return {'languages': ?languages};
+    return {if (languages != null) 'languages': languages};
   }
 }
 
@@ -5582,17 +5576,17 @@ class TranslateDocumentRequest {
     final sourceLanguageCode = this.sourceLanguageCode;
     final targetLanguageCode = this.targetLanguageCode;
     return {
-      'customizedAttribution': ?customizedAttribution,
-      'documentInputConfig': ?documentInputConfig,
-      'documentOutputConfig': ?documentOutputConfig,
-      'enableRotationCorrection': ?enableRotationCorrection,
-      'enableShadowRemovalNativePdf': ?enableShadowRemovalNativePdf,
-      'glossaryConfig': ?glossaryConfig,
-      'isTranslateNativePdfOnly': ?isTranslateNativePdfOnly,
-      'labels': ?labels,
-      'model': ?model,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
+      if (customizedAttribution != null) 'customizedAttribution': customizedAttribution,
+      if (documentInputConfig != null) 'documentInputConfig': documentInputConfig,
+      if (documentOutputConfig != null) 'documentOutputConfig': documentOutputConfig,
+      if (enableRotationCorrection != null) 'enableRotationCorrection': enableRotationCorrection,
+      if (enableShadowRemovalNativePdf != null) 'enableShadowRemovalNativePdf': enableShadowRemovalNativePdf,
+      if (glossaryConfig != null) 'glossaryConfig': glossaryConfig,
+      if (isTranslateNativePdfOnly != null) 'isTranslateNativePdfOnly': isTranslateNativePdfOnly,
+      if (labels != null) 'labels': labels,
+      if (model != null) 'model': model,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
     };
   }
 }
@@ -5657,10 +5651,10 @@ class TranslateDocumentResponse {
     final glossaryDocumentTranslation = this.glossaryDocumentTranslation;
     final model = this.model;
     return {
-      'documentTranslation': ?documentTranslation,
-      'glossaryConfig': ?glossaryConfig,
-      'glossaryDocumentTranslation': ?glossaryDocumentTranslation,
-      'model': ?model,
+      if (documentTranslation != null) 'documentTranslation': documentTranslation,
+      if (glossaryConfig != null) 'glossaryConfig': glossaryConfig,
+      if (glossaryDocumentTranslation != null) 'glossaryDocumentTranslation': glossaryDocumentTranslation,
+      if (model != null) 'model': model,
     };
   }
 }
@@ -5792,14 +5786,14 @@ class TranslateTextRequest {
     final targetLanguageCode = this.targetLanguageCode;
     final transliterationConfig = this.transliterationConfig;
     return {
-      'contents': ?contents,
-      'glossaryConfig': ?glossaryConfig,
-      'labels': ?labels,
-      'mimeType': ?mimeType,
-      'model': ?model,
-      'sourceLanguageCode': ?sourceLanguageCode,
-      'targetLanguageCode': ?targetLanguageCode,
-      'transliterationConfig': ?transliterationConfig,
+      if (contents != null) 'contents': contents,
+      if (glossaryConfig != null) 'glossaryConfig': glossaryConfig,
+      if (labels != null) 'labels': labels,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (model != null) 'model': model,
+      if (sourceLanguageCode != null) 'sourceLanguageCode': sourceLanguageCode,
+      if (targetLanguageCode != null) 'targetLanguageCode': targetLanguageCode,
+      if (transliterationConfig != null) 'transliterationConfig': transliterationConfig,
     };
   }
 }
@@ -5840,8 +5834,8 @@ class TranslateTextResponse {
     final glossaryTranslations = this.glossaryTranslations;
     final translations = this.translations;
     return {
-      'glossaryTranslations': ?glossaryTranslations,
-      'translations': ?translations,
+      if (glossaryTranslations != null) 'glossaryTranslations': glossaryTranslations,
+      if (translations != null) 'translations': translations,
     };
   }
 }
@@ -5899,10 +5893,10 @@ class Translation {
     final model = this.model;
     final translatedText = this.translatedText;
     return {
-      'detectedLanguageCode': ?detectedLanguageCode,
-      'glossaryConfig': ?glossaryConfig,
-      'model': ?model,
-      'translatedText': ?translatedText,
+      if (detectedLanguageCode != null) 'detectedLanguageCode': detectedLanguageCode,
+      if (glossaryConfig != null) 'glossaryConfig': glossaryConfig,
+      if (model != null) 'model': model,
+      if (translatedText != null) 'translatedText': translatedText,
     };
   }
 }
@@ -5920,7 +5914,7 @@ class TransliterationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableTransliteration = this.enableTransliteration;
-    return {'enableTransliteration': ?enableTransliteration};
+    return {if (enableTransliteration != null) 'enableTransliteration': enableTransliteration};
   }
 }
 

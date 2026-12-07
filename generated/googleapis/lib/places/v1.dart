@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Places API allows developers to access a variety of search and retrieval
@@ -127,7 +127,7 @@ class PlacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/places:autocomplete';
@@ -203,10 +203,10 @@ class PlacesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'regionCode': ?regionCode == null ? null : [regionCode],
-      'sessionToken': ?sessionToken == null ? null : [sessionToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (regionCode != null) 'regionCode': [regionCode],
+      if (sessionToken != null) 'sessionToken': [sessionToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -243,7 +243,7 @@ class PlacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/places:searchNearby';
@@ -281,7 +281,7 @@ class PlacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/places:searchText';
@@ -361,12 +361,10 @@ class PlacesPhotosResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxHeightPx': ?maxHeightPx == null ? null : ['${maxHeightPx}'],
-      'maxWidthPx': ?maxWidthPx == null ? null : ['${maxWidthPx}'],
-      'skipHttpRedirect': ?skipHttpRedirect == null
-          ? null
-          : ['${skipHttpRedirect}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxHeightPx != null) 'maxHeightPx': ['${maxHeightPx}'],
+      if (maxWidthPx != null) 'maxWidthPx': ['${maxWidthPx}'],
+      if (skipHttpRedirect != null) 'skipHttpRedirect': ['${skipHttpRedirect}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -430,7 +428,7 @@ class GoogleGeoTypeViewport {
   core.Map<core.String, core.dynamic> toJson() {
     final high = this.high;
     final low = this.low;
-    return {'high': ?high, 'low': ?low};
+    return {if (high != null) 'high': high, if (low != null) 'low': low};
   }
 }
 
@@ -472,7 +470,7 @@ class GoogleMapsPlacesV1AddressDescriptor {
   core.Map<core.String, core.dynamic> toJson() {
     final areas = this.areas;
     final landmarks = this.landmarks;
-    return {'areas': ?areas, 'landmarks': ?landmarks};
+    return {if (areas != null) 'areas': areas, if (landmarks != null) 'landmarks': landmarks};
   }
 }
 
@@ -525,10 +523,10 @@ class GoogleMapsPlacesV1AddressDescriptorArea {
     final name = this.name;
     final placeId = this.placeId;
     return {
-      'containment': ?containment,
-      'displayName': ?displayName,
-      'name': ?name,
-      'placeId': ?placeId,
+      if (containment != null) 'containment': containment,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (placeId != null) 'placeId': placeId,
     };
   }
 }
@@ -623,13 +621,13 @@ class GoogleMapsPlacesV1AddressDescriptorLandmark {
     final travelDistanceMeters = this.travelDistanceMeters;
     final types = this.types;
     return {
-      'displayName': ?displayName,
-      'name': ?name,
-      'placeId': ?placeId,
-      'spatialRelationship': ?spatialRelationship,
-      'straightLineDistanceMeters': ?straightLineDistanceMeters,
-      'travelDistanceMeters': ?travelDistanceMeters,
-      'types': ?types,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (placeId != null) 'placeId': placeId,
+      if (spatialRelationship != null) 'spatialRelationship': spatialRelationship,
+      if (straightLineDistanceMeters != null) 'straightLineDistanceMeters': straightLineDistanceMeters,
+      if (travelDistanceMeters != null) 'travelDistanceMeters': travelDistanceMeters,
+      if (types != null) 'types': types,
     };
   }
 }
@@ -664,7 +662,7 @@ class GoogleMapsPlacesV1AuthorAttribution {
     final displayName = this.displayName;
     final photoUri = this.photoUri;
     final uri = this.uri;
-    return {'displayName': ?displayName, 'photoUri': ?photoUri, 'uri': ?uri};
+    return {if (displayName != null) 'displayName': displayName, if (photoUri != null) 'photoUri': photoUri, if (uri != null) 'uri': uri};
   }
 }
 
@@ -871,19 +869,19 @@ class GoogleMapsPlacesV1AutocompletePlacesRequest {
     final regionCode = this.regionCode;
     final sessionToken = this.sessionToken;
     return {
-      'includeFutureOpeningBusinesses': ?includeFutureOpeningBusinesses,
-      'includePureServiceAreaBusinesses': ?includePureServiceAreaBusinesses,
-      'includeQueryPredictions': ?includeQueryPredictions,
-      'includedPrimaryTypes': ?includedPrimaryTypes,
-      'includedRegionCodes': ?includedRegionCodes,
-      'input': ?input,
-      'inputOffset': ?inputOffset,
-      'languageCode': ?languageCode,
-      'locationBias': ?locationBias,
-      'locationRestriction': ?locationRestriction,
-      'origin': ?origin,
-      'regionCode': ?regionCode,
-      'sessionToken': ?sessionToken,
+      if (includeFutureOpeningBusinesses != null) 'includeFutureOpeningBusinesses': includeFutureOpeningBusinesses,
+      if (includePureServiceAreaBusinesses != null) 'includePureServiceAreaBusinesses': includePureServiceAreaBusinesses,
+      if (includeQueryPredictions != null) 'includeQueryPredictions': includeQueryPredictions,
+      if (includedPrimaryTypes != null) 'includedPrimaryTypes': includedPrimaryTypes,
+      if (includedRegionCodes != null) 'includedRegionCodes': includedRegionCodes,
+      if (input != null) 'input': input,
+      if (inputOffset != null) 'inputOffset': inputOffset,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (locationBias != null) 'locationBias': locationBias,
+      if (locationRestriction != null) 'locationRestriction': locationRestriction,
+      if (origin != null) 'origin': origin,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (sessionToken != null) 'sessionToken': sessionToken,
     };
   }
 }
@@ -921,7 +919,7 @@ class GoogleMapsPlacesV1AutocompletePlacesRequestLocationBias {
   core.Map<core.String, core.dynamic> toJson() {
     final circle = this.circle;
     final rectangle = this.rectangle;
-    return {'circle': ?circle, 'rectangle': ?rectangle};
+    return {if (circle != null) 'circle': circle, if (rectangle != null) 'rectangle': rectangle};
   }
 }
 
@@ -958,7 +956,7 @@ class GoogleMapsPlacesV1AutocompletePlacesRequestLocationRestriction {
   core.Map<core.String, core.dynamic> toJson() {
     final circle = this.circle;
     final rectangle = this.rectangle;
-    return {'circle': ?circle, 'rectangle': ?rectangle};
+    return {if (circle != null) 'circle': circle, if (rectangle != null) 'rectangle': rectangle};
   }
 }
 
@@ -984,7 +982,7 @@ class GoogleMapsPlacesV1AutocompletePlacesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestions = this.suggestions;
-    return {'suggestions': ?suggestions};
+    return {if (suggestions != null) 'suggestions': suggestions};
   }
 }
 
@@ -1022,8 +1020,8 @@ class GoogleMapsPlacesV1AutocompletePlacesResponseSuggestion {
     final placePrediction = this.placePrediction;
     final queryPrediction = this.queryPrediction;
     return {
-      'placePrediction': ?placePrediction,
-      'queryPrediction': ?queryPrediction,
+      if (placePrediction != null) 'placePrediction': placePrediction,
+      if (queryPrediction != null) 'queryPrediction': queryPrediction,
     };
   }
 }
@@ -1068,7 +1066,7 @@ class GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionFormattableText {
   core.Map<core.String, core.dynamic> toJson() {
     final matches = this.matches;
     final text = this.text;
-    return {'matches': ?matches, 'text': ?text};
+    return {if (matches != null) 'matches': matches, if (text != null) 'text': text};
   }
 }
 
@@ -1162,12 +1160,12 @@ class GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionPlacePrediction {
     final text = this.text;
     final types = this.types;
     return {
-      'distanceMeters': ?distanceMeters,
-      'place': ?place,
-      'placeId': ?placeId,
-      'structuredFormat': ?structuredFormat,
-      'text': ?text,
-      'types': ?types,
+      if (distanceMeters != null) 'distanceMeters': distanceMeters,
+      if (place != null) 'place': place,
+      if (placeId != null) 'placeId': placeId,
+      if (structuredFormat != null) 'structuredFormat': structuredFormat,
+      if (text != null) 'text': text,
+      if (types != null) 'types': types,
     };
   }
 }
@@ -1224,7 +1222,7 @@ class GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionQueryPrediction {
   core.Map<core.String, core.dynamic> toJson() {
     final structuredFormat = this.structuredFormat;
     final text = this.text;
-    return {'structuredFormat': ?structuredFormat, 'text': ?text};
+    return {if (structuredFormat != null) 'structuredFormat': structuredFormat, if (text != null) 'text': text};
   }
 }
 
@@ -1252,7 +1250,7 @@ class GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStringRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endOffset = this.endOffset;
     final startOffset = this.startOffset;
-    return {'endOffset': ?endOffset, 'startOffset': ?startOffset};
+    return {if (endOffset != null) 'endOffset': endOffset, if (startOffset != null) 'startOffset': startOffset};
   }
 }
 
@@ -1296,7 +1294,7 @@ class GoogleMapsPlacesV1AutocompletePlacesResponseSuggestionStructuredFormat {
   core.Map<core.String, core.dynamic> toJson() {
     final mainText = this.mainText;
     final secondaryText = this.secondaryText;
-    return {'mainText': ?mainText, 'secondaryText': ?secondaryText};
+    return {if (mainText != null) 'mainText': mainText, if (secondaryText != null) 'secondaryText': secondaryText};
   }
 }
 
@@ -1332,7 +1330,7 @@ class GoogleMapsPlacesV1Circle {
   core.Map<core.String, core.dynamic> toJson() {
     final center = this.center;
     final radius = this.radius;
-    return {'center': ?center, 'radius': ?radius};
+    return {if (center != null) 'center': center, if (radius != null) 'radius': radius};
   }
 }
 
@@ -1363,7 +1361,7 @@ class GoogleMapsPlacesV1ContentBlock {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final referencedPlaces = this.referencedPlaces;
-    return {'content': ?content, 'referencedPlaces': ?referencedPlaces};
+    return {if (content != null) 'content': content, if (referencedPlaces != null) 'referencedPlaces': referencedPlaces};
   }
 }
 
@@ -1416,9 +1414,9 @@ class GoogleMapsPlacesV1ContextualContent {
     final photos = this.photos;
     final reviews = this.reviews;
     return {
-      'justifications': ?justifications,
-      'photos': ?photos,
-      'reviews': ?reviews,
+      if (justifications != null) 'justifications': justifications,
+      if (photos != null) 'photos': photos,
+      if (reviews != null) 'reviews': reviews,
     };
   }
 }
@@ -1460,9 +1458,8 @@ class GoogleMapsPlacesV1ContextualContentJustification {
         this.businessAvailabilityAttributesJustification;
     final reviewJustification = this.reviewJustification;
     return {
-      'businessAvailabilityAttributesJustification':
-          ?businessAvailabilityAttributesJustification,
-      'reviewJustification': ?reviewJustification,
+      if (businessAvailabilityAttributesJustification != null) 'businessAvailabilityAttributesJustification': businessAvailabilityAttributesJustification,
+      if (reviewJustification != null) 'reviewJustification': reviewJustification,
     };
   }
 }
@@ -1498,7 +1495,7 @@ class GoogleMapsPlacesV1ContextualContentJustificationBusinessAvailabilityAttrib
     final delivery = this.delivery;
     final dineIn = this.dineIn;
     final takeout = this.takeout;
-    return {'delivery': ?delivery, 'dineIn': ?dineIn, 'takeout': ?takeout};
+    return {if (delivery != null) 'delivery': delivery, if (dineIn != null) 'dineIn': dineIn, if (takeout != null) 'takeout': takeout};
   }
 }
 
@@ -1537,7 +1534,7 @@ class GoogleMapsPlacesV1ContextualContentJustificationReviewJustification {
   core.Map<core.String, core.dynamic> toJson() {
     final highlightedText = this.highlightedText;
     final review = this.review;
-    return {'highlightedText': ?highlightedText, 'review': ?review};
+    return {if (highlightedText != null) 'highlightedText': highlightedText, if (review != null) 'review': review};
   }
 }
 
@@ -1576,7 +1573,7 @@ class GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlig
   core.Map<core.String, core.dynamic> toJson() {
     final highlightedTextRanges = this.highlightedTextRanges;
     final text = this.text;
-    return {'highlightedTextRanges': ?highlightedTextRanges, 'text': ?text};
+    return {if (highlightedTextRanges != null) 'highlightedTextRanges': highlightedTextRanges, if (text != null) 'text': text};
   }
 }
 
@@ -1600,7 +1597,7 @@ class GoogleMapsPlacesV1ContextualContentJustificationReviewJustificationHighlig
   core.Map<core.String, core.dynamic> toJson() {
     final endIndex = this.endIndex;
     final startIndex = this.startIndex;
-    return {'endIndex': ?endIndex, 'startIndex': ?startIndex};
+    return {if (endIndex != null) 'endIndex': endIndex, if (startIndex != null) 'startIndex': startIndex};
   }
 }
 
@@ -1645,8 +1642,8 @@ class GoogleMapsPlacesV1EVChargeOptions {
     final connectorAggregation = this.connectorAggregation;
     final connectorCount = this.connectorCount;
     return {
-      'connectorAggregation': ?connectorAggregation,
-      'connectorCount': ?connectorCount,
+      if (connectorAggregation != null) 'connectorAggregation': connectorAggregation,
+      if (connectorCount != null) 'connectorCount': connectorCount,
     };
   }
 }
@@ -1725,12 +1722,12 @@ class GoogleMapsPlacesV1EVChargeOptionsConnectorAggregation {
     final outOfServiceCount = this.outOfServiceCount;
     final type = this.type;
     return {
-      'availabilityLastUpdateTime': ?availabilityLastUpdateTime,
-      'availableCount': ?availableCount,
-      'count': ?count,
-      'maxChargeRateKw': ?maxChargeRateKw,
-      'outOfServiceCount': ?outOfServiceCount,
-      'type': ?type,
+      if (availabilityLastUpdateTime != null) 'availabilityLastUpdateTime': availabilityLastUpdateTime,
+      if (availableCount != null) 'availableCount': availableCount,
+      if (count != null) 'count': count,
+      if (maxChargeRateKw != null) 'maxChargeRateKw': maxChargeRateKw,
+      if (outOfServiceCount != null) 'outOfServiceCount': outOfServiceCount,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1759,7 +1756,7 @@ class GoogleMapsPlacesV1FuelOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fuelPrices = this.fuelPrices;
-    return {'fuelPrices': ?fuelPrices};
+    return {if (fuelPrices != null) 'fuelPrices': fuelPrices};
   }
 }
 
@@ -1825,7 +1822,7 @@ class GoogleMapsPlacesV1FuelOptionsFuelPrice {
     final price = this.price;
     final type = this.type;
     final updateTime = this.updateTime;
-    return {'price': ?price, 'type': ?type, 'updateTime': ?updateTime};
+    return {if (price != null) 'price': price, if (type != null) 'type': type, if (updateTime != null) 'updateTime': updateTime};
   }
 }
 
@@ -1886,12 +1883,12 @@ class GoogleMapsPlacesV1Photo {
     final name = this.name;
     final widthPx = this.widthPx;
     return {
-      'authorAttributions': ?authorAttributions,
-      'flagContentUri': ?flagContentUri,
-      'googleMapsUri': ?googleMapsUri,
-      'heightPx': ?heightPx,
-      'name': ?name,
-      'widthPx': ?widthPx,
+      if (authorAttributions != null) 'authorAttributions': authorAttributions,
+      if (flagContentUri != null) 'flagContentUri': flagContentUri,
+      if (googleMapsUri != null) 'googleMapsUri': googleMapsUri,
+      if (heightPx != null) 'heightPx': heightPx,
+      if (name != null) 'name': name,
+      if (widthPx != null) 'widthPx': widthPx,
     };
   }
 }
@@ -1916,7 +1913,7 @@ class GoogleMapsPlacesV1PhotoMedia {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final photoUri = this.photoUri;
-    return {'name': ?name, 'photoUri': ?photoUri};
+    return {if (name != null) 'name': name, if (photoUri != null) 'photoUri': photoUri};
   }
 }
 
@@ -2732,86 +2729,86 @@ class GoogleMapsPlacesV1Place {
     final viewport = this.viewport;
     final websiteUri = this.websiteUri;
     return {
-      'accessibilityOptions': ?accessibilityOptions,
-      'addressComponents': ?addressComponents,
-      'addressDescriptor': ?addressDescriptor,
-      'adrFormatAddress': ?adrFormatAddress,
-      'allowsDogs': ?allowsDogs,
-      'attributions': ?attributions,
-      'businessStatus': ?businessStatus,
-      'consumerAlert': ?consumerAlert,
-      'containingPlaces': ?containingPlaces,
-      'curbsidePickup': ?curbsidePickup,
-      'currentOpeningHours': ?currentOpeningHours,
-      'currentSecondaryOpeningHours': ?currentSecondaryOpeningHours,
-      'delivery': ?delivery,
-      'dineIn': ?dineIn,
-      'displayName': ?displayName,
-      'editorialSummary': ?editorialSummary,
-      'entrances': ?entrances,
-      'evChargeAmenitySummary': ?evChargeAmenitySummary,
-      'evChargeOptions': ?evChargeOptions,
-      'formattedAddress': ?formattedAddress,
-      'fuelOptions': ?fuelOptions,
-      'generativeSummary': ?generativeSummary,
-      'goodForChildren': ?goodForChildren,
-      'goodForGroups': ?goodForGroups,
-      'goodForWatchingSports': ?goodForWatchingSports,
-      'googleMapsLinks': ?googleMapsLinks,
-      'googleMapsTypeLabel': ?googleMapsTypeLabel,
-      'googleMapsUri': ?googleMapsUri,
-      'iconBackgroundColor': ?iconBackgroundColor,
-      'iconMaskBaseUri': ?iconMaskBaseUri,
-      'id': ?id,
-      'internationalPhoneNumber': ?internationalPhoneNumber,
-      'liveMusic': ?liveMusic,
-      'location': ?location,
-      'menuForChildren': ?menuForChildren,
-      'movedPlace': ?movedPlace,
-      'movedPlaceId': ?movedPlaceId,
-      'name': ?name,
-      'nationalPhoneNumber': ?nationalPhoneNumber,
-      'navigationPoints': ?navigationPoints,
-      'neighborhoodSummary': ?neighborhoodSummary,
-      'openingDate': ?openingDate,
-      'outdoorSeating': ?outdoorSeating,
-      'parkingOptions': ?parkingOptions,
-      'paymentOptions': ?paymentOptions,
-      'photos': ?photos,
-      'plusCode': ?plusCode,
-      'postalAddress': ?postalAddress,
-      'priceLevel': ?priceLevel,
-      'priceRange': ?priceRange,
-      'primaryType': ?primaryType,
-      'primaryTypeDisplayName': ?primaryTypeDisplayName,
-      'pureServiceAreaBusiness': ?pureServiceAreaBusiness,
-      'rating': ?rating,
-      'regularOpeningHours': ?regularOpeningHours,
-      'regularSecondaryOpeningHours': ?regularSecondaryOpeningHours,
-      'reservable': ?reservable,
-      'restroom': ?restroom,
-      'reviewSummary': ?reviewSummary,
-      'reviews': ?reviews,
-      'servesBeer': ?servesBeer,
-      'servesBreakfast': ?servesBreakfast,
-      'servesBrunch': ?servesBrunch,
-      'servesCocktails': ?servesCocktails,
-      'servesCoffee': ?servesCoffee,
-      'servesDessert': ?servesDessert,
-      'servesDinner': ?servesDinner,
-      'servesLunch': ?servesLunch,
-      'servesVegetarianFood': ?servesVegetarianFood,
-      'servesWine': ?servesWine,
-      'shortFormattedAddress': ?shortFormattedAddress,
-      'subDestinations': ?subDestinations,
-      'takeout': ?takeout,
-      'timeZone': ?timeZone,
-      'transitStation': ?transitStation,
-      'types': ?types,
-      'userRatingCount': ?userRatingCount,
-      'utcOffsetMinutes': ?utcOffsetMinutes,
-      'viewport': ?viewport,
-      'websiteUri': ?websiteUri,
+      if (accessibilityOptions != null) 'accessibilityOptions': accessibilityOptions,
+      if (addressComponents != null) 'addressComponents': addressComponents,
+      if (addressDescriptor != null) 'addressDescriptor': addressDescriptor,
+      if (adrFormatAddress != null) 'adrFormatAddress': adrFormatAddress,
+      if (allowsDogs != null) 'allowsDogs': allowsDogs,
+      if (attributions != null) 'attributions': attributions,
+      if (businessStatus != null) 'businessStatus': businessStatus,
+      if (consumerAlert != null) 'consumerAlert': consumerAlert,
+      if (containingPlaces != null) 'containingPlaces': containingPlaces,
+      if (curbsidePickup != null) 'curbsidePickup': curbsidePickup,
+      if (currentOpeningHours != null) 'currentOpeningHours': currentOpeningHours,
+      if (currentSecondaryOpeningHours != null) 'currentSecondaryOpeningHours': currentSecondaryOpeningHours,
+      if (delivery != null) 'delivery': delivery,
+      if (dineIn != null) 'dineIn': dineIn,
+      if (displayName != null) 'displayName': displayName,
+      if (editorialSummary != null) 'editorialSummary': editorialSummary,
+      if (entrances != null) 'entrances': entrances,
+      if (evChargeAmenitySummary != null) 'evChargeAmenitySummary': evChargeAmenitySummary,
+      if (evChargeOptions != null) 'evChargeOptions': evChargeOptions,
+      if (formattedAddress != null) 'formattedAddress': formattedAddress,
+      if (fuelOptions != null) 'fuelOptions': fuelOptions,
+      if (generativeSummary != null) 'generativeSummary': generativeSummary,
+      if (goodForChildren != null) 'goodForChildren': goodForChildren,
+      if (goodForGroups != null) 'goodForGroups': goodForGroups,
+      if (goodForWatchingSports != null) 'goodForWatchingSports': goodForWatchingSports,
+      if (googleMapsLinks != null) 'googleMapsLinks': googleMapsLinks,
+      if (googleMapsTypeLabel != null) 'googleMapsTypeLabel': googleMapsTypeLabel,
+      if (googleMapsUri != null) 'googleMapsUri': googleMapsUri,
+      if (iconBackgroundColor != null) 'iconBackgroundColor': iconBackgroundColor,
+      if (iconMaskBaseUri != null) 'iconMaskBaseUri': iconMaskBaseUri,
+      if (id != null) 'id': id,
+      if (internationalPhoneNumber != null) 'internationalPhoneNumber': internationalPhoneNumber,
+      if (liveMusic != null) 'liveMusic': liveMusic,
+      if (location != null) 'location': location,
+      if (menuForChildren != null) 'menuForChildren': menuForChildren,
+      if (movedPlace != null) 'movedPlace': movedPlace,
+      if (movedPlaceId != null) 'movedPlaceId': movedPlaceId,
+      if (name != null) 'name': name,
+      if (nationalPhoneNumber != null) 'nationalPhoneNumber': nationalPhoneNumber,
+      if (navigationPoints != null) 'navigationPoints': navigationPoints,
+      if (neighborhoodSummary != null) 'neighborhoodSummary': neighborhoodSummary,
+      if (openingDate != null) 'openingDate': openingDate,
+      if (outdoorSeating != null) 'outdoorSeating': outdoorSeating,
+      if (parkingOptions != null) 'parkingOptions': parkingOptions,
+      if (paymentOptions != null) 'paymentOptions': paymentOptions,
+      if (photos != null) 'photos': photos,
+      if (plusCode != null) 'plusCode': plusCode,
+      if (postalAddress != null) 'postalAddress': postalAddress,
+      if (priceLevel != null) 'priceLevel': priceLevel,
+      if (priceRange != null) 'priceRange': priceRange,
+      if (primaryType != null) 'primaryType': primaryType,
+      if (primaryTypeDisplayName != null) 'primaryTypeDisplayName': primaryTypeDisplayName,
+      if (pureServiceAreaBusiness != null) 'pureServiceAreaBusiness': pureServiceAreaBusiness,
+      if (rating != null) 'rating': rating,
+      if (regularOpeningHours != null) 'regularOpeningHours': regularOpeningHours,
+      if (regularSecondaryOpeningHours != null) 'regularSecondaryOpeningHours': regularSecondaryOpeningHours,
+      if (reservable != null) 'reservable': reservable,
+      if (restroom != null) 'restroom': restroom,
+      if (reviewSummary != null) 'reviewSummary': reviewSummary,
+      if (reviews != null) 'reviews': reviews,
+      if (servesBeer != null) 'servesBeer': servesBeer,
+      if (servesBreakfast != null) 'servesBreakfast': servesBreakfast,
+      if (servesBrunch != null) 'servesBrunch': servesBrunch,
+      if (servesCocktails != null) 'servesCocktails': servesCocktails,
+      if (servesCoffee != null) 'servesCoffee': servesCoffee,
+      if (servesDessert != null) 'servesDessert': servesDessert,
+      if (servesDinner != null) 'servesDinner': servesDinner,
+      if (servesLunch != null) 'servesLunch': servesLunch,
+      if (servesVegetarianFood != null) 'servesVegetarianFood': servesVegetarianFood,
+      if (servesWine != null) 'servesWine': servesWine,
+      if (shortFormattedAddress != null) 'shortFormattedAddress': shortFormattedAddress,
+      if (subDestinations != null) 'subDestinations': subDestinations,
+      if (takeout != null) 'takeout': takeout,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (transitStation != null) 'transitStation': transitStation,
+      if (types != null) 'types': types,
+      if (userRatingCount != null) 'userRatingCount': userRatingCount,
+      if (utcOffsetMinutes != null) 'utcOffsetMinutes': utcOffsetMinutes,
+      if (viewport != null) 'viewport': viewport,
+      if (websiteUri != null) 'websiteUri': websiteUri,
     };
   }
 }
@@ -2855,10 +2852,10 @@ class GoogleMapsPlacesV1PlaceAccessibilityOptions {
     final wheelchairAccessibleRestroom = this.wheelchairAccessibleRestroom;
     final wheelchairAccessibleSeating = this.wheelchairAccessibleSeating;
     return {
-      'wheelchairAccessibleEntrance': ?wheelchairAccessibleEntrance,
-      'wheelchairAccessibleParking': ?wheelchairAccessibleParking,
-      'wheelchairAccessibleRestroom': ?wheelchairAccessibleRestroom,
-      'wheelchairAccessibleSeating': ?wheelchairAccessibleSeating,
+      if (wheelchairAccessibleEntrance != null) 'wheelchairAccessibleEntrance': wheelchairAccessibleEntrance,
+      if (wheelchairAccessibleParking != null) 'wheelchairAccessibleParking': wheelchairAccessibleParking,
+      if (wheelchairAccessibleRestroom != null) 'wheelchairAccessibleRestroom': wheelchairAccessibleRestroom,
+      if (wheelchairAccessibleSeating != null) 'wheelchairAccessibleSeating': wheelchairAccessibleSeating,
     };
   }
 }
@@ -2907,10 +2904,10 @@ class GoogleMapsPlacesV1PlaceAddressComponent {
     final shortText = this.shortText;
     final types = this.types;
     return {
-      'languageCode': ?languageCode,
-      'longText': ?longText,
-      'shortText': ?shortText,
-      'types': ?types,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (longText != null) 'longText': longText,
+      if (shortText != null) 'shortText': shortText,
+      if (types != null) 'types': types,
     };
   }
 }
@@ -2934,7 +2931,7 @@ class GoogleMapsPlacesV1PlaceAttribution {
   core.Map<core.String, core.dynamic> toJson() {
     final provider = this.provider;
     final providerUri = this.providerUri;
-    return {'provider': ?provider, 'providerUri': ?providerUri};
+    return {if (provider != null) 'provider': provider, if (providerUri != null) 'providerUri': providerUri};
   }
 }
 
@@ -2974,9 +2971,9 @@ class GoogleMapsPlacesV1PlaceConsumerAlert {
     final languageCode = this.languageCode;
     final overview = this.overview;
     return {
-      'details': ?details,
-      'languageCode': ?languageCode,
-      'overview': ?overview,
+      if (details != null) 'details': details,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (overview != null) 'overview': overview,
     };
   }
 }
@@ -3015,9 +3012,9 @@ class GoogleMapsPlacesV1PlaceConsumerAlertDetails {
     final description = this.description;
     final title = this.title;
     return {
-      'aboutLink': ?aboutLink,
-      'description': ?description,
-      'title': ?title,
+      if (aboutLink != null) 'aboutLink': aboutLink,
+      if (description != null) 'description': description,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -3041,7 +3038,7 @@ class GoogleMapsPlacesV1PlaceConsumerAlertDetailsLink {
   core.Map<core.String, core.dynamic> toJson() {
     final title = this.title;
     final uri = this.uri;
-    return {'title': ?title, 'uri': ?uri};
+    return {if (title != null) 'title': title, if (uri != null) 'uri': uri};
   }
 }
 
@@ -3064,7 +3061,7 @@ class GoogleMapsPlacesV1PlaceContainingPlace {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -3094,7 +3091,7 @@ class GoogleMapsPlacesV1PlaceEntrance {
   core.Map<core.String, core.dynamic> toJson() {
     final location = this.location;
     final tags = this.tags;
-    return {'location': ?location, 'tags': ?tags};
+    return {if (location != null) 'location': location, if (tags != null) 'tags': tags};
   }
 }
 
@@ -3174,12 +3171,12 @@ class GoogleMapsPlacesV1PlaceEvChargeAmenitySummary {
     final restaurant = this.restaurant;
     final store = this.store;
     return {
-      'coffee': ?coffee,
-      'disclosureText': ?disclosureText,
-      'flagContentUri': ?flagContentUri,
-      'overview': ?overview,
-      'restaurant': ?restaurant,
-      'store': ?store,
+      if (coffee != null) 'coffee': coffee,
+      if (disclosureText != null) 'disclosureText': disclosureText,
+      if (flagContentUri != null) 'flagContentUri': flagContentUri,
+      if (overview != null) 'overview': overview,
+      if (restaurant != null) 'restaurant': restaurant,
+      if (store != null) 'store': store,
     };
   }
 }
@@ -3224,9 +3221,9 @@ class GoogleMapsPlacesV1PlaceGenerativeSummary {
     final overview = this.overview;
     final overviewFlagContentUri = this.overviewFlagContentUri;
     return {
-      'disclosureText': ?disclosureText,
-      'overview': ?overview,
-      'overviewFlagContentUri': ?overviewFlagContentUri,
+      if (disclosureText != null) 'disclosureText': disclosureText,
+      if (overview != null) 'overview': overview,
+      if (overviewFlagContentUri != null) 'overviewFlagContentUri': overviewFlagContentUri,
     };
   }
 }
@@ -3275,11 +3272,11 @@ class GoogleMapsPlacesV1PlaceGoogleMapsLinks {
     final reviewsUri = this.reviewsUri;
     final writeAReviewUri = this.writeAReviewUri;
     return {
-      'directionsUri': ?directionsUri,
-      'photosUri': ?photosUri,
-      'placeUri': ?placeUri,
-      'reviewsUri': ?reviewsUri,
-      'writeAReviewUri': ?writeAReviewUri,
+      if (directionsUri != null) 'directionsUri': directionsUri,
+      if (photosUri != null) 'photosUri': photosUri,
+      if (placeUri != null) 'placeUri': placeUri,
+      if (reviewsUri != null) 'reviewsUri': reviewsUri,
+      if (writeAReviewUri != null) 'writeAReviewUri': writeAReviewUri,
     };
   }
 }
@@ -3345,11 +3342,11 @@ class GoogleMapsPlacesV1PlaceNavigationPoint {
     final travelModes = this.travelModes;
     final usages = this.usages;
     return {
-      'displayName': ?displayName,
-      'location': ?location,
-      'navigationPointToken': ?navigationPointToken,
-      'travelModes': ?travelModes,
-      'usages': ?usages,
+      if (displayName != null) 'displayName': displayName,
+      if (location != null) 'location': location,
+      if (navigationPointToken != null) 'navigationPointToken': navigationPointToken,
+      if (travelModes != null) 'travelModes': travelModes,
+      if (usages != null) 'usages': usages,
     };
   }
 }
@@ -3404,10 +3401,10 @@ class GoogleMapsPlacesV1PlaceNeighborhoodSummary {
     final flagContentUri = this.flagContentUri;
     final overview = this.overview;
     return {
-      'description': ?description,
-      'disclosureText': ?disclosureText,
-      'flagContentUri': ?flagContentUri,
-      'overview': ?overview,
+      if (description != null) 'description': description,
+      if (disclosureText != null) 'disclosureText': disclosureText,
+      if (flagContentUri != null) 'flagContentUri': flagContentUri,
+      if (overview != null) 'overview': overview,
     };
   }
 }
@@ -3533,13 +3530,13 @@ class GoogleMapsPlacesV1PlaceOpeningHours {
     final specialDays = this.specialDays;
     final weekdayDescriptions = this.weekdayDescriptions;
     return {
-      'nextCloseTime': ?nextCloseTime,
-      'nextOpenTime': ?nextOpenTime,
-      'openNow': ?openNow,
-      'periods': ?periods,
-      'secondaryHoursType': ?secondaryHoursType,
-      'specialDays': ?specialDays,
-      'weekdayDescriptions': ?weekdayDescriptions,
+      if (nextCloseTime != null) 'nextCloseTime': nextCloseTime,
+      if (nextOpenTime != null) 'nextOpenTime': nextOpenTime,
+      if (openNow != null) 'openNow': openNow,
+      if (periods != null) 'periods': periods,
+      if (secondaryHoursType != null) 'secondaryHoursType': secondaryHoursType,
+      if (specialDays != null) 'specialDays': specialDays,
+      if (weekdayDescriptions != null) 'weekdayDescriptions': weekdayDescriptions,
     };
   }
 }
@@ -3571,7 +3568,7 @@ class GoogleMapsPlacesV1PlaceOpeningHoursPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final close = this.close;
     final open = this.open;
-    return {'close': ?close, 'open': ?open};
+    return {if (close != null) 'close': close, if (open != null) 'open': open};
   }
 }
 
@@ -3631,11 +3628,11 @@ class GoogleMapsPlacesV1PlaceOpeningHoursPeriodPoint {
     final minute = this.minute;
     final truncated = this.truncated;
     return {
-      'date': ?date,
-      'day': ?day,
-      'hour': ?hour,
-      'minute': ?minute,
-      'truncated': ?truncated,
+      if (date != null) 'date': date,
+      if (day != null) 'day': day,
+      if (hour != null) 'hour': hour,
+      if (minute != null) 'minute': minute,
+      if (truncated != null) 'truncated': truncated,
     };
   }
 }
@@ -3662,7 +3659,7 @@ class GoogleMapsPlacesV1PlaceOpeningHoursSpecialDay {
 
   core.Map<core.String, core.dynamic> toJson() {
     final date = this.date;
-    return {'date': ?date};
+    return {if (date != null) 'date': date};
   }
 }
 
@@ -3721,13 +3718,13 @@ class GoogleMapsPlacesV1PlaceParkingOptions {
     final paidStreetParking = this.paidStreetParking;
     final valetParking = this.valetParking;
     return {
-      'freeGarageParking': ?freeGarageParking,
-      'freeParkingLot': ?freeParkingLot,
-      'freeStreetParking': ?freeStreetParking,
-      'paidGarageParking': ?paidGarageParking,
-      'paidParkingLot': ?paidParkingLot,
-      'paidStreetParking': ?paidStreetParking,
-      'valetParking': ?valetParking,
+      if (freeGarageParking != null) 'freeGarageParking': freeGarageParking,
+      if (freeParkingLot != null) 'freeParkingLot': freeParkingLot,
+      if (freeStreetParking != null) 'freeStreetParking': freeStreetParking,
+      if (paidGarageParking != null) 'paidGarageParking': paidGarageParking,
+      if (paidParkingLot != null) 'paidParkingLot': paidParkingLot,
+      if (paidStreetParking != null) 'paidStreetParking': paidStreetParking,
+      if (valetParking != null) 'valetParking': valetParking,
     };
   }
 }
@@ -3769,10 +3766,10 @@ class GoogleMapsPlacesV1PlacePaymentOptions {
     final acceptsDebitCards = this.acceptsDebitCards;
     final acceptsNfc = this.acceptsNfc;
     return {
-      'acceptsCashOnly': ?acceptsCashOnly,
-      'acceptsCreditCards': ?acceptsCreditCards,
-      'acceptsDebitCards': ?acceptsDebitCards,
-      'acceptsNfc': ?acceptsNfc,
+      if (acceptsCashOnly != null) 'acceptsCashOnly': acceptsCashOnly,
+      if (acceptsCreditCards != null) 'acceptsCreditCards': acceptsCreditCards,
+      if (acceptsDebitCards != null) 'acceptsDebitCards': acceptsDebitCards,
+      if (acceptsNfc != null) 'acceptsNfc': acceptsNfc,
     };
   }
 }
@@ -3828,10 +3825,10 @@ class GoogleMapsPlacesV1PlaceReviewSummary {
     final reviewsUri = this.reviewsUri;
     final text = this.text;
     return {
-      'disclosureText': ?disclosureText,
-      'flagContentUri': ?flagContentUri,
-      'reviewsUri': ?reviewsUri,
-      'text': ?text,
+      if (disclosureText != null) 'disclosureText': disclosureText,
+      if (flagContentUri != null) 'flagContentUri': flagContentUri,
+      if (reviewsUri != null) 'reviewsUri': reviewsUri,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -3863,7 +3860,7 @@ class GoogleMapsPlacesV1PlaceSubDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -3893,7 +3890,7 @@ class GoogleMapsPlacesV1Polyline {
 
   core.Map<core.String, core.dynamic> toJson() {
     final encodedPolyline = this.encodedPolyline;
-    return {'encodedPolyline': ?encodedPolyline};
+    return {if (encodedPolyline != null) 'encodedPolyline': encodedPolyline};
   }
 }
 
@@ -3931,7 +3928,7 @@ class GoogleMapsPlacesV1PriceRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endPrice = this.endPrice;
     final startPrice = this.startPrice;
-    return {'endPrice': ?endPrice, 'startPrice': ?startPrice};
+    return {if (endPrice != null) 'endPrice': endPrice, if (startPrice != null) 'startPrice': startPrice};
   }
 }
 
@@ -4029,16 +4026,16 @@ class GoogleMapsPlacesV1Review {
     final text = this.text;
     final visitDate = this.visitDate;
     return {
-      'authorAttribution': ?authorAttribution,
-      'flagContentUri': ?flagContentUri,
-      'googleMapsUri': ?googleMapsUri,
-      'name': ?name,
-      'originalText': ?originalText,
-      'publishTime': ?publishTime,
-      'rating': ?rating,
-      'relativePublishTimeDescription': ?relativePublishTimeDescription,
-      'text': ?text,
-      'visitDate': ?visitDate,
+      if (authorAttribution != null) 'authorAttribution': authorAttribution,
+      if (flagContentUri != null) 'flagContentUri': flagContentUri,
+      if (googleMapsUri != null) 'googleMapsUri': googleMapsUri,
+      if (name != null) 'name': name,
+      if (originalText != null) 'originalText': originalText,
+      if (publishTime != null) 'publishTime': publishTime,
+      if (rating != null) 'rating': rating,
+      if (relativePublishTimeDescription != null) 'relativePublishTimeDescription': relativePublishTimeDescription,
+      if (text != null) 'text': text,
+      if (visitDate != null) 'visitDate': visitDate,
     };
   }
 }
@@ -4099,10 +4096,10 @@ class GoogleMapsPlacesV1RouteModifiers {
     final avoidIndoor = this.avoidIndoor;
     final avoidTolls = this.avoidTolls;
     return {
-      'avoidFerries': ?avoidFerries,
-      'avoidHighways': ?avoidHighways,
-      'avoidIndoor': ?avoidIndoor,
-      'avoidTolls': ?avoidTolls,
+      if (avoidFerries != null) 'avoidFerries': avoidFerries,
+      if (avoidHighways != null) 'avoidHighways': avoidHighways,
+      if (avoidIndoor != null) 'avoidIndoor': avoidIndoor,
+      if (avoidTolls != null) 'avoidTolls': avoidTolls,
     };
   }
 }
@@ -4200,10 +4197,10 @@ class GoogleMapsPlacesV1RoutingParameters {
     final routingPreference = this.routingPreference;
     final travelMode = this.travelMode;
     return {
-      'origin': ?origin,
-      'routeModifiers': ?routeModifiers,
-      'routingPreference': ?routingPreference,
-      'travelMode': ?travelMode,
+      if (origin != null) 'origin': origin,
+      if (routeModifiers != null) 'routeModifiers': routeModifiers,
+      if (routingPreference != null) 'routingPreference': routingPreference,
+      if (travelMode != null) 'travelMode': travelMode,
     };
   }
 }
@@ -4252,7 +4249,7 @@ class GoogleMapsPlacesV1RoutingSummary {
   core.Map<core.String, core.dynamic> toJson() {
     final directionsUri = this.directionsUri;
     final legs = this.legs;
-    return {'directionsUri': ?directionsUri, 'legs': ?legs};
+    return {if (directionsUri != null) 'directionsUri': directionsUri, if (legs != null) 'legs': legs};
   }
 }
 
@@ -4275,7 +4272,7 @@ class GoogleMapsPlacesV1RoutingSummaryLeg {
   core.Map<core.String, core.dynamic> toJson() {
     final distanceMeters = this.distanceMeters;
     final duration = this.duration;
-    return {'distanceMeters': ?distanceMeters, 'duration': ?duration};
+    return {if (distanceMeters != null) 'distanceMeters': distanceMeters, if (duration != null) 'duration': duration};
   }
 }
 
@@ -4456,17 +4453,17 @@ class GoogleMapsPlacesV1SearchNearbyRequest {
     final regionCode = this.regionCode;
     final routingParameters = this.routingParameters;
     return {
-      'excludedPrimaryTypes': ?excludedPrimaryTypes,
-      'excludedTypes': ?excludedTypes,
-      'includeFutureOpeningBusinesses': ?includeFutureOpeningBusinesses,
-      'includedPrimaryTypes': ?includedPrimaryTypes,
-      'includedTypes': ?includedTypes,
-      'languageCode': ?languageCode,
-      'locationRestriction': ?locationRestriction,
-      'maxResultCount': ?maxResultCount,
-      'rankPreference': ?rankPreference,
-      'regionCode': ?regionCode,
-      'routingParameters': ?routingParameters,
+      if (excludedPrimaryTypes != null) 'excludedPrimaryTypes': excludedPrimaryTypes,
+      if (excludedTypes != null) 'excludedTypes': excludedTypes,
+      if (includeFutureOpeningBusinesses != null) 'includeFutureOpeningBusinesses': includeFutureOpeningBusinesses,
+      if (includedPrimaryTypes != null) 'includedPrimaryTypes': includedPrimaryTypes,
+      if (includedTypes != null) 'includedTypes': includedTypes,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (locationRestriction != null) 'locationRestriction': locationRestriction,
+      if (maxResultCount != null) 'maxResultCount': maxResultCount,
+      if (rankPreference != null) 'rankPreference': rankPreference,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (routingParameters != null) 'routingParameters': routingParameters,
     };
   }
 }
@@ -4490,7 +4487,7 @@ class GoogleMapsPlacesV1SearchNearbyRequestLocationRestriction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final circle = this.circle;
-    return {'circle': ?circle};
+    return {if (circle != null) 'circle': circle};
   }
 }
 
@@ -4531,7 +4528,7 @@ class GoogleMapsPlacesV1SearchNearbyResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final places = this.places;
     final routingSummaries = this.routingSummaries;
-    return {'places': ?places, 'routingSummaries': ?routingSummaries};
+    return {if (places != null) 'places': places, if (routingSummaries != null) 'routingSummaries': routingSummaries};
   }
 }
 
@@ -4784,25 +4781,25 @@ class GoogleMapsPlacesV1SearchTextRequest {
     final strictTypeFiltering = this.strictTypeFiltering;
     final textQuery = this.textQuery;
     return {
-      'evOptions': ?evOptions,
-      'includeFutureOpeningBusinesses': ?includeFutureOpeningBusinesses,
-      'includePureServiceAreaBusinesses': ?includePureServiceAreaBusinesses,
-      'includedType': ?includedType,
-      'languageCode': ?languageCode,
-      'locationBias': ?locationBias,
-      'locationRestriction': ?locationRestriction,
-      'maxResultCount': ?maxResultCount,
-      'minRating': ?minRating,
-      'openNow': ?openNow,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'priceLevels': ?priceLevels,
-      'rankPreference': ?rankPreference,
-      'regionCode': ?regionCode,
-      'routingParameters': ?routingParameters,
-      'searchAlongRouteParameters': ?searchAlongRouteParameters,
-      'strictTypeFiltering': ?strictTypeFiltering,
-      'textQuery': ?textQuery,
+      if (evOptions != null) 'evOptions': evOptions,
+      if (includeFutureOpeningBusinesses != null) 'includeFutureOpeningBusinesses': includeFutureOpeningBusinesses,
+      if (includePureServiceAreaBusinesses != null) 'includePureServiceAreaBusinesses': includePureServiceAreaBusinesses,
+      if (includedType != null) 'includedType': includedType,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (locationBias != null) 'locationBias': locationBias,
+      if (locationRestriction != null) 'locationRestriction': locationRestriction,
+      if (maxResultCount != null) 'maxResultCount': maxResultCount,
+      if (minRating != null) 'minRating': minRating,
+      if (openNow != null) 'openNow': openNow,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (priceLevels != null) 'priceLevels': priceLevels,
+      if (rankPreference != null) 'rankPreference': rankPreference,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (routingParameters != null) 'routingParameters': routingParameters,
+      if (searchAlongRouteParameters != null) 'searchAlongRouteParameters': searchAlongRouteParameters,
+      if (strictTypeFiltering != null) 'strictTypeFiltering': strictTypeFiltering,
+      if (textQuery != null) 'textQuery': textQuery,
     };
   }
 }
@@ -4842,8 +4839,8 @@ class GoogleMapsPlacesV1SearchTextRequestEVOptions {
     final connectorTypes = this.connectorTypes;
     final minimumChargingRateKw = this.minimumChargingRateKw;
     return {
-      'connectorTypes': ?connectorTypes,
-      'minimumChargingRateKw': ?minimumChargingRateKw,
+      if (connectorTypes != null) 'connectorTypes': connectorTypes,
+      if (minimumChargingRateKw != null) 'minimumChargingRateKw': minimumChargingRateKw,
     };
   }
 }
@@ -4887,7 +4884,7 @@ class GoogleMapsPlacesV1SearchTextRequestLocationBias {
   core.Map<core.String, core.dynamic> toJson() {
     final circle = this.circle;
     final rectangle = this.rectangle;
-    return {'circle': ?circle, 'rectangle': ?rectangle};
+    return {if (circle != null) 'circle': circle, if (rectangle != null) 'rectangle': rectangle};
   }
 }
 
@@ -4919,7 +4916,7 @@ class GoogleMapsPlacesV1SearchTextRequestLocationRestriction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rectangle = this.rectangle;
-    return {'rectangle': ?rectangle};
+    return {if (rectangle != null) 'rectangle': rectangle};
   }
 }
 
@@ -4959,7 +4956,7 @@ class GoogleMapsPlacesV1SearchTextRequestSearchAlongRouteParameters {
 
   core.Map<core.String, core.dynamic> toJson() {
     final polyline = this.polyline;
-    return {'polyline': ?polyline};
+    return {if (polyline != null) 'polyline': polyline};
   }
 }
 
@@ -5040,11 +5037,11 @@ class GoogleMapsPlacesV1SearchTextResponse {
     final routingSummaries = this.routingSummaries;
     final searchUri = this.searchUri;
     return {
-      'contextualContents': ?contextualContents,
-      'nextPageToken': ?nextPageToken,
-      'places': ?places,
-      'routingSummaries': ?routingSummaries,
-      'searchUri': ?searchUri,
+      if (contextualContents != null) 'contextualContents': contextualContents,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (places != null) 'places': places,
+      if (routingSummaries != null) 'routingSummaries': routingSummaries,
+      if (searchUri != null) 'searchUri': searchUri,
     };
   }
 }
@@ -5106,11 +5103,11 @@ class GoogleMapsPlacesV1TransitAgency {
     final lines = this.lines;
     final url = this.url;
     return {
-      'displayName': ?displayName,
-      'fareUrl': ?fareUrl,
-      'icon': ?icon,
-      'lines': ?lines,
-      'url': ?url,
+      if (displayName != null) 'displayName': displayName,
+      if (fareUrl != null) 'fareUrl': fareUrl,
+      if (icon != null) 'icon': icon,
+      if (lines != null) 'lines': lines,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -5135,7 +5132,7 @@ class GoogleMapsPlacesV1TransitIcon {
   core.Map<core.String, core.dynamic> toJson() {
     final nameIncluded = this.nameIncluded;
     final url = this.url;
-    return {'nameIncluded': ?nameIncluded, 'url': ?url};
+    return {if (nameIncluded != null) 'nameIncluded': nameIncluded, if (url != null) 'url': url};
   }
 }
 
@@ -5252,15 +5249,15 @@ class GoogleMapsPlacesV1TransitLine {
     final vehicleIcon = this.vehicleIcon;
     final vehicleType = this.vehicleType;
     return {
-      'backgroundColor': ?backgroundColor,
-      'displayName': ?displayName,
-      'icon': ?icon,
-      'id': ?id,
-      'shortDisplayName': ?shortDisplayName,
-      'textColor': ?textColor,
-      'url': ?url,
-      'vehicleIcon': ?vehicleIcon,
-      'vehicleType': ?vehicleType,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (displayName != null) 'displayName': displayName,
+      if (icon != null) 'icon': icon,
+      if (id != null) 'id': id,
+      if (shortDisplayName != null) 'shortDisplayName': shortDisplayName,
+      if (textColor != null) 'textColor': textColor,
+      if (url != null) 'url': url,
+      if (vehicleIcon != null) 'vehicleIcon': vehicleIcon,
+      if (vehicleType != null) 'vehicleType': vehicleType,
     };
   }
 }
@@ -5310,9 +5307,9 @@ class GoogleMapsPlacesV1TransitStation {
     final displayName = this.displayName;
     final stops = this.stops;
     return {
-      'agencies': ?agencies,
-      'displayName': ?displayName,
-      'stops': ?stops,
+      if (agencies != null) 'agencies': agencies,
+      if (displayName != null) 'displayName': displayName,
+      if (stops != null) 'stops': stops,
     };
   }
 }
@@ -5411,13 +5408,13 @@ class GoogleMapsPlacesV1TransitStop {
     final stopCode = this.stopCode;
     final wheelchairAccessibleEntrance = this.wheelchairAccessibleEntrance;
     return {
-      'displayName': ?displayName,
-      'id': ?id,
-      'location': ?location,
-      'platformCode': ?platformCode,
-      'signageText': ?signageText,
-      'stopCode': ?stopCode,
-      'wheelchairAccessibleEntrance': ?wheelchairAccessibleEntrance,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (location != null) 'location': location,
+      if (platformCode != null) 'platformCode': platformCode,
+      if (signageText != null) 'signageText': signageText,
+      if (stopCode != null) 'stopCode': stopCode,
+      if (wheelchairAccessibleEntrance != null) 'wheelchairAccessibleEntrance': wheelchairAccessibleEntrance,
     };
   }
 }

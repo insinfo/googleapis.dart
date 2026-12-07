@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Cloud Billing Budget API stores Cloud Billing budgets, which define a
@@ -119,7 +119,7 @@ class BillingAccountsBudgetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/budgets';
@@ -160,7 +160,7 @@ class BillingAccountsBudgetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -203,7 +203,7 @@ class BillingAccountsBudgetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -265,10 +265,10 @@ class BillingAccountsBudgetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'scope': ?scope == null ? null : [scope],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (scope != null) 'scope': [scope],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/budgets';
@@ -323,8 +323,8 @@ class BillingAccountsBudgetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -505,15 +505,15 @@ class GoogleCloudBillingBudgetsV1Budget {
     final spendCap = this.spendCap;
     final thresholdRules = this.thresholdRules;
     return {
-      'amount': ?amount,
-      'budgetFilter': ?budgetFilter,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'name': ?name,
-      'notificationsRule': ?notificationsRule,
-      'ownershipScope': ?ownershipScope,
-      'spendCap': ?spendCap,
-      'thresholdRules': ?thresholdRules,
+      if (amount != null) 'amount': amount,
+      if (budgetFilter != null) 'budgetFilter': budgetFilter,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (notificationsRule != null) 'notificationsRule': notificationsRule,
+      if (ownershipScope != null) 'ownershipScope': ownershipScope,
+      if (spendCap != null) 'spendCap': spendCap,
+      if (thresholdRules != null) 'thresholdRules': thresholdRules,
     };
   }
 }
@@ -560,8 +560,8 @@ class GoogleCloudBillingBudgetsV1BudgetAmount {
     final lastPeriodAmount = this.lastPeriodAmount;
     final specifiedAmount = this.specifiedAmount;
     return {
-      'lastPeriodAmount': ?lastPeriodAmount,
-      'specifiedAmount': ?specifiedAmount,
+      if (lastPeriodAmount != null) 'lastPeriodAmount': lastPeriodAmount,
+      if (specifiedAmount != null) 'specifiedAmount': specifiedAmount,
     };
   }
 }
@@ -600,7 +600,7 @@ class GoogleCloudBillingBudgetsV1CustomPeriod {
   core.Map<core.String, core.dynamic> toJson() {
     final endDate = this.endDate;
     final startDate = this.startDate;
-    return {'endDate': ?endDate, 'startDate': ?startDate};
+    return {if (endDate != null) 'endDate': endDate, if (startDate != null) 'startDate': startDate};
   }
 }
 
@@ -779,15 +779,15 @@ class GoogleCloudBillingBudgetsV1Filter {
     final services = this.services;
     final subaccounts = this.subaccounts;
     return {
-      'calendarPeriod': ?calendarPeriod,
-      'creditTypes': ?creditTypes,
-      'creditTypesTreatment': ?creditTypesTreatment,
-      'customPeriod': ?customPeriod,
-      'labels': ?labels,
-      'projects': ?projects,
-      'resourceAncestors': ?resourceAncestors,
-      'services': ?services,
-      'subaccounts': ?subaccounts,
+      if (calendarPeriod != null) 'calendarPeriod': calendarPeriod,
+      if (creditTypes != null) 'creditTypes': creditTypes,
+      if (creditTypesTreatment != null) 'creditTypesTreatment': creditTypesTreatment,
+      if (customPeriod != null) 'customPeriod': customPeriod,
+      if (labels != null) 'labels': labels,
+      if (projects != null) 'projects': projects,
+      if (resourceAncestors != null) 'resourceAncestors': resourceAncestors,
+      if (services != null) 'services': services,
+      if (subaccounts != null) 'subaccounts': subaccounts,
     };
   }
 }
@@ -828,7 +828,7 @@ class GoogleCloudBillingBudgetsV1ListBudgetsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final budgets = this.budgets;
     final nextPageToken = this.nextPageToken;
-    return {'budgets': ?budgets, 'nextPageToken': ?nextPageToken};
+    return {if (budgets != null) 'budgets': budgets, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -941,11 +941,11 @@ class GoogleCloudBillingBudgetsV1NotificationsRule {
     final pubsubTopic = this.pubsubTopic;
     final schemaVersion = this.schemaVersion;
     return {
-      'disableDefaultIamRecipients': ?disableDefaultIamRecipients,
-      'enableProjectLevelRecipients': ?enableProjectLevelRecipients,
-      'monitoringNotificationChannels': ?monitoringNotificationChannels,
-      'pubsubTopic': ?pubsubTopic,
-      'schemaVersion': ?schemaVersion,
+      if (disableDefaultIamRecipients != null) 'disableDefaultIamRecipients': disableDefaultIamRecipients,
+      if (enableProjectLevelRecipients != null) 'enableProjectLevelRecipients': enableProjectLevelRecipients,
+      if (monitoringNotificationChannels != null) 'monitoringNotificationChannels': monitoringNotificationChannels,
+      if (pubsubTopic != null) 'pubsubTopic': pubsubTopic,
+      if (schemaVersion != null) 'schemaVersion': schemaVersion,
     };
   }
 }
@@ -1007,9 +1007,9 @@ class GoogleCloudBillingBudgetsV1SpendCap {
     final outputState = this.outputState;
     final reconciling = this.reconciling;
     return {
-      'inputState': ?inputState,
-      'outputState': ?outputState,
-      'reconciling': ?reconciling,
+      if (inputState != null) 'inputState': inputState,
+      if (outputState != null) 'outputState': outputState,
+      if (reconciling != null) 'reconciling': reconciling,
     };
   }
 }
@@ -1071,7 +1071,7 @@ class GoogleCloudBillingBudgetsV1ThresholdRule {
   core.Map<core.String, core.dynamic> toJson() {
     final spendBasis = this.spendBasis;
     final thresholdPercent = this.thresholdPercent;
-    return {'spendBasis': ?spendBasis, 'thresholdPercent': ?thresholdPercent};
+    return {if (spendBasis != null) 'spendBasis': spendBasis, if (thresholdPercent != null) 'thresholdPercent': thresholdPercent};
   }
 }
 

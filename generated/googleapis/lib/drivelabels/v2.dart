@@ -41,13 +41,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// An API for managing Drive Labels
@@ -133,9 +133,9 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/labels';
@@ -189,12 +189,9 @@ class LabelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'writeControl.requiredRevisionId':
-          ?writeControl_requiredRevisionId == null
-          ? null
-          : [writeControl_requiredRevisionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if (writeControl_requiredRevisionId != null) 'writeControl.requiredRevisionId': [writeControl_requiredRevisionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -242,7 +239,7 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':delta';
@@ -292,7 +289,7 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':disable';
@@ -340,7 +337,7 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':enable';
@@ -406,10 +403,10 @@ class LabelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -498,15 +495,15 @@ class LabelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customer': ?customer == null ? null : [customer],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'minimumRole': ?minimumRole == null ? null : [minimumRole],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'publishedOnly': ?publishedOnly == null ? null : ['${publishedOnly}'],
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customer != null) 'customer': [customer],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (minimumRole != null) 'minimumRole': [minimumRole],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (publishedOnly != null) 'publishedOnly': ['${publishedOnly}'],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/labels';
@@ -563,7 +560,7 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':publish';
@@ -608,7 +605,7 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':updateLabelCopyMode';
@@ -655,7 +652,7 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -708,8 +705,8 @@ class LabelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/permissions';
@@ -761,9 +758,9 @@ class LabelsLocksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/locks';
@@ -816,7 +813,7 @@ class LabelsPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -869,7 +866,7 @@ class LabelsPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -923,8 +920,8 @@ class LabelsPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/permissions';
@@ -970,8 +967,8 @@ class LabelsPermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1021,10 +1018,10 @@ class LabelsPermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/permissions';
@@ -1086,8 +1083,8 @@ class LabelsRevisionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/permissions';
@@ -1140,9 +1137,9 @@ class LabelsRevisionsLocksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/locks';
@@ -1196,7 +1193,7 @@ class LabelsRevisionsPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1249,7 +1246,7 @@ class LabelsRevisionsPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1303,8 +1300,8 @@ class LabelsRevisionsPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/permissions';
@@ -1351,8 +1348,8 @@ class LabelsRevisionsPermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1402,10 +1399,10 @@ class LabelsRevisionsPermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'useAdminAccess': ?useAdminAccess == null ? null : ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (useAdminAccess != null) 'useAdminAccess': ['${useAdminAccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/permissions';
@@ -1448,8 +1445,8 @@ class LimitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'name': ?name == null ? null : [name],
-      'fields': ?$fields == null ? null : [$fields],
+      if (name != null) 'name': [name],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/limits/label';
@@ -1498,8 +1495,8 @@ class UsersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'customer': ?customer == null ? null : [customer],
-      'fields': ?$fields == null ? null : [$fields],
+      if (customer != null) 'customer': [customer],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1563,9 +1560,9 @@ class GoogleAppsDriveLabelsV2BadgeColors {
     final foregroundColor = this.foregroundColor;
     final soloColor = this.soloColor;
     return {
-      'backgroundColor': ?backgroundColor,
-      'foregroundColor': ?foregroundColor,
-      'soloColor': ?soloColor,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (foregroundColor != null) 'foregroundColor': foregroundColor,
+      if (soloColor != null) 'soloColor': soloColor,
     };
   }
 }
@@ -1599,7 +1596,7 @@ class GoogleAppsDriveLabelsV2BadgeConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final color = this.color;
     final priorityOverride = this.priorityOverride;
-    return {'color': ?color, 'priorityOverride': ?priorityOverride};
+    return {if (color != null) 'color': color, if (priorityOverride != null) 'priorityOverride': priorityOverride};
   }
 }
 
@@ -1640,7 +1637,7 @@ class GoogleAppsDriveLabelsV2BatchDeleteLabelPermissionsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final useAdminAccess = this.useAdminAccess;
-    return {'requests': ?requests, 'useAdminAccess': ?useAdminAccess};
+    return {if (requests != null) 'requests': requests, if (useAdminAccess != null) 'useAdminAccess': useAdminAccess};
   }
 }
 
@@ -1681,7 +1678,7 @@ class GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
     final useAdminAccess = this.useAdminAccess;
-    return {'requests': ?requests, 'useAdminAccess': ?useAdminAccess};
+    return {if (requests != null) 'requests': requests, if (useAdminAccess != null) 'useAdminAccess': useAdminAccess};
   }
 }
 
@@ -1710,7 +1707,7 @@ class GoogleAppsDriveLabelsV2BatchUpdateLabelPermissionsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -1741,7 +1738,7 @@ class GoogleAppsDriveLabelsV2DateLimits {
   core.Map<core.String, core.dynamic> toJson() {
     final maxValue = this.maxValue;
     final minValue = this.minValue;
-    return {'maxValue': ?maxValue, 'minValue': ?minValue};
+    return {if (maxValue != null) 'maxValue': maxValue, if (minValue != null) 'minValue': minValue};
   }
 }
 
@@ -1775,7 +1772,7 @@ class GoogleAppsDriveLabelsV2DeleteLabelPermissionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final useAdminAccess = this.useAdminAccess;
-    return {'name': ?name, 'useAdminAccess': ?useAdminAccess};
+    return {if (name != null) 'name': name, if (useAdminAccess != null) 'useAdminAccess': useAdminAccess};
   }
 }
 
@@ -1844,11 +1841,11 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequest {
     final view = this.view;
     final writeControl = this.writeControl;
     return {
-      'languageCode': ?languageCode,
-      'requests': ?requests,
-      'useAdminAccess': ?useAdminAccess,
-      'view': ?view,
-      'writeControl': ?writeControl,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (requests != null) 'requests': requests,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
+      if (view != null) 'view': view,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -1876,7 +1873,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestCreateFieldRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final field = this.field;
-    return {'field': ?field};
+    return {if (field != null) 'field': field};
   }
 }
 
@@ -1911,7 +1908,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestCreateSelectionChoiceRequest
   core.Map<core.String, core.dynamic> toJson() {
     final choice = this.choice;
     final fieldId = this.fieldId;
-    return {'choice': ?choice, 'fieldId': ?fieldId};
+    return {if (choice != null) 'choice': choice, if (fieldId != null) 'fieldId': fieldId};
   }
 }
 
@@ -1930,7 +1927,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDeleteFieldRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -1961,7 +1958,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDeleteSelectionChoiceRequest
   core.Map<core.String, core.dynamic> toJson() {
     final fieldId = this.fieldId;
     final id = this.id;
-    return {'fieldId': ?fieldId, 'id': ?id};
+    return {if (fieldId != null) 'fieldId': fieldId, if (id != null) 'id': id};
   }
 }
 
@@ -2007,9 +2004,9 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDisableFieldRequest {
     final id = this.id;
     final updateMask = this.updateMask;
     return {
-      'disabledPolicy': ?disabledPolicy,
-      'id': ?id,
-      'updateMask': ?updateMask,
+      if (disabledPolicy != null) 'disabledPolicy': disabledPolicy,
+      if (id != null) 'id': id,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -2064,10 +2061,10 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestDisableSelectionChoiceReques
     final id = this.id;
     final updateMask = this.updateMask;
     return {
-      'disabledPolicy': ?disabledPolicy,
-      'fieldId': ?fieldId,
-      'id': ?id,
-      'updateMask': ?updateMask,
+      if (disabledPolicy != null) 'disabledPolicy': disabledPolicy,
+      if (fieldId != null) 'fieldId': fieldId,
+      if (id != null) 'id': id,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -2087,7 +2084,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestEnableFieldRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -2118,7 +2115,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestEnableSelectionChoiceRequest
   core.Map<core.String, core.dynamic> toJson() {
     final fieldId = this.fieldId;
     final id = this.id;
-    return {'fieldId': ?fieldId, 'id': ?id};
+    return {if (fieldId != null) 'fieldId': fieldId, if (id != null) 'id': id};
   }
 }
 
@@ -2269,18 +2266,18 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestRequest {
     final updateSelectionChoiceProperties =
         this.updateSelectionChoiceProperties;
     return {
-      'createField': ?createField,
-      'createSelectionChoice': ?createSelectionChoice,
-      'deleteField': ?deleteField,
-      'deleteSelectionChoice': ?deleteSelectionChoice,
-      'disableField': ?disableField,
-      'disableSelectionChoice': ?disableSelectionChoice,
-      'enableField': ?enableField,
-      'enableSelectionChoice': ?enableSelectionChoice,
-      'updateField': ?updateField,
-      'updateFieldType': ?updateFieldType,
-      'updateLabel': ?updateLabel,
-      'updateSelectionChoiceProperties': ?updateSelectionChoiceProperties,
+      if (createField != null) 'createField': createField,
+      if (createSelectionChoice != null) 'createSelectionChoice': createSelectionChoice,
+      if (deleteField != null) 'deleteField': deleteField,
+      if (deleteSelectionChoice != null) 'deleteSelectionChoice': deleteSelectionChoice,
+      if (disableField != null) 'disableField': disableField,
+      if (disableSelectionChoice != null) 'disableSelectionChoice': disableSelectionChoice,
+      if (enableField != null) 'enableField': enableField,
+      if (enableSelectionChoice != null) 'enableSelectionChoice': enableSelectionChoice,
+      if (updateField != null) 'updateField': updateField,
+      if (updateFieldType != null) 'updateFieldType': updateFieldType,
+      if (updateLabel != null) 'updateLabel': updateLabel,
+      if (updateSelectionChoiceProperties != null) 'updateSelectionChoiceProperties': updateSelectionChoiceProperties,
     };
   }
 }
@@ -2326,7 +2323,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateFieldPropertiesRequest
     final id = this.id;
     final properties = this.properties;
     final updateMask = this.updateMask;
-    return {'id': ?id, 'properties': ?properties, 'updateMask': ?updateMask};
+    return {if (id != null) 'id': id, if (properties != null) 'properties': properties, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2411,13 +2408,13 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateFieldTypeRequest {
     final updateMask = this.updateMask;
     final userOptions = this.userOptions;
     return {
-      'dateOptions': ?dateOptions,
-      'id': ?id,
-      'integerOptions': ?integerOptions,
-      'selectionOptions': ?selectionOptions,
-      'textOptions': ?textOptions,
-      'updateMask': ?updateMask,
-      'userOptions': ?userOptions,
+      if (dateOptions != null) 'dateOptions': dateOptions,
+      if (id != null) 'id': id,
+      if (integerOptions != null) 'integerOptions': integerOptions,
+      if (selectionOptions != null) 'selectionOptions': selectionOptions,
+      if (textOptions != null) 'textOptions': textOptions,
+      if (updateMask != null) 'updateMask': updateMask,
+      if (userOptions != null) 'userOptions': userOptions,
     };
   }
 }
@@ -2455,7 +2452,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateLabelPropertiesRequest
   core.Map<core.String, core.dynamic> toJson() {
     final properties = this.properties;
     final updateMask = this.updateMask;
-    return {'properties': ?properties, 'updateMask': ?updateMask};
+    return {if (properties != null) 'properties': properties, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -2509,10 +2506,10 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelRequestUpdateSelectionChoicePropert
     final properties = this.properties;
     final updateMask = this.updateMask;
     return {
-      'fieldId': ?fieldId,
-      'id': ?id,
-      'properties': ?properties,
-      'updateMask': ?updateMask,
+      if (fieldId != null) 'fieldId': fieldId,
+      if (id != null) 'id': id,
+      if (properties != null) 'properties': properties,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -2556,7 +2553,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final responses = this.responses;
     final updatedLabel = this.updatedLabel;
-    return {'responses': ?responses, 'updatedLabel': ?updatedLabel};
+    return {if (responses != null) 'responses': responses, if (updatedLabel != null) 'updatedLabel': updatedLabel};
   }
 }
 
@@ -2589,7 +2586,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseCreateFieldResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final priority = this.priority;
-    return {'id': ?id, 'priority': ?priority};
+    return {if (id != null) 'id': id, if (priority != null) 'priority': priority};
   }
 }
 
@@ -2616,7 +2613,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseCreateSelectionChoiceRespon
   core.Map<core.String, core.dynamic> toJson() {
     final fieldId = this.fieldId;
     final id = this.id;
-    return {'fieldId': ?fieldId, 'id': ?id};
+    return {if (fieldId != null) 'fieldId': fieldId, if (id != null) 'id': id};
   }
 }
 
@@ -2795,18 +2792,18 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseResponse {
     final updateSelectionChoiceProperties =
         this.updateSelectionChoiceProperties;
     return {
-      'createField': ?createField,
-      'createSelectionChoice': ?createSelectionChoice,
-      'deleteField': ?deleteField,
-      'deleteSelectionChoice': ?deleteSelectionChoice,
-      'disableField': ?disableField,
-      'disableSelectionChoice': ?disableSelectionChoice,
-      'enableField': ?enableField,
-      'enableSelectionChoice': ?enableSelectionChoice,
-      'updateField': ?updateField,
-      'updateFieldType': ?updateFieldType,
-      'updateLabel': ?updateLabel,
-      'updateSelectionChoiceProperties': ?updateSelectionChoiceProperties,
+      if (createField != null) 'createField': createField,
+      if (createSelectionChoice != null) 'createSelectionChoice': createSelectionChoice,
+      if (deleteField != null) 'deleteField': deleteField,
+      if (deleteSelectionChoice != null) 'deleteSelectionChoice': deleteSelectionChoice,
+      if (disableField != null) 'disableField': disableField,
+      if (disableSelectionChoice != null) 'disableSelectionChoice': disableSelectionChoice,
+      if (enableField != null) 'enableField': enableField,
+      if (enableSelectionChoice != null) 'enableSelectionChoice': enableSelectionChoice,
+      if (updateField != null) 'updateField': updateField,
+      if (updateFieldType != null) 'updateFieldType': updateFieldType,
+      if (updateLabel != null) 'updateLabel': updateLabel,
+      if (updateSelectionChoiceProperties != null) 'updateSelectionChoiceProperties': updateSelectionChoiceProperties,
     };
   }
 }
@@ -2829,7 +2826,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseUpdateFieldPropertiesRespon
 
   core.Map<core.String, core.dynamic> toJson() {
     final priority = this.priority;
-    return {'priority': ?priority};
+    return {if (priority != null) 'priority': priority};
   }
 }
 
@@ -2859,7 +2856,7 @@ class GoogleAppsDriveLabelsV2DeltaUpdateLabelResponseUpdateSelectionChoiceProper
 
   core.Map<core.String, core.dynamic> toJson() {
     final priority = this.priority;
-    return {'priority': ?priority};
+    return {if (priority != null) 'priority': priority};
   }
 }
 
@@ -2924,11 +2921,11 @@ class GoogleAppsDriveLabelsV2DisableLabelRequest {
     final useAdminAccess = this.useAdminAccess;
     final writeControl = this.writeControl;
     return {
-      'disabledPolicy': ?disabledPolicy,
-      'languageCode': ?languageCode,
-      'updateMask': ?updateMask,
-      'useAdminAccess': ?useAdminAccess,
-      'writeControl': ?writeControl,
+      if (disabledPolicy != null) 'disabledPolicy': disabledPolicy,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (updateMask != null) 'updateMask': updateMask,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -2974,9 +2971,9 @@ class GoogleAppsDriveLabelsV2EnableLabelRequest {
     final useAdminAccess = this.useAdminAccess;
     final writeControl = this.writeControl;
     return {
-      'languageCode': ?languageCode,
-      'useAdminAccess': ?useAdminAccess,
-      'writeControl': ?writeControl,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -3218,26 +3215,26 @@ class GoogleAppsDriveLabelsV2Field {
     final updater = this.updater;
     final userOptions = this.userOptions;
     return {
-      'appliedCapabilities': ?appliedCapabilities,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'dateOptions': ?dateOptions,
-      'disableTime': ?disableTime,
-      'disabler': ?disabler,
-      'displayHints': ?displayHints,
-      'id': ?id,
-      'integerOptions': ?integerOptions,
-      'lifecycle': ?lifecycle,
-      'lockStatus': ?lockStatus,
-      'properties': ?properties,
-      'publisher': ?publisher,
-      'queryKey': ?queryKey,
-      'schemaCapabilities': ?schemaCapabilities,
-      'selectionOptions': ?selectionOptions,
-      'textOptions': ?textOptions,
-      'updateTime': ?updateTime,
-      'updater': ?updater,
-      'userOptions': ?userOptions,
+      if (appliedCapabilities != null) 'appliedCapabilities': appliedCapabilities,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (dateOptions != null) 'dateOptions': dateOptions,
+      if (disableTime != null) 'disableTime': disableTime,
+      if (disabler != null) 'disabler': disabler,
+      if (displayHints != null) 'displayHints': displayHints,
+      if (id != null) 'id': id,
+      if (integerOptions != null) 'integerOptions': integerOptions,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (lockStatus != null) 'lockStatus': lockStatus,
+      if (properties != null) 'properties': properties,
+      if (publisher != null) 'publisher': publisher,
+      if (queryKey != null) 'queryKey': queryKey,
+      if (schemaCapabilities != null) 'schemaCapabilities': schemaCapabilities,
+      if (selectionOptions != null) 'selectionOptions': selectionOptions,
+      if (textOptions != null) 'textOptions': textOptions,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (updater != null) 'updater': updater,
+      if (userOptions != null) 'userOptions': userOptions,
     };
   }
 }
@@ -3271,9 +3268,9 @@ class GoogleAppsDriveLabelsV2FieldAppliedCapabilities {
     final canSearch = this.canSearch;
     final canWrite = this.canWrite;
     return {
-      'canRead': ?canRead,
-      'canSearch': ?canSearch,
-      'canWrite': ?canWrite,
+      if (canRead != null) 'canRead': canRead,
+      if (canSearch != null) 'canSearch': canSearch,
+      if (canWrite != null) 'canWrite': canWrite,
     };
   }
 }
@@ -3335,10 +3332,10 @@ class GoogleAppsDriveLabelsV2FieldDateOptions {
     final maxValue = this.maxValue;
     final minValue = this.minValue;
     return {
-      'dateFormat': ?dateFormat,
-      'dateFormatType': ?dateFormatType,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
+      if (dateFormat != null) 'dateFormat': dateFormat,
+      if (dateFormatType != null) 'dateFormatType': dateFormatType,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
     };
   }
 }
@@ -3380,10 +3377,10 @@ class GoogleAppsDriveLabelsV2FieldDisplayHints {
     final required = this.required;
     final shownInApply = this.shownInApply;
     return {
-      'disabled': ?disabled,
-      'hiddenInSearch': ?hiddenInSearch,
-      'required': ?required,
-      'shownInApply': ?shownInApply,
+      if (disabled != null) 'disabled': disabled,
+      if (hiddenInSearch != null) 'hiddenInSearch': hiddenInSearch,
+      if (required != null) 'required': required,
+      if (shownInApply != null) 'shownInApply': shownInApply,
     };
   }
 }
@@ -3411,7 +3408,7 @@ class GoogleAppsDriveLabelsV2FieldIntegerOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final maxValue = this.maxValue;
     final minValue = this.minValue;
-    return {'maxValue': ?maxValue, 'minValue': ?minValue};
+    return {if (maxValue != null) 'maxValue': maxValue, if (minValue != null) 'minValue': minValue};
   }
 }
 
@@ -3507,15 +3504,15 @@ class GoogleAppsDriveLabelsV2FieldLimits {
     final textLimits = this.textLimits;
     final userLimits = this.userLimits;
     return {
-      'dateLimits': ?dateLimits,
-      'integerLimits': ?integerLimits,
-      'longTextLimits': ?longTextLimits,
-      'maxDescriptionLength': ?maxDescriptionLength,
-      'maxDisplayNameLength': ?maxDisplayNameLength,
-      'maxIdLength': ?maxIdLength,
-      'selectionLimits': ?selectionLimits,
-      'textLimits': ?textLimits,
-      'userLimits': ?userLimits,
+      if (dateLimits != null) 'dateLimits': dateLimits,
+      if (integerLimits != null) 'integerLimits': integerLimits,
+      if (longTextLimits != null) 'longTextLimits': longTextLimits,
+      if (maxDescriptionLength != null) 'maxDescriptionLength': maxDescriptionLength,
+      if (maxDisplayNameLength != null) 'maxDisplayNameLength': maxDisplayNameLength,
+      if (maxIdLength != null) 'maxIdLength': maxIdLength,
+      if (selectionLimits != null) 'selectionLimits': selectionLimits,
+      if (textLimits != null) 'textLimits': textLimits,
+      if (userLimits != null) 'userLimits': userLimits,
     };
   }
 }
@@ -3532,7 +3529,7 @@ class GoogleAppsDriveLabelsV2FieldListOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxEntries = this.maxEntries;
-    return {'maxEntries': ?maxEntries};
+    return {if (maxEntries != null) 'maxEntries': maxEntries};
   }
 }
 
@@ -3570,9 +3567,9 @@ class GoogleAppsDriveLabelsV2FieldProperties {
     final insertBeforeField = this.insertBeforeField;
     final required = this.required;
     return {
-      'displayName': ?displayName,
-      'insertBeforeField': ?insertBeforeField,
-      'required': ?required,
+      if (displayName != null) 'displayName': displayName,
+      if (insertBeforeField != null) 'insertBeforeField': insertBeforeField,
+      if (required != null) 'required': required,
     };
   }
 }
@@ -3618,10 +3615,10 @@ class GoogleAppsDriveLabelsV2FieldSchemaCapabilities {
     final canEnable = this.canEnable;
     final canUpdate = this.canUpdate;
     return {
-      'canDelete': ?canDelete,
-      'canDisable': ?canDisable,
-      'canEnable': ?canEnable,
-      'canUpdate': ?canUpdate,
+      if (canDelete != null) 'canDelete': canDelete,
+      if (canDisable != null) 'canDisable': canDisable,
+      if (canEnable != null) 'canEnable': canEnable,
+      if (canUpdate != null) 'canUpdate': canUpdate,
     };
   }
 }
@@ -3663,7 +3660,7 @@ class GoogleAppsDriveLabelsV2FieldSelectionOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final choices = this.choices;
     final listOptions = this.listOptions;
-    return {'choices': ?choices, 'listOptions': ?listOptions};
+    return {if (choices != null) 'choices': choices, if (listOptions != null) 'listOptions': listOptions};
   }
 }
 
@@ -3848,21 +3845,21 @@ class GoogleAppsDriveLabelsV2FieldSelectionOptionsChoice {
     final updateTime = this.updateTime;
     final updater = this.updater;
     return {
-      'appliedCapabilities': ?appliedCapabilities,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'disableTime': ?disableTime,
-      'disabler': ?disabler,
-      'displayHints': ?displayHints,
-      'id': ?id,
-      'lifecycle': ?lifecycle,
-      'lockStatus': ?lockStatus,
-      'properties': ?properties,
-      'publishTime': ?publishTime,
-      'publisher': ?publisher,
-      'schemaCapabilities': ?schemaCapabilities,
-      'updateTime': ?updateTime,
-      'updater': ?updater,
+      if (appliedCapabilities != null) 'appliedCapabilities': appliedCapabilities,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (disableTime != null) 'disableTime': disableTime,
+      if (disabler != null) 'disabler': disabler,
+      if (displayHints != null) 'displayHints': displayHints,
+      if (id != null) 'id': id,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (lockStatus != null) 'lockStatus': lockStatus,
+      if (properties != null) 'properties': properties,
+      if (publishTime != null) 'publishTime': publishTime,
+      if (publisher != null) 'publisher': publisher,
+      if (schemaCapabilities != null) 'schemaCapabilities': schemaCapabilities,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (updater != null) 'updater': updater,
     };
   }
 }
@@ -3897,9 +3894,9 @@ class GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceAppliedCapabilities {
     final canSearch = this.canSearch;
     final canSelect = this.canSelect;
     return {
-      'canRead': ?canRead,
-      'canSearch': ?canSearch,
-      'canSelect': ?canSelect,
+      if (canRead != null) 'canRead': canRead,
+      if (canSearch != null) 'canSearch': canSearch,
+      if (canSelect != null) 'canSelect': canSelect,
     };
   }
 }
@@ -3974,12 +3971,12 @@ class GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceDisplayHints {
     final hiddenInSearch = this.hiddenInSearch;
     final shownInApply = this.shownInApply;
     return {
-      'badgeColors': ?badgeColors,
-      'badgePriority': ?badgePriority,
-      'darkBadgeColors': ?darkBadgeColors,
-      'disabled': ?disabled,
-      'hiddenInSearch': ?hiddenInSearch,
-      'shownInApply': ?shownInApply,
+      if (badgeColors != null) 'badgeColors': badgeColors,
+      if (badgePriority != null) 'badgePriority': badgePriority,
+      if (darkBadgeColors != null) 'darkBadgeColors': darkBadgeColors,
+      if (disabled != null) 'disabled': disabled,
+      if (hiddenInSearch != null) 'hiddenInSearch': hiddenInSearch,
+      if (shownInApply != null) 'shownInApply': shownInApply,
     };
   }
 }
@@ -4031,10 +4028,10 @@ class GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceProperties {
     final displayName = this.displayName;
     final insertBeforeChoice = this.insertBeforeChoice;
     return {
-      'badgeConfig': ?badgeConfig,
-      'description': ?description,
-      'displayName': ?displayName,
-      'insertBeforeChoice': ?insertBeforeChoice,
+      if (badgeConfig != null) 'badgeConfig': badgeConfig,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (insertBeforeChoice != null) 'insertBeforeChoice': insertBeforeChoice,
     };
   }
 }
@@ -4075,10 +4072,10 @@ class GoogleAppsDriveLabelsV2FieldSelectionOptionsChoiceSchemaCapabilities {
     final canEnable = this.canEnable;
     final canUpdate = this.canUpdate;
     return {
-      'canDelete': ?canDelete,
-      'canDisable': ?canDisable,
-      'canEnable': ?canEnable,
-      'canUpdate': ?canUpdate,
+      if (canDelete != null) 'canDelete': canDelete,
+      if (canDisable != null) 'canDisable': canDisable,
+      if (canEnable != null) 'canEnable': canEnable,
+      if (canUpdate != null) 'canUpdate': canUpdate,
     };
   }
 }
@@ -4106,7 +4103,7 @@ class GoogleAppsDriveLabelsV2FieldTextOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final maxLength = this.maxLength;
     final minLength = this.minLength;
-    return {'maxLength': ?maxLength, 'minLength': ?minLength};
+    return {if (maxLength != null) 'maxLength': maxLength, if (minLength != null) 'minLength': minLength};
   }
 }
 
@@ -4130,7 +4127,7 @@ class GoogleAppsDriveLabelsV2FieldUserOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final listOptions = this.listOptions;
-    return {'listOptions': ?listOptions};
+    return {if (listOptions != null) 'listOptions': listOptions};
   }
 }
 
@@ -4153,7 +4150,7 @@ class GoogleAppsDriveLabelsV2IntegerLimits {
   core.Map<core.String, core.dynamic> toJson() {
     final maxValue = this.maxValue;
     final minValue = this.minValue;
-    return {'maxValue': ?maxValue, 'minValue': ?minValue};
+    return {if (maxValue != null) 'maxValue': maxValue, if (minValue != null) 'minValue': minValue};
   }
 }
 
@@ -4441,29 +4438,29 @@ class GoogleAppsDriveLabelsV2Label {
     final revisionId = this.revisionId;
     final schemaCapabilities = this.schemaCapabilities;
     return {
-      'appliedCapabilities': ?appliedCapabilities,
-      'appliedLabelPolicy': ?appliedLabelPolicy,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'customer': ?customer,
-      'disableTime': ?disableTime,
-      'disabler': ?disabler,
-      'displayHints': ?displayHints,
-      'enabledAppSettings': ?enabledAppSettings,
-      'fields': ?fields,
-      'id': ?id,
-      'labelType': ?labelType,
-      'learnMoreUri': ?learnMoreUri,
-      'lifecycle': ?lifecycle,
-      'lockStatus': ?lockStatus,
-      'name': ?name,
-      'properties': ?properties,
-      'publishTime': ?publishTime,
-      'publisher': ?publisher,
-      'revisionCreateTime': ?revisionCreateTime,
-      'revisionCreator': ?revisionCreator,
-      'revisionId': ?revisionId,
-      'schemaCapabilities': ?schemaCapabilities,
+      if (appliedCapabilities != null) 'appliedCapabilities': appliedCapabilities,
+      if (appliedLabelPolicy != null) 'appliedLabelPolicy': appliedLabelPolicy,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (customer != null) 'customer': customer,
+      if (disableTime != null) 'disableTime': disableTime,
+      if (disabler != null) 'disabler': disabler,
+      if (displayHints != null) 'displayHints': displayHints,
+      if (enabledAppSettings != null) 'enabledAppSettings': enabledAppSettings,
+      if (fields != null) 'fields': fields,
+      if (id != null) 'id': id,
+      if (labelType != null) 'labelType': labelType,
+      if (learnMoreUri != null) 'learnMoreUri': learnMoreUri,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (lockStatus != null) 'lockStatus': lockStatus,
+      if (name != null) 'name': name,
+      if (properties != null) 'properties': properties,
+      if (publishTime != null) 'publishTime': publishTime,
+      if (publisher != null) 'publisher': publisher,
+      if (revisionCreateTime != null) 'revisionCreateTime': revisionCreateTime,
+      if (revisionCreator != null) 'revisionCreator': revisionCreator,
+      if (revisionId != null) 'revisionId': revisionId,
+      if (schemaCapabilities != null) 'schemaCapabilities': schemaCapabilities,
     };
   }
 }
@@ -4497,9 +4494,9 @@ class GoogleAppsDriveLabelsV2LabelAppliedCapabilities {
     final canRead = this.canRead;
     final canRemove = this.canRemove;
     return {
-      'canApply': ?canApply,
-      'canRead': ?canRead,
-      'canRemove': ?canRemove,
+      if (canApply != null) 'canApply': canApply,
+      if (canRead != null) 'canRead': canRead,
+      if (canRemove != null) 'canRemove': canRemove,
     };
   }
 }
@@ -4526,7 +4523,7 @@ class GoogleAppsDriveLabelsV2LabelAppliedLabelPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final copyMode = this.copyMode;
-    return {'copyMode': ?copyMode};
+    return {if (copyMode != null) 'copyMode': copyMode};
   }
 }
 
@@ -4567,10 +4564,10 @@ class GoogleAppsDriveLabelsV2LabelDisplayHints {
     final priority = this.priority;
     final shownInApply = this.shownInApply;
     return {
-      'disabled': ?disabled,
-      'hiddenInSearch': ?hiddenInSearch,
-      'priority': ?priority,
-      'shownInApply': ?shownInApply,
+      if (disabled != null) 'disabled': disabled,
+      if (hiddenInSearch != null) 'hiddenInSearch': hiddenInSearch,
+      if (priority != null) 'priority': priority,
+      if (shownInApply != null) 'shownInApply': shownInApply,
     };
   }
 }
@@ -4599,7 +4596,7 @@ class GoogleAppsDriveLabelsV2LabelEnabledAppSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabledApps = this.enabledApps;
-    return {'enabledApps': ?enabledApps};
+    return {if (enabledApps != null) 'enabledApps': enabledApps};
   }
 }
 
@@ -4622,7 +4619,7 @@ class GoogleAppsDriveLabelsV2LabelEnabledAppSettingsEnabledApp {
 
   core.Map<core.String, core.dynamic> toJson() {
     final app = this.app;
-    return {'app': ?app};
+    return {if (app != null) 'app': app};
   }
 }
 
@@ -4685,13 +4682,13 @@ class GoogleAppsDriveLabelsV2LabelLimits {
     final maxTitleLength = this.maxTitleLength;
     final name = this.name;
     return {
-      'fieldLimits': ?fieldLimits,
-      'maxDeletedFields': ?maxDeletedFields,
-      'maxDescriptionLength': ?maxDescriptionLength,
-      'maxDraftRevisions': ?maxDraftRevisions,
-      'maxFields': ?maxFields,
-      'maxTitleLength': ?maxTitleLength,
-      'name': ?name,
+      if (fieldLimits != null) 'fieldLimits': fieldLimits,
+      if (maxDeletedFields != null) 'maxDeletedFields': maxDeletedFields,
+      if (maxDescriptionLength != null) 'maxDescriptionLength': maxDescriptionLength,
+      if (maxDraftRevisions != null) 'maxDraftRevisions': maxDraftRevisions,
+      if (maxFields != null) 'maxFields': maxFields,
+      if (maxTitleLength != null) 'maxTitleLength': maxTitleLength,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -4788,14 +4785,14 @@ class GoogleAppsDriveLabelsV2LabelLock {
     final name = this.name;
     final state = this.state;
     return {
-      'capabilities': ?capabilities,
-      'choiceId': ?choiceId,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'deleteTime': ?deleteTime,
-      'fieldId': ?fieldId,
-      'name': ?name,
-      'state': ?state,
+      if (capabilities != null) 'capabilities': capabilities,
+      if (choiceId != null) 'choiceId': choiceId,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (fieldId != null) 'fieldId': fieldId,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -4812,7 +4809,7 @@ class GoogleAppsDriveLabelsV2LabelLockCapabilities {
 
   core.Map<core.String, core.dynamic> toJson() {
     final canViewPolicy = this.canViewPolicy;
-    return {'canViewPolicy': ?canViewPolicy};
+    return {if (canViewPolicy != null) 'canViewPolicy': canViewPolicy};
   }
 }
 
@@ -4882,12 +4879,12 @@ class GoogleAppsDriveLabelsV2LabelPermission {
     final person = this.person;
     final role = this.role;
     return {
-      'audience': ?audience,
-      'email': ?email,
-      'group': ?group,
-      'name': ?name,
-      'person': ?person,
-      'role': ?role,
+      if (audience != null) 'audience': audience,
+      if (email != null) 'email': email,
+      if (group != null) 'group': group,
+      if (name != null) 'name': name,
+      if (person != null) 'person': person,
+      if (role != null) 'role': role,
     };
   }
 }
@@ -4913,7 +4910,7 @@ class GoogleAppsDriveLabelsV2LabelProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final title = this.title;
-    return {'description': ?description, 'title': ?title};
+    return {if (description != null) 'description': description, if (title != null) 'title': title};
   }
 }
 
@@ -4958,10 +4955,10 @@ class GoogleAppsDriveLabelsV2LabelSchemaCapabilities {
     final canEnable = this.canEnable;
     final canUpdate = this.canUpdate;
     return {
-      'canDelete': ?canDelete,
-      'canDisable': ?canDisable,
-      'canEnable': ?canEnable,
-      'canUpdate': ?canUpdate,
+      if (canDelete != null) 'canDelete': canDelete,
+      if (canDisable != null) 'canDisable': canDisable,
+      if (canEnable != null) 'canEnable': canEnable,
+      if (canUpdate != null) 'canUpdate': canUpdate,
     };
   }
 }
@@ -5028,9 +5025,9 @@ class GoogleAppsDriveLabelsV2Lifecycle {
     final hasUnpublishedChanges = this.hasUnpublishedChanges;
     final state = this.state;
     return {
-      'disabledPolicy': ?disabledPolicy,
-      'hasUnpublishedChanges': ?hasUnpublishedChanges,
-      'state': ?state,
+      if (disabledPolicy != null) 'disabledPolicy': disabledPolicy,
+      if (hasUnpublishedChanges != null) 'hasUnpublishedChanges': hasUnpublishedChanges,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -5066,7 +5063,7 @@ class GoogleAppsDriveLabelsV2LifecycleDisabledPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final hideInSearch = this.hideInSearch;
     final showInApply = this.showInApply;
-    return {'hideInSearch': ?hideInSearch, 'showInApply': ?showInApply};
+    return {if (hideInSearch != null) 'hideInSearch': hideInSearch, if (showInApply != null) 'showInApply': showInApply};
   }
 }
 
@@ -5098,7 +5095,7 @@ class GoogleAppsDriveLabelsV2ListLabelLocksResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final labelLocks = this.labelLocks;
     final nextPageToken = this.nextPageToken;
-    return {'labelLocks': ?labelLocks, 'nextPageToken': ?nextPageToken};
+    return {if (labelLocks != null) 'labelLocks': labelLocks, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -5131,8 +5128,8 @@ class GoogleAppsDriveLabelsV2ListLabelPermissionsResponse {
     final labelPermissions = this.labelPermissions;
     final nextPageToken = this.nextPageToken;
     return {
-      'labelPermissions': ?labelPermissions,
-      'nextPageToken': ?nextPageToken,
+      if (labelPermissions != null) 'labelPermissions': labelPermissions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -5162,7 +5159,7 @@ class GoogleAppsDriveLabelsV2ListLabelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
     final nextPageToken = this.nextPageToken;
-    return {'labels': ?labels, 'nextPageToken': ?nextPageToken};
+    return {if (labels != null) 'labels': labels, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -5178,7 +5175,7 @@ class GoogleAppsDriveLabelsV2ListLimits {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxEntries = this.maxEntries;
-    return {'maxEntries': ?maxEntries};
+    return {if (maxEntries != null) 'maxEntries': maxEntries};
   }
 }
 
@@ -5201,7 +5198,7 @@ class GoogleAppsDriveLabelsV2LockStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final locked = this.locked;
-    return {'locked': ?locked};
+    return {if (locked != null) 'locked': locked};
   }
 }
 
@@ -5224,7 +5221,7 @@ class GoogleAppsDriveLabelsV2LongTextLimits {
   core.Map<core.String, core.dynamic> toJson() {
     final maxLength = this.maxLength;
     final minLength = this.minLength;
-    return {'maxLength': ?maxLength, 'minLength': ?minLength};
+    return {if (maxLength != null) 'maxLength': maxLength, if (minLength != null) 'minLength': minLength};
   }
 }
 
@@ -5269,9 +5266,9 @@ class GoogleAppsDriveLabelsV2PublishLabelRequest {
     final useAdminAccess = this.useAdminAccess;
     final writeControl = this.writeControl;
     return {
-      'languageCode': ?languageCode,
-      'useAdminAccess': ?useAdminAccess,
-      'writeControl': ?writeControl,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
+      if (writeControl != null) 'writeControl': writeControl,
     };
   }
 }
@@ -5321,11 +5318,11 @@ class GoogleAppsDriveLabelsV2SelectionLimits {
     final maxDisplayNameLength = this.maxDisplayNameLength;
     final maxIdLength = this.maxIdLength;
     return {
-      'listLimits': ?listLimits,
-      'maxChoices': ?maxChoices,
-      'maxDeletedChoices': ?maxDeletedChoices,
-      'maxDisplayNameLength': ?maxDisplayNameLength,
-      'maxIdLength': ?maxIdLength,
+      if (listLimits != null) 'listLimits': listLimits,
+      if (maxChoices != null) 'maxChoices': maxChoices,
+      if (maxDeletedChoices != null) 'maxDeletedChoices': maxDeletedChoices,
+      if (maxDisplayNameLength != null) 'maxDisplayNameLength': maxDisplayNameLength,
+      if (maxIdLength != null) 'maxIdLength': maxIdLength,
     };
   }
 }
@@ -5349,7 +5346,7 @@ class GoogleAppsDriveLabelsV2TextLimits {
   core.Map<core.String, core.dynamic> toJson() {
     final maxLength = this.maxLength;
     final minLength = this.minLength;
-    return {'maxLength': ?maxLength, 'minLength': ?minLength};
+    return {if (maxLength != null) 'maxLength': maxLength, if (minLength != null) 'minLength': minLength};
   }
 }
 
@@ -5414,10 +5411,10 @@ class GoogleAppsDriveLabelsV2UpdateLabelCopyModeRequest {
     final useAdminAccess = this.useAdminAccess;
     final view = this.view;
     return {
-      'copyMode': ?copyMode,
-      'languageCode': ?languageCode,
-      'useAdminAccess': ?useAdminAccess,
-      'view': ?view,
+      if (copyMode != null) 'copyMode': copyMode,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -5485,10 +5482,10 @@ class GoogleAppsDriveLabelsV2UpdateLabelEnabledAppSettingsRequest {
     final useAdminAccess = this.useAdminAccess;
     final view = this.view;
     return {
-      'enabledAppSettings': ?enabledAppSettings,
-      'languageCode': ?languageCode,
-      'useAdminAccess': ?useAdminAccess,
-      'view': ?view,
+      if (enabledAppSettings != null) 'enabledAppSettings': enabledAppSettings,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
+      if (view != null) 'view': view,
     };
   }
 }
@@ -5536,9 +5533,9 @@ class GoogleAppsDriveLabelsV2UpdateLabelPermissionRequest {
     final parent = this.parent;
     final useAdminAccess = this.useAdminAccess;
     return {
-      'labelPermission': ?labelPermission,
-      'parent': ?parent,
-      'useAdminAccess': ?useAdminAccess,
+      if (labelPermission != null) 'labelPermission': labelPermission,
+      if (parent != null) 'parent': parent,
+      if (useAdminAccess != null) 'useAdminAccess': useAdminAccess,
     };
   }
 }
@@ -5594,11 +5591,11 @@ class GoogleAppsDriveLabelsV2UserCapabilities {
     final canCreateSharedLabels = this.canCreateSharedLabels;
     final name = this.name;
     return {
-      'canAccessLabelManager': ?canAccessLabelManager,
-      'canAdministrateLabels': ?canAdministrateLabels,
-      'canCreateAdminLabels': ?canCreateAdminLabels,
-      'canCreateSharedLabels': ?canCreateSharedLabels,
-      'name': ?name,
+      if (canAccessLabelManager != null) 'canAccessLabelManager': canAccessLabelManager,
+      if (canAdministrateLabels != null) 'canAdministrateLabels': canAdministrateLabels,
+      if (canCreateAdminLabels != null) 'canCreateAdminLabels': canCreateAdminLabels,
+      if (canCreateSharedLabels != null) 'canCreateSharedLabels': canCreateSharedLabels,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -5619,7 +5616,7 @@ class GoogleAppsDriveLabelsV2UserInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final person = this.person;
-    return {'person': ?person};
+    return {if (person != null) 'person': person};
   }
 }
 
@@ -5641,7 +5638,7 @@ class GoogleAppsDriveLabelsV2UserLimits {
 
   core.Map<core.String, core.dynamic> toJson() {
     final listLimits = this.listLimits;
-    return {'listLimits': ?listLimits};
+    return {if (listLimits != null) 'listLimits': listLimits};
   }
 }
 
@@ -5662,7 +5659,7 @@ class GoogleAppsDriveLabelsV2WriteControl {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requiredRevisionId = this.requiredRevisionId;
-    return {'requiredRevisionId': ?requiredRevisionId};
+    return {if (requiredRevisionId != null) 'requiredRevisionId': requiredRevisionId};
   }
 }
 

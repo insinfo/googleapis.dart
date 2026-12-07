@@ -7,11 +7,12 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:google_cloud/google_cloud.dart';
 import 'package:http/http.dart' as http;
 
 import '../access_credentials.dart';
 import '../exceptions.dart';
+import '../third_party/google_cloud/gcp_project.dart';
+import '../third_party/google_cloud/metadata.dart';
 import '../utils.dart';
 import 'base_flow.dart';
 

@@ -41,12 +41,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Manipulates events and other calendar data.
@@ -178,7 +178,7 @@ class AclResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -221,7 +221,7 @@ class AclResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -269,10 +269,8 @@ class AclResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'calendars/' + commons.escapeVariable('$calendarId') + '/acl';
@@ -334,11 +332,11 @@ class AclResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'calendars/' + commons.escapeVariable('$calendarId') + '/acl';
@@ -388,10 +386,8 @@ class AclResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -444,10 +440,8 @@ class AclResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -517,11 +511,11 @@ class AclResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -563,7 +557,7 @@ class CalendarListResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -600,7 +594,7 @@ class CalendarListResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -644,8 +638,8 @@ class CalendarListResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'colorRgbFormat': ?colorRgbFormat == null ? null : ['${colorRgbFormat}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (colorRgbFormat != null) 'colorRgbFormat': ['${colorRgbFormat}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'users/me/calendarList';
@@ -729,16 +723,14 @@ class CalendarListResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'minAccessRole': ?minAccessRole == null ? null : [minAccessRole],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'showHidden': ?showHidden == null ? null : ['${showHidden}'],
-      'showOwnOrganizationOnly': ?showOwnOrganizationOnly == null
-          ? null
-          : ['${showOwnOrganizationOnly}'],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (minAccessRole != null) 'minAccessRole': [minAccessRole],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (showHidden != null) 'showHidden': ['${showHidden}'],
+      if (showOwnOrganizationOnly != null) 'showOwnOrganizationOnly': ['${showOwnOrganizationOnly}'],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'users/me/calendarList';
@@ -788,8 +780,8 @@ class CalendarListResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'colorRgbFormat': ?colorRgbFormat == null ? null : ['${colorRgbFormat}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (colorRgbFormat != null) 'colorRgbFormat': ['${colorRgbFormat}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -839,8 +831,8 @@ class CalendarListResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'colorRgbFormat': ?colorRgbFormat == null ? null : ['${colorRgbFormat}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (colorRgbFormat != null) 'colorRgbFormat': ['${colorRgbFormat}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -929,16 +921,14 @@ class CalendarListResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'minAccessRole': ?minAccessRole == null ? null : [minAccessRole],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'showHidden': ?showHidden == null ? null : ['${showHidden}'],
-      'showOwnOrganizationOnly': ?showOwnOrganizationOnly == null
-          ? null
-          : ['${showOwnOrganizationOnly}'],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (minAccessRole != null) 'minAccessRole': [minAccessRole],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (showHidden != null) 'showHidden': ['${showHidden}'],
+      if (showOwnOrganizationOnly != null) 'showOwnOrganizationOnly': ['${showOwnOrganizationOnly}'],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'users/me/calendarList/watch';
@@ -982,7 +972,7 @@ class CalendarsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1019,7 +1009,7 @@ class CalendarsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'calendars/' + commons.escapeVariable('$calendarId');
@@ -1055,7 +1045,7 @@ class CalendarsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'calendars/' + commons.escapeVariable('$calendarId');
@@ -1102,7 +1092,7 @@ class CalendarsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'calendars';
@@ -1145,7 +1135,7 @@ class CalendarsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'calendars/' + commons.escapeVariable('$calendarId');
@@ -1200,7 +1190,7 @@ class CalendarsResource {
     final queryParams_ = <core.String, core.List<core.String>>{
       'newDataOwner': [newDataOwner],
       'useAdminAccess': ['${useAdminAccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1243,7 +1233,7 @@ class CalendarsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'calendars/' + commons.escapeVariable('$calendarId');
@@ -1280,7 +1270,7 @@ class ChannelsResource {
   async.Future<void> stop(Channel request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'channels/stop';
@@ -1316,7 +1306,7 @@ class ColorsResource {
   /// this method will complete with the same error.
   async.Future<Colors> get({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'colors';
@@ -1376,11 +1366,9 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'sendUpdates': ?sendUpdates == null ? null : [sendUpdates],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if (sendUpdates != null) 'sendUpdates': [sendUpdates],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1441,12 +1429,10 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'alwaysIncludeEmail': ?alwaysIncludeEmail == null
-          ? null
-          : ['${alwaysIncludeEmail}'],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'timeZone': ?timeZone == null ? null : [timeZone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (alwaysIncludeEmail != null) 'alwaysIncludeEmail': ['${alwaysIncludeEmail}'],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (timeZone != null) 'timeZone': [timeZone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1516,16 +1502,10 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'conferenceDataVersion': ?conferenceDataVersion == null
-          ? null
-          : ['${conferenceDataVersion}'],
-      'eventLabelVersion': ?eventLabelVersion == null
-          ? null
-          : ['${eventLabelVersion}'],
-      'supportsAttachments': ?supportsAttachments == null
-          ? null
-          : ['${supportsAttachments}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (conferenceDataVersion != null) 'conferenceDataVersion': ['${conferenceDataVersion}'],
+      if (eventLabelVersion != null) 'eventLabelVersion': ['${eventLabelVersion}'],
+      if (supportsAttachments != null) 'supportsAttachments': ['${supportsAttachments}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1612,21 +1592,13 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'conferenceDataVersion': ?conferenceDataVersion == null
-          ? null
-          : ['${conferenceDataVersion}'],
-      'eventLabelVersion': ?eventLabelVersion == null
-          ? null
-          : ['${eventLabelVersion}'],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'sendUpdates': ?sendUpdates == null ? null : [sendUpdates],
-      'supportsAttachments': ?supportsAttachments == null
-          ? null
-          : ['${supportsAttachments}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (conferenceDataVersion != null) 'conferenceDataVersion': ['${conferenceDataVersion}'],
+      if (eventLabelVersion != null) 'eventLabelVersion': ['${eventLabelVersion}'],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if (sendUpdates != null) 'sendUpdates': [sendUpdates],
+      if (supportsAttachments != null) 'supportsAttachments': ['${supportsAttachments}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1710,18 +1682,16 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'alwaysIncludeEmail': ?alwaysIncludeEmail == null
-          ? null
-          : ['${alwaysIncludeEmail}'],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'originalStart': ?originalStart == null ? null : [originalStart],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'timeMax': ?timeMax == null ? null : [timeMax.toUtc().toIso8601String()],
-      'timeMin': ?timeMin == null ? null : [timeMin.toUtc().toIso8601String()],
-      'timeZone': ?timeZone == null ? null : [timeZone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (alwaysIncludeEmail != null) 'alwaysIncludeEmail': ['${alwaysIncludeEmail}'],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (originalStart != null) 'originalStart': [originalStart],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (timeMax != null) 'timeMax': [timeMax.toUtc().toIso8601String()],
+      if (timeMin != null) 'timeMin': [timeMin.toUtc().toIso8601String()],
+      if (timeZone != null) 'timeZone': [timeZone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1902,31 +1872,25 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'alwaysIncludeEmail': ?alwaysIncludeEmail == null
-          ? null
-          : ['${alwaysIncludeEmail}'],
-      'eventTypes': ?eventTypes,
-      'iCalUID': ?iCalUID == null ? null : [iCalUID],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'privateExtendedProperty': ?privateExtendedProperty,
-      'q': ?q == null ? null : [q],
-      'sharedExtendedProperty': ?sharedExtendedProperty,
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'showHiddenInvitations': ?showHiddenInvitations == null
-          ? null
-          : ['${showHiddenInvitations}'],
-      'singleEvents': ?singleEvents == null ? null : ['${singleEvents}'],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'timeMax': ?timeMax == null ? null : [timeMax.toUtc().toIso8601String()],
-      'timeMin': ?timeMin == null ? null : [timeMin.toUtc().toIso8601String()],
-      'timeZone': ?timeZone == null ? null : [timeZone],
-      'updatedMin': ?updatedMin == null
-          ? null
-          : [updatedMin.toUtc().toIso8601String()],
-      'fields': ?$fields == null ? null : [$fields],
+      if (alwaysIncludeEmail != null) 'alwaysIncludeEmail': ['${alwaysIncludeEmail}'],
+      if (eventTypes != null) 'eventTypes': eventTypes,
+      if (iCalUID != null) 'iCalUID': [iCalUID],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (privateExtendedProperty != null) 'privateExtendedProperty': privateExtendedProperty,
+      if (q != null) 'q': [q],
+      if (sharedExtendedProperty != null) 'sharedExtendedProperty': sharedExtendedProperty,
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (showHiddenInvitations != null) 'showHiddenInvitations': ['${showHiddenInvitations}'],
+      if (singleEvents != null) 'singleEvents': ['${singleEvents}'],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if (timeMax != null) 'timeMax': [timeMax.toUtc().toIso8601String()],
+      if (timeMin != null) 'timeMin': [timeMin.toUtc().toIso8601String()],
+      if (timeZone != null) 'timeZone': [timeZone],
+      if (updatedMin != null) 'updatedMin': [updatedMin.toUtc().toIso8601String()],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1990,11 +1954,9 @@ class EventsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'destination': [destination],
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'sendUpdates': ?sendUpdates == null ? null : [sendUpdates],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if (sendUpdates != null) 'sendUpdates': [sendUpdates],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2092,24 +2054,14 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'alwaysIncludeEmail': ?alwaysIncludeEmail == null
-          ? null
-          : ['${alwaysIncludeEmail}'],
-      'conferenceDataVersion': ?conferenceDataVersion == null
-          ? null
-          : ['${conferenceDataVersion}'],
-      'eventLabelVersion': ?eventLabelVersion == null
-          ? null
-          : ['${eventLabelVersion}'],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'sendUpdates': ?sendUpdates == null ? null : [sendUpdates],
-      'supportsAttachments': ?supportsAttachments == null
-          ? null
-          : ['${supportsAttachments}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (alwaysIncludeEmail != null) 'alwaysIncludeEmail': ['${alwaysIncludeEmail}'],
+      if (conferenceDataVersion != null) 'conferenceDataVersion': ['${conferenceDataVersion}'],
+      if (eventLabelVersion != null) 'eventLabelVersion': ['${eventLabelVersion}'],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if (sendUpdates != null) 'sendUpdates': [sendUpdates],
+      if (supportsAttachments != null) 'supportsAttachments': ['${supportsAttachments}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2171,11 +2123,9 @@ class EventsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'text': [text],
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'sendUpdates': ?sendUpdates == null ? null : [sendUpdates],
-      'fields': ?$fields == null ? null : [$fields],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if (sendUpdates != null) 'sendUpdates': [sendUpdates],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2269,24 +2219,14 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'alwaysIncludeEmail': ?alwaysIncludeEmail == null
-          ? null
-          : ['${alwaysIncludeEmail}'],
-      'conferenceDataVersion': ?conferenceDataVersion == null
-          ? null
-          : ['${conferenceDataVersion}'],
-      'eventLabelVersion': ?eventLabelVersion == null
-          ? null
-          : ['${eventLabelVersion}'],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'sendNotifications': ?sendNotifications == null
-          ? null
-          : ['${sendNotifications}'],
-      'sendUpdates': ?sendUpdates == null ? null : [sendUpdates],
-      'supportsAttachments': ?supportsAttachments == null
-          ? null
-          : ['${supportsAttachments}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (alwaysIncludeEmail != null) 'alwaysIncludeEmail': ['${alwaysIncludeEmail}'],
+      if (conferenceDataVersion != null) 'conferenceDataVersion': ['${conferenceDataVersion}'],
+      if (eventLabelVersion != null) 'eventLabelVersion': ['${eventLabelVersion}'],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (sendNotifications != null) 'sendNotifications': ['${sendNotifications}'],
+      if (sendUpdates != null) 'sendUpdates': [sendUpdates],
+      if (supportsAttachments != null) 'supportsAttachments': ['${supportsAttachments}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2471,31 +2411,25 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'alwaysIncludeEmail': ?alwaysIncludeEmail == null
-          ? null
-          : ['${alwaysIncludeEmail}'],
-      'eventTypes': ?eventTypes,
-      'iCalUID': ?iCalUID == null ? null : [iCalUID],
-      'maxAttendees': ?maxAttendees == null ? null : ['${maxAttendees}'],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'privateExtendedProperty': ?privateExtendedProperty,
-      'q': ?q == null ? null : [q],
-      'sharedExtendedProperty': ?sharedExtendedProperty,
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'showHiddenInvitations': ?showHiddenInvitations == null
-          ? null
-          : ['${showHiddenInvitations}'],
-      'singleEvents': ?singleEvents == null ? null : ['${singleEvents}'],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'timeMax': ?timeMax == null ? null : [timeMax.toUtc().toIso8601String()],
-      'timeMin': ?timeMin == null ? null : [timeMin.toUtc().toIso8601String()],
-      'timeZone': ?timeZone == null ? null : [timeZone],
-      'updatedMin': ?updatedMin == null
-          ? null
-          : [updatedMin.toUtc().toIso8601String()],
-      'fields': ?$fields == null ? null : [$fields],
+      if (alwaysIncludeEmail != null) 'alwaysIncludeEmail': ['${alwaysIncludeEmail}'],
+      if (eventTypes != null) 'eventTypes': eventTypes,
+      if (iCalUID != null) 'iCalUID': [iCalUID],
+      if (maxAttendees != null) 'maxAttendees': ['${maxAttendees}'],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (privateExtendedProperty != null) 'privateExtendedProperty': privateExtendedProperty,
+      if (q != null) 'q': [q],
+      if (sharedExtendedProperty != null) 'sharedExtendedProperty': sharedExtendedProperty,
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if (showHiddenInvitations != null) 'showHiddenInvitations': ['${showHiddenInvitations}'],
+      if (singleEvents != null) 'singleEvents': ['${singleEvents}'],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if (timeMax != null) 'timeMax': [timeMax.toUtc().toIso8601String()],
+      if (timeMin != null) 'timeMin': [timeMin.toUtc().toIso8601String()],
+      if (timeZone != null) 'timeZone': [timeZone],
+      if (updatedMin != null) 'updatedMin': [updatedMin.toUtc().toIso8601String()],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2538,7 +2472,7 @@ class FreebusyResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'freeBusy';
@@ -2578,7 +2512,7 @@ class SettingsResource {
   /// this method will complete with the same error.
   async.Future<Setting> get(core.String setting, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'users/me/settings/' + commons.escapeVariable('$setting');
@@ -2627,10 +2561,10 @@ class SettingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'users/me/settings';
@@ -2683,10 +2617,10 @@ class SettingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'syncToken': ?syncToken == null ? null : [syncToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (syncToken != null) 'syncToken': [syncToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'users/me/settings/watch';
@@ -2754,11 +2688,11 @@ class Acl {
     final nextPageToken = this.nextPageToken;
     final nextSyncToken = this.nextSyncToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
     };
   }
 }
@@ -2793,7 +2727,7 @@ class AclRuleScope {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final value = this.value;
-    return {'type': ?type, 'value': ?value};
+    return {if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -2855,11 +2789,11 @@ class AclRule {
     final role = this.role;
     final scope = this.scope;
     return {
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'role': ?role,
-      'scope': ?scope,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (role != null) 'role': role,
+      if (scope != null) 'scope': scope,
     };
   }
 }
@@ -2905,9 +2839,9 @@ class CalendarWorkingHoursAvailableTimes {
     final periodEnd = this.periodEnd;
     final periodStart = this.periodStart;
     return {
-      'dayOfWeek': ?dayOfWeek,
-      'periodEnd': ?periodEnd,
-      'periodStart': ?periodStart,
+      if (dayOfWeek != null) 'dayOfWeek': dayOfWeek,
+      if (periodEnd != null) 'periodEnd': periodEnd,
+      if (periodStart != null) 'periodStart': periodStart,
     };
   }
 }
@@ -2950,8 +2884,8 @@ class CalendarWorkingHours {
     final availableTimes = this.availableTimes;
     final workingHoursEnabled = this.workingHoursEnabled;
     return {
-      'availableTimes': ?availableTimes,
-      'workingHoursEnabled': ?workingHoursEnabled,
+      if (availableTimes != null) 'availableTimes': availableTimes,
+      if (workingHoursEnabled != null) 'workingHoursEnabled': workingHoursEnabled,
     };
   }
 }
@@ -3075,18 +3009,18 @@ class Calendar {
     final timeZone = this.timeZone;
     final workingHours = this.workingHours;
     return {
-      'autoAcceptInvitations': ?autoAcceptInvitations,
-      'conferenceProperties': ?conferenceProperties,
-      'dataOwner': ?dataOwner,
-      'description': ?description,
-      'etag': ?etag,
-      'id': ?id,
-      'kind': ?kind,
-      'labelProperties': ?labelProperties,
-      'location': ?location,
-      'summary': ?summary,
-      'timeZone': ?timeZone,
-      'workingHours': ?workingHours,
+      if (autoAcceptInvitations != null) 'autoAcceptInvitations': autoAcceptInvitations,
+      if (conferenceProperties != null) 'conferenceProperties': conferenceProperties,
+      if (dataOwner != null) 'dataOwner': dataOwner,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (labelProperties != null) 'labelProperties': labelProperties,
+      if (location != null) 'location': location,
+      if (summary != null) 'summary': summary,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (workingHours != null) 'workingHours': workingHours,
     };
   }
 }
@@ -3144,11 +3078,11 @@ class CalendarList {
     final nextPageToken = this.nextPageToken;
     final nextSyncToken = this.nextSyncToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
     };
   }
 }
@@ -3174,7 +3108,7 @@ class CalendarListEntryNotificationSettings {
 
   core.Map<core.String, core.dynamic> toJson() {
     final notifications = this.notifications;
-    return {'notifications': ?notifications};
+    return {if (notifications != null) 'notifications': notifications};
   }
 }
 
@@ -3385,27 +3319,27 @@ class CalendarListEntry {
     final summaryOverride = this.summaryOverride;
     final timeZone = this.timeZone;
     return {
-      'accessRole': ?accessRole,
-      'autoAcceptInvitations': ?autoAcceptInvitations,
-      'backgroundColor': ?backgroundColor,
-      'colorId': ?colorId,
-      'conferenceProperties': ?conferenceProperties,
-      'dataOwner': ?dataOwner,
-      'defaultReminders': ?defaultReminders,
-      'deleted': ?deleted,
-      'description': ?description,
-      'etag': ?etag,
-      'foregroundColor': ?foregroundColor,
-      'hidden': ?hidden,
-      'id': ?id,
-      'kind': ?kind,
-      'location': ?location,
-      'notificationSettings': ?notificationSettings,
-      'primary': ?primary,
-      'selected': ?selected,
-      'summary': ?summary,
-      'summaryOverride': ?summaryOverride,
-      'timeZone': ?timeZone,
+      if (accessRole != null) 'accessRole': accessRole,
+      if (autoAcceptInvitations != null) 'autoAcceptInvitations': autoAcceptInvitations,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (colorId != null) 'colorId': colorId,
+      if (conferenceProperties != null) 'conferenceProperties': conferenceProperties,
+      if (dataOwner != null) 'dataOwner': dataOwner,
+      if (defaultReminders != null) 'defaultReminders': defaultReminders,
+      if (deleted != null) 'deleted': deleted,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (foregroundColor != null) 'foregroundColor': foregroundColor,
+      if (hidden != null) 'hidden': hidden,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (location != null) 'location': location,
+      if (notificationSettings != null) 'notificationSettings': notificationSettings,
+      if (primary != null) 'primary': primary,
+      if (selected != null) 'selected': selected,
+      if (summary != null) 'summary': summary,
+      if (summaryOverride != null) 'summaryOverride': summaryOverride,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -3443,7 +3377,7 @@ class CalendarNotification {
   core.Map<core.String, core.dynamic> toJson() {
     final method = this.method;
     final type = this.type;
-    return {'method': ?method, 'type': ?type};
+    return {if (method != null) 'method': method, if (type != null) 'type': type};
   }
 }
 
@@ -3535,16 +3469,16 @@ class Channel {
     final token = this.token;
     final type = this.type;
     return {
-      'address': ?address,
-      'expiration': ?expiration,
-      'id': ?id,
-      'kind': ?kind,
-      'params': ?params,
-      'payload': ?payload,
-      'resourceId': ?resourceId,
-      'resourceUri': ?resourceUri,
-      'token': ?token,
-      'type': ?type,
+      if (address != null) 'address': address,
+      if (expiration != null) 'expiration': expiration,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (params != null) 'params': params,
+      if (payload != null) 'payload': payload,
+      if (resourceId != null) 'resourceId': resourceId,
+      if (resourceUri != null) 'resourceUri': resourceUri,
+      if (token != null) 'token': token,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -3568,7 +3502,7 @@ class ColorDefinition {
   core.Map<core.String, core.dynamic> toJson() {
     final background = this.background;
     final foreground = this.foreground;
-    return {'background': ?background, 'foreground': ?foreground};
+    return {if (background != null) 'background': background, if (foreground != null) 'foreground': foreground};
   }
 }
 
@@ -3628,10 +3562,10 @@ class Colors {
     final kind = this.kind;
     final updated = this.updated;
     return {
-      'calendar': ?calendar,
-      'event': ?event,
-      'kind': ?kind,
-      'updated': ?updated?.toUtc().toIso8601String(),
+      if (calendar != null) 'calendar': calendar,
+      if (event != null) 'event': event,
+      if (kind != null) 'kind': kind,
+      if (updated?.toUtc().toIso8601String() case final v?) 'updated': v,
     };
   }
 }
@@ -3739,13 +3673,13 @@ class ConferenceData {
     final parameters = this.parameters;
     final signature = this.signature;
     return {
-      'conferenceId': ?conferenceId,
-      'conferenceSolution': ?conferenceSolution,
-      'createRequest': ?createRequest,
-      'entryPoints': ?entryPoints,
-      'notes': ?notes,
-      'parameters': ?parameters,
-      'signature': ?signature,
+      if (conferenceId != null) 'conferenceId': conferenceId,
+      if (conferenceSolution != null) 'conferenceSolution': conferenceSolution,
+      if (createRequest != null) 'createRequest': createRequest,
+      if (entryPoints != null) 'entryPoints': entryPoints,
+      if (notes != null) 'notes': notes,
+      if (parameters != null) 'parameters': parameters,
+      if (signature != null) 'signature': signature,
     };
   }
 }
@@ -3767,7 +3701,7 @@ class ConferenceParameters {
 
   core.Map<core.String, core.dynamic> toJson() {
     final addOnParameters = this.addOnParameters;
-    return {'addOnParameters': ?addOnParameters};
+    return {if (addOnParameters != null) 'addOnParameters': addOnParameters};
   }
 }
 
@@ -3786,7 +3720,7 @@ class ConferenceParametersAddOnParameters {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameters = this.parameters;
-    return {'parameters': ?parameters};
+    return {if (parameters != null) 'parameters': parameters};
   }
 }
 
@@ -3810,7 +3744,7 @@ class ConferenceProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedConferenceSolutionTypes = this.allowedConferenceSolutionTypes;
-    return {'allowedConferenceSolutionTypes': ?allowedConferenceSolutionTypes};
+    return {if (allowedConferenceSolutionTypes != null) 'allowedConferenceSolutionTypes': allowedConferenceSolutionTypes};
   }
 }
 
@@ -3833,7 +3767,7 @@ class ConferenceRequestStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final statusCode = this.statusCode;
-    return {'statusCode': ?statusCode};
+    return {if (statusCode != null) 'statusCode': statusCode};
   }
 }
 
@@ -3867,7 +3801,7 @@ class ConferenceSolution {
     final iconUri = this.iconUri;
     final key = this.key;
     final name = this.name;
-    return {'iconUri': ?iconUri, 'key': ?key, 'name': ?name};
+    return {if (iconUri != null) 'iconUri': iconUri, if (key != null) 'key': key, if (name != null) 'name': name};
   }
 }
 
@@ -3895,7 +3829,7 @@ class ConferenceSolutionKey {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -3940,9 +3874,9 @@ class CreateConferenceRequest {
     final requestId = this.requestId;
     final status = this.status;
     return {
-      'conferenceSolutionKey': ?conferenceSolutionKey,
-      'requestId': ?requestId,
-      'status': ?status,
+      if (conferenceSolutionKey != null) 'conferenceSolutionKey': conferenceSolutionKey,
+      if (requestId != null) 'requestId': requestId,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -4087,16 +4021,16 @@ class EntryPoint {
     final regionCode = this.regionCode;
     final uri = this.uri;
     return {
-      'accessCode': ?accessCode,
-      'entryPointFeatures': ?entryPointFeatures,
-      'entryPointType': ?entryPointType,
-      'label': ?label,
-      'meetingCode': ?meetingCode,
-      'passcode': ?passcode,
-      'password': ?password,
-      'pin': ?pin,
-      'regionCode': ?regionCode,
-      'uri': ?uri,
+      if (accessCode != null) 'accessCode': accessCode,
+      if (entryPointFeatures != null) 'entryPointFeatures': entryPointFeatures,
+      if (entryPointType != null) 'entryPointType': entryPointType,
+      if (label != null) 'label': label,
+      if (meetingCode != null) 'meetingCode': meetingCode,
+      if (passcode != null) 'passcode': passcode,
+      if (password != null) 'password': password,
+      if (pin != null) 'pin': pin,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -4129,7 +4063,7 @@ class Error {
   core.Map<core.String, core.dynamic> toJson() {
     final domain = this.domain;
     final reason = this.reason;
-    return {'domain': ?domain, 'reason': ?reason};
+    return {if (domain != null) 'domain': domain, if (reason != null) 'reason': reason};
   }
 }
 
@@ -4168,10 +4102,10 @@ class EventCreator {
     final id = this.id;
     final self = this.self;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'id': ?id,
-      'self': ?self,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (id != null) 'id': id,
+      if (self != null) 'self': self,
     };
   }
 }
@@ -4200,7 +4134,7 @@ class EventExtendedProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final private = this.private;
     final shared = this.shared;
-    return {'private': ?private, 'shared': ?shared};
+    return {if (private != null) 'private': private, if (shared != null) 'shared': shared};
   }
 }
 
@@ -4286,14 +4220,14 @@ class EventGadget {
     final type = this.type;
     final width = this.width;
     return {
-      'display': ?display,
-      'height': ?height,
-      'iconLink': ?iconLink,
-      'link': ?link,
-      'preferences': ?preferences,
-      'title': ?title,
-      'type': ?type,
-      'width': ?width,
+      if (display != null) 'display': display,
+      if (height != null) 'height': height,
+      if (iconLink != null) 'iconLink': iconLink,
+      if (link != null) 'link': link,
+      if (preferences != null) 'preferences': preferences,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -4338,10 +4272,10 @@ class EventOrganizer {
     final id = this.id;
     final self = this.self;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'id': ?id,
-      'self': ?self,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (id != null) 'id': id,
+      if (self != null) 'self': self,
     };
   }
 }
@@ -4378,7 +4312,7 @@ class EventReminders {
   core.Map<core.String, core.dynamic> toJson() {
     final overrides = this.overrides;
     final useDefault = this.useDefault;
-    return {'overrides': ?overrides, 'useDefault': ?useDefault};
+    return {if (overrides != null) 'overrides': overrides, if (useDefault != null) 'useDefault': useDefault};
   }
 }
 
@@ -4408,7 +4342,7 @@ class EventSource {
   core.Map<core.String, core.dynamic> toJson() {
     final title = this.title;
     final url = this.url;
-    return {'title': ?title, 'url': ?url};
+    return {if (title != null) 'title': title, if (url != null) 'url': url};
   }
 }
 
@@ -4954,50 +4888,50 @@ class Event {
     final visibility = this.visibility;
     final workingLocationProperties = this.workingLocationProperties;
     return {
-      'anyoneCanAddSelf': ?anyoneCanAddSelf,
-      'attachments': ?attachments,
-      'attendees': ?attendees,
-      'attendeesOmitted': ?attendeesOmitted,
-      'birthdayProperties': ?birthdayProperties,
-      'colorId': ?colorId,
-      'conferenceData': ?conferenceData,
-      'created': ?created?.toUtc().toIso8601String(),
-      'creator': ?creator,
-      'description': ?description,
-      'end': ?end,
-      'endTimeUnspecified': ?endTimeUnspecified,
-      'etag': ?etag,
-      'eventLabelId': ?eventLabelId,
-      'eventType': ?eventType,
-      'extendedProperties': ?extendedProperties,
-      'focusTimeProperties': ?focusTimeProperties,
-      'gadget': ?gadget,
-      'guestsCanInviteOthers': ?guestsCanInviteOthers,
-      'guestsCanModify': ?guestsCanModify,
-      'guestsCanSeeOtherGuests': ?guestsCanSeeOtherGuests,
-      'hangoutLink': ?hangoutLink,
-      'htmlLink': ?htmlLink,
-      'iCalUID': ?iCalUID,
-      'id': ?id,
-      'kind': ?kind,
-      'location': ?location,
-      'locked': ?locked,
-      'organizer': ?organizer,
-      'originalStartTime': ?originalStartTime,
-      'outOfOfficeProperties': ?outOfOfficeProperties,
-      'privateCopy': ?privateCopy,
-      'recurrence': ?recurrence,
-      'recurringEventId': ?recurringEventId,
-      'reminders': ?reminders,
-      'sequence': ?sequence,
-      'source': ?source,
-      'start': ?start,
-      'status': ?status,
-      'summary': ?summary,
-      'transparency': ?transparency,
-      'updated': ?updated?.toUtc().toIso8601String(),
-      'visibility': ?visibility,
-      'workingLocationProperties': ?workingLocationProperties,
+      if (anyoneCanAddSelf != null) 'anyoneCanAddSelf': anyoneCanAddSelf,
+      if (attachments != null) 'attachments': attachments,
+      if (attendees != null) 'attendees': attendees,
+      if (attendeesOmitted != null) 'attendeesOmitted': attendeesOmitted,
+      if (birthdayProperties != null) 'birthdayProperties': birthdayProperties,
+      if (colorId != null) 'colorId': colorId,
+      if (conferenceData != null) 'conferenceData': conferenceData,
+      if (created?.toUtc().toIso8601String() case final v?) 'created': v,
+      if (creator != null) 'creator': creator,
+      if (description != null) 'description': description,
+      if (end != null) 'end': end,
+      if (endTimeUnspecified != null) 'endTimeUnspecified': endTimeUnspecified,
+      if (etag != null) 'etag': etag,
+      if (eventLabelId != null) 'eventLabelId': eventLabelId,
+      if (eventType != null) 'eventType': eventType,
+      if (extendedProperties != null) 'extendedProperties': extendedProperties,
+      if (focusTimeProperties != null) 'focusTimeProperties': focusTimeProperties,
+      if (gadget != null) 'gadget': gadget,
+      if (guestsCanInviteOthers != null) 'guestsCanInviteOthers': guestsCanInviteOthers,
+      if (guestsCanModify != null) 'guestsCanModify': guestsCanModify,
+      if (guestsCanSeeOtherGuests != null) 'guestsCanSeeOtherGuests': guestsCanSeeOtherGuests,
+      if (hangoutLink != null) 'hangoutLink': hangoutLink,
+      if (htmlLink != null) 'htmlLink': htmlLink,
+      if (iCalUID != null) 'iCalUID': iCalUID,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (location != null) 'location': location,
+      if (locked != null) 'locked': locked,
+      if (organizer != null) 'organizer': organizer,
+      if (originalStartTime != null) 'originalStartTime': originalStartTime,
+      if (outOfOfficeProperties != null) 'outOfOfficeProperties': outOfOfficeProperties,
+      if (privateCopy != null) 'privateCopy': privateCopy,
+      if (recurrence != null) 'recurrence': recurrence,
+      if (recurringEventId != null) 'recurringEventId': recurringEventId,
+      if (reminders != null) 'reminders': reminders,
+      if (sequence != null) 'sequence': sequence,
+      if (source != null) 'source': source,
+      if (start != null) 'start': start,
+      if (status != null) 'status': status,
+      if (summary != null) 'summary': summary,
+      if (transparency != null) 'transparency': transparency,
+      if (updated?.toUtc().toIso8601String() case final v?) 'updated': v,
+      if (visibility != null) 'visibility': visibility,
+      if (workingLocationProperties != null) 'workingLocationProperties': workingLocationProperties,
     };
   }
 }
@@ -5051,11 +4985,11 @@ class EventAttachment {
     final mimeType = this.mimeType;
     final title = this.title;
     return {
-      'fileId': ?fileId,
-      'fileUrl': ?fileUrl,
-      'iconLink': ?iconLink,
-      'mimeType': ?mimeType,
-      'title': ?title,
+      if (fileId != null) 'fileId': fileId,
+      if (fileUrl != null) 'fileUrl': fileUrl,
+      if (iconLink != null) 'iconLink': iconLink,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -5177,17 +5111,17 @@ class EventAttendee {
     final responseStatus = this.responseStatus;
     final self = this.self;
     return {
-      'additionalGuests': ?additionalGuests,
-      'asyncOperation': ?asyncOperation,
-      'comment': ?comment,
-      'displayName': ?displayName,
-      'email': ?email,
-      'id': ?id,
-      'optional': ?optional,
-      'organizer': ?organizer,
-      'resource': ?resource,
-      'responseStatus': ?responseStatus,
-      'self': ?self,
+      if (additionalGuests != null) 'additionalGuests': additionalGuests,
+      if (asyncOperation != null) 'asyncOperation': asyncOperation,
+      if (comment != null) 'comment': comment,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (id != null) 'id': id,
+      if (optional != null) 'optional': optional,
+      if (organizer != null) 'organizer': organizer,
+      if (resource != null) 'resource': resource,
+      if (responseStatus != null) 'responseStatus': responseStatus,
+      if (self != null) 'self': self,
     };
   }
 }
@@ -5234,9 +5168,9 @@ class EventBirthdayProperties {
     final customTypeName = this.customTypeName;
     final type = this.type;
     return {
-      'contact': ?contact,
-      'customTypeName': ?customTypeName,
-      'type': ?type,
+      if (contact != null) 'contact': contact,
+      if (customTypeName != null) 'customTypeName': customTypeName,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5277,11 +5211,9 @@ class EventDateTime {
     final dateTime = this.dateTime;
     final timeZone = this.timeZone;
     return {
-      'date': ?date == null
-          ? null
-          : "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
-      'dateTime': ?dateTime?.toUtc().toIso8601String(),
-      'timeZone': ?timeZone,
+      if (date != null) 'date': "${date.year.toString().padLeft(4, '0')}-${date.month.toString().padLeft(2, '0')}-${date.day.toString().padLeft(2, '0')}",
+      if (dateTime?.toUtc().toIso8601String() case final v?) 'dateTime': v,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -5324,9 +5256,9 @@ class EventFocusTimeProperties {
     final chatStatus = this.chatStatus;
     final declineMessage = this.declineMessage;
     return {
-      'autoDeclineMode': ?autoDeclineMode,
-      'chatStatus': ?chatStatus,
-      'declineMessage': ?declineMessage,
+      if (autoDeclineMode != null) 'autoDeclineMode': autoDeclineMode,
+      if (chatStatus != null) 'chatStatus': chatStatus,
+      if (declineMessage != null) 'declineMessage': declineMessage,
     };
   }
 }
@@ -5364,7 +5296,7 @@ class EventLabel {
     final backgroundColor = this.backgroundColor;
     final id = this.id;
     final name = this.name;
-    return {'backgroundColor': ?backgroundColor, 'id': ?id, 'name': ?name};
+    return {if (backgroundColor != null) 'backgroundColor': backgroundColor, if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -5395,8 +5327,8 @@ class EventOutOfOfficeProperties {
     final autoDeclineMode = this.autoDeclineMode;
     final declineMessage = this.declineMessage;
     return {
-      'autoDeclineMode': ?autoDeclineMode,
-      'declineMessage': ?declineMessage,
+      if (autoDeclineMode != null) 'autoDeclineMode': autoDeclineMode,
+      if (declineMessage != null) 'declineMessage': declineMessage,
     };
   }
 }
@@ -5428,7 +5360,7 @@ class EventReminder {
   core.Map<core.String, core.dynamic> toJson() {
     final method = this.method;
     final minutes = this.minutes;
-    return {'method': ?method, 'minutes': ?minutes};
+    return {if (method != null) 'method': method, if (minutes != null) 'minutes': minutes};
   }
 }
 
@@ -5444,7 +5376,7 @@ class EventWorkingLocationPropertiesCustomLocation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final label = this.label;
-    return {'label': ?label};
+    return {if (label != null) 'label': label};
   }
 }
 
@@ -5495,11 +5427,11 @@ class EventWorkingLocationPropertiesOfficeLocation {
     final floorSectionId = this.floorSectionId;
     final label = this.label;
     return {
-      'buildingId': ?buildingId,
-      'deskId': ?deskId,
-      'floorId': ?floorId,
-      'floorSectionId': ?floorSectionId,
-      'label': ?label,
+      if (buildingId != null) 'buildingId': buildingId,
+      if (deskId != null) 'deskId': deskId,
+      if (floorId != null) 'floorId': floorId,
+      if (floorSectionId != null) 'floorSectionId': floorSectionId,
+      if (label != null) 'label': label,
     };
   }
 }
@@ -5557,10 +5489,10 @@ class EventWorkingLocationProperties {
     final officeLocation = this.officeLocation;
     final type = this.type;
     return {
-      'customLocation': ?customLocation,
-      'homeOffice': ?homeOffice,
-      'officeLocation': ?officeLocation,
-      'type': ?type,
+      if (customLocation != null) 'customLocation': customLocation,
+      if (homeOffice != null) 'homeOffice': homeOffice,
+      if (officeLocation != null) 'officeLocation': officeLocation,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5691,17 +5623,17 @@ class Events {
     final timeZone = this.timeZone;
     final updated = this.updated;
     return {
-      'accessRole': ?accessRole,
-      'defaultReminders': ?defaultReminders,
-      'description': ?description,
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
-      'summary': ?summary,
-      'timeZone': ?timeZone,
-      'updated': ?updated?.toUtc().toIso8601String(),
+      if (accessRole != null) 'accessRole': accessRole,
+      if (defaultReminders != null) 'defaultReminders': defaultReminders,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
+      if (summary != null) 'summary': summary,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (updated?.toUtc().toIso8601String() case final v?) 'updated': v,
     };
   }
 }
@@ -5735,7 +5667,7 @@ class FreeBusyCalendar {
   core.Map<core.String, core.dynamic> toJson() {
     final busy = this.busy;
     final errors = this.errors;
-    return {'busy': ?busy, 'errors': ?errors};
+    return {if (busy != null) 'busy': busy, if (errors != null) 'errors': errors};
   }
 }
 
@@ -5764,7 +5696,7 @@ class FreeBusyGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final calendars = this.calendars;
     final errors = this.errors;
-    return {'calendars': ?calendars, 'errors': ?errors};
+    return {if (calendars != null) 'calendars': calendars, if (errors != null) 'errors': errors};
   }
 }
 
@@ -5832,12 +5764,12 @@ class FreeBusyRequest {
     final timeMin = this.timeMin;
     final timeZone = this.timeZone;
     return {
-      'calendarExpansionMax': ?calendarExpansionMax,
-      'groupExpansionMax': ?groupExpansionMax,
-      'items': ?items,
-      'timeMax': ?timeMax?.toUtc().toIso8601String(),
-      'timeMin': ?timeMin?.toUtc().toIso8601String(),
-      'timeZone': ?timeZone,
+      if (calendarExpansionMax != null) 'calendarExpansionMax': calendarExpansionMax,
+      if (groupExpansionMax != null) 'groupExpansionMax': groupExpansionMax,
+      if (items != null) 'items': items,
+      if (timeMax?.toUtc().toIso8601String() case final v?) 'timeMax': v,
+      if (timeMin?.toUtc().toIso8601String() case final v?) 'timeMin': v,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -5853,7 +5785,7 @@ class FreeBusyRequestItem {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -5916,11 +5848,11 @@ class FreeBusyResponse {
     final timeMax = this.timeMax;
     final timeMin = this.timeMin;
     return {
-      'calendars': ?calendars,
-      'groups': ?groups,
-      'kind': ?kind,
-      'timeMax': ?timeMax?.toUtc().toIso8601String(),
-      'timeMin': ?timeMin?.toUtc().toIso8601String(),
+      if (calendars != null) 'calendars': calendars,
+      if (groups != null) 'groups': groups,
+      if (kind != null) 'kind': kind,
+      if (timeMax?.toUtc().toIso8601String() case final v?) 'timeMax': v,
+      if (timeMin?.toUtc().toIso8601String() case final v?) 'timeMin': v,
     };
   }
 }
@@ -5950,7 +5882,7 @@ class LabelProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final eventLabels = this.eventLabels;
-    return {'eventLabels': ?eventLabels};
+    return {if (eventLabels != null) 'eventLabels': eventLabels};
   }
 }
 
@@ -5985,7 +5917,7 @@ class Setting {
     final id = this.id;
     final kind = this.kind;
     final value = this.value;
-    return {'etag': ?etag, 'id': ?id, 'kind': ?kind, 'value': ?value};
+    return {if (etag != null) 'etag': etag, if (id != null) 'id': id, if (kind != null) 'kind': kind, if (value != null) 'value': value};
   }
 }
 
@@ -6042,11 +5974,11 @@ class Settings {
     final nextPageToken = this.nextPageToken;
     final nextSyncToken = this.nextSyncToken;
     return {
-      'etag': ?etag,
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'nextSyncToken': ?nextSyncToken,
+      if (etag != null) 'etag': etag,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (nextSyncToken != null) 'nextSyncToken': nextSyncToken,
     };
   }
 }
@@ -6074,8 +6006,8 @@ class TimePeriod {
     final end = this.end;
     final start = this.start;
     return {
-      'end': ?end?.toUtc().toIso8601String(),
-      'start': ?start?.toUtc().toIso8601String(),
+      if (end?.toUtc().toIso8601String() case final v?) 'end': v,
+      if (start?.toUtc().toIso8601String() case final v?) 'start': v,
     };
   }
 }

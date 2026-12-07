@@ -34,12 +34,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides polling places, early vote locations, contest data, election
@@ -86,8 +86,8 @@ class DivisionsResource {
   async.Future<CivicinfoApiprotosV2DivisionByAddressResponse>
   queryDivisionByAddress({core.String? address, core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'address': ?address == null ? null : [address],
-      'fields': ?$fields == null ? null : [$fields],
+      if (address != null) 'address': [address],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'civicinfo/v2/divisionsByAddress';
@@ -127,8 +127,8 @@ class DivisionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'civicinfo/v2/divisions';
@@ -171,10 +171,8 @@ class ElectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'productionDataOnly': ?productionDataOnly == null
-          ? null
-          : ['${productionDataOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (productionDataOnly != null) 'productionDataOnly': ['${productionDataOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'civicinfo/v2/elections';
@@ -234,16 +232,12 @@ class ElectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'address': ?address == null ? null : [address],
-      'electionId': ?electionId == null ? null : [electionId],
-      'officialOnly': ?officialOnly == null ? null : ['${officialOnly}'],
-      'productionDataOnly': ?productionDataOnly == null
-          ? null
-          : ['${productionDataOnly}'],
-      'returnAllAvailableData': ?returnAllAvailableData == null
-          ? null
-          : ['${returnAllAvailableData}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (address != null) 'address': [address],
+      if (electionId != null) 'electionId': [electionId],
+      if (officialOnly != null) 'officialOnly': ['${officialOnly}'],
+      if (productionDataOnly != null) 'productionDataOnly': ['${productionDataOnly}'],
+      if (returnAllAvailableData != null) 'returnAllAvailableData': ['${returnAllAvailableData}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'civicinfo/v2/voterinfo';
@@ -291,7 +285,7 @@ class CivicinfoApiprotosV2DivisionByAddressResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final divisions = this.divisions;
     final normalizedInput = this.normalizedInput;
-    return {'divisions': ?divisions, 'normalizedInput': ?normalizedInput};
+    return {if (divisions != null) 'divisions': divisions, if (normalizedInput != null) 'normalizedInput': normalizedInput};
   }
 }
 
@@ -320,7 +314,7 @@ class CivicinfoApiprotosV2DivisionSearchResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final results = this.results;
-    return {'kind': ?kind, 'results': ?results};
+    return {if (kind != null) 'kind': kind, if (results != null) 'results': results};
   }
 }
 
@@ -360,7 +354,7 @@ class CivicinfoApiprotosV2DivisionSearchResult {
     final aliases = this.aliases;
     final name = this.name;
     final ocdId = this.ocdId;
-    return {'aliases': ?aliases, 'name': ?name, 'ocdId': ?ocdId};
+    return {if (aliases != null) 'aliases': aliases, if (name != null) 'name': name, if (ocdId != null) 'ocdId': ocdId};
   }
 }
 
@@ -391,7 +385,7 @@ class CivicinfoApiprotosV2ElectionsQueryResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final elections = this.elections;
     final kind = this.kind;
-    return {'elections': ?elections, 'kind': ?kind};
+    return {if (elections != null) 'elections': elections, if (kind != null) 'kind': kind};
   }
 }
 
@@ -550,18 +544,18 @@ class CivicinfoApiprotosV2VoterInfoResponse {
     final precincts = this.precincts;
     final state = this.state;
     return {
-      'contests': ?contests,
-      'dropOffLocations': ?dropOffLocations,
-      'earlyVoteSites': ?earlyVoteSites,
-      'election': ?election,
-      'kind': ?kind,
-      'mailOnly': ?mailOnly,
-      'normalizedInput': ?normalizedInput,
-      'otherElections': ?otherElections,
-      'pollingLocations': ?pollingLocations,
-      'precinctId': ?precinctId,
-      'precincts': ?precincts,
-      'state': ?state,
+      if (contests != null) 'contests': contests,
+      if (dropOffLocations != null) 'dropOffLocations': dropOffLocations,
+      if (earlyVoteSites != null) 'earlyVoteSites': earlyVoteSites,
+      if (election != null) 'election': election,
+      if (kind != null) 'kind': kind,
+      if (mailOnly != null) 'mailOnly': mailOnly,
+      if (normalizedInput != null) 'normalizedInput': normalizedInput,
+      if (otherElections != null) 'otherElections': otherElections,
+      if (pollingLocations != null) 'pollingLocations': pollingLocations,
+      if (precinctId != null) 'precinctId': precinctId,
+      if (precincts != null) 'precincts': precincts,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -623,10 +617,10 @@ class CivicinfoSchemaV2AdministrationRegion {
     final name = this.name;
     final sources = this.sources;
     return {
-      'electionAdministrationBody': ?electionAdministrationBody,
-      'local_jurisdiction': ?localJurisdiction,
-      'name': ?name,
-      'sources': ?sources,
+      if (electionAdministrationBody != null) 'electionAdministrationBody': electionAdministrationBody,
+      if (localJurisdiction != null) 'local_jurisdiction': localJurisdiction,
+      if (name != null) 'name': name,
+      if (sources != null) 'sources': sources,
     };
   }
 }
@@ -762,22 +756,21 @@ class CivicinfoSchemaV2AdministrativeBody {
     final voterServices = this.voterServices;
     final votingLocationFinderUrl = this.votingLocationFinderUrl;
     return {
-      'absenteeVotingInfoUrl': ?absenteeVotingInfoUrl,
-      'ballotInfoUrl': ?ballotInfoUrl,
-      'correspondenceAddress': ?correspondenceAddress,
-      'electionInfoUrl': ?electionInfoUrl,
-      'electionNoticeText': ?electionNoticeText,
-      'electionNoticeUrl': ?electionNoticeUrl,
-      'electionOfficials': ?electionOfficials,
-      'electionRegistrationConfirmationUrl':
-          ?electionRegistrationConfirmationUrl,
-      'electionRegistrationUrl': ?electionRegistrationUrl,
-      'electionRulesUrl': ?electionRulesUrl,
-      'hoursOfOperation': ?hoursOfOperation,
-      'name': ?name,
-      'physicalAddress': ?physicalAddress,
-      'voter_services': ?voterServices,
-      'votingLocationFinderUrl': ?votingLocationFinderUrl,
+      if (absenteeVotingInfoUrl != null) 'absenteeVotingInfoUrl': absenteeVotingInfoUrl,
+      if (ballotInfoUrl != null) 'ballotInfoUrl': ballotInfoUrl,
+      if (correspondenceAddress != null) 'correspondenceAddress': correspondenceAddress,
+      if (electionInfoUrl != null) 'electionInfoUrl': electionInfoUrl,
+      if (electionNoticeText != null) 'electionNoticeText': electionNoticeText,
+      if (electionNoticeUrl != null) 'electionNoticeUrl': electionNoticeUrl,
+      if (electionOfficials != null) 'electionOfficials': electionOfficials,
+      if (electionRegistrationConfirmationUrl != null) 'electionRegistrationConfirmationUrl': electionRegistrationConfirmationUrl,
+      if (electionRegistrationUrl != null) 'electionRegistrationUrl': electionRegistrationUrl,
+      if (electionRulesUrl != null) 'electionRulesUrl': electionRulesUrl,
+      if (hoursOfOperation != null) 'hoursOfOperation': hoursOfOperation,
+      if (name != null) 'name': name,
+      if (physicalAddress != null) 'physicalAddress': physicalAddress,
+      if (voterServices != null) 'voter_services': voterServices,
+      if (votingLocationFinderUrl != null) 'votingLocationFinderUrl': votingLocationFinderUrl,
     };
   }
 }
@@ -851,14 +844,14 @@ class CivicinfoSchemaV2Candidate {
     final phone = this.phone;
     final photoUrl = this.photoUrl;
     return {
-      'candidateUrl': ?candidateUrl,
-      'channels': ?channels,
-      'email': ?email,
-      'name': ?name,
-      'orderOnBallot': ?orderOnBallot,
-      'party': ?party,
-      'phone': ?phone,
-      'photoUrl': ?photoUrl,
+      if (candidateUrl != null) 'candidateUrl': candidateUrl,
+      if (channels != null) 'channels': channels,
+      if (email != null) 'email': email,
+      if (name != null) 'name': name,
+      if (orderOnBallot != null) 'orderOnBallot': orderOnBallot,
+      if (party != null) 'party': party,
+      if (phone != null) 'phone': phone,
+      if (photoUrl != null) 'photoUrl': photoUrl,
     };
   }
 }
@@ -886,7 +879,7 @@ class CivicinfoSchemaV2Channel {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final type = this.type;
-    return {'id': ?id, 'type': ?type};
+    return {if (id != null) 'id': id, if (type != null) 'type': type};
   }
 }
 
@@ -1114,30 +1107,30 @@ class CivicinfoSchemaV2Contest {
     final special = this.special;
     final type = this.type;
     return {
-      'ballotPlacement': ?ballotPlacement,
-      'ballotTitle': ?ballotTitle,
-      'candidates': ?candidates,
-      'district': ?district,
-      'electorateSpecifications': ?electorateSpecifications,
-      'level': ?level,
-      'numberElected': ?numberElected,
-      'numberVotingFor': ?numberVotingFor,
-      'office': ?office,
-      'primaryParties': ?primaryParties,
-      'referendumBallotResponses': ?referendumBallotResponses,
-      'referendumBrief': ?referendumBrief,
-      'referendumConStatement': ?referendumConStatement,
-      'referendumEffectOfAbstain': ?referendumEffectOfAbstain,
-      'referendumPassageThreshold': ?referendumPassageThreshold,
-      'referendumProStatement': ?referendumProStatement,
-      'referendumSubtitle': ?referendumSubtitle,
-      'referendumText': ?referendumText,
-      'referendumTitle': ?referendumTitle,
-      'referendumUrl': ?referendumUrl,
-      'roles': ?roles,
-      'sources': ?sources,
-      'special': ?special,
-      'type': ?type,
+      if (ballotPlacement != null) 'ballotPlacement': ballotPlacement,
+      if (ballotTitle != null) 'ballotTitle': ballotTitle,
+      if (candidates != null) 'candidates': candidates,
+      if (district != null) 'district': district,
+      if (electorateSpecifications != null) 'electorateSpecifications': electorateSpecifications,
+      if (level != null) 'level': level,
+      if (numberElected != null) 'numberElected': numberElected,
+      if (numberVotingFor != null) 'numberVotingFor': numberVotingFor,
+      if (office != null) 'office': office,
+      if (primaryParties != null) 'primaryParties': primaryParties,
+      if (referendumBallotResponses != null) 'referendumBallotResponses': referendumBallotResponses,
+      if (referendumBrief != null) 'referendumBrief': referendumBrief,
+      if (referendumConStatement != null) 'referendumConStatement': referendumConStatement,
+      if (referendumEffectOfAbstain != null) 'referendumEffectOfAbstain': referendumEffectOfAbstain,
+      if (referendumPassageThreshold != null) 'referendumPassageThreshold': referendumPassageThreshold,
+      if (referendumProStatement != null) 'referendumProStatement': referendumProStatement,
+      if (referendumSubtitle != null) 'referendumSubtitle': referendumSubtitle,
+      if (referendumText != null) 'referendumText': referendumText,
+      if (referendumTitle != null) 'referendumTitle': referendumTitle,
+      if (referendumUrl != null) 'referendumUrl': referendumUrl,
+      if (roles != null) 'roles': roles,
+      if (sources != null) 'sources': sources,
+      if (special != null) 'special': special,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1192,11 +1185,11 @@ class CivicinfoSchemaV2Election {
     final ocdDivisionId = this.ocdDivisionId;
     final shapeLookupBehavior = this.shapeLookupBehavior;
     return {
-      'electionDay': ?electionDay,
-      'id': ?id,
-      'name': ?name,
-      'ocdDivisionId': ?ocdDivisionId,
-      'shapeLookupBehavior': ?shapeLookupBehavior,
+      if (electionDay != null) 'electionDay': electionDay,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (ocdDivisionId != null) 'ocdDivisionId': ocdDivisionId,
+      if (shapeLookupBehavior != null) 'shapeLookupBehavior': shapeLookupBehavior,
     };
   }
 }
@@ -1242,11 +1235,11 @@ class CivicinfoSchemaV2ElectionOfficial {
     final officePhoneNumber = this.officePhoneNumber;
     final title = this.title;
     return {
-      'emailAddress': ?emailAddress,
-      'faxNumber': ?faxNumber,
-      'name': ?name,
-      'officePhoneNumber': ?officePhoneNumber,
-      'title': ?title,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (faxNumber != null) 'faxNumber': faxNumber,
+      if (name != null) 'name': name,
+      if (officePhoneNumber != null) 'officePhoneNumber': officePhoneNumber,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1297,7 +1290,7 @@ class CivicinfoSchemaV2ElectoralDistrict {
     final id = this.id;
     final name = this.name;
     final scope = this.scope;
-    return {'id': ?id, 'name': ?name, 'scope': ?scope};
+    return {if (id != null) 'id': id, if (name != null) 'name': name, if (scope != null) 'scope': scope};
   }
 }
 
@@ -1347,9 +1340,9 @@ class CivicinfoSchemaV2GeographicDivision {
     final name = this.name;
     final officeIndices = this.officeIndices;
     return {
-      'alsoKnownAs': ?alsoKnownAs,
-      'name': ?name,
-      'officeIndices': ?officeIndices,
+      if (alsoKnownAs != null) 'alsoKnownAs': alsoKnownAs,
+      if (name != null) 'name': name,
+      if (officeIndices != null) 'officeIndices': officeIndices,
     };
   }
 }
@@ -1453,16 +1446,16 @@ class CivicinfoSchemaV2PollingLocation {
     final startDate = this.startDate;
     final voterServices = this.voterServices;
     return {
-      'address': ?address,
-      'endDate': ?endDate,
-      'latitude': ?latitude,
-      'longitude': ?longitude,
-      'name': ?name,
-      'notes': ?notes,
-      'pollingHours': ?pollingHours,
-      'sources': ?sources,
-      'startDate': ?startDate,
-      'voterServices': ?voterServices,
+      if (address != null) 'address': address,
+      if (endDate != null) 'endDate': endDate,
+      if (latitude != null) 'latitude': latitude,
+      if (longitude != null) 'longitude': longitude,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (pollingHours != null) 'pollingHours': pollingHours,
+      if (sources != null) 'sources': sources,
+      if (startDate != null) 'startDate': startDate,
+      if (voterServices != null) 'voterServices': voterServices,
     };
   }
 }
@@ -1590,20 +1583,20 @@ class CivicinfoSchemaV2Precinct {
     final splitName = this.splitName;
     final ward = this.ward;
     return {
-      'administrationRegionId': ?administrationRegionId,
-      'contestId': ?contestId,
-      'datasetId': ?datasetId,
-      'earlyVoteSiteId': ?earlyVoteSiteId,
-      'electoralDistrictId': ?electoralDistrictId,
-      'id': ?id,
-      'mailOnly': ?mailOnly,
-      'name': ?name,
-      'number': ?number,
-      'ocdId': ?ocdId,
-      'pollingLocationId': ?pollingLocationId,
-      'spatialBoundaryId': ?spatialBoundaryId,
-      'splitName': ?splitName,
-      'ward': ?ward,
+      if (administrationRegionId != null) 'administrationRegionId': administrationRegionId,
+      if (contestId != null) 'contestId': contestId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (earlyVoteSiteId != null) 'earlyVoteSiteId': earlyVoteSiteId,
+      if (electoralDistrictId != null) 'electoralDistrictId': electoralDistrictId,
+      if (id != null) 'id': id,
+      if (mailOnly != null) 'mailOnly': mailOnly,
+      if (name != null) 'name': name,
+      if (number != null) 'number': number,
+      if (ocdId != null) 'ocdId': ocdId,
+      if (pollingLocationId != null) 'pollingLocationId': pollingLocationId,
+      if (spatialBoundaryId != null) 'spatialBoundaryId': spatialBoundaryId,
+      if (splitName != null) 'splitName': splitName,
+      if (ward != null) 'ward': ward,
     };
   }
 }
@@ -1668,14 +1661,14 @@ class CivicinfoSchemaV2SimpleAddressType {
     final state = this.state;
     final zip = this.zip;
     return {
-      'addressLine': ?addressLine,
-      'city': ?city,
-      'line1': ?line1,
-      'line2': ?line2,
-      'line3': ?line3,
-      'locationName': ?locationName,
-      'state': ?state,
-      'zip': ?zip,
+      if (addressLine != null) 'addressLine': addressLine,
+      if (city != null) 'city': city,
+      if (line1 != null) 'line1': line1,
+      if (line2 != null) 'line2': line2,
+      if (line3 != null) 'line3': line3,
+      if (locationName != null) 'locationName': locationName,
+      if (state != null) 'state': state,
+      if (zip != null) 'zip': zip,
     };
   }
 }
@@ -1699,6 +1692,6 @@ class CivicinfoSchemaV2Source {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final official = this.official;
-    return {'name': ?name, 'official': ?official};
+    return {if (name != null) 'name': name, if (official != null) 'official': official};
   }
 }

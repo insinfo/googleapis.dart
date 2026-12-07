@@ -98,11 +98,11 @@ class $AccessPolicy {
     final scopes = this.scopes;
     final title = this.title;
     return {
-      'etag': ?etag,
-      'name': ?name,
-      'parent': ?parent,
-      'scopes': ?scopes,
-      'title': ?title,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (parent != null) 'parent': parent,
+      if (scopes != null) 'scopes': scopes,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -129,7 +129,7 @@ class $ActionParameter {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -171,7 +171,7 @@ class $AdSize {
     final height = this.height;
     final type = this.type;
     final width = this.width;
-    return {'height': ?height, 'type': ?type, 'width': ?width};
+    return {if (height != null) 'height': height, if (type != null) 'type': type, if (width != null) 'width': width};
   }
 }
 
@@ -197,7 +197,7 @@ class $AddRequestHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final value = this.value;
-    return {'key': ?key, 'value': ?value};
+    return {if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -252,10 +252,10 @@ class $AddressPool {
     final manualAssign = this.manualAssign;
     final pool = this.pool;
     return {
-      'addresses': ?addresses,
-      'avoidBuggyIps': ?avoidBuggyIps,
-      'manualAssign': ?manualAssign,
-      'pool': ?pool,
+      if (addresses != null) 'addresses': addresses,
+      if (avoidBuggyIps != null) 'avoidBuggyIps': avoidBuggyIps,
+      if (manualAssign != null) 'manualAssign': manualAssign,
+      if (pool != null) 'pool': pool,
     };
   }
 }
@@ -289,7 +289,7 @@ class $AgentRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final agentContent = this.agentContent;
     final agentUri = this.agentUri;
-    return {'agentContent': ?agentContent, 'agentUri': ?agentUri};
+    return {if (agentContent != null) 'agentContent': agentContent, if (agentUri != null) 'agentUri': agentUri};
   }
 }
 
@@ -322,7 +322,7 @@ class $AgentTransfer {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final targetAgent = this.targetAgent;
-    return {'displayName': ?displayName, 'targetAgent': ?targetAgent};
+    return {if (displayName != null) 'displayName': displayName, if (targetAgent != null) 'targetAgent': targetAgent};
   }
 }
 
@@ -354,7 +354,7 @@ class $AliasContext {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final name = this.name;
-    return {'kind': ?kind, 'name': ?name};
+    return {if (kind != null) 'kind': kind, if (name != null) 'name': name};
   }
 }
 
@@ -389,7 +389,7 @@ class $AllowedLocations {
   core.Map<core.String, core.dynamic> toJson() {
     final encodedLocations = this.encodedLocations;
     final locations = this.locations;
-    return {'encodedLocations': ?encodedLocations, 'locations': ?locations};
+    return {if (encodedLocations != null) 'encodedLocations': encodedLocations, if (locations != null) 'locations': locations};
   }
 }
 
@@ -411,7 +411,7 @@ class $AnalysisCompleted {
 
   core.Map<core.String, core.dynamic> toJson() {
     final analysisType = this.analysisType;
-    return {'analysisType': ?analysisType};
+    return {if (analysisType != null) 'analysisType': analysisType};
   }
 }
 
@@ -435,7 +435,7 @@ class $ApprovalRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
-    return {'message': ?message};
+    return {if (message != null) 'message': message};
   }
 }
 
@@ -465,7 +465,7 @@ class $Arguments00 {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final language = this.language;
-    return {'code': ?code, 'language': ?language};
+    return {if (code != null) 'code': code, if (language != null) 'language': language};
   }
 }
 
@@ -488,7 +488,7 @@ class $Arguments01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final queries = this.queries;
-    return {'queries': ?queries};
+    return {if (queries != null) 'queries': queries};
   }
 }
 
@@ -511,7 +511,7 @@ class $Arguments02 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final queries = this.queries;
-    return {'queries': ?queries};
+    return {if (queries != null) 'queries': queries};
   }
 }
 
@@ -534,7 +534,7 @@ class $Arguments03 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final urls = this.urls;
-    return {'urls': ?urls};
+    return {if (urls != null) 'urls': urls};
   }
 }
 
@@ -575,7 +575,7 @@ class $Artifact {
     final checksum = this.checksum;
     final id = this.id;
     final names = this.names;
-    return {'checksum': ?checksum, 'id': ?id, 'names': ?names};
+    return {if (checksum != null) 'checksum': checksum, if (id != null) 'id': id, if (names != null) 'names': names};
   }
 }
 
@@ -603,7 +603,7 @@ class $ArtifactsGcsSource {
   core.Map<core.String, core.dynamic> toJson() {
     final uris = this.uris;
     final useWildcards = this.useWildcards;
-    return {'uris': ?uris, 'useWildcards': ?useWildcards};
+    return {if (uris != null) 'uris': uris, if (useWildcards != null) 'useWildcards': useWildcards};
   }
 }
 
@@ -686,7 +686,7 @@ class $AuditLogConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final exemptedMembers = this.exemptedMembers;
     final logType = this.logType;
-    return {'exemptedMembers': ?exemptedMembers, 'logType': ?logType};
+    return {if (exemptedMembers != null) 'exemptedMembers': exemptedMembers, if (logType != null) 'logType': logType};
   }
 }
 
@@ -726,7 +726,7 @@ class $AuthRequirement {
   core.Map<core.String, core.dynamic> toJson() {
     final audiences = this.audiences;
     final providerId = this.providerId;
-    return {'audiences': ?audiences, 'providerId': ?providerId};
+    return {if (audiences != null) 'audiences': audiences, if (providerId != null) 'providerId': providerId};
   }
 }
 
@@ -746,7 +746,7 @@ class $AutoRetrievalInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final appSignatureHash = this.appSignatureHash;
-    return {'appSignatureHash': ?appSignatureHash};
+    return {if (appSignatureHash != null) 'appSignatureHash': appSignatureHash};
   }
 }
 
@@ -783,7 +783,7 @@ class $AvroConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final useTopicSchema = this.useTopicSchema;
     final writeMetadata = this.writeMetadata;
-    return {'useTopicSchema': ?useTopicSchema, 'writeMetadata': ?writeMetadata};
+    return {if (useTopicSchema != null) 'useTopicSchema': useTopicSchema, if (writeMetadata != null) 'writeMetadata': writeMetadata};
   }
 }
 
@@ -821,10 +821,10 @@ class $BaseImage {
     final registry = this.registry;
     final repository = this.repository;
     return {
-      'layerCount': ?layerCount,
-      'name': ?name,
-      'registry': ?registry,
-      'repository': ?repository,
+      if (layerCount != null) 'layerCount': layerCount,
+      if (name != null) 'name': name,
+      if (registry != null) 'registry': registry,
+      if (repository != null) 'repository': repository,
     };
   }
 }
@@ -869,9 +869,9 @@ class $BgpPeerConfig {
     final controlPlaneNodes = this.controlPlaneNodes;
     final ipAddress = this.ipAddress;
     return {
-      'asn': ?asn,
-      'controlPlaneNodes': ?controlPlaneNodes,
-      'ipAddress': ?ipAddress,
+      if (asn != null) 'asn': asn,
+      if (controlPlaneNodes != null) 'controlPlaneNodes': controlPlaneNodes,
+      if (ipAddress != null) 'ipAddress': ipAddress,
     };
   }
 }
@@ -910,7 +910,7 @@ class $Blob {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final mimeType = this.mimeType;
-    return {'data': ?data, 'mimeType': ?mimeType};
+    return {if (data != null) 'data': data, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -1028,13 +1028,13 @@ class $Blobstore2Info {
     final uploadFragmentListCreationInfo = this.uploadFragmentListCreationInfo;
     final uploadMetadataContainer = this.uploadMetadataContainer;
     return {
-      'blobGeneration': ?blobGeneration,
-      'blobId': ?blobId,
-      'downloadExternalReadToken': ?downloadExternalReadToken,
-      'downloadReadHandle': ?downloadReadHandle,
-      'readToken': ?readToken,
-      'uploadFragmentListCreationInfo': ?uploadFragmentListCreationInfo,
-      'uploadMetadataContainer': ?uploadMetadataContainer,
+      if (blobGeneration != null) 'blobGeneration': blobGeneration,
+      if (blobId != null) 'blobId': blobId,
+      if (downloadExternalReadToken != null) 'downloadExternalReadToken': downloadExternalReadToken,
+      if (downloadReadHandle != null) 'downloadReadHandle': downloadReadHandle,
+      if (readToken != null) 'readToken': readToken,
+      if (uploadFragmentListCreationInfo != null) 'uploadFragmentListCreationInfo': uploadFragmentListCreationInfo,
+      if (uploadMetadataContainer != null) 'uploadMetadataContainer': uploadMetadataContainer,
     };
   }
 }
@@ -1079,7 +1079,7 @@ class $BooleanPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enforced = this.enforced;
-    return {'enforced': ?enforced};
+    return {if (enforced != null) 'enforced': enforced};
   }
 }
 
@@ -1106,7 +1106,7 @@ class $BoostSpecConditionBoostSpecBoostControlSpecControlPoint {
   core.Map<core.String, core.dynamic> toJson() {
     final attributeValue = this.attributeValue;
     final boostAmount = this.boostAmount;
-    return {'attributeValue': ?attributeValue, 'boostAmount': ?boostAmount};
+    return {if (attributeValue != null) 'attributeValue': attributeValue, if (boostAmount != null) 'boostAmount': boostAmount};
   }
 }
 
@@ -1133,9 +1133,9 @@ class $BuildMetadata {
     final invocationId = this.invocationId;
     final startedOn = this.startedOn;
     return {
-      'finishedOn': ?finishedOn,
-      'invocationId': ?invocationId,
-      'startedOn': ?startedOn,
+      if (finishedOn != null) 'finishedOn': finishedOn,
+      if (invocationId != null) 'invocationId': invocationId,
+      if (startedOn != null) 'startedOn': startedOn,
     };
   }
 }
@@ -1159,7 +1159,7 @@ class $CISAKnownExploitedVulnerabilities {
 
   core.Map<core.String, core.dynamic> toJson() {
     final knownRansomwareCampaignUse = this.knownRansomwareCampaignUse;
-    return {'knownRansomwareCampaignUse': ?knownRansomwareCampaignUse};
+    return {if (knownRansomwareCampaignUse != null) 'knownRansomwareCampaignUse': knownRansomwareCampaignUse};
   }
 }
 
@@ -1467,28 +1467,26 @@ class $CVSS {
     final vulnerableSystemIntegrityImpact =
         this.vulnerableSystemIntegrityImpact;
     return {
-      'attackComplexity': ?attackComplexity,
-      'attackRequirements': ?attackRequirements,
-      'attackVector': ?attackVector,
-      'authentication': ?authentication,
-      'availabilityImpact': ?availabilityImpact,
-      'baseScore': ?baseScore,
-      'confidentialityImpact': ?confidentialityImpact,
-      'exploitMaturity': ?exploitMaturity,
-      'exploitabilityScore': ?exploitabilityScore,
-      'impactScore': ?impactScore,
-      'integrityImpact': ?integrityImpact,
-      'privilegesRequired': ?privilegesRequired,
-      'scope': ?scope,
-      'subsequentSystemAvailabilityImpact': ?subsequentSystemAvailabilityImpact,
-      'subsequentSystemConfidentialityImpact':
-          ?subsequentSystemConfidentialityImpact,
-      'subsequentSystemIntegrityImpact': ?subsequentSystemIntegrityImpact,
-      'userInteraction': ?userInteraction,
-      'vulnerableSystemAvailabilityImpact': ?vulnerableSystemAvailabilityImpact,
-      'vulnerableSystemConfidentialityImpact':
-          ?vulnerableSystemConfidentialityImpact,
-      'vulnerableSystemIntegrityImpact': ?vulnerableSystemIntegrityImpact,
+      if (attackComplexity != null) 'attackComplexity': attackComplexity,
+      if (attackRequirements != null) 'attackRequirements': attackRequirements,
+      if (attackVector != null) 'attackVector': attackVector,
+      if (authentication != null) 'authentication': authentication,
+      if (availabilityImpact != null) 'availabilityImpact': availabilityImpact,
+      if (baseScore != null) 'baseScore': baseScore,
+      if (confidentialityImpact != null) 'confidentialityImpact': confidentialityImpact,
+      if (exploitMaturity != null) 'exploitMaturity': exploitMaturity,
+      if (exploitabilityScore != null) 'exploitabilityScore': exploitabilityScore,
+      if (impactScore != null) 'impactScore': impactScore,
+      if (integrityImpact != null) 'integrityImpact': integrityImpact,
+      if (privilegesRequired != null) 'privilegesRequired': privilegesRequired,
+      if (scope != null) 'scope': scope,
+      if (subsequentSystemAvailabilityImpact != null) 'subsequentSystemAvailabilityImpact': subsequentSystemAvailabilityImpact,
+      if (subsequentSystemConfidentialityImpact != null) 'subsequentSystemConfidentialityImpact': subsequentSystemConfidentialityImpact,
+      if (subsequentSystemIntegrityImpact != null) 'subsequentSystemIntegrityImpact': subsequentSystemIntegrityImpact,
+      if (userInteraction != null) 'userInteraction': userInteraction,
+      if (vulnerableSystemAvailabilityImpact != null) 'vulnerableSystemAvailabilityImpact': vulnerableSystemAvailabilityImpact,
+      if (vulnerableSystemConfidentialityImpact != null) 'vulnerableSystemConfidentialityImpact': vulnerableSystemConfidentialityImpact,
+      if (vulnerableSystemIntegrityImpact != null) 'vulnerableSystemIntegrityImpact': vulnerableSystemIntegrityImpact,
     };
   }
 }
@@ -1516,7 +1514,7 @@ class $CaConnection {
     final caConnectionAdapterConfigReference =
         this.caConnectionAdapterConfigReference;
     return {
-      'caConnectionAdapterConfigReference': ?caConnectionAdapterConfigReference,
+      if (caConnectionAdapterConfigReference != null) 'caConnectionAdapterConfigReference': caConnectionAdapterConfigReference,
     };
   }
 }
@@ -1543,7 +1541,7 @@ class $Category {
   core.Map<core.String, core.dynamic> toJson() {
     final categoryId = this.categoryId;
     final name = this.name;
-    return {'categoryId': ?categoryId, 'name': ?name};
+    return {if (categoryId != null) 'categoryId': categoryId, if (name != null) 'name': name};
   }
 }
 
@@ -1563,7 +1561,7 @@ class $CdnPolicyBypassCacheOnRequestHeader {
 
   core.Map<core.String, core.dynamic> toJson() {
     final headerName = this.headerName;
-    return {'headerName': ?headerName};
+    return {if (headerName != null) 'headerName': headerName};
   }
 }
 
@@ -1595,7 +1593,7 @@ class $CdnPolicyNegativeCachingPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final code = this.code;
     final ttl = this.ttl;
-    return {'code': ?code, 'ttl': ?ttl};
+    return {if (code != null) 'code': code, if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -1619,7 +1617,7 @@ class $CertChain {
 
   core.Map<core.String, core.dynamic> toJson() {
     final certificates = this.certificates;
-    return {'certificates': ?certificates};
+    return {if (certificates != null) 'certificates': certificates};
   }
 }
 
@@ -1661,9 +1659,9 @@ class $CertificateChains {
     final googleCardCerts = this.googleCardCerts;
     final googlePartitionCerts = this.googlePartitionCerts;
     return {
-      'caviumCerts': ?caviumCerts,
-      'googleCardCerts': ?googleCardCerts,
-      'googlePartitionCerts': ?googlePartitionCerts,
+      if (caviumCerts != null) 'caviumCerts': caviumCerts,
+      if (googleCardCerts != null) 'googleCardCerts': googleCardCerts,
+      if (googlePartitionCerts != null) 'googlePartitionCerts': googlePartitionCerts,
     };
   }
 }
@@ -1738,13 +1736,13 @@ class $Certification {
     final validUntil = this.validUntil;
     final value = this.value;
     return {
-      'authority': ?authority,
-      'code': ?code,
-      'link': ?link,
-      'logo': ?logo,
-      'name': ?name,
-      'validUntil': ?validUntil,
-      'value': ?value,
+      if (authority != null) 'authority': authority,
+      if (code != null) 'code': code,
+      if (link != null) 'link': link,
+      if (logo != null) 'logo': logo,
+      if (name != null) 'name': name,
+      if (validUntil != null) 'validUntil': validUntil,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -1765,7 +1763,7 @@ class $ClusterOperationsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableApplicationLogs = this.enableApplicationLogs;
-    return {'enableApplicationLogs': ?enableApplicationLogs};
+    return {if (enableApplicationLogs != null) 'enableApplicationLogs': enableApplicationLogs};
   }
 }
 
@@ -1816,7 +1814,7 @@ class $Color {
     final blue = this.blue;
     final green = this.green;
     final red = this.red;
-    return {'alpha': ?alpha, 'blue': ?blue, 'green': ?green, 'red': ?red};
+    return {if (alpha != null) 'alpha': alpha, if (blue != null) 'blue': blue, if (green != null) 'green': green, if (red != null) 'red': red};
   }
 }
 
@@ -1874,12 +1872,12 @@ class $Command {
     final name = this.name;
     final waitFor = this.waitFor;
     return {
-      'args': ?args,
-      'dir': ?dir,
-      'env': ?env,
-      'id': ?id,
-      'name': ?name,
-      'waitFor': ?waitFor,
+      if (args != null) 'args': args,
+      if (dir != null) 'dir': dir,
+      if (env != null) 'env': env,
+      if (id != null) 'id': id,
+      if (name != null) 'name': name,
+      if (waitFor != null) 'waitFor': waitFor,
     };
   }
 }
@@ -1919,9 +1917,9 @@ class $Completeness {
     final environment = this.environment;
     final materials = this.materials;
     return {
-      'arguments': ?arguments,
-      'environment': ?environment,
-      'materials': ?materials,
+      if (arguments != null) 'arguments': arguments,
+      if (environment != null) 'environment': environment,
+      if (materials != null) 'materials': materials,
     };
   }
 }
@@ -1959,9 +1957,9 @@ class $ComplianceVersion {
     final cpeUri = this.cpeUri;
     final version = this.version;
     return {
-      'benchmarkDocument': ?benchmarkDocument,
-      'cpeUri': ?cpeUri,
-      'version': ?version,
+      if (benchmarkDocument != null) 'benchmarkDocument': benchmarkDocument,
+      if (cpeUri != null) 'cpeUri': cpeUri,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2000,8 +1998,8 @@ class $Compression {
     final compressionAlgorithm = this.compressionAlgorithm;
     final compressionMode = this.compressionMode;
     return {
-      'compressionAlgorithm': ?compressionAlgorithm,
-      'compressionMode': ?compressionMode,
+      if (compressionAlgorithm != null) 'compressionAlgorithm': compressionAlgorithm,
+      if (compressionMode != null) 'compressionMode': compressionMode,
     };
   }
 }
@@ -2043,7 +2041,7 @@ class $ComputationBasedMetricSpec {
   core.Map<core.String, core.dynamic> toJson() {
     final parameters = this.parameters;
     final type = this.type;
-    return {'parameters': ?parameters, 'type': ?type};
+    return {if (parameters != null) 'parameters': parameters, if (type != null) 'type': type};
   }
 }
 
@@ -2064,7 +2062,7 @@ class $ConditionExpectation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sqlExpression = this.sqlExpression;
-    return {'sqlExpression': ?sqlExpression};
+    return {if (sqlExpression != null) 'sqlExpression': sqlExpression};
   }
 }
 
@@ -2098,7 +2096,7 @@ class $Config00 {
   core.Map<core.String, core.dynamic> toJson() {
     final cloudRunJob = this.cloudRunJob;
     final timeout = this.timeout;
-    return {'cloudRunJob': ?cloudRunJob, 'timeout': ?timeout};
+    return {if (cloudRunJob != null) 'cloudRunJob': cloudRunJob, if (timeout != null) 'timeout': timeout};
   }
 }
 
@@ -2122,8 +2120,8 @@ class $Config01 {
     final allowlistDocument = this.allowlistDocument;
     final maxResultCount = this.maxResultCount;
     return {
-      'allowlistDocument': ?allowlistDocument,
-      'maxResultCount': ?maxResultCount,
+      if (allowlistDocument != null) 'allowlistDocument': allowlistDocument,
+      if (maxResultCount != null) 'maxResultCount': maxResultCount,
     };
   }
 }
@@ -2156,7 +2154,7 @@ class $ContactInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final email = this.email;
-    return {'displayName': ?displayName, 'email': ?email};
+    return {if (displayName != null) 'displayName': displayName, if (email != null) 'email': email};
   }
 }
 
@@ -2238,13 +2236,13 @@ class $ContentTypeInfo {
     final fromUrlPath = this.fromUrlPath;
     final fusionIdDetectionMetadata = this.fusionIdDetectionMetadata;
     return {
-      'bestGuess': ?bestGuess,
-      'fromBytes': ?fromBytes,
-      'fromFileName': ?fromFileName,
-      'fromFusionId': ?fromFusionId,
-      'fromHeader': ?fromHeader,
-      'fromUrlPath': ?fromUrlPath,
-      'fusionIdDetectionMetadata': ?fusionIdDetectionMetadata,
+      if (bestGuess != null) 'bestGuess': bestGuess,
+      if (fromBytes != null) 'fromBytes': fromBytes,
+      if (fromFileName != null) 'fromFileName': fromFileName,
+      if (fromFusionId != null) 'fromFusionId': fromFusionId,
+      if (fromHeader != null) 'fromHeader': fromHeader,
+      if (fromUrlPath != null) 'fromUrlPath': fromUrlPath,
+      if (fusionIdDetectionMetadata != null) 'fusionIdDetectionMetadata': fusionIdDetectionMetadata,
     };
   }
 }
@@ -2268,7 +2266,7 @@ class $ContextChildrenRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final childContexts = this.childContexts;
-    return {'childContexts': ?childContexts};
+    return {if (childContexts != null) 'childContexts': childContexts};
   }
 }
 
@@ -2299,8 +2297,8 @@ class $CriteriaTargeting {
     final excludedCriteriaIds = this.excludedCriteriaIds;
     final targetedCriteriaIds = this.targetedCriteriaIds;
     return {
-      'excludedCriteriaIds': ?excludedCriteriaIds,
-      'targetedCriteriaIds': ?targetedCriteriaIds,
+      if (excludedCriteriaIds != null) 'excludedCriteriaIds': excludedCriteriaIds,
+      if (targetedCriteriaIds != null) 'targetedCriteriaIds': targetedCriteriaIds,
     };
   }
 }
@@ -2328,7 +2326,7 @@ class $Criticality {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -2465,7 +2463,7 @@ class $CryptoKeyVersionTemplate {
   core.Map<core.String, core.dynamic> toJson() {
     final algorithm = this.algorithm;
     final protectionLevel = this.protectionLevel;
-    return {'algorithm': ?algorithm, 'protectionLevel': ?protectionLevel};
+    return {if (algorithm != null) 'algorithm': algorithm, if (protectionLevel != null) 'protectionLevel': protectionLevel};
   }
 }
 
@@ -2494,9 +2492,9 @@ class $CustomVariable {
     final value = this.value;
     final variable = this.variable;
     return {
-      'destinationReferences': ?destinationReferences,
-      'value': ?value,
-      'variable': ?variable,
+      if (destinationReferences != null) 'destinationReferences': destinationReferences,
+      if (value != null) 'value': value,
+      if (variable != null) 'variable': variable,
     };
   }
 }
@@ -2518,7 +2516,7 @@ class $DataLinkResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -2601,7 +2599,7 @@ class $Date {
     final day = this.day;
     final month = this.month;
     final year = this.year;
-    return {'day': ?day, 'month': ?month, 'year': ?year};
+    return {if (day != null) 'day': day, if (month != null) 'month': month, if (year != null) 'year': year};
   }
 }
 
@@ -2620,7 +2618,7 @@ class $DebugInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final formattedDebugInfo = this.formattedDebugInfo;
-    return {'formattedDebugInfo': ?formattedDebugInfo};
+    return {if (formattedDebugInfo != null) 'formattedDebugInfo': formattedDebugInfo};
   }
 }
 
@@ -2677,7 +2675,7 @@ class $Decimal {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -2703,7 +2701,7 @@ class $DeleteCommentReplyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final commentId = this.commentId;
     final postId = this.postId;
-    return {'commentId': ?commentId, 'postId': ?postId};
+    return {if (commentId != null) 'commentId': commentId, if (postId != null) 'postId': postId};
   }
 }
 
@@ -2723,7 +2721,7 @@ class $DeleteCommentRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final commentId = this.commentId;
-    return {'commentId': ?commentId};
+    return {if (commentId != null) 'commentId': commentId};
   }
 }
 
@@ -2769,7 +2767,7 @@ class $DelimitedKey {
   core.Map<core.String, core.dynamic> toJson() {
     final delimiter = this.delimiter;
     final keyFields = this.keyFields;
-    return {'delimiter': ?delimiter, 'keyFields': ?keyFields};
+    return {if (delimiter != null) 'delimiter': delimiter, if (keyFields != null) 'keyFields': keyFields};
   }
 }
 
@@ -2841,13 +2839,13 @@ class $DeploymentOccurrence {
     final undeployTime = this.undeployTime;
     final userEmail = this.userEmail;
     return {
-      'address': ?address,
-      'config': ?config,
-      'deployTime': ?deployTime,
-      'platform': ?platform,
-      'resourceUri': ?resourceUri,
-      'undeployTime': ?undeployTime,
-      'userEmail': ?userEmail,
+      if (address != null) 'address': address,
+      if (config != null) 'config': config,
+      if (deployTime != null) 'deployTime': deployTime,
+      if (platform != null) 'platform': platform,
+      if (resourceUri != null) 'resourceUri': resourceUri,
+      if (undeployTime != null) 'undeployTime': undeployTime,
+      if (userEmail != null) 'userEmail': userEmail,
     };
   }
 }
@@ -2881,8 +2879,8 @@ class $DestinationConfig {
     final maxConcurrentConnections = this.maxConcurrentConnections;
     final transactionTimeout = this.transactionTimeout;
     return {
-      'maxConcurrentConnections': ?maxConcurrentConnections,
-      'transactionTimeout': ?transactionTimeout,
+      if (maxConcurrentConnections != null) 'maxConcurrentConnections': maxConcurrentConnections,
+      if (transactionTimeout != null) 'transactionTimeout': transactionTimeout,
     };
   }
 }
@@ -2923,9 +2921,9 @@ class $DeveloperConnectConfig {
     final gitRepositoryLink = this.gitRepositoryLink;
     final revision = this.revision;
     return {
-      'dir': ?dir,
-      'gitRepositoryLink': ?gitRepositoryLink,
-      'revision': ?revision,
+      if (dir != null) 'dir': dir,
+      if (gitRepositoryLink != null) 'gitRepositoryLink': gitRepositoryLink,
+      if (revision != null) 'revision': revision,
     };
   }
 }
@@ -2953,8 +2951,8 @@ class $DiffVersionResponse {
     final objectSizeBytes = this.objectSizeBytes;
     final objectVersion = this.objectVersion;
     return {
-      'objectSizeBytes': ?objectSizeBytes,
-      'objectVersion': ?objectVersion,
+      if (objectSizeBytes != null) 'objectSizeBytes': objectSizeBytes,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -2977,7 +2975,7 @@ class $DirectoryRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
-    return {'path': ?path};
+    return {if (path != null) 'path': path};
   }
 }
 
@@ -3034,10 +3032,10 @@ class $DiscoverySpecCsvOptions {
     final encoding = this.encoding;
     final headerRows = this.headerRows;
     return {
-      'delimiter': ?delimiter,
-      'disableTypeInference': ?disableTypeInference,
-      'encoding': ?encoding,
-      'headerRows': ?headerRows,
+      if (delimiter != null) 'delimiter': delimiter,
+      if (disableTypeInference != null) 'disableTypeInference': disableTypeInference,
+      if (encoding != null) 'encoding': encoding,
+      if (headerRows != null) 'headerRows': headerRows,
     };
   }
 }
@@ -3074,8 +3072,8 @@ class $DiscoverySpecJsonOptions {
     final disableTypeInference = this.disableTypeInference;
     final encoding = this.encoding;
     return {
-      'disableTypeInference': ?disableTypeInference,
-      'encoding': ?encoding,
+      if (disableTypeInference != null) 'disableTypeInference': disableTypeInference,
+      if (encoding != null) 'encoding': encoding,
     };
   }
 }
@@ -3110,7 +3108,7 @@ class $DiskUpdateKmsKeyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kmsKeyName = this.kmsKeyName;
-    return {'kmsKeyName': ?kmsKeyName};
+    return {if (kmsKeyName != null) 'kmsKeyName': kmsKeyName};
   }
 }
 
@@ -3133,7 +3131,7 @@ class $DisksRemoveResourcePoliciesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourcePolicies = this.resourcePolicies;
-    return {'resourcePolicies': ?resourcePolicies};
+    return {if (resourcePolicies != null) 'resourcePolicies': resourcePolicies};
   }
 }
 
@@ -3175,7 +3173,7 @@ class $DisksStartAsyncReplicationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final asyncSecondaryDisk = this.asyncSecondaryDisk;
-    return {'asyncSecondaryDisk': ?asyncSecondaryDisk};
+    return {if (asyncSecondaryDisk != null) 'asyncSecondaryDisk': asyncSecondaryDisk};
   }
 }
 
@@ -3233,10 +3231,10 @@ class $DocumentationRule {
     final disableReplacementWords = this.disableReplacementWords;
     final selector = this.selector;
     return {
-      'deprecationDescription': ?deprecationDescription,
-      'description': ?description,
-      'disableReplacementWords': ?disableReplacementWords,
-      'selector': ?selector,
+      if (deprecationDescription != null) 'deprecationDescription': deprecationDescription,
+      if (description != null) 'description': description,
+      if (disableReplacementWords != null) 'disableReplacementWords': disableReplacementWords,
+      if (selector != null) 'selector': selector,
     };
   }
 }
@@ -3260,7 +3258,7 @@ class $DoubleList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -3292,8 +3290,8 @@ class $DownloadParameters {
     final allowGzipCompression = this.allowGzipCompression;
     final ignoreRange = this.ignoreRange;
     return {
-      'allowGzipCompression': ?allowGzipCompression,
-      'ignoreRange': ?ignoreRange,
+      if (allowGzipCompression != null) 'allowGzipCompression': allowGzipCompression,
+      if (ignoreRange != null) 'ignoreRange': ignoreRange,
     };
   }
 }
@@ -3313,7 +3311,7 @@ class $DrainedMachine {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodeIp = this.nodeIp;
-    return {'nodeIp': ?nodeIp};
+    return {if (nodeIp != null) 'nodeIp': nodeIp};
   }
 }
 
@@ -3339,7 +3337,7 @@ class $DrainingMachine {
   core.Map<core.String, core.dynamic> toJson() {
     final nodeIp = this.nodeIp;
     final podCount = this.podCount;
-    return {'nodeIp': ?nodeIp, 'podCount': ?podCount};
+    return {if (nodeIp != null) 'nodeIp': nodeIp, if (podCount != null) 'podCount': podCount};
   }
 }
 
@@ -4416,7 +4414,7 @@ class $EncryptionConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final kmsKeyName = this.kmsKeyName;
-    return {'kmsKeyName': ?kmsKeyName};
+    return {if (kmsKeyName != null) 'kmsKeyName': kmsKeyName};
   }
 }
 
@@ -4445,7 +4443,7 @@ class $EndSession {
 
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
-    return {'metadata': ?metadata};
+    return {if (metadata != null) 'metadata': metadata};
   }
 }
 
@@ -4497,10 +4495,10 @@ class $Endpoint {
     final name = this.name;
     final target = this.target;
     return {
-      'aliases': ?aliases,
-      'allowCors': ?allowCors,
-      'name': ?name,
-      'target': ?target,
+      if (aliases != null) 'aliases': aliases,
+      if (allowCors != null) 'allowCors': allowCors,
+      if (name != null) 'name': name,
+      if (target != null) 'target': target,
     };
   }
 }
@@ -4539,7 +4537,7 @@ class $EndpointGroupAssociationLocationDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final location = this.location;
     final state = this.state;
-    return {'location': ?location, 'state': ?state};
+    return {if (location != null) 'location': location, if (state != null) 'state': state};
   }
 }
 
@@ -4565,7 +4563,7 @@ class $Entity {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customFeatures = this.customFeatures;
-    return {'customFeatures': ?customFeatures};
+    return {if (customFeatures != null) 'customFeatures': customFeatures};
   }
 }
 
@@ -4590,7 +4588,7 @@ class $EntityTypeEntity {
   core.Map<core.String, core.dynamic> toJson() {
     final synonyms = this.synonyms;
     final value = this.value;
-    return {'synonyms': ?synonyms, 'value': ?value};
+    return {if (synonyms != null) 'synonyms': synonyms, if (value != null) 'value': value};
   }
 }
 
@@ -4621,7 +4619,7 @@ class $EnvelopeSignature {
   core.Map<core.String, core.dynamic> toJson() {
     final keyid = this.keyid;
     final sig = this.sig;
-    return {'keyid': ?keyid, 'sig': ?sig};
+    return {if (keyid != null) 'keyid': keyid, if (sig != null) 'sig': sig};
   }
 }
 
@@ -4648,7 +4646,7 @@ class $Environment {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -4690,9 +4688,9 @@ class $EvaluationSummary {
     final matchingResourceCount = this.matchingResourceCount;
     final protectedResourceCount = this.protectedResourceCount;
     return {
-      'failedResourceCount': ?failedResourceCount,
-      'matchingResourceCount': ?matchingResourceCount,
-      'protectedResourceCount': ?protectedResourceCount,
+      if (failedResourceCount != null) 'failedResourceCount': failedResourceCount,
+      if (matchingResourceCount != null) 'matchingResourceCount': matchingResourceCount,
+      if (protectedResourceCount != null) 'protectedResourceCount': protectedResourceCount,
     };
   }
 }
@@ -4746,10 +4744,10 @@ class $ExecutionStats {
     final readOperations = this.readOperations;
     final resultsReturned = this.resultsReturned;
     return {
-      'debugStats': ?debugStats,
-      'executionDuration': ?executionDuration,
-      'readOperations': ?readOperations,
-      'resultsReturned': ?resultsReturned,
+      if (debugStats != null) 'debugStats': debugStats,
+      if (executionDuration != null) 'executionDuration': executionDuration,
+      if (readOperations != null) 'readOperations': readOperations,
+      if (resultsReturned != null) 'resultsReturned': resultsReturned,
     };
   }
 }
@@ -4777,7 +4775,7 @@ class $ExpirationPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ttl = this.ttl;
-    return {'ttl': ?ttl};
+    return {if (ttl != null) 'ttl': ttl};
   }
 }
 
@@ -4803,7 +4801,7 @@ class $ExplainOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final analyze = this.analyze;
-    return {'analyze': ?analyze};
+    return {if (analyze != null) 'analyze': analyze};
   }
 }
 
@@ -4826,7 +4824,7 @@ class $Explicit {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bounds = this.bounds;
-    return {'bounds': ?bounds};
+    return {if (bounds != null) 'bounds': bounds};
   }
 }
 
@@ -4854,7 +4852,7 @@ class $ExploitPredictionScoringSystem {
   core.Map<core.String, core.dynamic> toJson() {
     final percentile = this.percentile;
     final score = this.score;
-    return {'percentile': ?percentile, 'score': ?score};
+    return {if (percentile != null) 'percentile': percentile, if (score != null) 'score': score};
   }
 }
 
@@ -4886,9 +4884,9 @@ class $Exponential {
     final numFiniteBuckets = this.numFiniteBuckets;
     final scale = this.scale;
     return {
-      'growthFactor': ?growthFactor,
-      'numFiniteBuckets': ?numFiniteBuckets,
-      'scale': ?scale,
+      if (growthFactor != null) 'growthFactor': growthFactor,
+      if (numFiniteBuckets != null) 'numFiniteBuckets': numFiniteBuckets,
+      if (scale != null) 'scale': scale,
     };
   }
 }
@@ -4919,7 +4917,7 @@ class $ExportOptions00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final exportFormat = this.exportFormat;
-    return {'exportFormat': ?exportFormat};
+    return {if (exportFormat != null) 'exportFormat': exportFormat};
   }
 }
 
@@ -4947,7 +4945,7 @@ class $ExportOptions01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final exportFormat = this.exportFormat;
-    return {'exportFormat': ?exportFormat};
+    return {if (exportFormat != null) 'exportFormat': exportFormat};
   }
 }
 
@@ -5063,10 +5061,10 @@ class $Expr {
     final location = this.location;
     final title = this.title;
     return {
-      'description': ?description,
-      'expression': ?expression,
-      'location': ?location,
-      'title': ?title,
+      if (description != null) 'description': description,
+      if (expression != null) 'expression': expression,
+      if (location != null) 'location': location,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -5095,7 +5093,7 @@ class $ExtendedMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final metadataStruct = this.metadataStruct;
-    return {'metadataStruct': ?metadataStruct};
+    return {if (metadataStruct != null) 'metadataStruct': metadataStruct};
   }
 }
 
@@ -5146,9 +5144,9 @@ class $ExternalProtectionLevelOptions {
     final ekmConnectionKeyPath = this.ekmConnectionKeyPath;
     final externalKeyUri = this.externalKeyUri;
     return {
-      'ekmConnectionBackendOverride': ?ekmConnectionBackendOverride,
-      'ekmConnectionKeyPath': ?ekmConnectionKeyPath,
-      'externalKeyUri': ?externalKeyUri,
+      if (ekmConnectionBackendOverride != null) 'ekmConnectionBackendOverride': ekmConnectionBackendOverride,
+      if (ekmConnectionKeyPath != null) 'ekmConnectionKeyPath': ekmConnectionKeyPath,
+      if (externalKeyUri != null) 'externalKeyUri': externalKeyUri,
     };
   }
 }
@@ -5186,9 +5184,9 @@ class $F5BigIpConfig {
     final partition = this.partition;
     final snatPool = this.snatPool;
     return {
-      'address': ?address,
-      'partition': ?partition,
-      'snatPool': ?snatPool,
+      if (address != null) 'address': address,
+      if (partition != null) 'partition': partition,
+      if (snatPool != null) 'snatPool': snatPool,
     };
   }
 }
@@ -5208,7 +5206,7 @@ class $FcmOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final analyticsLabel = this.analyticsLabel;
-    return {'analyticsLabel': ?analyticsLabel};
+    return {if (analyticsLabel != null) 'analyticsLabel': analyticsLabel};
   }
 }
 
@@ -5233,7 +5231,7 @@ class $Feedback {
   core.Map<core.String, core.dynamic> toJson() {
     final answerCopied = this.answerCopied;
     final clickedUris = this.clickedUris;
-    return {'answerCopied': ?answerCopied, 'clickedUris': ?clickedUris};
+    return {if (answerCopied != null) 'answerCopied': answerCopied, if (clickedUris != null) 'clickedUris': clickedUris};
   }
 }
 
@@ -5261,7 +5259,7 @@ class $FetchGitRefsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final refNames = this.refNames;
-    return {'nextPageToken': ?nextPageToken, 'refNames': ?refNames};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (refNames != null) 'refNames': refNames};
   }
 }
 
@@ -5286,7 +5284,7 @@ class $File {
   core.Map<core.String, core.dynamic> toJson() {
     final digest = this.digest;
     final name = this.name;
-    return {'digest': ?digest, 'name': ?name};
+    return {if (digest != null) 'digest': digest, if (name != null) 'name': name};
   }
 }
 
@@ -5311,7 +5309,7 @@ class $FilterSpecs {
   core.Map<core.String, core.dynamic> toJson() {
     final dataStores = this.dataStores;
     final filter = this.filter;
-    return {'dataStores': ?dataStores, 'filter': ?filter};
+    return {if (dataStores != null) 'dataStores': dataStores, if (filter != null) 'filter': filter};
   }
 }
 
@@ -5367,9 +5365,9 @@ class $FilterSplit {
     final trainingFilter = this.trainingFilter;
     final validationFilter = this.validationFilter;
     return {
-      'testFilter': ?testFilter,
-      'trainingFilter': ?trainingFilter,
-      'validationFilter': ?validationFilter,
+      if (testFilter != null) 'testFilter': testFilter,
+      if (trainingFilter != null) 'trainingFilter': trainingFilter,
+      if (validationFilter != null) 'validationFilter': validationFilter,
     };
   }
 }
@@ -5396,7 +5394,7 @@ class $FindingLocation {
   core.Map<core.String, core.dynamic> toJson() {
     final filePath = this.filePath;
     final lineNumber = this.lineNumber;
-    return {'filePath': ?filePath, 'lineNumber': ?lineNumber};
+    return {if (filePath != null) 'filePath': filePath, if (lineNumber != null) 'lineNumber': lineNumber};
   }
 }
 
@@ -5437,7 +5435,7 @@ class $Fingerprint {
     final v1Name = this.v1Name;
     final v2Blob = this.v2Blob;
     final v2Name = this.v2Name;
-    return {'v1Name': ?v1Name, 'v2Blob': ?v2Blob, 'v2Name': ?v2Name};
+    return {if (v1Name != null) 'v1Name': v1Name, if (v2Blob != null) 'v2Blob': v2Blob, if (v2Name != null) 'v2Name': v2Name};
   }
 }
 
@@ -5463,7 +5461,7 @@ class $FolderTreeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final force = this.force;
-    return {'force': ?force};
+    return {if (force != null) 'force': force};
   }
 }
 
@@ -5484,7 +5482,7 @@ class $Format {
 
   core.Map<core.String, core.dynamic> toJson() {
     final schemaDefinition = this.schemaDefinition;
-    return {'schemaDefinition': ?schemaDefinition};
+    return {if (schemaDefinition != null) 'schemaDefinition': schemaDefinition};
   }
 }
 
@@ -5540,11 +5538,11 @@ class $ForwardSshTunnelConnectivity {
     final privateKey = this.privateKey;
     final username = this.username;
     return {
-      'hostname': ?hostname,
-      'password': ?password,
-      'port': ?port,
-      'privateKey': ?privateKey,
-      'username': ?username,
+      if (hostname != null) 'hostname': hostname,
+      if (password != null) 'password': password,
+      if (port != null) 'port': port,
+      if (privateKey != null) 'privateKey': privateKey,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -5582,9 +5580,9 @@ class $FractionSplit {
     final trainingFraction = this.trainingFraction;
     final validationFraction = this.validationFraction;
     return {
-      'testFraction': ?testFraction,
-      'trainingFraction': ?trainingFraction,
-      'validationFraction': ?validationFraction,
+      if (testFraction != null) 'testFraction': testFraction,
+      if (trainingFraction != null) 'trainingFraction': trainingFraction,
+      if (validationFraction != null) 'validationFraction': validationFraction,
     };
   }
 }
@@ -5607,7 +5605,7 @@ class $GcsBucket {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uri = this.uri;
-    return {'uri': ?uri};
+    return {if (uri != null) 'uri': uri};
   }
 }
 
@@ -5627,7 +5625,7 @@ class $GenerateDownloadUrlResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final downloadUrl = this.downloadUrl;
-    return {'downloadUrl': ?downloadUrl};
+    return {if (downloadUrl != null) 'downloadUrl': downloadUrl};
   }
 }
 
@@ -5648,7 +5646,7 @@ class $GenerateEnterpriseUpgradeUrlResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -5697,7 +5695,7 @@ class $GetPolicyOptions00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestedPolicyVersion = this.requestedPolicyVersion;
-    return {'requestedPolicyVersion': ?requestedPolicyVersion};
+    return {if (requestedPolicyVersion != null) 'requestedPolicyVersion': requestedPolicyVersion};
   }
 }
 
@@ -5731,7 +5729,7 @@ class $GetPolicyOptions01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestedPolicyVersion = this.requestedPolicyVersion;
-    return {'requestedPolicyVersion': ?requestedPolicyVersion};
+    return {if (requestedPolicyVersion != null) 'requestedPolicyVersion': requestedPolicyVersion};
   }
 }
 
@@ -5756,7 +5754,7 @@ class $GetVersionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sbomSelections = this.sbomSelections;
-    return {'sbomSelections': ?sbomSelections};
+    return {if (sbomSelections != null) 'sbomSelections': sbomSelections};
   }
 }
 
@@ -5782,7 +5780,7 @@ class $GitSourceContext {
   core.Map<core.String, core.dynamic> toJson() {
     final revisionId = this.revisionId;
     final url = this.url;
-    return {'revisionId': ?revisionId, 'url': ?url};
+    return {if (revisionId != null) 'revisionId': revisionId, if (url != null) 'url': url};
   }
 }
 
@@ -5830,9 +5828,9 @@ class $GlossaryConfig {
     final glossary = this.glossary;
     final ignoreCase = this.ignoreCase;
     return {
-      'contextualTranslationEnabled': ?contextualTranslationEnabled,
-      'glossary': ?glossary,
-      'ignoreCase': ?ignoreCase,
+      if (contextualTranslationEnabled != null) 'contextualTranslationEnabled': contextualTranslationEnabled,
+      if (glossary != null) 'glossary': glossary,
+      if (ignoreCase != null) 'ignoreCase': ignoreCase,
     };
   }
 }
@@ -5881,11 +5879,11 @@ class $GoogleCloudLocationLocation {
     final metadata = this.metadata;
     final name = this.name;
     return {
-      'displayName': ?displayName,
-      'labels': ?labels,
-      'locationId': ?locationId,
-      'metadata': ?metadata,
-      'name': ?name,
+      if (displayName != null) 'displayName': displayName,
+      if (labels != null) 'labels': labels,
+      if (locationId != null) 'locationId': locationId,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -5990,14 +5988,14 @@ class $GoogleCloudOrgpolicyV2CustomConstraint {
     final resourceTypes = this.resourceTypes;
     final updateTime = this.updateTime;
     return {
-      'actionType': ?actionType,
-      'condition': ?condition,
-      'description': ?description,
-      'displayName': ?displayName,
-      'methodTypes': ?methodTypes,
-      'name': ?name,
-      'resourceTypes': ?resourceTypes,
-      'updateTime': ?updateTime,
+      if (actionType != null) 'actionType': actionType,
+      if (condition != null) 'condition': condition,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (methodTypes != null) 'methodTypes': methodTypes,
+      if (name != null) 'name': name,
+      if (resourceTypes != null) 'resourceTypes': resourceTypes,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -6021,7 +6019,7 @@ class $GoogleTypeLatLng {
   core.Map<core.String, core.dynamic> toJson() {
     final latitude = this.latitude;
     final longitude = this.longitude;
-    return {'latitude': ?latitude, 'longitude': ?longitude};
+    return {if (latitude != null) 'latitude': latitude, if (longitude != null) 'longitude': longitude};
   }
 }
 
@@ -6050,7 +6048,7 @@ class $GoogleTypeLocalizedText {
   core.Map<core.String, core.dynamic> toJson() {
     final languageCode = this.languageCode;
     final text = this.text;
-    return {'languageCode': ?languageCode, 'text': ?text};
+    return {if (languageCode != null) 'languageCode': languageCode, if (text != null) 'text': text};
   }
 }
 
@@ -6074,8 +6072,8 @@ class $GoogleUserIdDataStatus {
     final googleUserIdCount = this.googleUserIdCount;
     final recordCount = this.recordCount;
     return {
-      'googleUserIdCount': ?googleUserIdCount,
-      'recordCount': ?recordCount,
+      if (googleUserIdCount != null) 'googleUserIdCount': googleUserIdCount,
+      if (recordCount != null) 'recordCount': recordCount,
     };
   }
 }
@@ -6107,9 +6105,9 @@ class $GrafeasV1SlsaProvenanceZeroTwoSlsaCompleteness {
     final materials = this.materials;
     final parameters = this.parameters;
     return {
-      'environment': ?environment,
-      'materials': ?materials,
-      'parameters': ?parameters,
+      if (environment != null) 'environment': environment,
+      if (materials != null) 'materials': materials,
+      if (parameters != null) 'parameters': parameters,
     };
   }
 }
@@ -6142,7 +6140,7 @@ class $GrafeasV1SlsaProvenanceZeroTwoSlsaConfigSource {
     final digest = this.digest;
     final entryPoint = this.entryPoint;
     final uri = this.uri;
-    return {'digest': ?digest, 'entryPoint': ?entryPoint, 'uri': ?uri};
+    return {if (digest != null) 'digest': digest, if (entryPoint != null) 'entryPoint': entryPoint, if (uri != null) 'uri': uri};
   }
 }
 
@@ -6173,7 +6171,7 @@ class $GuestAttributesEntry {
     final key = this.key;
     final namespace = this.namespace;
     final value = this.value;
-    return {'key': ?key, 'namespace': ?namespace, 'value': ?value};
+    return {if (key != null) 'key': key, if (namespace != null) 'namespace': namespace, if (value != null) 'value': value};
   }
 }
 
@@ -6192,7 +6190,7 @@ class $Handler {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scriptPath = this.scriptPath;
-    return {'scriptPath': ?scriptPath};
+    return {if (scriptPath != null) 'scriptPath': scriptPath};
   }
 }
 
@@ -6230,7 +6228,7 @@ class $Hash {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final value = this.value;
-    return {'type': ?type, 'value': ?value};
+    return {if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -6256,7 +6254,7 @@ class $Header {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -6319,9 +6317,9 @@ class $HttpBody {
     final data = this.data;
     final extensions = this.extensions;
     return {
-      'contentType': ?contentType,
-      'data': ?data,
-      'extensions': ?extensions,
+      if (contentType != null) 'contentType': contentType,
+      if (data != null) 'data': data,
+      if (extensions != null) 'extensions': extensions,
     };
   }
 }
@@ -6348,7 +6346,7 @@ class $Identity {
   core.Map<core.String, core.dynamic> toJson() {
     final revision = this.revision;
     final updateId = this.updateId;
-    return {'revision': ?revision, 'updateId': ?updateId};
+    return {if (revision != null) 'revision': revision, if (updateId != null) 'updateId': updateId};
   }
 }
 
@@ -6395,7 +6393,7 @@ class $Image {
     final altText = this.altText;
     final data = this.data;
     final mimeType = this.mimeType;
-    return {'altText': ?altText, 'data': ?data, 'mimeType': ?mimeType};
+    return {if (altText != null) 'altText': altText, if (data != null) 'data': data, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -6438,9 +6436,9 @@ class $ImplicitOAuthFlow {
     final refreshUrl = this.refreshUrl;
     final scopes = this.scopes;
     return {
-      'authorizationUrl': ?authorizationUrl,
-      'refreshUrl': ?refreshUrl,
-      'scopes': ?scopes,
+      if (authorizationUrl != null) 'authorizationUrl': authorizationUrl,
+      if (refreshUrl != null) 'refreshUrl': refreshUrl,
+      if (scopes != null) 'scopes': scopes,
     };
   }
 }
@@ -6460,7 +6458,7 @@ class $IncrementalLoadMode {
 
   core.Map<core.String, core.dynamic> toJson() {
     final column = this.column;
-    return {'column': ?column};
+    return {if (column != null) 'column': column};
   }
 }
 
@@ -6483,7 +6481,7 @@ class $InputMetrics {
   core.Map<core.String, core.dynamic> toJson() {
     final bytesRead = this.bytesRead;
     final recordsRead = this.recordsRead;
-    return {'bytesRead': ?bytesRead, 'recordsRead': ?recordsRead};
+    return {if (bytesRead != null) 'bytesRead': bytesRead, if (recordsRead != null) 'recordsRead': recordsRead};
   }
 }
 
@@ -6534,7 +6532,7 @@ class $InstallationState {
     final actionUri = this.actionUri;
     final message = this.message;
     final stage = this.stage;
-    return {'actionUri': ?actionUri, 'message': ?message, 'stage': ?stage};
+    return {if (actionUri != null) 'actionUri': actionUri, if (message != null) 'message': message, if (stage != null) 'stage': stage};
   }
 }
 
@@ -6569,7 +6567,7 @@ class $Instance00 {
   core.Map<core.String, core.dynamic> toJson() {
     final prediction = this.prediction;
     final reference = this.reference;
-    return {'prediction': ?prediction, 'reference': ?reference};
+    return {if (prediction != null) 'prediction': prediction, if (reference != null) 'reference': reference};
   }
 }
 
@@ -6591,7 +6589,7 @@ class $Instance01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final prediction = this.prediction;
-    return {'prediction': ?prediction};
+    return {if (prediction != null) 'prediction': prediction};
   }
 }
 
@@ -6642,10 +6640,10 @@ class $Instance02 {
     final prediction = this.prediction;
     final reference = this.reference;
     return {
-      'context': ?context,
-      'instruction': ?instruction,
-      'prediction': ?prediction,
-      'reference': ?reference,
+      if (context != null) 'context': context,
+      if (instruction != null) 'instruction': instruction,
+      if (prediction != null) 'prediction': prediction,
+      if (reference != null) 'reference': reference,
     };
   }
 }
@@ -6684,9 +6682,9 @@ class $Instance03 {
     final reference = this.reference;
     final source = this.source;
     return {
-      'prediction': ?prediction,
-      'reference': ?reference,
-      'source': ?source,
+      if (prediction != null) 'prediction': prediction,
+      if (reference != null) 'reference': reference,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -6737,10 +6735,10 @@ class $Instance04 {
     final prediction = this.prediction;
     final reference = this.reference;
     return {
-      'context': ?context,
-      'instruction': ?instruction,
-      'prediction': ?prediction,
-      'reference': ?reference,
+      if (context != null) 'context': context,
+      if (instruction != null) 'instruction': instruction,
+      if (prediction != null) 'prediction': prediction,
+      if (reference != null) 'reference': reference,
     };
   }
 }
@@ -6762,7 +6760,7 @@ class $InstanceBackupPlanAssociationProperties {
 
   core.Map<core.String, core.dynamic> toJson() {
     final instanceCreateTime = this.instanceCreateTime;
-    return {'instanceCreateTime': ?instanceCreateTime};
+    return {if (instanceCreateTime != null) 'instanceCreateTime': instanceCreateTime};
   }
 }
 
@@ -6788,7 +6786,7 @@ class $InstanceGroupManagersAbandonInstancesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final instances = this.instances;
-    return {'instances': ?instances};
+    return {if (instances != null) 'instances': instances};
   }
 }
 
@@ -6888,10 +6886,10 @@ class $InstanceGroupManagersApplyUpdatesRequest {
     final minimalAction = this.minimalAction;
     final mostDisruptiveAllowedAction = this.mostDisruptiveAllowedAction;
     return {
-      'allInstances': ?allInstances,
-      'instances': ?instances,
-      'minimalAction': ?minimalAction,
-      'mostDisruptiveAllowedAction': ?mostDisruptiveAllowedAction,
+      if (allInstances != null) 'allInstances': allInstances,
+      if (instances != null) 'instances': instances,
+      if (minimalAction != null) 'minimalAction': minimalAction,
+      if (mostDisruptiveAllowedAction != null) 'mostDisruptiveAllowedAction': mostDisruptiveAllowedAction,
     };
   }
 }
@@ -6918,7 +6916,7 @@ class $InstanceGroupManagersResumeInstancesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final instances = this.instances;
-    return {'instances': ?instances};
+    return {if (instances != null) 'instances': instances};
   }
 }
 
@@ -6944,7 +6942,7 @@ class $InstanceGroupManagersStartInstancesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final instances = this.instances;
-    return {'instances': ?instances};
+    return {if (instances != null) 'instances': instances};
   }
 }
 
@@ -6976,7 +6974,7 @@ class $InstanceGroupManagersStopInstancesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final forceStop = this.forceStop;
     final instances = this.instances;
-    return {'forceStop': ?forceStop, 'instances': ?instances};
+    return {if (forceStop != null) 'forceStop': forceStop, if (instances != null) 'instances': instances};
   }
 }
 
@@ -7011,7 +7009,7 @@ class $InstanceGroupManagersSuspendInstancesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final forceSuspend = this.forceSuspend;
     final instances = this.instances;
-    return {'forceSuspend': ?forceSuspend, 'instances': ?instances};
+    return {if (forceSuspend != null) 'forceSuspend': forceSuspend, if (instances != null) 'instances': instances};
   }
 }
 
@@ -7044,7 +7042,7 @@ class $InstanceRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final etag = this.etag;
     final validateOnly = this.validateOnly;
-    return {'etag': ?etag, 'validateOnly': ?validateOnly};
+    return {if (etag != null) 'etag': etag, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -7067,7 +7065,7 @@ class $IntList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -7086,7 +7084,7 @@ class $IntegrityTokenRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final integrityToken = this.integrityToken;
-    return {'integrityToken': ?integrityToken};
+    return {if (integrityToken != null) 'integrityToken': integrityToken};
   }
 }
 
@@ -7135,7 +7133,7 @@ class $Interval {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -7178,7 +7176,7 @@ class $Justification {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final justificationType = this.justificationType;
-    return {'details': ?details, 'justificationType': ?justificationType};
+    return {if (details != null) 'details': details, if (justificationType != null) 'justificationType': justificationType};
   }
 }
 
@@ -7201,7 +7199,7 @@ class $Jwt {
 
   core.Map<core.String, core.dynamic> toJson() {
     final compactJwt = this.compactJwt;
-    return {'compactJwt': ?compactJwt};
+    return {if (compactJwt != null) 'compactJwt': compactJwt};
   }
 }
 
@@ -7245,10 +7243,10 @@ class $JwtLocation {
     final query = this.query;
     final valuePrefix = this.valuePrefix;
     return {
-      'cookie': ?cookie,
-      'header': ?header,
-      'query': ?query,
-      'valuePrefix': ?valuePrefix,
+      if (cookie != null) 'cookie': cookie,
+      if (header != null) 'header': header,
+      if (query != null) 'query': query,
+      if (valuePrefix != null) 'valuePrefix': valuePrefix,
     };
   }
 }
@@ -7275,7 +7273,7 @@ class $KMSEnvMap {
   core.Map<core.String, core.dynamic> toJson() {
     final cipherText = this.cipherText;
     final keyName = this.keyName;
-    return {'cipherText': ?cipherText, 'keyName': ?keyName};
+    return {if (cipherText != null) 'cipherText': cipherText, if (keyName != null) 'keyName': keyName};
   }
 }
 
@@ -7303,7 +7301,7 @@ class $KeyAccessJustificationsPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final allowedAccessReasons = this.allowedAccessReasons;
-    return {'allowedAccessReasons': ?allowedAccessReasons};
+    return {if (allowedAccessReasons != null) 'allowedAccessReasons': allowedAccessReasons};
   }
 }
 
@@ -7322,7 +7320,7 @@ class $KindExpression {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -7358,7 +7356,7 @@ class $LabelDescriptor {
     final description = this.description;
     final key = this.key;
     final valueType = this.valueType;
-    return {'description': ?description, 'key': ?key, 'valueType': ?valueType};
+    return {if (description != null) 'description': description, if (key != null) 'key': key, if (valueType != null) 'valueType': valueType};
   }
 }
 
@@ -7381,7 +7379,7 @@ class $Labels {
 
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
-    return {'labels': ?labels};
+    return {if (labels != null) 'labels': labels};
   }
 }
 
@@ -7422,7 +7420,7 @@ class $LatLng {
   core.Map<core.String, core.dynamic> toJson() {
     final latitude = this.latitude;
     final longitude = this.longitude;
-    return {'latitude': ?latitude, 'longitude': ?longitude};
+    return {if (latitude != null) 'latitude': latitude, if (longitude != null) 'longitude': longitude};
   }
 }
 
@@ -7453,7 +7451,7 @@ class $Layer {
   core.Map<core.String, core.dynamic> toJson() {
     final arguments = this.arguments;
     final directive = this.directive;
-    return {'arguments': ?arguments, 'directive': ?directive};
+    return {if (arguments != null) 'arguments': arguments, if (directive != null) 'directive': directive};
   }
 }
 
@@ -7479,7 +7477,7 @@ class $LayerAttribute {
   core.Map<core.String, core.dynamic> toJson() {
     final plugin = this.plugin;
     final value = this.value;
-    return {'plugin': ?plugin, 'value': ?value};
+    return {if (plugin != null) 'plugin': plugin, if (value != null) 'value': value};
   }
 }
 
@@ -7509,7 +7507,7 @@ class $License {
   core.Map<core.String, core.dynamic> toJson() {
     final comments = this.comments;
     final expression = this.expression;
-    return {'comments': ?comments, 'expression': ?expression};
+    return {if (comments != null) 'comments': comments, if (expression != null) 'expression': expression};
   }
 }
 
@@ -7581,12 +7579,12 @@ class $Lien {
     final reason = this.reason;
     final restrictions = this.restrictions;
     return {
-      'createTime': ?createTime,
-      'name': ?name,
-      'origin': ?origin,
-      'parent': ?parent,
-      'reason': ?reason,
-      'restrictions': ?restrictions,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (origin != null) 'origin': origin,
+      if (parent != null) 'parent': parent,
+      if (reason != null) 'reason': reason,
+      if (restrictions != null) 'restrictions': restrictions,
     };
   }
 }
@@ -7606,7 +7604,7 @@ class $LifecycleGoalsResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -7638,9 +7636,9 @@ class $Linear {
     final offset = this.offset;
     final width = this.width;
     return {
-      'numFiniteBuckets': ?numFiniteBuckets,
-      'offset': ?offset,
-      'width': ?width,
+      if (numFiniteBuckets != null) 'numFiniteBuckets': numFiniteBuckets,
+      if (offset != null) 'offset': offset,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -7667,7 +7665,7 @@ class $Link {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final url = this.url;
-    return {'description': ?description, 'url': ?url};
+    return {if (description != null) 'description': description, if (url != null) 'url': url};
   }
 }
 
@@ -7690,7 +7688,7 @@ class $LinkDependencyInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dependencyType = this.dependencyType;
-    return {'dependencyType': ?dependencyType};
+    return {if (dependencyType != null) 'dependencyType': dependencyType};
   }
 }
 
@@ -7817,11 +7815,11 @@ class $ListPolicy {
     final inheritFromParent = this.inheritFromParent;
     final suggestedValue = this.suggestedValue;
     return {
-      'allValues': ?allValues,
-      'allowedValues': ?allowedValues,
-      'deniedValues': ?deniedValues,
-      'inheritFromParent': ?inheritFromParent,
-      'suggestedValue': ?suggestedValue,
+      if (allValues != null) 'allValues': allValues,
+      if (allowedValues != null) 'allowedValues': allowedValues,
+      if (deniedValues != null) 'deniedValues': deniedValues,
+      if (inheritFromParent != null) 'inheritFromParent': inheritFromParent,
+      if (suggestedValue != null) 'suggestedValue': suggestedValue,
     };
   }
 }
@@ -7959,11 +7957,11 @@ class $Location00 {
     final metadata = this.metadata;
     final name = this.name;
     return {
-      'displayName': ?displayName,
-      'labels': ?labels,
-      'locationId': ?locationId,
-      'metadata': ?metadata,
-      'name': ?name,
+      if (displayName != null) 'displayName': displayName,
+      if (labels != null) 'labels': labels,
+      if (locationId != null) 'locationId': locationId,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -8030,11 +8028,11 @@ class $Location01 {
     final metadata = this.metadata;
     final name = this.name;
     return {
-      'displayName': ?displayName,
-      'labels': ?labels,
-      'locationId': ?locationId,
-      'metadata': ?metadata,
-      'name': ?name,
+      if (displayName != null) 'displayName': displayName,
+      if (labels != null) 'labels': labels,
+      if (locationId != null) 'locationId': locationId,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -8072,7 +8070,7 @@ class $Location02 {
   core.Map<core.String, core.dynamic> toJson() {
     final location = this.location;
     final state = this.state;
-    return {'location': ?location, 'state': ?state};
+    return {if (location != null) 'location': location, if (state != null) 'state': state};
   }
 }
 
@@ -8103,8 +8101,8 @@ class $LogFileDirectories {
     final archivedLogDirectory = this.archivedLogDirectory;
     final onlineLogDirectory = this.onlineLogDirectory;
     return {
-      'archivedLogDirectory': ?archivedLogDirectory,
-      'onlineLogDirectory': ?onlineLogDirectory,
+      if (archivedLogDirectory != null) 'archivedLogDirectory': archivedLogDirectory,
+      if (onlineLogDirectory != null) 'onlineLogDirectory': onlineLogDirectory,
     };
   }
 }
@@ -8135,7 +8133,7 @@ class $MaintenanceConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maintenanceAddressCidrBlocks = this.maintenanceAddressCidrBlocks;
-    return {'maintenanceAddressCidrBlocks': ?maintenanceAddressCidrBlocks};
+    return {if (maintenanceAddressCidrBlocks != null) 'maintenanceAddressCidrBlocks': maintenanceAddressCidrBlocks};
   }
 }
 
@@ -8169,7 +8167,7 @@ class $MaliciousContentStaticResult {
   core.Map<core.String, core.dynamic> toJson() {
     final maxSeverity = this.maxSeverity;
     final scanStatus = this.scanStatus;
-    return {'maxSeverity': ?maxSeverity, 'scanStatus': ?scanStatus};
+    return {if (maxSeverity != null) 'maxSeverity': maxSeverity, if (scanStatus != null) 'scanStatus': scanStatus};
   }
 }
 
@@ -8188,7 +8186,7 @@ class $ManualLbConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -8215,7 +8213,7 @@ class $Material {
   core.Map<core.String, core.dynamic> toJson() {
     final digest = this.digest;
     final uri = this.uri;
-    return {'digest': ?digest, 'uri': ?uri};
+    return {if (digest != null) 'digest': digest, if (uri != null) 'uri': uri};
   }
 }
 
@@ -8235,7 +8233,7 @@ class $Media {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -8257,7 +8255,7 @@ class $MessageText {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -8287,7 +8285,7 @@ class $MethodSelector {
   core.Map<core.String, core.dynamic> toJson() {
     final method = this.method;
     final permission = this.permission;
-    return {'method': ?method, 'permission': ?permission};
+    return {if (method != null) 'method': method, if (permission != null) 'permission': permission};
   }
 }
 
@@ -8377,10 +8375,10 @@ class $MetricDescriptorMetadata {
     final timeSeriesResourceHierarchyLevel =
         this.timeSeriesResourceHierarchyLevel;
     return {
-      'ingestDelay': ?ingestDelay,
-      'launchStage': ?launchStage,
-      'samplePeriod': ?samplePeriod,
-      'timeSeriesResourceHierarchyLevel': ?timeSeriesResourceHierarchyLevel,
+      if (ingestDelay != null) 'ingestDelay': ingestDelay,
+      if (launchStage != null) 'launchStage': launchStage,
+      if (samplePeriod != null) 'samplePeriod': samplePeriod,
+      if (timeSeriesResourceHierarchyLevel != null) 'timeSeriesResourceHierarchyLevel': timeSeriesResourceHierarchyLevel,
     };
   }
 }
@@ -8453,10 +8451,10 @@ class $MetricRule {
     final nonagenticMetricCosts = this.nonagenticMetricCosts;
     final selector = this.selector;
     return {
-      'agenticMetricCosts': ?agenticMetricCosts,
-      'metricCosts': ?metricCosts,
-      'nonagenticMetricCosts': ?nonagenticMetricCosts,
-      'selector': ?selector,
+      if (agenticMetricCosts != null) 'agenticMetricCosts': agenticMetricCosts,
+      if (metricCosts != null) 'metricCosts': metricCosts,
+      if (nonagenticMetricCosts != null) 'nonagenticMetricCosts': nonagenticMetricCosts,
+      if (selector != null) 'selector': selector,
     };
   }
 }
@@ -8483,7 +8481,7 @@ class $Mixin {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final root = this.root;
-    return {'name': ?name, 'root': ?root};
+    return {if (name != null) 'name': name, if (root != null) 'root': root};
   }
 }
 
@@ -8506,7 +8504,7 @@ class $MobileDataStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final mobileIdCount = this.mobileIdCount;
     final recordCount = this.recordCount;
-    return {'mobileIdCount': ?mobileIdCount, 'recordCount': ?recordCount};
+    return {if (mobileIdCount != null) 'mobileIdCount': mobileIdCount, if (recordCount != null) 'recordCount': recordCount};
   }
 }
 
@@ -8533,9 +8531,9 @@ class $ModelCallSignals {
     final modelOutput = this.modelOutput;
     final renderedPrompt = this.renderedPrompt;
     return {
-      'model': ?model,
-      'modelOutput': ?modelOutput,
-      'renderedPrompt': ?renderedPrompt,
+      if (model != null) 'model': model,
+      if (modelOutput != null) 'modelOutput': modelOutput,
+      if (renderedPrompt != null) 'renderedPrompt': renderedPrompt,
     };
   }
 }
@@ -8559,7 +8557,7 @@ class $ModelMetadata {
 
   core.Map<core.String, core.dynamic> toJson() {
     final trainingModelType = this.trainingModelType;
-    return {'trainingModelType': ?trainingModelType};
+    return {if (trainingModelType != null) 'trainingModelType': trainingModelType};
   }
 }
 
@@ -8614,7 +8612,7 @@ class $Money {
     final currencyCode = this.currencyCode;
     final nanos = this.nanos;
     final units = this.units;
-    return {'currencyCode': ?currencyCode, 'nanos': ?nanos, 'units': ?units};
+    return {if (currencyCode != null) 'currencyCode': currencyCode, if (nanos != null) 'nanos': nanos, if (units != null) 'units': units};
   }
 }
 
@@ -8658,7 +8656,7 @@ class $MonitoredResourceMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final systemLabels = this.systemLabels;
     final userLabels = this.userLabels;
-    return {'systemLabels': ?systemLabels, 'userLabels': ?userLabels};
+    return {if (systemLabels != null) 'systemLabels': systemLabels, if (userLabels != null) 'userLabels': userLabels};
   }
 }
 
@@ -8690,7 +8688,7 @@ class $MonitoringDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final metrics = this.metrics;
     final monitoredResource = this.monitoredResource;
-    return {'metrics': ?metrics, 'monitoredResource': ?monitoredResource};
+    return {if (metrics != null) 'metrics': metrics, if (monitoredResource != null) 'monitoredResource': monitoredResource};
   }
 }
 
@@ -8711,7 +8709,7 @@ class $MultipleNetworkInterfacesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -8735,7 +8733,7 @@ class $NoWrapper {
 
   core.Map<core.String, core.dynamic> toJson() {
     final writeMetadata = this.writeMetadata;
-    return {'writeMetadata': ?writeMetadata};
+    return {if (writeMetadata != null) 'writeMetadata': writeMetadata};
   }
 }
 
@@ -8767,9 +8765,9 @@ class $NonCompliantFile {
     final path = this.path;
     final reason = this.reason;
     return {
-      'displayCommand': ?displayCommand,
-      'path': ?path,
-      'reason': ?reason,
+      if (displayCommand != null) 'displayCommand': displayCommand,
+      if (path != null) 'path': path,
+      if (reason != null) 'reason': reason,
     };
   }
 }
@@ -8814,9 +8812,9 @@ class $OAuthFlow {
     final scopes = this.scopes;
     final tokenUrl = this.tokenUrl;
     return {
-      'refreshUrl': ?refreshUrl,
-      'scopes': ?scopes,
-      'tokenUrl': ?tokenUrl,
+      if (refreshUrl != null) 'refreshUrl': refreshUrl,
+      if (scopes != null) 'scopes': scopes,
+      if (tokenUrl != null) 'tokenUrl': tokenUrl,
     };
   }
 }
@@ -8840,7 +8838,7 @@ class $OAuthRequirements {
 
   core.Map<core.String, core.dynamic> toJson() {
     final canonicalScopes = this.canonicalScopes;
-    return {'canonicalScopes': ?canonicalScopes};
+    return {if (canonicalScopes != null) 'canonicalScopes': canonicalScopes};
   }
 }
 
@@ -8877,9 +8875,9 @@ class $ObjectId {
     final generation = this.generation;
     final objectName = this.objectName;
     return {
-      'bucketName': ?bucketName,
-      'generation': ?generation,
-      'objectName': ?objectName,
+      if (bucketName != null) 'bucketName': bucketName,
+      if (generation != null) 'generation': generation,
+      if (objectName != null) 'objectName': objectName,
     };
   }
 }
@@ -8911,7 +8909,7 @@ class $ObjectIdentifier {
   core.Map<core.String, core.dynamic> toJson() {
     final schema = this.schema;
     final table = this.table;
-    return {'schema': ?schema, 'table': ?table};
+    return {if (schema != null) 'schema': schema, if (table != null) 'table': table};
   }
 }
 
@@ -8952,7 +8950,7 @@ class $OidcToken {
   core.Map<core.String, core.dynamic> toJson() {
     final audience = this.audience;
     final serviceAccountEmail = this.serviceAccountEmail;
-    return {'audience': ?audience, 'serviceAccountEmail': ?serviceAccountEmail};
+    return {if (audience != null) 'audience': audience, if (serviceAccountEmail != null) 'serviceAccountEmail': serviceAccountEmail};
   }
 }
 
@@ -8992,7 +8990,7 @@ class $Option {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -9047,9 +9045,9 @@ class $OsConstraint {
     final osType = this.osType;
     final requireVerifiedChromeOs = this.requireVerifiedChromeOs;
     return {
-      'minimumVersion': ?minimumVersion,
-      'osType': ?osType,
-      'requireVerifiedChromeOs': ?requireVerifiedChromeOs,
+      if (minimumVersion != null) 'minimumVersion': minimumVersion,
+      if (osType != null) 'osType': osType,
+      if (requireVerifiedChromeOs != null) 'requireVerifiedChromeOs': requireVerifiedChromeOs,
     };
   }
 }
@@ -9073,7 +9071,7 @@ class $OutputMetrics {
   core.Map<core.String, core.dynamic> toJson() {
     final bytesWritten = this.bytesWritten;
     final recordsWritten = this.recordsWritten;
-    return {'bytesWritten': ?bytesWritten, 'recordsWritten': ?recordsWritten};
+    return {if (bytesWritten != null) 'bytesWritten': bytesWritten, if (recordsWritten != null) 'recordsWritten': recordsWritten};
   }
 }
 
@@ -9108,9 +9106,9 @@ class $PageInfo {
     final startIndex = this.startIndex;
     final totalResults = this.totalResults;
     return {
-      'resultPerPage': ?resultPerPage,
-      'startIndex': ?startIndex,
-      'totalResults': ?totalResults,
+      if (resultPerPage != null) 'resultPerPage': resultPerPage,
+      if (startIndex != null) 'startIndex': startIndex,
+      if (totalResults != null) 'totalResults': totalResults,
     };
   }
 }
@@ -9134,7 +9132,7 @@ class $PairDataStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final pairIdCount = this.pairIdCount;
     final recordCount = this.recordCount;
-    return {'pairIdCount': ?pairIdCount, 'recordCount': ?recordCount};
+    return {if (pairIdCount != null) 'pairIdCount': pairIdCount, if (recordCount != null) 'recordCount': recordCount};
   }
 }
 
@@ -9157,7 +9155,7 @@ class $Parallelstore {
 
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
-    return {'path': ?path};
+    return {if (path != null) 'path': path};
   }
 }
 
@@ -9180,7 +9178,7 @@ class $Parameter {
   core.Map<core.String, core.dynamic> toJson() {
     final parameterName = this.parameterName;
     final value = this.value;
-    return {'parameterName': ?parameterName, 'value': ?value};
+    return {if (parameterName != null) 'parameterName': parameterName, if (value != null) 'value': value};
   }
 }
 
@@ -9221,7 +9219,7 @@ class $Params00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceManagerTags = this.resourceManagerTags;
-    return {'resourceManagerTags': ?resourceManagerTags};
+    return {if (resourceManagerTags != null) 'resourceManagerTags': resourceManagerTags};
   }
 }
 
@@ -9264,7 +9262,7 @@ class $Params01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceManagerTags = this.resourceManagerTags;
-    return {'resourceManagerTags': ?resourceManagerTags};
+    return {if (resourceManagerTags != null) 'resourceManagerTags': resourceManagerTags};
   }
 }
 
@@ -9288,8 +9286,8 @@ class $PartnerProvidedIdDataStatus {
     final partnerProvidedIdCount = this.partnerProvidedIdCount;
     final recordCount = this.recordCount;
     return {
-      'partnerProvidedIdCount': ?partnerProvidedIdCount,
-      'recordCount': ?recordCount,
+      if (partnerProvidedIdCount != null) 'partnerProvidedIdCount': partnerProvidedIdCount,
+      if (recordCount != null) 'recordCount': recordCount,
     };
   }
 }
@@ -9319,7 +9317,7 @@ class $PerformMaintenanceRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maintenanceScope = this.maintenanceScope;
-    return {'maintenanceScope': ?maintenanceScope};
+    return {if (maintenanceScope != null) 'maintenanceScope': maintenanceScope};
   }
 }
 
@@ -9348,8 +9346,8 @@ class $Permissions {
     final disabledUserDeletion = this.disabledUserDeletion;
     final disabledUserSignup = this.disabledUserSignup;
     return {
-      'disabledUserDeletion': ?disabledUserDeletion,
-      'disabledUserSignup': ?disabledUserSignup,
+      if (disabledUserDeletion != null) 'disabledUserDeletion': disabledUserDeletion,
+      if (disabledUserSignup != null) 'disabledUserSignup': disabledUserSignup,
     };
   }
 }
@@ -9388,10 +9386,10 @@ class $PhysicalTopology {
     final host = this.host;
     final subBlock = this.subBlock;
     return {
-      'block': ?block,
-      'cluster': ?cluster,
-      'host': ?host,
-      'subBlock': ?subBlock,
+      if (block != null) 'block': block,
+      if (cluster != null) 'cluster': cluster,
+      if (host != null) 'host': host,
+      if (subBlock != null) 'subBlock': subBlock,
     };
   }
 }
@@ -9422,7 +9420,7 @@ class $PlanSummary {
 
   core.Map<core.String, core.dynamic> toJson() {
     final indexesUsed = this.indexesUsed;
-    return {'indexesUsed': ?indexesUsed};
+    return {if (indexesUsed != null) 'indexesUsed': indexesUsed};
   }
 }
 
@@ -9451,7 +9449,7 @@ class $PlusCode {
   core.Map<core.String, core.dynamic> toJson() {
     final compoundCode = this.compoundCode;
     final globalCode = this.globalCode;
-    return {'compoundCode': ?compoundCode, 'globalCode': ?globalCode};
+    return {if (compoundCode != null) 'compoundCode': compoundCode, if (globalCode != null) 'globalCode': globalCode};
   }
 }
 
@@ -9473,7 +9471,7 @@ class $PortConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneLoadBalancerPort = this.controlPlaneLoadBalancerPort;
-    return {'controlPlaneLoadBalancerPort': ?controlPlaneLoadBalancerPort};
+    return {if (controlPlaneLoadBalancerPort != null) 'controlPlaneLoadBalancerPort': controlPlaneLoadBalancerPort};
   }
 }
 
@@ -9647,17 +9645,17 @@ class $PostalAddress {
     final sortingCode = this.sortingCode;
     final sublocality = this.sublocality;
     return {
-      'addressLines': ?addressLines,
-      'administrativeArea': ?administrativeArea,
-      'languageCode': ?languageCode,
-      'locality': ?locality,
-      'organization': ?organization,
-      'postalCode': ?postalCode,
-      'recipients': ?recipients,
-      'regionCode': ?regionCode,
-      'revision': ?revision,
-      'sortingCode': ?sortingCode,
-      'sublocality': ?sublocality,
+      if (addressLines != null) 'addressLines': addressLines,
+      if (administrativeArea != null) 'administrativeArea': administrativeArea,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (locality != null) 'locality': locality,
+      if (organization != null) 'organization': organization,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (recipients != null) 'recipients': recipients,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (revision != null) 'revision': revision,
+      if (sortingCode != null) 'sortingCode': sortingCode,
+      if (sublocality != null) 'sublocality': sublocality,
     };
   }
 }
@@ -9681,7 +9679,7 @@ class $PpidDataStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final ppidCount = this.ppidCount;
     final recordCount = this.recordCount;
-    return {'ppidCount': ?ppidCount, 'recordCount': ?recordCount};
+    return {if (ppidCount != null) 'ppidCount': ppidCount, if (recordCount != null) 'recordCount': recordCount};
   }
 }
 
@@ -9723,9 +9721,9 @@ class $PrewarmedArtifactRequest {
     final tag = this.tag;
     final version = this.version;
     return {
-      'streamLocation': ?streamLocation,
-      'tag': ?tag,
-      'version': ?version,
+      if (streamLocation != null) 'streamLocation': streamLocation,
+      if (tag != null) 'tag': tag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -9761,7 +9759,7 @@ class $Price {
   core.Map<core.String, core.dynamic> toJson() {
     final amountMicros = this.amountMicros;
     final currencyCode = this.currencyCode;
-    return {'amountMicros': ?amountMicros, 'currencyCode': ?currencyCode};
+    return {if (amountMicros != null) 'amountMicros': amountMicros, if (currencyCode != null) 'currencyCode': currencyCode};
   }
 }
 
@@ -9784,7 +9782,7 @@ class $PrivateServiceConnectEndpoint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final forwardingRule = this.forwardingRule;
-    return {'forwardingRule': ?forwardingRule};
+    return {if (forwardingRule != null) 'forwardingRule': forwardingRule};
   }
 }
 
@@ -9816,9 +9814,9 @@ class $ProductDetail {
     final attributeValue = this.attributeValue;
     final sectionName = this.sectionName;
     return {
-      'attributeName': ?attributeName,
-      'attributeValue': ?attributeValue,
-      'sectionName': ?sectionName,
+      if (attributeName != null) 'attributeName': attributeName,
+      if (attributeValue != null) 'attributeValue': attributeValue,
+      if (sectionName != null) 'sectionName': sectionName,
     };
   }
 }
@@ -9853,7 +9851,7 @@ class $ProductDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -9887,7 +9885,7 @@ class $ProductWeight {
   core.Map<core.String, core.dynamic> toJson() {
     final unit = this.unit;
     final value = this.value;
-    return {'unit': ?unit, 'value': ?value};
+    return {if (unit != null) 'unit': unit, if (value != null) 'value': value};
   }
 }
 
@@ -9915,7 +9913,7 @@ class $ProjectRepoId {
   core.Map<core.String, core.dynamic> toJson() {
     final projectId = this.projectId;
     final repoName = this.repoName;
-    return {'projectId': ?projectId, 'repoName': ?repoName};
+    return {if (projectId != null) 'projectId': projectId, if (repoName != null) 'repoName': repoName};
   }
 }
 
@@ -9970,10 +9968,10 @@ class $Properties {
     final instanceTier = this.instanceTier;
     final name = this.name;
     return {
-      'databaseInstalledVersion': ?databaseInstalledVersion,
-      'instanceCreateTime': ?instanceCreateTime,
-      'instanceTier': ?instanceTier,
-      'name': ?name,
+      if (databaseInstalledVersion != null) 'databaseInstalledVersion': databaseInstalledVersion,
+      if (instanceCreateTime != null) 'instanceCreateTime': instanceCreateTime,
+      if (instanceTier != null) 'instanceTier': instanceTier,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -9999,7 +9997,7 @@ class $ProxiesSetProxyHeaderRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final proxyHeader = this.proxyHeader;
-    return {'proxyHeader': ?proxyHeader};
+    return {if (proxyHeader != null) 'proxyHeader': proxyHeader};
   }
 }
 
@@ -10084,11 +10082,11 @@ class $PubsubMessage {
     final orderingKey = this.orderingKey;
     final publishTime = this.publishTime;
     return {
-      'attributes': ?attributes,
-      'data': ?data,
-      'messageId': ?messageId,
-      'orderingKey': ?orderingKey,
-      'publishTime': ?publishTime,
+      if (attributes != null) 'attributes': attributes,
+      if (data != null) 'data': data,
+      if (messageId != null) 'messageId': messageId,
+      if (orderingKey != null) 'orderingKey': orderingKey,
+      if (publishTime != null) 'publishTime': publishTime,
     };
   }
 }
@@ -10125,7 +10123,7 @@ class $Query {
     final endTime = this.endTime;
     final startTime = this.startTime;
     final terms = this.terms;
-    return {'endTime': ?endTime, 'startTime': ?startTime, 'terms': ?terms};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime, if (terms != null) 'terms': terms};
   }
 }
 
@@ -10155,7 +10153,7 @@ class $QuestionAnsweringQualitySpec {
   core.Map<core.String, core.dynamic> toJson() {
     final useReference = this.useReference;
     final version = this.version;
-    return {'useReference': ?useReference, 'version': ?version};
+    return {if (useReference != null) 'useReference': useReference, if (version != null) 'version': version};
   }
 }
 
@@ -10301,17 +10299,17 @@ class $QuotaLimit {
     final unit = this.unit;
     final values = this.values;
     return {
-      'defaultLimit': ?defaultLimit,
-      'description': ?description,
-      'displayName': ?displayName,
-      'duration': ?duration,
-      'freeTier': ?freeTier,
-      'maxLimit': ?maxLimit,
-      'metric': ?metric,
-      'name': ?name,
-      'trafficSource': ?trafficSource,
-      'unit': ?unit,
-      'values': ?values,
+      if (defaultLimit != null) 'defaultLimit': defaultLimit,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (duration != null) 'duration': duration,
+      if (freeTier != null) 'freeTier': freeTier,
+      if (maxLimit != null) 'maxLimit': maxLimit,
+      if (metric != null) 'metric': metric,
+      if (name != null) 'name': name,
+      if (trafficSource != null) 'trafficSource': trafficSource,
+      if (unit != null) 'unit': unit,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -10356,9 +10354,9 @@ class $RagRetrievalConfigFilter {
     final vectorDistanceThreshold = this.vectorDistanceThreshold;
     final vectorSimilarityThreshold = this.vectorSimilarityThreshold;
     return {
-      'metadataFilter': ?metadataFilter,
-      'vectorDistanceThreshold': ?vectorDistanceThreshold,
-      'vectorSimilarityThreshold': ?vectorSimilarityThreshold,
+      if (metadataFilter != null) 'metadataFilter': metadataFilter,
+      if (vectorDistanceThreshold != null) 'vectorDistanceThreshold': vectorDistanceThreshold,
+      if (vectorSimilarityThreshold != null) 'vectorSimilarityThreshold': vectorSimilarityThreshold,
     };
   }
 }
@@ -10443,11 +10441,11 @@ class $Recipe {
     final environment = this.environment;
     final type = this.type;
     return {
-      'arguments': ?arguments,
-      'definedInMaterial': ?definedInMaterial,
-      'entryPoint': ?entryPoint,
-      'environment': ?environment,
-      'type': ?type,
+      if (arguments != null) 'arguments': arguments,
+      if (definedInMaterial != null) 'definedInMaterial': definedInMaterial,
+      if (entryPoint != null) 'entryPoint': entryPoint,
+      if (environment != null) 'environment': environment,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -10474,7 +10472,7 @@ class $RelatedUrl {
   core.Map<core.String, core.dynamic> toJson() {
     final label = this.label;
     final url = this.url;
-    return {'label': ?label, 'url': ?url};
+    return {if (label != null) 'label': label, if (url != null) 'url': url};
   }
 }
 
@@ -10494,7 +10492,7 @@ class $RemovePeeringRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -10513,7 +10511,7 @@ class $ReplaceAllTextResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final occurrencesChanged = this.occurrencesChanged;
-    return {'occurrencesChanged': ?occurrencesChanged};
+    return {if (occurrencesChanged != null) 'occurrencesChanged': occurrencesChanged};
   }
 }
 
@@ -10538,7 +10536,7 @@ class $Req {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -10573,7 +10571,7 @@ class $Request00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
-    return {'requestId': ?requestId};
+    return {if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -10603,7 +10601,7 @@ class $Request01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customer = this.customer;
-    return {'customer': ?customer};
+    return {if (customer != null) 'customer': customer};
   }
 }
 
@@ -10632,7 +10630,7 @@ class $Request02 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
-    return {'requestId': ?requestId};
+    return {if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -10663,7 +10661,7 @@ class $Request03 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
-    return {'requestId': ?requestId};
+    return {if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -10686,7 +10684,7 @@ class $Request04 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final validateOnly = this.validateOnly;
-    return {'validateOnly': ?validateOnly};
+    return {if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -10719,7 +10717,7 @@ class $Request05 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
-    return {'requestId': ?requestId};
+    return {if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -10756,7 +10754,7 @@ class $Request06 {
   core.Map<core.String, core.dynamic> toJson() {
     final etag = this.etag;
     final stateMetadata = this.stateMetadata;
-    return {'etag': ?etag, 'stateMetadata': ?stateMetadata};
+    return {if (etag != null) 'etag': etag, if (stateMetadata != null) 'stateMetadata': stateMetadata};
   }
 }
 
@@ -10799,7 +10797,7 @@ class $Request07 {
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
     final validateOnly = this.validateOnly;
-    return {'requestId': ?requestId, 'validateOnly': ?validateOnly};
+    return {if (requestId != null) 'requestId': requestId, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -10827,7 +10825,7 @@ class $Request08 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final overrideDeployPolicy = this.overrideDeployPolicy;
-    return {'overrideDeployPolicy': ?overrideDeployPolicy};
+    return {if (overrideDeployPolicy != null) 'overrideDeployPolicy': overrideDeployPolicy};
   }
 }
 
@@ -10859,7 +10857,7 @@ class $Request09 {
   core.Map<core.String, core.dynamic> toJson() {
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
-    return {'pageSize': ?pageSize, 'pageToken': ?pageToken};
+    return {if (pageSize != null) 'pageSize': pageSize, if (pageToken != null) 'pageToken': pageToken};
   }
 }
 
@@ -10885,7 +10883,7 @@ class $Request10 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final instances = this.instances;
-    return {'instances': ?instances};
+    return {if (instances != null) 'instances': instances};
   }
 }
 
@@ -10923,7 +10921,7 @@ class $Request11 {
   core.Map<core.String, core.dynamic> toJson() {
     final operationName = this.operationName;
     final variables = this.variables;
-    return {'operationName': ?operationName, 'variables': ?variables};
+    return {if (operationName != null) 'operationName': operationName, if (variables != null) 'variables': variables};
   }
 }
 
@@ -10954,7 +10952,7 @@ class $Request12 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final body = this.body;
-    return {'body': ?body};
+    return {if (body != null) 'body': body};
   }
 }
 
@@ -11001,7 +10999,7 @@ class $RequestOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestTags = this.requestTags;
-    return {'requestTags': ?requestTags};
+    return {if (requestTags != null) 'requestTags': requestTags};
   }
 }
 
@@ -11065,13 +11063,13 @@ class $ResourceDescriptor {
     final name = this.name;
     final uri = this.uri;
     return {
-      'annotations': ?annotations,
-      'content': ?content,
-      'digest': ?digest,
-      'downloadLocation': ?downloadLocation,
-      'mediaType': ?mediaType,
-      'name': ?name,
-      'uri': ?uri,
+      if (annotations != null) 'annotations': annotations,
+      if (content != null) 'content': content,
+      if (digest != null) 'digest': digest,
+      if (downloadLocation != null) 'downloadLocation': downloadLocation,
+      if (mediaType != null) 'mediaType': mediaType,
+      if (name != null) 'name': name,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -11116,8 +11114,8 @@ class $ResourcePolicyMember {
     final iamPolicyNamePrincipal = this.iamPolicyNamePrincipal;
     final iamPolicyUidPrincipal = this.iamPolicyUidPrincipal;
     return {
-      'iamPolicyNamePrincipal': ?iamPolicyNamePrincipal,
-      'iamPolicyUidPrincipal': ?iamPolicyUidPrincipal,
+      if (iamPolicyNamePrincipal != null) 'iamPolicyNamePrincipal': iamPolicyNamePrincipal,
+      if (iamPolicyUidPrincipal != null) 'iamPolicyUidPrincipal': iamPolicyUidPrincipal,
     };
   }
 }
@@ -11138,7 +11136,7 @@ class $Response00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requestId = this.requestId;
-    return {'requestId': ?requestId};
+    return {if (requestId != null) 'requestId': requestId};
   }
 }
 
@@ -11166,7 +11164,7 @@ class $Response01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final body = this.body;
-    return {'body': ?body};
+    return {if (body != null) 'body': body};
   }
 }
 
@@ -11191,7 +11189,7 @@ class $Response02 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final insightsState = this.insightsState;
-    return {'insightsState': ?insightsState};
+    return {if (insightsState != null) 'insightsState': insightsState};
   }
 }
 
@@ -11211,7 +11209,7 @@ class $Response03 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -11234,7 +11232,7 @@ class $ResponseEmbedding {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -11280,7 +11278,7 @@ class $Result00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resourceName = this.resourceName;
-    return {'resourceName': ?resourceName};
+    return {if (resourceName != null) 'resourceName': resourceName};
   }
 }
 
@@ -11316,7 +11314,7 @@ class $Result01 {
   core.Map<core.String, core.dynamic> toJson() {
     final scanStatus = this.scanStatus;
     final verdict = this.verdict;
-    return {'scanStatus': ?scanStatus, 'verdict': ?verdict};
+    return {if (scanStatus != null) 'scanStatus': scanStatus, if (verdict != null) 'verdict': verdict};
   }
 }
 
@@ -11352,7 +11350,7 @@ class $ResultPostScanActionsResultBigQueryExportResult {
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
     final state = this.state;
-    return {'message': ?message, 'state': ?state};
+    return {if (message != null) 'message': message, if (state != null) 'state': state};
   }
 }
 
@@ -11387,8 +11385,8 @@ class $RetryPolicy {
     final maximumBackoff = this.maximumBackoff;
     final minimumBackoff = this.minimumBackoff;
     return {
-      'maximumBackoff': ?maximumBackoff,
-      'minimumBackoff': ?minimumBackoff,
+      if (maximumBackoff != null) 'maximumBackoff': maximumBackoff,
+      if (minimumBackoff != null) 'minimumBackoff': minimumBackoff,
     };
   }
 }
@@ -11420,7 +11418,7 @@ class $RgbColor {
     final blue = this.blue;
     final green = this.green;
     final red = this.red;
-    return {'blue': ?blue, 'green': ?green, 'red': ?red};
+    return {if (blue != null) 'blue': blue, if (green != null) 'green': green, if (red != null) 'red': red};
   }
 }
 
@@ -11448,7 +11446,7 @@ class $RotationConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final rotationInterval = this.rotationInterval;
-    return {'enabled': ?enabled, 'rotationInterval': ?rotationInterval};
+    return {if (enabled != null) 'enabled': enabled, if (rotationInterval != null) 'rotationInterval': rotationInterval};
   }
 }
 
@@ -11478,7 +11476,7 @@ class $RouteFaultInjectionPolicyAbort {
   core.Map<core.String, core.dynamic> toJson() {
     final httpStatus = this.httpStatus;
     final percentage = this.percentage;
-    return {'httpStatus': ?httpStatus, 'percentage': ?percentage};
+    return {if (httpStatus != null) 'httpStatus': httpStatus, if (percentage != null) 'percentage': percentage};
   }
 }
 
@@ -11506,7 +11504,7 @@ class $RouteFaultInjectionPolicyDelay {
   core.Map<core.String, core.dynamic> toJson() {
     final fixedDelay = this.fixedDelay;
     final percentage = this.percentage;
-    return {'fixedDelay': ?fixedDelay, 'percentage': ?percentage};
+    return {if (fixedDelay != null) 'fixedDelay': fixedDelay, if (percentage != null) 'percentage': percentage};
   }
 }
 
@@ -11532,7 +11530,7 @@ class $RouteStatefulSessionAffinityPolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cookieTtl = this.cookieTtl;
-    return {'cookieTtl': ?cookieTtl};
+    return {if (cookieTtl != null) 'cookieTtl': cookieTtl};
   }
 }
 
@@ -11563,7 +11561,7 @@ class $SBOMStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final error = this.error;
     final sbomState = this.sbomState;
-    return {'error': ?error, 'sbomState': ?sbomState};
+    return {if (error != null) 'error': error, if (sbomState != null) 'sbomState': sbomState};
   }
 }
 
@@ -11607,10 +11605,10 @@ class $SbomReferenceIntotoPredicate {
     final mimeType = this.mimeType;
     final referrerId = this.referrerId;
     return {
-      'digest': ?digest,
-      'location': ?location,
-      'mimeType': ?mimeType,
-      'referrerId': ?referrerId,
+      if (digest != null) 'digest': digest,
+      if (location != null) 'location': location,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (referrerId != null) 'referrerId': referrerId,
     };
   }
 }
@@ -11653,7 +11651,7 @@ class $SecretStatus {
     final message = this.message;
     final status = this.status;
     final updateTime = this.updateTime;
-    return {'message': ?message, 'status': ?status, 'updateTime': ?updateTime};
+    return {if (message != null) 'message': message, if (status != null) 'status': status, if (updateTime != null) 'updateTime': updateTime};
   }
 }
 
@@ -11678,7 +11676,7 @@ class $SecretVersionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final etag = this.etag;
-    return {'etag': ?etag};
+    return {if (etag != null) 'etag': etag};
   }
 }
 
@@ -11696,7 +11694,7 @@ class $ServiceAccountAuthConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serviceAccount = this.serviceAccount;
-    return {'serviceAccount': ?serviceAccount};
+    return {if (serviceAccount != null) 'serviceAccount': serviceAccount};
   }
 }
 
@@ -11720,7 +11718,7 @@ class $ServiceDirectoryConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final service = this.service;
-    return {'service': ?service};
+    return {if (service != null) 'service': service};
   }
 }
 
@@ -11765,7 +11763,7 @@ class $SetLabelsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final labelFingerprint = this.labelFingerprint;
     final labels = this.labels;
-    return {'labelFingerprint': ?labelFingerprint, 'labels': ?labels};
+    return {if (labelFingerprint != null) 'labelFingerprint': labelFingerprint, if (labels != null) 'labels': labels};
   }
 }
 
@@ -11785,7 +11783,7 @@ class $ShareSettingsProjectConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final projectId = this.projectId;
-    return {'projectId': ?projectId};
+    return {if (projectId != null) 'projectId': projectId};
   }
 }
 
@@ -11811,7 +11809,7 @@ class $Shared00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -11835,7 +11833,7 @@ class $Shared01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -11858,7 +11856,7 @@ class $Shared02 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
-    return {'id': ?id};
+    return {if (id != null) 'id': id};
   }
 }
 
@@ -11902,7 +11900,7 @@ class $Shared04 {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final name = this.name;
-    return {'id': ?id, 'name': ?name};
+    return {if (id != null) 'id': id, if (name != null) 'name': name};
   }
 }
 
@@ -11925,7 +11923,7 @@ class $Shared05 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -11950,7 +11948,7 @@ class $Shared06 {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final id = this.id;
-    return {'displayName': ?displayName, 'id': ?id};
+    return {if (displayName != null) 'displayName': displayName, if (id != null) 'id': id};
   }
 }
 
@@ -11974,7 +11972,7 @@ class $Shared07 {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -11993,7 +11991,7 @@ class $Shared08 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final languageCode = this.languageCode;
-    return {'languageCode': ?languageCode};
+    return {if (languageCode != null) 'languageCode': languageCode};
   }
 }
 
@@ -12011,7 +12009,7 @@ class $Shared09 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uri = this.uri;
-    return {'uri': ?uri};
+    return {if (uri != null) 'uri': uri};
   }
 }
 
@@ -12038,7 +12036,7 @@ class $Shared10 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final metadata = this.metadata;
-    return {'metadata': ?metadata};
+    return {if (metadata != null) 'metadata': metadata};
   }
 }
 
@@ -12057,7 +12055,7 @@ class $Shared11 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final searchSuggestions = this.searchSuggestions;
-    return {'searchSuggestions': ?searchSuggestions};
+    return {if (searchSuggestions != null) 'searchSuggestions': searchSuggestions};
   }
 }
 
@@ -12076,7 +12074,7 @@ class $Shared12 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final isError = this.isError;
-    return {'isError': ?isError};
+    return {if (isError != null) 'isError': isError};
   }
 }
 
@@ -12104,7 +12102,7 @@ class $Shared13 {
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
     final scopes = this.scopes;
-    return {'email': ?email, 'scopes': ?scopes};
+    return {if (email != null) 'email': email, if (scopes != null) 'scopes': scopes};
   }
 }
 
@@ -12125,7 +12123,7 @@ class $Shared14 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectUri = this.objectUri;
-    return {'objectUri': ?objectUri};
+    return {if (objectUri != null) 'objectUri': objectUri};
   }
 }
 
@@ -12152,7 +12150,7 @@ class $Shared15 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final contents = this.contents;
-    return {'contents': ?contents};
+    return {if (contents != null) 'contents': contents};
   }
 }
 
@@ -12170,7 +12168,7 @@ class $Shared16 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataset = this.dataset;
-    return {'dataset': ?dataset};
+    return {if (dataset != null) 'dataset': dataset};
   }
 }
 
@@ -12193,7 +12191,7 @@ class $Shared17 {
   core.Map<core.String, core.dynamic> toJson() {
     final magnitude = this.magnitude;
     final score = this.score;
-    return {'magnitude': ?magnitude, 'score': ?score};
+    return {if (magnitude != null) 'magnitude': magnitude, if (score != null) 'score': score};
   }
 }
 
@@ -12216,7 +12214,7 @@ class $Shared18 {
   core.Map<core.String, core.dynamic> toJson() {
     final languageCode = this.languageCode;
     final text = this.text;
-    return {'languageCode': ?languageCode, 'text': ?text};
+    return {if (languageCode != null) 'languageCode': languageCode, if (text != null) 'text': text};
   }
 }
 
@@ -12234,7 +12232,7 @@ class $Shared19 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -12257,7 +12255,7 @@ class $Shared20 {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final flow = this.flow;
-    return {'displayName': ?displayName, 'flow': ?flow};
+    return {if (displayName != null) 'displayName': displayName, if (flow != null) 'flow': flow};
   }
 }
 
@@ -12280,7 +12278,7 @@ class $Shared21 {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final playbook = this.playbook;
-    return {'displayName': ?displayName, 'playbook': ?playbook};
+    return {if (displayName != null) 'displayName': displayName, if (playbook != null) 'playbook': playbook};
   }
 }
 
@@ -12303,7 +12301,7 @@ class $Shared22 {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final name = this.name;
-    return {'displayName': ?displayName, 'name': ?name};
+    return {if (displayName != null) 'displayName': displayName, if (name != null) 'name': name};
   }
 }
 
@@ -12328,7 +12326,7 @@ class $Shared23 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final backends = this.backends;
-    return {'backends': ?backends};
+    return {if (backends != null) 'backends': backends};
   }
 }
 
@@ -12361,7 +12359,7 @@ class $Shared24 {
   core.Map<core.String, core.dynamic> toJson() {
     final osShortName = this.osShortName;
     final osVersion = this.osVersion;
-    return {'osShortName': ?osShortName, 'osVersion': ?osVersion};
+    return {if (osShortName != null) 'osShortName': osShortName, if (osVersion != null) 'osVersion': osVersion};
   }
 }
 
@@ -12380,7 +12378,7 @@ class $Shared25 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -12405,7 +12403,7 @@ class $Shared26 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final channel = this.channel;
-    return {'channel': ?channel};
+    return {if (channel != null) 'channel': channel};
   }
 }
 
@@ -12431,7 +12429,7 @@ class $Shared27 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final condition = this.condition;
-    return {'condition': ?condition};
+    return {if (condition != null) 'condition': condition};
   }
 }
 
@@ -12450,7 +12448,7 @@ class $Shared28 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -12485,7 +12483,7 @@ class $Shared29 {
   core.Map<core.String, core.dynamic> toJson() {
     final level = this.level;
     final value = this.value;
-    return {'level': ?level, 'value': ?value};
+    return {if (level != null) 'level': level, if (value != null) 'value': value};
   }
 }
 
@@ -12503,7 +12501,7 @@ class $Shared30 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
-    return {'email': ?email};
+    return {if (email != null) 'email': email};
   }
 }
 
@@ -12525,7 +12523,7 @@ class $Shared31 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -12569,10 +12567,10 @@ class $Shared32 {
     final state = this.state;
     final version = this.version;
     return {
-      'fqdn': ?fqdn,
-      'internalIp': ?internalIp,
-      'state': ?state,
-      'version': ?version,
+      if (fqdn != null) 'fqdn': fqdn,
+      if (internalIp != null) 'internalIp': internalIp,
+      if (state != null) 'state': state,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -12603,7 +12601,7 @@ class $Shared33 {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final version = this.version;
-    return {'name': ?name, 'version': ?version};
+    return {if (name != null) 'name': name, if (version != null) 'version': version};
   }
 }
 
@@ -12665,15 +12663,15 @@ class $ShufflePushReadMetrics {
     final remoteMergedChunksFetched = this.remoteMergedChunksFetched;
     final remoteMergedReqsDuration = this.remoteMergedReqsDuration;
     return {
-      'corruptMergedBlockChunks': ?corruptMergedBlockChunks,
-      'localMergedBlocksFetched': ?localMergedBlocksFetched,
-      'localMergedBytesRead': ?localMergedBytesRead,
-      'localMergedChunksFetched': ?localMergedChunksFetched,
-      'mergedFetchFallbackCount': ?mergedFetchFallbackCount,
-      'remoteMergedBlocksFetched': ?remoteMergedBlocksFetched,
-      'remoteMergedBytesRead': ?remoteMergedBytesRead,
-      'remoteMergedChunksFetched': ?remoteMergedChunksFetched,
-      'remoteMergedReqsDuration': ?remoteMergedReqsDuration,
+      if (corruptMergedBlockChunks != null) 'corruptMergedBlockChunks': corruptMergedBlockChunks,
+      if (localMergedBlocksFetched != null) 'localMergedBlocksFetched': localMergedBlocksFetched,
+      if (localMergedBytesRead != null) 'localMergedBytesRead': localMergedBytesRead,
+      if (localMergedChunksFetched != null) 'localMergedChunksFetched': localMergedChunksFetched,
+      if (mergedFetchFallbackCount != null) 'mergedFetchFallbackCount': mergedFetchFallbackCount,
+      if (remoteMergedBlocksFetched != null) 'remoteMergedBlocksFetched': remoteMergedBlocksFetched,
+      if (remoteMergedBytesRead != null) 'remoteMergedBytesRead': remoteMergedBytesRead,
+      if (remoteMergedChunksFetched != null) 'remoteMergedChunksFetched': remoteMergedChunksFetched,
+      if (remoteMergedReqsDuration != null) 'remoteMergedReqsDuration': remoteMergedReqsDuration,
     };
   }
 }
@@ -12705,9 +12703,9 @@ class $ShuffleWriteMetrics {
     final recordsWritten = this.recordsWritten;
     final writeTimeNanos = this.writeTimeNanos;
     return {
-      'bytesWritten': ?bytesWritten,
-      'recordsWritten': ?recordsWritten,
-      'writeTimeNanos': ?writeTimeNanos,
+      if (bytesWritten != null) 'bytesWritten': bytesWritten,
+      if (recordsWritten != null) 'recordsWritten': recordsWritten,
+      if (writeTimeNanos != null) 'writeTimeNanos': writeTimeNanos,
     };
   }
 }
@@ -12760,7 +12758,7 @@ class $Signature {
   core.Map<core.String, core.dynamic> toJson() {
     final publicKeyId = this.publicKeyId;
     final signature = this.signature;
-    return {'publicKeyId': ?publicKeyId, 'signature': ?signature};
+    return {if (publicKeyId != null) 'publicKeyId': publicKeyId, if (signature != null) 'signature': signature};
   }
 }
 
@@ -12842,11 +12840,11 @@ class $SlsaRecipe {
     final environment = this.environment;
     final type = this.type;
     return {
-      'arguments': ?arguments,
-      'definedInMaterial': ?definedInMaterial,
-      'entryPoint': ?entryPoint,
-      'environment': ?environment,
-      'type': ?type,
+      if (arguments != null) 'arguments': arguments,
+      if (definedInMaterial != null) 'definedInMaterial': definedInMaterial,
+      if (entryPoint != null) 'entryPoint': entryPoint,
+      if (environment != null) 'environment': environment,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -12870,7 +12868,7 @@ class $Source {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inputUri = this.inputUri;
-    return {'inputUri': ?inputUri};
+    return {if (inputUri != null) 'inputUri': inputUri};
   }
 }
 
@@ -12892,7 +12890,7 @@ class $SourceContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fileName = this.fileName;
-    return {'fileName': ?fileName};
+    return {if (fileName != null) 'fileName': fileName};
   }
 }
 
@@ -12915,7 +12913,7 @@ class $Spec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final version = this.version;
-    return {'version': ?version};
+    return {if (version != null) 'version': version};
   }
 }
 
@@ -12953,9 +12951,9 @@ class $SqlProperty {
     final numericValue = this.numericValue;
     final property = this.property;
     return {
-      'enabled': ?enabled,
-      'numericValue': ?numericValue,
-      'property': ?property,
+      if (enabled != null) 'enabled': enabled,
+      if (numericValue != null) 'numericValue': numericValue,
+      if (property != null) 'property': property,
     };
   }
 }
@@ -12975,7 +12973,7 @@ class $SsrsLeaseResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final operationId = this.operationId;
-    return {'operationId': ?operationId};
+    return {if (operationId != null) 'operationId': operationId};
   }
 }
 
@@ -13004,7 +13002,7 @@ class $StateError {
   core.Map<core.String, core.dynamic> toJson() {
     final details = this.details;
     final type = this.type;
-    return {'details': ?details, 'type': ?type};
+    return {if (details != null) 'details': details, if (type != null) 'type': type};
   }
 }
 
@@ -13186,7 +13184,7 @@ class $Status00 {
     final code = this.code;
     final details = this.details;
     final message = this.message;
-    return {'code': ?code, 'details': ?details, 'message': ?message};
+    return {if (code != null) 'code': code, if (details != null) 'details': details, if (message != null) 'message': message};
   }
 }
 
@@ -13220,7 +13218,7 @@ class $Status01 {
     final code = this.code;
     final details = this.details;
     final message = this.message;
-    return {'code': ?code, 'details': ?details, 'message': ?message};
+    return {if (code != null) 'code': code, if (details != null) 'details': details, if (message != null) 'message': message};
   }
 }
 
@@ -13243,7 +13241,7 @@ class $StringList00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -13266,7 +13264,7 @@ class $StringList01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -13291,7 +13289,7 @@ class $StringList02 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -13323,7 +13321,7 @@ class $StringValues {
   core.Map<core.String, core.dynamic> toJson() {
     final allowedValues = this.allowedValues;
     final deniedValues = this.deniedValues;
-    return {'allowedValues': ?allowedValues, 'deniedValues': ?deniedValues};
+    return {if (allowedValues != null) 'allowedValues': allowedValues, if (deniedValues != null) 'deniedValues': deniedValues};
   }
 }
 
@@ -13350,7 +13348,7 @@ class $Subject {
   core.Map<core.String, core.dynamic> toJson() {
     final digest = this.digest;
     final name = this.name;
-    return {'digest': ?digest, 'name': ?name};
+    return {if (digest != null) 'digest': digest, if (name != null) 'name': name};
   }
 }
 
@@ -13370,7 +13368,7 @@ class $SuggestionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestionId = this.suggestionId;
-    return {'suggestionId': ?suggestionId};
+    return {if (suggestionId != null) 'suggestionId': suggestionId};
   }
 }
 
@@ -13412,7 +13410,7 @@ class $TagsResponse {
     final etag = this.etag;
     final name = this.name;
     final tags = this.tags;
-    return {'etag': ?etag, 'name': ?name, 'tags': ?tags};
+    return {if (etag != null) 'etag': etag, if (name != null) 'name': name, if (tags != null) 'tags': tags};
   }
 }
 
@@ -13434,7 +13432,7 @@ class $TenantProjectRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tag = this.tag;
-    return {'tag': ?tag};
+    return {if (tag != null) 'tag': tag};
   }
 }
 
@@ -13458,7 +13456,7 @@ class $TerraformVariable {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inputValue = this.inputValue;
-    return {'inputValue': ?inputValue};
+    return {if (inputValue != null) 'inputValue': inputValue};
   }
 }
 
@@ -13539,7 +13537,7 @@ class $TestIamPermissionsRequest00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -13567,7 +13565,7 @@ class $TestIamPermissionsRequest01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -13647,7 +13645,7 @@ class $TestIamPermissionsResponse00 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -13671,7 +13669,7 @@ class $TestIamPermissionsResponse01 {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -13698,7 +13696,7 @@ class $TextSpan {
   core.Map<core.String, core.dynamic> toJson() {
     final beginOffset = this.beginOffset;
     final content = this.content;
-    return {'beginOffset': ?beginOffset, 'content': ?content};
+    return {if (beginOffset != null) 'beginOffset': beginOffset, if (content != null) 'content': content};
   }
 }
 
@@ -13766,10 +13764,10 @@ class $TimeOfDay {
     final nanos = this.nanos;
     final seconds = this.seconds;
     return {
-      'hours': ?hours,
-      'minutes': ?minutes,
-      'nanos': ?nanos,
-      'seconds': ?seconds,
+      if (hours != null) 'hours': hours,
+      if (minutes != null) 'minutes': minutes,
+      if (nanos != null) 'nanos': nanos,
+      if (seconds != null) 'seconds': seconds,
     };
   }
 }
@@ -13811,7 +13809,7 @@ class $TimeZone {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final version = this.version;
-    return {'id': ?id, 'version': ?version};
+    return {if (id != null) 'id': id, if (version != null) 'version': version};
   }
 }
 
@@ -13838,8 +13836,8 @@ class $TokenPagination {
     final nextPageToken = this.nextPageToken;
     final previousPageToken = this.previousPageToken;
     return {
-      'nextPageToken': ?nextPageToken,
-      'previousPageToken': ?previousPageToken,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (previousPageToken != null) 'previousPageToken': previousPageToken,
     };
   }
 }
@@ -13868,7 +13866,7 @@ class $TokenResponse00 {
   core.Map<core.String, core.dynamic> toJson() {
     final expirationTime = this.expirationTime;
     final token = this.token;
-    return {'expirationTime': ?expirationTime, 'token': ?token};
+    return {if (expirationTime != null) 'expirationTime': expirationTime, if (token != null) 'token': token};
   }
 }
 
@@ -13904,9 +13902,9 @@ class $TokenResponse01 {
     final gitUsername = this.gitUsername;
     final token = this.token;
     return {
-      'expirationTime': ?expirationTime,
-      'gitUsername': ?gitUsername,
-      'token': ?token,
+      if (expirationTime != null) 'expirationTime': expirationTime,
+      if (gitUsername != null) 'gitUsername': gitUsername,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -13955,11 +13953,11 @@ class $TokenUsage {
     final thinkingCount = this.thinkingCount;
     final toolUsePromptCount = this.toolUsePromptCount;
     return {
-      'cacheCount': ?cacheCount,
-      'candidateCount': ?candidateCount,
-      'promptCount': ?promptCount,
-      'thinkingCount': ?thinkingCount,
-      'toolUsePromptCount': ?toolUsePromptCount,
+      if (cacheCount != null) 'cacheCount': cacheCount,
+      if (candidateCount != null) 'candidateCount': candidateCount,
+      if (promptCount != null) 'promptCount': promptCount,
+      if (thinkingCount != null) 'thinkingCount': thinkingCount,
+      if (toolUsePromptCount != null) 'toolUsePromptCount': toolUsePromptCount,
     };
   }
 }
@@ -14001,10 +13999,10 @@ class $ToolAuthenticationApiKeyConfig {
     final requestLocation = this.requestLocation;
     final secretVersionForApiKey = this.secretVersionForApiKey;
     return {
-      'apiKey': ?apiKey,
-      'keyName': ?keyName,
-      'requestLocation': ?requestLocation,
-      'secretVersionForApiKey': ?secretVersionForApiKey,
+      if (apiKey != null) 'apiKey': apiKey,
+      if (keyName != null) 'keyName': keyName,
+      if (requestLocation != null) 'requestLocation': requestLocation,
+      if (secretVersionForApiKey != null) 'secretVersionForApiKey': secretVersionForApiKey,
     };
   }
 }
@@ -14031,7 +14029,7 @@ class $ToolAuthenticationBearerTokenConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final secretVersionForToken = this.secretVersionForToken;
     final token = this.token;
-    return {'secretVersionForToken': ?secretVersionForToken, 'token': ?token};
+    return {if (secretVersionForToken != null) 'secretVersionForToken': secretVersionForToken, if (token != null) 'token': token};
   }
 }
 
@@ -14082,12 +14080,12 @@ class $ToolAuthenticationOAuthConfig {
     final secretVersionForClientSecret = this.secretVersionForClientSecret;
     final tokenEndpoint = this.tokenEndpoint;
     return {
-      'clientId': ?clientId,
-      'clientSecret': ?clientSecret,
-      'oauthGrantType': ?oauthGrantType,
-      'scopes': ?scopes,
-      'secretVersionForClientSecret': ?secretVersionForClientSecret,
-      'tokenEndpoint': ?tokenEndpoint,
+      if (clientId != null) 'clientId': clientId,
+      if (clientSecret != null) 'clientSecret': clientSecret,
+      if (oauthGrantType != null) 'oauthGrantType': oauthGrantType,
+      if (scopes != null) 'scopes': scopes,
+      if (secretVersionForClientSecret != null) 'secretVersionForClientSecret': secretVersionForClientSecret,
+      if (tokenEndpoint != null) 'tokenEndpoint': tokenEndpoint,
     };
   }
 }
@@ -14111,7 +14109,7 @@ class $ToolAuthenticationServiceAgentAuthConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final serviceAgentAuth = this.serviceAgentAuth;
-    return {'serviceAgentAuth': ?serviceAgentAuth};
+    return {if (serviceAgentAuth != null) 'serviceAgentAuth': serviceAgentAuth};
   }
 }
 
@@ -14129,7 +14127,7 @@ class $ToolServiceDirectoryConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final service = this.service;
-    return {'service': ?service};
+    return {if (service != null) 'service': service};
   }
 }
 
@@ -14161,7 +14159,7 @@ class $ToolTLSConfigCACert {
   core.Map<core.String, core.dynamic> toJson() {
     final cert = this.cert;
     final displayName = this.displayName;
-    return {'cert': ?cert, 'displayName': ?displayName};
+    return {if (cert != null) 'cert': cert, if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -14194,7 +14192,7 @@ class $ToolsetTool {
   core.Map<core.String, core.dynamic> toJson() {
     final toolId = this.toolId;
     final toolset = this.toolset;
-    return {'toolId': ?toolId, 'toolset': ?toolset};
+    return {if (toolId != null) 'toolId': toolId, if (toolset != null) 'toolset': toolset};
   }
 }
 
@@ -14232,7 +14230,7 @@ class $TraceSamplingConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final sampler = this.sampler;
     final samplingRate = this.samplingRate;
-    return {'sampler': ?sampler, 'samplingRate': ?samplingRate};
+    return {if (sampler != null) 'sampler': sampler, if (samplingRate != null) 'samplingRate': samplingRate};
   }
 }
 
@@ -14263,7 +14261,7 @@ class $UnstructuredInference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parameters = this.parameters;
-    return {'parameters': ?parameters};
+    return {if (parameters != null) 'parameters': parameters};
   }
 }
 
@@ -14313,10 +14311,10 @@ class $UpgradeDistribution {
     final cve = this.cve;
     final severity = this.severity;
     return {
-      'classification': ?classification,
-      'cpeUri': ?cpeUri,
-      'cve': ?cve,
-      'severity': ?severity,
+      if (classification != null) 'classification': classification,
+      if (cpeUri != null) 'cpeUri': cpeUri,
+      if (cve != null) 'cve': cve,
+      if (severity != null) 'severity': severity,
     };
   }
 }
@@ -14365,9 +14363,9 @@ class $UsageRule {
     final selector = this.selector;
     final skipServiceControl = this.skipServiceControl;
     return {
-      'allowUnregisteredCalls': ?allowUnregisteredCalls,
-      'selector': ?selector,
-      'skipServiceControl': ?skipServiceControl,
+      if (allowUnregisteredCalls != null) 'allowUnregisteredCalls': allowUnregisteredCalls,
+      if (selector != null) 'selector': selector,
+      if (skipServiceControl != null) 'skipServiceControl': skipServiceControl,
     };
   }
 }
@@ -14391,7 +14389,7 @@ class $UserIdDataStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final recordCount = this.recordCount;
     final userIdCount = this.userIdCount;
-    return {'recordCount': ?recordCount, 'userIdCount': ?userIdCount};
+    return {if (recordCount != null) 'recordCount': recordCount, if (userIdCount != null) 'userIdCount': userIdCount};
   }
 }
 
@@ -14454,12 +14452,12 @@ class $V2CustomStrengthOptions {
     final maxPasswordLength = this.maxPasswordLength;
     final minPasswordLength = this.minPasswordLength;
     return {
-      'containsLowercaseCharacter': ?containsLowercaseCharacter,
-      'containsNonAlphanumericCharacter': ?containsNonAlphanumericCharacter,
-      'containsNumericCharacter': ?containsNumericCharacter,
-      'containsUppercaseCharacter': ?containsUppercaseCharacter,
-      'maxPasswordLength': ?maxPasswordLength,
-      'minPasswordLength': ?minPasswordLength,
+      if (containsLowercaseCharacter != null) 'containsLowercaseCharacter': containsLowercaseCharacter,
+      if (containsNonAlphanumericCharacter != null) 'containsNonAlphanumericCharacter': containsNonAlphanumericCharacter,
+      if (containsNumericCharacter != null) 'containsNumericCharacter': containsNumericCharacter,
+      if (containsUppercaseCharacter != null) 'containsUppercaseCharacter': containsUppercaseCharacter,
+      if (maxPasswordLength != null) 'maxPasswordLength': maxPasswordLength,
+      if (minPasswordLength != null) 'minPasswordLength': minPasswordLength,
     };
   }
 }
@@ -14531,12 +14529,12 @@ class $Version {
     final name = this.name;
     final revision = this.revision;
     return {
-      'epoch': ?epoch,
-      'fullName': ?fullName,
-      'inclusive': ?inclusive,
-      'kind': ?kind,
-      'name': ?name,
-      'revision': ?revision,
+      if (epoch != null) 'epoch': epoch,
+      if (fullName != null) 'fullName': fullName,
+      if (inclusive != null) 'inclusive': inclusive,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (revision != null) 'revision': revision,
     };
   }
 }
@@ -14573,7 +14571,7 @@ class $VertexRagStoreRagResource {
   core.Map<core.String, core.dynamic> toJson() {
     final ragCorpus = this.ragCorpus;
     final ragFileIds = this.ragFileIds;
-    return {'ragCorpus': ?ragCorpus, 'ragFileIds': ?ragFileIds};
+    return {if (ragCorpus != null) 'ragCorpus': ragCorpus, if (ragFileIds != null) 'ragFileIds': ragFileIds};
   }
 }
 
@@ -14603,7 +14601,7 @@ class $VoiceSelectionParams {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final ssmlGender = this.ssmlGender;
-    return {'name': ?name, 'ssmlGender': ?ssmlGender};
+    return {if (name != null) 'name': name, if (ssmlGender != null) 'ssmlGender': ssmlGender};
   }
 }
 
@@ -14627,7 +14625,7 @@ class $VpcServiceControlsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final consumerNetwork = this.consumerNetwork;
-    return {'consumerNetwork': ?consumerNetwork};
+    return {if (consumerNetwork != null) 'consumerNetwork': consumerNetwork};
   }
 }
 
@@ -14670,7 +14668,7 @@ class $VpcSubNetwork {
   core.Map<core.String, core.dynamic> toJson() {
     final network = this.network;
     final vpcIpSubnetworks = this.vpcIpSubnetworks;
-    return {'network': ?network, 'vpcIpSubnetworks': ?vpcIpSubnetworks};
+    return {if (network != null) 'network': network, if (vpcIpSubnetworks != null) 'vpcIpSubnetworks': vpcIpSubnetworks};
   }
 }
 
@@ -14694,7 +14692,7 @@ class $WaitOperationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final timeout = this.timeout;
-    return {'timeout': ?timeout};
+    return {if (timeout != null) 'timeout': timeout};
   }
 }
 
@@ -14717,7 +14715,7 @@ class $WebAppIcon {
 
   core.Map<core.String, core.dynamic> toJson() {
     final imageData = this.imageData;
-    return {'imageData': ?imageData};
+    return {if (imageData != null) 'imageData': imageData};
   }
 }
 
@@ -14749,6 +14747,6 @@ class $WorkstationRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final etag = this.etag;
     final validateOnly = this.validateOnly;
-    return {'etag': ?etag, 'validateOnly': ?validateOnly};
+    return {if (etag != null) 'etag': etag, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }

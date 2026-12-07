@@ -1,3 +1,17 @@
+> [!IMPORTANT]
+> **Unofficial fork. Not affiliated with, endorsed by or supported by Google.**
+>
+> `googleapis_auth_compat` 2.4.0 is a republication of the official
+> [`googleapis_auth` 2.4.0](https://pub.dev/packages/googleapis_auth/versions/2.4.0) package whose **only purpose is to lower the
+> minimum Dart SDK from 3.9 to 3.6** (`sdk: '>=3.6.0 <4.0.0'`). The public API
+> and behavior are unchanged: the source changes are (1) a mechanical rewrite of 7 Dart 3.8 null-aware map entries (`'key': ?value`) into the equivalent `if (value != null) 'key': value`, and (2) the three small files of `package:google_cloud` 0.5.0 that this package uses (metadata server helpers, Apache-2.0) are vendored unmodified in `lib/src/third_party/google_cloud/`, because every `google_cloud` release accepted by `googleapis_auth` 2.4.0 requires Dart 3.9. Imports change from
+> `package:googleapis_auth/...` to `package:googleapis_auth_compat/...`.
+>
+> If you can use Dart 3.9 or later, use the official
+> [`googleapis_auth`](https://pub.dev/packages/googleapis_auth) package instead. Source of this
+> fork and issue tracker: <https://github.com/insinfo/googleapis.dart/tree/dart-3.6>. Please do not report problems with this fork
+> to Google.
+
 Provides support for obtaining OAuth 2.0 credentials and authenticated HTTP
 clients to access Google APIs.
 
@@ -40,7 +54,7 @@ on GCP, or uses the `GOOGLE_APPLICATION_CREDENTIALS` environment variable if
 set.
 
 ```dart
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
 
 Future<void> main() async {
   final client = await clientViaApplicationDefaultCredentials(
@@ -67,7 +81,7 @@ client ID application-type list.
 ```dart
 import 'dart:io';
 
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
 
 Future<void> main() async {
   final jsonCredentials = File('path/to/credentials.json').readAsStringSync();
@@ -100,7 +114,7 @@ the Google Cloud console
 **Desktop app**. The console shows both a client ID and a client secret.
 
 ```dart
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
 
 Future<void> main() async {
   final clientId = ClientId(
@@ -138,7 +152,7 @@ origins** to the URLs where your application will be served (e.g.
 `http://localhost:8080` for local testing).
 
 ```dart
-import 'package:googleapis_auth/auth_browser.dart';
+import 'package:googleapis_auth_compat/auth_browser.dart';
 import 'package:http/http.dart' as http;
 
 Future<void> main() async {
@@ -171,7 +185,7 @@ The API key is used for quota and billing purposes and should not be disclosed
 to third parties.
 
 ```dart
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
 
 void main() {
   final client = clientViaApiKey('YOUR_API_KEY');
@@ -190,7 +204,7 @@ used with other OAuth providers as well. Subclass `AuthEndpoints` and provide
 authorization and token URIs.
 
 ```dart
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
 
 class MicrosoftAuthEndpoints extends AuthEndpoints {
   const MicrosoftAuthEndpoints();
@@ -208,7 +222,7 @@ class MicrosoftAuthEndpoints extends AuthEndpoints {
 Use it to obtain credentials:
 
 ```dart
-import 'package:googleapis_auth/auth_io.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
 import 'package:http/http.dart' as http;
 
 Future<void> main() async {

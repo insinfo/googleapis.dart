@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// FCM send API that provides a cross-platform messaging solution to reliably
@@ -125,7 +125,7 @@ class ProjectsMessagesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/messages:send';
@@ -195,8 +195,8 @@ class ProjectsRegistrationsTopicSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'topicName': ?topicName == null ? null : [topicName],
-      'fields': ?$fields == null ? null : [$fields],
+      if (topicName != null) 'topicName': [topicName],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/topicSubscriptions';
@@ -241,8 +241,8 @@ class ProjectsRegistrationsTopicSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -279,7 +279,7 @@ class ProjectsRegistrationsTopicSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -329,9 +329,9 @@ class ProjectsRegistrationsTopicSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/topicSubscriptions';
@@ -383,8 +383,8 @@ class ProjectsRegistrationsTopicSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -542,16 +542,16 @@ class AndroidConfig {
     final restrictedSatelliteOk = this.restrictedSatelliteOk;
     final ttl = this.ttl;
     return {
-      'bandwidthConstrainedOk': ?bandwidthConstrainedOk,
-      'collapseKey': ?collapseKey,
-      'data': ?data,
-      'directBootOk': ?directBootOk,
-      'fcmOptions': ?fcmOptions,
-      'notification': ?notification,
-      'priority': ?priority,
-      'restrictedPackageName': ?restrictedPackageName,
-      'restrictedSatelliteOk': ?restrictedSatelliteOk,
-      'ttl': ?ttl,
+      if (bandwidthConstrainedOk != null) 'bandwidthConstrainedOk': bandwidthConstrainedOk,
+      if (collapseKey != null) 'collapseKey': collapseKey,
+      if (data != null) 'data': data,
+      if (directBootOk != null) 'directBootOk': directBootOk,
+      if (fcmOptions != null) 'fcmOptions': fcmOptions,
+      if (notification != null) 'notification': notification,
+      if (priority != null) 'priority': priority,
+      if (restrictedPackageName != null) 'restrictedPackageName': restrictedPackageName,
+      if (restrictedSatelliteOk != null) 'restrictedSatelliteOk': restrictedSatelliteOk,
+      if (ttl != null) 'ttl': ttl,
     };
   }
 }
@@ -696,16 +696,16 @@ class AndroidConfigV2 {
     final restrictedSatelliteOk = this.restrictedSatelliteOk;
     final ttl = this.ttl;
     return {
-      'backgroundSync': ?backgroundSync,
-      'bandwidthConstrainedOk': ?bandwidthConstrainedOk,
-      'collapseKey': ?collapseKey,
-      'data': ?data,
-      'directBootOk': ?directBootOk,
-      'fcmOptions': ?fcmOptions,
-      'remoteNotification': ?remoteNotification,
-      'restrictedPackageName': ?restrictedPackageName,
-      'restrictedSatelliteOk': ?restrictedSatelliteOk,
-      'ttl': ?ttl,
+      if (backgroundSync != null) 'backgroundSync': backgroundSync,
+      if (bandwidthConstrainedOk != null) 'bandwidthConstrainedOk': bandwidthConstrainedOk,
+      if (collapseKey != null) 'collapseKey': collapseKey,
+      if (data != null) 'data': data,
+      if (directBootOk != null) 'directBootOk': directBootOk,
+      if (fcmOptions != null) 'fcmOptions': fcmOptions,
+      if (remoteNotification != null) 'remoteNotification': remoteNotification,
+      if (restrictedPackageName != null) 'restrictedPackageName': restrictedPackageName,
+      if (restrictedSatelliteOk != null) 'restrictedSatelliteOk': restrictedSatelliteOk,
+      if (ttl != null) 'ttl': ttl,
     };
   }
 }
@@ -1049,33 +1049,33 @@ class AndroidNotification {
     final vibrateTimings = this.vibrateTimings;
     final visibility = this.visibility;
     return {
-      'body': ?body,
-      'bodyLocArgs': ?bodyLocArgs,
-      'bodyLocKey': ?bodyLocKey,
-      'bypassProxyNotification': ?bypassProxyNotification,
-      'channelId': ?channelId,
-      'clickAction': ?clickAction,
-      'color': ?color,
-      'defaultLightSettings': ?defaultLightSettings,
-      'defaultSound': ?defaultSound,
-      'defaultVibrateTimings': ?defaultVibrateTimings,
-      'eventTime': ?eventTime,
-      'icon': ?icon,
-      'image': ?image,
-      'lightSettings': ?lightSettings,
-      'localOnly': ?localOnly,
-      'notificationCount': ?notificationCount,
-      'notificationPriority': ?notificationPriority,
-      'proxy': ?proxy,
-      'sound': ?sound,
-      'sticky': ?sticky,
-      'tag': ?tag,
-      'ticker': ?ticker,
-      'title': ?title,
-      'titleLocArgs': ?titleLocArgs,
-      'titleLocKey': ?titleLocKey,
-      'vibrateTimings': ?vibrateTimings,
-      'visibility': ?visibility,
+      if (body != null) 'body': body,
+      if (bodyLocArgs != null) 'bodyLocArgs': bodyLocArgs,
+      if (bodyLocKey != null) 'bodyLocKey': bodyLocKey,
+      if (bypassProxyNotification != null) 'bypassProxyNotification': bypassProxyNotification,
+      if (channelId != null) 'channelId': channelId,
+      if (clickAction != null) 'clickAction': clickAction,
+      if (color != null) 'color': color,
+      if (defaultLightSettings != null) 'defaultLightSettings': defaultLightSettings,
+      if (defaultSound != null) 'defaultSound': defaultSound,
+      if (defaultVibrateTimings != null) 'defaultVibrateTimings': defaultVibrateTimings,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (icon != null) 'icon': icon,
+      if (image != null) 'image': image,
+      if (lightSettings != null) 'lightSettings': lightSettings,
+      if (localOnly != null) 'localOnly': localOnly,
+      if (notificationCount != null) 'notificationCount': notificationCount,
+      if (notificationPriority != null) 'notificationPriority': notificationPriority,
+      if (proxy != null) 'proxy': proxy,
+      if (sound != null) 'sound': sound,
+      if (sticky != null) 'sticky': sticky,
+      if (tag != null) 'tag': tag,
+      if (ticker != null) 'ticker': ticker,
+      if (title != null) 'title': title,
+      if (titleLocArgs != null) 'titleLocArgs': titleLocArgs,
+      if (titleLocKey != null) 'titleLocKey': titleLocKey,
+      if (vibrateTimings != null) 'vibrateTimings': vibrateTimings,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -1409,32 +1409,32 @@ class AndroidNotificationV2 {
     final vibrateTimings = this.vibrateTimings;
     final visibility = this.visibility;
     return {
-      'body': ?body,
-      'bodyLocArgs': ?bodyLocArgs,
-      'bodyLocKey': ?bodyLocKey,
-      'channelId': ?channelId,
-      'clickAction': ?clickAction,
-      'color': ?color,
-      'defaultLightSettings': ?defaultLightSettings,
-      'defaultSound': ?defaultSound,
-      'defaultVibrateTimings': ?defaultVibrateTimings,
-      'eventTime': ?eventTime,
-      'icon': ?icon,
-      'id': ?id,
-      'image': ?image,
-      'lightSettings': ?lightSettings,
-      'localOnly': ?localOnly,
-      'notificationCount': ?notificationCount,
-      'notificationPriority': ?notificationPriority,
-      'sound': ?sound,
-      'sticky': ?sticky,
-      'tag': ?tag,
-      'ticker': ?ticker,
-      'title': ?title,
-      'titleLocArgs': ?titleLocArgs,
-      'titleLocKey': ?titleLocKey,
-      'vibrateTimings': ?vibrateTimings,
-      'visibility': ?visibility,
+      if (body != null) 'body': body,
+      if (bodyLocArgs != null) 'bodyLocArgs': bodyLocArgs,
+      if (bodyLocKey != null) 'bodyLocKey': bodyLocKey,
+      if (channelId != null) 'channelId': channelId,
+      if (clickAction != null) 'clickAction': clickAction,
+      if (color != null) 'color': color,
+      if (defaultLightSettings != null) 'defaultLightSettings': defaultLightSettings,
+      if (defaultSound != null) 'defaultSound': defaultSound,
+      if (defaultVibrateTimings != null) 'defaultVibrateTimings': defaultVibrateTimings,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (icon != null) 'icon': icon,
+      if (id != null) 'id': id,
+      if (image != null) 'image': image,
+      if (lightSettings != null) 'lightSettings': lightSettings,
+      if (localOnly != null) 'localOnly': localOnly,
+      if (notificationCount != null) 'notificationCount': notificationCount,
+      if (notificationPriority != null) 'notificationPriority': notificationPriority,
+      if (sound != null) 'sound': sound,
+      if (sticky != null) 'sticky': sticky,
+      if (tag != null) 'tag': tag,
+      if (ticker != null) 'ticker': ticker,
+      if (title != null) 'title': title,
+      if (titleLocArgs != null) 'titleLocArgs': titleLocArgs,
+      if (titleLocKey != null) 'titleLocKey': titleLocKey,
+      if (vibrateTimings != null) 'vibrateTimings': vibrateTimings,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -1485,9 +1485,9 @@ class AndroidRemoteNotification {
     final notification = this.notification;
     final useAsV1DataMessage = this.useAsV1DataMessage;
     return {
-      'mutableContent': ?mutableContent,
-      'notification': ?notification,
-      'useAsV1DataMessage': ?useAsV1DataMessage,
+      if (mutableContent != null) 'mutableContent': mutableContent,
+      if (notification != null) 'notification': notification,
+      if (useAsV1DataMessage != null) 'useAsV1DataMessage': useAsV1DataMessage,
     };
   }
 }
@@ -1561,10 +1561,10 @@ class ApnsConfig {
     final liveActivityToken = this.liveActivityToken;
     final payload = this.payload;
     return {
-      'fcmOptions': ?fcmOptions,
-      'headers': ?headers,
-      'liveActivityToken': ?liveActivityToken,
-      'payload': ?payload,
+      if (fcmOptions != null) 'fcmOptions': fcmOptions,
+      if (headers != null) 'headers': headers,
+      if (liveActivityToken != null) 'liveActivityToken': liveActivityToken,
+      if (payload != null) 'payload': payload,
     };
   }
 }
@@ -1591,7 +1591,7 @@ class ApnsFcmOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final analyticsLabel = this.analyticsLabel;
     final image = this.image;
-    return {'analyticsLabel': ?analyticsLabel, 'image': ?image};
+    return {if (analyticsLabel != null) 'analyticsLabel': analyticsLabel, if (image != null) 'image': image};
   }
 }
 
@@ -1703,9 +1703,9 @@ class GoogleFirebaseFcmV1AndroidNotificationV2LightSettings {
     final lightOffDuration = this.lightOffDuration;
     final lightOnDuration = this.lightOnDuration;
     return {
-      'color': ?color,
-      'lightOffDuration': ?lightOffDuration,
-      'lightOnDuration': ?lightOnDuration,
+      if (color != null) 'color': color,
+      if (lightOffDuration != null) 'lightOffDuration': lightOffDuration,
+      if (lightOnDuration != null) 'lightOnDuration': lightOnDuration,
     };
   }
 }
@@ -1752,9 +1752,9 @@ class LightSettings {
     final lightOffDuration = this.lightOffDuration;
     final lightOnDuration = this.lightOnDuration;
     return {
-      'color': ?color,
-      'lightOffDuration': ?lightOffDuration,
-      'lightOnDuration': ?lightOnDuration,
+      if (color != null) 'color': color,
+      if (lightOffDuration != null) 'lightOffDuration': lightOffDuration,
+      if (lightOnDuration != null) 'lightOnDuration': lightOnDuration,
     };
   }
 }
@@ -1787,8 +1787,8 @@ class ListTopicSubscriptionsResponse {
     final nextPageToken = this.nextPageToken;
     final topicSubscriptions = this.topicSubscriptions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'topicSubscriptions': ?topicSubscriptions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (topicSubscriptions != null) 'topicSubscriptions': topicSubscriptions,
     };
   }
 }
@@ -1939,18 +1939,18 @@ class Message {
     final topic = this.topic;
     final webpush = this.webpush;
     return {
-      'android': ?android,
-      'androidV2': ?androidV2,
-      'apns': ?apns,
-      'condition': ?condition,
-      'data': ?data,
-      'fcmOptions': ?fcmOptions,
-      'fid': ?fid,
-      'name': ?name,
-      'notification': ?notification,
-      'token': ?token,
-      'topic': ?topic,
-      'webpush': ?webpush,
+      if (android != null) 'android': android,
+      if (androidV2 != null) 'androidV2': androidV2,
+      if (apns != null) 'apns': apns,
+      if (condition != null) 'condition': condition,
+      if (data != null) 'data': data,
+      if (fcmOptions != null) 'fcmOptions': fcmOptions,
+      if (fid != null) 'fid': fid,
+      if (name != null) 'name': name,
+      if (notification != null) 'notification': notification,
+      if (token != null) 'token': token,
+      if (topic != null) 'topic': topic,
+      if (webpush != null) 'webpush': webpush,
     };
   }
 }
@@ -1986,7 +1986,7 @@ class Notification {
     final body = this.body;
     final image = this.image;
     final title = this.title;
-    return {'body': ?body, 'image': ?image, 'title': ?title};
+    return {if (body != null) 'body': body, if (image != null) 'image': image, if (title != null) 'title': title};
   }
 }
 
@@ -2015,7 +2015,7 @@ class SendMessageRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
     final validateOnly = this.validateOnly;
-    return {'message': ?message, 'validateOnly': ?validateOnly};
+    return {if (message != null) 'message': message, if (validateOnly != null) 'validateOnly': validateOnly};
   }
 }
 
@@ -2054,7 +2054,7 @@ class TopicSubscription {
     final createTime = this.createTime;
     final name = this.name;
     final topicName = this.topicName;
-    return {'createTime': ?createTime, 'name': ?name, 'topicName': ?topicName};
+    return {if (createTime != null) 'createTime': createTime, if (name != null) 'name': name, if (topicName != null) 'topicName': topicName};
   }
 }
 
@@ -2111,10 +2111,10 @@ class WebpushConfig {
     final headers = this.headers;
     final notification = this.notification;
     return {
-      'data': ?data,
-      'fcmOptions': ?fcmOptions,
-      'headers': ?headers,
-      'notification': ?notification,
+      if (data != null) 'data': data,
+      if (fcmOptions != null) 'fcmOptions': fcmOptions,
+      if (headers != null) 'headers': headers,
+      if (notification != null) 'notification': notification,
     };
   }
 }
@@ -2140,6 +2140,6 @@ class WebpushFcmOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final analyticsLabel = this.analyticsLabel;
     final link = this.link;
-    return {'analyticsLabel': ?analyticsLabel, 'link': ?link};
+    return {if (analyticsLabel != null) 'analyticsLabel': analyticsLabel, if (link != null) 'link': link};
   }
 }

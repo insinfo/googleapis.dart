@@ -47,13 +47,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Play Games Service allows developers to enhance games with social
@@ -136,9 +136,9 @@ class AccesstokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'packageName': ?packageName == null ? null : [packageName],
-      'persona': ?persona == null ? null : [persona],
-      'fields': ?$fields == null ? null : [$fields],
+      if (packageName != null) 'packageName': [packageName],
+      if (persona != null) 'persona': [persona],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/accesstokens/generatePlayGroupingApiToken';
@@ -191,10 +191,10 @@ class AccesstokensResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'packageName': ?packageName == null ? null : [packageName],
-      'persona': ?persona == null ? null : [persona],
-      'recallSessionId': ?recallSessionId == null ? null : [recallSessionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (packageName != null) 'packageName': [packageName],
+      if (persona != null) 'persona': [persona],
+      if (recallSessionId != null) 'recallSessionId': [recallSessionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/accesstokens/generateRecallPlayGroupingApiToken';
@@ -247,10 +247,10 @@ class AchievementDefinitionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/achievements';
@@ -302,8 +302,8 @@ class AchievementsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'stepsToIncrement': ['${stepsToIncrement}'],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -366,11 +366,11 @@ class AchievementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'state': ?state == null ? null : [state],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (state != null) 'state': [state],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -410,7 +410,7 @@ class AchievementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -458,7 +458,7 @@ class AchievementsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'steps': ['${steps}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -497,7 +497,7 @@ class AchievementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -537,7 +537,7 @@ class AchievementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/achievements/updateMultiple';
@@ -596,9 +596,9 @@ class ApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'platformType': ?platformType == null ? null : [platformType],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (platformType != null) 'platformType': [platformType],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -642,9 +642,9 @@ class ApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'applicationId': ?applicationId == null ? null : [applicationId],
-      'endPointType': ?endPointType == null ? null : [endPointType],
-      'fields': ?$fields == null ? null : [$fields],
+      if (applicationId != null) 'applicationId': [applicationId],
+      if (endPointType != null) 'endPointType': [endPointType],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/applications/getEndPoint';
@@ -672,7 +672,7 @@ class ApplicationsResource {
   /// this method will complete with the same error.
   async.Future<void> played({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/applications/played';
@@ -709,7 +709,7 @@ class ApplicationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -764,10 +764,10 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/events';
@@ -812,10 +812,10 @@ class EventsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/eventDefinitions';
@@ -857,8 +857,8 @@ class EventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/events';
@@ -908,7 +908,7 @@ class GameStatsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -958,8 +958,8 @@ class LeaderboardsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1005,10 +1005,10 @@ class LeaderboardsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/leaderboards';
@@ -1045,7 +1045,7 @@ class MetagameResource {
   /// this method will complete with the same error.
   async.Future<MetagameConfig> getMetagameConfig({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/metagameConfig';
@@ -1101,10 +1101,10 @@ class MetagameResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1163,11 +1163,9 @@ class PlayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'playerIdConsistencyToken': ?playerIdConsistencyToken == null
-          ? null
-          : [playerIdConsistencyToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (playerIdConsistencyToken != null) 'playerIdConsistencyToken': [playerIdConsistencyToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'games/v1/players/' + commons.escapeVariable('$playerId');
@@ -1208,8 +1206,8 @@ class PlayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'applicationIds': ?applicationIds,
-      'fields': ?$fields == null ? null : [$fields],
+      if (applicationIds != null) 'applicationIds': applicationIds,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/players/me/multipleApplicationPlayerIds';
@@ -1242,7 +1240,7 @@ class PlayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/players/me/scopedIds';
@@ -1297,10 +1295,10 @@ class PlayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1353,8 +1351,8 @@ class RecallResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'applicationIds': ?applicationIds,
-      'fields': ?$fields == null ? null : [$fields],
+      if (applicationIds != null) 'applicationIds': applicationIds,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1398,7 +1396,7 @@ class RecallResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1438,7 +1436,7 @@ class RecallResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/recall:linkPersona';
@@ -1477,7 +1475,7 @@ class RecallResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/recall:resetPersona';
@@ -1519,7 +1517,7 @@ class RecallResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1559,7 +1557,7 @@ class RecallResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/recall:unlinkPersona';
@@ -1607,7 +1605,7 @@ class RevisionsResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'clientRevision': [clientRevision],
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/revisions/check';
@@ -1692,11 +1690,11 @@ class ScoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeRankType': ?includeRankType == null ? null : [includeRankType],
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeRankType != null) 'includeRankType': [includeRankType],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1766,10 +1764,10 @@ class ScoresResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'timeSpan': [timeSpan],
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1847,14 +1845,12 @@ class ScoresResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'timeSpan': [timeSpan],
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'resultsAbove': ?resultsAbove == null ? null : ['${resultsAbove}'],
-      'returnTopIfAbsent': ?returnTopIfAbsent == null
-          ? null
-          : ['${returnTopIfAbsent}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (resultsAbove != null) 'resultsAbove': ['${resultsAbove}'],
+      if (returnTopIfAbsent != null) 'returnTopIfAbsent': ['${returnTopIfAbsent}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1913,9 +1909,9 @@ class ScoresResource {
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
       'score': [score],
-      'language': ?language == null ? null : [language],
-      'scoreTag': ?scoreTag == null ? null : [scoreTag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (scoreTag != null) 'scoreTag': [scoreTag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1959,8 +1955,8 @@ class ScoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/leaderboards/scores';
@@ -2007,8 +2003,8 @@ class SnapshotsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'games/v1/snapshots/' + commons.escapeVariable('$snapshotId');
@@ -2056,10 +2052,10 @@ class SnapshotsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'language': ?language == null ? null : [language],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (language != null) 'language': [language],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2100,7 +2096,7 @@ class StatsResource {
   /// this method will complete with the same error.
   async.Future<StatsResponse> get({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'games/v1/stats';
@@ -2235,20 +2231,20 @@ class AchievementDefinition {
     final totalSteps = this.totalSteps;
     final unlockedIconUrl = this.unlockedIconUrl;
     return {
-      'achievementLifecycleState': ?achievementLifecycleState,
-      'achievementType': ?achievementType,
-      'description': ?description,
-      'experiencePoints': ?experiencePoints,
-      'formattedTotalSteps': ?formattedTotalSteps,
-      'id': ?id,
-      'initialState': ?initialState,
-      'isRevealedIconUrlDefault': ?isRevealedIconUrlDefault,
-      'isUnlockedIconUrlDefault': ?isUnlockedIconUrlDefault,
-      'kind': ?kind,
-      'name': ?name,
-      'revealedIconUrl': ?revealedIconUrl,
-      'totalSteps': ?totalSteps,
-      'unlockedIconUrl': ?unlockedIconUrl,
+      if (achievementLifecycleState != null) 'achievementLifecycleState': achievementLifecycleState,
+      if (achievementType != null) 'achievementType': achievementType,
+      if (description != null) 'description': description,
+      if (experiencePoints != null) 'experiencePoints': experiencePoints,
+      if (formattedTotalSteps != null) 'formattedTotalSteps': formattedTotalSteps,
+      if (id != null) 'id': id,
+      if (initialState != null) 'initialState': initialState,
+      if (isRevealedIconUrlDefault != null) 'isRevealedIconUrlDefault': isRevealedIconUrlDefault,
+      if (isUnlockedIconUrlDefault != null) 'isUnlockedIconUrlDefault': isUnlockedIconUrlDefault,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (revealedIconUrl != null) 'revealedIconUrl': revealedIconUrl,
+      if (totalSteps != null) 'totalSteps': totalSteps,
+      if (unlockedIconUrl != null) 'unlockedIconUrl': unlockedIconUrl,
     };
   }
 }
@@ -2290,7 +2286,7 @@ class AchievementDefinitionsListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2326,9 +2322,9 @@ class AchievementIncrementResponse {
     final kind = this.kind;
     final newlyUnlocked = this.newlyUnlocked;
     return {
-      'currentSteps': ?currentSteps,
-      'kind': ?kind,
-      'newlyUnlocked': ?newlyUnlocked,
+      if (currentSteps != null) 'currentSteps': currentSteps,
+      if (kind != null) 'kind': kind,
+      if (newlyUnlocked != null) 'newlyUnlocked': newlyUnlocked,
     };
   }
 }
@@ -2359,7 +2355,7 @@ class AchievementRevealResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final currentState = this.currentState;
     final kind = this.kind;
-    return {'currentState': ?currentState, 'kind': ?kind};
+    return {if (currentState != null) 'currentState': currentState, if (kind != null) 'kind': kind};
   }
 }
 
@@ -2396,9 +2392,9 @@ class AchievementSetStepsAtLeastResponse {
     final kind = this.kind;
     final newlyUnlocked = this.newlyUnlocked;
     return {
-      'currentSteps': ?currentSteps,
-      'kind': ?kind,
-      'newlyUnlocked': ?newlyUnlocked,
+      if (currentSteps != null) 'currentSteps': currentSteps,
+      if (kind != null) 'kind': kind,
+      if (newlyUnlocked != null) 'newlyUnlocked': newlyUnlocked,
     };
   }
 }
@@ -2425,7 +2421,7 @@ class AchievementUnlockResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final newlyUnlocked = this.newlyUnlocked;
-    return {'kind': ?kind, 'newlyUnlocked': ?newlyUnlocked};
+    return {if (kind != null) 'kind': kind, if (newlyUnlocked != null) 'newlyUnlocked': newlyUnlocked};
   }
 }
 
@@ -2456,7 +2452,7 @@ class AchievementUpdateMultipleRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final updates = this.updates;
-    return {'kind': ?kind, 'updates': ?updates};
+    return {if (kind != null) 'kind': kind, if (updates != null) 'updates': updates};
   }
 }
 
@@ -2488,7 +2484,7 @@ class AchievementUpdateMultipleResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final updatedAchievements = this.updatedAchievements;
-    return {'kind': ?kind, 'updatedAchievements': ?updatedAchievements};
+    return {if (kind != null) 'kind': kind, if (updatedAchievements != null) 'updatedAchievements': updatedAchievements};
   }
 }
 
@@ -2553,11 +2549,11 @@ class AchievementUpdateRequest {
     final setStepsAtLeastPayload = this.setStepsAtLeastPayload;
     final updateType = this.updateType;
     return {
-      'achievementId': ?achievementId,
-      'incrementPayload': ?incrementPayload,
-      'kind': ?kind,
-      'setStepsAtLeastPayload': ?setStepsAtLeastPayload,
-      'updateType': ?updateType,
+      if (achievementId != null) 'achievementId': achievementId,
+      if (incrementPayload != null) 'incrementPayload': incrementPayload,
+      if (kind != null) 'kind': kind,
+      if (setStepsAtLeastPayload != null) 'setStepsAtLeastPayload': setStepsAtLeastPayload,
+      if (updateType != null) 'updateType': updateType,
     };
   }
 }
@@ -2616,12 +2612,12 @@ class AchievementUpdateResponse {
     final newlyUnlocked = this.newlyUnlocked;
     final updateOccurred = this.updateOccurred;
     return {
-      'achievementId': ?achievementId,
-      'currentState': ?currentState,
-      'currentSteps': ?currentSteps,
-      'kind': ?kind,
-      'newlyUnlocked': ?newlyUnlocked,
-      'updateOccurred': ?updateOccurred,
+      if (achievementId != null) 'achievementId': achievementId,
+      if (currentState != null) 'currentState': currentState,
+      if (currentSteps != null) 'currentSteps': currentSteps,
+      if (kind != null) 'kind': kind,
+      if (newlyUnlocked != null) 'newlyUnlocked': newlyUnlocked,
+      if (updateOccurred != null) 'updateOccurred': updateOccurred,
     };
   }
 }
@@ -2737,19 +2733,19 @@ class Application {
     final name = this.name;
     final themeColor = this.themeColor;
     return {
-      'achievement_count': ?achievementCount,
-      'assets': ?assets,
-      'author': ?author,
-      'category': ?category,
-      'description': ?description,
-      'enabledFeatures': ?enabledFeatures,
-      'id': ?id,
-      'instances': ?instances,
-      'kind': ?kind,
-      'lastUpdatedTimestamp': ?lastUpdatedTimestamp,
-      'leaderboard_count': ?leaderboardCount,
-      'name': ?name,
-      'themeColor': ?themeColor,
+      if (achievementCount != null) 'achievement_count': achievementCount,
+      if (assets != null) 'assets': assets,
+      if (author != null) 'author': author,
+      if (category != null) 'category': category,
+      if (description != null) 'description': description,
+      if (enabledFeatures != null) 'enabledFeatures': enabledFeatures,
+      if (id != null) 'id': id,
+      if (instances != null) 'instances': instances,
+      if (kind != null) 'kind': kind,
+      if (lastUpdatedTimestamp != null) 'lastUpdatedTimestamp': lastUpdatedTimestamp,
+      if (leaderboardCount != null) 'leaderboard_count': leaderboardCount,
+      if (name != null) 'name': name,
+      if (themeColor != null) 'themeColor': themeColor,
     };
   }
 }
@@ -2780,7 +2776,7 @@ class ApplicationCategory {
     final kind = this.kind;
     final primary = this.primary;
     final secondary = this.secondary;
-    return {'kind': ?kind, 'primary': ?primary, 'secondary': ?secondary};
+    return {if (kind != null) 'kind': kind, if (primary != null) 'primary': primary, if (secondary != null) 'secondary': secondary};
   }
 }
 
@@ -2803,7 +2799,7 @@ class ApplicationPlayerId {
   core.Map<core.String, core.dynamic> toJson() {
     final applicationId = this.applicationId;
     final playerId = this.playerId;
-    return {'applicationId': ?applicationId, 'playerId': ?playerId};
+    return {if (applicationId != null) 'applicationId': applicationId, if (playerId != null) 'playerId': playerId};
   }
 }
 
@@ -2837,9 +2833,9 @@ class ApplicationVerifyResponse {
     final kind = this.kind;
     final playerId = this.playerId;
     return {
-      'alternate_player_id': ?alternatePlayerId,
-      'kind': ?kind,
-      'player_id': ?playerId,
+      if (alternatePlayerId != null) 'alternate_player_id': alternatePlayerId,
+      if (kind != null) 'kind': kind,
+      if (playerId != null) 'player_id': playerId,
     };
   }
 }
@@ -2907,11 +2903,11 @@ class BatchRecordEventsRequest {
     final requestTime = this.requestTime;
     final salt = this.salt;
     return {
-      'droidGuardBlob': ?droidGuardBlob,
-      'events': ?events,
-      'packageName': ?packageName,
-      'requestTime': ?requestTime,
-      'salt': ?salt,
+      if (droidGuardBlob != null) 'droidGuardBlob': droidGuardBlob,
+      if (events != null) 'events': events,
+      if (packageName != null) 'packageName': packageName,
+      if (requestTime != null) 'requestTime': requestTime,
+      if (salt != null) 'salt': salt,
     };
   }
 }
@@ -2942,7 +2938,7 @@ class BatchRecordEventsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final failedRequests = this.failedRequests;
-    return {'failedRequests': ?failedRequests};
+    return {if (failedRequests != null) 'failedRequests': failedRequests};
   }
 }
 
@@ -2973,9 +2969,9 @@ class Category {
     final experiencePoints = this.experiencePoints;
     final kind = this.kind;
     return {
-      'category': ?category,
-      'experiencePoints': ?experiencePoints,
-      'kind': ?kind,
+      if (category != null) 'category': category,
+      if (experiencePoints != null) 'experiencePoints': experiencePoints,
+      if (kind != null) 'kind': kind,
     };
   }
 }
@@ -3012,7 +3008,7 @@ class CategoryListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3027,7 +3023,7 @@ class EndPoint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final url = this.url;
-    return {'url': ?url};
+    return {if (url != null) 'url': url};
   }
 }
 
@@ -3074,7 +3070,7 @@ class EventBatchRecordFailure {
     final failureCause = this.failureCause;
     final kind = this.kind;
     final range = this.range;
-    return {'failureCause': ?failureCause, 'kind': ?kind, 'range': ?range};
+    return {if (failureCause != null) 'failureCause': failureCause, if (kind != null) 'kind': kind, if (range != null) 'range': range};
   }
 }
 
@@ -3099,7 +3095,7 @@ class EventChild {
   core.Map<core.String, core.dynamic> toJson() {
     final childId = this.childId;
     final kind = this.kind;
-    return {'childId': ?childId, 'kind': ?kind};
+    return {if (childId != null) 'childId': childId, if (kind != null) 'kind': kind};
   }
 }
 
@@ -3175,14 +3171,14 @@ class EventDefinition {
     final kind = this.kind;
     final visibility = this.visibility;
     return {
-      'childEvents': ?childEvents,
-      'description': ?description,
-      'displayName': ?displayName,
-      'id': ?id,
-      'imageUrl': ?imageUrl,
-      'isDefaultImageUrl': ?isDefaultImageUrl,
-      'kind': ?kind,
-      'visibility': ?visibility,
+      if (childEvents != null) 'childEvents': childEvents,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (id != null) 'id': id,
+      if (imageUrl != null) 'imageUrl': imageUrl,
+      if (isDefaultImageUrl != null) 'isDefaultImageUrl': isDefaultImageUrl,
+      if (kind != null) 'kind': kind,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -3219,7 +3215,7 @@ class EventDefinitionListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3252,9 +3248,9 @@ class EventPeriodRange {
     final periodEndMillis = this.periodEndMillis;
     final periodStartMillis = this.periodStartMillis;
     return {
-      'kind': ?kind,
-      'periodEndMillis': ?periodEndMillis,
-      'periodStartMillis': ?periodStartMillis,
+      if (kind != null) 'kind': kind,
+      if (periodEndMillis != null) 'periodEndMillis': periodEndMillis,
+      if (periodStartMillis != null) 'periodStartMillis': periodStartMillis,
     };
   }
 }
@@ -3295,7 +3291,7 @@ class EventPeriodUpdate {
     final kind = this.kind;
     final timePeriod = this.timePeriod;
     final updates = this.updates;
-    return {'kind': ?kind, 'timePeriod': ?timePeriod, 'updates': ?updates};
+    return {if (kind != null) 'kind': kind, if (timePeriod != null) 'timePeriod': timePeriod, if (updates != null) 'updates': updates};
   }
 }
 
@@ -3329,7 +3325,7 @@ class EventRecordFailure {
     final eventId = this.eventId;
     final failureCause = this.failureCause;
     final kind = this.kind;
-    return {'eventId': ?eventId, 'failureCause': ?failureCause, 'kind': ?kind};
+    return {if (eventId != null) 'eventId': eventId, if (failureCause != null) 'failureCause': failureCause, if (kind != null) 'kind': kind};
   }
 }
 
@@ -3377,10 +3373,10 @@ class EventRecordRequest {
     final requestId = this.requestId;
     final timePeriods = this.timePeriods;
     return {
-      'currentTimeMillis': ?currentTimeMillis,
-      'kind': ?kind,
-      'requestId': ?requestId,
-      'timePeriods': ?timePeriods,
+      if (currentTimeMillis != null) 'currentTimeMillis': currentTimeMillis,
+      if (kind != null) 'kind': kind,
+      if (requestId != null) 'requestId': requestId,
+      if (timePeriods != null) 'timePeriods': timePeriods,
     };
   }
 }
@@ -3412,9 +3408,9 @@ class EventUpdateRequest {
     final kind = this.kind;
     final updateCount = this.updateCount;
     return {
-      'definitionId': ?definitionId,
-      'kind': ?kind,
-      'updateCount': ?updateCount,
+      if (definitionId != null) 'definitionId': definitionId,
+      if (kind != null) 'kind': kind,
+      if (updateCount != null) 'updateCount': updateCount,
     };
   }
 }
@@ -3474,10 +3470,10 @@ class EventUpdateResponse {
     final kind = this.kind;
     final playerEvents = this.playerEvents;
     return {
-      'batchFailures': ?batchFailures,
-      'eventFailures': ?eventFailures,
-      'kind': ?kind,
-      'playerEvents': ?playerEvents,
+      if (batchFailures != null) 'batchFailures': batchFailures,
+      if (eventFailures != null) 'eventFailures': eventFailures,
+      if (kind != null) 'kind': kind,
+      if (playerEvents != null) 'playerEvents': playerEvents,
     };
   }
 }
@@ -3505,7 +3501,7 @@ class GamePlayerToken {
   core.Map<core.String, core.dynamic> toJson() {
     final applicationId = this.applicationId;
     final recallToken = this.recallToken;
-    return {'applicationId': ?applicationId, 'recallToken': ?recallToken};
+    return {if (applicationId != null) 'applicationId': applicationId, if (recallToken != null) 'recallToken': recallToken};
   }
 }
 
@@ -3535,7 +3531,7 @@ class GamesAchievementIncrement {
     final kind = this.kind;
     final requestId = this.requestId;
     final steps = this.steps;
-    return {'kind': ?kind, 'requestId': ?requestId, 'steps': ?steps};
+    return {if (kind != null) 'kind': kind, if (requestId != null) 'requestId': requestId, if (steps != null) 'steps': steps};
   }
 }
 
@@ -3560,7 +3556,7 @@ class GamesAchievementSetStepsAtLeast {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final steps = this.steps;
-    return {'kind': ?kind, 'steps': ?steps};
+    return {if (kind != null) 'kind': kind, if (steps != null) 'steps': steps};
   }
 }
 
@@ -3582,7 +3578,7 @@ class GeneratePlayGroupingApiTokenResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final token = this.token;
-    return {'token': ?token};
+    return {if (token != null) 'token': token};
   }
 }
 
@@ -3604,7 +3600,7 @@ class GenerateRecallPlayGroupingApiTokenResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final token = this.token;
-    return {'token': ?token};
+    return {if (token != null) 'token': token};
   }
 }
 
@@ -3633,7 +3629,7 @@ class GetMultipleApplicationPlayerIdsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final playerIds = this.playerIds;
-    return {'playerIds': ?playerIds};
+    return {if (playerIds != null) 'playerIds': playerIds};
   }
 }
 
@@ -3674,11 +3670,11 @@ class ImageAsset {
     final url = this.url;
     final width = this.width;
     return {
-      'height': ?height,
-      'kind': ?kind,
-      'name': ?name,
-      'url': ?url,
-      'width': ?width,
+      if (height != null) 'height': height,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (url != null) 'url': url,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -3766,15 +3762,15 @@ class Instance {
     final turnBasedPlay = this.turnBasedPlay;
     final webInstance = this.webInstance;
     return {
-      'acquisitionUri': ?acquisitionUri,
-      'androidInstance': ?androidInstance,
-      'iosInstance': ?iosInstance,
-      'kind': ?kind,
-      'name': ?name,
-      'platformType': ?platformType,
-      'realtimePlay': ?realtimePlay,
-      'turnBasedPlay': ?turnBasedPlay,
-      'webInstance': ?webInstance,
+      if (acquisitionUri != null) 'acquisitionUri': acquisitionUri,
+      if (androidInstance != null) 'androidInstance': androidInstance,
+      if (iosInstance != null) 'iosInstance': iosInstance,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (platformType != null) 'platformType': platformType,
+      if (realtimePlay != null) 'realtimePlay': realtimePlay,
+      if (turnBasedPlay != null) 'turnBasedPlay': turnBasedPlay,
+      if (webInstance != null) 'webInstance': webInstance,
     };
   }
 }
@@ -3816,10 +3812,10 @@ class InstanceAndroidDetails {
     final packageName = this.packageName;
     final preferred = this.preferred;
     return {
-      'enablePiracyCheck': ?enablePiracyCheck,
-      'kind': ?kind,
-      'packageName': ?packageName,
-      'preferred': ?preferred,
+      if (enablePiracyCheck != null) 'enablePiracyCheck': enablePiracyCheck,
+      if (kind != null) 'kind': kind,
+      if (packageName != null) 'packageName': packageName,
+      if (preferred != null) 'preferred': preferred,
     };
   }
 }
@@ -3881,13 +3877,13 @@ class InstanceIosDetails {
     final supportIpad = this.supportIpad;
     final supportIphone = this.supportIphone;
     return {
-      'bundleIdentifier': ?bundleIdentifier,
-      'itunesAppId': ?itunesAppId,
-      'kind': ?kind,
-      'preferredForIpad': ?preferredForIpad,
-      'preferredForIphone': ?preferredForIphone,
-      'supportIpad': ?supportIpad,
-      'supportIphone': ?supportIphone,
+      if (bundleIdentifier != null) 'bundleIdentifier': bundleIdentifier,
+      if (itunesAppId != null) 'itunesAppId': itunesAppId,
+      if (kind != null) 'kind': kind,
+      if (preferredForIpad != null) 'preferredForIpad': preferredForIpad,
+      if (preferredForIphone != null) 'preferredForIphone': preferredForIphone,
+      if (supportIpad != null) 'supportIpad': supportIpad,
+      if (supportIphone != null) 'supportIphone': supportIphone,
     };
   }
 }
@@ -3918,7 +3914,7 @@ class InstanceWebDetails {
     final kind = this.kind;
     final launchUrl = this.launchUrl;
     final preferred = this.preferred;
-    return {'kind': ?kind, 'launchUrl': ?launchUrl, 'preferred': ?preferred};
+    return {if (kind != null) 'kind': kind, if (launchUrl != null) 'launchUrl': launchUrl, if (preferred != null) 'preferred': preferred};
   }
 }
 
@@ -3977,12 +3973,12 @@ class Leaderboard {
     final name = this.name;
     final order = this.order;
     return {
-      'iconUrl': ?iconUrl,
-      'id': ?id,
-      'isIconUrlDefault': ?isIconUrlDefault,
-      'kind': ?kind,
-      'name': ?name,
-      'order': ?order,
+      if (iconUrl != null) 'iconUrl': iconUrl,
+      if (id != null) 'id': id,
+      if (isIconUrlDefault != null) 'isIconUrlDefault': isIconUrlDefault,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (order != null) 'order': order,
     };
   }
 }
@@ -4066,15 +4062,15 @@ class LeaderboardEntry {
     final timeSpan = this.timeSpan;
     final writeTimestampMillis = this.writeTimestampMillis;
     return {
-      'formattedScore': ?formattedScore,
-      'formattedScoreRank': ?formattedScoreRank,
-      'kind': ?kind,
-      'player': ?player,
-      'scoreRank': ?scoreRank,
-      'scoreTag': ?scoreTag,
-      'scoreValue': ?scoreValue,
-      'timeSpan': ?timeSpan,
-      'writeTimestampMillis': ?writeTimestampMillis,
+      if (formattedScore != null) 'formattedScore': formattedScore,
+      if (formattedScoreRank != null) 'formattedScoreRank': formattedScoreRank,
+      if (kind != null) 'kind': kind,
+      if (player != null) 'player': player,
+      if (scoreRank != null) 'scoreRank': scoreRank,
+      if (scoreTag != null) 'scoreTag': scoreTag,
+      if (scoreValue != null) 'scoreValue': scoreValue,
+      if (timeSpan != null) 'timeSpan': timeSpan,
+      if (writeTimestampMillis != null) 'writeTimestampMillis': writeTimestampMillis,
     };
   }
 }
@@ -4111,7 +4107,7 @@ class LeaderboardListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4158,11 +4154,11 @@ class LeaderboardScoreRank {
     final numScores = this.numScores;
     final rank = this.rank;
     return {
-      'formattedNumScores': ?formattedNumScores,
-      'formattedRank': ?formattedRank,
-      'kind': ?kind,
-      'numScores': ?numScores,
-      'rank': ?rank,
+      if (formattedNumScores != null) 'formattedNumScores': formattedNumScores,
+      if (formattedRank != null) 'formattedRank': formattedRank,
+      if (kind != null) 'kind': kind,
+      if (numScores != null) 'numScores': numScores,
+      if (rank != null) 'rank': rank,
     };
   }
 }
@@ -4231,12 +4227,12 @@ class LeaderboardScores {
     final playerScore = this.playerScore;
     final prevPageToken = this.prevPageToken;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'numScores': ?numScores,
-      'playerScore': ?playerScore,
-      'prevPageToken': ?prevPageToken,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (numScores != null) 'numScores': numScores,
+      if (playerScore != null) 'playerScore': playerScore,
+      if (prevPageToken != null) 'prevPageToken': prevPageToken,
     };
   }
 }
@@ -4353,13 +4349,13 @@ class LinkPersonaRequest {
     final token = this.token;
     final ttl = this.ttl;
     return {
-      'cardinalityConstraint': ?cardinalityConstraint,
-      'conflictingLinksResolutionPolicy': ?conflictingLinksResolutionPolicy,
-      'expireTime': ?expireTime,
-      'persona': ?persona,
-      'sessionId': ?sessionId,
-      'token': ?token,
-      'ttl': ?ttl,
+      if (cardinalityConstraint != null) 'cardinalityConstraint': cardinalityConstraint,
+      if (conflictingLinksResolutionPolicy != null) 'conflictingLinksResolutionPolicy': conflictingLinksResolutionPolicy,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (persona != null) 'persona': persona,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (token != null) 'token': token,
+      if (ttl != null) 'ttl': ttl,
     };
   }
 }
@@ -4384,7 +4380,7 @@ class LinkPersonaResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
-    return {'state': ?state};
+    return {if (state != null) 'state': state};
   }
 }
 
@@ -4423,9 +4419,9 @@ class MetagameConfig {
     final kind = this.kind;
     final playerLevels = this.playerLevels;
     return {
-      'currentVersion': ?currentVersion,
-      'kind': ?kind,
-      'playerLevels': ?playerLevels,
+      if (currentVersion != null) 'currentVersion': currentVersion,
+      if (kind != null) 'kind': kind,
+      if (playerLevels != null) 'playerLevels': playerLevels,
     };
   }
 }
@@ -4442,7 +4438,7 @@ class PlayGroupingApiToken {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tokenValue = this.tokenValue;
-    return {'tokenValue': ?tokenValue};
+    return {if (tokenValue != null) 'tokenValue': tokenValue};
   }
 }
 
@@ -4469,7 +4465,7 @@ class PlayerName {
   core.Map<core.String, core.dynamic> toJson() {
     final familyName = this.familyName;
     final givenName = this.givenName;
-    return {'familyName': ?familyName, 'givenName': ?givenName};
+    return {if (familyName != null) 'familyName': familyName, if (givenName != null) 'givenName': givenName};
   }
 }
 
@@ -4589,19 +4585,19 @@ class Player {
     final profileSettings = this.profileSettings;
     final title = this.title;
     return {
-      'avatarImageUrl': ?avatarImageUrl,
-      'bannerUrlLandscape': ?bannerUrlLandscape,
-      'bannerUrlPortrait': ?bannerUrlPortrait,
-      'displayName': ?displayName,
-      'experienceInfo': ?experienceInfo,
-      'friendStatus': ?friendStatus,
-      'gamePlayerId': ?gamePlayerId,
-      'kind': ?kind,
-      'name': ?name,
-      'originalPlayerId': ?originalPlayerId,
-      'playerId': ?playerId,
-      'profileSettings': ?profileSettings,
-      'title': ?title,
+      if (avatarImageUrl != null) 'avatarImageUrl': avatarImageUrl,
+      if (bannerUrlLandscape != null) 'bannerUrlLandscape': bannerUrlLandscape,
+      if (bannerUrlPortrait != null) 'bannerUrlPortrait': bannerUrlPortrait,
+      if (displayName != null) 'displayName': displayName,
+      if (experienceInfo != null) 'experienceInfo': experienceInfo,
+      if (friendStatus != null) 'friendStatus': friendStatus,
+      if (gamePlayerId != null) 'gamePlayerId': gamePlayerId,
+      if (kind != null) 'kind': kind,
+      if (name != null) 'name': name,
+      if (originalPlayerId != null) 'originalPlayerId': originalPlayerId,
+      if (playerId != null) 'playerId': playerId,
+      if (profileSettings != null) 'profileSettings': profileSettings,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -4670,13 +4666,13 @@ class PlayerAchievement {
     final kind = this.kind;
     final lastUpdatedTimestamp = this.lastUpdatedTimestamp;
     return {
-      'achievementState': ?achievementState,
-      'currentSteps': ?currentSteps,
-      'experiencePoints': ?experiencePoints,
-      'formattedCurrentStepsString': ?formattedCurrentStepsString,
-      'id': ?id,
-      'kind': ?kind,
-      'lastUpdatedTimestamp': ?lastUpdatedTimestamp,
+      if (achievementState != null) 'achievementState': achievementState,
+      if (currentSteps != null) 'currentSteps': currentSteps,
+      if (experiencePoints != null) 'experiencePoints': experiencePoints,
+      if (formattedCurrentStepsString != null) 'formattedCurrentStepsString': formattedCurrentStepsString,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (lastUpdatedTimestamp != null) 'lastUpdatedTimestamp': lastUpdatedTimestamp,
     };
   }
 }
@@ -4713,7 +4709,7 @@ class PlayerAchievementListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4763,11 +4759,11 @@ class PlayerEvent {
     final numEvents = this.numEvents;
     final playerId = this.playerId;
     return {
-      'definitionId': ?definitionId,
-      'formattedNumEvents': ?formattedNumEvents,
-      'kind': ?kind,
-      'numEvents': ?numEvents,
-      'playerId': ?playerId,
+      if (definitionId != null) 'definitionId': definitionId,
+      if (formattedNumEvents != null) 'formattedNumEvents': formattedNumEvents,
+      if (kind != null) 'kind': kind,
+      if (numEvents != null) 'numEvents': numEvents,
+      if (playerId != null) 'playerId': playerId,
     };
   }
 }
@@ -4804,7 +4800,7 @@ class PlayerEventListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -4865,11 +4861,11 @@ class PlayerExperienceInfo {
     final lastLevelUpTimestampMillis = this.lastLevelUpTimestampMillis;
     final nextLevel = this.nextLevel;
     return {
-      'currentExperiencePoints': ?currentExperiencePoints,
-      'currentLevel': ?currentLevel,
-      'kind': ?kind,
-      'lastLevelUpTimestampMillis': ?lastLevelUpTimestampMillis,
-      'nextLevel': ?nextLevel,
+      if (currentExperiencePoints != null) 'currentExperiencePoints': currentExperiencePoints,
+      if (currentLevel != null) 'currentLevel': currentLevel,
+      if (kind != null) 'kind': kind,
+      if (lastLevelUpTimestampMillis != null) 'lastLevelUpTimestampMillis': lastLevelUpTimestampMillis,
+      if (nextLevel != null) 'nextLevel': nextLevel,
     };
   }
 }
@@ -4938,10 +4934,10 @@ class PlayerGameEvent {
     final eventProperties = this.eventProperties;
     final eventTime = this.eventTime;
     return {
-      'eventId': ?eventId,
-      'eventName': ?eventName,
-      'eventProperties': ?eventProperties,
-      'eventTime': ?eventTime,
+      if (eventId != null) 'eventId': eventId,
+      if (eventName != null) 'eventName': eventName,
+      if (eventProperties != null) 'eventProperties': eventProperties,
+      if (eventTime != null) 'eventTime': eventTime,
     };
   }
 }
@@ -5042,16 +5038,16 @@ class PlayerLeaderboardScore {
     final timeSpan = this.timeSpan;
     final writeTimestamp = this.writeTimestamp;
     return {
-      'friendsRank': ?friendsRank,
-      'kind': ?kind,
-      'leaderboard_id': ?leaderboardId,
-      'publicRank': ?publicRank,
-      'scoreString': ?scoreString,
-      'scoreTag': ?scoreTag,
-      'scoreValue': ?scoreValue,
-      'socialRank': ?socialRank,
-      'timeSpan': ?timeSpan,
-      'writeTimestamp': ?writeTimestamp,
+      if (friendsRank != null) 'friendsRank': friendsRank,
+      if (kind != null) 'kind': kind,
+      if (leaderboardId != null) 'leaderboard_id': leaderboardId,
+      if (publicRank != null) 'publicRank': publicRank,
+      if (scoreString != null) 'scoreString': scoreString,
+      if (scoreTag != null) 'scoreTag': scoreTag,
+      if (scoreValue != null) 'scoreValue': scoreValue,
+      if (socialRank != null) 'socialRank': socialRank,
+      if (timeSpan != null) 'timeSpan': timeSpan,
+      if (writeTimestamp != null) 'writeTimestamp': writeTimestamp,
     };
   }
 }
@@ -5104,10 +5100,10 @@ class PlayerLeaderboardScoreListResponse {
     final nextPageToken = this.nextPageToken;
     final player = this.player;
     return {
-      'items': ?items,
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'player': ?player,
+      if (items != null) 'items': items,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (player != null) 'player': player,
     };
   }
 }
@@ -5149,10 +5145,10 @@ class PlayerLevel {
     final maxExperiencePoints = this.maxExperiencePoints;
     final minExperiencePoints = this.minExperiencePoints;
     return {
-      'kind': ?kind,
-      'level': ?level,
-      'maxExperiencePoints': ?maxExperiencePoints,
-      'minExperiencePoints': ?minExperiencePoints,
+      if (kind != null) 'kind': kind,
+      if (level != null) 'level': level,
+      if (maxExperiencePoints != null) 'maxExperiencePoints': maxExperiencePoints,
+      if (minExperiencePoints != null) 'minExperiencePoints': minExperiencePoints,
     };
   }
 }
@@ -5188,7 +5184,7 @@ class PlayerListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -5242,11 +5238,11 @@ class PlayerScore {
     final scoreTag = this.scoreTag;
     final timeSpan = this.timeSpan;
     return {
-      'formattedScore': ?formattedScore,
-      'kind': ?kind,
-      'score': ?score,
-      'scoreTag': ?scoreTag,
-      'timeSpan': ?timeSpan,
+      if (formattedScore != null) 'formattedScore': formattedScore,
+      if (kind != null) 'kind': kind,
+      if (score != null) 'score': score,
+      if (scoreTag != null) 'scoreTag': scoreTag,
+      if (timeSpan != null) 'timeSpan': timeSpan,
     };
   }
 }
@@ -5278,7 +5274,7 @@ class PlayerScoreListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final submittedScores = this.submittedScores;
-    return {'kind': ?kind, 'submittedScores': ?submittedScores};
+    return {if (kind != null) 'kind': kind, if (submittedScores != null) 'submittedScores': submittedScores};
   }
 }
 
@@ -5347,12 +5343,12 @@ class PlayerScoreResponse {
     final scoreTag = this.scoreTag;
     final unbeatenScores = this.unbeatenScores;
     return {
-      'beatenScoreTimeSpans': ?beatenScoreTimeSpans,
-      'formattedScore': ?formattedScore,
-      'kind': ?kind,
-      'leaderboardId': ?leaderboardId,
-      'scoreTag': ?scoreTag,
-      'unbeatenScores': ?unbeatenScores,
+      if (beatenScoreTimeSpans != null) 'beatenScoreTimeSpans': beatenScoreTimeSpans,
+      if (formattedScore != null) 'formattedScore': formattedScore,
+      if (kind != null) 'kind': kind,
+      if (leaderboardId != null) 'leaderboardId': leaderboardId,
+      if (scoreTag != null) 'scoreTag': scoreTag,
+      if (unbeatenScores != null) 'unbeatenScores': unbeatenScores,
     };
   }
 }
@@ -5384,7 +5380,7 @@ class PlayerScoreSubmissionList {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final scores = this.scores;
-    return {'kind': ?kind, 'scores': ?scores};
+    return {if (kind != null) 'kind': kind, if (scores != null) 'scores': scores};
   }
 }
 
@@ -5424,9 +5420,9 @@ class ProfileSettings {
     final kind = this.kind;
     final profileVisible = this.profileVisible;
     return {
-      'friendsListVisibility': ?friendsListVisibility,
-      'kind': ?kind,
-      'profileVisible': ?profileVisible,
+      if (friendsListVisibility != null) 'friendsListVisibility': friendsListVisibility,
+      if (kind != null) 'kind': kind,
+      if (profileVisible != null) 'profileVisible': profileVisible,
     };
   }
 }
@@ -5472,11 +5468,11 @@ class PropertyValue {
     final intValue = this.intValue;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'doubleValue': ?doubleValue,
-      'durationValue': ?durationValue,
-      'intValue': ?intValue,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (doubleValue != null) 'doubleValue': doubleValue,
+      if (durationValue != null) 'durationValue': durationValue,
+      if (intValue != null) 'intValue': intValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -5514,9 +5510,9 @@ class RecallToken {
     final multiPlayerPersona = this.multiPlayerPersona;
     final token = this.token;
     return {
-      'expireTime': ?expireTime,
-      'multiPlayerPersona': ?multiPlayerPersona,
-      'token': ?token,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (multiPlayerPersona != null) 'multiPlayerPersona': multiPlayerPersona,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -5534,7 +5530,7 @@ class ResetPersonaRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final persona = this.persona;
-    return {'persona': ?persona};
+    return {if (persona != null) 'persona': persona};
   }
 }
 
@@ -5552,7 +5548,7 @@ class ResetPersonaResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final unlinked = this.unlinked;
-    return {'unlinked': ?unlinked};
+    return {if (unlinked != null) 'unlinked': unlinked};
   }
 }
 
@@ -5578,7 +5574,7 @@ class RetrieveDeveloperGamesLastPlayerTokenResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gamePlayerToken = this.gamePlayerToken;
-    return {'gamePlayerToken': ?gamePlayerToken};
+    return {if (gamePlayerToken != null) 'gamePlayerToken': gamePlayerToken};
   }
 }
 
@@ -5605,7 +5601,7 @@ class RetrieveGamesPlayerTokensResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gamePlayerTokens = this.gamePlayerTokens;
-    return {'gamePlayerTokens': ?gamePlayerTokens};
+    return {if (gamePlayerTokens != null) 'gamePlayerTokens': gamePlayerTokens};
   }
 }
 
@@ -5631,7 +5627,7 @@ class RetrievePlayerTokensResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tokens = this.tokens;
-    return {'tokens': ?tokens};
+    return {if (tokens != null) 'tokens': tokens};
   }
 }
 
@@ -5669,9 +5665,9 @@ class RevisionCheckResponse {
     final kind = this.kind;
     final revisionStatus = this.revisionStatus;
     return {
-      'apiVersion': ?apiVersion,
-      'kind': ?kind,
-      'revisionStatus': ?revisionStatus,
+      if (apiVersion != null) 'apiVersion': apiVersion,
+      if (kind != null) 'kind': kind,
+      if (revisionStatus != null) 'revisionStatus': revisionStatus,
     };
   }
 }
@@ -5703,8 +5699,8 @@ class ScopedPlayerIds {
     final developerPlayerKey = this.developerPlayerKey;
     final gamePlayerId = this.gamePlayerId;
     return {
-      'developerPlayerKey': ?developerPlayerKey,
-      'gamePlayerId': ?gamePlayerId,
+      if (developerPlayerKey != null) 'developerPlayerKey': developerPlayerKey,
+      if (gamePlayerId != null) 'gamePlayerId': gamePlayerId,
     };
   }
 }
@@ -5756,11 +5752,11 @@ class ScoreSubmission {
     final scoreTag = this.scoreTag;
     final signature = this.signature;
     return {
-      'kind': ?kind,
-      'leaderboardId': ?leaderboardId,
-      'score': ?score,
-      'scoreTag': ?scoreTag,
-      'signature': ?signature,
+      if (kind != null) 'kind': kind,
+      if (leaderboardId != null) 'leaderboardId': leaderboardId,
+      if (score != null) 'score': score,
+      if (scoreTag != null) 'scoreTag': scoreTag,
+      if (signature != null) 'signature': signature,
     };
   }
 }
@@ -5857,17 +5853,17 @@ class Snapshot {
     final type = this.type;
     final uniqueName = this.uniqueName;
     return {
-      'coverImage': ?coverImage,
-      'description': ?description,
-      'driveId': ?driveId,
-      'durationMillis': ?durationMillis,
-      'id': ?id,
-      'kind': ?kind,
-      'lastModifiedMillis': ?lastModifiedMillis,
-      'progressValue': ?progressValue,
-      'title': ?title,
-      'type': ?type,
-      'uniqueName': ?uniqueName,
+      if (coverImage != null) 'coverImage': coverImage,
+      if (description != null) 'description': description,
+      if (driveId != null) 'driveId': driveId,
+      if (durationMillis != null) 'durationMillis': durationMillis,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (lastModifiedMillis != null) 'lastModifiedMillis': lastModifiedMillis,
+      if (progressValue != null) 'progressValue': progressValue,
+      if (title != null) 'title': title,
+      if (type != null) 'type': type,
+      if (uniqueName != null) 'uniqueName': uniqueName,
     };
   }
 }
@@ -5911,11 +5907,11 @@ class SnapshotImage {
     final url = this.url;
     final width = this.width;
     return {
-      'height': ?height,
-      'kind': ?kind,
-      'mime_type': ?mimeType,
-      'url': ?url,
-      'width': ?width,
+      if (height != null) 'height': height,
+      if (kind != null) 'kind': kind,
+      if (mimeType != null) 'mime_type': mimeType,
+      if (url != null) 'url': url,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -5954,7 +5950,7 @@ class SnapshotListResponse {
     final items = this.items;
     final kind = this.kind;
     final nextPageToken = this.nextPageToken;
-    return {'items': ?items, 'kind': ?kind, 'nextPageToken': ?nextPageToken};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6074,17 +6070,17 @@ class StatsResponse {
     final spendProbability = this.spendProbability;
     final totalSpendNext28Days = this.totalSpendNext28Days;
     return {
-      'avg_session_length_minutes': ?avgSessionLengthMinutes,
-      'churn_probability': ?churnProbability,
-      'days_since_last_played': ?daysSinceLastPlayed,
-      'high_spender_probability': ?highSpenderProbability,
-      'kind': ?kind,
-      'num_purchases': ?numPurchases,
-      'num_sessions': ?numSessions,
-      'num_sessions_percentile': ?numSessionsPercentile,
-      'spend_percentile': ?spendPercentile,
-      'spend_probability': ?spendProbability,
-      'total_spend_next_28_days': ?totalSpendNext28Days,
+      if (avgSessionLengthMinutes != null) 'avg_session_length_minutes': avgSessionLengthMinutes,
+      if (churnProbability != null) 'churn_probability': churnProbability,
+      if (daysSinceLastPlayed != null) 'days_since_last_played': daysSinceLastPlayed,
+      if (highSpenderProbability != null) 'high_spender_probability': highSpenderProbability,
+      if (kind != null) 'kind': kind,
+      if (numPurchases != null) 'num_purchases': numPurchases,
+      if (numSessions != null) 'num_sessions': numSessions,
+      if (numSessionsPercentile != null) 'num_sessions_percentile': numSessionsPercentile,
+      if (spendPercentile != null) 'spend_percentile': spendPercentile,
+      if (spendProbability != null) 'spend_probability': spendProbability,
+      if (totalSpendNext28Days != null) 'total_spend_next_28_days': totalSpendNext28Days,
     };
   }
 }
@@ -6128,7 +6124,7 @@ class UnlinkPersonaRequest {
     final persona = this.persona;
     final sessionId = this.sessionId;
     final token = this.token;
-    return {'persona': ?persona, 'sessionId': ?sessionId, 'token': ?token};
+    return {if (persona != null) 'persona': persona, if (sessionId != null) 'sessionId': sessionId, if (token != null) 'token': token};
   }
 }
 
@@ -6149,6 +6145,6 @@ class UnlinkPersonaResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final unlinked = this.unlinked;
-    return {'unlinked': ?unlinked};
+    return {if (unlinked != null) 'unlinked': unlinked};
   }
 }

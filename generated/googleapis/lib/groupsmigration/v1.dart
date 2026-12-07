@@ -34,12 +34,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -102,7 +102,7 @@ class ArchiveResource {
     commons.Media? uploadMedia,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -146,6 +146,6 @@ class Groups {
   core.Map<core.String, core.dynamic> toJson() {
     final kind = this.kind;
     final responseCode = this.responseCode;
-    return {'kind': ?kind, 'responseCode': ?responseCode};
+    return {if (kind != null) 'kind': kind, if (responseCode != null) 'responseCode': responseCode};
   }
 }

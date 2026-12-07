@@ -7,11 +7,11 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:googleapis_auth/googleapis_auth.dart';
-import 'package:googleapis_auth/src/crypto/pem.dart';
-import 'package:googleapis_auth/src/utils.dart'
+import 'package:googleapis_auth_compat/googleapis_auth.dart';
+import 'package:googleapis_auth_compat/src/crypto/pem.dart';
+import 'package:googleapis_auth_compat/src/utils.dart'
     show maxExpectedTimeDiffInSeconds;
-import 'package:googleapis_auth/src/version.dart';
+import 'package:googleapis_auth_compat/src/version.dart';
 import 'package:http/http.dart';
 import 'package:http/testing.dart';
 import 'package:test/test.dart';
@@ -162,11 +162,11 @@ Map<String, Object?> serviceAccountJson({
   'client_email': email,
   'client_id': clientId,
   'private_key': testPrivateKeyString,
-  'private_key_id': ?privateKeyId,
-  'project_id': ?projectId,
-  'quota_project_id': ?quotaProjectId,
-  'universe_domain': ?universeDomain,
-  'token_uri': ?tokenUri,
+  if (privateKeyId != null) 'private_key_id': privateKeyId,
+  if (projectId != null) 'project_id': projectId,
+  if (quotaProjectId != null) 'quota_project_id': quotaProjectId,
+  if (universeDomain != null) 'universe_domain': universeDomain,
+  if (tokenUri != null) 'token_uri': tokenUri,
 };
 
 void expectExpiryOneHourFromNow(AccessToken accessToken) {

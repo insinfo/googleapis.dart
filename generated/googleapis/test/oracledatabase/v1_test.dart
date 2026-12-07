@@ -26,7 +26,7 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:googleapis/oracledatabase/v1.dart' as api;
+import 'package:googleapis_compat/oracledatabase/v1.dart' as api;
 import 'package:http/http.dart' as http;
 import 'package:test/test.dart' as unittest;
 

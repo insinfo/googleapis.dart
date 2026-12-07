@@ -7,9 +7,9 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:googleapis_auth/src/known_uris.dart';
-import 'package:googleapis_auth/src/oauth2_flows/jwt.dart';
-import 'package:googleapis_auth/src/utils.dart'
+import 'package:googleapis_auth_compat/src/known_uris.dart';
+import 'package:googleapis_auth_compat/src/oauth2_flows/jwt.dart';
+import 'package:googleapis_auth_compat/src/utils.dart'
     show maxExpectedTimeDiffInSeconds;
 import 'package:http/http.dart';
 import 'package:test/test.dart';

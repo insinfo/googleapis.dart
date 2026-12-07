@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -121,7 +121,7 @@ class AccountsNotificationsubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -161,7 +161,7 @@ class AccountsNotificationsubscriptionsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'notifications/v1/' + core.Uri.encodeFull('$name');
@@ -197,7 +197,7 @@ class AccountsNotificationsubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'notifications/v1/' + core.Uri.encodeFull('$name');
@@ -245,9 +245,9 @@ class AccountsNotificationsubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -299,8 +299,8 @@ class AccountsNotificationsubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'notifications/v1/' + core.Uri.encodeFull('$name');
@@ -357,8 +357,8 @@ class ListNotificationSubscriptionsResponse {
     final nextPageToken = this.nextPageToken;
     final notificationSubscriptions = this.notificationSubscriptions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'notificationSubscriptions': ?notificationSubscriptions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (notificationSubscriptions != null) 'notificationSubscriptions': notificationSubscriptions,
     };
   }
 }
@@ -426,11 +426,11 @@ class NotificationSubscription {
     final registeredEvent = this.registeredEvent;
     final targetAccount = this.targetAccount;
     return {
-      'allManagedAccounts': ?allManagedAccounts,
-      'callBackUri': ?callBackUri,
-      'name': ?name,
-      'registeredEvent': ?registeredEvent,
-      'targetAccount': ?targetAccount,
+      if (allManagedAccounts != null) 'allManagedAccounts': allManagedAccounts,
+      if (callBackUri != null) 'callBackUri': callBackUri,
+      if (name != null) 'name': name,
+      if (registeredEvent != null) 'registeredEvent': registeredEvent,
+      if (targetAccount != null) 'targetAccount': targetAccount,
     };
   }
 }

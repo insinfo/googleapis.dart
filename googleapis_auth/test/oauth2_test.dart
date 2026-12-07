@@ -7,10 +7,10 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:googleapis_auth/auth_io.dart';
-import 'package:googleapis_auth/src/http_client_base.dart';
-import 'package:googleapis_auth/src/known_uris.dart';
-import 'package:googleapis_auth/src/utils.dart';
+import 'package:googleapis_auth_compat/auth_io.dart';
+import 'package:googleapis_auth_compat/src/http_client_base.dart';
+import 'package:googleapis_auth_compat/src/known_uris.dart';
+import 'package:googleapis_auth_compat/src/utils.dart';
 import 'package:http/http.dart';
 import 'package:test/test.dart';
 

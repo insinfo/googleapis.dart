@@ -1,5 +1,17 @@
 ## 1.0.8
 
+### `discoveryapis_commons_compat` (unofficial fork)
+
+- First release of `discoveryapis_commons_compat`, an unofficial fork of `_discoveryapis_commons` 1.0.8 that
+  only lowers the minimum SDK from `^3.9.0` to `>=3.6.0 <4.0.0`.
+- Package renamed from `_discoveryapis_commons` to `discoveryapis_commons_compat`; internal `package:` imports and
+  dependencies point to the renamed packages (`discoveryapis_commons_compat`,
+  `googleapis_auth_compat`, `googleapis_compat`).
+- Source changes: no source change was needed in this package (it only declared `sdk: ^3.9.0`).
+- See <https://github.com/insinfo/googleapis.dart/tree/dart-3.6> (`tool/dart36/`) for the script used for the rewrite.
+
+### Upstream `_discoveryapis_commons` 1.0.8
+
 - Fix detection of web usage.
 - Require `sdk: ^3.9.0`
 

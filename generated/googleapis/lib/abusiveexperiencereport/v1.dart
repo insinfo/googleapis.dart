@@ -36,12 +36,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Views Abusive Experience Report data, and gets a list of sites that have a
@@ -93,7 +93,7 @@ class SitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -130,7 +130,7 @@ class ViolatingSitesResource {
   /// this method will complete with the same error.
   async.Future<ViolatingSitesResponse> list({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/violatingSites';
@@ -218,13 +218,13 @@ class SiteSummaryResponse {
     final reviewedSite = this.reviewedSite;
     final underReview = this.underReview;
     return {
-      'abusiveStatus': ?abusiveStatus,
-      'enforcementTime': ?enforcementTime,
-      'filterStatus': ?filterStatus,
-      'lastChangeTime': ?lastChangeTime,
-      'reportUrl': ?reportUrl,
-      'reviewedSite': ?reviewedSite,
-      'underReview': ?underReview,
+      if (abusiveStatus != null) 'abusiveStatus': abusiveStatus,
+      if (enforcementTime != null) 'enforcementTime': enforcementTime,
+      if (filterStatus != null) 'filterStatus': filterStatus,
+      if (lastChangeTime != null) 'lastChangeTime': lastChangeTime,
+      if (reportUrl != null) 'reportUrl': reportUrl,
+      if (reviewedSite != null) 'reviewedSite': reviewedSite,
+      if (underReview != null) 'underReview': underReview,
     };
   }
 }
@@ -249,6 +249,6 @@ class ViolatingSitesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final violatingSites = this.violatingSites;
-    return {'violatingSites': ?violatingSites};
+    return {if (violatingSites != null) 'violatingSites': violatingSites};
   }
 }

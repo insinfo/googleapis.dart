@@ -36,13 +36,13 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Version History API - Prod
@@ -105,9 +105,9 @@ class PlatformsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/platforms';
@@ -163,9 +163,9 @@ class PlatformsChannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/channels';
@@ -247,11 +247,11 @@ class PlatformsChannelsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -337,11 +337,11 @@ class PlatformsChannelsVersionsReleasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/releases';
@@ -392,7 +392,7 @@ class Channel {
   core.Map<core.String, core.dynamic> toJson() {
     final channelType = this.channelType;
     final name = this.name;
-    return {'channelType': ?channelType, 'name': ?name};
+    return {if (channelType != null) 'channelType': channelType, if (name != null) 'name': name};
   }
 }
 
@@ -431,7 +431,7 @@ class ListChannelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final channels = this.channels;
     final nextPageToken = this.nextPageToken;
-    return {'channels': ?channels, 'nextPageToken': ?nextPageToken};
+    return {if (channels != null) 'channels': channels, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -462,7 +462,7 @@ class ListPlatformsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final platforms = this.platforms;
-    return {'nextPageToken': ?nextPageToken, 'platforms': ?platforms};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (platforms != null) 'platforms': platforms};
   }
 }
 
@@ -493,7 +493,7 @@ class ListReleasesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final releases = this.releases;
-    return {'nextPageToken': ?nextPageToken, 'releases': ?releases};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (releases != null) 'releases': releases};
   }
 }
 
@@ -524,7 +524,7 @@ class ListVersionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final versions = this.versions;
-    return {'nextPageToken': ?nextPageToken, 'versions': ?versions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (versions != null) 'versions': versions};
   }
 }
 
@@ -569,7 +569,7 @@ class Platform {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final platformType = this.platformType;
-    return {'name': ?name, 'platformType': ?platformType};
+    return {if (name != null) 'name': name, if (platformType != null) 'platformType': platformType};
   }
 }
 
@@ -658,13 +658,13 @@ class Release {
     final serving = this.serving;
     final version = this.version;
     return {
-      'fraction': ?fraction,
-      'fractionGroup': ?fractionGroup,
-      'name': ?name,
-      'pinnable': ?pinnable,
-      'rolloutData': ?rolloutData,
-      'serving': ?serving,
-      'version': ?version,
+      if (fraction != null) 'fraction': fraction,
+      if (fractionGroup != null) 'fractionGroup': fractionGroup,
+      if (name != null) 'name': name,
+      if (pinnable != null) 'pinnable': pinnable,
+      if (rolloutData != null) 'rolloutData': rolloutData,
+      if (serving != null) 'serving': serving,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -694,7 +694,7 @@ class RolloutData {
   core.Map<core.String, core.dynamic> toJson() {
     final rolloutName = this.rolloutName;
     final tag = this.tag;
-    return {'rolloutName': ?rolloutName, 'tag': ?tag};
+    return {if (rolloutName != null) 'rolloutName': rolloutName, if (tag != null) 'tag': tag};
   }
 }
 
@@ -726,6 +726,6 @@ class Version {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final version = this.version;
-    return {'name': ?name, 'version': ?version};
+    return {if (name != null) 'name': name, if (version != null) 'version': version};
   }
 }

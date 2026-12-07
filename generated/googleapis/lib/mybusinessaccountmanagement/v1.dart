@@ -41,13 +41,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The My Business Account Management API provides an interface for managing
@@ -109,7 +109,7 @@ class AccountsResource {
   async.Future<Account> create(Account request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts';
@@ -145,7 +145,7 @@ class AccountsResource {
   /// this method will complete with the same error.
   async.Future<Account> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -202,11 +202,11 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'parentAccount': ?parentAccount == null ? null : [parentAccount],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (parentAccount != null) 'parentAccount': [parentAccount],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/accounts';
@@ -258,9 +258,9 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -312,7 +312,7 @@ class AccountsAdminsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/admins';
@@ -346,7 +346,7 @@ class AccountsAdminsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -382,7 +382,7 @@ class AccountsAdminsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/admins';
@@ -430,8 +430,8 @@ class AccountsAdminsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -479,7 +479,7 @@ class AccountsInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':accept';
@@ -520,7 +520,7 @@ class AccountsInvitationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':decline';
@@ -561,8 +561,8 @@ class AccountsInvitationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/invitations';
@@ -617,7 +617,7 @@ class LocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':transfer';
@@ -669,7 +669,7 @@ class LocationsAdminsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/admins';
@@ -703,7 +703,7 @@ class LocationsAdminsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -739,7 +739,7 @@ class LocationsAdminsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/admins';
@@ -789,8 +789,8 @@ class LocationsAdminsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -962,16 +962,16 @@ class Account {
     final verificationState = this.verificationState;
     final vettedState = this.vettedState;
     return {
-      'accountName': ?accountName,
-      'accountNumber': ?accountNumber,
-      'name': ?name,
-      'organizationInfo': ?organizationInfo,
-      'permissionLevel': ?permissionLevel,
-      'primaryOwner': ?primaryOwner,
-      'role': ?role,
-      'type': ?type,
-      'verificationState': ?verificationState,
-      'vettedState': ?vettedState,
+      if (accountName != null) 'accountName': accountName,
+      if (accountNumber != null) 'accountNumber': accountNumber,
+      if (name != null) 'name': name,
+      if (organizationInfo != null) 'organizationInfo': organizationInfo,
+      if (permissionLevel != null) 'permissionLevel': permissionLevel,
+      if (primaryOwner != null) 'primaryOwner': primaryOwner,
+      if (role != null) 'role': role,
+      if (type != null) 'type': type,
+      if (verificationState != null) 'verificationState': verificationState,
+      if (vettedState != null) 'vettedState': vettedState,
     };
   }
 }
@@ -1053,11 +1053,11 @@ class Admin {
     final pendingInvitation = this.pendingInvitation;
     final role = this.role;
     return {
-      'account': ?account,
-      'admin': ?admin,
-      'name': ?name,
-      'pendingInvitation': ?pendingInvitation,
-      'role': ?role,
+      if (account != null) 'account': account,
+      if (admin != null) 'admin': admin,
+      if (name != null) 'name': name,
+      if (pendingInvitation != null) 'pendingInvitation': pendingInvitation,
+      if (role != null) 'role': role,
     };
   }
 }
@@ -1143,11 +1143,11 @@ class Invitation {
     final targetLocation = this.targetLocation;
     final targetType = this.targetType;
     return {
-      'name': ?name,
-      'role': ?role,
-      'targetAccount': ?targetAccount,
-      'targetLocation': ?targetLocation,
-      'targetType': ?targetType,
+      if (name != null) 'name': name,
+      if (role != null) 'role': role,
+      if (targetAccount != null) 'targetAccount': targetAccount,
+      if (targetLocation != null) 'targetLocation': targetLocation,
+      if (targetType != null) 'targetType': targetType,
     };
   }
 }
@@ -1171,7 +1171,7 @@ class ListAccountAdminsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final accountAdmins = this.accountAdmins;
-    return {'accountAdmins': ?accountAdmins};
+    return {if (accountAdmins != null) 'accountAdmins': accountAdmins};
   }
 }
 
@@ -1207,7 +1207,7 @@ class ListAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
     final nextPageToken = this.nextPageToken;
-    return {'accounts': ?accounts, 'nextPageToken': ?nextPageToken};
+    return {if (accounts != null) 'accounts': accounts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1233,7 +1233,7 @@ class ListInvitationsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final invitations = this.invitations;
-    return {'invitations': ?invitations};
+    return {if (invitations != null) 'invitations': invitations};
   }
 }
 
@@ -1256,7 +1256,7 @@ class ListLocationAdminsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final admins = this.admins;
-    return {'admins': ?admins};
+    return {if (admins != null) 'admins': admins};
   }
 }
 
@@ -1295,9 +1295,9 @@ class OrganizationInfo {
     final phoneNumber = this.phoneNumber;
     final registeredDomain = this.registeredDomain;
     return {
-      'address': ?address,
-      'phoneNumber': ?phoneNumber,
-      'registeredDomain': ?registeredDomain,
+      if (address != null) 'address': address,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (registeredDomain != null) 'registeredDomain': registeredDomain,
     };
   }
 }
@@ -1348,9 +1348,9 @@ class TargetLocation {
     final locationName = this.locationName;
     final placeId = this.placeId;
     return {
-      'address': ?address,
-      'locationName': ?locationName,
-      'placeId': ?placeId,
+      if (address != null) 'address': address,
+      if (locationName != null) 'locationName': locationName,
+      if (placeId != null) 'placeId': placeId,
     };
   }
 }
@@ -1370,6 +1370,6 @@ class TransferLocationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final destinationAccount = this.destinationAccount;
-    return {'destinationAccount': ?destinationAccount};
+    return {if (destinationAccount != null) 'destinationAccount': destinationAccount};
   }
 }

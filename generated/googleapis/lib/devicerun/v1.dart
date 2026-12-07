@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Device Run API allows management, scheduling, and execution of automated
@@ -112,7 +112,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -175,11 +175,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -225,7 +225,7 @@ class ProjectsLocationsDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -283,10 +283,10 @@ class ProjectsLocationsDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/devices';
@@ -344,7 +344,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -382,7 +382,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -421,7 +421,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -478,13 +478,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -530,7 +528,7 @@ class ProjectsLocationsSoftwareVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -588,10 +586,10 @@ class ProjectsLocationsSoftwareVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/softwareVersions';
@@ -636,7 +634,7 @@ class CatalogAndroidDeviceDetails {
   core.Map<core.String, core.dynamic> toJson() {
     final buildType = this.buildType;
     final supportedAbis = this.supportedAbis;
-    return {'buildType': ?buildType, 'supportedAbis': ?supportedAbis};
+    return {if (buildType != null) 'buildType': buildType, if (supportedAbis != null) 'supportedAbis': supportedAbis};
   }
 }
 
@@ -860,23 +858,23 @@ class CatalogDevice {
     final primaryScreen = this.primaryScreen;
     final supportedProducts = this.supportedProducts;
     return {
-      'accessDeniedReasons': ?accessDeniedReasons,
-      'androidDetails': ?androidDetails,
-      'availability': ?availability,
-      'displayName': ?displayName,
-      'formFactor': ?formFactor,
-      'hardwareType': ?hardwareType,
-      'iosDetails': ?iosDetails,
-      'labInfo': ?labInfo,
-      'labels': ?labels,
-      'lifecycle': ?lifecycle,
-      'manufacturer': ?manufacturer,
-      'modelCode': ?modelCode,
-      'name': ?name,
-      'osVersion': ?osVersion,
-      'platform': ?platform,
-      'primaryScreen': ?primaryScreen,
-      'supportedProducts': ?supportedProducts,
+      if (accessDeniedReasons != null) 'accessDeniedReasons': accessDeniedReasons,
+      if (androidDetails != null) 'androidDetails': androidDetails,
+      if (availability != null) 'availability': availability,
+      if (displayName != null) 'displayName': displayName,
+      if (formFactor != null) 'formFactor': formFactor,
+      if (hardwareType != null) 'hardwareType': hardwareType,
+      if (iosDetails != null) 'iosDetails': iosDetails,
+      if (labInfo != null) 'labInfo': labInfo,
+      if (labels != null) 'labels': labels,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (manufacturer != null) 'manufacturer': manufacturer,
+      if (modelCode != null) 'modelCode': modelCode,
+      if (name != null) 'name': name,
+      if (osVersion != null) 'osVersion': osVersion,
+      if (platform != null) 'platform': platform,
+      if (primaryScreen != null) 'primaryScreen': primaryScreen,
+      if (supportedProducts != null) 'supportedProducts': supportedProducts,
     };
   }
 }
@@ -951,7 +949,7 @@ class CatalogDeviceAvailability {
   core.Map<core.String, core.dynamic> toJson() {
     final available = this.available;
     final capacity = this.capacity;
-    return {'available': ?available, 'capacity': ?capacity};
+    return {if (available != null) 'available': available, if (capacity != null) 'capacity': capacity};
   }
 }
 
@@ -976,7 +974,7 @@ class CatalogDeviceStreamingSupport {
 
   core.Map<core.String, core.dynamic> toJson() {
     final minimumAndroidStudioVersion = this.minimumAndroidStudioVersion;
-    return {'minimumAndroidStudioVersion': ?minimumAndroidStudioVersion};
+    return {if (minimumAndroidStudioVersion != null) 'minimumAndroidStudioVersion': minimumAndroidStudioVersion};
   }
 }
 
@@ -1013,7 +1011,7 @@ class CatalogLabInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final regionCode = this.regionCode;
-    return {'displayName': ?displayName, 'regionCode': ?regionCode};
+    return {if (displayName != null) 'displayName': displayName, if (regionCode != null) 'regionCode': regionCode};
   }
 }
 
@@ -1053,7 +1051,7 @@ class CatalogLifecycle {
   core.Map<core.String, core.dynamic> toJson() {
     final removalDate = this.removalDate;
     final state = this.state;
-    return {'removalDate': ?removalDate, 'state': ?state};
+    return {if (removalDate != null) 'removalDate': removalDate, if (state != null) 'state': state};
   }
 }
 
@@ -1084,7 +1082,7 @@ class CatalogListDevicesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
     final nextPageToken = this.nextPageToken;
-    return {'devices': ?devices, 'nextPageToken': ?nextPageToken};
+    return {if (devices != null) 'devices': devices, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1119,8 +1117,8 @@ class CatalogListSoftwareVersionsResponse {
     final nextPageToken = this.nextPageToken;
     final softwareVersions = this.softwareVersions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'softwareVersions': ?softwareVersions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (softwareVersions != null) 'softwareVersions': softwareVersions,
     };
   }
 }
@@ -1156,9 +1154,9 @@ class CatalogScreenMetrics {
     final heightPx = this.heightPx;
     final widthPx = this.widthPx;
     return {
-      'densityDpi': ?densityDpi,
-      'heightPx': ?heightPx,
-      'widthPx': ?widthPx,
+      if (densityDpi != null) 'densityDpi': densityDpi,
+      if (heightPx != null) 'heightPx': heightPx,
+      if (widthPx != null) 'widthPx': widthPx,
     };
   }
 }
@@ -1272,14 +1270,14 @@ class CatalogSoftwareVersion {
     final version = this.version;
     final xcodeDetails = this.xcodeDetails;
     return {
-      'androidxTestOrchestratorDetails': ?androidxTestOrchestratorDetails,
-      'displayName': ?displayName,
-      'isDefault': ?isDefault,
-      'lifecycle': ?lifecycle,
-      'name': ?name,
-      'softwareType': ?softwareType,
-      'version': ?version,
-      'xcodeDetails': ?xcodeDetails,
+      if (androidxTestOrchestratorDetails != null) 'androidxTestOrchestratorDetails': androidxTestOrchestratorDetails,
+      if (displayName != null) 'displayName': displayName,
+      if (isDefault != null) 'isDefault': isDefault,
+      if (lifecycle != null) 'lifecycle': lifecycle,
+      if (name != null) 'name': name,
+      if (softwareType != null) 'softwareType': softwareType,
+      if (version != null) 'version': version,
+      if (xcodeDetails != null) 'xcodeDetails': xcodeDetails,
     };
   }
 }
@@ -1319,7 +1317,7 @@ class CatalogSupportedProduct {
   core.Map<core.String, core.dynamic> toJson() {
     final automation = this.automation;
     final deviceStreaming = this.deviceStreaming;
-    return {'automation': ?automation, 'deviceStreaming': ?deviceStreaming};
+    return {if (automation != null) 'automation': automation, if (deviceStreaming != null) 'deviceStreaming': deviceStreaming};
   }
 }
 
@@ -1345,7 +1343,7 @@ class CatalogXcodeDetails {
 
   core.Map<core.String, core.dynamic> toJson() {
     final supportedIosVersions = this.supportedIosVersions;
-    return {'supportedIosVersions': ?supportedIosVersions};
+    return {if (supportedIosVersions != null) 'supportedIosVersions': supportedIosVersions};
   }
 }
 
@@ -1414,9 +1412,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1496,11 +1494,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1539,7 +1537,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 

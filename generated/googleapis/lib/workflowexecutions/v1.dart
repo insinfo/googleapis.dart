@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Execute workflows created with Workflows API.
@@ -127,7 +127,7 @@ class ProjectsLocationsWorkflowsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -182,7 +182,7 @@ class ProjectsLocationsWorkflowsExecutionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -228,7 +228,7 @@ class ProjectsLocationsWorkflowsExecutionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/executions';
@@ -271,7 +271,7 @@ class ProjectsLocationsWorkflowsExecutionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -312,7 +312,7 @@ class ProjectsLocationsWorkflowsExecutionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':exportData';
@@ -361,8 +361,8 @@ class ProjectsLocationsWorkflowsExecutionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -445,12 +445,12 @@ class ProjectsLocationsWorkflowsExecutionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/executions';
@@ -511,9 +511,9 @@ class ProjectsLocationsWorkflowsExecutionsCallbacksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/callbacks';
@@ -568,8 +568,8 @@ class ProjectsLocationsWorkflowsExecutionsStepEntriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -647,13 +647,13 @@ class ProjectsLocationsWorkflowsExecutionsStepEntriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'skip': ?skip == null ? null : ['${skip}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (skip != null) 'skip': ['${skip}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/stepEntries';
@@ -715,10 +715,10 @@ class Callback {
     final name = this.name;
     final waiters = this.waiters;
     return {
-      'availablePayloads': ?availablePayloads,
-      'method': ?method,
-      'name': ?name,
-      'waiters': ?waiters,
+      if (availablePayloads != null) 'availablePayloads': availablePayloads,
+      if (method != null) 'method': method,
+      if (name != null) 'name': name,
+      if (waiters != null) 'waiters': waiters,
     };
   }
 }
@@ -766,9 +766,9 @@ class Error {
     final payload = this.payload;
     final stackTrace = this.stackTrace;
     return {
-      'context': ?context,
-      'payload': ?payload,
-      'stackTrace': ?stackTrace,
+      if (context != null) 'context': context,
+      if (payload != null) 'payload': payload,
+      if (stackTrace != null) 'stackTrace': stackTrace,
     };
   }
 }
@@ -785,7 +785,7 @@ class Exception {
 
   core.Map<core.String, core.dynamic> toJson() {
     final payload = this.payload;
-    return {'payload': ?payload};
+    return {if (payload != null) 'payload': payload};
   }
 }
 
@@ -996,23 +996,22 @@ class Execution {
     final status = this.status;
     final workflowRevisionId = this.workflowRevisionId;
     return {
-      'argument': ?argument,
-      'callLogLevel': ?callLogLevel,
-      'createTime': ?createTime,
-      'disableConcurrencyQuotaOverflowBuffering':
-          ?disableConcurrencyQuotaOverflowBuffering,
-      'duration': ?duration,
-      'endTime': ?endTime,
-      'error': ?error,
-      'executionHistoryLevel': ?executionHistoryLevel,
-      'labels': ?labels,
-      'name': ?name,
-      'result': ?result,
-      'startTime': ?startTime,
-      'state': ?state,
-      'stateError': ?stateError,
-      'status': ?status,
-      'workflowRevisionId': ?workflowRevisionId,
+      if (argument != null) 'argument': argument,
+      if (callLogLevel != null) 'callLogLevel': callLogLevel,
+      if (createTime != null) 'createTime': createTime,
+      if (disableConcurrencyQuotaOverflowBuffering != null) 'disableConcurrencyQuotaOverflowBuffering': disableConcurrencyQuotaOverflowBuffering,
+      if (duration != null) 'duration': duration,
+      if (endTime != null) 'endTime': endTime,
+      if (error != null) 'error': error,
+      if (executionHistoryLevel != null) 'executionHistoryLevel': executionHistoryLevel,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (result != null) 'result': result,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
+      if (stateError != null) 'stateError': stateError,
+      if (status != null) 'status': status,
+      if (workflowRevisionId != null) 'workflowRevisionId': workflowRevisionId,
     };
   }
 }
@@ -1030,7 +1029,7 @@ class ExportDataResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
-    return {'data': ?data};
+    return {if (data != null) 'data': data};
   }
 }
 
@@ -1061,7 +1060,7 @@ class ListCallbacksResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final callbacks = this.callbacks;
     final nextPageToken = this.nextPageToken;
-    return {'callbacks': ?callbacks, 'nextPageToken': ?nextPageToken};
+    return {if (callbacks != null) 'callbacks': callbacks, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1092,7 +1091,7 @@ class ListExecutionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final executions = this.executions;
     final nextPageToken = this.nextPageToken;
-    return {'executions': ?executions, 'nextPageToken': ?nextPageToken};
+    return {if (executions != null) 'executions': executions, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1138,9 +1137,9 @@ class ListStepEntriesResponse {
     final stepEntries = this.stepEntries;
     final totalSize = this.totalSize;
     return {
-      'nextPageToken': ?nextPageToken,
-      'stepEntries': ?stepEntries,
-      'totalSize': ?totalSize,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (stepEntries != null) 'stepEntries': stepEntries,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -1180,10 +1179,10 @@ class NavigationInfo {
     final parent = this.parent;
     final previous = this.previous;
     return {
-      'children': ?children,
-      'next': ?next,
-      'parent': ?parent,
-      'previous': ?previous,
+      if (children != null) 'children': children,
+      if (next != null) 'next': next,
+      if (parent != null) 'parent': parent,
+      if (previous != null) 'previous': previous,
     };
   }
 }
@@ -1214,7 +1213,7 @@ class Position {
     final column = this.column;
     final length = this.length;
     final line = this.line;
-    return {'column': ?column, 'length': ?length, 'line': ?line};
+    return {if (column != null) 'column': column, if (length != null) 'length': length, if (line != null) 'line': line};
   }
 }
 
@@ -1249,7 +1248,7 @@ class StackTrace {
 
   core.Map<core.String, core.dynamic> toJson() {
     final elements = this.elements;
-    return {'elements': ?elements};
+    return {if (elements != null) 'elements': elements};
   }
 }
 
@@ -1281,7 +1280,7 @@ class StackTraceElement {
     final position = this.position;
     final routine = this.routine;
     final step = this.step;
-    return {'position': ?position, 'routine': ?routine, 'step': ?step};
+    return {if (position != null) 'position': position, if (routine != null) 'routine': routine, if (step != null) 'step': step};
   }
 }
 
@@ -1314,7 +1313,7 @@ class Status {
 
   core.Map<core.String, core.dynamic> toJson() {
     final currentSteps = this.currentSteps;
-    return {'currentSteps': ?currentSteps};
+    return {if (currentSteps != null) 'currentSteps': currentSteps};
   }
 }
 
@@ -1337,7 +1336,7 @@ class Step {
   core.Map<core.String, core.dynamic> toJson() {
     final routine = this.routine;
     final step = this.step;
-    return {'routine': ?routine, 'step': ?step};
+    return {if (routine != null) 'routine': routine, if (step != null) 'step': step};
   }
 }
 
@@ -1507,18 +1506,18 @@ class StepEntry {
     final updateTime = this.updateTime;
     final variableData = this.variableData;
     return {
-      'createTime': ?createTime,
-      'entryId': ?entryId,
-      'exception': ?exception,
-      'name': ?name,
-      'navigationInfo': ?navigationInfo,
-      'routine': ?routine,
-      'state': ?state,
-      'step': ?step,
-      'stepEntryMetadata': ?stepEntryMetadata,
-      'stepType': ?stepType,
-      'updateTime': ?updateTime,
-      'variableData': ?variableData,
+      if (createTime != null) 'createTime': createTime,
+      if (entryId != null) 'entryId': entryId,
+      if (exception != null) 'exception': exception,
+      if (name != null) 'name': name,
+      if (navigationInfo != null) 'navigationInfo': navigationInfo,
+      if (routine != null) 'routine': routine,
+      if (state != null) 'state': state,
+      if (step != null) 'step': step,
+      if (stepEntryMetadata != null) 'stepEntryMetadata': stepEntryMetadata,
+      if (stepType != null) 'stepType': stepType,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (variableData != null) 'variableData': variableData,
     };
   }
 }
@@ -1575,10 +1574,10 @@ class StepEntryMetadata {
     final progressType = this.progressType;
     final threadId = this.threadId;
     return {
-      'expectedIteration': ?expectedIteration,
-      'progressNumber': ?progressNumber,
-      'progressType': ?progressType,
-      'threadId': ?threadId,
+      if (expectedIteration != null) 'expectedIteration': expectedIteration,
+      if (progressNumber != null) 'progressNumber': progressNumber,
+      if (progressType != null) 'progressType': progressType,
+      if (threadId != null) 'threadId': threadId,
     };
   }
 }
@@ -1635,10 +1634,10 @@ class TriggerPubsubExecutionRequest {
     final message = this.message;
     final subscription = this.subscription;
     return {
-      'GCPCloudEventsMode': ?GCPCloudEventsMode,
-      'deliveryAttempt': ?deliveryAttempt,
-      'message': ?message,
-      'subscription': ?subscription,
+      if (GCPCloudEventsMode != null) 'GCPCloudEventsMode': GCPCloudEventsMode,
+      if (deliveryAttempt != null) 'deliveryAttempt': deliveryAttempt,
+      if (message != null) 'message': message,
+      if (subscription != null) 'subscription': subscription,
     };
   }
 }
@@ -1662,6 +1661,6 @@ class VariableData {
 
   core.Map<core.String, core.dynamic> toJson() {
     final variables = this.variables;
-    return {'variables': ?variables};
+    return {if (variables != null) 'variables': variables};
   }
 }

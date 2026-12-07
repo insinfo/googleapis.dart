@@ -35,12 +35,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Lets your Google Workspace Marketplace applications integrate with Google's
@@ -101,7 +101,7 @@ class CustomerLicenseResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -154,7 +154,7 @@ class UserLicenseResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -235,12 +235,12 @@ class CustomerLicense {
     final kind = this.kind;
     final state = this.state;
     return {
-      'applicationId': ?applicationId,
-      'customerId': ?customerId,
-      'editions': ?editions,
-      'id': ?id,
-      'kind': ?kind,
-      'state': ?state,
+      if (applicationId != null) 'applicationId': applicationId,
+      if (customerId != null) 'customerId': customerId,
+      if (editions != null) 'editions': editions,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -278,9 +278,9 @@ class Editions {
     final editionId = this.editionId;
     final seatCount = this.seatCount;
     return {
-      'assignedSeats': ?assignedSeats,
-      'editionId': ?editionId,
-      'seatCount': ?seatCount,
+      if (assignedSeats != null) 'assignedSeats': assignedSeats,
+      if (editionId != null) 'editionId': editionId,
+      if (seatCount != null) 'seatCount': seatCount,
     };
   }
 }
@@ -354,14 +354,14 @@ class UserLicense {
     final state = this.state;
     final userId = this.userId;
     return {
-      'applicationId': ?applicationId,
-      'customerId': ?customerId,
-      'editionId': ?editionId,
-      'enabled': ?enabled,
-      'id': ?id,
-      'kind': ?kind,
-      'state': ?state,
-      'userId': ?userId,
+      if (applicationId != null) 'applicationId': applicationId,
+      if (customerId != null) 'customerId': customerId,
+      if (editionId != null) 'editionId': editionId,
+      if (enabled != null) 'enabled': enabled,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (state != null) 'state': state,
+      if (userId != null) 'userId': userId,
     };
   }
 }

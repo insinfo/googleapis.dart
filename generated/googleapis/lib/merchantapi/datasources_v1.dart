@@ -35,13 +35,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -112,7 +112,7 @@ class AccountsDataSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -149,7 +149,7 @@ class AccountsDataSourcesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'datasources/v1/' + core.Uri.encodeFull('$name');
@@ -194,7 +194,7 @@ class AccountsDataSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'datasources/v1/' + core.Uri.encodeFull('$name') + ':fetch';
@@ -228,7 +228,7 @@ class AccountsDataSourcesResource {
   /// this method will complete with the same error.
   async.Future<DataSource> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'datasources/v1/' + core.Uri.encodeFull('$name');
@@ -278,9 +278,9 @@ class AccountsDataSourcesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -334,8 +334,8 @@ class AccountsDataSourcesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'datasources/v1/' + core.Uri.encodeFull('$name');
@@ -381,7 +381,7 @@ class AccountsDataSourcesFileUploadsResource {
   /// this method will complete with the same error.
   async.Future<FileUpload> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'datasources/v1/' + core.Uri.encodeFull('$name');
@@ -561,18 +561,18 @@ class DataSource {
     final regionalInventoryDataSource = this.regionalInventoryDataSource;
     final supplementalProductDataSource = this.supplementalProductDataSource;
     return {
-      'dataSourceId': ?dataSourceId,
-      'displayName': ?displayName,
-      'fileInput': ?fileInput,
-      'input': ?input,
-      'localInventoryDataSource': ?localInventoryDataSource,
-      'merchantReviewDataSource': ?merchantReviewDataSource,
-      'name': ?name,
-      'primaryProductDataSource': ?primaryProductDataSource,
-      'productReviewDataSource': ?productReviewDataSource,
-      'promotionDataSource': ?promotionDataSource,
-      'regionalInventoryDataSource': ?regionalInventoryDataSource,
-      'supplementalProductDataSource': ?supplementalProductDataSource,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (displayName != null) 'displayName': displayName,
+      if (fileInput != null) 'fileInput': fileInput,
+      if (input != null) 'input': input,
+      if (localInventoryDataSource != null) 'localInventoryDataSource': localInventoryDataSource,
+      if (merchantReviewDataSource != null) 'merchantReviewDataSource': merchantReviewDataSource,
+      if (name != null) 'name': name,
+      if (primaryProductDataSource != null) 'primaryProductDataSource': primaryProductDataSource,
+      if (productReviewDataSource != null) 'productReviewDataSource': productReviewDataSource,
+      if (promotionDataSource != null) 'promotionDataSource': promotionDataSource,
+      if (regionalInventoryDataSource != null) 'regionalInventoryDataSource': regionalInventoryDataSource,
+      if (supplementalProductDataSource != null) 'supplementalProductDataSource': supplementalProductDataSource,
     };
   }
 }
@@ -620,9 +620,9 @@ class DataSourceReference {
     final self = this.self;
     final supplementalDataSourceName = this.supplementalDataSourceName;
     return {
-      'primaryDataSourceName': ?primaryDataSourceName,
-      'self': ?self,
-      'supplementalDataSourceName': ?supplementalDataSourceName,
+      if (primaryDataSourceName != null) 'primaryDataSourceName': primaryDataSourceName,
+      if (self != null) 'self': self,
+      if (supplementalDataSourceName != null) 'supplementalDataSourceName': supplementalDataSourceName,
     };
   }
 }
@@ -665,7 +665,7 @@ class DefaultRule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final takeFromDataSources = this.takeFromDataSources;
-    return {'takeFromDataSources': ?takeFromDataSources};
+    return {if (takeFromDataSources != null) 'takeFromDataSources': takeFromDataSources};
   }
 }
 
@@ -721,7 +721,7 @@ class Destination {
   core.Map<core.String, core.dynamic> toJson() {
     final destination = this.destination;
     final state = this.state;
-    return {'destination': ?destination, 'state': ?state};
+    return {if (destination != null) 'destination': destination, if (state != null) 'state': state};
   }
 }
 
@@ -855,15 +855,15 @@ class FetchSettings {
     final timeZone = this.timeZone;
     final username = this.username;
     return {
-      'dayOfMonth': ?dayOfMonth,
-      'dayOfWeek': ?dayOfWeek,
-      'enabled': ?enabled,
-      'fetchUri': ?fetchUri,
-      'frequency': ?frequency,
-      'password': ?password,
-      'timeOfDay': ?timeOfDay,
-      'timeZone': ?timeZone,
-      'username': ?username,
+      if (dayOfMonth != null) 'dayOfMonth': dayOfMonth,
+      if (dayOfWeek != null) 'dayOfWeek': dayOfWeek,
+      if (enabled != null) 'enabled': enabled,
+      if (fetchUri != null) 'fetchUri': fetchUri,
+      if (frequency != null) 'frequency': frequency,
+      if (password != null) 'password': password,
+      if (timeOfDay != null) 'timeOfDay': timeOfDay,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -920,9 +920,9 @@ class FileInput {
     final fileInputType = this.fileInputType;
     final fileName = this.fileName;
     return {
-      'fetchSettings': ?fetchSettings,
-      'fileInputType': ?fileInputType,
-      'fileName': ?fileName,
+      if (fetchSettings != null) 'fetchSettings': fetchSettings,
+      if (fileInputType != null) 'fileInputType': fileInputType,
+      if (fileName != null) 'fileName': fileName,
     };
   }
 }
@@ -1019,14 +1019,14 @@ class FileUpload {
     final processingState = this.processingState;
     final uploadTime = this.uploadTime;
     return {
-      'dataSourceId': ?dataSourceId,
-      'issues': ?issues,
-      'itemsCreated': ?itemsCreated,
-      'itemsTotal': ?itemsTotal,
-      'itemsUpdated': ?itemsUpdated,
-      'name': ?name,
-      'processingState': ?processingState,
-      'uploadTime': ?uploadTime,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (issues != null) 'issues': issues,
+      if (itemsCreated != null) 'itemsCreated': itemsCreated,
+      if (itemsTotal != null) 'itemsTotal': itemsTotal,
+      if (itemsUpdated != null) 'itemsUpdated': itemsUpdated,
+      if (name != null) 'name': name,
+      if (processingState != null) 'processingState': processingState,
+      if (uploadTime != null) 'uploadTime': uploadTime,
     };
   }
 }
@@ -1100,12 +1100,12 @@ class Issue {
     final severity = this.severity;
     final title = this.title;
     return {
-      'code': ?code,
-      'count': ?count,
-      'description': ?description,
-      'documentationUri': ?documentationUri,
-      'severity': ?severity,
-      'title': ?title,
+      if (code != null) 'code': code,
+      if (count != null) 'count': count,
+      if (description != null) 'description': description,
+      if (documentationUri != null) 'documentationUri': documentationUri,
+      if (severity != null) 'severity': severity,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1137,7 +1137,7 @@ class ListDataSourcesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final dataSources = this.dataSources;
     final nextPageToken = this.nextPageToken;
-    return {'dataSources': ?dataSources, 'nextPageToken': ?nextPageToken};
+    return {if (dataSources != null) 'dataSources': dataSources, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1169,7 +1169,7 @@ class LocalInventoryDataSource {
   core.Map<core.String, core.dynamic> toJson() {
     final contentLanguage = this.contentLanguage;
     final feedLabel = this.feedLabel;
-    return {'contentLanguage': ?contentLanguage, 'feedLabel': ?feedLabel};
+    return {if (contentLanguage != null) 'contentLanguage': contentLanguage, if (feedLabel != null) 'feedLabel': feedLabel};
   }
 }
 
@@ -1300,13 +1300,13 @@ class PrimaryProductDataSource {
     final feedLabel = this.feedLabel;
     final legacyLocal = this.legacyLocal;
     return {
-      'channel': ?channel,
-      'contentLanguage': ?contentLanguage,
-      'countries': ?countries,
-      'defaultRule': ?defaultRule,
-      'destinations': ?destinations,
-      'feedLabel': ?feedLabel,
-      'legacyLocal': ?legacyLocal,
+      if (channel != null) 'channel': channel,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (countries != null) 'countries': countries,
+      if (defaultRule != null) 'defaultRule': defaultRule,
+      if (destinations != null) 'destinations': destinations,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (legacyLocal != null) 'legacyLocal': legacyLocal,
     };
   }
 }
@@ -1343,8 +1343,8 @@ class PromotionDataSource {
     final contentLanguage = this.contentLanguage;
     final targetCountry = this.targetCountry;
     return {
-      'contentLanguage': ?contentLanguage,
-      'targetCountry': ?targetCountry,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (targetCountry != null) 'targetCountry': targetCountry,
     };
   }
 }
@@ -1375,7 +1375,7 @@ class RegionalInventoryDataSource {
   core.Map<core.String, core.dynamic> toJson() {
     final contentLanguage = this.contentLanguage;
     final feedLabel = this.feedLabel;
-    return {'contentLanguage': ?contentLanguage, 'feedLabel': ?feedLabel};
+    return {if (contentLanguage != null) 'contentLanguage': contentLanguage, if (feedLabel != null) 'feedLabel': feedLabel};
   }
 }
 
@@ -1442,9 +1442,9 @@ class SupplementalProductDataSource {
     final feedLabel = this.feedLabel;
     final referencingPrimaryDataSources = this.referencingPrimaryDataSources;
     return {
-      'contentLanguage': ?contentLanguage,
-      'feedLabel': ?feedLabel,
-      'referencingPrimaryDataSources': ?referencingPrimaryDataSources,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (referencingPrimaryDataSources != null) 'referencingPrimaryDataSources': referencingPrimaryDataSources,
     };
   }
 }

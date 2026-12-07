@@ -45,13 +45,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides automatic management of network configurations necessary for
@@ -123,7 +123,7 @@ class OperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -160,7 +160,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -195,7 +195,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -250,13 +250,11 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -327,7 +325,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':addSubnetwork';
@@ -369,7 +367,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -412,7 +410,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -461,7 +459,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':searchRange';
@@ -508,7 +506,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':validate';
@@ -566,7 +564,7 @@ class ServicesConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connections';
@@ -611,7 +609,7 @@ class ServicesConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -660,8 +658,8 @@ class ServicesConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'network': ?network == null ? null : [network],
-      'fields': ?$fields == null ? null : [$fields],
+      if (network != null) 'network': [network],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/connections';
@@ -715,9 +713,9 @@ class ServicesConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -767,7 +765,7 @@ class ServicesDnsRecordSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dnsRecordSets:add';
@@ -820,11 +818,11 @@ class ServicesDnsRecordSetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'consumerNetwork': ?consumerNetwork == null ? null : [consumerNetwork],
-      'domain': ?domain == null ? null : [domain],
-      'type': ?type == null ? null : [type],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (consumerNetwork != null) 'consumerNetwork': [consumerNetwork],
+      if (domain != null) 'domain': [domain],
+      if (type != null) 'type': [type],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dnsRecordSets:get';
@@ -875,9 +873,9 @@ class ServicesDnsRecordSetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'consumerNetwork': ?consumerNetwork == null ? null : [consumerNetwork],
-      'zone': ?zone == null ? null : [zone],
-      'fields': ?$fields == null ? null : [$fields],
+      if (consumerNetwork != null) 'consumerNetwork': [consumerNetwork],
+      if (zone != null) 'zone': [zone],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dnsRecordSets:list';
@@ -921,7 +919,7 @@ class ServicesDnsRecordSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -965,7 +963,7 @@ class ServicesDnsRecordSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1016,7 +1014,7 @@ class ServicesDnsZonesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dnsZones:add';
@@ -1060,7 +1058,7 @@ class ServicesDnsZonesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dnsZones:remove';
@@ -1143,10 +1141,8 @@ class ServicesProjectsGlobalNetworksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeUsedIpRanges': ?includeUsedIpRanges == null
-          ? null
-          : ['${includeUsedIpRanges}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeUsedIpRanges != null) 'includeUsedIpRanges': ['${includeUsedIpRanges}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1193,7 +1189,7 @@ class ServicesProjectsGlobalNetworksResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/vpcServiceControls';
@@ -1245,7 +1241,7 @@ class ServicesProjectsGlobalNetworksResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1297,7 +1293,7 @@ class ServicesProjectsGlobalNetworksDnsZonesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1346,7 +1342,7 @@ class ServicesProjectsGlobalNetworksDnsZonesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/dnsZones:list';
@@ -1406,7 +1402,7 @@ class ServicesProjectsGlobalNetworksPeeredDnsDomainsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/peeredDnsDomains';
@@ -1451,7 +1447,7 @@ class ServicesProjectsGlobalNetworksPeeredDnsDomainsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1494,7 +1490,7 @@ class ServicesProjectsGlobalNetworksPeeredDnsDomainsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/peeredDnsDomains';
@@ -1548,7 +1544,7 @@ class ServicesRolesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/roles:add';
@@ -1604,9 +1600,9 @@ class AddDnsRecordSetRequest {
     final dnsRecordSet = this.dnsRecordSet;
     final zone = this.zone;
     return {
-      'consumerNetwork': ?consumerNetwork,
-      'dnsRecordSet': ?dnsRecordSet,
-      'zone': ?zone,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (dnsRecordSet != null) 'dnsRecordSet': dnsRecordSet,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -1654,9 +1650,9 @@ class AddDnsZoneRequest {
     final dnsSuffix = this.dnsSuffix;
     final name = this.name;
     return {
-      'consumerNetwork': ?consumerNetwork,
-      'dnsSuffix': ?dnsSuffix,
-      'name': ?name,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (dnsSuffix != null) 'dnsSuffix': dnsSuffix,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -1695,8 +1691,8 @@ class AddRolesRequest {
     final consumerNetwork = this.consumerNetwork;
     final policyBinding = this.policyBinding;
     return {
-      'consumerNetwork': ?consumerNetwork,
-      'policyBinding': ?policyBinding,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (policyBinding != null) 'policyBinding': policyBinding,
     };
   }
 }
@@ -1969,27 +1965,26 @@ class AddSubnetworkRequest {
     final useCustomComputeIdempotencyWindow =
         this.useCustomComputeIdempotencyWindow;
     return {
-      'allowSubnetCidrRoutesOverlap': ?allowSubnetCidrRoutesOverlap,
-      'checkServiceNetworkingUsePermission':
-          ?checkServiceNetworkingUsePermission,
-      'computeIdempotencyWindow': ?computeIdempotencyWindow,
-      'consumer': ?consumer,
-      'consumerNetwork': ?consumerNetwork,
-      'description': ?description,
-      'internalRange': ?internalRange,
-      'ipPrefixLength': ?ipPrefixLength,
-      'outsideAllocationPublicIpRange': ?outsideAllocationPublicIpRange,
-      'privateIpv6GoogleAccess': ?privateIpv6GoogleAccess,
-      'purpose': ?purpose,
-      'region': ?region,
-      'requestedAddress': ?requestedAddress,
-      'requestedRanges': ?requestedRanges,
-      'role': ?role,
-      'secondaryIpRangeSpecs': ?secondaryIpRangeSpecs,
-      'skipRequestedAddressValidation': ?skipRequestedAddressValidation,
-      'subnetwork': ?subnetwork,
-      'subnetworkUsers': ?subnetworkUsers,
-      'useCustomComputeIdempotencyWindow': ?useCustomComputeIdempotencyWindow,
+      if (allowSubnetCidrRoutesOverlap != null) 'allowSubnetCidrRoutesOverlap': allowSubnetCidrRoutesOverlap,
+      if (checkServiceNetworkingUsePermission != null) 'checkServiceNetworkingUsePermission': checkServiceNetworkingUsePermission,
+      if (computeIdempotencyWindow != null) 'computeIdempotencyWindow': computeIdempotencyWindow,
+      if (consumer != null) 'consumer': consumer,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (description != null) 'description': description,
+      if (internalRange != null) 'internalRange': internalRange,
+      if (ipPrefixLength != null) 'ipPrefixLength': ipPrefixLength,
+      if (outsideAllocationPublicIpRange != null) 'outsideAllocationPublicIpRange': outsideAllocationPublicIpRange,
+      if (privateIpv6GoogleAccess != null) 'privateIpv6GoogleAccess': privateIpv6GoogleAccess,
+      if (purpose != null) 'purpose': purpose,
+      if (region != null) 'region': region,
+      if (requestedAddress != null) 'requestedAddress': requestedAddress,
+      if (requestedRanges != null) 'requestedRanges': requestedRanges,
+      if (role != null) 'role': role,
+      if (secondaryIpRangeSpecs != null) 'secondaryIpRangeSpecs': secondaryIpRangeSpecs,
+      if (skipRequestedAddressValidation != null) 'skipRequestedAddressValidation': skipRequestedAddressValidation,
+      if (subnetwork != null) 'subnetwork': subnetwork,
+      if (subnetworkUsers != null) 'subnetworkUsers': subnetworkUsers,
+      if (useCustomComputeIdempotencyWindow != null) 'useCustomComputeIdempotencyWindow': useCustomComputeIdempotencyWindow,
     };
   }
 }
@@ -2028,9 +2023,9 @@ class CloudSQLConfig {
     final umbrellaNetwork = this.umbrellaNetwork;
     final umbrellaProject = this.umbrellaProject;
     return {
-      'service': ?service,
-      'umbrellaNetwork': ?umbrellaNetwork,
-      'umbrellaProject': ?umbrellaProject,
+      if (service != null) 'service': service,
+      if (umbrellaNetwork != null) 'umbrellaNetwork': umbrellaNetwork,
+      if (umbrellaProject != null) 'umbrellaProject': umbrellaProject,
     };
   }
 }
@@ -2098,10 +2093,10 @@ class Connection {
     final reservedPeeringRanges = this.reservedPeeringRanges;
     final service = this.service;
     return {
-      'network': ?network,
-      'peering': ?peering,
-      'reservedPeeringRanges': ?reservedPeeringRanges,
-      'service': ?service,
+      if (network != null) 'network': network,
+      if (peering != null) 'peering': peering,
+      if (reservedPeeringRanges != null) 'reservedPeeringRanges': reservedPeeringRanges,
+      if (service != null) 'service': service,
     };
   }
 }
@@ -2251,24 +2246,20 @@ class ConsumerConfig {
     final vpcScReferenceArchitectureEnabled =
         this.vpcScReferenceArchitectureEnabled;
     return {
-      'cloudsqlConfigs': ?cloudsqlConfigs,
-      'consumerExportCustomRoutes': ?consumerExportCustomRoutes,
-      'consumerExportSubnetRoutesWithPublicIp':
-          ?consumerExportSubnetRoutesWithPublicIp,
-      'consumerImportCustomRoutes': ?consumerImportCustomRoutes,
-      'consumerImportSubnetRoutesWithPublicIp':
-          ?consumerImportSubnetRoutesWithPublicIp,
-      'consumerPeeringActive': ?consumerPeeringActive,
-      'producerExportCustomRoutes': ?producerExportCustomRoutes,
-      'producerExportSubnetRoutesWithPublicIp':
-          ?producerExportSubnetRoutesWithPublicIp,
-      'producerImportCustomRoutes': ?producerImportCustomRoutes,
-      'producerImportSubnetRoutesWithPublicIp':
-          ?producerImportSubnetRoutesWithPublicIp,
-      'producerNetwork': ?producerNetwork,
-      'reservedRanges': ?reservedRanges,
-      'usedIpRanges': ?usedIpRanges,
-      'vpcScReferenceArchitectureEnabled': ?vpcScReferenceArchitectureEnabled,
+      if (cloudsqlConfigs != null) 'cloudsqlConfigs': cloudsqlConfigs,
+      if (consumerExportCustomRoutes != null) 'consumerExportCustomRoutes': consumerExportCustomRoutes,
+      if (consumerExportSubnetRoutesWithPublicIp != null) 'consumerExportSubnetRoutesWithPublicIp': consumerExportSubnetRoutesWithPublicIp,
+      if (consumerImportCustomRoutes != null) 'consumerImportCustomRoutes': consumerImportCustomRoutes,
+      if (consumerImportSubnetRoutesWithPublicIp != null) 'consumerImportSubnetRoutesWithPublicIp': consumerImportSubnetRoutesWithPublicIp,
+      if (consumerPeeringActive != null) 'consumerPeeringActive': consumerPeeringActive,
+      if (producerExportCustomRoutes != null) 'producerExportCustomRoutes': producerExportCustomRoutes,
+      if (producerExportSubnetRoutesWithPublicIp != null) 'producerExportSubnetRoutesWithPublicIp': producerExportSubnetRoutesWithPublicIp,
+      if (producerImportCustomRoutes != null) 'producerImportCustomRoutes': producerImportCustomRoutes,
+      if (producerImportSubnetRoutesWithPublicIp != null) 'producerImportSubnetRoutesWithPublicIp': producerImportSubnetRoutesWithPublicIp,
+      if (producerNetwork != null) 'producerNetwork': producerNetwork,
+      if (reservedRanges != null) 'reservedRanges': reservedRanges,
+      if (usedIpRanges != null) 'usedIpRanges': usedIpRanges,
+      if (vpcScReferenceArchitectureEnabled != null) 'vpcScReferenceArchitectureEnabled': vpcScReferenceArchitectureEnabled,
     };
   }
 }
@@ -2290,7 +2281,7 @@ class ConsumerProject {
 
   core.Map<core.String, core.dynamic> toJson() {
     final projectNum = this.projectNum;
-    return {'projectNum': ?projectNum};
+    return {if (projectNum != null) 'projectNum': projectNum};
   }
 }
 
@@ -2314,7 +2305,7 @@ class DeleteConnectionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final consumerNetwork = this.consumerNetwork;
-    return {'consumerNetwork': ?consumerNetwork};
+    return {if (consumerNetwork != null) 'consumerNetwork': consumerNetwork};
   }
 }
 
@@ -2363,7 +2354,7 @@ class DnsRecordSet {
     final domain = this.domain;
     final ttl = this.ttl;
     final type = this.type;
-    return {'data': ?data, 'domain': ?domain, 'ttl': ?ttl, 'type': ?type};
+    return {if (data != null) 'data': data, if (domain != null) 'domain': domain, if (ttl != null) 'ttl': ttl, if (type != null) 'type': type};
   }
 }
 
@@ -2392,7 +2383,7 @@ class DnsZone {
   core.Map<core.String, core.dynamic> toJson() {
     final dnsSuffix = this.dnsSuffix;
     final name = this.name;
-    return {'dnsSuffix': ?dnsSuffix, 'name': ?name};
+    return {if (dnsSuffix != null) 'dnsSuffix': dnsSuffix, if (name != null) 'name': name};
   }
 }
 
@@ -2428,8 +2419,8 @@ class DnsZonePair {
     final consumerPeeringZone = this.consumerPeeringZone;
     final producerPrivateZone = this.producerPrivateZone;
     return {
-      'consumerPeeringZone': ?consumerPeeringZone,
-      'producerPrivateZone': ?producerPrivateZone,
+      if (consumerPeeringZone != null) 'consumerPeeringZone': consumerPeeringZone,
+      if (producerPrivateZone != null) 'producerPrivateZone': producerPrivateZone,
     };
   }
 }
@@ -2476,8 +2467,8 @@ class GetDnsZoneResponse {
     final consumerPeeringZone = this.consumerPeeringZone;
     final producerPrivateZone = this.producerPrivateZone;
     return {
-      'consumerPeeringZone': ?consumerPeeringZone,
-      'producerPrivateZone': ?producerPrivateZone,
+      if (consumerPeeringZone != null) 'consumerPeeringZone': consumerPeeringZone,
+      if (producerPrivateZone != null) 'producerPrivateZone': producerPrivateZone,
     };
   }
 }
@@ -2516,9 +2507,9 @@ class GoogleCloudServicenetworkingV1ConsumerConfigReservedRange {
     final ipPrefixLength = this.ipPrefixLength;
     final name = this.name;
     return {
-      'address': ?address,
-      'ipPrefixLength': ?ipPrefixLength,
-      'name': ?name,
+      if (address != null) 'address': address,
+      if (ipPrefixLength != null) 'ipPrefixLength': ipPrefixLength,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -2544,7 +2535,7 @@ class ListConnectionsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final connections = this.connections;
-    return {'connections': ?connections};
+    return {if (connections != null) 'connections': connections};
   }
 }
 
@@ -2568,7 +2559,7 @@ class ListDnsRecordSetsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dnsRecordSets = this.dnsRecordSets;
-    return {'dnsRecordSets': ?dnsRecordSets};
+    return {if (dnsRecordSets != null) 'dnsRecordSets': dnsRecordSets};
   }
 }
 
@@ -2594,7 +2585,7 @@ class ListDnsZonesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dnsZonePairs = this.dnsZonePairs;
-    return {'dnsZonePairs': ?dnsZonePairs};
+    return {if (dnsZonePairs != null) 'dnsZonePairs': dnsZonePairs};
   }
 }
 
@@ -2640,9 +2631,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2667,7 +2658,7 @@ class ListPeeredDnsDomainsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final peeredDnsDomains = this.peeredDnsDomains;
-    return {'peeredDnsDomains': ?peeredDnsDomains};
+    return {if (peeredDnsDomains != null) 'peeredDnsDomains': peeredDnsDomains};
   }
 }
 
@@ -2740,11 +2731,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -2777,7 +2768,7 @@ class PeeredDnsDomain {
   core.Map<core.String, core.dynamic> toJson() {
     final dnsSuffix = this.dnsSuffix;
     final name = this.name;
-    return {'dnsSuffix': ?dnsSuffix, 'name': ?name};
+    return {if (dnsSuffix != null) 'dnsSuffix': dnsSuffix, if (name != null) 'name': name};
   }
 }
 
@@ -2819,7 +2810,7 @@ class PolicyBinding {
   core.Map<core.String, core.dynamic> toJson() {
     final member = this.member;
     final role = this.role;
-    return {'member': ?member, 'role': ?role};
+    return {if (member != null) 'member': member, if (role != null) 'role': role};
   }
 }
 
@@ -2897,10 +2888,10 @@ class RangeReservation {
     final secondaryRangeIpPrefixLengths = this.secondaryRangeIpPrefixLengths;
     final subnetworkCandidates = this.subnetworkCandidates;
     return {
-      'ipPrefixLength': ?ipPrefixLength,
-      'requestedRanges': ?requestedRanges,
-      'secondaryRangeIpPrefixLengths': ?secondaryRangeIpPrefixLengths,
-      'subnetworkCandidates': ?subnetworkCandidates,
+      if (ipPrefixLength != null) 'ipPrefixLength': ipPrefixLength,
+      if (requestedRanges != null) 'requestedRanges': requestedRanges,
+      if (secondaryRangeIpPrefixLengths != null) 'secondaryRangeIpPrefixLengths': secondaryRangeIpPrefixLengths,
+      if (subnetworkCandidates != null) 'subnetworkCandidates': subnetworkCandidates,
     };
   }
 }
@@ -2953,9 +2944,9 @@ class RemoveDnsRecordSetRequest {
     final dnsRecordSet = this.dnsRecordSet;
     final zone = this.zone;
     return {
-      'consumerNetwork': ?consumerNetwork,
-      'dnsRecordSet': ?dnsRecordSet,
-      'zone': ?zone,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (dnsRecordSet != null) 'dnsRecordSet': dnsRecordSet,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -2989,7 +2980,7 @@ class RemoveDnsZoneRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final consumerNetwork = this.consumerNetwork;
     final name = this.name;
-    return {'consumerNetwork': ?consumerNetwork, 'name': ?name};
+    return {if (consumerNetwork != null) 'consumerNetwork': consumerNetwork, if (name != null) 'name': name};
   }
 }
 
@@ -3025,7 +3016,7 @@ class SearchRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final ipPrefixLength = this.ipPrefixLength;
     final network = this.network;
-    return {'ipPrefixLength': ?ipPrefixLength, 'network': ?network};
+    return {if (ipPrefixLength != null) 'ipPrefixLength': ipPrefixLength, if (network != null) 'network': network};
   }
 }
 
@@ -3047,7 +3038,7 @@ class SecondaryIpRange {
   core.Map<core.String, core.dynamic> toJson() {
     final ipCidrRange = this.ipCidrRange;
     final rangeName = this.rangeName;
-    return {'ipCidrRange': ?ipCidrRange, 'rangeName': ?rangeName};
+    return {if (ipCidrRange != null) 'ipCidrRange': ipCidrRange, if (rangeName != null) 'rangeName': rangeName};
   }
 }
 
@@ -3109,10 +3100,10 @@ class SecondaryIpRangeSpec {
     final rangeName = this.rangeName;
     final requestedAddress = this.requestedAddress;
     return {
-      'ipPrefixLength': ?ipPrefixLength,
-      'outsideAllocationPublicIpRange': ?outsideAllocationPublicIpRange,
-      'rangeName': ?rangeName,
-      'requestedAddress': ?requestedAddress,
+      if (ipPrefixLength != null) 'ipPrefixLength': ipPrefixLength,
+      if (outsideAllocationPublicIpRange != null) 'outsideAllocationPublicIpRange': outsideAllocationPublicIpRange,
+      if (rangeName != null) 'rangeName': rangeName,
+      if (requestedAddress != null) 'requestedAddress': requestedAddress,
     };
   }
 }
@@ -3186,12 +3177,12 @@ class Subnetwork {
     final region = this.region;
     final secondaryIpRanges = this.secondaryIpRanges;
     return {
-      'ipCidrRange': ?ipCidrRange,
-      'name': ?name,
-      'network': ?network,
-      'outsideAllocation': ?outsideAllocation,
-      'region': ?region,
-      'secondaryIpRanges': ?secondaryIpRanges,
+      if (ipCidrRange != null) 'ipCidrRange': ipCidrRange,
+      if (name != null) 'name': name,
+      if (network != null) 'network': network,
+      if (outsideAllocation != null) 'outsideAllocation': outsideAllocation,
+      if (region != null) 'region': region,
+      if (secondaryIpRanges != null) 'secondaryIpRanges': secondaryIpRanges,
     };
   }
 }
@@ -3218,7 +3209,7 @@ class UpdateConsumerConfigRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final consumerConfig = this.consumerConfig;
-    return {'consumerConfig': ?consumerConfig};
+    return {if (consumerConfig != null) 'consumerConfig': consumerConfig};
   }
 }
 
@@ -3283,10 +3274,10 @@ class UpdateDnsRecordSetRequest {
     final newDnsRecordSet = this.newDnsRecordSet;
     final zone = this.zone;
     return {
-      'consumerNetwork': ?consumerNetwork,
-      'existingDnsRecordSet': ?existingDnsRecordSet,
-      'newDnsRecordSet': ?newDnsRecordSet,
-      'zone': ?zone,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (existingDnsRecordSet != null) 'existingDnsRecordSet': existingDnsRecordSet,
+      if (newDnsRecordSet != null) 'newDnsRecordSet': newDnsRecordSet,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -3359,12 +3350,11 @@ class ValidateConsumerConfigRequest {
     final rangeReservation = this.rangeReservation;
     final validateNetwork = this.validateNetwork;
     return {
-      'checkServiceNetworkingUsePermission':
-          ?checkServiceNetworkingUsePermission,
-      'consumerNetwork': ?consumerNetwork,
-      'consumerProject': ?consumerProject,
-      'rangeReservation': ?rangeReservation,
-      'validateNetwork': ?validateNetwork,
+      if (checkServiceNetworkingUsePermission != null) 'checkServiceNetworkingUsePermission': checkServiceNetworkingUsePermission,
+      if (consumerNetwork != null) 'consumerNetwork': consumerNetwork,
+      if (consumerProject != null) 'consumerProject': consumerProject,
+      if (rangeReservation != null) 'rangeReservation': rangeReservation,
+      if (validateNetwork != null) 'validateNetwork': validateNetwork,
     };
   }
 }
@@ -3436,9 +3426,9 @@ class ValidateConsumerConfigResponse {
     final isValid = this.isValid;
     final validationError = this.validationError;
     return {
-      'existingSubnetworkCandidates': ?existingSubnetworkCandidates,
-      'isValid': ?isValid,
-      'validationError': ?validationError,
+      if (existingSubnetworkCandidates != null) 'existingSubnetworkCandidates': existingSubnetworkCandidates,
+      if (isValid != null) 'isValid': isValid,
+      if (validationError != null) 'validationError': validationError,
     };
   }
 }
@@ -3462,6 +3452,6 @@ class VpcServiceControls {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }

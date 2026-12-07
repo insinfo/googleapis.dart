@@ -46,13 +46,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Service to parse structured information from unstructured or semi-structured
@@ -112,7 +112,7 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -177,7 +177,7 @@ class ProjectsLocationsResource {
   async.Future<GoogleCloudDocumentaiV1FetchProcessorTypesResponse>
   fetchProcessorTypes(core.String parent, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -215,7 +215,7 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -280,11 +280,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -338,7 +338,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -379,7 +379,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -436,13 +436,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -487,7 +485,7 @@ class ProjectsLocationsProcessorTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -534,9 +532,9 @@ class ProjectsLocationsProcessorTypesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/processorTypes';
@@ -595,7 +593,7 @@ class ProjectsLocationsProcessorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':batchProcess';
@@ -644,7 +642,7 @@ class ProjectsLocationsProcessorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/processors';
@@ -684,7 +682,7 @@ class ProjectsLocationsProcessorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -726,7 +724,7 @@ class ProjectsLocationsProcessorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':disable';
@@ -769,7 +767,7 @@ class ProjectsLocationsProcessorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':enable';
@@ -808,7 +806,7 @@ class ProjectsLocationsProcessorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -856,9 +854,9 @@ class ProjectsLocationsProcessorsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/processors';
@@ -904,7 +902,7 @@ class ProjectsLocationsProcessorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':process';
@@ -949,7 +947,7 @@ class ProjectsLocationsProcessorsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1012,7 +1010,7 @@ class ProjectsLocationsProcessorsHumanReviewConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1075,7 +1073,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':batchProcess';
@@ -1115,7 +1113,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1157,7 +1155,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':deploy';
@@ -1203,7 +1201,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1245,7 +1243,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1294,9 +1292,9 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/processorVersions';
@@ -1342,7 +1340,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':process';
@@ -1389,7 +1387,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1433,7 +1431,7 @@ class ProjectsLocationsProcessorsProcessorVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':undeploy';
@@ -1481,7 +1479,7 @@ class ProjectsLocationsProcessorsProcessorVersionsEvaluationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1530,9 +1528,9 @@ class ProjectsLocationsProcessorsProcessorVersionsEvaluationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/evaluations';
@@ -1584,7 +1582,7 @@ class ProjectsLocationsSchemasResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemas';
@@ -1629,8 +1627,8 @@ class ProjectsLocationsSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1669,7 +1667,7 @@ class ProjectsLocationsSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1715,9 +1713,9 @@ class ProjectsLocationsSchemasResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemas';
@@ -1767,8 +1765,8 @@ class ProjectsLocationsSchemasResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1820,7 +1818,7 @@ class ProjectsLocationsSchemasSchemaVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemaVersions';
@@ -1860,7 +1858,7 @@ class ProjectsLocationsSchemasSchemaVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1904,7 +1902,7 @@ class ProjectsLocationsSchemasSchemaVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1945,7 +1943,7 @@ class ProjectsLocationsSchemasSchemaVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1993,9 +1991,9 @@ class ProjectsLocationsSchemasSchemaVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/schemaVersions';
@@ -2045,8 +2043,8 @@ class ProjectsLocationsSchemasSchemaVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2093,7 +2091,7 @@ class ProjectsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2154,9 +2152,9 @@ class GoogleCloudDocumentaiV1Barcode {
     final rawValue = this.rawValue;
     final valueFormat = this.valueFormat;
     return {
-      'format': ?format,
-      'rawValue': ?rawValue,
-      'valueFormat': ?valueFormat,
+      if (format != null) 'format': format,
+      if (rawValue != null) 'rawValue': rawValue,
+      if (valueFormat != null) 'valueFormat': valueFormat,
     };
   }
 }
@@ -2191,7 +2189,7 @@ class GoogleCloudDocumentaiV1BatchDocumentsInputConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final gcsDocuments = this.gcsDocuments;
     final gcsPrefix = this.gcsPrefix;
-    return {'gcsDocuments': ?gcsDocuments, 'gcsPrefix': ?gcsPrefix};
+    return {if (gcsDocuments != null) 'gcsDocuments': gcsDocuments, if (gcsPrefix != null) 'gcsPrefix': gcsPrefix};
   }
 }
 
@@ -2263,11 +2261,11 @@ class GoogleCloudDocumentaiV1BatchProcessRequest {
     final processOptions = this.processOptions;
     final skipHumanReview = this.skipHumanReview;
     return {
-      'documentOutputConfig': ?documentOutputConfig,
-      'inputDocuments': ?inputDocuments,
-      'labels': ?labels,
-      'processOptions': ?processOptions,
-      'skipHumanReview': ?skipHumanReview,
+      if (documentOutputConfig != null) 'documentOutputConfig': documentOutputConfig,
+      if (inputDocuments != null) 'inputDocuments': inputDocuments,
+      if (labels != null) 'labels': labels,
+      if (processOptions != null) 'processOptions': processOptions,
+      if (skipHumanReview != null) 'skipHumanReview': skipHumanReview,
     };
   }
 }
@@ -2303,7 +2301,7 @@ class GoogleCloudDocumentaiV1BoundingPoly {
   core.Map<core.String, core.dynamic> toJson() {
     final normalizedVertices = this.normalizedVertices;
     final vertices = this.vertices;
-    return {'normalizedVertices': ?normalizedVertices, 'vertices': ?vertices};
+    return {if (normalizedVertices != null) 'normalizedVertices': normalizedVertices, if (vertices != null) 'vertices': vertices};
   }
 }
 
@@ -2571,25 +2569,25 @@ class GoogleCloudDocumentaiV1Document {
     final textStyles = this.textStyles;
     final uri = this.uri;
     return {
-      'blobAssets': ?blobAssets,
-      'chunkedDocument': ?chunkedDocument,
-      'content': ?content,
-      'docid': ?docid,
-      'documentLayout': ?documentLayout,
-      'entities': ?entities,
-      'entitiesRevisionId': ?entitiesRevisionId,
-      'entitiesRevisions': ?entitiesRevisions,
-      'entityRelations': ?entityRelations,
-      'entityValidationOutput': ?entityValidationOutput,
-      'error': ?error,
-      'mimeType': ?mimeType,
-      'pages': ?pages,
-      'revisions': ?revisions,
-      'shardInfo': ?shardInfo,
-      'text': ?text,
-      'textChanges': ?textChanges,
-      'textStyles': ?textStyles,
-      'uri': ?uri,
+      if (blobAssets != null) 'blobAssets': blobAssets,
+      if (chunkedDocument != null) 'chunkedDocument': chunkedDocument,
+      if (content != null) 'content': content,
+      if (docid != null) 'docid': docid,
+      if (documentLayout != null) 'documentLayout': documentLayout,
+      if (entities != null) 'entities': entities,
+      if (entitiesRevisionId != null) 'entitiesRevisionId': entitiesRevisionId,
+      if (entitiesRevisions != null) 'entitiesRevisions': entitiesRevisions,
+      if (entityRelations != null) 'entityRelations': entityRelations,
+      if (entityValidationOutput != null) 'entityValidationOutput': entityValidationOutput,
+      if (error != null) 'error': error,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (pages != null) 'pages': pages,
+      if (revisions != null) 'revisions': revisions,
+      if (shardInfo != null) 'shardInfo': shardInfo,
+      if (text != null) 'text': text,
+      if (textChanges != null) 'textChanges': textChanges,
+      if (textStyles != null) 'textStyles': textStyles,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -2606,7 +2604,7 @@ class GoogleCloudDocumentaiV1DocumentAnnotations {
 
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
-    return {'description': ?description};
+    return {if (description != null) 'description': description};
   }
 }
 
@@ -2657,7 +2655,7 @@ class GoogleCloudDocumentaiV1DocumentBlobAsset {
     final assetId = this.assetId;
     final content = this.content;
     final mimeType = this.mimeType;
-    return {'assetId': ?assetId, 'content': ?content, 'mimeType': ?mimeType};
+    return {if (assetId != null) 'assetId': assetId, if (content != null) 'content': content, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -2682,7 +2680,7 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocument {
 
   core.Map<core.String, core.dynamic> toJson() {
     final chunks = this.chunks;
-    return {'chunks': ?chunks};
+    return {if (chunks != null) 'chunks': chunks};
   }
 }
 
@@ -2769,13 +2767,13 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunk {
     final pageSpan = this.pageSpan;
     final sourceBlockIds = this.sourceBlockIds;
     return {
-      'chunkFields': ?chunkFields,
-      'chunkId': ?chunkId,
-      'content': ?content,
-      'pageFooters': ?pageFooters,
-      'pageHeaders': ?pageHeaders,
-      'pageSpan': ?pageSpan,
-      'sourceBlockIds': ?sourceBlockIds,
+      if (chunkFields != null) 'chunkFields': chunkFields,
+      if (chunkId != null) 'chunkId': chunkId,
+      if (content != null) 'content': content,
+      if (pageFooters != null) 'pageFooters': pageFooters,
+      if (pageHeaders != null) 'pageHeaders': pageHeaders,
+      if (pageSpan != null) 'pageSpan': pageSpan,
+      if (sourceBlockIds != null) 'sourceBlockIds': sourceBlockIds,
     };
   }
 }
@@ -2817,8 +2815,8 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkField {
     final imageChunkField = this.imageChunkField;
     final tableChunkField = this.tableChunkField;
     return {
-      'imageChunkField': ?imageChunkField,
-      'tableChunkField': ?tableChunkField,
+      if (imageChunkField != null) 'imageChunkField': imageChunkField,
+      if (tableChunkField != null) 'tableChunkField': tableChunkField,
     };
   }
 }
@@ -2850,7 +2848,7 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageFooter {
   core.Map<core.String, core.dynamic> toJson() {
     final pageSpan = this.pageSpan;
     final text = this.text;
-    return {'pageSpan': ?pageSpan, 'text': ?text};
+    return {if (pageSpan != null) 'pageSpan': pageSpan, if (text != null) 'text': text};
   }
 }
 
@@ -2881,7 +2879,7 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageHeader {
   core.Map<core.String, core.dynamic> toJson() {
     final pageSpan = this.pageSpan;
     final text = this.text;
-    return {'pageSpan': ?pageSpan, 'text': ?text};
+    return {if (pageSpan != null) 'pageSpan': pageSpan, if (text != null) 'text': text};
   }
 }
 
@@ -2908,7 +2906,7 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkChunkPageSpan {
   core.Map<core.String, core.dynamic> toJson() {
     final pageEnd = this.pageEnd;
     final pageStart = this.pageStart;
-    return {'pageEnd': ?pageEnd, 'pageStart': ?pageStart};
+    return {if (pageEnd != null) 'pageEnd': pageEnd, if (pageStart != null) 'pageStart': pageStart};
   }
 }
 
@@ -2964,10 +2962,10 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkImageChunkField {
     final dataUri = this.dataUri;
     final gcsUri = this.gcsUri;
     return {
-      'annotations': ?annotations,
-      'blobAssetId': ?blobAssetId,
-      'dataUri': ?dataUri,
-      'gcsUri': ?gcsUri,
+      if (annotations != null) 'annotations': annotations,
+      if (blobAssetId != null) 'blobAssetId': blobAssetId,
+      if (dataUri != null) 'dataUri': dataUri,
+      if (gcsUri != null) 'gcsUri': gcsUri,
     };
   }
 }
@@ -2993,7 +2991,7 @@ class GoogleCloudDocumentaiV1DocumentChunkedDocumentChunkTableChunkField {
 
   core.Map<core.String, core.dynamic> toJson() {
     final annotations = this.annotations;
-    return {'annotations': ?annotations};
+    return {if (annotations != null) 'annotations': annotations};
   }
 }
 
@@ -3020,7 +3018,7 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayout {
 
   core.Map<core.String, core.dynamic> toJson() {
     final blocks = this.blocks;
-    return {'blocks': ?blocks};
+    return {if (blocks != null) 'blocks': blocks};
   }
 }
 
@@ -3109,13 +3107,13 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlock {
     final tableBlock = this.tableBlock;
     final textBlock = this.textBlock;
     return {
-      'blockId': ?blockId,
-      'boundingBox': ?boundingBox,
-      'imageBlock': ?imageBlock,
-      'listBlock': ?listBlock,
-      'pageSpan': ?pageSpan,
-      'tableBlock': ?tableBlock,
-      'textBlock': ?textBlock,
+      if (blockId != null) 'blockId': blockId,
+      if (boundingBox != null) 'boundingBox': boundingBox,
+      if (imageBlock != null) 'imageBlock': imageBlock,
+      if (listBlock != null) 'listBlock': listBlock,
+      if (pageSpan != null) 'pageSpan': pageSpan,
+      if (tableBlock != null) 'tableBlock': tableBlock,
+      if (textBlock != null) 'textBlock': textBlock,
     };
   }
 }
@@ -3187,12 +3185,12 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutImag
     final imageText = this.imageText;
     final mimeType = this.mimeType;
     return {
-      'annotations': ?annotations,
-      'blobAssetId': ?blobAssetId,
-      'dataUri': ?dataUri,
-      'gcsUri': ?gcsUri,
-      'imageText': ?imageText,
-      'mimeType': ?mimeType,
+      if (annotations != null) 'annotations': annotations,
+      if (blobAssetId != null) 'blobAssetId': blobAssetId,
+      if (dataUri != null) 'dataUri': dataUri,
+      if (gcsUri != null) 'gcsUri': gcsUri,
+      if (imageText != null) 'imageText': imageText,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -3232,7 +3230,7 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutList
   core.Map<core.String, core.dynamic> toJson() {
     final listEntries = this.listEntries;
     final type = this.type;
-    return {'listEntries': ?listEntries, 'type': ?type};
+    return {if (listEntries != null) 'listEntries': listEntries, if (type != null) 'type': type};
   }
 }
 
@@ -3263,7 +3261,7 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutList
 
   core.Map<core.String, core.dynamic> toJson() {
     final blocks = this.blocks;
-    return {'blocks': ?blocks};
+    return {if (blocks != null) 'blocks': blocks};
   }
 }
 
@@ -3290,7 +3288,7 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutPage
   core.Map<core.String, core.dynamic> toJson() {
     final pageEnd = this.pageEnd;
     final pageStart = this.pageStart;
-    return {'pageEnd': ?pageEnd, 'pageStart': ?pageStart};
+    return {if (pageEnd != null) 'pageEnd': pageEnd, if (pageStart != null) 'pageStart': pageStart};
   }
 }
 
@@ -3354,10 +3352,10 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTabl
     final caption = this.caption;
     final headerRows = this.headerRows;
     return {
-      'annotations': ?annotations,
-      'bodyRows': ?bodyRows,
-      'caption': ?caption,
-      'headerRows': ?headerRows,
+      if (annotations != null) 'annotations': annotations,
+      if (bodyRows != null) 'bodyRows': bodyRows,
+      if (caption != null) 'caption': caption,
+      if (headerRows != null) 'headerRows': headerRows,
     };
   }
 }
@@ -3401,7 +3399,7 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTabl
     final blocks = this.blocks;
     final colSpan = this.colSpan;
     final rowSpan = this.rowSpan;
-    return {'blocks': ?blocks, 'colSpan': ?colSpan, 'rowSpan': ?rowSpan};
+    return {if (blocks != null) 'blocks': blocks, if (colSpan != null) 'colSpan': colSpan, if (rowSpan != null) 'rowSpan': rowSpan};
   }
 }
 
@@ -3432,7 +3430,7 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutTabl
 
   core.Map<core.String, core.dynamic> toJson() {
     final cells = this.cells;
-    return {'cells': ?cells};
+    return {if (cells != null) 'cells': cells};
   }
 }
 
@@ -3489,10 +3487,10 @@ class GoogleCloudDocumentaiV1DocumentDocumentLayoutDocumentLayoutBlockLayoutText
     final text = this.text;
     final type = this.type;
     return {
-      'annotations': ?annotations,
-      'blocks': ?blocks,
-      'text': ?text,
-      'type': ?type,
+      if (annotations != null) 'annotations': annotations,
+      if (blocks != null) 'blocks': blocks,
+      if (text != null) 'text': text,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -3549,10 +3547,10 @@ class GoogleCloudDocumentaiV1DocumentEntitiesRevision {
     final provenance = this.provenance;
     final revisionId = this.revisionId;
     return {
-      'entities': ?entities,
-      'entityValidationOutput': ?entityValidationOutput,
-      'provenance': ?provenance,
-      'revisionId': ?revisionId,
+      if (entities != null) 'entities': entities,
+      if (entityValidationOutput != null) 'entityValidationOutput': entityValidationOutput,
+      if (provenance != null) 'provenance': provenance,
+      if (revisionId != null) 'revisionId': revisionId,
     };
   }
 }
@@ -3709,18 +3707,18 @@ class GoogleCloudDocumentaiV1DocumentEntity {
     final textAnchor = this.textAnchor;
     final type = this.type;
     return {
-      'confidence': ?confidence,
-      'id': ?id,
-      'mentionId': ?mentionId,
-      'mentionText': ?mentionText,
-      'method': ?method,
-      'normalizedValue': ?normalizedValue,
-      'pageAnchor': ?pageAnchor,
-      'properties': ?properties,
-      'provenance': ?provenance,
-      'redacted': ?redacted,
-      'textAnchor': ?textAnchor,
-      'type': ?type,
+      if (confidence != null) 'confidence': confidence,
+      if (id != null) 'id': id,
+      if (mentionId != null) 'mentionId': mentionId,
+      if (mentionText != null) 'mentionText': mentionText,
+      if (method != null) 'method': method,
+      if (normalizedValue != null) 'normalizedValue': normalizedValue,
+      if (pageAnchor != null) 'pageAnchor': pageAnchor,
+      if (properties != null) 'properties': properties,
+      if (provenance != null) 'provenance': provenance,
+      if (redacted != null) 'redacted': redacted,
+      if (textAnchor != null) 'textAnchor': textAnchor,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -3831,15 +3829,15 @@ class GoogleCloudDocumentaiV1DocumentEntityNormalizedValue {
     final signatureValue = this.signatureValue;
     final text = this.text;
     return {
-      'addressValue': ?addressValue,
-      'booleanValue': ?booleanValue,
-      'dateValue': ?dateValue,
-      'datetimeValue': ?datetimeValue,
-      'floatValue': ?floatValue,
-      'integerValue': ?integerValue,
-      'moneyValue': ?moneyValue,
-      'signatureValue': ?signatureValue,
-      'text': ?text,
+      if (addressValue != null) 'addressValue': addressValue,
+      if (booleanValue != null) 'booleanValue': booleanValue,
+      if (dateValue != null) 'dateValue': dateValue,
+      if (datetimeValue != null) 'datetimeValue': datetimeValue,
+      if (floatValue != null) 'floatValue': floatValue,
+      if (integerValue != null) 'integerValue': integerValue,
+      if (moneyValue != null) 'moneyValue': moneyValue,
+      if (signatureValue != null) 'signatureValue': signatureValue,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -3873,9 +3871,9 @@ class GoogleCloudDocumentaiV1DocumentEntityRelation {
     final relation = this.relation;
     final subjectId = this.subjectId;
     return {
-      'objectId': ?objectId,
-      'relation': ?relation,
-      'subjectId': ?subjectId,
+      if (objectId != null) 'objectId': objectId,
+      if (relation != null) 'relation': relation,
+      if (subjectId != null) 'subjectId': subjectId,
     };
   }
 }
@@ -3914,8 +3912,8 @@ class GoogleCloudDocumentaiV1DocumentEntityValidationOutput {
     final passAllRules = this.passAllRules;
     final validationResults = this.validationResults;
     return {
-      'passAllRules': ?passAllRules,
-      'validationResults': ?validationResults,
+      if (passAllRules != null) 'passAllRules': passAllRules,
+      if (validationResults != null) 'validationResults': validationResults,
     };
   }
 }
@@ -3975,11 +3973,11 @@ class GoogleCloudDocumentaiV1DocumentEntityValidationOutputValidationResult {
     final validationDetails = this.validationDetails;
     final validationResultType = this.validationResultType;
     return {
-      'rule': ?rule,
-      'ruleDescription': ?ruleDescription,
-      'ruleName': ?ruleName,
-      'validationDetails': ?validationDetails,
-      'validationResultType': ?validationResultType,
+      if (rule != null) 'rule': rule,
+      if (ruleDescription != null) 'ruleDescription': ruleDescription,
+      if (ruleName != null) 'ruleName': ruleName,
+      if (validationDetails != null) 'validationDetails': validationDetails,
+      if (validationResultType != null) 'validationResultType': validationResultType,
     };
   }
 }
@@ -4004,7 +4002,7 @@ class GoogleCloudDocumentaiV1DocumentOutputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsOutputConfig = this.gcsOutputConfig;
-    return {'gcsOutputConfig': ?gcsOutputConfig};
+    return {if (gcsOutputConfig != null) 'gcsOutputConfig': gcsOutputConfig};
   }
 }
 
@@ -4046,9 +4044,9 @@ class GoogleCloudDocumentaiV1DocumentOutputConfigGcsOutputConfig {
     final gcsUri = this.gcsUri;
     final shardingConfig = this.shardingConfig;
     return {
-      'fieldMask': ?fieldMask,
-      'gcsUri': ?gcsUri,
-      'shardingConfig': ?shardingConfig,
+      if (fieldMask != null) 'fieldMask': fieldMask,
+      if (gcsUri != null) 'gcsUri': gcsUri,
+      if (shardingConfig != null) 'shardingConfig': shardingConfig,
     };
   }
 }
@@ -4076,7 +4074,7 @@ class GoogleCloudDocumentaiV1DocumentOutputConfigGcsOutputConfigShardingConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final pagesOverlap = this.pagesOverlap;
     final pagesPerShard = this.pagesPerShard;
-    return {'pagesOverlap': ?pagesOverlap, 'pagesPerShard': ?pagesPerShard};
+    return {if (pagesOverlap != null) 'pagesOverlap': pagesOverlap, if (pagesPerShard != null) 'pagesPerShard': pagesPerShard};
   }
 }
 
@@ -4304,23 +4302,23 @@ class GoogleCloudDocumentaiV1DocumentPage {
     final transforms = this.transforms;
     final visualElements = this.visualElements;
     return {
-      'blocks': ?blocks,
-      'detectedBarcodes': ?detectedBarcodes,
-      'detectedLanguages': ?detectedLanguages,
-      'dimension': ?dimension,
-      'formFields': ?formFields,
-      'image': ?image,
-      'imageQualityScores': ?imageQualityScores,
-      'layout': ?layout,
-      'lines': ?lines,
-      'pageNumber': ?pageNumber,
-      'paragraphs': ?paragraphs,
-      'provenance': ?provenance,
-      'symbols': ?symbols,
-      'tables': ?tables,
-      'tokens': ?tokens,
-      'transforms': ?transforms,
-      'visualElements': ?visualElements,
+      if (blocks != null) 'blocks': blocks,
+      if (detectedBarcodes != null) 'detectedBarcodes': detectedBarcodes,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (dimension != null) 'dimension': dimension,
+      if (formFields != null) 'formFields': formFields,
+      if (image != null) 'image': image,
+      if (imageQualityScores != null) 'imageQualityScores': imageQualityScores,
+      if (layout != null) 'layout': layout,
+      if (lines != null) 'lines': lines,
+      if (pageNumber != null) 'pageNumber': pageNumber,
+      if (paragraphs != null) 'paragraphs': paragraphs,
+      if (provenance != null) 'provenance': provenance,
+      if (symbols != null) 'symbols': symbols,
+      if (tables != null) 'tables': tables,
+      if (tokens != null) 'tokens': tokens,
+      if (transforms != null) 'transforms': transforms,
+      if (visualElements != null) 'visualElements': visualElements,
     };
   }
 }
@@ -4349,7 +4347,7 @@ class GoogleCloudDocumentaiV1DocumentPageAnchor {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pageRefs = this.pageRefs;
-    return {'pageRefs': ?pageRefs};
+    return {if (pageRefs != null) 'pageRefs': pageRefs};
   }
 }
 
@@ -4429,11 +4427,11 @@ class GoogleCloudDocumentaiV1DocumentPageAnchorPageRef {
     final layoutType = this.layoutType;
     final page = this.page;
     return {
-      'boundingPoly': ?boundingPoly,
-      'confidence': ?confidence,
-      'layoutId': ?layoutId,
-      'layoutType': ?layoutType,
-      'page': ?page,
+      if (boundingPoly != null) 'boundingPoly': boundingPoly,
+      if (confidence != null) 'confidence': confidence,
+      if (layoutId != null) 'layoutId': layoutId,
+      if (layoutType != null) 'layoutType': layoutType,
+      if (page != null) 'page': page,
     };
   }
 }
@@ -4487,9 +4485,9 @@ class GoogleCloudDocumentaiV1DocumentPageBlock {
     final layout = this.layout;
     final provenance = this.provenance;
     return {
-      'detectedLanguages': ?detectedLanguages,
-      'layout': ?layout,
-      'provenance': ?provenance,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (layout != null) 'layout': layout,
+      if (provenance != null) 'provenance': provenance,
     };
   }
 }
@@ -4524,7 +4522,7 @@ class GoogleCloudDocumentaiV1DocumentPageDetectedBarcode {
   core.Map<core.String, core.dynamic> toJson() {
     final barcode = this.barcode;
     final layout = this.layout;
-    return {'barcode': ?barcode, 'layout': ?layout};
+    return {if (barcode != null) 'barcode': barcode, if (layout != null) 'layout': layout};
   }
 }
 
@@ -4554,7 +4552,7 @@ class GoogleCloudDocumentaiV1DocumentPageDetectedLanguage {
   core.Map<core.String, core.dynamic> toJson() {
     final confidence = this.confidence;
     final languageCode = this.languageCode;
-    return {'confidence': ?confidence, 'languageCode': ?languageCode};
+    return {if (confidence != null) 'confidence': confidence, if (languageCode != null) 'languageCode': languageCode};
   }
 }
 
@@ -4586,7 +4584,7 @@ class GoogleCloudDocumentaiV1DocumentPageDimension {
     final height = this.height;
     final unit = this.unit;
     final width = this.width;
-    return {'height': ?height, 'unit': ?unit, 'width': ?width};
+    return {if (height != null) 'height': height, if (unit != null) 'unit': unit, if (width != null) 'width': width};
   }
 }
 
@@ -4688,14 +4686,14 @@ class GoogleCloudDocumentaiV1DocumentPageFormField {
     final valueDetectedLanguages = this.valueDetectedLanguages;
     final valueType = this.valueType;
     return {
-      'correctedKeyText': ?correctedKeyText,
-      'correctedValueText': ?correctedValueText,
-      'fieldName': ?fieldName,
-      'fieldValue': ?fieldValue,
-      'nameDetectedLanguages': ?nameDetectedLanguages,
-      'provenance': ?provenance,
-      'valueDetectedLanguages': ?valueDetectedLanguages,
-      'valueType': ?valueType,
+      if (correctedKeyText != null) 'correctedKeyText': correctedKeyText,
+      if (correctedValueText != null) 'correctedValueText': correctedValueText,
+      if (fieldName != null) 'fieldName': fieldName,
+      if (fieldValue != null) 'fieldValue': fieldValue,
+      if (nameDetectedLanguages != null) 'nameDetectedLanguages': nameDetectedLanguages,
+      if (provenance != null) 'provenance': provenance,
+      if (valueDetectedLanguages != null) 'valueDetectedLanguages': valueDetectedLanguages,
+      if (valueType != null) 'valueType': valueType,
     };
   }
 }
@@ -4745,10 +4743,10 @@ class GoogleCloudDocumentaiV1DocumentPageImage {
     final mimeType = this.mimeType;
     final width = this.width;
     return {
-      'content': ?content,
-      'height': ?height,
-      'mimeType': ?mimeType,
-      'width': ?width,
+      if (content != null) 'content': content,
+      if (height != null) 'height': height,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -4787,7 +4785,7 @@ class GoogleCloudDocumentaiV1DocumentPageImageQualityScores {
   core.Map<core.String, core.dynamic> toJson() {
     final detectedDefects = this.detectedDefects;
     final qualityScore = this.qualityScore;
-    return {'detectedDefects': ?detectedDefects, 'qualityScore': ?qualityScore};
+    return {if (detectedDefects != null) 'detectedDefects': detectedDefects, if (qualityScore != null) 'qualityScore': qualityScore};
   }
 }
 
@@ -4822,7 +4820,7 @@ class GoogleCloudDocumentaiV1DocumentPageImageQualityScoresDetectedDefect {
   core.Map<core.String, core.dynamic> toJson() {
     final confidence = this.confidence;
     final type = this.type;
-    return {'confidence': ?confidence, 'type': ?type};
+    return {if (confidence != null) 'confidence': confidence, if (type != null) 'type': type};
   }
 }
 
@@ -4882,10 +4880,10 @@ class GoogleCloudDocumentaiV1DocumentPageLayout {
     final orientation = this.orientation;
     final textAnchor = this.textAnchor;
     return {
-      'boundingPoly': ?boundingPoly,
-      'confidence': ?confidence,
-      'orientation': ?orientation,
-      'textAnchor': ?textAnchor,
+      if (boundingPoly != null) 'boundingPoly': boundingPoly,
+      if (confidence != null) 'confidence': confidence,
+      if (orientation != null) 'orientation': orientation,
+      if (textAnchor != null) 'textAnchor': textAnchor,
     };
   }
 }
@@ -4940,9 +4938,9 @@ class GoogleCloudDocumentaiV1DocumentPageLine {
     final layout = this.layout;
     final provenance = this.provenance;
     return {
-      'detectedLanguages': ?detectedLanguages,
-      'layout': ?layout,
-      'provenance': ?provenance,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (layout != null) 'layout': layout,
+      if (provenance != null) 'provenance': provenance,
     };
   }
 }
@@ -4994,7 +4992,7 @@ class GoogleCloudDocumentaiV1DocumentPageMatrix {
     final data = this.data;
     final rows = this.rows;
     final type = this.type;
-    return {'cols': ?cols, 'data': ?data, 'rows': ?rows, 'type': ?type};
+    return {if (cols != null) 'cols': cols, if (data != null) 'data': data, if (rows != null) 'rows': rows, if (type != null) 'type': type};
   }
 }
 
@@ -5046,9 +5044,9 @@ class GoogleCloudDocumentaiV1DocumentPageParagraph {
     final layout = this.layout;
     final provenance = this.provenance;
     return {
-      'detectedLanguages': ?detectedLanguages,
-      'layout': ?layout,
-      'provenance': ?provenance,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (layout != null) 'layout': layout,
+      if (provenance != null) 'provenance': provenance,
     };
   }
 }
@@ -5087,7 +5085,7 @@ class GoogleCloudDocumentaiV1DocumentPageSymbol {
   core.Map<core.String, core.dynamic> toJson() {
     final detectedLanguages = this.detectedLanguages;
     final layout = this.layout;
-    return {'detectedLanguages': ?detectedLanguages, 'layout': ?layout};
+    return {if (detectedLanguages != null) 'detectedLanguages': detectedLanguages, if (layout != null) 'layout': layout};
   }
 }
 
@@ -5165,11 +5163,11 @@ class GoogleCloudDocumentaiV1DocumentPageTable {
     final layout = this.layout;
     final provenance = this.provenance;
     return {
-      'bodyRows': ?bodyRows,
-      'detectedLanguages': ?detectedLanguages,
-      'headerRows': ?headerRows,
-      'layout': ?layout,
-      'provenance': ?provenance,
+      if (bodyRows != null) 'bodyRows': bodyRows,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (headerRows != null) 'headerRows': headerRows,
+      if (layout != null) 'layout': layout,
+      if (provenance != null) 'provenance': provenance,
     };
   }
 }
@@ -5221,10 +5219,10 @@ class GoogleCloudDocumentaiV1DocumentPageTableTableCell {
     final layout = this.layout;
     final rowSpan = this.rowSpan;
     return {
-      'colSpan': ?colSpan,
-      'detectedLanguages': ?detectedLanguages,
-      'layout': ?layout,
-      'rowSpan': ?rowSpan,
+      if (colSpan != null) 'colSpan': colSpan,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (layout != null) 'layout': layout,
+      if (rowSpan != null) 'rowSpan': rowSpan,
     };
   }
 }
@@ -5250,7 +5248,7 @@ class GoogleCloudDocumentaiV1DocumentPageTableTableRow {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cells = this.cells;
-    return {'cells': ?cells};
+    return {if (cells != null) 'cells': cells};
   }
 }
 
@@ -5322,11 +5320,11 @@ class GoogleCloudDocumentaiV1DocumentPageToken {
     final provenance = this.provenance;
     final styleInfo = this.styleInfo;
     return {
-      'detectedBreak': ?detectedBreak,
-      'detectedLanguages': ?detectedLanguages,
-      'layout': ?layout,
-      'provenance': ?provenance,
-      'styleInfo': ?styleInfo,
+      if (detectedBreak != null) 'detectedBreak': detectedBreak,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (layout != null) 'layout': layout,
+      if (provenance != null) 'provenance': provenance,
+      if (styleInfo != null) 'styleInfo': styleInfo,
     };
   }
 }
@@ -5349,7 +5347,7 @@ class GoogleCloudDocumentaiV1DocumentPageTokenDetectedBreak {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -5473,21 +5471,21 @@ class GoogleCloudDocumentaiV1DocumentPageTokenStyleInfo {
     final textColor = this.textColor;
     final underlined = this.underlined;
     return {
-      'backgroundColor': ?backgroundColor,
-      'bold': ?bold,
-      'fontSize': ?fontSize,
-      'fontType': ?fontType,
-      'fontWeight': ?fontWeight,
-      'handwritten': ?handwritten,
-      'italic': ?italic,
-      'letterSpacing': ?letterSpacing,
-      'pixelFontSize': ?pixelFontSize,
-      'smallcaps': ?smallcaps,
-      'strikeout': ?strikeout,
-      'subscript': ?subscript,
-      'superscript': ?superscript,
-      'textColor': ?textColor,
-      'underlined': ?underlined,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (bold != null) 'bold': bold,
+      if (fontSize != null) 'fontSize': fontSize,
+      if (fontType != null) 'fontType': fontType,
+      if (fontWeight != null) 'fontWeight': fontWeight,
+      if (handwritten != null) 'handwritten': handwritten,
+      if (italic != null) 'italic': italic,
+      if (letterSpacing != null) 'letterSpacing': letterSpacing,
+      if (pixelFontSize != null) 'pixelFontSize': pixelFontSize,
+      if (smallcaps != null) 'smallcaps': smallcaps,
+      if (strikeout != null) 'strikeout': strikeout,
+      if (subscript != null) 'subscript': subscript,
+      if (superscript != null) 'superscript': superscript,
+      if (textColor != null) 'textColor': textColor,
+      if (underlined != null) 'underlined': underlined,
     };
   }
 }
@@ -5535,9 +5533,9 @@ class GoogleCloudDocumentaiV1DocumentPageVisualElement {
     final layout = this.layout;
     final type = this.type;
     return {
-      'detectedLanguages': ?detectedLanguages,
-      'layout': ?layout,
-      'type': ?type,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (layout != null) 'layout': layout,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5610,10 +5608,10 @@ class GoogleCloudDocumentaiV1DocumentProvenance {
     final revision = this.revision;
     final type = this.type;
     return {
-      'id': ?id,
-      'parents': ?parents,
-      'revision': ?revision,
-      'type': ?type,
+      if (id != null) 'id': id,
+      if (parents != null) 'parents': parents,
+      if (revision != null) 'revision': revision,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -5654,7 +5652,7 @@ class GoogleCloudDocumentaiV1DocumentProvenanceParent {
     final id = this.id;
     final index = this.index;
     final revision = this.revision;
-    return {'id': ?id, 'index': ?index, 'revision': ?revision};
+    return {if (id != null) 'id': id, if (index != null) 'index': index, if (revision != null) 'revision': revision};
   }
 }
 
@@ -5732,13 +5730,13 @@ class GoogleCloudDocumentaiV1DocumentRevision {
     final parentIds = this.parentIds;
     final processor = this.processor;
     return {
-      'agent': ?agent,
-      'createTime': ?createTime,
-      'humanReview': ?humanReview,
-      'id': ?id,
-      'parent': ?parent,
-      'parentIds': ?parentIds,
-      'processor': ?processor,
+      if (agent != null) 'agent': agent,
+      if (createTime != null) 'createTime': createTime,
+      if (humanReview != null) 'humanReview': humanReview,
+      if (id != null) 'id': id,
+      if (parent != null) 'parent': parent,
+      if (parentIds != null) 'parentIds': parentIds,
+      if (processor != null) 'processor': processor,
     };
   }
 }
@@ -5769,7 +5767,7 @@ class GoogleCloudDocumentaiV1DocumentRevisionHumanReview {
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
     final stateMessage = this.stateMessage;
-    return {'state': ?state, 'stateMessage': ?stateMessage};
+    return {if (state != null) 'state': state, if (stateMessage != null) 'stateMessage': stateMessage};
   }
 }
 
@@ -5830,11 +5828,11 @@ class GoogleCloudDocumentaiV1DocumentSchema {
     final entityTypes = this.entityTypes;
     final metadata = this.metadata;
     return {
-      'description': ?description,
-      'displayName': ?displayName,
-      'documentPrompt': ?documentPrompt,
-      'entityTypes': ?entityTypes,
-      'metadata': ?metadata,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (documentPrompt != null) 'documentPrompt': documentPrompt,
+      if (entityTypes != null) 'entityTypes': entityTypes,
+      if (metadata != null) 'metadata': metadata,
     };
   }
 }
@@ -5912,11 +5910,11 @@ class GoogleCloudDocumentaiV1DocumentSchemaEntityType {
     final name = this.name;
     final properties = this.properties;
     return {
-      'baseTypes': ?baseTypes,
-      'displayName': ?displayName,
-      'enumValues': ?enumValues,
-      'name': ?name,
-      'properties': ?properties,
+      if (baseTypes != null) 'baseTypes': baseTypes,
+      if (displayName != null) 'displayName': displayName,
+      if (enumValues != null) 'enumValues': enumValues,
+      if (name != null) 'name': name,
+      if (properties != null) 'properties': properties,
     };
   }
 }
@@ -5938,7 +5936,7 @@ class GoogleCloudDocumentaiV1DocumentSchemaEntityTypeEnumValues {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -6010,11 +6008,11 @@ class GoogleCloudDocumentaiV1DocumentSchemaEntityTypeProperty {
     final occurrenceType = this.occurrenceType;
     final valueType = this.valueType;
     return {
-      'displayName': ?displayName,
-      'method': ?method,
-      'name': ?name,
-      'occurrenceType': ?occurrenceType,
-      'valueType': ?valueType,
+      if (displayName != null) 'displayName': displayName,
+      if (method != null) 'method': method,
+      if (name != null) 'name': name,
+      if (occurrenceType != null) 'occurrenceType': occurrenceType,
+      if (valueType != null) 'valueType': valueType,
     };
   }
 }
@@ -6063,10 +6061,10 @@ class GoogleCloudDocumentaiV1DocumentSchemaMetadata {
     final prefixedNamingOnProperties = this.prefixedNamingOnProperties;
     final skipNamingValidation = this.skipNamingValidation;
     return {
-      'documentAllowMultipleLabels': ?documentAllowMultipleLabels,
-      'documentSplitter': ?documentSplitter,
-      'prefixedNamingOnProperties': ?prefixedNamingOnProperties,
-      'skipNamingValidation': ?skipNamingValidation,
+      if (documentAllowMultipleLabels != null) 'documentAllowMultipleLabels': documentAllowMultipleLabels,
+      if (documentSplitter != null) 'documentSplitter': documentSplitter,
+      if (prefixedNamingOnProperties != null) 'prefixedNamingOnProperties': prefixedNamingOnProperties,
+      if (skipNamingValidation != null) 'skipNamingValidation': skipNamingValidation,
     };
   }
 }
@@ -6113,10 +6111,10 @@ class GoogleCloudDocumentaiV1DocumentShardInfo {
     final shardIndex = this.shardIndex;
     final textOffset = this.textOffset;
     return {
-      'pageOffset': ?pageOffset,
-      'shardCount': ?shardCount,
-      'shardIndex': ?shardIndex,
-      'textOffset': ?textOffset,
+      if (pageOffset != null) 'pageOffset': pageOffset,
+      if (shardCount != null) 'shardCount': shardCount,
+      if (shardIndex != null) 'shardIndex': shardIndex,
+      if (textOffset != null) 'textOffset': textOffset,
     };
   }
 }
@@ -6206,14 +6204,14 @@ class GoogleCloudDocumentaiV1DocumentStyle {
     final textDecoration = this.textDecoration;
     final textStyle = this.textStyle;
     return {
-      'backgroundColor': ?backgroundColor,
-      'color': ?color,
-      'fontFamily': ?fontFamily,
-      'fontSize': ?fontSize,
-      'fontWeight': ?fontWeight,
-      'textAnchor': ?textAnchor,
-      'textDecoration': ?textDecoration,
-      'textStyle': ?textStyle,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (color != null) 'color': color,
+      if (fontFamily != null) 'fontFamily': fontFamily,
+      if (fontSize != null) 'fontSize': fontSize,
+      if (fontWeight != null) 'fontWeight': fontWeight,
+      if (textAnchor != null) 'textAnchor': textAnchor,
+      if (textDecoration != null) 'textDecoration': textDecoration,
+      if (textStyle != null) 'textStyle': textStyle,
     };
   }
 }
@@ -6239,7 +6237,7 @@ class GoogleCloudDocumentaiV1DocumentStyleFontSize {
   core.Map<core.String, core.dynamic> toJson() {
     final size = this.size;
     final unit = this.unit;
-    return {'size': ?size, 'unit': ?unit};
+    return {if (size != null) 'size': size, if (unit != null) 'unit': unit};
   }
 }
 
@@ -6272,7 +6270,7 @@ class GoogleCloudDocumentaiV1DocumentTextAnchor {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final textSegments = this.textSegments;
-    return {'content': ?content, 'textSegments': ?textSegments};
+    return {if (content != null) 'content': content, if (textSegments != null) 'textSegments': textSegments};
   }
 }
 
@@ -6302,7 +6300,7 @@ class GoogleCloudDocumentaiV1DocumentTextAnchorTextSegment {
   core.Map<core.String, core.dynamic> toJson() {
     final endIndex = this.endIndex;
     final startIndex = this.startIndex;
-    return {'endIndex': ?endIndex, 'startIndex': ?startIndex};
+    return {if (endIndex != null) 'endIndex': endIndex, if (startIndex != null) 'startIndex': startIndex};
   }
 }
 
@@ -6354,9 +6352,9 @@ class GoogleCloudDocumentaiV1DocumentTextChange {
     final provenance = this.provenance;
     final textAnchor = this.textAnchor;
     return {
-      'changedText': ?changedText,
-      'provenance': ?provenance,
-      'textAnchor': ?textAnchor,
+      if (changedText != null) 'changedText': changedText,
+      if (provenance != null) 'provenance': provenance,
+      if (textAnchor != null) 'textAnchor': textAnchor,
     };
   }
 }
@@ -6381,7 +6379,7 @@ class GoogleCloudDocumentaiV1Documents {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documents = this.documents;
-    return {'documents': ?documents};
+    return {if (documents != null) 'documents': documents};
   }
 }
 
@@ -6414,7 +6412,7 @@ class GoogleCloudDocumentaiV1EvaluateProcessorVersionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final evaluationDocuments = this.evaluationDocuments;
-    return {'evaluationDocuments': ?evaluationDocuments};
+    return {if (evaluationDocuments != null) 'evaluationDocuments': evaluationDocuments};
   }
 }
 
@@ -6509,14 +6507,14 @@ class GoogleCloudDocumentaiV1Evaluation {
     final name = this.name;
     final revisions = this.revisions;
     return {
-      'allEntitiesMetrics': ?allEntitiesMetrics,
-      'createTime': ?createTime,
-      'documentCounters': ?documentCounters,
-      'entityMetrics': ?entityMetrics,
-      'kmsKeyName': ?kmsKeyName,
-      'kmsKeyVersionName': ?kmsKeyVersionName,
-      'name': ?name,
-      'revisions': ?revisions,
+      if (allEntitiesMetrics != null) 'allEntitiesMetrics': allEntitiesMetrics,
+      if (createTime != null) 'createTime': createTime,
+      if (documentCounters != null) 'documentCounters': documentCounters,
+      if (entityMetrics != null) 'entityMetrics': entityMetrics,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (kmsKeyVersionName != null) 'kmsKeyVersionName': kmsKeyVersionName,
+      if (name != null) 'name': name,
+      if (revisions != null) 'revisions': revisions,
     };
   }
 }
@@ -6548,7 +6546,7 @@ class GoogleCloudDocumentaiV1EvaluationConfidenceLevelMetrics {
   core.Map<core.String, core.dynamic> toJson() {
     final confidenceLevel = this.confidenceLevel;
     final metrics = this.metrics;
-    return {'confidenceLevel': ?confidenceLevel, 'metrics': ?metrics};
+    return {if (confidenceLevel != null) 'confidenceLevel': confidenceLevel, if (metrics != null) 'metrics': metrics};
   }
 }
 
@@ -6589,10 +6587,10 @@ class GoogleCloudDocumentaiV1EvaluationCounters {
     final inputDocumentsCount = this.inputDocumentsCount;
     final invalidDocumentsCount = this.invalidDocumentsCount;
     return {
-      'evaluatedDocumentsCount': ?evaluatedDocumentsCount,
-      'failedDocumentsCount': ?failedDocumentsCount,
-      'inputDocumentsCount': ?inputDocumentsCount,
-      'invalidDocumentsCount': ?invalidDocumentsCount,
+      if (evaluatedDocumentsCount != null) 'evaluatedDocumentsCount': evaluatedDocumentsCount,
+      if (failedDocumentsCount != null) 'failedDocumentsCount': failedDocumentsCount,
+      if (inputDocumentsCount != null) 'inputDocumentsCount': inputDocumentsCount,
+      if (invalidDocumentsCount != null) 'invalidDocumentsCount': invalidDocumentsCount,
     };
   }
 }
@@ -6662,10 +6660,10 @@ class GoogleCloudDocumentaiV1EvaluationEvaluationRevision {
     final entityMetrics = this.entityMetrics;
     final revisionId = this.revisionId;
     return {
-      'allEntitiesMetrics': ?allEntitiesMetrics,
-      'documentCounters': ?documentCounters,
-      'entityMetrics': ?entityMetrics,
-      'revisionId': ?revisionId,
+      if (allEntitiesMetrics != null) 'allEntitiesMetrics': allEntitiesMetrics,
+      if (documentCounters != null) 'documentCounters': documentCounters,
+      if (entityMetrics != null) 'entityMetrics': entityMetrics,
+      if (revisionId != null) 'revisionId': revisionId,
     };
   }
 }
@@ -6750,17 +6748,17 @@ class GoogleCloudDocumentaiV1EvaluationMetrics {
     final totalDocumentsCount = this.totalDocumentsCount;
     final truePositivesCount = this.truePositivesCount;
     return {
-      'f1Score': ?f1Score,
-      'falseNegativesCount': ?falseNegativesCount,
-      'falsePositivesCount': ?falsePositivesCount,
-      'groundTruthDocumentCount': ?groundTruthDocumentCount,
-      'groundTruthOccurrencesCount': ?groundTruthOccurrencesCount,
-      'precision': ?precision,
-      'predictedDocumentCount': ?predictedDocumentCount,
-      'predictedOccurrencesCount': ?predictedOccurrencesCount,
-      'recall': ?recall,
-      'totalDocumentsCount': ?totalDocumentsCount,
-      'truePositivesCount': ?truePositivesCount,
+      if (f1Score != null) 'f1Score': f1Score,
+      if (falseNegativesCount != null) 'falseNegativesCount': falseNegativesCount,
+      if (falsePositivesCount != null) 'falsePositivesCount': falsePositivesCount,
+      if (groundTruthDocumentCount != null) 'groundTruthDocumentCount': groundTruthDocumentCount,
+      if (groundTruthOccurrencesCount != null) 'groundTruthOccurrencesCount': groundTruthOccurrencesCount,
+      if (precision != null) 'precision': precision,
+      if (predictedDocumentCount != null) 'predictedDocumentCount': predictedDocumentCount,
+      if (predictedOccurrencesCount != null) 'predictedOccurrencesCount': predictedOccurrencesCount,
+      if (recall != null) 'recall': recall,
+      if (totalDocumentsCount != null) 'totalDocumentsCount': totalDocumentsCount,
+      if (truePositivesCount != null) 'truePositivesCount': truePositivesCount,
     };
   }
 }
@@ -6851,13 +6849,13 @@ class GoogleCloudDocumentaiV1EvaluationMultiConfidenceMetrics {
     final estimatedCalibrationErrorExact = this.estimatedCalibrationErrorExact;
     final metricsType = this.metricsType;
     return {
-      'auprc': ?auprc,
-      'auprcExact': ?auprcExact,
-      'confidenceLevelMetrics': ?confidenceLevelMetrics,
-      'confidenceLevelMetricsExact': ?confidenceLevelMetricsExact,
-      'estimatedCalibrationError': ?estimatedCalibrationError,
-      'estimatedCalibrationErrorExact': ?estimatedCalibrationErrorExact,
-      'metricsType': ?metricsType,
+      if (auprc != null) 'auprc': auprc,
+      if (auprcExact != null) 'auprcExact': auprcExact,
+      if (confidenceLevelMetrics != null) 'confidenceLevelMetrics': confidenceLevelMetrics,
+      if (confidenceLevelMetricsExact != null) 'confidenceLevelMetricsExact': confidenceLevelMetricsExact,
+      if (estimatedCalibrationError != null) 'estimatedCalibrationError': estimatedCalibrationError,
+      if (estimatedCalibrationErrorExact != null) 'estimatedCalibrationErrorExact': estimatedCalibrationErrorExact,
+      if (metricsType != null) 'metricsType': metricsType,
     };
   }
 }
@@ -6907,10 +6905,10 @@ class GoogleCloudDocumentaiV1EvaluationReference {
     final evaluation = this.evaluation;
     final operation = this.operation;
     return {
-      'aggregateMetrics': ?aggregateMetrics,
-      'aggregateMetricsExact': ?aggregateMetricsExact,
-      'evaluation': ?evaluation,
-      'operation': ?operation,
+      if (aggregateMetrics != null) 'aggregateMetrics': aggregateMetrics,
+      if (aggregateMetricsExact != null) 'aggregateMetricsExact': aggregateMetricsExact,
+      if (evaluation != null) 'evaluation': evaluation,
+      if (operation != null) 'operation': operation,
     };
   }
 }
@@ -6935,7 +6933,7 @@ class GoogleCloudDocumentaiV1FetchProcessorTypesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final processorTypes = this.processorTypes;
-    return {'processorTypes': ?processorTypes};
+    return {if (processorTypes != null) 'processorTypes': processorTypes};
   }
 }
 
@@ -6958,7 +6956,7 @@ class GoogleCloudDocumentaiV1GcsDocument {
   core.Map<core.String, core.dynamic> toJson() {
     final gcsUri = this.gcsUri;
     final mimeType = this.mimeType;
-    return {'gcsUri': ?gcsUri, 'mimeType': ?mimeType};
+    return {if (gcsUri != null) 'gcsUri': gcsUri, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -6982,7 +6980,7 @@ class GoogleCloudDocumentaiV1GcsDocuments {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documents = this.documents;
-    return {'documents': ?documents};
+    return {if (documents != null) 'documents': documents};
   }
 }
 
@@ -6998,7 +6996,7 @@ class GoogleCloudDocumentaiV1GcsPrefix {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsUriPrefix = this.gcsUriPrefix;
-    return {'gcsUriPrefix': ?gcsUriPrefix};
+    return {if (gcsUriPrefix != null) 'gcsUriPrefix': gcsUriPrefix};
   }
 }
 
@@ -7079,12 +7077,12 @@ class GoogleCloudDocumentaiV1GenerateSchemaVersionRequest {
     final inlineDocuments = this.inlineDocuments;
     final rawDocuments = this.rawDocuments;
     return {
-      'baseSchemaVersion': ?baseSchemaVersion,
-      'gcsDocuments': ?gcsDocuments,
-      'gcsPrefix': ?gcsPrefix,
-      'generateSchemaVersionParams': ?generateSchemaVersionParams,
-      'inlineDocuments': ?inlineDocuments,
-      'rawDocuments': ?rawDocuments,
+      if (baseSchemaVersion != null) 'baseSchemaVersion': baseSchemaVersion,
+      if (gcsDocuments != null) 'gcsDocuments': gcsDocuments,
+      if (gcsPrefix != null) 'gcsPrefix': gcsPrefix,
+      if (generateSchemaVersionParams != null) 'generateSchemaVersionParams': generateSchemaVersionParams,
+      if (inlineDocuments != null) 'inlineDocuments': inlineDocuments,
+      if (rawDocuments != null) 'rawDocuments': rawDocuments,
     };
   }
 }
@@ -7120,7 +7118,7 @@ class GoogleCloudDocumentaiV1GenerateSchemaVersionRequestGenerateSchemaVersionPa
   core.Map<core.String, core.dynamic> toJson() {
     final history = this.history;
     final prompt = this.prompt;
-    return {'history': ?history, 'prompt': ?prompt};
+    return {if (history != null) 'history': history, if (prompt != null) 'prompt': prompt};
   }
 }
 
@@ -7142,7 +7140,7 @@ class GoogleCloudDocumentaiV1GenerateSchemaVersionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final schemaVersion = this.schemaVersion;
-    return {'schemaVersion': ?schemaVersion};
+    return {if (schemaVersion != null) 'schemaVersion': schemaVersion};
   }
 }
 
@@ -7191,9 +7189,9 @@ class GoogleCloudDocumentaiV1HumanReviewStatus {
     final state = this.state;
     final stateMessage = this.stateMessage;
     return {
-      'humanReviewOperation': ?humanReviewOperation,
-      'state': ?state,
-      'stateMessage': ?stateMessage,
+      if (humanReviewOperation != null) 'humanReviewOperation': humanReviewOperation,
+      if (state != null) 'state': state,
+      if (stateMessage != null) 'stateMessage': stateMessage,
     };
   }
 }
@@ -7228,7 +7226,7 @@ class GoogleCloudDocumentaiV1ListEvaluationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final evaluations = this.evaluations;
     final nextPageToken = this.nextPageToken;
-    return {'evaluations': ?evaluations, 'nextPageToken': ?nextPageToken};
+    return {if (evaluations != null) 'evaluations': evaluations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7260,7 +7258,7 @@ class GoogleCloudDocumentaiV1ListProcessorTypesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final processorTypes = this.processorTypes;
-    return {'nextPageToken': ?nextPageToken, 'processorTypes': ?processorTypes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (processorTypes != null) 'processorTypes': processorTypes};
   }
 }
 
@@ -7293,8 +7291,8 @@ class GoogleCloudDocumentaiV1ListProcessorVersionsResponse {
     final nextPageToken = this.nextPageToken;
     final processorVersions = this.processorVersions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'processorVersions': ?processorVersions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (processorVersions != null) 'processorVersions': processorVersions,
     };
   }
 }
@@ -7327,7 +7325,7 @@ class GoogleCloudDocumentaiV1ListProcessorsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final processors = this.processors;
-    return {'nextPageToken': ?nextPageToken, 'processors': ?processors};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (processors != null) 'processors': processors};
   }
 }
 
@@ -7359,7 +7357,7 @@ class GoogleCloudDocumentaiV1ListSchemaVersionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final schemaVersions = this.schemaVersions;
-    return {'nextPageToken': ?nextPageToken, 'schemaVersions': ?schemaVersions};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (schemaVersions != null) 'schemaVersions': schemaVersions};
   }
 }
 
@@ -7391,7 +7389,7 @@ class GoogleCloudDocumentaiV1ListSchemasResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final schemas = this.schemas;
-    return {'nextPageToken': ?nextPageToken, 'schemas': ?schemas};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (schemas != null) 'schemas': schemas};
   }
 }
 
@@ -7449,11 +7447,11 @@ class GoogleCloudDocumentaiV1NextSchema {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'labels': ?labels,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7480,7 +7478,7 @@ class GoogleCloudDocumentaiV1NormalizedVertex {
   core.Map<core.String, core.dynamic> toJson() {
     final x = this.x;
     final y = this.y;
-    return {'x': ?x, 'y': ?y};
+    return {if (x != null) 'x': x, if (y != null) 'y': y};
   }
 }
 
@@ -7574,14 +7572,14 @@ class GoogleCloudDocumentaiV1OcrConfig {
     final hints = this.hints;
     final premiumFeatures = this.premiumFeatures;
     return {
-      'advancedOcrOptions': ?advancedOcrOptions,
-      'computeStyleInfo': ?computeStyleInfo,
-      'disableCharacterBoxesDetection': ?disableCharacterBoxesDetection,
-      'enableImageQualityScores': ?enableImageQualityScores,
-      'enableNativePdfParsing': ?enableNativePdfParsing,
-      'enableSymbol': ?enableSymbol,
-      'hints': ?hints,
-      'premiumFeatures': ?premiumFeatures,
+      if (advancedOcrOptions != null) 'advancedOcrOptions': advancedOcrOptions,
+      if (computeStyleInfo != null) 'computeStyleInfo': computeStyleInfo,
+      if (disableCharacterBoxesDetection != null) 'disableCharacterBoxesDetection': disableCharacterBoxesDetection,
+      if (enableImageQualityScores != null) 'enableImageQualityScores': enableImageQualityScores,
+      if (enableNativePdfParsing != null) 'enableNativePdfParsing': enableNativePdfParsing,
+      if (enableSymbol != null) 'enableSymbol': enableSymbol,
+      if (hints != null) 'hints': hints,
+      if (premiumFeatures != null) 'premiumFeatures': premiumFeatures,
     };
   }
 }
@@ -7608,7 +7606,7 @@ class GoogleCloudDocumentaiV1OcrConfigHints {
 
   core.Map<core.String, core.dynamic> toJson() {
     final languageHints = this.languageHints;
-    return {'languageHints': ?languageHints};
+    return {if (languageHints != null) 'languageHints': languageHints};
   }
 }
 
@@ -7644,9 +7642,9 @@ class GoogleCloudDocumentaiV1OcrConfigPremiumFeatures {
     final enableMathOcr = this.enableMathOcr;
     final enableSelectionMarkDetection = this.enableSelectionMarkDetection;
     return {
-      'computeStyleInfo': ?computeStyleInfo,
-      'enableMathOcr': ?enableMathOcr,
-      'enableSelectionMarkDetection': ?enableSelectionMarkDetection,
+      if (computeStyleInfo != null) 'computeStyleInfo': computeStyleInfo,
+      if (enableMathOcr != null) 'enableMathOcr': enableMathOcr,
+      if (enableSelectionMarkDetection != null) 'enableSelectionMarkDetection': enableSelectionMarkDetection,
     };
   }
 }
@@ -7729,12 +7727,12 @@ class GoogleCloudDocumentaiV1ProcessOptions {
     final ocrConfig = this.ocrConfig;
     final schemaOverride = this.schemaOverride;
     return {
-      'fromEnd': ?fromEnd,
-      'fromStart': ?fromStart,
-      'individualPageSelector': ?individualPageSelector,
-      'layoutConfig': ?layoutConfig,
-      'ocrConfig': ?ocrConfig,
-      'schemaOverride': ?schemaOverride,
+      if (fromEnd != null) 'fromEnd': fromEnd,
+      if (fromStart != null) 'fromStart': fromStart,
+      if (individualPageSelector != null) 'individualPageSelector': individualPageSelector,
+      if (layoutConfig != null) 'layoutConfig': layoutConfig,
+      if (ocrConfig != null) 'ocrConfig': ocrConfig,
+      if (schemaOverride != null) 'schemaOverride': schemaOverride,
     };
   }
 }
@@ -7758,7 +7756,7 @@ class GoogleCloudDocumentaiV1ProcessOptionsIndividualPageSelector {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pages = this.pages;
-    return {'pages': ?pages};
+    return {if (pages != null) 'pages': pages};
   }
 }
 
@@ -7818,11 +7816,11 @@ class GoogleCloudDocumentaiV1ProcessOptionsLayoutConfig {
     final returnBoundingBoxes = this.returnBoundingBoxes;
     final returnImages = this.returnImages;
     return {
-      'chunkingConfig': ?chunkingConfig,
-      'enableImageAnnotation': ?enableImageAnnotation,
-      'enableTableAnnotation': ?enableTableAnnotation,
-      'returnBoundingBoxes': ?returnBoundingBoxes,
-      'returnImages': ?returnImages,
+      if (chunkingConfig != null) 'chunkingConfig': chunkingConfig,
+      if (enableImageAnnotation != null) 'enableImageAnnotation': enableImageAnnotation,
+      if (enableTableAnnotation != null) 'enableTableAnnotation': enableTableAnnotation,
+      if (returnBoundingBoxes != null) 'returnBoundingBoxes': returnBoundingBoxes,
+      if (returnImages != null) 'returnImages': returnImages,
     };
   }
 }
@@ -7855,8 +7853,8 @@ class GoogleCloudDocumentaiV1ProcessOptionsLayoutConfigChunkingConfig {
     final chunkSize = this.chunkSize;
     final includeAncestorHeadings = this.includeAncestorHeadings;
     return {
-      'chunkSize': ?chunkSize,
-      'includeAncestorHeadings': ?includeAncestorHeadings,
+      if (chunkSize != null) 'chunkSize': chunkSize,
+      if (includeAncestorHeadings != null) 'includeAncestorHeadings': includeAncestorHeadings,
     };
   }
 }
@@ -7955,14 +7953,14 @@ class GoogleCloudDocumentaiV1ProcessRequest {
     final rawDocument = this.rawDocument;
     final skipHumanReview = this.skipHumanReview;
     return {
-      'fieldMask': ?fieldMask,
-      'gcsDocument': ?gcsDocument,
-      'imagelessMode': ?imagelessMode,
-      'inlineDocument': ?inlineDocument,
-      'labels': ?labels,
-      'processOptions': ?processOptions,
-      'rawDocument': ?rawDocument,
-      'skipHumanReview': ?skipHumanReview,
+      if (fieldMask != null) 'fieldMask': fieldMask,
+      if (gcsDocument != null) 'gcsDocument': gcsDocument,
+      if (imagelessMode != null) 'imagelessMode': imagelessMode,
+      if (inlineDocument != null) 'inlineDocument': inlineDocument,
+      if (labels != null) 'labels': labels,
+      if (processOptions != null) 'processOptions': processOptions,
+      if (rawDocument != null) 'rawDocument': rawDocument,
+      if (skipHumanReview != null) 'skipHumanReview': skipHumanReview,
     };
   }
 }
@@ -7999,7 +7997,7 @@ class GoogleCloudDocumentaiV1ProcessResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final document = this.document;
     final humanReviewStatus = this.humanReviewStatus;
-    return {'document': ?document, 'humanReviewStatus': ?humanReviewStatus};
+    return {if (document != null) 'document': document, if (humanReviewStatus != null) 'humanReviewStatus': humanReviewStatus};
   }
 }
 
@@ -8143,18 +8141,18 @@ class GoogleCloudDocumentaiV1Processor {
     final state = this.state;
     final type = this.type;
     return {
-      'activeSchemaVersion': ?activeSchemaVersion,
-      'createTime': ?createTime,
-      'defaultProcessorVersion': ?defaultProcessorVersion,
-      'displayName': ?displayName,
-      'kmsKeyName': ?kmsKeyName,
-      'name': ?name,
-      'processEndpoint': ?processEndpoint,
-      'processorVersionAliases': ?processorVersionAliases,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'state': ?state,
-      'type': ?type,
+      if (activeSchemaVersion != null) 'activeSchemaVersion': activeSchemaVersion,
+      if (createTime != null) 'createTime': createTime,
+      if (defaultProcessorVersion != null) 'defaultProcessorVersion': defaultProcessorVersion,
+      if (displayName != null) 'displayName': displayName,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (name != null) 'name': name,
+      if (processEndpoint != null) 'processEndpoint': processEndpoint,
+      if (processorVersionAliases != null) 'processorVersionAliases': processorVersionAliases,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (state != null) 'state': state,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -8260,13 +8258,13 @@ class GoogleCloudDocumentaiV1ProcessorType {
     final sampleDocumentUris = this.sampleDocumentUris;
     final type = this.type;
     return {
-      'allowCreation': ?allowCreation,
-      'availableLocations': ?availableLocations,
-      'category': ?category,
-      'launchStage': ?launchStage,
-      'name': ?name,
-      'sampleDocumentUris': ?sampleDocumentUris,
-      'type': ?type,
+      if (allowCreation != null) 'allowCreation': allowCreation,
+      if (availableLocations != null) 'availableLocations': availableLocations,
+      if (category != null) 'category': category,
+      if (launchStage != null) 'launchStage': launchStage,
+      if (name != null) 'name': name,
+      if (sampleDocumentUris != null) 'sampleDocumentUris': sampleDocumentUris,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -8286,7 +8284,7 @@ class GoogleCloudDocumentaiV1ProcessorTypeLocationInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final locationId = this.locationId;
-    return {'locationId': ?locationId};
+    return {if (locationId != null) 'locationId': locationId};
   }
 }
 
@@ -8454,20 +8452,20 @@ class GoogleCloudDocumentaiV1ProcessorVersion {
     final satisfiesPzs = this.satisfiesPzs;
     final state = this.state;
     return {
-      'createTime': ?createTime,
-      'deprecationInfo': ?deprecationInfo,
-      'displayName': ?displayName,
-      'documentSchema': ?documentSchema,
-      'genAiModelInfo': ?genAiModelInfo,
-      'googleManaged': ?googleManaged,
-      'kmsKeyName': ?kmsKeyName,
-      'kmsKeyVersionName': ?kmsKeyVersionName,
-      'latestEvaluation': ?latestEvaluation,
-      'modelType': ?modelType,
-      'name': ?name,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'state': ?state,
+      if (createTime != null) 'createTime': createTime,
+      if (deprecationInfo != null) 'deprecationInfo': deprecationInfo,
+      if (displayName != null) 'displayName': displayName,
+      if (documentSchema != null) 'documentSchema': documentSchema,
+      if (genAiModelInfo != null) 'genAiModelInfo': genAiModelInfo,
+      if (googleManaged != null) 'googleManaged': googleManaged,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (kmsKeyVersionName != null) 'kmsKeyVersionName': kmsKeyVersionName,
+      if (latestEvaluation != null) 'latestEvaluation': latestEvaluation,
+      if (modelType != null) 'modelType': modelType,
+      if (name != null) 'name': name,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -8494,7 +8492,7 @@ class GoogleCloudDocumentaiV1ProcessorVersionAlias {
   core.Map<core.String, core.dynamic> toJson() {
     final alias = this.alias;
     final processorVersion = this.processorVersion;
-    return {'alias': ?alias, 'processorVersion': ?processorVersion};
+    return {if (alias != null) 'alias': alias, if (processorVersion != null) 'processorVersion': processorVersion};
   }
 }
 
@@ -8523,8 +8521,8 @@ class GoogleCloudDocumentaiV1ProcessorVersionDeprecationInfo {
     final deprecationTime = this.deprecationTime;
     final replacementProcessorVersion = this.replacementProcessorVersion;
     return {
-      'deprecationTime': ?deprecationTime,
-      'replacementProcessorVersion': ?replacementProcessorVersion,
+      if (deprecationTime != null) 'deprecationTime': deprecationTime,
+      if (replacementProcessorVersion != null) 'replacementProcessorVersion': replacementProcessorVersion,
     };
   }
 }
@@ -8564,8 +8562,8 @@ class GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfo {
     final customGenAiModelInfo = this.customGenAiModelInfo;
     final foundationGenAiModelInfo = this.foundationGenAiModelInfo;
     return {
-      'customGenAiModelInfo': ?customGenAiModelInfo,
-      'foundationGenAiModelInfo': ?foundationGenAiModelInfo,
+      if (customGenAiModelInfo != null) 'customGenAiModelInfo': customGenAiModelInfo,
+      if (foundationGenAiModelInfo != null) 'foundationGenAiModelInfo': foundationGenAiModelInfo,
     };
   }
 }
@@ -8601,8 +8599,8 @@ class GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfoCustomGenAiModelInfo 
     final baseProcessorVersionId = this.baseProcessorVersionId;
     final customModelType = this.customModelType;
     return {
-      'baseProcessorVersionId': ?baseProcessorVersionId,
-      'customModelType': ?customModelType,
+      if (baseProcessorVersionId != null) 'baseProcessorVersionId': baseProcessorVersionId,
+      if (customModelType != null) 'customModelType': customModelType,
     };
   }
 }
@@ -8633,8 +8631,8 @@ class GoogleCloudDocumentaiV1ProcessorVersionGenAiModelInfoFoundationGenAiModelI
     final finetuningAllowed = this.finetuningAllowed;
     final minTrainLabeledDocuments = this.minTrainLabeledDocuments;
     return {
-      'finetuningAllowed': ?finetuningAllowed,
-      'minTrainLabeledDocuments': ?minTrainLabeledDocuments,
+      if (finetuningAllowed != null) 'finetuningAllowed': finetuningAllowed,
+      if (minTrainLabeledDocuments != null) 'minTrainLabeledDocuments': minTrainLabeledDocuments,
     };
   }
 }
@@ -8681,9 +8679,9 @@ class GoogleCloudDocumentaiV1RawDocument {
     final displayName = this.displayName;
     final mimeType = this.mimeType;
     return {
-      'content': ?content,
-      'displayName': ?displayName,
-      'mimeType': ?mimeType,
+      if (content != null) 'content': content,
+      if (displayName != null) 'displayName': displayName,
+      if (mimeType != null) 'mimeType': mimeType,
     };
   }
 }
@@ -8708,7 +8706,7 @@ class GoogleCloudDocumentaiV1RawDocuments {
 
   core.Map<core.String, core.dynamic> toJson() {
     final documents = this.documents;
-    return {'documents': ?documents};
+    return {if (documents != null) 'documents': documents};
   }
 }
 
@@ -8760,10 +8758,10 @@ class GoogleCloudDocumentaiV1ReviewDocumentRequest {
     final inlineDocument = this.inlineDocument;
     final priority = this.priority;
     return {
-      'documentSchema': ?documentSchema,
-      'enableSchemaValidation': ?enableSchemaValidation,
-      'inlineDocument': ?inlineDocument,
-      'priority': ?priority,
+      if (documentSchema != null) 'documentSchema': documentSchema,
+      if (enableSchemaValidation != null) 'enableSchemaValidation': enableSchemaValidation,
+      if (inlineDocument != null) 'inlineDocument': inlineDocument,
+      if (priority != null) 'priority': priority,
     };
   }
 }
@@ -8791,7 +8789,7 @@ class GoogleCloudDocumentaiV1SchemaGenerationHistory {
 
   core.Map<core.String, core.dynamic> toJson() {
     final iterations = this.iterations;
-    return {'iterations': ?iterations};
+    return {if (iterations != null) 'iterations': iterations};
   }
 }
 
@@ -8838,9 +8836,9 @@ class GoogleCloudDocumentaiV1SchemaGenerationIteration {
     final generatedSchema = this.generatedSchema;
     final prompt = this.prompt;
     return {
-      'adjustedSchema': ?adjustedSchema,
-      'generatedSchema': ?generatedSchema,
-      'prompt': ?prompt,
+      if (adjustedSchema != null) 'adjustedSchema': adjustedSchema,
+      if (generatedSchema != null) 'generatedSchema': generatedSchema,
+      if (prompt != null) 'prompt': prompt,
     };
   }
 }
@@ -8903,11 +8901,11 @@ class GoogleCloudDocumentaiV1SchemaVersion {
     final name = this.name;
     final schema = this.schema;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'labels': ?labels,
-      'name': ?name,
-      'schema': ?schema,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (schema != null) 'schema': schema,
     };
   }
 }
@@ -8935,7 +8933,7 @@ class GoogleCloudDocumentaiV1SetDefaultProcessorVersionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final defaultProcessorVersion = this.defaultProcessorVersion;
-    return {'defaultProcessorVersion': ?defaultProcessorVersion};
+    return {if (defaultProcessorVersion != null) 'defaultProcessorVersion': defaultProcessorVersion};
   }
 }
 
@@ -9025,12 +9023,12 @@ class GoogleCloudDocumentaiV1TrainProcessorVersionRequest {
     final inputData = this.inputData;
     final processorVersion = this.processorVersion;
     return {
-      'baseProcessorVersion': ?baseProcessorVersion,
-      'customDocumentExtractionOptions': ?customDocumentExtractionOptions,
-      'documentSchema': ?documentSchema,
-      'foundationModelTuningOptions': ?foundationModelTuningOptions,
-      'inputData': ?inputData,
-      'processorVersion': ?processorVersion,
+      if (baseProcessorVersion != null) 'baseProcessorVersion': baseProcessorVersion,
+      if (customDocumentExtractionOptions != null) 'customDocumentExtractionOptions': customDocumentExtractionOptions,
+      if (documentSchema != null) 'documentSchema': documentSchema,
+      if (foundationModelTuningOptions != null) 'foundationModelTuningOptions': foundationModelTuningOptions,
+      if (inputData != null) 'inputData': inputData,
+      if (processorVersion != null) 'processorVersion': processorVersion,
     };
   }
 }
@@ -9057,7 +9055,7 @@ class GoogleCloudDocumentaiV1TrainProcessorVersionRequestCustomDocumentExtractio
 
   core.Map<core.String, core.dynamic> toJson() {
     final trainingMethod = this.trainingMethod;
-    return {'trainingMethod': ?trainingMethod};
+    return {if (trainingMethod != null) 'trainingMethod': trainingMethod};
   }
 }
 
@@ -9111,10 +9109,9 @@ class GoogleCloudDocumentaiV1TrainProcessorVersionRequestFoundationModelTuningOp
         this.previousFineTunedProcessorVersionName;
     final trainSteps = this.trainSteps;
     return {
-      'learningRateMultiplier': ?learningRateMultiplier,
-      'previousFineTunedProcessorVersionName':
-          ?previousFineTunedProcessorVersionName,
-      'trainSteps': ?trainSteps,
+      if (learningRateMultiplier != null) 'learningRateMultiplier': learningRateMultiplier,
+      if (previousFineTunedProcessorVersionName != null) 'previousFineTunedProcessorVersionName': previousFineTunedProcessorVersionName,
+      if (trainSteps != null) 'trainSteps': trainSteps,
     };
   }
 }
@@ -9152,8 +9149,8 @@ class GoogleCloudDocumentaiV1TrainProcessorVersionRequestInputData {
     final testDocuments = this.testDocuments;
     final trainingDocuments = this.trainingDocuments;
     return {
-      'testDocuments': ?testDocuments,
-      'trainingDocuments': ?trainingDocuments,
+      if (testDocuments != null) 'testDocuments': testDocuments,
+      if (trainingDocuments != null) 'trainingDocuments': trainingDocuments,
     };
   }
 }
@@ -9179,7 +9176,7 @@ class GoogleCloudDocumentaiV1Vertex {
   core.Map<core.String, core.dynamic> toJson() {
     final x = this.x;
     final y = this.y;
-    return {'x': ?x, 'y': ?y};
+    return {if (x != null) 'x': x, if (y != null) 'y': y};
   }
 }
 
@@ -9211,7 +9208,7 @@ class GoogleCloudLocationListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -9260,9 +9257,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -9342,11 +9339,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -9549,15 +9546,15 @@ class GoogleTypeDateTime {
     final utcOffset = this.utcOffset;
     final year = this.year;
     return {
-      'day': ?day,
-      'hours': ?hours,
-      'minutes': ?minutes,
-      'month': ?month,
-      'nanos': ?nanos,
-      'seconds': ?seconds,
-      'timeZone': ?timeZone,
-      'utcOffset': ?utcOffset,
-      'year': ?year,
+      if (day != null) 'day': day,
+      if (hours != null) 'hours': hours,
+      if (minutes != null) 'minutes': minutes,
+      if (month != null) 'month': month,
+      if (nanos != null) 'nanos': nanos,
+      if (seconds != null) 'seconds': seconds,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (utcOffset != null) 'utcOffset': utcOffset,
+      if (year != null) 'year': year,
     };
   }
 }

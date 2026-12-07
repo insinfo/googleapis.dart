@@ -44,13 +44,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Organization Policy API allows users to configure governance rules on
@@ -137,9 +137,9 @@ class FoldersConstraintsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/constraints';
@@ -194,7 +194,7 @@ class FoldersPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -242,8 +242,8 @@ class FoldersPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -285,7 +285,7 @@ class FoldersPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -329,7 +329,7 @@ class FoldersPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':getEffectivePolicy';
@@ -378,9 +378,9 @@ class FoldersPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -441,8 +441,8 @@ class FoldersPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -511,9 +511,9 @@ class OrganizationsConstraintsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/constraints';
@@ -567,7 +567,7 @@ class OrganizationsCustomConstraintsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/customConstraints';
@@ -610,7 +610,7 @@ class OrganizationsCustomConstraintsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -652,7 +652,7 @@ class OrganizationsCustomConstraintsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -700,9 +700,9 @@ class OrganizationsCustomConstraintsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/customConstraints';
@@ -754,7 +754,7 @@ class OrganizationsCustomConstraintsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -811,7 +811,7 @@ class OrganizationsPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -859,8 +859,8 @@ class OrganizationsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -902,7 +902,7 @@ class OrganizationsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -946,7 +946,7 @@ class OrganizationsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':getEffectivePolicy';
@@ -995,9 +995,9 @@ class OrganizationsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -1058,8 +1058,8 @@ class OrganizationsPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1125,9 +1125,9 @@ class ProjectsConstraintsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/constraints';
@@ -1182,7 +1182,7 @@ class ProjectsPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -1230,8 +1230,8 @@ class ProjectsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1273,7 +1273,7 @@ class ProjectsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1317,7 +1317,7 @@ class ProjectsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':getEffectivePolicy';
@@ -1366,9 +1366,9 @@ class ProjectsPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policies';
@@ -1429,8 +1429,8 @@ class ProjectsPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1475,7 +1475,7 @@ class GoogleCloudOrgpolicyV2AlternatePolicySpec {
   core.Map<core.String, core.dynamic> toJson() {
     final launch = this.launch;
     final spec = this.spec;
-    return {'launch': ?launch, 'spec': ?spec};
+    return {if (launch != null) 'launch': launch, if (spec != null) 'spec': spec};
   }
 }
 
@@ -1590,15 +1590,15 @@ class GoogleCloudOrgpolicyV2Constraint {
     final supportsDryRun = this.supportsDryRun;
     final supportsSimulation = this.supportsSimulation;
     return {
-      'booleanConstraint': ?booleanConstraint,
-      'constraintDefault': ?constraintDefault,
-      'description': ?description,
-      'displayName': ?displayName,
-      'equivalentConstraint': ?equivalentConstraint,
-      'listConstraint': ?listConstraint,
-      'name': ?name,
-      'supportsDryRun': ?supportsDryRun,
-      'supportsSimulation': ?supportsSimulation,
+      if (booleanConstraint != null) 'booleanConstraint': booleanConstraint,
+      if (constraintDefault != null) 'constraintDefault': constraintDefault,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (equivalentConstraint != null) 'equivalentConstraint': equivalentConstraint,
+      if (listConstraint != null) 'listConstraint': listConstraint,
+      if (name != null) 'name': name,
+      if (supportsDryRun != null) 'supportsDryRun': supportsDryRun,
+      if (supportsSimulation != null) 'supportsSimulation': supportsSimulation,
     };
   }
 }
@@ -1632,7 +1632,7 @@ class GoogleCloudOrgpolicyV2ConstraintBooleanConstraint {
 
   core.Map<core.String, core.dynamic> toJson() {
     final customConstraintDefinition = this.customConstraintDefinition;
-    return {'customConstraintDefinition': ?customConstraintDefinition};
+    return {if (customConstraintDefinition != null) 'customConstraintDefinition': customConstraintDefinition};
   }
 }
 
@@ -1710,11 +1710,11 @@ class GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinition {
     final parameters = this.parameters;
     final resourceTypes = this.resourceTypes;
     return {
-      'actionType': ?actionType,
-      'condition': ?condition,
-      'methodTypes': ?methodTypes,
-      'parameters': ?parameters,
-      'resourceTypes': ?resourceTypes,
+      if (actionType != null) 'actionType': actionType,
+      if (condition != null) 'condition': condition,
+      if (methodTypes != null) 'methodTypes': methodTypes,
+      if (parameters != null) 'parameters': parameters,
+      if (resourceTypes != null) 'resourceTypes': resourceTypes,
     };
   }
 }
@@ -1788,11 +1788,11 @@ class GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinitionParameter {
     final type = this.type;
     final validValuesExpr = this.validValuesExpr;
     return {
-      'defaultValue': ?defaultValue,
-      'item': ?item,
-      'metadata': ?metadata,
-      'type': ?type,
-      'validValuesExpr': ?validValuesExpr,
+      if (defaultValue != null) 'defaultValue': defaultValue,
+      if (item != null) 'item': item,
+      if (metadata != null) 'metadata': metadata,
+      if (type != null) 'type': type,
+      if (validValuesExpr != null) 'validValuesExpr': validValuesExpr,
     };
   }
 }
@@ -1814,7 +1814,7 @@ class GoogleCloudOrgpolicyV2ConstraintCustomConstraintDefinitionParameterMetadat
 
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
-    return {'description': ?description};
+    return {if (description != null) 'description': description};
   }
 }
 
@@ -1848,7 +1848,7 @@ class GoogleCloudOrgpolicyV2ConstraintListConstraint {
   core.Map<core.String, core.dynamic> toJson() {
     final supportsIn = this.supportsIn;
     final supportsUnder = this.supportsUnder;
-    return {'supportsIn': ?supportsIn, 'supportsUnder': ?supportsUnder};
+    return {if (supportsIn != null) 'supportsIn': supportsIn, if (supportsUnder != null) 'supportsUnder': supportsUnder};
   }
 }
 
@@ -1891,7 +1891,7 @@ class GoogleCloudOrgpolicyV2ListConstraintsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final constraints = this.constraints;
     final nextPageToken = this.nextPageToken;
-    return {'constraints': ?constraints, 'nextPageToken': ?nextPageToken};
+    return {if (constraints != null) 'constraints': constraints, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1933,8 +1933,8 @@ class GoogleCloudOrgpolicyV2ListCustomConstraintsResponse {
     final customConstraints = this.customConstraints;
     final nextPageToken = this.nextPageToken;
     return {
-      'customConstraints': ?customConstraints,
-      'nextPageToken': ?nextPageToken,
+      if (customConstraints != null) 'customConstraints': customConstraints,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -1974,7 +1974,7 @@ class GoogleCloudOrgpolicyV2ListPoliciesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final policies = this.policies;
-    return {'nextPageToken': ?nextPageToken, 'policies': ?policies};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (policies != null) 'policies': policies};
   }
 }
 
@@ -2057,11 +2057,11 @@ class GoogleCloudOrgpolicyV2Policy {
     final name = this.name;
     final spec = this.spec;
     return {
-      'alternate': ?alternate,
-      'dryRunSpec': ?dryRunSpec,
-      'etag': ?etag,
-      'name': ?name,
-      'spec': ?spec,
+      if (alternate != null) 'alternate': alternate,
+      if (dryRunSpec != null) 'dryRunSpec': dryRunSpec,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (spec != null) 'spec': spec,
     };
   }
 }
@@ -2143,11 +2143,11 @@ class GoogleCloudOrgpolicyV2PolicySpec {
     final rules = this.rules;
     final updateTime = this.updateTime;
     return {
-      'etag': ?etag,
-      'inheritFromParent': ?inheritFromParent,
-      'reset': ?reset,
-      'rules': ?rules,
-      'updateTime': ?updateTime,
+      if (etag != null) 'etag': etag,
+      if (inheritFromParent != null) 'inheritFromParent': inheritFromParent,
+      if (reset != null) 'reset': reset,
+      if (rules != null) 'rules': rules,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2253,12 +2253,12 @@ class GoogleCloudOrgpolicyV2PolicySpecPolicyRule {
     final parameters = this.parameters;
     final values = this.values;
     return {
-      'allowAll': ?allowAll,
-      'condition': ?condition,
-      'denyAll': ?denyAll,
-      'enforce': ?enforce,
-      'parameters': ?parameters,
-      'values': ?values,
+      if (allowAll != null) 'allowAll': allowAll,
+      if (condition != null) 'condition': condition,
+      if (denyAll != null) 'denyAll': denyAll,
+      if (enforce != null) 'enforce': enforce,
+      if (parameters != null) 'parameters': parameters,
+      if (values != null) 'values': values,
     };
   }
 }

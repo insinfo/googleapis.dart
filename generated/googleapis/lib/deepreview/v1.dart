@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -126,9 +126,9 @@ class DocumentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -173,7 +173,7 @@ class DocumentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -212,7 +212,7 @@ class DocumentsResource {
   /// this method will complete with the same error.
   async.Future<Document> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -264,11 +264,11 @@ class DocumentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/documents';
@@ -329,9 +329,9 @@ class DocumentsReviewsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'reviewId': ?reviewId == null ? null : [reviewId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (reviewId != null) 'reviewId': [reviewId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reviews';
@@ -364,7 +364,7 @@ class DocumentsReviewsResource {
   /// this method will complete with the same error.
   async.Future<Review> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -417,11 +417,11 @@ class DocumentsReviewsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reviews';
@@ -478,7 +478,7 @@ class MediaResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':download';
@@ -538,9 +538,9 @@ class MediaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'documentId': ?documentId == null ? null : [documentId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (documentId != null) 'documentId': [documentId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -611,7 +611,7 @@ class OperationsDocumentsReviewsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -654,7 +654,7 @@ class V1Resource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -751,13 +751,13 @@ class AnchoredReviewComment {
     final suggestedEdit = this.suggestedEdit;
     final summary = this.summary;
     return {
-      'bodyMarkdown': ?bodyMarkdown,
-      'citationReport': ?citationReport,
-      'commentId': ?commentId,
-      'location': ?location,
-      'severity': ?severity,
-      'suggestedEdit': ?suggestedEdit,
-      'summary': ?summary,
+      if (bodyMarkdown != null) 'bodyMarkdown': bodyMarkdown,
+      if (citationReport != null) 'citationReport': citationReport,
+      if (commentId != null) 'commentId': commentId,
+      if (location != null) 'location': location,
+      if (severity != null) 'severity': severity,
+      if (suggestedEdit != null) 'suggestedEdit': suggestedEdit,
+      if (summary != null) 'summary': summary,
     };
   }
 }
@@ -785,7 +785,7 @@ class Author {
   core.Map<core.String, core.dynamic> toJson() {
     final familyName = this.familyName;
     final givenName = this.givenName;
-    return {'familyName': ?familyName, 'givenName': ?givenName};
+    return {if (familyName != null) 'familyName': familyName, if (givenName != null) 'givenName': givenName};
   }
 }
 
@@ -885,15 +885,15 @@ class CitationMetadata {
     final urls = this.urls;
     final volume = this.volume;
     return {
-      'authors': ?authors,
-      'doi': ?doi,
-      'journal': ?journal,
-      'pages': ?pages,
-      'publicationDate': ?publicationDate,
-      'source': ?source,
-      'title': ?title,
-      'urls': ?urls,
-      'volume': ?volume,
+      if (authors != null) 'authors': authors,
+      if (doi != null) 'doi': doi,
+      if (journal != null) 'journal': journal,
+      if (pages != null) 'pages': pages,
+      if (publicationDate != null) 'publicationDate': publicationDate,
+      if (source != null) 'source': source,
+      if (title != null) 'title': title,
+      if (urls != null) 'urls': urls,
+      if (volume != null) 'volume': volume,
     };
   }
 }
@@ -1098,21 +1098,21 @@ class CitationReport {
     final searchRationale = this.searchRationale;
     final searchVerdict = this.searchVerdict;
     return {
-      'citationKey': ?citationKey,
-      'entryType': ?entryType,
-      'extractedMetadata': ?extractedMetadata,
-      'fieldComparisons': ?fieldComparisons,
-      'finalVerdict': ?finalVerdict,
-      'firstAuthorFamilyNameMatch': ?firstAuthorFamilyNameMatch,
-      'groundingUrls': ?groundingUrls,
-      'lookupVerdict': ?lookupVerdict,
-      'rawReference': ?rawReference,
-      'refNum': ?refNum,
-      'retrievedBibtex': ?retrievedBibtex,
-      'retrievedMetadata': ?retrievedMetadata,
-      'searchMethod': ?searchMethod,
-      'searchRationale': ?searchRationale,
-      'searchVerdict': ?searchVerdict,
+      if (citationKey != null) 'citationKey': citationKey,
+      if (entryType != null) 'entryType': entryType,
+      if (extractedMetadata != null) 'extractedMetadata': extractedMetadata,
+      if (fieldComparisons != null) 'fieldComparisons': fieldComparisons,
+      if (finalVerdict != null) 'finalVerdict': finalVerdict,
+      if (firstAuthorFamilyNameMatch != null) 'firstAuthorFamilyNameMatch': firstAuthorFamilyNameMatch,
+      if (groundingUrls != null) 'groundingUrls': groundingUrls,
+      if (lookupVerdict != null) 'lookupVerdict': lookupVerdict,
+      if (rawReference != null) 'rawReference': rawReference,
+      if (refNum != null) 'refNum': refNum,
+      if (retrievedBibtex != null) 'retrievedBibtex': retrievedBibtex,
+      if (retrievedMetadata != null) 'retrievedMetadata': retrievedMetadata,
+      if (searchMethod != null) 'searchMethod': searchMethod,
+      if (searchRationale != null) 'searchRationale': searchRationale,
+      if (searchVerdict != null) 'searchVerdict': searchVerdict,
     };
   }
 }
@@ -1223,12 +1223,12 @@ class DeepReviewRunConfig {
     final topology = this.topology;
     final userPrompt = this.userPrompt;
     return {
-      'geminiApiKey': ?geminiApiKey,
-      'geminiApiKeySet': ?geminiApiKeySet,
-      'model': ?model,
-      'thinkingLevel': ?thinkingLevel,
-      'topology': ?topology,
-      'userPrompt': ?userPrompt,
+      if (geminiApiKey != null) 'geminiApiKey': geminiApiKey,
+      if (geminiApiKeySet != null) 'geminiApiKeySet': geminiApiKeySet,
+      if (model != null) 'model': model,
+      if (thinkingLevel != null) 'thinkingLevel': thinkingLevel,
+      if (topology != null) 'topology': topology,
+      if (userPrompt != null) 'userPrompt': userPrompt,
     };
   }
 }
@@ -1299,11 +1299,11 @@ class Document {
     final latestReviewSummary = this.latestReviewSummary;
     final name = this.name;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'driveSource': ?driveSource,
-      'latestReviewSummary': ?latestReviewSummary,
-      'name': ?name,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (driveSource != null) 'driveSource': driveSource,
+      if (latestReviewSummary != null) 'latestReviewSummary': latestReviewSummary,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -1340,7 +1340,7 @@ class DocumentLocation {
   core.Map<core.String, core.dynamic> toJson() {
     final pdf = this.pdf;
     final text = this.text;
-    return {'pdf': ?pdf, 'text': ?text};
+    return {if (pdf != null) 'pdf': pdf, if (text != null) 'text': text};
   }
 }
 
@@ -1404,10 +1404,10 @@ class DriveSource {
     final resourceKeySet = this.resourceKeySet;
     final revisionId = this.revisionId;
     return {
-      'fileId': ?fileId,
-      'resourceKey': ?resourceKey,
-      'resourceKeySet': ?resourceKeySet,
-      'revisionId': ?revisionId,
+      if (fileId != null) 'fileId': fileId,
+      if (resourceKey != null) 'resourceKey': resourceKey,
+      if (resourceKeySet != null) 'resourceKeySet': resourceKeySet,
+      if (revisionId != null) 'revisionId': revisionId,
     };
   }
 }
@@ -1442,7 +1442,7 @@ class EstimateReviewCostRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final review = this.review;
-    return {'review': ?review};
+    return {if (review != null) 'review': review};
   }
 }
 
@@ -1499,10 +1499,10 @@ class EstimateReviewCostResponse {
     final medianCost = this.medianCost;
     final pastReviewCount = this.pastReviewCount;
     return {
-      'highCost': ?highCost,
-      'lowCost': ?lowCost,
-      'medianCost': ?medianCost,
-      'pastReviewCount': ?pastReviewCount,
+      if (highCost != null) 'highCost': highCost,
+      if (lowCost != null) 'lowCost': lowCost,
+      if (medianCost != null) 'medianCost': medianCost,
+      if (pastReviewCount != null) 'pastReviewCount': pastReviewCount,
     };
   }
 }
@@ -1539,7 +1539,7 @@ class FieldComparison {
     final detail = this.detail;
     final fieldKey = this.fieldKey;
     final match = this.match;
-    return {'detail': ?detail, 'fieldKey': ?fieldKey, 'match': ?match};
+    return {if (detail != null) 'detail': detail, if (fieldKey != null) 'fieldKey': fieldKey, if (match != null) 'match': match};
   }
 }
 
@@ -1566,7 +1566,7 @@ class GroundingUrl {
   core.Map<core.String, core.dynamic> toJson() {
     final title = this.title;
     final url = this.url;
-    return {'title': ?title, 'url': ?url};
+    return {if (title != null) 'title': title, if (url != null) 'url': url};
   }
 }
 
@@ -1596,7 +1596,7 @@ class ListDocumentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final documents = this.documents;
     final nextPageToken = this.nextPageToken;
-    return {'documents': ?documents, 'nextPageToken': ?nextPageToken};
+    return {if (documents != null) 'documents': documents, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1625,7 +1625,7 @@ class ListReviewsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reviews = this.reviews;
-    return {'nextPageToken': ?nextPageToken, 'reviews': ?reviews};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reviews != null) 'reviews': reviews};
   }
 }
 
@@ -1669,7 +1669,7 @@ class NormalizedBoundingBox {
     final left = this.left;
     final right = this.right;
     final top = this.top;
-    return {'bottom': ?bottom, 'left': ?left, 'right': ?right, 'top': ?top};
+    return {if (bottom != null) 'bottom': bottom, if (left != null) 'left': left, if (right != null) 'right': right, if (top != null) 'top': top};
   }
 }
 
@@ -1742,11 +1742,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1796,9 +1796,9 @@ class PdfLocation {
     final pageNumber = this.pageNumber;
     final quoteSelector = this.quoteSelector;
     return {
-      'boundingBoxes': ?boundingBoxes,
-      'pageNumber': ?pageNumber,
-      'quoteSelector': ?quoteSelector,
+      if (boundingBoxes != null) 'boundingBoxes': boundingBoxes,
+      if (pageNumber != null) 'pageNumber': pageNumber,
+      if (quoteSelector != null) 'quoteSelector': quoteSelector,
     };
   }
 }
@@ -1847,9 +1847,9 @@ class Result {
     final error = this.error;
     final reviewMarkdown = this.reviewMarkdown;
     return {
-      'anchoredComments': ?anchoredComments,
-      'error': ?error,
-      'reviewMarkdown': ?reviewMarkdown,
+      if (anchoredComments != null) 'anchoredComments': anchoredComments,
+      if (error != null) 'error': error,
+      if (reviewMarkdown != null) 'reviewMarkdown': reviewMarkdown,
     };
   }
 }
@@ -1943,14 +1943,14 @@ class Review {
     final startTime = this.startTime;
     final state = this.state;
     return {
-      'createTime': ?createTime,
-      'endTime': ?endTime,
-      'name': ?name,
-      'progressPercent': ?progressPercent,
-      'result': ?result,
-      'runConfig': ?runConfig,
-      'startTime': ?startTime,
-      'state': ?state,
+      if (createTime != null) 'createTime': createTime,
+      if (endTime != null) 'endTime': endTime,
+      if (name != null) 'name': name,
+      if (progressPercent != null) 'progressPercent': progressPercent,
+      if (result != null) 'result': result,
+      if (runConfig != null) 'runConfig': runConfig,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -1991,7 +1991,7 @@ class ReviewSummary {
     final createTime = this.createTime;
     final review = this.review;
     final state = this.state;
-    return {'createTime': ?createTime, 'review': ?review, 'state': ?state};
+    return {if (createTime != null) 'createTime': createTime, if (review != null) 'review': review, if (state != null) 'state': state};
   }
 }
 
@@ -2055,11 +2055,11 @@ class TextLocation {
     final lastLine = this.lastLine;
     final quotedLinePreview = this.quotedLinePreview;
     return {
-      'firstColumn': ?firstColumn,
-      'firstLine': ?firstLine,
-      'lastColumn': ?lastColumn,
-      'lastLine': ?lastLine,
-      'quotedLinePreview': ?quotedLinePreview,
+      if (firstColumn != null) 'firstColumn': firstColumn,
+      if (firstLine != null) 'firstLine': firstLine,
+      if (lastColumn != null) 'lastColumn': lastColumn,
+      if (lastLine != null) 'lastLine': lastLine,
+      if (quotedLinePreview != null) 'quotedLinePreview': quotedLinePreview,
     };
   }
 }
@@ -2095,7 +2095,7 @@ class TextQuoteSelector {
     final exact = this.exact;
     final prefix = this.prefix;
     final suffix = this.suffix;
-    return {'exact': ?exact, 'prefix': ?prefix, 'suffix': ?suffix};
+    return {if (exact != null) 'exact': exact, if (prefix != null) 'prefix': prefix, if (suffix != null) 'suffix': suffix};
   }
 }
 
@@ -2161,12 +2161,12 @@ class UserQuota {
     final remainingReviewCount = this.remainingReviewCount;
     final usedReviewCount = this.usedReviewCount;
     return {
-      'customLimitEnabled': ?customLimitEnabled,
-      'maxReviewCountPerWeek': ?maxReviewCountPerWeek,
-      'name': ?name,
-      'nextAvailableTime': ?nextAvailableTime,
-      'remainingReviewCount': ?remainingReviewCount,
-      'usedReviewCount': ?usedReviewCount,
+      if (customLimitEnabled != null) 'customLimitEnabled': customLimitEnabled,
+      if (maxReviewCountPerWeek != null) 'maxReviewCountPerWeek': maxReviewCountPerWeek,
+      if (name != null) 'name': name,
+      if (nextAvailableTime != null) 'nextAvailableTime': nextAvailableTime,
+      if (remainingReviewCount != null) 'remainingReviewCount': remainingReviewCount,
+      if (usedReviewCount != null) 'usedReviewCount': usedReviewCount,
     };
   }
 }

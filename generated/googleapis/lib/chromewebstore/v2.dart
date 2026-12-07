@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -118,7 +118,7 @@ class MediaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -184,7 +184,7 @@ class PublishersItemsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':cancelSubmission';
@@ -247,11 +247,11 @@ class PublishersItemsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':fetchReviews';
@@ -289,7 +289,7 @@ class PublishersItemsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':fetchStatus';
@@ -328,7 +328,7 @@ class PublishersItemsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -374,7 +374,7 @@ class PublishersItemsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':publish';
@@ -471,29 +471,17 @@ class PublishersItemsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dimensions': ?dimensions,
-      'metrics': ?metrics,
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'timeSpec.firstDate.day': ?timeSpec_firstDate_day == null
-          ? null
-          : ['${timeSpec_firstDate_day}'],
-      'timeSpec.firstDate.month': ?timeSpec_firstDate_month == null
-          ? null
-          : ['${timeSpec_firstDate_month}'],
-      'timeSpec.firstDate.year': ?timeSpec_firstDate_year == null
-          ? null
-          : ['${timeSpec_firstDate_year}'],
-      'timeSpec.lastDate.day': ?timeSpec_lastDate_day == null
-          ? null
-          : ['${timeSpec_lastDate_day}'],
-      'timeSpec.lastDate.month': ?timeSpec_lastDate_month == null
-          ? null
-          : ['${timeSpec_lastDate_month}'],
-      'timeSpec.lastDate.year': ?timeSpec_lastDate_year == null
-          ? null
-          : ['${timeSpec_lastDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dimensions != null) 'dimensions': dimensions,
+      if (metrics != null) 'metrics': metrics,
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (timeSpec_firstDate_day != null) 'timeSpec.firstDate.day': ['${timeSpec_firstDate_day}'],
+      if (timeSpec_firstDate_month != null) 'timeSpec.firstDate.month': ['${timeSpec_firstDate_month}'],
+      if (timeSpec_firstDate_year != null) 'timeSpec.firstDate.year': ['${timeSpec_firstDate_year}'],
+      if (timeSpec_lastDate_day != null) 'timeSpec.lastDate.day': ['${timeSpec_lastDate_day}'],
+      if (timeSpec_lastDate_month != null) 'timeSpec.lastDate.month': ['${timeSpec_lastDate_month}'],
+      if (timeSpec_lastDate_year != null) 'timeSpec.lastDate.year': ['${timeSpec_lastDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':queryMetrics';
@@ -536,7 +524,7 @@ class PublishersItemsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':rollback';
@@ -583,7 +571,7 @@ class PublishersItemsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -613,7 +601,7 @@ class AuthorInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
-    return {'displayName': ?displayName};
+    return {if (displayName != null) 'displayName': displayName};
   }
 }
 
@@ -652,7 +640,7 @@ class DeployInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deployPercentage = this.deployPercentage;
-    return {'deployPercentage': ?deployPercentage};
+    return {if (deployPercentage != null) 'deployPercentage': deployPercentage};
   }
 }
 
@@ -676,7 +664,7 @@ class DistributionChannel {
   core.Map<core.String, core.dynamic> toJson() {
     final crxVersion = this.crxVersion;
     final deployPercentage = this.deployPercentage;
-    return {'crxVersion': ?crxVersion, 'deployPercentage': ?deployPercentage};
+    return {if (crxVersion != null) 'crxVersion': crxVersion, if (deployPercentage != null) 'deployPercentage': deployPercentage};
   }
 }
 
@@ -706,7 +694,7 @@ class FetchItemReviewsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reviews = this.reviews;
-    return {'nextPageToken': ?nextPageToken, 'reviews': ?reviews};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reviews != null) 'reviews': reviews};
   }
 }
 
@@ -807,14 +795,14 @@ class FetchItemStatusResponse {
     final takenDown = this.takenDown;
     final warned = this.warned;
     return {
-      'itemId': ?itemId,
-      'lastAsyncUploadState': ?lastAsyncUploadState,
-      'name': ?name,
-      'publicKey': ?publicKey,
-      'publishedItemRevisionStatus': ?publishedItemRevisionStatus,
-      'submittedItemRevisionStatus': ?submittedItemRevisionStatus,
-      'takenDown': ?takenDown,
-      'warned': ?warned,
+      if (itemId != null) 'itemId': itemId,
+      if (lastAsyncUploadState != null) 'lastAsyncUploadState': lastAsyncUploadState,
+      if (name != null) 'name': name,
+      if (publicKey != null) 'publicKey': publicKey,
+      if (publishedItemRevisionStatus != null) 'publishedItemRevisionStatus': publishedItemRevisionStatus,
+      if (submittedItemRevisionStatus != null) 'submittedItemRevisionStatus': submittedItemRevisionStatus,
+      if (takenDown != null) 'takenDown': takenDown,
+      if (warned != null) 'warned': warned,
     };
   }
 }
@@ -854,7 +842,7 @@ class ItemRevisionStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final distributionChannels = this.distributionChannels;
     final state = this.state;
-    return {'distributionChannels': ?distributionChannels, 'state': ?state};
+    return {if (distributionChannels != null) 'distributionChannels': distributionChannels, if (state != null) 'state': state};
   }
 }
 
@@ -895,9 +883,9 @@ class MetricRow {
     final dimensionValues = this.dimensionValues;
     final metricValues = this.metricValues;
     return {
-      'date': ?date,
-      'dimensionValues': ?dimensionValues,
-      'metricValues': ?metricValues,
+      if (date != null) 'date': date,
+      if (dimensionValues != null) 'dimensionValues': dimensionValues,
+      if (metricValues != null) 'metricValues': metricValues,
     };
   }
 }
@@ -927,9 +915,9 @@ class MetricValue {
     final uniqueUserCount = this.uniqueUserCount;
     final value = this.value;
     return {
-      'metric': ?metric,
-      'uniqueUserCount': ?uniqueUserCount,
-      'value': ?value,
+      if (metric != null) 'metric': metric,
+      if (uniqueUserCount != null) 'uniqueUserCount': uniqueUserCount,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -1004,10 +992,10 @@ class PublishItemRequest {
     final publishType = this.publishType;
     final skipReview = this.skipReview;
     return {
-      'blockOnWarnings': ?blockOnWarnings,
-      'deployInfos': ?deployInfos,
-      'publishType': ?publishType,
-      'skipReview': ?skipReview,
+      if (blockOnWarnings != null) 'blockOnWarnings': blockOnWarnings,
+      if (deployInfos != null) 'deployInfos': deployInfos,
+      if (publishType != null) 'publishType': publishType,
+      if (skipReview != null) 'skipReview': skipReview,
     };
   }
 }
@@ -1060,10 +1048,10 @@ class PublishItemResponse {
     final state = this.state;
     final warningInfo = this.warningInfo;
     return {
-      'itemId': ?itemId,
-      'name': ?name,
-      'state': ?state,
-      'warningInfo': ?warningInfo,
+      if (itemId != null) 'itemId': itemId,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (warningInfo != null) 'warningInfo': warningInfo,
     };
   }
 }
@@ -1095,7 +1083,7 @@ class QueryItemMetricsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final metricRows = this.metricRows;
     final nextPageToken = this.nextPageToken;
-    return {'metricRows': ?metricRows, 'nextPageToken': ?nextPageToken};
+    return {if (metricRows != null) 'metricRows': metricRows, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1168,15 +1156,15 @@ class RatingSummary {
     final threeStarRatingCount = this.threeStarRatingCount;
     final twoStarRatingCount = this.twoStarRatingCount;
     return {
-      'fiveStarRatingCount': ?fiveStarRatingCount,
-      'fourStarRatingCount': ?fourStarRatingCount,
-      'name': ?name,
-      'nonEmptyReviewCount': ?nonEmptyReviewCount,
-      'oneStarRatingCount': ?oneStarRatingCount,
-      'rating': ?rating,
-      'ratingCount': ?ratingCount,
-      'threeStarRatingCount': ?threeStarRatingCount,
-      'twoStarRatingCount': ?twoStarRatingCount,
+      if (fiveStarRatingCount != null) 'fiveStarRatingCount': fiveStarRatingCount,
+      if (fourStarRatingCount != null) 'fourStarRatingCount': fourStarRatingCount,
+      if (name != null) 'name': name,
+      if (nonEmptyReviewCount != null) 'nonEmptyReviewCount': nonEmptyReviewCount,
+      if (oneStarRatingCount != null) 'oneStarRatingCount': oneStarRatingCount,
+      if (rating != null) 'rating': rating,
+      if (ratingCount != null) 'ratingCount': ratingCount,
+      if (threeStarRatingCount != null) 'threeStarRatingCount': threeStarRatingCount,
+      if (twoStarRatingCount != null) 'twoStarRatingCount': twoStarRatingCount,
     };
   }
 }
@@ -1240,12 +1228,12 @@ class Review {
     final name = this.name;
     final rating = this.rating;
     return {
-      'authorInfo': ?authorInfo,
-      'comment': ?comment,
-      'createTime': ?createTime,
-      'item': ?item,
-      'name': ?name,
-      'rating': ?rating,
+      if (authorInfo != null) 'authorInfo': authorInfo,
+      if (comment != null) 'comment': comment,
+      if (createTime != null) 'createTime': createTime,
+      if (item != null) 'item': item,
+      if (name != null) 'name': name,
+      if (rating != null) 'rating': rating,
     };
   }
 }
@@ -1302,10 +1290,10 @@ class RollbackItemRequest {
     final targetCrxVersion = this.targetCrxVersion;
     final validateOnly = this.validateOnly;
     return {
-      'newVersion': ?newVersion,
-      'rollbackReason': ?rollbackReason,
-      'targetCrxVersion': ?targetCrxVersion,
-      'validateOnly': ?validateOnly,
+      if (newVersion != null) 'newVersion': newVersion,
+      if (rollbackReason != null) 'rollbackReason': rollbackReason,
+      if (targetCrxVersion != null) 'targetCrxVersion': targetCrxVersion,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -1330,7 +1318,7 @@ class SetPublishedDeployPercentageRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deployPercentage = this.deployPercentage;
-    return {'deployPercentage': ?deployPercentage};
+    return {if (deployPercentage != null) 'deployPercentage': deployPercentage};
   }
 }
 
@@ -1392,10 +1380,10 @@ class UploadItemPackageResponse {
     final name = this.name;
     final uploadState = this.uploadState;
     return {
-      'crxVersion': ?crxVersion,
-      'itemId': ?itemId,
-      'name': ?name,
-      'uploadState': ?uploadState,
+      if (crxVersion != null) 'crxVersion': crxVersion,
+      if (itemId != null) 'itemId': itemId,
+      if (name != null) 'name': name,
+      if (uploadState != null) 'uploadState': uploadState,
     };
   }
 }
@@ -1425,7 +1413,7 @@ class Warning {
   core.Map<core.String, core.dynamic> toJson() {
     final description = this.description;
     final reason = this.reason;
-    return {'description': ?description, 'reason': ?reason};
+    return {if (description != null) 'description': description, if (reason != null) 'reason': reason};
   }
 }
 
@@ -1449,6 +1437,6 @@ class WarningsInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final warnings = this.warnings;
-    return {'warnings': ?warnings};
+    return {if (warnings != null) 'warnings': warnings};
   }
 }

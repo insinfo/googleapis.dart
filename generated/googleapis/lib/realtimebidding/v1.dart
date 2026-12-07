@@ -44,13 +44,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Allows external bidders to manage their RTB integration with Google.
@@ -115,7 +115,7 @@ class BiddersResource {
   /// this method will complete with the same error.
   async.Future<Bidder> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -156,9 +156,9 @@ class BiddersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/bidders';
@@ -253,11 +253,11 @@ class BiddersCreativesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/creatives';
@@ -306,7 +306,7 @@ class BiddersCreativesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/creatives:watch';
@@ -348,7 +348,7 @@ class BiddersEndpointsResource {
   /// this method will complete with the same error.
   async.Future<Endpoint> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -394,9 +394,9 @@ class BiddersEndpointsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/endpoints';
@@ -443,8 +443,8 @@ class BiddersEndpointsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -492,7 +492,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':activate';
@@ -536,7 +536,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -581,7 +581,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -628,7 +628,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -679,7 +679,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -716,7 +716,7 @@ class BiddersPretargetingConfigsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -752,7 +752,7 @@ class BiddersPretargetingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -800,9 +800,9 @@ class BiddersPretargetingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -848,8 +848,8 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -893,7 +893,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -940,7 +940,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -987,7 +987,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1033,7 +1033,7 @@ class BiddersPretargetingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':suspend';
@@ -1084,7 +1084,7 @@ class BiddersPublisherConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1131,7 +1131,7 @@ class BiddersPublisherConnectionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1176,7 +1176,7 @@ class BiddersPublisherConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1241,11 +1241,11 @@ class BiddersPublisherConnectionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1289,7 +1289,7 @@ class BuyersResource {
   /// this method will complete with the same error.
   async.Future<Buyer> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1337,7 +1337,7 @@ class BuyersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':getRemarketingTag';
@@ -1381,9 +1381,9 @@ class BuyersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/buyers';
@@ -1434,7 +1434,7 @@ class BuyersCreativesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':addDeals';
@@ -1479,7 +1479,7 @@ class BuyersCreativesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/creatives';
@@ -1528,8 +1528,8 @@ class BuyersCreativesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1616,11 +1616,11 @@ class BuyersCreativesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/creatives';
@@ -1668,8 +1668,8 @@ class BuyersCreativesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1717,7 +1717,7 @@ class BuyersUserListsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':close';
@@ -1762,7 +1762,7 @@ class BuyersUserListsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/userLists';
@@ -1796,7 +1796,7 @@ class BuyersUserListsResource {
   /// this method will complete with the same error.
   async.Future<UserList> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1844,7 +1844,7 @@ class BuyersUserListsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':getRemarketingTag';
@@ -1893,9 +1893,9 @@ class BuyersUserListsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/userLists';
@@ -1938,7 +1938,7 @@ class BuyersUserListsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':open';
@@ -1985,7 +1985,7 @@ class BuyersUserListsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2070,9 +2070,9 @@ class AdTechnologyProviders {
     final detectedProviderIds = this.detectedProviderIds;
     final unidentifiedProviderDomains = this.unidentifiedProviderDomains;
     return {
-      'detectedGvlIds': ?detectedGvlIds,
-      'detectedProviderIds': ?detectedProviderIds,
-      'unidentifiedProviderDomains': ?unidentifiedProviderDomains,
+      if (detectedGvlIds != null) 'detectedGvlIds': detectedGvlIds,
+      if (detectedProviderIds != null) 'detectedProviderIds': detectedProviderIds,
+      if (unidentifiedProviderDomains != null) 'unidentifiedProviderDomains': unidentifiedProviderDomains,
     };
   }
 }
@@ -2099,7 +2099,7 @@ class AddDealsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dealIds = this.dealIds;
-    return {'dealIds': ?dealIds};
+    return {if (dealIds != null) 'dealIds': dealIds};
   }
 }
 
@@ -2143,7 +2143,7 @@ class AddTargetedAppsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final appIds = this.appIds;
     final targetingMode = this.targetingMode;
-    return {'appIds': ?appIds, 'targetingMode': ?targetingMode};
+    return {if (appIds != null) 'appIds': appIds, if (targetingMode != null) 'targetingMode': targetingMode};
   }
 }
 
@@ -2190,7 +2190,7 @@ class AddTargetedPublishersRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final publisherIds = this.publisherIds;
     final targetingMode = this.targetingMode;
-    return {'publisherIds': ?publisherIds, 'targetingMode': ?targetingMode};
+    return {if (publisherIds != null) 'publisherIds': publisherIds, if (targetingMode != null) 'targetingMode': targetingMode};
   }
 }
 
@@ -2234,7 +2234,7 @@ class AddTargetedSitesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final sites = this.sites;
     final targetingMode = this.targetingMode;
-    return {'sites': ?sites, 'targetingMode': ?targetingMode};
+    return {if (sites != null) 'sites': sites, if (targetingMode != null) 'targetingMode': targetingMode};
   }
 }
 
@@ -2284,10 +2284,10 @@ class AdvertiserAndBrand {
     final brandId = this.brandId;
     final brandName = this.brandName;
     return {
-      'advertiserId': ?advertiserId,
-      'advertiserName': ?advertiserName,
-      'brandId': ?brandId,
-      'brandName': ?brandName,
+      if (advertiserId != null) 'advertiserId': advertiserId,
+      if (advertiserName != null) 'advertiserName': advertiserName,
+      if (brandId != null) 'brandId': brandId,
+      if (brandName != null) 'brandName': brandName,
     };
   }
 }
@@ -2330,8 +2330,8 @@ class AppTargeting {
     final mobileAppCategoryTargeting = this.mobileAppCategoryTargeting;
     final mobileAppTargeting = this.mobileAppTargeting;
     return {
-      'mobileAppCategoryTargeting': ?mobileAppCategoryTargeting,
-      'mobileAppTargeting': ?mobileAppTargeting,
+      if (mobileAppCategoryTargeting != null) 'mobileAppCategoryTargeting': mobileAppCategoryTargeting,
+      if (mobileAppTargeting != null) 'mobileAppTargeting': mobileAppTargeting,
     };
   }
 }
@@ -2358,7 +2358,7 @@ class BatchApprovePublisherConnectionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -2382,7 +2382,7 @@ class BatchApprovePublisherConnectionsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final publisherConnections = this.publisherConnections;
-    return {'publisherConnections': ?publisherConnections};
+    return {if (publisherConnections != null) 'publisherConnections': publisherConnections};
   }
 }
 
@@ -2408,7 +2408,7 @@ class BatchRejectPublisherConnectionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -2432,7 +2432,7 @@ class BatchRejectPublisherConnectionsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final publisherConnections = this.publisherConnections;
-    return {'publisherConnections': ?publisherConnections};
+    return {if (publisherConnections != null) 'publisherConnections': publisherConnections};
   }
 }
 
@@ -2513,12 +2513,11 @@ class Bidder {
     final dealsBillingId = this.dealsBillingId;
     final name = this.name;
     return {
-      'bypassNonguaranteedDealsPretargeting':
-          ?bypassNonguaranteedDealsPretargeting,
-      'cookieMatchingNetworkId': ?cookieMatchingNetworkId,
-      'cookieMatchingUrl': ?cookieMatchingUrl,
-      'dealsBillingId': ?dealsBillingId,
-      'name': ?name,
+      if (bypassNonguaranteedDealsPretargeting != null) 'bypassNonguaranteedDealsPretargeting': bypassNonguaranteedDealsPretargeting,
+      if (cookieMatchingNetworkId != null) 'cookieMatchingNetworkId': cookieMatchingNetworkId,
+      if (cookieMatchingUrl != null) 'cookieMatchingUrl': cookieMatchingUrl,
+      if (dealsBillingId != null) 'dealsBillingId': dealsBillingId,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -2604,12 +2603,12 @@ class Buyer {
     final maximumActiveCreativeCount = this.maximumActiveCreativeCount;
     final name = this.name;
     return {
-      'activeCreativeCount': ?activeCreativeCount,
-      'bidder': ?bidder,
-      'billingIds': ?billingIds,
-      'displayName': ?displayName,
-      'maximumActiveCreativeCount': ?maximumActiveCreativeCount,
-      'name': ?name,
+      if (activeCreativeCount != null) 'activeCreativeCount': activeCreativeCount,
+      if (bidder != null) 'bidder': bidder,
+      if (billingIds != null) 'billingIds': billingIds,
+      if (displayName != null) 'displayName': displayName,
+      if (maximumActiveCreativeCount != null) 'maximumActiveCreativeCount': maximumActiveCreativeCount,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -2872,27 +2871,27 @@ class Creative {
     final version = this.version;
     final video = this.video;
     return {
-      'accountId': ?accountId,
-      'adChoicesDestinationUrl': ?adChoicesDestinationUrl,
-      'advertiserName': ?advertiserName,
-      'agencyId': ?agencyId,
-      'apiUpdateTime': ?apiUpdateTime,
-      'creativeFormat': ?creativeFormat,
-      'creativeId': ?creativeId,
-      'creativeServingDecision': ?creativeServingDecision,
-      'dealIds': ?dealIds,
-      'declaredAttributes': ?declaredAttributes,
-      'declaredClickThroughUrls': ?declaredClickThroughUrls,
-      'declaredRestrictedCategories': ?declaredRestrictedCategories,
-      'declaredVendorIds': ?declaredVendorIds,
-      'html': ?html,
-      'impressionTrackingUrls': ?impressionTrackingUrls,
-      'name': ?name,
-      'native': ?native,
-      'renderUrl': ?renderUrl,
-      'restrictedCategories': ?restrictedCategories,
-      'version': ?version,
-      'video': ?video,
+      if (accountId != null) 'accountId': accountId,
+      if (adChoicesDestinationUrl != null) 'adChoicesDestinationUrl': adChoicesDestinationUrl,
+      if (advertiserName != null) 'advertiserName': advertiserName,
+      if (agencyId != null) 'agencyId': agencyId,
+      if (apiUpdateTime != null) 'apiUpdateTime': apiUpdateTime,
+      if (creativeFormat != null) 'creativeFormat': creativeFormat,
+      if (creativeId != null) 'creativeId': creativeId,
+      if (creativeServingDecision != null) 'creativeServingDecision': creativeServingDecision,
+      if (dealIds != null) 'dealIds': dealIds,
+      if (declaredAttributes != null) 'declaredAttributes': declaredAttributes,
+      if (declaredClickThroughUrls != null) 'declaredClickThroughUrls': declaredClickThroughUrls,
+      if (declaredRestrictedCategories != null) 'declaredRestrictedCategories': declaredRestrictedCategories,
+      if (declaredVendorIds != null) 'declaredVendorIds': declaredVendorIds,
+      if (html != null) 'html': html,
+      if (impressionTrackingUrls != null) 'impressionTrackingUrls': impressionTrackingUrls,
+      if (name != null) 'name': name,
+      if (native != null) 'native': native,
+      if (renderUrl != null) 'renderUrl': renderUrl,
+      if (restrictedCategories != null) 'restrictedCategories': restrictedCategories,
+      if (version != null) 'version': version,
+      if (video != null) 'video': video,
     };
   }
 }
@@ -2918,7 +2917,7 @@ class CreativeDimensions {
   core.Map<core.String, core.dynamic> toJson() {
     final height = this.height;
     final width = this.width;
-    return {'height': ?height, 'width': ?width};
+    return {if (height != null) 'height': height, if (width != null) 'width': width};
   }
 }
 
@@ -3157,23 +3156,23 @@ class CreativeServingDecision {
     final platformPolicyCompliance = this.platformPolicyCompliance;
     final russiaPolicyCompliance = this.russiaPolicyCompliance;
     return {
-      'adTechnologyProviders': ?adTechnologyProviders,
-      'chinaPolicyCompliance': ?chinaPolicyCompliance,
-      'dealsPolicyCompliance': ?dealsPolicyCompliance,
-      'detectedAdvertisers': ?detectedAdvertisers,
-      'detectedAttributes': ?detectedAttributes,
-      'detectedCategories': ?detectedCategories,
-      'detectedCategoriesTaxonomy': ?detectedCategoriesTaxonomy,
-      'detectedClickThroughUrls': ?detectedClickThroughUrls,
-      'detectedDomains': ?detectedDomains,
-      'detectedLanguages': ?detectedLanguages,
-      'detectedProductCategories': ?detectedProductCategories,
-      'detectedSensitiveCategories': ?detectedSensitiveCategories,
-      'detectedVendorIds': ?detectedVendorIds,
-      'lastStatusUpdate': ?lastStatusUpdate,
-      'networkPolicyCompliance': ?networkPolicyCompliance,
-      'platformPolicyCompliance': ?platformPolicyCompliance,
-      'russiaPolicyCompliance': ?russiaPolicyCompliance,
+      if (adTechnologyProviders != null) 'adTechnologyProviders': adTechnologyProviders,
+      if (chinaPolicyCompliance != null) 'chinaPolicyCompliance': chinaPolicyCompliance,
+      if (dealsPolicyCompliance != null) 'dealsPolicyCompliance': dealsPolicyCompliance,
+      if (detectedAdvertisers != null) 'detectedAdvertisers': detectedAdvertisers,
+      if (detectedAttributes != null) 'detectedAttributes': detectedAttributes,
+      if (detectedCategories != null) 'detectedCategories': detectedCategories,
+      if (detectedCategoriesTaxonomy != null) 'detectedCategoriesTaxonomy': detectedCategoriesTaxonomy,
+      if (detectedClickThroughUrls != null) 'detectedClickThroughUrls': detectedClickThroughUrls,
+      if (detectedDomains != null) 'detectedDomains': detectedDomains,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (detectedProductCategories != null) 'detectedProductCategories': detectedProductCategories,
+      if (detectedSensitiveCategories != null) 'detectedSensitiveCategories': detectedSensitiveCategories,
+      if (detectedVendorIds != null) 'detectedVendorIds': detectedVendorIds,
+      if (lastStatusUpdate != null) 'lastStatusUpdate': lastStatusUpdate,
+      if (networkPolicyCompliance != null) 'networkPolicyCompliance': networkPolicyCompliance,
+      if (platformPolicyCompliance != null) 'platformPolicyCompliance': platformPolicyCompliance,
+      if (russiaPolicyCompliance != null) 'russiaPolicyCompliance': russiaPolicyCompliance,
     };
   }
 }
@@ -3228,9 +3227,9 @@ class DestinationNotCrawlableEvidence {
     final crawledUrl = this.crawledUrl;
     final reason = this.reason;
     return {
-      'crawlTime': ?crawlTime,
-      'crawledUrl': ?crawledUrl,
-      'reason': ?reason,
+      if (crawlTime != null) 'crawlTime': crawlTime,
+      if (crawledUrl != null) 'crawledUrl': crawledUrl,
+      if (reason != null) 'reason': reason,
     };
   }
 }
@@ -3322,14 +3321,14 @@ class DestinationNotWorkingEvidence {
     final redirectionError = this.redirectionError;
     final urlRejected = this.urlRejected;
     return {
-      'dnsError': ?dnsError,
-      'expandedUrl': ?expandedUrl,
-      'httpError': ?httpError,
-      'invalidPage': ?invalidPage,
-      'lastCheckTime': ?lastCheckTime,
-      'platform': ?platform,
-      'redirectionError': ?redirectionError,
-      'urlRejected': ?urlRejected,
+      if (dnsError != null) 'dnsError': dnsError,
+      if (expandedUrl != null) 'expandedUrl': expandedUrl,
+      if (httpError != null) 'httpError': httpError,
+      if (invalidPage != null) 'invalidPage': invalidPage,
+      if (lastCheckTime != null) 'lastCheckTime': lastCheckTime,
+      if (platform != null) 'platform': platform,
+      if (redirectionError != null) 'redirectionError': redirectionError,
+      if (urlRejected != null) 'urlRejected': urlRejected,
     };
   }
 }
@@ -3346,7 +3345,7 @@ class DestinationUrlEvidence {
 
   core.Map<core.String, core.dynamic> toJson() {
     final destinationUrl = this.destinationUrl;
-    return {'destinationUrl': ?destinationUrl};
+    return {if (destinationUrl != null) 'destinationUrl': destinationUrl};
   }
 }
 
@@ -3378,8 +3377,8 @@ class DomainCallEvidence {
     final topHttpCallDomains = this.topHttpCallDomains;
     final totalHttpCallCount = this.totalHttpCallCount;
     return {
-      'topHttpCallDomains': ?topHttpCallDomains,
-      'totalHttpCallCount': ?totalHttpCallCount,
+      if (topHttpCallDomains != null) 'topHttpCallDomains': topHttpCallDomains,
+      if (totalHttpCallCount != null) 'totalHttpCallCount': totalHttpCallCount,
     };
   }
 }
@@ -3403,7 +3402,7 @@ class DomainCalls {
   core.Map<core.String, core.dynamic> toJson() {
     final domain = this.domain;
     final httpCallCount = this.httpCallCount;
-    return {'domain': ?domain, 'httpCallCount': ?httpCallCount};
+    return {if (domain != null) 'domain': domain, if (httpCallCount != null) 'httpCallCount': httpCallCount};
   }
 }
 
@@ -3438,8 +3437,8 @@ class DownloadSizeEvidence {
     final topUrlDownloadSizeBreakdowns = this.topUrlDownloadSizeBreakdowns;
     final totalDownloadSizeKb = this.totalDownloadSizeKb;
     return {
-      'topUrlDownloadSizeBreakdowns': ?topUrlDownloadSizeBreakdowns,
-      'totalDownloadSizeKb': ?totalDownloadSizeKb,
+      if (topUrlDownloadSizeBreakdowns != null) 'topUrlDownloadSizeBreakdowns': topUrlDownloadSizeBreakdowns,
+      if (totalDownloadSizeKb != null) 'totalDownloadSizeKb': totalDownloadSizeKb,
     };
   }
 }
@@ -3518,11 +3517,11 @@ class Endpoint {
     final tradingLocation = this.tradingLocation;
     final url = this.url;
     return {
-      'bidProtocol': ?bidProtocol,
-      'maximumQps': ?maximumQps,
-      'name': ?name,
-      'tradingLocation': ?tradingLocation,
-      'url': ?url,
+      if (bidProtocol != null) 'bidProtocol': bidProtocol,
+      if (maximumQps != null) 'maximumQps': maximumQps,
+      if (name != null) 'name': name,
+      if (tradingLocation != null) 'tradingLocation': tradingLocation,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -3549,7 +3548,7 @@ class GetRemarketingTagResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final snippet = this.snippet;
-    return {'snippet': ?snippet};
+    return {if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -3581,7 +3580,7 @@ class HtmlContent {
     final height = this.height;
     final snippet = this.snippet;
     final width = this.width;
-    return {'height': ?height, 'snippet': ?snippet, 'width': ?width};
+    return {if (height != null) 'height': height, if (snippet != null) 'snippet': snippet, if (width != null) 'width': width};
   }
 }
 
@@ -3601,7 +3600,7 @@ class HttpCallEvidence {
 
   core.Map<core.String, core.dynamic> toJson() {
     final urls = this.urls;
-    return {'urls': ?urls};
+    return {if (urls != null) 'urls': urls};
   }
 }
 
@@ -3634,7 +3633,7 @@ class HttpCookieEvidence {
   core.Map<core.String, core.dynamic> toJson() {
     final cookieNames = this.cookieNames;
     final maxCookieCount = this.maxCookieCount;
-    return {'cookieNames': ?cookieNames, 'maxCookieCount': ?maxCookieCount};
+    return {if (cookieNames != null) 'cookieNames': cookieNames, if (maxCookieCount != null) 'maxCookieCount': maxCookieCount};
   }
 }
 
@@ -3665,7 +3664,7 @@ class Image {
     final height = this.height;
     final url = this.url;
     final width = this.width;
-    return {'height': ?height, 'url': ?url, 'width': ?width};
+    return {if (height != null) 'height': height, if (url != null) 'url': url, if (width != null) 'width': width};
   }
 }
 
@@ -3695,7 +3694,7 @@ class ListBiddersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final bidders = this.bidders;
     final nextPageToken = this.nextPageToken;
-    return {'bidders': ?bidders, 'nextPageToken': ?nextPageToken};
+    return {if (bidders != null) 'bidders': bidders, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3725,7 +3724,7 @@ class ListBuyersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final buyers = this.buyers;
     final nextPageToken = this.nextPageToken;
-    return {'buyers': ?buyers, 'nextPageToken': ?nextPageToken};
+    return {if (buyers != null) 'buyers': buyers, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3758,7 +3757,7 @@ class ListCreativesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final creatives = this.creatives;
     final nextPageToken = this.nextPageToken;
-    return {'creatives': ?creatives, 'nextPageToken': ?nextPageToken};
+    return {if (creatives != null) 'creatives': creatives, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3789,7 +3788,7 @@ class ListEndpointsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final endpoints = this.endpoints;
     final nextPageToken = this.nextPageToken;
-    return {'endpoints': ?endpoints, 'nextPageToken': ?nextPageToken};
+    return {if (endpoints != null) 'endpoints': endpoints, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3824,8 +3823,8 @@ class ListPretargetingConfigsResponse {
     final nextPageToken = this.nextPageToken;
     final pretargetingConfigs = this.pretargetingConfigs;
     return {
-      'nextPageToken': ?nextPageToken,
-      'pretargetingConfigs': ?pretargetingConfigs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pretargetingConfigs != null) 'pretargetingConfigs': pretargetingConfigs,
     };
   }
 }
@@ -3863,8 +3862,8 @@ class ListPublisherConnectionsResponse {
     final nextPageToken = this.nextPageToken;
     final publisherConnections = this.publisherConnections;
     return {
-      'nextPageToken': ?nextPageToken,
-      'publisherConnections': ?publisherConnections,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (publisherConnections != null) 'publisherConnections': publisherConnections,
     };
   }
 }
@@ -3899,7 +3898,7 @@ class ListUserListsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final userLists = this.userLists;
-    return {'nextPageToken': ?nextPageToken, 'userLists': ?userLists};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (userLists != null) 'userLists': userLists};
   }
 }
 
@@ -3946,7 +3945,7 @@ class MediaFile {
   core.Map<core.String, core.dynamic> toJson() {
     final bitrate = this.bitrate;
     final mimeType = this.mimeType;
-    return {'bitrate': ?bitrate, 'mimeType': ?mimeType};
+    return {if (bitrate != null) 'bitrate': bitrate, if (mimeType != null) 'mimeType': mimeType};
   }
 }
 
@@ -4053,19 +4052,19 @@ class NativeContent {
     final videoUrl = this.videoUrl;
     final videoVastXml = this.videoVastXml;
     return {
-      'advertiserName': ?advertiserName,
-      'appIcon': ?appIcon,
-      'body': ?body,
-      'callToAction': ?callToAction,
-      'clickLinkUrl': ?clickLinkUrl,
-      'clickTrackingUrl': ?clickTrackingUrl,
-      'headline': ?headline,
-      'image': ?image,
-      'logo': ?logo,
-      'priceDisplayText': ?priceDisplayText,
-      'starRating': ?starRating,
-      'videoUrl': ?videoUrl,
-      'videoVastXml': ?videoVastXml,
+      if (advertiserName != null) 'advertiserName': advertiserName,
+      if (appIcon != null) 'appIcon': appIcon,
+      if (body != null) 'body': body,
+      if (callToAction != null) 'callToAction': callToAction,
+      if (clickLinkUrl != null) 'clickLinkUrl': clickLinkUrl,
+      if (clickTrackingUrl != null) 'clickTrackingUrl': clickTrackingUrl,
+      if (headline != null) 'headline': headline,
+      if (image != null) 'image': image,
+      if (logo != null) 'logo': logo,
+      if (priceDisplayText != null) 'priceDisplayText': priceDisplayText,
+      if (starRating != null) 'starRating': starRating,
+      if (videoUrl != null) 'videoUrl': videoUrl,
+      if (videoVastXml != null) 'videoVastXml': videoVastXml,
     };
   }
 }
@@ -4095,7 +4094,7 @@ class NumericTargetingDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final excludedIds = this.excludedIds;
     final includedIds = this.includedIds;
-    return {'excludedIds': ?excludedIds, 'includedIds': ?includedIds};
+    return {if (excludedIds != null) 'excludedIds': excludedIds, if (includedIds != null) 'includedIds': includedIds};
   }
 }
 
@@ -4140,7 +4139,7 @@ class PolicyCompliance {
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
     final topics = this.topics;
-    return {'status': ?status, 'topics': ?topics};
+    return {if (status != null) 'status': status, if (topics != null) 'topics': topics};
   }
 }
 
@@ -4195,10 +4194,10 @@ class PolicyTopicEntry {
     final missingCertificate = this.missingCertificate;
     final policyTopic = this.policyTopic;
     return {
-      'evidences': ?evidences,
-      'helpCenterUrl': ?helpCenterUrl,
-      'missingCertificate': ?missingCertificate,
-      'policyTopic': ?policyTopic,
+      if (evidences != null) 'evidences': evidences,
+      if (helpCenterUrl != null) 'helpCenterUrl': helpCenterUrl,
+      if (missingCertificate != null) 'missingCertificate': missingCertificate,
+      if (policyTopic != null) 'policyTopic': policyTopic,
     };
   }
 }
@@ -4288,13 +4287,13 @@ class PolicyTopicEvidence {
     final httpCall = this.httpCall;
     final httpCookie = this.httpCookie;
     return {
-      'destinationNotCrawlable': ?destinationNotCrawlable,
-      'destinationNotWorking': ?destinationNotWorking,
-      'destinationUrl': ?destinationUrl,
-      'domainCall': ?domainCall,
-      'downloadSize': ?downloadSize,
-      'httpCall': ?httpCall,
-      'httpCookie': ?httpCookie,
+      if (destinationNotCrawlable != null) 'destinationNotCrawlable': destinationNotCrawlable,
+      if (destinationNotWorking != null) 'destinationNotWorking': destinationNotWorking,
+      if (destinationUrl != null) 'destinationUrl': destinationUrl,
+      if (domainCall != null) 'domainCall': domainCall,
+      if (downloadSize != null) 'downloadSize': downloadSize,
+      if (httpCall != null) 'httpCall': httpCall,
+      if (httpCookie != null) 'httpCookie': httpCookie,
     };
   }
 }
@@ -4618,29 +4617,29 @@ class PretargetingConfig {
     final verticalTargeting = this.verticalTargeting;
     final webTargeting = this.webTargeting;
     return {
-      'allowedUserTargetingModes': ?allowedUserTargetingModes,
-      'appTargeting': ?appTargeting,
-      'billingId': ?billingId,
-      'displayName': ?displayName,
-      'excludedContentLabelIds': ?excludedContentLabelIds,
-      'geoTargeting': ?geoTargeting,
-      'includedCreativeDimensions': ?includedCreativeDimensions,
-      'includedEnvironments': ?includedEnvironments,
-      'includedFormats': ?includedFormats,
-      'includedLanguages': ?includedLanguages,
-      'includedMobileOperatingSystemIds': ?includedMobileOperatingSystemIds,
-      'includedPlatforms': ?includedPlatforms,
-      'includedUserIdTypes': ?includedUserIdTypes,
-      'interstitialTargeting': ?interstitialTargeting,
-      'invalidGeoIds': ?invalidGeoIds,
-      'maximumQps': ?maximumQps,
-      'minimumViewabilityDecile': ?minimumViewabilityDecile,
-      'name': ?name,
-      'publisherTargeting': ?publisherTargeting,
-      'state': ?state,
-      'userListTargeting': ?userListTargeting,
-      'verticalTargeting': ?verticalTargeting,
-      'webTargeting': ?webTargeting,
+      if (allowedUserTargetingModes != null) 'allowedUserTargetingModes': allowedUserTargetingModes,
+      if (appTargeting != null) 'appTargeting': appTargeting,
+      if (billingId != null) 'billingId': billingId,
+      if (displayName != null) 'displayName': displayName,
+      if (excludedContentLabelIds != null) 'excludedContentLabelIds': excludedContentLabelIds,
+      if (geoTargeting != null) 'geoTargeting': geoTargeting,
+      if (includedCreativeDimensions != null) 'includedCreativeDimensions': includedCreativeDimensions,
+      if (includedEnvironments != null) 'includedEnvironments': includedEnvironments,
+      if (includedFormats != null) 'includedFormats': includedFormats,
+      if (includedLanguages != null) 'includedLanguages': includedLanguages,
+      if (includedMobileOperatingSystemIds != null) 'includedMobileOperatingSystemIds': includedMobileOperatingSystemIds,
+      if (includedPlatforms != null) 'includedPlatforms': includedPlatforms,
+      if (includedUserIdTypes != null) 'includedUserIdTypes': includedUserIdTypes,
+      if (interstitialTargeting != null) 'interstitialTargeting': interstitialTargeting,
+      if (invalidGeoIds != null) 'invalidGeoIds': invalidGeoIds,
+      if (maximumQps != null) 'maximumQps': maximumQps,
+      if (minimumViewabilityDecile != null) 'minimumViewabilityDecile': minimumViewabilityDecile,
+      if (name != null) 'name': name,
+      if (publisherTargeting != null) 'publisherTargeting': publisherTargeting,
+      if (state != null) 'state': state,
+      if (userListTargeting != null) 'userListTargeting': userListTargeting,
+      if (verticalTargeting != null) 'verticalTargeting': verticalTargeting,
+      if (webTargeting != null) 'webTargeting': webTargeting,
     };
   }
 }
@@ -4717,11 +4716,11 @@ class PublisherConnection {
     final name = this.name;
     final publisherPlatform = this.publisherPlatform;
     return {
-      'biddingState': ?biddingState,
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'name': ?name,
-      'publisherPlatform': ?publisherPlatform,
+      if (biddingState != null) 'biddingState': biddingState,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (publisherPlatform != null) 'publisherPlatform': publisherPlatform,
     };
   }
 }
@@ -4749,7 +4748,7 @@ class RemoveTargetedAppsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final appIds = this.appIds;
-    return {'appIds': ?appIds};
+    return {if (appIds != null) 'appIds': appIds};
   }
 }
 
@@ -4779,7 +4778,7 @@ class RemoveTargetedPublishersRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final publisherIds = this.publisherIds;
-    return {'publisherIds': ?publisherIds};
+    return {if (publisherIds != null) 'publisherIds': publisherIds};
   }
 }
 
@@ -4805,7 +4804,7 @@ class RemoveTargetedSitesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sites = this.sites;
-    return {'sites': ?sites};
+    return {if (sites != null) 'sites': sites};
   }
 }
 
@@ -4837,7 +4836,7 @@ class StringTargetingDimension {
   core.Map<core.String, core.dynamic> toJson() {
     final targetingMode = this.targetingMode;
     final values = this.values;
-    return {'targetingMode': ?targetingMode, 'values': ?values};
+    return {if (targetingMode != null) 'targetingMode': targetingMode, if (values != null) 'values': values};
   }
 }
 
@@ -4865,7 +4864,7 @@ class UrlDownloadSize {
   core.Map<core.String, core.dynamic> toJson() {
     final downloadSizeKb = this.downloadSizeKb;
     final normalizedUrl = this.normalizedUrl;
-    return {'downloadSizeKb': ?downloadSizeKb, 'normalizedUrl': ?normalizedUrl};
+    return {if (downloadSizeKb != null) 'downloadSizeKb': downloadSizeKb, if (normalizedUrl != null) 'normalizedUrl': normalizedUrl};
   }
 }
 
@@ -4943,10 +4942,10 @@ class UrlRestriction {
     final startDate = this.startDate;
     final url = this.url;
     return {
-      'endDate': ?endDate,
-      'restrictionType': ?restrictionType,
-      'startDate': ?startDate,
-      'url': ?url,
+      if (endDate != null) 'endDate': endDate,
+      if (restrictionType != null) 'restrictionType': restrictionType,
+      if (startDate != null) 'startDate': startDate,
+      if (url != null) 'url': url,
     };
   }
 }
@@ -5038,12 +5037,12 @@ class UserList {
     final status = this.status;
     final urlRestriction = this.urlRestriction;
     return {
-      'description': ?description,
-      'displayName': ?displayName,
-      'membershipDurationDays': ?membershipDurationDays,
-      'name': ?name,
-      'status': ?status,
-      'urlRestriction': ?urlRestriction,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (membershipDurationDays != null) 'membershipDurationDays': membershipDurationDays,
+      if (name != null) 'name': name,
+      if (status != null) 'status': status,
+      if (urlRestriction != null) 'urlRestriction': urlRestriction,
     };
   }
 }
@@ -5084,9 +5083,9 @@ class VideoContent {
     final videoUrl = this.videoUrl;
     final videoVastXml = this.videoVastXml;
     return {
-      'videoMetadata': ?videoMetadata,
-      'videoUrl': ?videoUrl,
-      'videoVastXml': ?videoVastXml,
+      if (videoMetadata != null) 'videoMetadata': videoMetadata,
+      if (videoUrl != null) 'videoUrl': videoUrl,
+      if (videoVastXml != null) 'videoVastXml': videoVastXml,
     };
   }
 }
@@ -5164,12 +5163,12 @@ class VideoMetadata {
     final skipOffset = this.skipOffset;
     final vastVersion = this.vastVersion;
     return {
-      'duration': ?duration,
-      'isValidVast': ?isValidVast,
-      'isVpaid': ?isVpaid,
-      'mediaFiles': ?mediaFiles,
-      'skipOffset': ?skipOffset,
-      'vastVersion': ?vastVersion,
+      if (duration != null) 'duration': duration,
+      if (isValidVast != null) 'isValidVast': isValidVast,
+      if (isVpaid != null) 'isVpaid': isVpaid,
+      if (mediaFiles != null) 'mediaFiles': mediaFiles,
+      if (skipOffset != null) 'skipOffset': skipOffset,
+      if (vastVersion != null) 'vastVersion': vastVersion,
     };
   }
 }
@@ -5209,6 +5208,6 @@ class WatchCreativesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final subscription = this.subscription;
     final topic = this.topic;
-    return {'subscription': ?subscription, 'topic': ?topic};
+    return {if (subscription != null) 'subscription': subscription, if (topic != null) 'topic': topic};
   }
 }

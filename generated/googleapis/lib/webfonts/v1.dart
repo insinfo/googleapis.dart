@@ -34,12 +34,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Google Web Fonts Developer API lets you retrieve information about web
@@ -111,12 +111,12 @@ class WebfontsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'capability': ?capability,
-      'category': ?category == null ? null : [category],
-      'family': ?family,
-      'sort': ?sort == null ? null : [sort],
-      'subset': ?subset == null ? null : [subset],
-      'fields': ?$fields == null ? null : [$fields],
+      if (capability != null) 'capability': capability,
+      if (category != null) 'category': [category],
+      if (family != null) 'family': family,
+      if (sort != null) 'sort': [sort],
+      if (subset != null) 'subset': [subset],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/webfonts';
@@ -156,7 +156,7 @@ class Axis {
     final end = this.end;
     final start = this.start;
     final tag = this.tag;
-    return {'end': ?end, 'start': ?start, 'tag': ?tag};
+    return {if (end != null) 'end': end, if (start != null) 'start': start, if (tag != null) 'tag': tag};
   }
 }
 
@@ -179,7 +179,7 @@ class Tag {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final weight = this.weight;
-    return {'name': ?name, 'weight': ?weight};
+    return {if (name != null) 'name': name, if (weight != null) 'weight': weight};
   }
 }
 
@@ -286,18 +286,18 @@ class Webfont {
     final variants = this.variants;
     final version = this.version;
     return {
-      'axes': ?axes,
-      'category': ?category,
-      'colorCapabilities': ?colorCapabilities,
-      'family': ?family,
-      'files': ?files,
-      'kind': ?kind,
-      'lastModified': ?lastModified,
-      'menu': ?menu,
-      'subsets': ?subsets,
-      'tags': ?tags,
-      'variants': ?variants,
-      'version': ?version,
+      if (axes != null) 'axes': axes,
+      if (category != null) 'category': category,
+      if (colorCapabilities != null) 'colorCapabilities': colorCapabilities,
+      if (family != null) 'family': family,
+      if (files != null) 'files': files,
+      if (kind != null) 'kind': kind,
+      if (lastModified != null) 'lastModified': lastModified,
+      if (menu != null) 'menu': menu,
+      if (subsets != null) 'subsets': subsets,
+      if (tags != null) 'tags': tags,
+      if (variants != null) 'variants': variants,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -328,6 +328,6 @@ class WebfontList {
   core.Map<core.String, core.dynamic> toJson() {
     final items = this.items;
     final kind = this.kind;
-    return {'items': ?items, 'kind': ?kind};
+    return {if (items != null) 'items': items, if (kind != null) 'kind': kind};
   }
 }

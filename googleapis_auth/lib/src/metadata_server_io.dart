@@ -4,8 +4,9 @@
 // license that can be found in the LICENSE file or at
 // https://developers.google.com/open-source/licenses/bsd
 
-import 'package:google_cloud/google_cloud.dart' as gc;
 import 'package:http/http.dart' as http;
+
+import 'third_party/google_cloud/gcp_project.dart' as gc;
 
 Future<String> serviceAccountEmailFromMetadataServer({
   required http.Client client,

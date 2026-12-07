@@ -37,12 +37,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Allow select enterprise partners to access, control, and manage Google and
@@ -111,7 +111,7 @@ class EnterprisesDevicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':executeCommand';
@@ -150,7 +150,7 @@ class EnterprisesDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -192,8 +192,8 @@ class EnterprisesDevicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/devices';
@@ -241,7 +241,7 @@ class EnterprisesStructuresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -282,8 +282,8 @@ class EnterprisesStructuresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/structures';
@@ -329,7 +329,7 @@ class EnterprisesStructuresRoomsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -367,7 +367,7 @@ class EnterprisesStructuresRoomsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/rooms';
@@ -442,10 +442,10 @@ class GoogleHomeEnterpriseSdmV1Device {
     final traits = this.traits;
     final type = this.type;
     return {
-      'name': ?name,
-      'parentRelations': ?parentRelations,
-      'traits': ?traits,
-      'type': ?type,
+      if (name != null) 'name': name,
+      if (parentRelations != null) 'parentRelations': parentRelations,
+      if (traits != null) 'traits': traits,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -478,7 +478,7 @@ class GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final command = this.command;
     final params = this.params;
-    return {'command': ?command, 'params': ?params};
+    return {if (command != null) 'command': command, if (params != null) 'params': params};
   }
 }
 
@@ -501,7 +501,7 @@ class GoogleHomeEnterpriseSdmV1ExecuteDeviceCommandResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final results = this.results;
-    return {'results': ?results};
+    return {if (results != null) 'results': results};
   }
 }
 
@@ -525,7 +525,7 @@ class GoogleHomeEnterpriseSdmV1ListDevicesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final devices = this.devices;
-    return {'devices': ?devices};
+    return {if (devices != null) 'devices': devices};
   }
 }
 
@@ -549,7 +549,7 @@ class GoogleHomeEnterpriseSdmV1ListRoomsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rooms = this.rooms;
-    return {'rooms': ?rooms};
+    return {if (rooms != null) 'rooms': rooms};
   }
 }
 
@@ -573,7 +573,7 @@ class GoogleHomeEnterpriseSdmV1ListStructuresResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final structures = this.structures;
-    return {'structures': ?structures};
+    return {if (structures != null) 'structures': structures};
   }
 }
 
@@ -606,7 +606,7 @@ class GoogleHomeEnterpriseSdmV1ParentRelation {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final parent = this.parent;
-    return {'displayName': ?displayName, 'parent': ?parent};
+    return {if (displayName != null) 'displayName': displayName, if (parent != null) 'parent': parent};
   }
 }
 
@@ -639,7 +639,7 @@ class GoogleHomeEnterpriseSdmV1Room {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final traits = this.traits;
-    return {'name': ?name, 'traits': ?traits};
+    return {if (name != null) 'name': name, if (traits != null) 'traits': traits};
   }
 }
 
@@ -672,6 +672,6 @@ class GoogleHomeEnterpriseSdmV1Structure {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final traits = this.traits;
-    return {'name': ?name, 'traits': ?traits};
+    return {if (name != null) 'name': name, if (traits != null) 'traits': traits};
   }
 }

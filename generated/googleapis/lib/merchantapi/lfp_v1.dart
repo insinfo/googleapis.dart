@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -117,7 +117,7 @@ class AccountsLfpInventoriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -165,7 +165,7 @@ class AccountsLfpMerchantStatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'lfp/v1/' + core.Uri.encodeFull('$name');
@@ -213,7 +213,7 @@ class AccountsLfpSalesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -255,7 +255,7 @@ class AccountsLfpStoresResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'lfp/v1/' + core.Uri.encodeFull('$name');
@@ -288,7 +288,7 @@ class AccountsLfpStoresResource {
   /// this method will complete with the same error.
   async.Future<LfpStore> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'lfp/v1/' + core.Uri.encodeFull('$name');
@@ -329,7 +329,7 @@ class AccountsLfpStoresResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -386,10 +386,10 @@ class AccountsLfpStoresResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'targetAccount': ?targetAccount == null ? null : [targetAccount],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (targetAccount != null) 'targetAccount': [targetAccount],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'lfp/v1/' + core.Uri.encodeFull('$parent') + '/lfpStores';
@@ -497,13 +497,13 @@ class CountrySettings {
     final productPageType = this.productPageType;
     final regionCode = this.regionCode;
     return {
-      'freeLocalListingsEnabled': ?freeLocalListingsEnabled,
-      'instockServingVerificationState': ?instockServingVerificationState,
-      'inventoryVerificationState': ?inventoryVerificationState,
-      'localInventoryAdsEnabled': ?localInventoryAdsEnabled,
-      'pickupServingVerificationState': ?pickupServingVerificationState,
-      'productPageType': ?productPageType,
-      'regionCode': ?regionCode,
+      if (freeLocalListingsEnabled != null) 'freeLocalListingsEnabled': freeLocalListingsEnabled,
+      if (instockServingVerificationState != null) 'instockServingVerificationState': instockServingVerificationState,
+      if (inventoryVerificationState != null) 'inventoryVerificationState': inventoryVerificationState,
+      if (localInventoryAdsEnabled != null) 'localInventoryAdsEnabled': localInventoryAdsEnabled,
+      if (pickupServingVerificationState != null) 'pickupServingVerificationState': pickupServingVerificationState,
+      if (productPageType != null) 'productPageType': productPageType,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -557,10 +557,10 @@ class InventoryStats {
     final submittedProducts = this.submittedProducts;
     final unsubmittedEntries = this.unsubmittedEntries;
     return {
-      'submittedEntries': ?submittedEntries,
-      'submittedInStockEntries': ?submittedInStockEntries,
-      'submittedProducts': ?submittedProducts,
-      'unsubmittedEntries': ?unsubmittedEntries,
+      if (submittedEntries != null) 'submittedEntries': submittedEntries,
+      if (submittedInStockEntries != null) 'submittedInStockEntries': submittedInStockEntries,
+      if (submittedProducts != null) 'submittedProducts': submittedProducts,
+      if (unsubmittedEntries != null) 'unsubmittedEntries': unsubmittedEntries,
     };
   }
 }
@@ -724,20 +724,20 @@ class LfpInventory {
     final storeCode = this.storeCode;
     final targetAccount = this.targetAccount;
     return {
-      'availability': ?availability,
-      'collectionTime': ?collectionTime,
-      'contentLanguage': ?contentLanguage,
-      'feedLabel': ?feedLabel,
-      'gtin': ?gtin,
-      'name': ?name,
-      'offerId': ?offerId,
-      'pickupMethod': ?pickupMethod,
-      'pickupSla': ?pickupSla,
-      'price': ?price,
-      'quantity': ?quantity,
-      'regionCode': ?regionCode,
-      'storeCode': ?storeCode,
-      'targetAccount': ?targetAccount,
+      if (availability != null) 'availability': availability,
+      if (collectionTime != null) 'collectionTime': collectionTime,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (gtin != null) 'gtin': gtin,
+      if (name != null) 'name': name,
+      if (offerId != null) 'offerId': offerId,
+      if (pickupMethod != null) 'pickupMethod': pickupMethod,
+      if (pickupSla != null) 'pickupSla': pickupSla,
+      if (price != null) 'price': price,
+      if (quantity != null) 'quantity': quantity,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (storeCode != null) 'storeCode': storeCode,
+      if (targetAccount != null) 'targetAccount': targetAccount,
     };
   }
 }
@@ -812,11 +812,11 @@ class LfpMerchantState {
     final name = this.name;
     final storeStates = this.storeStates;
     return {
-      'countrySettings': ?countrySettings,
-      'inventoryStats': ?inventoryStats,
-      'linkedGbps': ?linkedGbps,
-      'name': ?name,
-      'storeStates': ?storeStates,
+      if (countrySettings != null) 'countrySettings': countrySettings,
+      if (inventoryStats != null) 'inventoryStats': inventoryStats,
+      if (linkedGbps != null) 'linkedGbps': linkedGbps,
+      if (name != null) 'name': name,
+      if (storeStates != null) 'storeStates': storeStates,
     };
   }
 }
@@ -950,18 +950,18 @@ class LfpSale {
     final targetAccount = this.targetAccount;
     final uid = this.uid;
     return {
-      'contentLanguage': ?contentLanguage,
-      'feedLabel': ?feedLabel,
-      'gtin': ?gtin,
-      'name': ?name,
-      'offerId': ?offerId,
-      'price': ?price,
-      'quantity': ?quantity,
-      'regionCode': ?regionCode,
-      'saleTime': ?saleTime,
-      'storeCode': ?storeCode,
-      'targetAccount': ?targetAccount,
-      'uid': ?uid,
+      if (contentLanguage != null) 'contentLanguage': contentLanguage,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (gtin != null) 'gtin': gtin,
+      if (name != null) 'name': name,
+      if (offerId != null) 'offerId': offerId,
+      if (price != null) 'price': price,
+      if (quantity != null) 'quantity': quantity,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (saleTime != null) 'saleTime': saleTime,
+      if (storeCode != null) 'storeCode': storeCode,
+      if (targetAccount != null) 'targetAccount': targetAccount,
+      if (uid != null) 'uid': uid,
     };
   }
 }
@@ -1103,17 +1103,17 @@ class LfpStore {
     final targetAccount = this.targetAccount;
     final websiteUri = this.websiteUri;
     return {
-      'gcidCategory': ?gcidCategory,
-      'matchingState': ?matchingState,
-      'matchingStateHint': ?matchingStateHint,
-      'name': ?name,
-      'phoneNumber': ?phoneNumber,
-      'placeId': ?placeId,
-      'storeAddress': ?storeAddress,
-      'storeCode': ?storeCode,
-      'storeName': ?storeName,
-      'targetAccount': ?targetAccount,
-      'websiteUri': ?websiteUri,
+      if (gcidCategory != null) 'gcidCategory': gcidCategory,
+      if (matchingState != null) 'matchingState': matchingState,
+      if (matchingStateHint != null) 'matchingStateHint': matchingStateHint,
+      if (name != null) 'name': name,
+      if (phoneNumber != null) 'phoneNumber': phoneNumber,
+      if (placeId != null) 'placeId': placeId,
+      if (storeAddress != null) 'storeAddress': storeAddress,
+      if (storeCode != null) 'storeCode': storeCode,
+      if (storeName != null) 'storeName': storeName,
+      if (targetAccount != null) 'targetAccount': targetAccount,
+      if (websiteUri != null) 'websiteUri': websiteUri,
     };
   }
 }
@@ -1154,9 +1154,9 @@ class LfpStoreState {
     final matchingStateHint = this.matchingStateHint;
     final storeCode = this.storeCode;
     return {
-      'matchingState': ?matchingState,
-      'matchingStateHint': ?matchingStateHint,
-      'storeCode': ?storeCode,
+      if (matchingState != null) 'matchingState': matchingState,
+      if (matchingStateHint != null) 'matchingStateHint': matchingStateHint,
+      if (storeCode != null) 'storeCode': storeCode,
     };
   }
 }
@@ -1188,7 +1188,7 @@ class ListLfpStoresResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final lfpStores = this.lfpStores;
     final nextPageToken = this.nextPageToken;
-    return {'lfpStores': ?lfpStores, 'nextPageToken': ?nextPageToken};
+    return {if (lfpStores != null) 'lfpStores': lfpStores, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 

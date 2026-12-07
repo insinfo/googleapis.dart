@@ -6,7 +6,7 @@
 
 import 'dart:typed_data';
 
-import 'package:googleapis_auth/src/crypto/asn1.dart';
+import 'package:googleapis_auth_compat/src/crypto/asn1.dart';
 import 'package:test/test.dart';
 
 void main() {

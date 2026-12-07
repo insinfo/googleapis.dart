@@ -51,12 +51,12 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// This API allows clients to access and modify container and tag
@@ -136,7 +136,7 @@ class AccountsResource {
   /// this method will complete with the same error.
   async.Future<Account> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -174,11 +174,9 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeGoogleTags': ?includeGoogleTags == null
-          ? null
-          : ['${includeGoogleTags}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeGoogleTags != null) 'includeGoogleTags': ['${includeGoogleTags}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'tagmanager/v2/accounts';
@@ -223,8 +221,8 @@ class AccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -296,13 +294,10 @@ class AccountsContainersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowUserPermissionFeatureUpdate':
-          ?allowUserPermissionFeatureUpdate == null
-          ? null
-          : ['${allowUserPermissionFeatureUpdate}'],
-      'containerId': ?containerId == null ? null : [containerId],
-      'settingSource': ?settingSource == null ? null : [settingSource],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowUserPermissionFeatureUpdate != null) 'allowUserPermissionFeatureUpdate': ['${allowUserPermissionFeatureUpdate}'],
+      if (containerId != null) 'containerId': [containerId],
+      if (settingSource != null) 'settingSource': [settingSource],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':combine';
@@ -341,7 +336,7 @@ class AccountsContainersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -373,7 +368,7 @@ class AccountsContainersResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -405,7 +400,7 @@ class AccountsContainersResource {
   /// this method will complete with the same error.
   async.Future<Container> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -443,8 +438,8 @@ class AccountsContainersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -486,9 +481,9 @@ class AccountsContainersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'destinationId': ?destinationId == null ? null : [destinationId],
-      'tagId': ?tagId == null ? null : [tagId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (destinationId != null) 'destinationId': [destinationId],
+      if (tagId != null) 'tagId': [tagId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'tagmanager/v2/accounts/containers:lookup';
@@ -549,18 +544,13 @@ class AccountsContainersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowUserPermissionFeatureUpdate':
-          ?allowUserPermissionFeatureUpdate == null
-          ? null
-          : ['${allowUserPermissionFeatureUpdate}'],
-      'copySettings': ?copySettings == null ? null : ['${copySettings}'],
-      'copyTermsOfService': ?copyTermsOfService == null
-          ? null
-          : ['${copyTermsOfService}'],
-      'copyUsers': ?copyUsers == null ? null : ['${copyUsers}'],
-      'tagId': ?tagId == null ? null : [tagId],
-      'tagName': ?tagName == null ? null : [tagName],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowUserPermissionFeatureUpdate != null) 'allowUserPermissionFeatureUpdate': ['${allowUserPermissionFeatureUpdate}'],
+      if (copySettings != null) 'copySettings': ['${copySettings}'],
+      if (copyTermsOfService != null) 'copyTermsOfService': ['${copyTermsOfService}'],
+      if (copyUsers != null) 'copyUsers': ['${copyUsers}'],
+      if (tagId != null) 'tagId': [tagId],
+      if (tagName != null) 'tagName': [tagName],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -596,7 +586,7 @@ class AccountsContainersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':snippet';
@@ -641,8 +631,8 @@ class AccountsContainersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -689,7 +679,7 @@ class AccountsContainersDestinationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -738,12 +728,9 @@ class AccountsContainersDestinationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowUserPermissionFeatureUpdate':
-          ?allowUserPermissionFeatureUpdate == null
-          ? null
-          : ['${allowUserPermissionFeatureUpdate}'],
-      'destinationId': ?destinationId == null ? null : [destinationId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowUserPermissionFeatureUpdate != null) 'allowUserPermissionFeatureUpdate': ['${allowUserPermissionFeatureUpdate}'],
+      if (destinationId != null) 'destinationId': [destinationId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -783,7 +770,7 @@ class AccountsContainersDestinationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -832,7 +819,7 @@ class AccountsContainersEnvironmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -867,7 +854,7 @@ class AccountsContainersEnvironmentsResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -903,7 +890,7 @@ class AccountsContainersEnvironmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -943,8 +930,8 @@ class AccountsContainersEnvironmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -987,7 +974,7 @@ class AccountsContainersEnvironmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1035,8 +1022,8 @@ class AccountsContainersEnvironmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1081,7 +1068,7 @@ class AccountsContainersVersionHeadersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1127,9 +1114,9 @@ class AccountsContainersVersionHeadersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeDeleted': ?includeDeleted == null ? null : ['${includeDeleted}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeDeleted != null) 'includeDeleted': ['${includeDeleted}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1170,7 +1157,7 @@ class AccountsContainersVersionsResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1210,10 +1197,8 @@ class AccountsContainersVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'containerVersionId': ?containerVersionId == null
-          ? null
-          : [containerVersionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (containerVersionId != null) 'containerVersionId': [containerVersionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1250,7 +1235,7 @@ class AccountsContainersVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1293,8 +1278,8 @@ class AccountsContainersVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':publish';
@@ -1333,7 +1318,7 @@ class AccountsContainersVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1372,7 +1357,7 @@ class AccountsContainersVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':undelete';
@@ -1418,8 +1403,8 @@ class AccountsContainersVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1498,7 +1483,7 @@ class AccountsContainersWorkspacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1541,7 +1526,7 @@ class AccountsContainersWorkspacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1585,7 +1570,7 @@ class AccountsContainersWorkspacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1620,7 +1605,7 @@ class AccountsContainersWorkspacesResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1653,7 +1638,7 @@ class AccountsContainersWorkspacesResource {
   /// this method will complete with the same error.
   async.Future<Workspace> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1689,7 +1674,7 @@ class AccountsContainersWorkspacesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + '/status';
@@ -1729,8 +1714,8 @@ class AccountsContainersWorkspacesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1770,7 +1755,7 @@ class AccountsContainersWorkspacesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1816,8 +1801,8 @@ class AccountsContainersWorkspacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1857,7 +1842,7 @@ class AccountsContainersWorkspacesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':sync';
@@ -1903,8 +1888,8 @@ class AccountsContainersWorkspacesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -1952,8 +1937,8 @@ class AccountsContainersWorkspacesBuiltInVariablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'type': ?type,
-      'fields': ?$fields == null ? null : [$fields],
+      if (type != null) 'type': type,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1995,8 +1980,8 @@ class AccountsContainersWorkspacesBuiltInVariablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'type': ?type,
-      'fields': ?$fields == null ? null : [$fields],
+      if (type != null) 'type': type,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2035,8 +2020,8 @@ class AccountsContainersWorkspacesBuiltInVariablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2198,8 +2183,8 @@ class AccountsContainersWorkspacesBuiltInVariablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'type': ?type == null ? null : [type],
-      'fields': ?$fields == null ? null : [$fields],
+      if (type != null) 'type': [type],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2251,7 +2236,7 @@ class AccountsContainersWorkspacesClientsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/clients';
@@ -2283,7 +2268,7 @@ class AccountsContainersWorkspacesClientsResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2316,7 +2301,7 @@ class AccountsContainersWorkspacesClientsResource {
   /// this method will complete with the same error.
   async.Future<Client> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2355,8 +2340,8 @@ class AccountsContainersWorkspacesClientsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/clients';
@@ -2398,8 +2383,8 @@ class AccountsContainersWorkspacesClientsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -2445,8 +2430,8 @@ class AccountsContainersWorkspacesClientsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2494,7 +2479,7 @@ class AccountsContainersWorkspacesFoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/folders';
@@ -2526,7 +2511,7 @@ class AccountsContainersWorkspacesFoldersResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2565,8 +2550,8 @@ class AccountsContainersWorkspacesFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':entities';
@@ -2601,7 +2586,7 @@ class AccountsContainersWorkspacesFoldersResource {
   /// this method will complete with the same error.
   async.Future<Folder> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2640,8 +2625,8 @@ class AccountsContainersWorkspacesFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/folders';
@@ -2693,10 +2678,10 @@ class AccountsContainersWorkspacesFoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'tagId': ?tagId,
-      'triggerId': ?triggerId,
-      'variableId': ?variableId,
-      'fields': ?$fields == null ? null : [$fields],
+      if (tagId != null) 'tagId': tagId,
+      if (triggerId != null) 'triggerId': triggerId,
+      if (variableId != null) 'variableId': variableId,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2740,8 +2725,8 @@ class AccountsContainersWorkspacesFoldersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -2787,8 +2772,8 @@ class AccountsContainersWorkspacesFoldersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2836,7 +2821,7 @@ class AccountsContainersWorkspacesGtagConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2871,7 +2856,7 @@ class AccountsContainersWorkspacesGtagConfigResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2904,7 +2889,7 @@ class AccountsContainersWorkspacesGtagConfigResource {
   /// this method will complete with the same error.
   async.Future<GtagConfig> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -2945,8 +2930,8 @@ class AccountsContainersWorkspacesGtagConfigResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2993,8 +2978,8 @@ class AccountsContainersWorkspacesGtagConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3044,7 +3029,7 @@ class AccountsContainersWorkspacesTagsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/tags';
@@ -3076,7 +3061,7 @@ class AccountsContainersWorkspacesTagsResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3109,7 +3094,7 @@ class AccountsContainersWorkspacesTagsResource {
   /// this method will complete with the same error.
   async.Future<Tag> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3148,8 +3133,8 @@ class AccountsContainersWorkspacesTagsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/tags';
@@ -3191,8 +3176,8 @@ class AccountsContainersWorkspacesTagsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -3238,8 +3223,8 @@ class AccountsContainersWorkspacesTagsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3287,7 +3272,7 @@ class AccountsContainersWorkspacesTemplatesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3322,7 +3307,7 @@ class AccountsContainersWorkspacesTemplatesResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3358,7 +3343,7 @@ class AccountsContainersWorkspacesTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3411,15 +3396,11 @@ class AccountsContainersWorkspacesTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'acknowledgePermissions': ?acknowledgePermissions == null
-          ? null
-          : ['${acknowledgePermissions}'],
-      'galleryOwner': ?galleryOwner == null ? null : [galleryOwner],
-      'galleryRepository': ?galleryRepository == null
-          ? null
-          : [galleryRepository],
-      'gallerySha': ?gallerySha == null ? null : [gallerySha],
-      'fields': ?$fields == null ? null : [$fields],
+      if (acknowledgePermissions != null) 'acknowledgePermissions': ['${acknowledgePermissions}'],
+      if (galleryOwner != null) 'galleryOwner': [galleryOwner],
+      if (galleryRepository != null) 'galleryRepository': [galleryRepository],
+      if (gallerySha != null) 'gallerySha': [gallerySha],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3463,8 +3444,8 @@ class AccountsContainersWorkspacesTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3507,8 +3488,8 @@ class AccountsContainersWorkspacesTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -3554,8 +3535,8 @@ class AccountsContainersWorkspacesTemplatesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3606,7 +3587,7 @@ class AccountsContainersWorkspacesTransformationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3641,7 +3622,7 @@ class AccountsContainersWorkspacesTransformationsResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3677,7 +3658,7 @@ class AccountsContainersWorkspacesTransformationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3718,8 +3699,8 @@ class AccountsContainersWorkspacesTransformationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3762,8 +3743,8 @@ class AccountsContainersWorkspacesTransformationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -3809,8 +3790,8 @@ class AccountsContainersWorkspacesTransformationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3860,7 +3841,7 @@ class AccountsContainersWorkspacesTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3893,7 +3874,7 @@ class AccountsContainersWorkspacesTriggersResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3926,7 +3907,7 @@ class AccountsContainersWorkspacesTriggersResource {
   /// this method will complete with the same error.
   async.Future<Trigger> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -3965,8 +3946,8 @@ class AccountsContainersWorkspacesTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4009,8 +3990,8 @@ class AccountsContainersWorkspacesTriggersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -4056,8 +4037,8 @@ class AccountsContainersWorkspacesTriggersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4105,7 +4086,7 @@ class AccountsContainersWorkspacesVariablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4138,7 +4119,7 @@ class AccountsContainersWorkspacesVariablesResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4171,7 +4152,7 @@ class AccountsContainersWorkspacesVariablesResource {
   /// this method will complete with the same error.
   async.Future<Variable> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4210,8 +4191,8 @@ class AccountsContainersWorkspacesVariablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4254,8 +4235,8 @@ class AccountsContainersWorkspacesVariablesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -4301,8 +4282,8 @@ class AccountsContainersWorkspacesVariablesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4350,7 +4331,7 @@ class AccountsContainersWorkspacesZonesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/zones';
@@ -4382,7 +4363,7 @@ class AccountsContainersWorkspacesZonesResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4415,7 +4396,7 @@ class AccountsContainersWorkspacesZonesResource {
   /// this method will complete with the same error.
   async.Future<Zone> get(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4454,8 +4435,8 @@ class AccountsContainersWorkspacesZonesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$parent') + '/zones';
@@ -4497,8 +4478,8 @@ class AccountsContainersWorkspacesZonesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path') + ':revert';
@@ -4544,8 +4525,8 @@ class AccountsContainersWorkspacesZonesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fingerprint': ?fingerprint == null ? null : [fingerprint],
-      'fields': ?$fields == null ? null : [$fields],
+      if (fingerprint != null) 'fingerprint': [fingerprint],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4592,7 +4573,7 @@ class AccountsUserPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4627,7 +4608,7 @@ class AccountsUserPermissionsResource {
   /// this method will complete with the same error.
   async.Future<void> delete(core.String path, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4662,7 +4643,7 @@ class AccountsUserPermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4703,8 +4684,8 @@ class AccountsUserPermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4746,7 +4727,7 @@ class AccountsUserPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'tagmanager/v2/' + core.Uri.encodeFull('$path');
@@ -4827,13 +4808,13 @@ class Account {
     final shareData = this.shareData;
     final tagManagerUrl = this.tagManagerUrl;
     return {
-      'accountId': ?accountId,
-      'features': ?features,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'path': ?path,
-      'shareData': ?shareData,
-      'tagManagerUrl': ?tagManagerUrl,
+      if (accountId != null) 'accountId': accountId,
+      if (features != null) 'features': features,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (shareData != null) 'shareData': shareData,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
     };
   }
 }
@@ -4856,7 +4837,7 @@ class AccountAccess {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permission = this.permission;
-    return {'permission': ?permission};
+    return {if (permission != null) 'permission': permission};
   }
 }
 
@@ -4883,8 +4864,8 @@ class AccountFeatures {
     final supportMultipleContainers = this.supportMultipleContainers;
     final supportUserPermissions = this.supportUserPermissions;
     return {
-      'supportMultipleContainers': ?supportMultipleContainers,
-      'supportUserPermissions': ?supportUserPermissions,
+      if (supportMultipleContainers != null) 'supportMultipleContainers': supportMultipleContainers,
+      if (supportUserPermissions != null) 'supportUserPermissions': supportUserPermissions,
     };
   }
 }
@@ -5059,12 +5040,12 @@ class BuiltInVariable {
     final type = this.type;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'name': ?name,
-      'path': ?path,
-      'type': ?type,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (type != null) 'type': type,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -5089,7 +5070,7 @@ class BulkUpdateWorkspaceResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final changes = this.changes;
-    return {'changes': ?changes};
+    return {if (changes != null) 'changes': changes};
   }
 }
 
@@ -5189,19 +5170,19 @@ class Client {
     final type = this.type;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'clientId': ?clientId,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'notes': ?notes,
-      'parameter': ?parameter,
-      'parentFolderId': ?parentFolderId,
-      'path': ?path,
-      'priority': ?priority,
-      'tagManagerUrl': ?tagManagerUrl,
-      'type': ?type,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (clientId != null) 'clientId': clientId,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (parameter != null) 'parameter': parameter,
+      if (parentFolderId != null) 'parentFolderId': parentFolderId,
+      if (path != null) 'path': path,
+      if (priority != null) 'priority': priority,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (type != null) 'type': type,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -5253,7 +5234,7 @@ class Condition {
   core.Map<core.String, core.dynamic> toJson() {
     final parameter = this.parameter;
     final type = this.type;
-    return {'parameter': ?parameter, 'type': ?type};
+    return {if (parameter != null) 'parameter': parameter, if (type != null) 'type': type};
   }
 }
 
@@ -5365,19 +5346,19 @@ class Container {
     final taggingServerUrls = this.taggingServerUrls;
     final usageContext = this.usageContext;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'domainName': ?domainName,
-      'features': ?features,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'notes': ?notes,
-      'path': ?path,
-      'publicId': ?publicId,
-      'tagIds': ?tagIds,
-      'tagManagerUrl': ?tagManagerUrl,
-      'taggingServerUrls': ?taggingServerUrls,
-      'usageContext': ?usageContext,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (domainName != null) 'domainName': domainName,
+      if (features != null) 'features': features,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (path != null) 'path': path,
+      if (publicId != null) 'publicId': publicId,
+      if (tagIds != null) 'tagIds': tagIds,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (taggingServerUrls != null) 'taggingServerUrls': taggingServerUrls,
+      if (usageContext != null) 'usageContext': usageContext,
     };
   }
 }
@@ -5408,7 +5389,7 @@ class ContainerAccess {
   core.Map<core.String, core.dynamic> toJson() {
     final containerId = this.containerId;
     final permission = this.permission;
-    return {'containerId': ?containerId, 'permission': ?permission};
+    return {if (containerId != null) 'containerId': containerId, if (permission != null) 'permission': permission};
   }
 }
 
@@ -5506,20 +5487,20 @@ class ContainerFeatures {
     final supportWorkspaces = this.supportWorkspaces;
     final supportZones = this.supportZones;
     return {
-      'supportBuiltInVariables': ?supportBuiltInVariables,
-      'supportClients': ?supportClients,
-      'supportEnvironments': ?supportEnvironments,
-      'supportFolders': ?supportFolders,
-      'supportGtagConfigs': ?supportGtagConfigs,
-      'supportTags': ?supportTags,
-      'supportTemplates': ?supportTemplates,
-      'supportTransformations': ?supportTransformations,
-      'supportTriggers': ?supportTriggers,
-      'supportUserPermissions': ?supportUserPermissions,
-      'supportVariables': ?supportVariables,
-      'supportVersions': ?supportVersions,
-      'supportWorkspaces': ?supportWorkspaces,
-      'supportZones': ?supportZones,
+      if (supportBuiltInVariables != null) 'supportBuiltInVariables': supportBuiltInVariables,
+      if (supportClients != null) 'supportClients': supportClients,
+      if (supportEnvironments != null) 'supportEnvironments': supportEnvironments,
+      if (supportFolders != null) 'supportFolders': supportFolders,
+      if (supportGtagConfigs != null) 'supportGtagConfigs': supportGtagConfigs,
+      if (supportTags != null) 'supportTags': supportTags,
+      if (supportTemplates != null) 'supportTemplates': supportTemplates,
+      if (supportTransformations != null) 'supportTransformations': supportTransformations,
+      if (supportTriggers != null) 'supportTriggers': supportTriggers,
+      if (supportUserPermissions != null) 'supportUserPermissions': supportUserPermissions,
+      if (supportVariables != null) 'supportVariables': supportVariables,
+      if (supportVersions != null) 'supportVersions': supportVersions,
+      if (supportWorkspaces != null) 'supportWorkspaces': supportWorkspaces,
+      if (supportZones != null) 'supportZones': supportZones,
     };
   }
 }
@@ -5717,26 +5698,26 @@ class ContainerVersion {
     final variable = this.variable;
     final zone = this.zone;
     return {
-      'accountId': ?accountId,
-      'builtInVariable': ?builtInVariable,
-      'client': ?client,
-      'container': ?container,
-      'containerId': ?containerId,
-      'containerVersionId': ?containerVersionId,
-      'customTemplate': ?customTemplate,
-      'deleted': ?deleted,
-      'description': ?description,
-      'fingerprint': ?fingerprint,
-      'folder': ?folder,
-      'gtagConfig': ?gtagConfig,
-      'name': ?name,
-      'path': ?path,
-      'tag': ?tag,
-      'tagManagerUrl': ?tagManagerUrl,
-      'transformation': ?transformation,
-      'trigger': ?trigger,
-      'variable': ?variable,
-      'zone': ?zone,
+      if (accountId != null) 'accountId': accountId,
+      if (builtInVariable != null) 'builtInVariable': builtInVariable,
+      if (client != null) 'client': client,
+      if (container != null) 'container': container,
+      if (containerId != null) 'containerId': containerId,
+      if (containerVersionId != null) 'containerVersionId': containerVersionId,
+      if (customTemplate != null) 'customTemplate': customTemplate,
+      if (deleted != null) 'deleted': deleted,
+      if (description != null) 'description': description,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (folder != null) 'folder': folder,
+      if (gtagConfig != null) 'gtagConfig': gtagConfig,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (tag != null) 'tag': tag,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (transformation != null) 'transformation': transformation,
+      if (trigger != null) 'trigger': trigger,
+      if (variable != null) 'variable': variable,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -5836,20 +5817,20 @@ class ContainerVersionHeader {
     final numZones = this.numZones;
     final path = this.path;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'containerVersionId': ?containerVersionId,
-      'deleted': ?deleted,
-      'name': ?name,
-      'numClients': ?numClients,
-      'numCustomTemplates': ?numCustomTemplates,
-      'numGtagConfigs': ?numGtagConfigs,
-      'numTags': ?numTags,
-      'numTransformations': ?numTransformations,
-      'numTriggers': ?numTriggers,
-      'numVariables': ?numVariables,
-      'numZones': ?numZones,
-      'path': ?path,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (containerVersionId != null) 'containerVersionId': containerVersionId,
+      if (deleted != null) 'deleted': deleted,
+      if (name != null) 'name': name,
+      if (numClients != null) 'numClients': numClients,
+      if (numCustomTemplates != null) 'numCustomTemplates': numCustomTemplates,
+      if (numGtagConfigs != null) 'numGtagConfigs': numGtagConfigs,
+      if (numTags != null) 'numTags': numTags,
+      if (numTransformations != null) 'numTransformations': numTransformations,
+      if (numTriggers != null) 'numTriggers': numTriggers,
+      if (numVariables != null) 'numVariables': numVariables,
+      if (numZones != null) 'numZones': numZones,
+      if (path != null) 'path': path,
     };
   }
 }
@@ -5873,7 +5854,7 @@ class CreateBuiltInVariableResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final builtInVariable = this.builtInVariable;
-    return {'builtInVariable': ?builtInVariable};
+    return {if (builtInVariable != null) 'builtInVariable': builtInVariable};
   }
 }
 
@@ -5896,7 +5877,7 @@ class CreateContainerVersionRequestVersionOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final notes = this.notes;
-    return {'name': ?name, 'notes': ?notes};
+    return {if (name != null) 'name': name, if (notes != null) 'notes': notes};
   }
 }
 
@@ -5948,10 +5929,10 @@ class CreateContainerVersionResponse {
     final newWorkspacePath = this.newWorkspacePath;
     final syncStatus = this.syncStatus;
     return {
-      'compilerError': ?compilerError,
-      'containerVersion': ?containerVersion,
-      'newWorkspacePath': ?newWorkspacePath,
-      'syncStatus': ?syncStatus,
+      if (compilerError != null) 'compilerError': compilerError,
+      if (containerVersion != null) 'containerVersion': containerVersion,
+      if (newWorkspacePath != null) 'newWorkspacePath': newWorkspacePath,
+      if (syncStatus != null) 'syncStatus': syncStatus,
     };
   }
 }
@@ -6034,16 +6015,16 @@ class CustomTemplate {
     final templateId = this.templateId;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'galleryReference': ?galleryReference,
-      'name': ?name,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'templateData': ?templateData,
-      'templateId': ?templateId,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (galleryReference != null) 'galleryReference': galleryReference,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (templateData != null) 'templateData': templateData,
+      if (templateId != null) 'templateId': templateId,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -6109,14 +6090,14 @@ class Destination {
     final path = this.path;
     final tagManagerUrl = this.tagManagerUrl;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'destinationId': ?destinationId,
-      'destinationLinkId': ?destinationLinkId,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (destinationId != null) 'destinationId': destinationId,
+      if (destinationLinkId != null) 'destinationLinkId': destinationLinkId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
     };
   }
 }
@@ -6243,17 +6224,17 @@ class Entity {
     final variable = this.variable;
     final zone = this.zone;
     return {
-      'builtInVariable': ?builtInVariable,
-      'changeStatus': ?changeStatus,
-      'client': ?client,
-      'customTemplate': ?customTemplate,
-      'folder': ?folder,
-      'gtagConfig': ?gtagConfig,
-      'tag': ?tag,
-      'transformation': ?transformation,
-      'trigger': ?trigger,
-      'variable': ?variable,
-      'zone': ?zone,
+      if (builtInVariable != null) 'builtInVariable': builtInVariable,
+      if (changeStatus != null) 'changeStatus': changeStatus,
+      if (client != null) 'client': client,
+      if (customTemplate != null) 'customTemplate': customTemplate,
+      if (folder != null) 'folder': folder,
+      if (gtagConfig != null) 'gtagConfig': gtagConfig,
+      if (tag != null) 'tag': tag,
+      if (transformation != null) 'transformation': transformation,
+      if (trigger != null) 'trigger': trigger,
+      if (variable != null) 'variable': variable,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -6375,21 +6356,21 @@ class Environment {
     final url = this.url;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'authorizationCode': ?authorizationCode,
-      'authorizationTimestamp': ?authorizationTimestamp,
-      'containerId': ?containerId,
-      'containerVersionId': ?containerVersionId,
-      'description': ?description,
-      'enableDebug': ?enableDebug,
-      'environmentId': ?environmentId,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'type': ?type,
-      'url': ?url,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (authorizationCode != null) 'authorizationCode': authorizationCode,
+      if (authorizationTimestamp != null) 'authorizationTimestamp': authorizationTimestamp,
+      if (containerId != null) 'containerId': containerId,
+      if (containerVersionId != null) 'containerVersionId': containerVersionId,
+      if (description != null) 'description': description,
+      if (enableDebug != null) 'enableDebug': enableDebug,
+      if (environmentId != null) 'environmentId': environmentId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (type != null) 'type': type,
+      if (url != null) 'url': url,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -6461,15 +6442,15 @@ class Folder {
     final tagManagerUrl = this.tagManagerUrl;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'folderId': ?folderId,
-      'name': ?name,
-      'notes': ?notes,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (folderId != null) 'folderId': folderId,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -6521,10 +6502,10 @@ class FolderEntities {
     final trigger = this.trigger;
     final variable = this.variable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'tag': ?tag,
-      'trigger': ?trigger,
-      'variable': ?variable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (tag != null) 'tag': tag,
+      if (trigger != null) 'trigger': trigger,
+      if (variable != null) 'variable': variable,
     };
   }
 }
@@ -6596,14 +6577,14 @@ class GalleryReference {
     final templateDeveloperId = this.templateDeveloperId;
     final version = this.version;
     return {
-      'galleryTemplateId': ?galleryTemplateId,
-      'host': ?host,
-      'isModified': ?isModified,
-      'owner': ?owner,
-      'repository': ?repository,
-      'signature': ?signature,
-      'templateDeveloperId': ?templateDeveloperId,
-      'version': ?version,
+      if (galleryTemplateId != null) 'galleryTemplateId': galleryTemplateId,
+      if (host != null) 'host': host,
+      if (isModified != null) 'isModified': isModified,
+      if (owner != null) 'owner': owner,
+      if (repository != null) 'repository': repository,
+      if (signature != null) 'signature': signature,
+      if (templateDeveloperId != null) 'templateDeveloperId': templateDeveloperId,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -6626,7 +6607,7 @@ class GetContainerSnippetResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final containerConfig = this.containerConfig;
     final snippet = this.snippet;
-    return {'containerConfig': ?containerConfig, 'snippet': ?snippet};
+    return {if (containerConfig != null) 'containerConfig': containerConfig, if (snippet != null) 'snippet': snippet};
   }
 }
 
@@ -6662,8 +6643,8 @@ class GetWorkspaceStatusResponse {
     final mergeConflict = this.mergeConflict;
     final workspaceChange = this.workspaceChange;
     return {
-      'mergeConflict': ?mergeConflict,
-      'workspaceChange': ?workspaceChange,
+      if (mergeConflict != null) 'mergeConflict': mergeConflict,
+      if (workspaceChange != null) 'workspaceChange': workspaceChange,
     };
   }
 }
@@ -6743,15 +6724,15 @@ class GtagConfig {
     final type = this.type;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'gtagConfigId': ?gtagConfigId,
-      'parameter': ?parameter,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'type': ?type,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (gtagConfigId != null) 'gtagConfigId': gtagConfigId,
+      if (parameter != null) 'parameter': parameter,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (type != null) 'type': type,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -6781,7 +6762,7 @@ class ListAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final account = this.account;
     final nextPageToken = this.nextPageToken;
-    return {'account': ?account, 'nextPageToken': ?nextPageToken};
+    return {if (account != null) 'account': account, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6808,7 +6789,7 @@ class ListClientsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final client = this.client;
     final nextPageToken = this.nextPageToken;
-    return {'client': ?client, 'nextPageToken': ?nextPageToken};
+    return {if (client != null) 'client': client, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6841,8 +6822,8 @@ class ListContainerVersionsResponse {
     final containerVersionHeader = this.containerVersionHeader;
     final nextPageToken = this.nextPageToken;
     return {
-      'containerVersionHeader': ?containerVersionHeader,
-      'nextPageToken': ?nextPageToken,
+      if (containerVersionHeader != null) 'containerVersionHeader': containerVersionHeader,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6872,7 +6853,7 @@ class ListContainersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final container = this.container;
     final nextPageToken = this.nextPageToken;
-    return {'container': ?container, 'nextPageToken': ?nextPageToken};
+    return {if (container != null) 'container': container, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6900,7 +6881,7 @@ class ListDestinationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final destination = this.destination;
     final nextPageToken = this.nextPageToken;
-    return {'destination': ?destination, 'nextPageToken': ?nextPageToken};
+    return {if (destination != null) 'destination': destination, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6933,8 +6914,8 @@ class ListEnabledBuiltInVariablesResponse {
     final builtInVariable = this.builtInVariable;
     final nextPageToken = this.nextPageToken;
     return {
-      'builtInVariable': ?builtInVariable,
-      'nextPageToken': ?nextPageToken,
+      if (builtInVariable != null) 'builtInVariable': builtInVariable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -6964,7 +6945,7 @@ class ListEnvironmentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final environment = this.environment;
     final nextPageToken = this.nextPageToken;
-    return {'environment': ?environment, 'nextPageToken': ?nextPageToken};
+    return {if (environment != null) 'environment': environment, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -6992,7 +6973,7 @@ class ListFoldersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final folder = this.folder;
     final nextPageToken = this.nextPageToken;
-    return {'folder': ?folder, 'nextPageToken': ?nextPageToken};
+    return {if (folder != null) 'folder': folder, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7020,7 +7001,7 @@ class ListGtagConfigResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final gtagConfig = this.gtagConfig;
     final nextPageToken = this.nextPageToken;
-    return {'gtagConfig': ?gtagConfig, 'nextPageToken': ?nextPageToken};
+    return {if (gtagConfig != null) 'gtagConfig': gtagConfig, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7048,7 +7029,7 @@ class ListTagsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final tag = this.tag;
-    return {'nextPageToken': ?nextPageToken, 'tag': ?tag};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (tag != null) 'tag': tag};
   }
 }
 
@@ -7076,7 +7057,7 @@ class ListTemplatesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final template = this.template;
-    return {'nextPageToken': ?nextPageToken, 'template': ?template};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (template != null) 'template': template};
   }
 }
 
@@ -7104,7 +7085,7 @@ class ListTransformationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final transformation = this.transformation;
-    return {'nextPageToken': ?nextPageToken, 'transformation': ?transformation};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (transformation != null) 'transformation': transformation};
   }
 }
 
@@ -7133,7 +7114,7 @@ class ListTriggersResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final trigger = this.trigger;
-    return {'nextPageToken': ?nextPageToken, 'trigger': ?trigger};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (trigger != null) 'trigger': trigger};
   }
 }
 
@@ -7162,7 +7143,7 @@ class ListUserPermissionsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final userPermission = this.userPermission;
-    return {'nextPageToken': ?nextPageToken, 'userPermission': ?userPermission};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (userPermission != null) 'userPermission': userPermission};
   }
 }
 
@@ -7191,7 +7172,7 @@ class ListVariablesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final variable = this.variable;
-    return {'nextPageToken': ?nextPageToken, 'variable': ?variable};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (variable != null) 'variable': variable};
   }
 }
 
@@ -7220,7 +7201,7 @@ class ListWorkspacesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final workspace = this.workspace;
-    return {'nextPageToken': ?nextPageToken, 'workspace': ?workspace};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (workspace != null) 'workspace': workspace};
   }
 }
 
@@ -7247,7 +7228,7 @@ class ListZonesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final zone = this.zone;
-    return {'nextPageToken': ?nextPageToken, 'zone': ?zone};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (zone != null) 'zone': zone};
   }
 }
 
@@ -7289,8 +7270,8 @@ class MergeConflict {
     final entityInBaseVersion = this.entityInBaseVersion;
     final entityInWorkspace = this.entityInWorkspace;
     return {
-      'entityInBaseVersion': ?entityInBaseVersion,
-      'entityInWorkspace': ?entityInWorkspace,
+      if (entityInBaseVersion != null) 'entityInBaseVersion': entityInBaseVersion,
+      if (entityInWorkspace != null) 'entityInWorkspace': entityInWorkspace,
     };
   }
 }
@@ -7380,12 +7361,12 @@ class Parameter {
     final type = this.type;
     final value = this.value;
     return {
-      'isWeakReference': ?isWeakReference,
-      'key': ?key,
-      'list': ?list,
-      'map': ?map,
-      'type': ?type,
-      'value': ?value,
+      if (isWeakReference != null) 'isWeakReference': isWeakReference,
+      if (key != null) 'key': key,
+      if (list != null) 'list': list,
+      if (map != null) 'map': map,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -7408,7 +7389,7 @@ class ProposedChange {
 
   core.Map<core.String, core.dynamic> toJson() {
     final changes = this.changes;
-    return {'changes': ?changes};
+    return {if (changes != null) 'changes': changes};
   }
 }
 
@@ -7437,8 +7418,8 @@ class PublishContainerVersionResponse {
     final compilerError = this.compilerError;
     final containerVersion = this.containerVersion;
     return {
-      'compilerError': ?compilerError,
-      'containerVersion': ?containerVersion,
+      if (compilerError != null) 'compilerError': compilerError,
+      if (containerVersion != null) 'containerVersion': containerVersion,
     };
   }
 }
@@ -7482,9 +7463,9 @@ class QuickPreviewResponse {
     final containerVersion = this.containerVersion;
     final syncStatus = this.syncStatus;
     return {
-      'compilerError': ?compilerError,
-      'containerVersion': ?containerVersion,
-      'syncStatus': ?syncStatus,
+      if (compilerError != null) 'compilerError': compilerError,
+      if (containerVersion != null) 'containerVersion': containerVersion,
+      if (syncStatus != null) 'syncStatus': syncStatus,
     };
   }
 }
@@ -7501,7 +7482,7 @@ class RevertBuiltInVariableResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -7527,7 +7508,7 @@ class RevertClientResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final client = this.client;
-    return {'client': ?client};
+    return {if (client != null) 'client': client};
   }
 }
 
@@ -7553,7 +7534,7 @@ class RevertFolderResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final folder = this.folder;
-    return {'folder': ?folder};
+    return {if (folder != null) 'folder': folder};
   }
 }
 
@@ -7577,7 +7558,7 @@ class RevertTagResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tag = this.tag;
-    return {'tag': ?tag};
+    return {if (tag != null) 'tag': tag};
   }
 }
 
@@ -7603,7 +7584,7 @@ class RevertTemplateResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final template = this.template;
-    return {'template': ?template};
+    return {if (template != null) 'template': template};
   }
 }
 
@@ -7629,7 +7610,7 @@ class RevertTransformationResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final transformation = this.transformation;
-    return {'transformation': ?transformation};
+    return {if (transformation != null) 'transformation': transformation};
   }
 }
 
@@ -7655,7 +7636,7 @@ class RevertTriggerResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final trigger = this.trigger;
-    return {'trigger': ?trigger};
+    return {if (trigger != null) 'trigger': trigger};
   }
 }
 
@@ -7681,7 +7662,7 @@ class RevertVariableResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final variable = this.variable;
-    return {'variable': ?variable};
+    return {if (variable != null) 'variable': variable};
   }
 }
 
@@ -7707,7 +7688,7 @@ class RevertZoneResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final zone = this.zone;
-    return {'zone': ?zone};
+    return {if (zone != null) 'zone': zone};
   }
 }
 
@@ -7734,7 +7715,7 @@ class SetupTag {
   core.Map<core.String, core.dynamic> toJson() {
     final stopOnSetupFailure = this.stopOnSetupFailure;
     final tagName = this.tagName;
-    return {'stopOnSetupFailure': ?stopOnSetupFailure, 'tagName': ?tagName};
+    return {if (stopOnSetupFailure != null) 'stopOnSetupFailure': stopOnSetupFailure, if (tagName != null) 'tagName': tagName};
   }
 }
 
@@ -7757,7 +7738,7 @@ class SyncStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final mergeConflict = this.mergeConflict;
     final syncError = this.syncError;
-    return {'mergeConflict': ?mergeConflict, 'syncError': ?syncError};
+    return {if (mergeConflict != null) 'mergeConflict': mergeConflict, if (syncError != null) 'syncError': syncError};
   }
 }
 
@@ -7794,7 +7775,7 @@ class SyncWorkspaceResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final mergeConflict = this.mergeConflict;
     final syncStatus = this.syncStatus;
-    return {'mergeConflict': ?mergeConflict, 'syncStatus': ?syncStatus};
+    return {if (mergeConflict != null) 'mergeConflict': mergeConflict, if (syncStatus != null) 'syncStatus': syncStatus};
   }
 }
 
@@ -8023,31 +8004,31 @@ class Tag {
     final type = this.type;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'blockingTriggerId': ?blockingTriggerId,
-      'consentSettings': ?consentSettings,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'firingTriggerId': ?firingTriggerId,
-      'liveOnly': ?liveOnly,
-      'monitoringMetadata': ?monitoringMetadata,
-      'monitoringMetadataTagNameKey': ?monitoringMetadataTagNameKey,
-      'name': ?name,
-      'notes': ?notes,
-      'parameter': ?parameter,
-      'parentFolderId': ?parentFolderId,
-      'path': ?path,
-      'paused': ?paused,
-      'priority': ?priority,
-      'scheduleEndMs': ?scheduleEndMs,
-      'scheduleStartMs': ?scheduleStartMs,
-      'setupTag': ?setupTag,
-      'tagFiringOption': ?tagFiringOption,
-      'tagId': ?tagId,
-      'tagManagerUrl': ?tagManagerUrl,
-      'teardownTag': ?teardownTag,
-      'type': ?type,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (blockingTriggerId != null) 'blockingTriggerId': blockingTriggerId,
+      if (consentSettings != null) 'consentSettings': consentSettings,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (firingTriggerId != null) 'firingTriggerId': firingTriggerId,
+      if (liveOnly != null) 'liveOnly': liveOnly,
+      if (monitoringMetadata != null) 'monitoringMetadata': monitoringMetadata,
+      if (monitoringMetadataTagNameKey != null) 'monitoringMetadataTagNameKey': monitoringMetadataTagNameKey,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (parameter != null) 'parameter': parameter,
+      if (parentFolderId != null) 'parentFolderId': parentFolderId,
+      if (path != null) 'path': path,
+      if (paused != null) 'paused': paused,
+      if (priority != null) 'priority': priority,
+      if (scheduleEndMs != null) 'scheduleEndMs': scheduleEndMs,
+      if (scheduleStartMs != null) 'scheduleStartMs': scheduleStartMs,
+      if (setupTag != null) 'setupTag': setupTag,
+      if (tagFiringOption != null) 'tagFiringOption': tagFiringOption,
+      if (tagId != null) 'tagId': tagId,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (teardownTag != null) 'teardownTag': teardownTag,
+      if (type != null) 'type': type,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -8085,7 +8066,7 @@ class TagConsentSetting {
   core.Map<core.String, core.dynamic> toJson() {
     final consentStatus = this.consentStatus;
     final consentType = this.consentType;
-    return {'consentStatus': ?consentStatus, 'consentType': ?consentType};
+    return {if (consentStatus != null) 'consentStatus': consentStatus, if (consentType != null) 'consentType': consentType};
   }
 }
 
@@ -8113,8 +8094,8 @@ class TeardownTag {
     final stopTeardownOnFailure = this.stopTeardownOnFailure;
     final tagName = this.tagName;
     return {
-      'stopTeardownOnFailure': ?stopTeardownOnFailure,
-      'tagName': ?tagName,
+      if (stopTeardownOnFailure != null) 'stopTeardownOnFailure': stopTeardownOnFailure,
+      if (tagName != null) 'tagName': tagName,
     };
   }
 }
@@ -8210,18 +8191,18 @@ class Transformation {
     final type = this.type;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'notes': ?notes,
-      'parameter': ?parameter,
-      'parentFolderId': ?parentFolderId,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'transformationId': ?transformationId,
-      'type': ?type,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (parameter != null) 'parameter': parameter,
+      if (parentFolderId != null) 'parentFolderId': parentFolderId,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (transformationId != null) 'transformationId': transformationId,
+      if (type != null) 'type': type,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -8618,38 +8599,38 @@ class Trigger {
     final waitForTagsTimeout = this.waitForTagsTimeout;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'autoEventFilter': ?autoEventFilter,
-      'checkValidation': ?checkValidation,
-      'containerId': ?containerId,
-      'continuousTimeMinMilliseconds': ?continuousTimeMinMilliseconds,
-      'customEventFilter': ?customEventFilter,
-      'eventName': ?eventName,
-      'filter': ?filter,
-      'fingerprint': ?fingerprint,
-      'horizontalScrollPercentageList': ?horizontalScrollPercentageList,
-      'interval': ?interval,
-      'intervalSeconds': ?intervalSeconds,
-      'limit': ?limit,
-      'maxTimerLengthSeconds': ?maxTimerLengthSeconds,
-      'name': ?name,
-      'notes': ?notes,
-      'parameter': ?parameter,
-      'parentFolderId': ?parentFolderId,
-      'path': ?path,
-      'selector': ?selector,
-      'tagManagerUrl': ?tagManagerUrl,
-      'totalTimeMinMilliseconds': ?totalTimeMinMilliseconds,
-      'triggerId': ?triggerId,
-      'type': ?type,
-      'uniqueTriggerId': ?uniqueTriggerId,
-      'verticalScrollPercentageList': ?verticalScrollPercentageList,
-      'visibilitySelector': ?visibilitySelector,
-      'visiblePercentageMax': ?visiblePercentageMax,
-      'visiblePercentageMin': ?visiblePercentageMin,
-      'waitForTags': ?waitForTags,
-      'waitForTagsTimeout': ?waitForTagsTimeout,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (autoEventFilter != null) 'autoEventFilter': autoEventFilter,
+      if (checkValidation != null) 'checkValidation': checkValidation,
+      if (containerId != null) 'containerId': containerId,
+      if (continuousTimeMinMilliseconds != null) 'continuousTimeMinMilliseconds': continuousTimeMinMilliseconds,
+      if (customEventFilter != null) 'customEventFilter': customEventFilter,
+      if (eventName != null) 'eventName': eventName,
+      if (filter != null) 'filter': filter,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (horizontalScrollPercentageList != null) 'horizontalScrollPercentageList': horizontalScrollPercentageList,
+      if (interval != null) 'interval': interval,
+      if (intervalSeconds != null) 'intervalSeconds': intervalSeconds,
+      if (limit != null) 'limit': limit,
+      if (maxTimerLengthSeconds != null) 'maxTimerLengthSeconds': maxTimerLengthSeconds,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (parameter != null) 'parameter': parameter,
+      if (parentFolderId != null) 'parentFolderId': parentFolderId,
+      if (path != null) 'path': path,
+      if (selector != null) 'selector': selector,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (totalTimeMinMilliseconds != null) 'totalTimeMinMilliseconds': totalTimeMinMilliseconds,
+      if (triggerId != null) 'triggerId': triggerId,
+      if (type != null) 'type': type,
+      if (uniqueTriggerId != null) 'uniqueTriggerId': uniqueTriggerId,
+      if (verticalScrollPercentageList != null) 'verticalScrollPercentageList': verticalScrollPercentageList,
+      if (visibilitySelector != null) 'visibilitySelector': visibilitySelector,
+      if (visiblePercentageMax != null) 'visiblePercentageMax': visiblePercentageMax,
+      if (visiblePercentageMin != null) 'visiblePercentageMin': visiblePercentageMin,
+      if (waitForTags != null) 'waitForTags': waitForTags,
+      if (waitForTagsTimeout != null) 'waitForTagsTimeout': waitForTagsTimeout,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -8705,11 +8686,11 @@ class UserPermission {
     final emailAddress = this.emailAddress;
     final path = this.path;
     return {
-      'accountAccess': ?accountAccess,
-      'accountId': ?accountId,
-      'containerAccess': ?containerAccess,
-      'emailAddress': ?emailAddress,
-      'path': ?path,
+      if (accountAccess != null) 'accountAccess': accountAccess,
+      if (accountId != null) 'accountId': accountId,
+      if (containerAccess != null) 'containerAccess': containerAccess,
+      if (emailAddress != null) 'emailAddress': emailAddress,
+      if (path != null) 'path': path,
     };
   }
 }
@@ -8851,23 +8832,23 @@ class Variable {
     final variableId = this.variableId;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'disablingTriggerId': ?disablingTriggerId,
-      'enablingTriggerId': ?enablingTriggerId,
-      'fingerprint': ?fingerprint,
-      'formatValue': ?formatValue,
-      'name': ?name,
-      'notes': ?notes,
-      'parameter': ?parameter,
-      'parentFolderId': ?parentFolderId,
-      'path': ?path,
-      'scheduleEndMs': ?scheduleEndMs,
-      'scheduleStartMs': ?scheduleStartMs,
-      'tagManagerUrl': ?tagManagerUrl,
-      'type': ?type,
-      'variableId': ?variableId,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (disablingTriggerId != null) 'disablingTriggerId': disablingTriggerId,
+      if (enablingTriggerId != null) 'enablingTriggerId': enablingTriggerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (formatValue != null) 'formatValue': formatValue,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (parameter != null) 'parameter': parameter,
+      if (parentFolderId != null) 'parentFolderId': parentFolderId,
+      if (path != null) 'path': path,
+      if (scheduleEndMs != null) 'scheduleEndMs': scheduleEndMs,
+      if (scheduleStartMs != null) 'scheduleStartMs': scheduleStartMs,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (type != null) 'type': type,
+      if (variableId != null) 'variableId': variableId,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -8957,13 +8938,13 @@ class VariableFormatValue {
     final convertTrueToValue = this.convertTrueToValue;
     final convertUndefinedToValue = this.convertUndefinedToValue;
     return {
-      'caseConversionType': ?caseConversionType,
-      'convertFalseToValue': ?convertFalseToValue,
-      'convertNullToValue': ?convertNullToValue,
-      'convertToBoolean': ?convertToBoolean,
-      'convertToNumber': ?convertToNumber,
-      'convertTrueToValue': ?convertTrueToValue,
-      'convertUndefinedToValue': ?convertUndefinedToValue,
+      if (caseConversionType != null) 'caseConversionType': caseConversionType,
+      if (convertFalseToValue != null) 'convertFalseToValue': convertFalseToValue,
+      if (convertNullToValue != null) 'convertNullToValue': convertNullToValue,
+      if (convertToBoolean != null) 'convertToBoolean': convertToBoolean,
+      if (convertToNumber != null) 'convertToNumber': convertToNumber,
+      if (convertTrueToValue != null) 'convertTrueToValue': convertTrueToValue,
+      if (convertUndefinedToValue != null) 'convertUndefinedToValue': convertUndefinedToValue,
     };
   }
 }
@@ -9029,14 +9010,14 @@ class Workspace {
     final tagManagerUrl = this.tagManagerUrl;
     final workspaceId = this.workspaceId;
     return {
-      'accountId': ?accountId,
-      'containerId': ?containerId,
-      'description': ?description,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'workspaceId': ?workspaceId,
+      if (accountId != null) 'accountId': accountId,
+      if (containerId != null) 'containerId': containerId,
+      if (description != null) 'description': description,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (workspaceId != null) 'workspaceId': workspaceId,
     };
   }
 }
@@ -9140,18 +9121,18 @@ class Zone {
     final workspaceId = this.workspaceId;
     final zoneId = this.zoneId;
     return {
-      'accountId': ?accountId,
-      'boundary': ?boundary,
-      'childContainer': ?childContainer,
-      'containerId': ?containerId,
-      'fingerprint': ?fingerprint,
-      'name': ?name,
-      'notes': ?notes,
-      'path': ?path,
-      'tagManagerUrl': ?tagManagerUrl,
-      'typeRestriction': ?typeRestriction,
-      'workspaceId': ?workspaceId,
-      'zoneId': ?zoneId,
+      if (accountId != null) 'accountId': accountId,
+      if (boundary != null) 'boundary': boundary,
+      if (childContainer != null) 'childContainer': childContainer,
+      if (containerId != null) 'containerId': containerId,
+      if (fingerprint != null) 'fingerprint': fingerprint,
+      if (name != null) 'name': name,
+      if (notes != null) 'notes': notes,
+      if (path != null) 'path': path,
+      if (tagManagerUrl != null) 'tagManagerUrl': tagManagerUrl,
+      if (typeRestriction != null) 'typeRestriction': typeRestriction,
+      if (workspaceId != null) 'workspaceId': workspaceId,
+      if (zoneId != null) 'zoneId': zoneId,
     };
   }
 }
@@ -9188,8 +9169,8 @@ class ZoneBoundary {
     final condition = this.condition;
     final customEvaluationTriggerId = this.customEvaluationTriggerId;
     return {
-      'condition': ?condition,
-      'customEvaluationTriggerId': ?customEvaluationTriggerId,
+      if (condition != null) 'condition': condition,
+      if (customEvaluationTriggerId != null) 'customEvaluationTriggerId': customEvaluationTriggerId,
     };
   }
 }
@@ -9213,7 +9194,7 @@ class ZoneChildContainer {
   core.Map<core.String, core.dynamic> toJson() {
     final nickname = this.nickname;
     final publicId = this.publicId;
-    return {'nickname': ?nickname, 'publicId': ?publicId};
+    return {if (nickname != null) 'nickname': nickname, if (publicId != null) 'publicId': publicId};
   }
 }
 
@@ -9238,6 +9219,6 @@ class ZoneTypeRestriction {
   core.Map<core.String, core.dynamic> toJson() {
     final enable = this.enable;
     final whitelistedTypeId = this.whitelistedTypeId;
-    return {'enable': ?enable, 'whitelistedTypeId': ?whitelistedTypeId};
+    return {if (enable != null) 'enable': enable, if (whitelistedTypeId != null) 'whitelistedTypeId': whitelistedTypeId};
   }
 }

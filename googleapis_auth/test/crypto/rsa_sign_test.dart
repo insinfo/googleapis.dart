@@ -6,7 +6,7 @@
 
 import 'dart:convert';
 
-import 'package:googleapis_auth/src/crypto/rsa_sign.dart';
+import 'package:googleapis_auth_compat/src/crypto/rsa_sign.dart';
 import 'package:test/test.dart';
 
 import '../test_utils.dart';

@@ -53,13 +53,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The AI Commerce Search API is made up of Retail Search, Browse and
@@ -232,17 +232,15 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dataset': ?dataset == null ? null : [dataset],
-      'deviceType': ?deviceType == null ? null : [deviceType],
-      'enableAttributeSuggestions': ?enableAttributeSuggestions == null
-          ? null
-          : ['${enableAttributeSuggestions}'],
-      'entity': ?entity == null ? null : [entity],
-      'languageCodes': ?languageCodes,
-      'maxSuggestions': ?maxSuggestions == null ? null : ['${maxSuggestions}'],
-      'query': ?query == null ? null : [query],
-      'visitorId': ?visitorId == null ? null : [visitorId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dataset != null) 'dataset': [dataset],
+      if (deviceType != null) 'deviceType': [deviceType],
+      if (enableAttributeSuggestions != null) 'enableAttributeSuggestions': ['${enableAttributeSuggestions}'],
+      if (entity != null) 'entity': [entity],
+      if (languageCodes != null) 'languageCodes': languageCodes,
+      if (maxSuggestions != null) 'maxSuggestions': ['${maxSuggestions}'],
+      if (query != null) 'query': [query],
+      if (visitorId != null) 'visitorId': [visitorId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$catalog') + ':completeQuery';
@@ -288,7 +286,7 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -329,7 +327,7 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -368,7 +366,7 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -410,7 +408,7 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -453,7 +451,7 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$catalog') + ':getDefaultBranch';
@@ -494,7 +492,7 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -548,9 +546,9 @@ class ProjectsLocationsCatalogsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/catalogs';
@@ -598,8 +596,8 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -663,7 +661,7 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$catalog') + ':setDefaultBranch';
@@ -721,8 +719,8 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -773,8 +771,8 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -826,8 +824,8 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -881,8 +879,8 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -934,8 +932,8 @@ class ProjectsLocationsCatalogsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -991,7 +989,7 @@ class ProjectsLocationsCatalogsAttributesConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1042,7 +1040,7 @@ class ProjectsLocationsCatalogsAttributesConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1094,7 +1092,7 @@ class ProjectsLocationsCatalogsAttributesConfigResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1159,7 +1157,7 @@ class ProjectsLocationsCatalogsBranchesOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1225,7 +1223,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1286,7 +1284,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1340,8 +1338,8 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'productId': ?productId == null ? null : [productId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (productId != null) 'productId': [productId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/products';
@@ -1388,7 +1386,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1430,7 +1428,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1479,7 +1477,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/products:import';
@@ -1557,11 +1555,11 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'readMask': ?readMask == null ? null : [readMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (readMask != null) 'readMask': [readMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/products';
@@ -1619,9 +1617,9 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1674,7 +1672,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/products:purge';
@@ -1734,7 +1732,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1793,7 +1791,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1862,7 +1860,7 @@ class ProjectsLocationsCatalogsBranchesProductsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':setInventory';
@@ -1919,7 +1917,7 @@ class ProjectsLocationsCatalogsCompletionDataResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1979,8 +1977,8 @@ class ProjectsLocationsCatalogsControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'controlId': ?controlId == null ? null : [controlId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (controlId != null) 'controlId': [controlId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/controls';
@@ -2022,7 +2020,7 @@ class ProjectsLocationsCatalogsControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2061,7 +2059,7 @@ class ProjectsLocationsCatalogsControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2114,10 +2112,10 @@ class ProjectsLocationsCatalogsControlsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/controls';
@@ -2169,8 +2167,8 @@ class ProjectsLocationsCatalogsControlsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2224,7 +2222,7 @@ class ProjectsLocationsCatalogsGenerativeQuestionResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2276,7 +2274,7 @@ class ProjectsLocationsCatalogsGenerativeQuestionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2332,8 +2330,8 @@ class ProjectsLocationsCatalogsModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dryRun': ?dryRun == null ? null : ['${dryRun}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dryRun != null) 'dryRun': ['${dryRun}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/models';
@@ -2373,7 +2371,7 @@ class ProjectsLocationsCatalogsModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2412,7 +2410,7 @@ class ProjectsLocationsCatalogsModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2459,9 +2457,9 @@ class ProjectsLocationsCatalogsModelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/models';
@@ -2514,8 +2512,8 @@ class ProjectsLocationsCatalogsModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2559,7 +2557,7 @@ class ProjectsLocationsCatalogsModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':pause';
@@ -2603,7 +2601,7 @@ class ProjectsLocationsCatalogsModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':resume';
@@ -2647,7 +2645,7 @@ class ProjectsLocationsCatalogsModelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':tune';
@@ -2696,7 +2694,7 @@ class ProjectsLocationsCatalogsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -2754,13 +2752,11 @@ class ProjectsLocationsCatalogsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2819,7 +2815,7 @@ class ProjectsLocationsCatalogsPlacementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2874,7 +2870,7 @@ class ProjectsLocationsCatalogsPlacementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$placement') + ':predict';
@@ -2926,7 +2922,7 @@ class ProjectsLocationsCatalogsPlacementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$placement') + ':search';
@@ -2985,7 +2981,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$servingConfig') + ':addControl';
@@ -3038,7 +3034,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3091,8 +3087,8 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'servingConfigId': ?servingConfigId == null ? null : [servingConfigId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (servingConfigId != null) 'servingConfigId': [servingConfigId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/servingConfigs';
@@ -3135,7 +3131,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -3176,7 +3172,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -3224,9 +3220,9 @@ class ProjectsLocationsCatalogsServingConfigsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/servingConfigs';
@@ -3274,8 +3270,8 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -3329,7 +3325,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$placement') + ':predict';
@@ -3377,7 +3373,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3430,7 +3426,7 @@ class ProjectsLocationsCatalogsServingConfigsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$placement') + ':search';
@@ -3486,7 +3482,7 @@ class ProjectsLocationsCatalogsUserEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/userEvents:collect';
@@ -3536,7 +3532,7 @@ class ProjectsLocationsCatalogsUserEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/userEvents:import';
@@ -3585,7 +3581,7 @@ class ProjectsLocationsCatalogsUserEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/userEvents:purge';
@@ -3637,7 +3633,7 @@ class ProjectsLocationsCatalogsUserEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/userEvents:rejoin';
@@ -3688,8 +3684,8 @@ class ProjectsLocationsCatalogsUserEventsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'writeAsync': ?writeAsync == null ? null : ['${writeAsync}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (writeAsync != null) 'writeAsync': ['${writeAsync}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/userEvents:write';
@@ -3738,7 +3734,7 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -3795,13 +3791,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/operations';
@@ -3847,7 +3841,7 @@ class ProjectsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -3904,13 +3898,11 @@ class ProjectsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/operations';
@@ -3967,7 +3959,7 @@ class GoogleCloudRetailV2AddCatalogAttributeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final catalogAttribute = this.catalogAttribute;
-    return {'catalogAttribute': ?catalogAttribute};
+    return {if (catalogAttribute != null) 'catalogAttribute': catalogAttribute};
   }
 }
 
@@ -3988,7 +3980,7 @@ class GoogleCloudRetailV2AddControlRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlId = this.controlId;
-    return {'controlId': ?controlId};
+    return {if (controlId != null) 'controlId': controlId};
   }
 }
 
@@ -4057,10 +4049,10 @@ class GoogleCloudRetailV2AddFulfillmentPlacesRequest {
     final placeIds = this.placeIds;
     final type = this.type;
     return {
-      'addTime': ?addTime,
-      'allowMissing': ?allowMissing,
-      'placeIds': ?placeIds,
-      'type': ?type,
+      if (addTime != null) 'addTime': addTime,
+      if (allowMissing != null) 'allowMissing': allowMissing,
+      if (placeIds != null) 'placeIds': placeIds,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4128,10 +4120,10 @@ class GoogleCloudRetailV2AddLocalInventoriesRequest {
     final allowMissing = this.allowMissing;
     final localInventories = this.localInventories;
     return {
-      'addMask': ?addMask,
-      'addTime': ?addTime,
-      'allowMissing': ?allowMissing,
-      'localInventories': ?localInventories,
+      if (addMask != null) 'addMask': addMask,
+      if (addTime != null) 'addTime': addTime,
+      if (allowMissing != null) 'allowMissing': allowMissing,
+      if (localInventories != null) 'localInventories': localInventories,
     };
   }
 }
@@ -4192,9 +4184,9 @@ class GoogleCloudRetailV2AttributesConfig {
     final catalogAttributes = this.catalogAttributes;
     final name = this.name;
     return {
-      'attributeConfigLevel': ?attributeConfigLevel,
-      'catalogAttributes': ?catalogAttributes,
-      'name': ?name,
+      if (attributeConfigLevel != null) 'attributeConfigLevel': attributeConfigLevel,
+      if (catalogAttributes != null) 'catalogAttributes': catalogAttributes,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -4241,7 +4233,7 @@ class GoogleCloudRetailV2Audience {
   core.Map<core.String, core.dynamic> toJson() {
     final ageGroups = this.ageGroups;
     final genders = this.genders;
-    return {'ageGroups': ?ageGroups, 'genders': ?genders};
+    return {if (ageGroups != null) 'ageGroups': ageGroups, if (genders != null) 'genders': genders};
   }
 }
 
@@ -4271,7 +4263,7 @@ class GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -4303,7 +4295,7 @@ class GoogleCloudRetailV2BatchUpdateGenerativeQuestionConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final generativeQuestionConfigs = this.generativeQuestionConfigs;
-    return {'generativeQuestionConfigs': ?generativeQuestionConfigs};
+    return {if (generativeQuestionConfigs != null) 'generativeQuestionConfigs': generativeQuestionConfigs};
   }
 }
 
@@ -4384,12 +4376,12 @@ class GoogleCloudRetailV2BigQuerySource {
     final projectId = this.projectId;
     final tableId = this.tableId;
     return {
-      'dataSchema': ?dataSchema,
-      'datasetId': ?datasetId,
-      'gcsStagingDir': ?gcsStagingDir,
-      'partitionDate': ?partitionDate,
-      'projectId': ?projectId,
-      'tableId': ?tableId,
+      if (dataSchema != null) 'dataSchema': dataSchema,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (gcsStagingDir != null) 'gcsStagingDir': gcsStagingDir,
+      if (partitionDate != null) 'partitionDate': partitionDate,
+      if (projectId != null) 'projectId': projectId,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -4437,9 +4429,9 @@ class GoogleCloudRetailV2Catalog {
     final name = this.name;
     final productLevelConfig = this.productLevelConfig;
     return {
-      'displayName': ?displayName,
-      'name': ?name,
-      'productLevelConfig': ?productLevelConfig,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (productLevelConfig != null) 'productLevelConfig': productLevelConfig,
     };
   }
 }
@@ -4600,15 +4592,15 @@ class GoogleCloudRetailV2CatalogAttribute {
     final searchableOption = this.searchableOption;
     final type = this.type;
     return {
-      'dynamicFacetableOption': ?dynamicFacetableOption,
-      'exactSearchableOption': ?exactSearchableOption,
-      'facetConfig': ?facetConfig,
-      'inUse': ?inUse,
-      'indexableOption': ?indexableOption,
-      'key': ?key,
-      'retrievableOption': ?retrievableOption,
-      'searchableOption': ?searchableOption,
-      'type': ?type,
+      if (dynamicFacetableOption != null) 'dynamicFacetableOption': dynamicFacetableOption,
+      if (exactSearchableOption != null) 'exactSearchableOption': exactSearchableOption,
+      if (facetConfig != null) 'facetConfig': facetConfig,
+      if (inUse != null) 'inUse': inUse,
+      if (indexableOption != null) 'indexableOption': indexableOption,
+      if (key != null) 'key': key,
+      if (retrievableOption != null) 'retrievableOption': retrievableOption,
+      if (searchableOption != null) 'searchableOption': searchableOption,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -4708,11 +4700,11 @@ class GoogleCloudRetailV2CatalogAttributeFacetConfig {
     final mergedFacetValues = this.mergedFacetValues;
     final rerankConfig = this.rerankConfig;
     return {
-      'facetIntervals': ?facetIntervals,
-      'ignoredFacetValues': ?ignoredFacetValues,
-      'mergedFacet': ?mergedFacet,
-      'mergedFacetValues': ?mergedFacetValues,
-      'rerankConfig': ?rerankConfig,
+      if (facetIntervals != null) 'facetIntervals': facetIntervals,
+      if (ignoredFacetValues != null) 'ignoredFacetValues': ignoredFacetValues,
+      if (mergedFacet != null) 'mergedFacet': mergedFacet,
+      if (mergedFacetValues != null) 'mergedFacetValues': mergedFacetValues,
+      if (rerankConfig != null) 'rerankConfig': rerankConfig,
     };
   }
 }
@@ -4760,7 +4752,7 @@ class GoogleCloudRetailV2CatalogAttributeFacetConfigIgnoredFacetValues {
     final endTime = this.endTime;
     final startTime = this.startTime;
     final values = this.values;
-    return {'endTime': ?endTime, 'startTime': ?startTime, 'values': ?values};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime, if (values != null) 'values': values};
   }
 }
 
@@ -4790,7 +4782,7 @@ class GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mergedFacetKey = this.mergedFacetKey;
-    return {'mergedFacetKey': ?mergedFacetKey};
+    return {if (mergedFacetKey != null) 'mergedFacetKey': mergedFacetKey};
   }
 }
 
@@ -4829,7 +4821,7 @@ class GoogleCloudRetailV2CatalogAttributeFacetConfigMergedFacetValue {
   core.Map<core.String, core.dynamic> toJson() {
     final mergedValue = this.mergedValue;
     final values = this.values;
-    return {'mergedValue': ?mergedValue, 'values': ?values};
+    return {if (mergedValue != null) 'mergedValue': mergedValue, if (values != null) 'values': values};
   }
 }
 
@@ -4870,7 +4862,7 @@ class GoogleCloudRetailV2CatalogAttributeFacetConfigRerankConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final facetValues = this.facetValues;
     final rerankFacet = this.rerankFacet;
-    return {'facetValues': ?facetValues, 'rerankFacet': ?rerankFacet};
+    return {if (facetValues != null) 'facetValues': facetValues, if (rerankFacet != null) 'rerankFacet': rerankFacet};
   }
 }
 
@@ -4930,11 +4922,11 @@ class GoogleCloudRetailV2CollectUserEventRequest {
     final uri = this.uri;
     final userEvent = this.userEvent;
     return {
-      'ets': ?ets,
-      'prebuiltRule': ?prebuiltRule,
-      'rawJson': ?rawJson,
-      'uri': ?uri,
-      'userEvent': ?userEvent,
+      if (ets != null) 'ets': ets,
+      if (prebuiltRule != null) 'prebuiltRule': prebuiltRule,
+      if (rawJson != null) 'rawJson': rawJson,
+      if (uri != null) 'uri': uri,
+      if (userEvent != null) 'userEvent': userEvent,
     };
   }
 }
@@ -4984,7 +4976,7 @@ class GoogleCloudRetailV2ColorInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final colorFamilies = this.colorFamilies;
     final colors = this.colors;
-    return {'colorFamilies': ?colorFamilies, 'colors': ?colors};
+    return {if (colorFamilies != null) 'colorFamilies': colorFamilies, if (colors != null) 'colors': colors};
   }
 }
 
@@ -5075,10 +5067,10 @@ class GoogleCloudRetailV2CompleteQueryResponse {
     final completionResults = this.completionResults;
     final recentSearchResults = this.recentSearchResults;
     return {
-      'attributeResults': ?attributeResults,
-      'attributionToken': ?attributionToken,
-      'completionResults': ?completionResults,
-      'recentSearchResults': ?recentSearchResults,
+      if (attributeResults != null) 'attributeResults': attributeResults,
+      if (attributionToken != null) 'attributionToken': attributionToken,
+      if (completionResults != null) 'completionResults': completionResults,
+      if (recentSearchResults != null) 'recentSearchResults': recentSearchResults,
     };
   }
 }
@@ -5100,7 +5092,7 @@ class GoogleCloudRetailV2CompleteQueryResponseAttributeResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final suggestions = this.suggestions;
-    return {'suggestions': ?suggestions};
+    return {if (suggestions != null) 'suggestions': suggestions};
   }
 }
 
@@ -5140,7 +5132,7 @@ class GoogleCloudRetailV2CompleteQueryResponseCompletionResult {
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
     final suggestion = this.suggestion;
-    return {'attributes': ?attributes, 'suggestion': ?suggestion};
+    return {if (attributes != null) 'attributes': attributes, if (suggestion != null) 'suggestion': suggestion};
   }
 }
 
@@ -5159,7 +5151,7 @@ class GoogleCloudRetailV2CompleteQueryResponseRecentSearchResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final recentSearch = this.recentSearch;
-    return {'recentSearch': ?recentSearch};
+    return {if (recentSearch != null) 'recentSearch': recentSearch};
   }
 }
 
@@ -5303,17 +5295,17 @@ class GoogleCloudRetailV2CompletionConfig {
     final name = this.name;
     final suggestionsInputConfig = this.suggestionsInputConfig;
     return {
-      'allowlistInputConfig': ?allowlistInputConfig,
-      'autoLearning': ?autoLearning,
-      'denylistInputConfig': ?denylistInputConfig,
-      'lastAllowlistImportOperation': ?lastAllowlistImportOperation,
-      'lastDenylistImportOperation': ?lastDenylistImportOperation,
-      'lastSuggestionsImportOperation': ?lastSuggestionsImportOperation,
-      'matchingOrder': ?matchingOrder,
-      'maxSuggestions': ?maxSuggestions,
-      'minPrefixLength': ?minPrefixLength,
-      'name': ?name,
-      'suggestionsInputConfig': ?suggestionsInputConfig,
+      if (allowlistInputConfig != null) 'allowlistInputConfig': allowlistInputConfig,
+      if (autoLearning != null) 'autoLearning': autoLearning,
+      if (denylistInputConfig != null) 'denylistInputConfig': denylistInputConfig,
+      if (lastAllowlistImportOperation != null) 'lastAllowlistImportOperation': lastAllowlistImportOperation,
+      if (lastDenylistImportOperation != null) 'lastDenylistImportOperation': lastDenylistImportOperation,
+      if (lastSuggestionsImportOperation != null) 'lastSuggestionsImportOperation': lastSuggestionsImportOperation,
+      if (matchingOrder != null) 'matchingOrder': matchingOrder,
+      if (maxSuggestions != null) 'maxSuggestions': maxSuggestions,
+      if (minPrefixLength != null) 'minPrefixLength': minPrefixLength,
+      if (name != null) 'name': name,
+      if (suggestionsInputConfig != null) 'suggestionsInputConfig': suggestionsInputConfig,
     };
   }
 }
@@ -5342,7 +5334,7 @@ class GoogleCloudRetailV2CompletionDataInputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bigQuerySource = this.bigQuerySource;
-    return {'bigQuerySource': ?bigQuerySource};
+    return {if (bigQuerySource != null) 'bigQuerySource': bigQuerySource};
   }
 }
 
@@ -5378,9 +5370,9 @@ class GoogleCloudRetailV2CompletionDetail {
     final selectedPosition = this.selectedPosition;
     final selectedSuggestion = this.selectedSuggestion;
     return {
-      'completionAttributionToken': ?completionAttributionToken,
-      'selectedPosition': ?selectedPosition,
-      'selectedSuggestion': ?selectedSuggestion,
+      if (completionAttributionToken != null) 'completionAttributionToken': completionAttributionToken,
+      if (selectedPosition != null) 'selectedPosition': selectedPosition,
+      if (selectedSuggestion != null) 'selectedSuggestion': selectedSuggestion,
     };
   }
 }
@@ -5443,9 +5435,9 @@ class GoogleCloudRetailV2Condition {
     final pageCategories = this.pageCategories;
     final queryTerms = this.queryTerms;
     return {
-      'activeTimeRange': ?activeTimeRange,
-      'pageCategories': ?pageCategories,
-      'queryTerms': ?queryTerms,
+      if (activeTimeRange != null) 'activeTimeRange': activeTimeRange,
+      if (pageCategories != null) 'pageCategories': pageCategories,
+      if (queryTerms != null) 'queryTerms': queryTerms,
     };
   }
 }
@@ -5474,7 +5466,7 @@ class GoogleCloudRetailV2ConditionQueryTerm {
   core.Map<core.String, core.dynamic> toJson() {
     final fullMatch = this.fullMatch;
     final value = this.value;
-    return {'fullMatch': ?fullMatch, 'value': ?value};
+    return {if (fullMatch != null) 'fullMatch': fullMatch, if (value != null) 'value': value};
   }
 }
 
@@ -5503,7 +5495,7 @@ class GoogleCloudRetailV2ConditionTimeRange {
   core.Map<core.String, core.dynamic> toJson() {
     final endTime = this.endTime;
     final startTime = this.startTime;
-    return {'endTime': ?endTime, 'startTime': ?startTime};
+    return {if (endTime != null) 'endTime': endTime, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -5594,12 +5586,12 @@ class GoogleCloudRetailV2Control {
     final searchSolutionUseCase = this.searchSolutionUseCase;
     final solutionTypes = this.solutionTypes;
     return {
-      'associatedServingConfigIds': ?associatedServingConfigIds,
-      'displayName': ?displayName,
-      'name': ?name,
-      'rule': ?rule,
-      'searchSolutionUseCase': ?searchSolutionUseCase,
-      'solutionTypes': ?solutionTypes,
+      if (associatedServingConfigIds != null) 'associatedServingConfigIds': associatedServingConfigIds,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (rule != null) 'rule': rule,
+      if (searchSolutionUseCase != null) 'searchSolutionUseCase': searchSolutionUseCase,
+      if (solutionTypes != null) 'solutionTypes': solutionTypes,
     };
   }
 }
@@ -5653,9 +5645,9 @@ class GoogleCloudRetailV2ConversationalSearchCustomizationConfig {
     final intentClassificationConfig = this.intentClassificationConfig;
     final retailerDisplayName = this.retailerDisplayName;
     return {
-      'catalog': ?catalog,
-      'intentClassificationConfig': ?intentClassificationConfig,
-      'retailerDisplayName': ?retailerDisplayName,
+      if (catalog != null) 'catalog': catalog,
+      if (intentClassificationConfig != null) 'intentClassificationConfig': intentClassificationConfig,
+      if (retailerDisplayName != null) 'retailerDisplayName': retailerDisplayName,
     };
   }
 }
@@ -5818,16 +5810,16 @@ class GoogleCloudRetailV2ConversationalSearchRequest {
     final userLabels = this.userLabels;
     final visitorId = this.visitorId;
     return {
-      'branch': ?branch,
-      'conversationId': ?conversationId,
-      'conversationalFilteringSpec': ?conversationalFilteringSpec,
-      'pageCategories': ?pageCategories,
-      'query': ?query,
-      'safetySettings': ?safetySettings,
-      'searchParams': ?searchParams,
-      'userInfo': ?userInfo,
-      'userLabels': ?userLabels,
-      'visitorId': ?visitorId,
+      if (branch != null) 'branch': branch,
+      if (conversationId != null) 'conversationId': conversationId,
+      if (conversationalFilteringSpec != null) 'conversationalFilteringSpec': conversationalFilteringSpec,
+      if (pageCategories != null) 'pageCategories': pageCategories,
+      if (query != null) 'query': query,
+      if (safetySettings != null) 'safetySettings': safetySettings,
+      if (searchParams != null) 'searchParams': searchParams,
+      if (userInfo != null) 'userInfo': userInfo,
+      if (userLabels != null) 'userLabels': userLabels,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -5895,9 +5887,9 @@ class GoogleCloudRetailV2ConversationalSearchRequestConversationalFilteringSpec 
     final enableConversationalFiltering = this.enableConversationalFiltering;
     final userAnswer = this.userAnswer;
     return {
-      'conversationalFilteringMode': ?conversationalFilteringMode,
-      'enableConversationalFiltering': ?enableConversationalFiltering,
-      'userAnswer': ?userAnswer,
+      if (conversationalFilteringMode != null) 'conversationalFilteringMode': conversationalFilteringMode,
+      if (enableConversationalFiltering != null) 'enableConversationalFiltering': enableConversationalFiltering,
+      if (userAnswer != null) 'userAnswer': userAnswer,
     };
   }
 }
@@ -5959,10 +5951,10 @@ class GoogleCloudRetailV2ConversationalSearchRequestSearchParams {
     final filter = this.filter;
     final sortBy = this.sortBy;
     return {
-      'boostSpec': ?boostSpec,
-      'canonicalFilter': ?canonicalFilter,
-      'filter': ?filter,
-      'sortBy': ?sortBy,
+      if (boostSpec != null) 'boostSpec': boostSpec,
+      if (canonicalFilter != null) 'canonicalFilter': canonicalFilter,
+      if (filter != null) 'filter': filter,
+      if (sortBy != null) 'sortBy': sortBy,
     };
   }
 }
@@ -6005,7 +5997,7 @@ class GoogleCloudRetailV2ConversationalSearchRequestUserAnswer {
   core.Map<core.String, core.dynamic> toJson() {
     final selectedAnswer = this.selectedAnswer;
     final textAnswer = this.textAnswer;
-    return {'selectedAnswer': ?selectedAnswer, 'textAnswer': ?textAnswer};
+    return {if (selectedAnswer != null) 'selectedAnswer': selectedAnswer, if (textAnswer != null) 'textAnswer': textAnswer};
   }
 }
 
@@ -6033,7 +6025,7 @@ class GoogleCloudRetailV2ConversationalSearchRequestUserAnswerSelectedAnswer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final productAttributeValue = this.productAttributeValue;
-    return {'productAttributeValue': ?productAttributeValue};
+    return {if (productAttributeValue != null) 'productAttributeValue': productAttributeValue};
   }
 }
 
@@ -6136,13 +6128,13 @@ class GoogleCloudRetailV2ConversationalSearchResponse {
     final state = this.state;
     final userQueryTypes = this.userQueryTypes;
     return {
-      'conversationId': ?conversationId,
-      'conversationalFilteringResult': ?conversationalFilteringResult,
-      'conversationalTextResponse': ?conversationalTextResponse,
-      'followupQuestion': ?followupQuestion,
-      'refinedSearch': ?refinedSearch,
-      'state': ?state,
-      'userQueryTypes': ?userQueryTypes,
+      if (conversationId != null) 'conversationId': conversationId,
+      if (conversationalFilteringResult != null) 'conversationalFilteringResult': conversationalFilteringResult,
+      if (conversationalTextResponse != null) 'conversationalTextResponse': conversationalTextResponse,
+      if (followupQuestion != null) 'followupQuestion': followupQuestion,
+      if (refinedSearch != null) 'refinedSearch': refinedSearch,
+      if (state != null) 'state': state,
+      if (userQueryTypes != null) 'userQueryTypes': userQueryTypes,
     };
   }
 }
@@ -6189,8 +6181,8 @@ class GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResu
     final additionalFilter = this.additionalFilter;
     final followupQuestion = this.followupQuestion;
     return {
-      'additionalFilter': ?additionalFilter,
-      'followupQuestion': ?followupQuestion,
+      if (additionalFilter != null) 'additionalFilter': additionalFilter,
+      if (followupQuestion != null) 'followupQuestion': followupQuestion,
     };
   }
 }
@@ -6220,7 +6212,7 @@ class GoogleCloudRetailV2ConversationalSearchResponseConversationalFilteringResu
 
   core.Map<core.String, core.dynamic> toJson() {
     final productAttributeValue = this.productAttributeValue;
-    return {'productAttributeValue': ?productAttributeValue};
+    return {if (productAttributeValue != null) 'productAttributeValue': productAttributeValue};
   }
 }
 
@@ -6258,8 +6250,8 @@ class GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestion {
     final followupQuestion = this.followupQuestion;
     final suggestedAnswers = this.suggestedAnswers;
     return {
-      'followupQuestion': ?followupQuestion,
-      'suggestedAnswers': ?suggestedAnswers,
+      if (followupQuestion != null) 'followupQuestion': followupQuestion,
+      if (suggestedAnswers != null) 'suggestedAnswers': suggestedAnswers,
     };
   }
 }
@@ -6292,7 +6284,7 @@ class GoogleCloudRetailV2ConversationalSearchResponseFollowupQuestionSuggestedAn
 
   core.Map<core.String, core.dynamic> toJson() {
     final productAttributeValue = this.productAttributeValue;
-    return {'productAttributeValue': ?productAttributeValue};
+    return {if (productAttributeValue != null) 'productAttributeValue': productAttributeValue};
   }
 }
 
@@ -6313,7 +6305,7 @@ class GoogleCloudRetailV2ConversationalSearchResponseRefinedSearch {
 
   core.Map<core.String, core.dynamic> toJson() {
     final query = this.query;
-    return {'query': ?query};
+    return {if (query != null) 'query': query};
   }
 }
 
@@ -6388,10 +6380,10 @@ class GoogleCloudRetailV2CustomAttribute {
     final searchable = this.searchable;
     final text = this.text;
     return {
-      'indexable': ?indexable,
-      'numbers': ?numbers,
-      'searchable': ?searchable,
-      'text': ?text,
+      if (indexable != null) 'indexable': indexable,
+      if (numbers != null) 'numbers': numbers,
+      if (searchable != null) 'searchable': searchable,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -6412,7 +6404,7 @@ class GoogleCloudRetailV2DoubleList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -6449,8 +6441,8 @@ class GoogleCloudRetailV2ExperimentInfo {
     final experiment = this.experiment;
     final servingConfigExperiment = this.servingConfigExperiment;
     return {
-      'experiment': ?experiment,
-      'servingConfigExperiment': ?servingConfigExperiment,
+      if (experiment != null) 'experiment': experiment,
+      if (servingConfigExperiment != null) 'servingConfigExperiment': servingConfigExperiment,
     };
   }
 }
@@ -6489,8 +6481,8 @@ class GoogleCloudRetailV2ExperimentInfoServingConfigExperiment {
     final experimentServingConfig = this.experimentServingConfig;
     final originalServingConfig = this.originalServingConfig;
     return {
-      'experimentServingConfig': ?experimentServingConfig,
-      'originalServingConfig': ?originalServingConfig,
+      if (experimentServingConfig != null) 'experimentServingConfig': experimentServingConfig,
+      if (originalServingConfig != null) 'originalServingConfig': originalServingConfig,
     };
   }
 }
@@ -6536,7 +6528,7 @@ class GoogleCloudRetailV2ExportAnalyticsMetricsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
     final outputConfig = this.outputConfig;
-    return {'filter': ?filter, 'outputConfig': ?outputConfig};
+    return {if (filter != null) 'filter': filter, if (outputConfig != null) 'outputConfig': outputConfig};
   }
 }
 
@@ -6577,7 +6569,7 @@ class GoogleCloudRetailV2FulfillmentInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final placeIds = this.placeIds;
     final type = this.type;
-    return {'placeIds': ?placeIds, 'type': ?type};
+    return {if (placeIds != null) 'placeIds': placeIds, if (type != null) 'type': type};
   }
 }
 
@@ -6622,7 +6614,7 @@ class GoogleCloudRetailV2GcsSource {
   core.Map<core.String, core.dynamic> toJson() {
     final dataSchema = this.dataSchema;
     final inputUris = this.inputUris;
-    return {'dataSchema': ?dataSchema, 'inputUris': ?inputUris};
+    return {if (dataSchema != null) 'dataSchema': dataSchema, if (inputUris != null) 'inputUris': inputUris};
   }
 }
 
@@ -6700,13 +6692,13 @@ class GoogleCloudRetailV2GenerativeQuestionConfig {
     final frequency = this.frequency;
     final generatedQuestion = this.generatedQuestion;
     return {
-      'allowedInConversation': ?allowedInConversation,
-      'catalog': ?catalog,
-      'exampleValues': ?exampleValues,
-      'facet': ?facet,
-      'finalQuestion': ?finalQuestion,
-      'frequency': ?frequency,
-      'generatedQuestion': ?generatedQuestion,
+      if (allowedInConversation != null) 'allowedInConversation': allowedInConversation,
+      if (catalog != null) 'catalog': catalog,
+      if (exampleValues != null) 'exampleValues': exampleValues,
+      if (facet != null) 'facet': facet,
+      if (finalQuestion != null) 'finalQuestion': finalQuestion,
+      if (frequency != null) 'frequency': frequency,
+      if (generatedQuestion != null) 'generatedQuestion': generatedQuestion,
     };
   }
 }
@@ -6753,9 +6745,9 @@ class GoogleCloudRetailV2GenerativeQuestionsFeatureConfig {
     final featureEnabled = this.featureEnabled;
     final minimumProducts = this.minimumProducts;
     return {
-      'catalog': ?catalog,
-      'featureEnabled': ?featureEnabled,
-      'minimumProducts': ?minimumProducts,
+      if (catalog != null) 'catalog': catalog,
+      if (featureEnabled != null) 'featureEnabled': featureEnabled,
+      if (minimumProducts != null) 'minimumProducts': minimumProducts,
     };
   }
 }
@@ -6789,7 +6781,7 @@ class GoogleCloudRetailV2GetDefaultBranchResponse {
     final branch = this.branch;
     final note = this.note;
     final setTime = this.setTime;
-    return {'branch': ?branch, 'note': ?note, 'setTime': ?setTime};
+    return {if (branch != null) 'branch': branch, if (note != null) 'note': note, if (setTime != null) 'setTime': setTime};
   }
 }
 
@@ -6836,7 +6828,7 @@ class GoogleCloudRetailV2Image {
     final height = this.height;
     final uri = this.uri;
     final width = this.width;
-    return {'height': ?height, 'uri': ?uri, 'width': ?width};
+    return {if (height != null) 'height': height, if (uri != null) 'uri': uri, if (width != null) 'width': width};
   }
 }
 
@@ -6875,8 +6867,8 @@ class GoogleCloudRetailV2ImportCompletionDataRequest {
     final inputConfig = this.inputConfig;
     final notificationPubsubTopic = this.notificationPubsubTopic;
     return {
-      'inputConfig': ?inputConfig,
-      'notificationPubsubTopic': ?notificationPubsubTopic,
+      if (inputConfig != null) 'inputConfig': inputConfig,
+      if (notificationPubsubTopic != null) 'notificationPubsubTopic': notificationPubsubTopic,
     };
   }
 }
@@ -6897,7 +6889,7 @@ class GoogleCloudRetailV2ImportErrorsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsPrefix = this.gcsPrefix;
-    return {'gcsPrefix': ?gcsPrefix};
+    return {if (gcsPrefix != null) 'gcsPrefix': gcsPrefix};
   }
 }
 
@@ -6986,12 +6978,12 @@ class GoogleCloudRetailV2ImportProductsRequest {
     final requestId = this.requestId;
     final updateMask = this.updateMask;
     return {
-      'errorsConfig': ?errorsConfig,
-      'inputConfig': ?inputConfig,
-      'notificationPubsubTopic': ?notificationPubsubTopic,
-      'reconciliationMode': ?reconciliationMode,
-      'requestId': ?requestId,
-      'updateMask': ?updateMask,
+      if (errorsConfig != null) 'errorsConfig': errorsConfig,
+      if (inputConfig != null) 'inputConfig': inputConfig,
+      if (notificationPubsubTopic != null) 'notificationPubsubTopic': notificationPubsubTopic,
+      if (reconciliationMode != null) 'reconciliationMode': reconciliationMode,
+      if (requestId != null) 'requestId': requestId,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -7030,7 +7022,7 @@ class GoogleCloudRetailV2ImportUserEventsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final errorsConfig = this.errorsConfig;
     final inputConfig = this.inputConfig;
-    return {'errorsConfig': ?errorsConfig, 'inputConfig': ?inputConfig};
+    return {if (errorsConfig != null) 'errorsConfig': errorsConfig, if (inputConfig != null) 'inputConfig': inputConfig};
   }
 }
 
@@ -7112,11 +7104,11 @@ class GoogleCloudRetailV2IntentClassificationConfig {
     final inlineSource = this.inlineSource;
     final modelPreamble = this.modelPreamble;
     return {
-      'blocklistKeywords': ?blocklistKeywords,
-      'disabledIntentTypes': ?disabledIntentTypes,
-      'example': ?example,
-      'inlineSource': ?inlineSource,
-      'modelPreamble': ?modelPreamble,
+      if (blocklistKeywords != null) 'blocklistKeywords': blocklistKeywords,
+      if (disabledIntentTypes != null) 'disabledIntentTypes': disabledIntentTypes,
+      if (example != null) 'example': example,
+      if (inlineSource != null) 'inlineSource': inlineSource,
+      if (modelPreamble != null) 'modelPreamble': modelPreamble,
     };
   }
 }
@@ -7167,10 +7159,10 @@ class GoogleCloudRetailV2IntentClassificationConfigExample {
     final query = this.query;
     final reason = this.reason;
     return {
-      'classifiedPositive': ?classifiedPositive,
-      'intentType': ?intentType,
-      'query': ?query,
-      'reason': ?reason,
+      if (classifiedPositive != null) 'classifiedPositive': classifiedPositive,
+      if (intentType != null) 'intentType': intentType,
+      if (query != null) 'query': query,
+      if (reason != null) 'reason': reason,
     };
   }
 }
@@ -7216,9 +7208,9 @@ class GoogleCloudRetailV2IntentClassificationConfigInlineForceIntent {
     final operation = this.operation;
     final query = this.query;
     return {
-      'intentType': ?intentType,
-      'operation': ?operation,
-      'query': ?query,
+      if (intentType != null) 'intentType': intentType,
+      if (operation != null) 'operation': operation,
+      if (query != null) 'query': query,
     };
   }
 }
@@ -7250,7 +7242,7 @@ class GoogleCloudRetailV2IntentClassificationConfigInlineSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final inlineForceIntents = this.inlineForceIntents;
-    return {'inlineForceIntents': ?inlineForceIntents};
+    return {if (inlineForceIntents != null) 'inlineForceIntents': inlineForceIntents};
   }
 }
 
@@ -7289,10 +7281,10 @@ class GoogleCloudRetailV2Interval {
     final maximum = this.maximum;
     final minimum = this.minimum;
     return {
-      'exclusiveMaximum': ?exclusiveMaximum,
-      'exclusiveMinimum': ?exclusiveMinimum,
-      'maximum': ?maximum,
-      'minimum': ?minimum,
+      if (exclusiveMaximum != null) 'exclusiveMaximum': exclusiveMaximum,
+      if (exclusiveMinimum != null) 'exclusiveMinimum': exclusiveMinimum,
+      if (maximum != null) 'maximum': maximum,
+      if (minimum != null) 'minimum': minimum,
     };
   }
 }
@@ -7325,7 +7317,7 @@ class GoogleCloudRetailV2ListCatalogsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final catalogs = this.catalogs;
     final nextPageToken = this.nextPageToken;
-    return {'catalogs': ?catalogs, 'nextPageToken': ?nextPageToken};
+    return {if (catalogs != null) 'catalogs': catalogs, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7354,7 +7346,7 @@ class GoogleCloudRetailV2ListControlsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final controls = this.controls;
     final nextPageToken = this.nextPageToken;
-    return {'controls': ?controls, 'nextPageToken': ?nextPageToken};
+    return {if (controls != null) 'controls': controls, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7384,7 +7376,7 @@ class GoogleCloudRetailV2ListGenerativeQuestionConfigsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final generativeQuestionConfigs = this.generativeQuestionConfigs;
-    return {'generativeQuestionConfigs': ?generativeQuestionConfigs};
+    return {if (generativeQuestionConfigs != null) 'generativeQuestionConfigs': generativeQuestionConfigs};
   }
 }
 
@@ -7413,7 +7405,7 @@ class GoogleCloudRetailV2ListModelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final models = this.models;
     final nextPageToken = this.nextPageToken;
-    return {'models': ?models, 'nextPageToken': ?nextPageToken};
+    return {if (models != null) 'models': models, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -7445,7 +7437,7 @@ class GoogleCloudRetailV2ListProductsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final products = this.products;
-    return {'nextPageToken': ?nextPageToken, 'products': ?products};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (products != null) 'products': products};
   }
 }
 
@@ -7477,7 +7469,7 @@ class GoogleCloudRetailV2ListServingConfigsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final servingConfigs = this.servingConfigs;
-    return {'nextPageToken': ?nextPageToken, 'servingConfigs': ?servingConfigs};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (servingConfigs != null) 'servingConfigs': servingConfigs};
   }
 }
 
@@ -7564,10 +7556,10 @@ class GoogleCloudRetailV2LocalInventory {
     final placeId = this.placeId;
     final priceInfo = this.priceInfo;
     return {
-      'attributes': ?attributes,
-      'fulfillmentTypes': ?fulfillmentTypes,
-      'placeId': ?placeId,
-      'priceInfo': ?priceInfo,
+      if (attributes != null) 'attributes': attributes,
+      if (fulfillmentTypes != null) 'fulfillmentTypes': fulfillmentTypes,
+      if (placeId != null) 'placeId': placeId,
+      if (priceInfo != null) 'priceInfo': priceInfo,
     };
   }
 }
@@ -7808,21 +7800,21 @@ class GoogleCloudRetailV2Model {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'dataState': ?dataState,
-      'displayName': ?displayName,
-      'filteringOption': ?filteringOption,
-      'lastTuneTime': ?lastTuneTime,
-      'modelFeaturesConfig': ?modelFeaturesConfig,
-      'name': ?name,
-      'optimizationObjective': ?optimizationObjective,
-      'periodicTuningState': ?periodicTuningState,
-      'servingConfigLists': ?servingConfigLists,
-      'servingState': ?servingState,
-      'trainingState': ?trainingState,
-      'tuningOperation': ?tuningOperation,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (dataState != null) 'dataState': dataState,
+      if (displayName != null) 'displayName': displayName,
+      if (filteringOption != null) 'filteringOption': filteringOption,
+      if (lastTuneTime != null) 'lastTuneTime': lastTuneTime,
+      if (modelFeaturesConfig != null) 'modelFeaturesConfig': modelFeaturesConfig,
+      if (name != null) 'name': name,
+      if (optimizationObjective != null) 'optimizationObjective': optimizationObjective,
+      if (periodicTuningState != null) 'periodicTuningState': periodicTuningState,
+      if (servingConfigLists != null) 'servingConfigLists': servingConfigLists,
+      if (servingState != null) 'servingState': servingState,
+      if (trainingState != null) 'trainingState': trainingState,
+      if (tuningOperation != null) 'tuningOperation': tuningOperation,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7855,7 +7847,7 @@ class GoogleCloudRetailV2ModelFrequentlyBoughtTogetherFeaturesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final contextProductsType = this.contextProductsType;
-    return {'contextProductsType': ?contextProductsType};
+    return {if (contextProductsType != null) 'contextProductsType': contextProductsType};
   }
 }
 
@@ -7882,7 +7874,7 @@ class GoogleCloudRetailV2ModelModelFeaturesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final frequentlyBoughtTogetherConfig = this.frequentlyBoughtTogetherConfig;
-    return {'frequentlyBoughtTogetherConfig': ?frequentlyBoughtTogetherConfig};
+    return {if (frequentlyBoughtTogetherConfig != null) 'frequentlyBoughtTogetherConfig': frequentlyBoughtTogetherConfig};
   }
 }
 
@@ -7905,7 +7897,7 @@ class GoogleCloudRetailV2ModelServingConfigList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final servingConfigIds = this.servingConfigIds;
-    return {'servingConfigIds': ?servingConfigIds};
+    return {if (servingConfigIds != null) 'servingConfigIds': servingConfigIds};
   }
 }
 
@@ -7941,8 +7933,8 @@ class GoogleCloudRetailV2OutputConfig {
     final bigqueryDestination = this.bigqueryDestination;
     final gcsDestination = this.gcsDestination;
     return {
-      'bigqueryDestination': ?bigqueryDestination,
-      'gcsDestination': ?gcsDestination,
+      if (bigqueryDestination != null) 'bigqueryDestination': bigqueryDestination,
+      if (gcsDestination != null) 'gcsDestination': gcsDestination,
     };
   }
 }
@@ -7985,9 +7977,9 @@ class GoogleCloudRetailV2OutputConfigBigQueryDestination {
     final tableIdPrefix = this.tableIdPrefix;
     final tableType = this.tableType;
     return {
-      'datasetId': ?datasetId,
-      'tableIdPrefix': ?tableIdPrefix,
-      'tableType': ?tableType,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (tableIdPrefix != null) 'tableIdPrefix': tableIdPrefix,
+      if (tableType != null) 'tableType': tableType,
     };
   }
 }
@@ -8012,7 +8004,7 @@ class GoogleCloudRetailV2OutputConfigGcsDestination {
 
   core.Map<core.String, core.dynamic> toJson() {
     final outputUriPrefix = this.outputUriPrefix;
-    return {'outputUriPrefix': ?outputUriPrefix};
+    return {if (outputUriPrefix != null) 'outputUriPrefix': outputUriPrefix};
   }
 }
 
@@ -8085,12 +8077,12 @@ class GoogleCloudRetailV2PanelInfo {
     final productDetails = this.productDetails;
     final totalPanels = this.totalPanels;
     return {
-      'attributionToken': ?attributionToken,
-      'displayName': ?displayName,
-      'panelId': ?panelId,
-      'panelPosition': ?panelPosition,
-      'productDetails': ?productDetails,
-      'totalPanels': ?totalPanels,
+      if (attributionToken != null) 'attributionToken': attributionToken,
+      if (displayName != null) 'displayName': displayName,
+      if (panelId != null) 'panelId': panelId,
+      if (panelPosition != null) 'panelPosition': panelPosition,
+      if (productDetails != null) 'productDetails': productDetails,
+      if (totalPanels != null) 'totalPanels': totalPanels,
     };
   }
 }
@@ -8142,7 +8134,7 @@ class GoogleCloudRetailV2PinControlMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final allMatchedPins = this.allMatchedPins;
     final droppedPins = this.droppedPins;
-    return {'allMatchedPins': ?allMatchedPins, 'droppedPins': ?droppedPins};
+    return {if (allMatchedPins != null) 'allMatchedPins': allMatchedPins, if (droppedPins != null) 'droppedPins': droppedPins};
   }
 }
 
@@ -8162,7 +8154,7 @@ class GoogleCloudRetailV2PinControlMetadataProductPins {
 
   core.Map<core.String, core.dynamic> toJson() {
     final productId = this.productId;
-    return {'productId': ?productId};
+    return {if (productId != null) 'productId': productId};
   }
 }
 
@@ -8309,13 +8301,13 @@ class GoogleCloudRetailV2PredictRequest {
     final userEvent = this.userEvent;
     final validateOnly = this.validateOnly;
     return {
-      'filter': ?filter,
-      'labels': ?labels,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'params': ?params,
-      'userEvent': ?userEvent,
-      'validateOnly': ?validateOnly,
+      if (filter != null) 'filter': filter,
+      if (labels != null) 'labels': labels,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (params != null) 'params': params,
+      if (userEvent != null) 'userEvent': userEvent,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -8371,10 +8363,10 @@ class GoogleCloudRetailV2PredictResponse {
     final results = this.results;
     final validateOnly = this.validateOnly;
     return {
-      'attributionToken': ?attributionToken,
-      'missingIds': ?missingIds,
-      'results': ?results,
-      'validateOnly': ?validateOnly,
+      if (attributionToken != null) 'attributionToken': attributionToken,
+      if (missingIds != null) 'missingIds': missingIds,
+      if (results != null) 'results': results,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -8408,7 +8400,7 @@ class GoogleCloudRetailV2PredictResponsePredictionResult {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final metadata = this.metadata;
-    return {'id': ?id, 'metadata': ?metadata};
+    return {if (id != null) 'id': id, if (metadata != null) 'metadata': metadata};
   }
 }
 
@@ -8505,13 +8497,13 @@ class GoogleCloudRetailV2PriceInfo {
     final priceExpireTime = this.priceExpireTime;
     final priceRange = this.priceRange;
     return {
-      'cost': ?cost,
-      'currencyCode': ?currencyCode,
-      'originalPrice': ?originalPrice,
-      'price': ?price,
-      'priceEffectiveTime': ?priceEffectiveTime,
-      'priceExpireTime': ?priceExpireTime,
-      'priceRange': ?priceRange,
+      if (cost != null) 'cost': cost,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (originalPrice != null) 'originalPrice': originalPrice,
+      if (price != null) 'price': price,
+      if (priceEffectiveTime != null) 'priceEffectiveTime': priceEffectiveTime,
+      if (priceExpireTime != null) 'priceExpireTime': priceExpireTime,
+      if (priceRange != null) 'priceRange': priceRange,
     };
   }
 }
@@ -8546,7 +8538,7 @@ class GoogleCloudRetailV2PriceInfoPriceRange {
   core.Map<core.String, core.dynamic> toJson() {
     final originalPrice = this.originalPrice;
     final price = this.price;
-    return {'originalPrice': ?originalPrice, 'price': ?price};
+    return {if (originalPrice != null) 'originalPrice': originalPrice, if (price != null) 'price': price};
   }
 }
 
@@ -9120,40 +9112,40 @@ class GoogleCloudRetailV2Product {
     final uri = this.uri;
     final variants = this.variants;
     return {
-      'attributes': ?attributes,
-      'audience': ?audience,
-      'availability': ?availability,
-      'availableQuantity': ?availableQuantity,
-      'availableTime': ?availableTime,
-      'brands': ?brands,
-      'categories': ?categories,
-      'collectionMemberIds': ?collectionMemberIds,
-      'colorInfo': ?colorInfo,
-      'conditions': ?conditions,
-      'description': ?description,
-      'expireTime': ?expireTime,
-      'fulfillmentInfo': ?fulfillmentInfo,
-      'gtin': ?gtin,
-      'id': ?id,
-      'images': ?images,
-      'languageCode': ?languageCode,
-      'localInventories': ?localInventories,
-      'materials': ?materials,
-      'name': ?name,
-      'patterns': ?patterns,
-      'priceInfo': ?priceInfo,
-      'primaryProductId': ?primaryProductId,
-      'promotions': ?promotions,
-      'publishTime': ?publishTime,
-      'rating': ?rating,
-      'retrievableFields': ?retrievableFields,
-      'sizes': ?sizes,
-      'tags': ?tags,
-      'title': ?title,
-      'ttl': ?ttl,
-      'type': ?type,
-      'uri': ?uri,
-      'variants': ?variants,
+      if (attributes != null) 'attributes': attributes,
+      if (audience != null) 'audience': audience,
+      if (availability != null) 'availability': availability,
+      if (availableQuantity != null) 'availableQuantity': availableQuantity,
+      if (availableTime != null) 'availableTime': availableTime,
+      if (brands != null) 'brands': brands,
+      if (categories != null) 'categories': categories,
+      if (collectionMemberIds != null) 'collectionMemberIds': collectionMemberIds,
+      if (colorInfo != null) 'colorInfo': colorInfo,
+      if (conditions != null) 'conditions': conditions,
+      if (description != null) 'description': description,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (fulfillmentInfo != null) 'fulfillmentInfo': fulfillmentInfo,
+      if (gtin != null) 'gtin': gtin,
+      if (id != null) 'id': id,
+      if (images != null) 'images': images,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (localInventories != null) 'localInventories': localInventories,
+      if (materials != null) 'materials': materials,
+      if (name != null) 'name': name,
+      if (patterns != null) 'patterns': patterns,
+      if (priceInfo != null) 'priceInfo': priceInfo,
+      if (primaryProductId != null) 'primaryProductId': primaryProductId,
+      if (promotions != null) 'promotions': promotions,
+      if (publishTime != null) 'publishTime': publishTime,
+      if (rating != null) 'rating': rating,
+      if (retrievableFields != null) 'retrievableFields': retrievableFields,
+      if (sizes != null) 'sizes': sizes,
+      if (tags != null) 'tags': tags,
+      if (title != null) 'title': title,
+      if (ttl != null) 'ttl': ttl,
+      if (type != null) 'type': type,
+      if (uri != null) 'uri': uri,
+      if (variants != null) 'variants': variants,
     };
   }
 }
@@ -9181,7 +9173,7 @@ class GoogleCloudRetailV2ProductAttributeInterval {
   core.Map<core.String, core.dynamic> toJson() {
     final interval = this.interval;
     final name = this.name;
-    return {'interval': ?interval, 'name': ?name};
+    return {if (interval != null) 'interval': interval, if (name != null) 'name': name};
   }
 }
 
@@ -9208,7 +9200,7 @@ class GoogleCloudRetailV2ProductAttributeValue {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -9248,7 +9240,7 @@ class GoogleCloudRetailV2ProductDetail {
   core.Map<core.String, core.dynamic> toJson() {
     final product = this.product;
     final quantity = this.quantity;
-    return {'product': ?product, 'quantity': ?quantity};
+    return {if (product != null) 'product': product, if (quantity != null) 'quantity': quantity};
   }
 }
 
@@ -9276,7 +9268,7 @@ class GoogleCloudRetailV2ProductInlineSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final products = this.products;
-    return {'products': ?products};
+    return {if (products != null) 'products': products};
   }
 }
 
@@ -9322,9 +9314,9 @@ class GoogleCloudRetailV2ProductInputConfig {
     final gcsSource = this.gcsSource;
     final productInlineSource = this.productInlineSource;
     return {
-      'bigQuerySource': ?bigQuerySource,
-      'gcsSource': ?gcsSource,
-      'productInlineSource': ?productInlineSource,
+      if (bigQuerySource != null) 'bigQuerySource': bigQuerySource,
+      if (gcsSource != null) 'gcsSource': gcsSource,
+      if (productInlineSource != null) 'productInlineSource': productInlineSource,
     };
   }
 }
@@ -9377,8 +9369,8 @@ class GoogleCloudRetailV2ProductLevelConfig {
     final ingestionProductType = this.ingestionProductType;
     final merchantCenterProductIdField = this.merchantCenterProductIdField;
     return {
-      'ingestionProductType': ?ingestionProductType,
-      'merchantCenterProductIdField': ?merchantCenterProductIdField,
+      if (ingestionProductType != null) 'ingestionProductType': ingestionProductType,
+      if (merchantCenterProductIdField != null) 'merchantCenterProductIdField': merchantCenterProductIdField,
     };
   }
 }
@@ -9403,7 +9395,7 @@ class GoogleCloudRetailV2Promotion {
 
   core.Map<core.String, core.dynamic> toJson() {
     final promotionId = this.promotionId;
-    return {'promotionId': ?promotionId};
+    return {if (promotionId != null) 'promotionId': promotionId};
   }
 }
 
@@ -9460,11 +9452,11 @@ class GoogleCloudRetailV2PurchaseTransaction {
     final revenue = this.revenue;
     final tax = this.tax;
     return {
-      'cost': ?cost,
-      'currencyCode': ?currencyCode,
-      'id': ?id,
-      'revenue': ?revenue,
-      'tax': ?tax,
+      if (cost != null) 'cost': cost,
+      if (currencyCode != null) 'currencyCode': currencyCode,
+      if (id != null) 'id': id,
+      if (revenue != null) 'revenue': revenue,
+      if (tax != null) 'tax': tax,
     };
   }
 }
@@ -9510,7 +9502,7 @@ class GoogleCloudRetailV2PurgeProductsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
     final force = this.force;
-    return {'filter': ?filter, 'force': ?force};
+    return {if (filter != null) 'filter': filter, if (force != null) 'force': force};
   }
 }
 
@@ -9551,7 +9543,7 @@ class GoogleCloudRetailV2PurgeUserEventsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
     final force = this.force;
-    return {'filter': ?filter, 'force': ?force};
+    return {if (filter != null) 'filter': filter, if (force != null) 'force': force};
   }
 }
 
@@ -9597,9 +9589,9 @@ class GoogleCloudRetailV2Rating {
     final ratingCount = this.ratingCount;
     final ratingHistogram = this.ratingHistogram;
     return {
-      'averageRating': ?averageRating,
-      'ratingCount': ?ratingCount,
-      'ratingHistogram': ?ratingHistogram,
+      if (averageRating != null) 'averageRating': averageRating,
+      if (ratingCount != null) 'ratingCount': ratingCount,
+      if (ratingHistogram != null) 'ratingHistogram': ratingHistogram,
     };
   }
 }
@@ -9627,7 +9619,7 @@ class GoogleCloudRetailV2RejoinUserEventsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userEventRejoinScope = this.userEventRejoinScope;
-    return {'userEventRejoinScope': ?userEventRejoinScope};
+    return {if (userEventRejoinScope != null) 'userEventRejoinScope': userEventRejoinScope};
   }
 }
 
@@ -9645,7 +9637,7 @@ class GoogleCloudRetailV2RemoveCatalogAttributeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
-    return {'key': ?key};
+    return {if (key != null) 'key': key};
   }
 }
 
@@ -9665,7 +9657,7 @@ class GoogleCloudRetailV2RemoveControlRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlId = this.controlId;
-    return {'controlId': ?controlId};
+    return {if (controlId != null) 'controlId': controlId};
   }
 }
 
@@ -9732,10 +9724,10 @@ class GoogleCloudRetailV2RemoveFulfillmentPlacesRequest {
     final removeTime = this.removeTime;
     final type = this.type;
     return {
-      'allowMissing': ?allowMissing,
-      'placeIds': ?placeIds,
-      'removeTime': ?removeTime,
-      'type': ?type,
+      if (allowMissing != null) 'allowMissing': allowMissing,
+      if (placeIds != null) 'placeIds': placeIds,
+      if (removeTime != null) 'removeTime': removeTime,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -9783,9 +9775,9 @@ class GoogleCloudRetailV2RemoveLocalInventoriesRequest {
     final placeIds = this.placeIds;
     final removeTime = this.removeTime;
     return {
-      'allowMissing': ?allowMissing,
-      'placeIds': ?placeIds,
-      'removeTime': ?removeTime,
+      if (allowMissing != null) 'allowMissing': allowMissing,
+      if (placeIds != null) 'placeIds': placeIds,
+      if (removeTime != null) 'removeTime': removeTime,
     };
   }
 }
@@ -9824,7 +9816,7 @@ class GoogleCloudRetailV2ReplaceCatalogAttributeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final catalogAttribute = this.catalogAttribute;
     final updateMask = this.updateMask;
-    return {'catalogAttribute': ?catalogAttribute, 'updateMask': ?updateMask};
+    return {if (catalogAttribute != null) 'catalogAttribute': catalogAttribute, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -9978,18 +9970,18 @@ class GoogleCloudRetailV2Rule {
     final replacementAction = this.replacementAction;
     final twowaySynonymsAction = this.twowaySynonymsAction;
     return {
-      'boostAction': ?boostAction,
-      'condition': ?condition,
-      'doNotAssociateAction': ?doNotAssociateAction,
-      'filterAction': ?filterAction,
-      'forceReturnFacetAction': ?forceReturnFacetAction,
-      'ignoreAction': ?ignoreAction,
-      'onewaySynonymsAction': ?onewaySynonymsAction,
-      'pinAction': ?pinAction,
-      'redirectAction': ?redirectAction,
-      'removeFacetAction': ?removeFacetAction,
-      'replacementAction': ?replacementAction,
-      'twowaySynonymsAction': ?twowaySynonymsAction,
+      if (boostAction != null) 'boostAction': boostAction,
+      if (condition != null) 'condition': condition,
+      if (doNotAssociateAction != null) 'doNotAssociateAction': doNotAssociateAction,
+      if (filterAction != null) 'filterAction': filterAction,
+      if (forceReturnFacetAction != null) 'forceReturnFacetAction': forceReturnFacetAction,
+      if (ignoreAction != null) 'ignoreAction': ignoreAction,
+      if (onewaySynonymsAction != null) 'onewaySynonymsAction': onewaySynonymsAction,
+      if (pinAction != null) 'pinAction': pinAction,
+      if (redirectAction != null) 'redirectAction': redirectAction,
+      if (removeFacetAction != null) 'removeFacetAction': removeFacetAction,
+      if (replacementAction != null) 'replacementAction': replacementAction,
+      if (twowaySynonymsAction != null) 'twowaySynonymsAction': twowaySynonymsAction,
     };
   }
 }
@@ -10032,7 +10024,7 @@ class GoogleCloudRetailV2RuleBoostAction {
   core.Map<core.String, core.dynamic> toJson() {
     final boost = this.boost;
     final productsFilter = this.productsFilter;
-    return {'boost': ?boost, 'productsFilter': ?productsFilter};
+    return {if (boost != null) 'boost': boost, if (productsFilter != null) 'productsFilter': productsFilter};
   }
 }
 
@@ -10079,9 +10071,9 @@ class GoogleCloudRetailV2RuleDoNotAssociateAction {
     final queryTerms = this.queryTerms;
     final terms = this.terms;
     return {
-      'doNotAssociateTerms': ?doNotAssociateTerms,
-      'queryTerms': ?queryTerms,
-      'terms': ?terms,
+      if (doNotAssociateTerms != null) 'doNotAssociateTerms': doNotAssociateTerms,
+      if (queryTerms != null) 'queryTerms': queryTerms,
+      if (terms != null) 'terms': terms,
     };
   }
 }
@@ -10113,7 +10105,7 @@ class GoogleCloudRetailV2RuleFilterAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
-    return {'filter': ?filter};
+    return {if (filter != null) 'filter': filter};
   }
 }
 
@@ -10160,7 +10152,7 @@ class GoogleCloudRetailV2RuleForceReturnFacetAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final facetPositionAdjustments = this.facetPositionAdjustments;
-    return {'facetPositionAdjustments': ?facetPositionAdjustments};
+    return {if (facetPositionAdjustments != null) 'facetPositionAdjustments': facetPositionAdjustments};
   }
 }
 
@@ -10193,7 +10185,7 @@ class GoogleCloudRetailV2RuleForceReturnFacetActionFacetPositionAdjustment {
   core.Map<core.String, core.dynamic> toJson() {
     final attributeName = this.attributeName;
     final position = this.position;
-    return {'attributeName': ?attributeName, 'position': ?position};
+    return {if (attributeName != null) 'attributeName': attributeName, if (position != null) 'position': position};
   }
 }
 
@@ -10215,7 +10207,7 @@ class GoogleCloudRetailV2RuleIgnoreAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ignoreTerms = this.ignoreTerms;
-    return {'ignoreTerms': ?ignoreTerms};
+    return {if (ignoreTerms != null) 'ignoreTerms': ignoreTerms};
   }
 }
 
@@ -10264,9 +10256,9 @@ class GoogleCloudRetailV2RuleOnewaySynonymsAction {
     final queryTerms = this.queryTerms;
     final synonyms = this.synonyms;
     return {
-      'onewayTerms': ?onewayTerms,
-      'queryTerms': ?queryTerms,
-      'synonyms': ?synonyms,
+      if (onewayTerms != null) 'onewayTerms': onewayTerms,
+      if (queryTerms != null) 'queryTerms': queryTerms,
+      if (synonyms != null) 'synonyms': synonyms,
     };
   }
 }
@@ -10310,7 +10302,7 @@ class GoogleCloudRetailV2RulePinAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pinMap = this.pinMap;
-    return {'pinMap': ?pinMap};
+    return {if (pinMap != null) 'pinMap': pinMap};
   }
 }
 
@@ -10329,7 +10321,7 @@ class GoogleCloudRetailV2RuleRedirectAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final redirectUri = this.redirectUri;
-    return {'redirectUri': ?redirectUri};
+    return {if (redirectUri != null) 'redirectUri': redirectUri};
   }
 }
 
@@ -10361,7 +10353,7 @@ class GoogleCloudRetailV2RuleRemoveFacetAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final attributeNames = this.attributeNames;
-    return {'attributeNames': ?attributeNames};
+    return {if (attributeNames != null) 'attributeNames': attributeNames};
   }
 }
 
@@ -10402,9 +10394,9 @@ class GoogleCloudRetailV2RuleReplacementAction {
     final replacementTerm = this.replacementTerm;
     final term = this.term;
     return {
-      'queryTerms': ?queryTerms,
-      'replacementTerm': ?replacementTerm,
-      'term': ?term,
+      if (queryTerms != null) 'queryTerms': queryTerms,
+      if (replacementTerm != null) 'replacementTerm': replacementTerm,
+      if (term != null) 'term': term,
     };
   }
 }
@@ -10430,7 +10422,7 @@ class GoogleCloudRetailV2RuleTwowaySynonymsAction {
 
   core.Map<core.String, core.dynamic> toJson() {
     final synonyms = this.synonyms;
-    return {'synonyms': ?synonyms};
+    return {if (synonyms != null) 'synonyms': synonyms};
   }
 }
 
@@ -10487,7 +10479,7 @@ class GoogleCloudRetailV2SafetySetting {
     final category = this.category;
     final method = this.method;
     final threshold = this.threshold;
-    return {'category': ?category, 'method': ?method, 'threshold': ?threshold};
+    return {if (category != null) 'category': category, if (method != null) 'method': method, if (threshold != null) 'threshold': threshold};
   }
 }
 
@@ -10913,33 +10905,33 @@ class GoogleCloudRetailV2SearchRequest {
     final variantRollupKeys = this.variantRollupKeys;
     final visitorId = this.visitorId;
     return {
-      'boostSpec': ?boostSpec,
-      'branch': ?branch,
-      'canonicalFilter': ?canonicalFilter,
-      'conversationalSearchSpec': ?conversationalSearchSpec,
-      'dynamicFacetSpec': ?dynamicFacetSpec,
-      'entity': ?entity,
-      'facetSpecs': ?facetSpecs,
-      'filter': ?filter,
-      'labels': ?labels,
-      'languageCode': ?languageCode,
-      'offset': ?offset,
-      'orderBy': ?orderBy,
-      'pageCategories': ?pageCategories,
-      'pageSize': ?pageSize,
-      'pageToken': ?pageToken,
-      'personalizationSpec': ?personalizationSpec,
-      'placeId': ?placeId,
-      'query': ?query,
-      'queryExpansionSpec': ?queryExpansionSpec,
-      'regionCode': ?regionCode,
-      'searchMode': ?searchMode,
-      'spellCorrectionSpec': ?spellCorrectionSpec,
-      'tileNavigationSpec': ?tileNavigationSpec,
-      'userAttributes': ?userAttributes,
-      'userInfo': ?userInfo,
-      'variantRollupKeys': ?variantRollupKeys,
-      'visitorId': ?visitorId,
+      if (boostSpec != null) 'boostSpec': boostSpec,
+      if (branch != null) 'branch': branch,
+      if (canonicalFilter != null) 'canonicalFilter': canonicalFilter,
+      if (conversationalSearchSpec != null) 'conversationalSearchSpec': conversationalSearchSpec,
+      if (dynamicFacetSpec != null) 'dynamicFacetSpec': dynamicFacetSpec,
+      if (entity != null) 'entity': entity,
+      if (facetSpecs != null) 'facetSpecs': facetSpecs,
+      if (filter != null) 'filter': filter,
+      if (labels != null) 'labels': labels,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (offset != null) 'offset': offset,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (pageCategories != null) 'pageCategories': pageCategories,
+      if (pageSize != null) 'pageSize': pageSize,
+      if (pageToken != null) 'pageToken': pageToken,
+      if (personalizationSpec != null) 'personalizationSpec': personalizationSpec,
+      if (placeId != null) 'placeId': placeId,
+      if (query != null) 'query': query,
+      if (queryExpansionSpec != null) 'queryExpansionSpec': queryExpansionSpec,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (searchMode != null) 'searchMode': searchMode,
+      if (spellCorrectionSpec != null) 'spellCorrectionSpec': spellCorrectionSpec,
+      if (tileNavigationSpec != null) 'tileNavigationSpec': tileNavigationSpec,
+      if (userAttributes != null) 'userAttributes': userAttributes,
+      if (userInfo != null) 'userInfo': userInfo,
+      if (variantRollupKeys != null) 'variantRollupKeys': variantRollupKeys,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -10983,8 +10975,8 @@ class GoogleCloudRetailV2SearchRequestBoostSpec {
     final conditionBoostSpecs = this.conditionBoostSpecs;
     final skipBoostSpecValidation = this.skipBoostSpecValidation;
     return {
-      'conditionBoostSpecs': ?conditionBoostSpecs,
-      'skipBoostSpecValidation': ?skipBoostSpecValidation,
+      if (conditionBoostSpecs != null) 'conditionBoostSpecs': conditionBoostSpecs,
+      if (skipBoostSpecValidation != null) 'skipBoostSpecValidation': skipBoostSpecValidation,
     };
   }
 }
@@ -11030,7 +11022,7 @@ class GoogleCloudRetailV2SearchRequestBoostSpecConditionBoostSpec {
   core.Map<core.String, core.dynamic> toJson() {
     final boost = this.boost;
     final condition = this.condition;
-    return {'boost': ?boost, 'condition': ?condition};
+    return {if (boost != null) 'boost': boost, if (condition != null) 'condition': condition};
   }
 }
 
@@ -11085,9 +11077,9 @@ class GoogleCloudRetailV2SearchRequestConversationalSearchSpec {
     final followupConversationRequested = this.followupConversationRequested;
     final userAnswer = this.userAnswer;
     return {
-      'conversationId': ?conversationId,
-      'followupConversationRequested': ?followupConversationRequested,
-      'userAnswer': ?userAnswer,
+      if (conversationId != null) 'conversationId': conversationId,
+      if (followupConversationRequested != null) 'followupConversationRequested': followupConversationRequested,
+      if (userAnswer != null) 'userAnswer': userAnswer,
     };
   }
 }
@@ -11129,7 +11121,7 @@ class GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswer {
   core.Map<core.String, core.dynamic> toJson() {
     final selectedAnswer = this.selectedAnswer;
     final textAnswer = this.textAnswer;
-    return {'selectedAnswer': ?selectedAnswer, 'textAnswer': ?textAnswer};
+    return {if (selectedAnswer != null) 'selectedAnswer': selectedAnswer, if (textAnswer != null) 'textAnswer': textAnswer};
   }
 }
 
@@ -11171,8 +11163,8 @@ class GoogleCloudRetailV2SearchRequestConversationalSearchSpecUserAnswerSelected
     final productAttributeValue = this.productAttributeValue;
     final productAttributeValues = this.productAttributeValues;
     return {
-      'productAttributeValue': ?productAttributeValue,
-      'productAttributeValues': ?productAttributeValues,
+      if (productAttributeValue != null) 'productAttributeValue': productAttributeValue,
+      if (productAttributeValues != null) 'productAttributeValues': productAttributeValues,
     };
   }
 }
@@ -11195,7 +11187,7 @@ class GoogleCloudRetailV2SearchRequestDynamicFacetSpec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -11284,10 +11276,10 @@ class GoogleCloudRetailV2SearchRequestFacetSpec {
     final facetKey = this.facetKey;
     final limit = this.limit;
     return {
-      'enableDynamicPosition': ?enableDynamicPosition,
-      'excludedFilterKeys': ?excludedFilterKeys,
-      'facetKey': ?facetKey,
-      'limit': ?limit,
+      if (enableDynamicPosition != null) 'enableDynamicPosition': enableDynamicPosition,
+      if (excludedFilterKeys != null) 'excludedFilterKeys': excludedFilterKeys,
+      if (facetKey != null) 'facetKey': facetKey,
+      if (limit != null) 'limit': limit,
     };
   }
 }
@@ -11435,15 +11427,15 @@ class GoogleCloudRetailV2SearchRequestFacetSpecFacetKey {
     final restrictedValues = this.restrictedValues;
     final returnMinMax = this.returnMinMax;
     return {
-      'caseInsensitive': ?caseInsensitive,
-      'contains': ?contains,
-      'intervals': ?intervals,
-      'key': ?key,
-      'orderBy': ?orderBy,
-      'prefixes': ?prefixes,
-      'query': ?query,
-      'restrictedValues': ?restrictedValues,
-      'returnMinMax': ?returnMinMax,
+      if (caseInsensitive != null) 'caseInsensitive': caseInsensitive,
+      if (contains != null) 'contains': contains,
+      if (intervals != null) 'intervals': intervals,
+      if (key != null) 'key': key,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (prefixes != null) 'prefixes': prefixes,
+      if (query != null) 'query': query,
+      if (restrictedValues != null) 'restrictedValues': restrictedValues,
+      if (returnMinMax != null) 'returnMinMax': returnMinMax,
     };
   }
 }
@@ -11466,7 +11458,7 @@ class GoogleCloudRetailV2SearchRequestPersonalizationSpec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -11506,8 +11498,8 @@ class GoogleCloudRetailV2SearchRequestQueryExpansionSpec {
     final condition = this.condition;
     final pinUnexpandedResults = this.pinUnexpandedResults;
     return {
-      'condition': ?condition,
-      'pinUnexpandedResults': ?pinUnexpandedResults,
+      if (condition != null) 'condition': condition,
+      if (pinUnexpandedResults != null) 'pinUnexpandedResults': pinUnexpandedResults,
     };
   }
 }
@@ -11535,7 +11527,7 @@ class GoogleCloudRetailV2SearchRequestSpellCorrectionSpec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final mode = this.mode;
-    return {'mode': ?mode};
+    return {if (mode != null) 'mode': mode};
   }
 }
 
@@ -11576,8 +11568,8 @@ class GoogleCloudRetailV2SearchRequestTileNavigationSpec {
     final appliedTiles = this.appliedTiles;
     final tileNavigationRequested = this.tileNavigationRequested;
     return {
-      'appliedTiles': ?appliedTiles,
-      'tileNavigationRequested': ?tileNavigationRequested,
+      if (appliedTiles != null) 'appliedTiles': appliedTiles,
+      if (tileNavigationRequested != null) 'tileNavigationRequested': tileNavigationRequested,
     };
   }
 }
@@ -11758,20 +11750,20 @@ class GoogleCloudRetailV2SearchResponse {
     final tileNavigationResult = this.tileNavigationResult;
     final totalSize = this.totalSize;
     return {
-      'appliedControls': ?appliedControls,
-      'attributionToken': ?attributionToken,
-      'conversationalSearchResult': ?conversationalSearchResult,
-      'correctedQuery': ?correctedQuery,
-      'experimentInfo': ?experimentInfo,
-      'facets': ?facets,
-      'invalidConditionBoostSpecs': ?invalidConditionBoostSpecs,
-      'nextPageToken': ?nextPageToken,
-      'pinControlMetadata': ?pinControlMetadata,
-      'queryExpansionInfo': ?queryExpansionInfo,
-      'redirectUri': ?redirectUri,
-      'results': ?results,
-      'tileNavigationResult': ?tileNavigationResult,
-      'totalSize': ?totalSize,
+      if (appliedControls != null) 'appliedControls': appliedControls,
+      if (attributionToken != null) 'attributionToken': attributionToken,
+      if (conversationalSearchResult != null) 'conversationalSearchResult': conversationalSearchResult,
+      if (correctedQuery != null) 'correctedQuery': correctedQuery,
+      if (experimentInfo != null) 'experimentInfo': experimentInfo,
+      if (facets != null) 'facets': facets,
+      if (invalidConditionBoostSpecs != null) 'invalidConditionBoostSpecs': invalidConditionBoostSpecs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (pinControlMetadata != null) 'pinControlMetadata': pinControlMetadata,
+      if (queryExpansionInfo != null) 'queryExpansionInfo': queryExpansionInfo,
+      if (redirectUri != null) 'redirectUri': redirectUri,
+      if (results != null) 'results': results,
+      if (tileNavigationResult != null) 'tileNavigationResult': tileNavigationResult,
+      if (totalSize != null) 'totalSize': totalSize,
     };
   }
 }
@@ -11876,12 +11868,12 @@ class GoogleCloudRetailV2SearchResponseConversationalSearchResult {
     final refinedQuery = this.refinedQuery;
     final suggestedAnswers = this.suggestedAnswers;
     return {
-      'additionalFilter': ?additionalFilter,
-      'additionalFilters': ?additionalFilters,
-      'conversationId': ?conversationId,
-      'followupQuestion': ?followupQuestion,
-      'refinedQuery': ?refinedQuery,
-      'suggestedAnswers': ?suggestedAnswers,
+      if (additionalFilter != null) 'additionalFilter': additionalFilter,
+      if (additionalFilters != null) 'additionalFilters': additionalFilters,
+      if (conversationId != null) 'conversationId': conversationId,
+      if (followupQuestion != null) 'followupQuestion': followupQuestion,
+      if (refinedQuery != null) 'refinedQuery': refinedQuery,
+      if (suggestedAnswers != null) 'suggestedAnswers': suggestedAnswers,
     };
   }
 }
@@ -11911,7 +11903,7 @@ class GoogleCloudRetailV2SearchResponseConversationalSearchResultAdditionalFilte
 
   core.Map<core.String, core.dynamic> toJson() {
     final productAttributeValue = this.productAttributeValue;
-    return {'productAttributeValue': ?productAttributeValue};
+    return {if (productAttributeValue != null) 'productAttributeValue': productAttributeValue};
   }
 }
 
@@ -11940,7 +11932,7 @@ class GoogleCloudRetailV2SearchResponseConversationalSearchResultSuggestedAnswer
 
   core.Map<core.String, core.dynamic> toJson() {
     final productAttributeValue = this.productAttributeValue;
-    return {'productAttributeValue': ?productAttributeValue};
+    return {if (productAttributeValue != null) 'productAttributeValue': productAttributeValue};
   }
 }
 
@@ -11981,7 +11973,7 @@ class GoogleCloudRetailV2SearchResponseFacet {
     final dynamicFacet = this.dynamicFacet;
     final key = this.key;
     final values = this.values;
-    return {'dynamicFacet': ?dynamicFacet, 'key': ?key, 'values': ?values};
+    return {if (dynamicFacet != null) 'dynamicFacet': dynamicFacet, if (key != null) 'key': key, if (values != null) 'values': values};
   }
 }
 
@@ -12036,11 +12028,11 @@ class GoogleCloudRetailV2SearchResponseFacetFacetValue {
     final minValue = this.minValue;
     final value = this.value;
     return {
-      'count': ?count,
-      'interval': ?interval,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-      'value': ?value,
+      if (count != null) 'count': count,
+      if (interval != null) 'interval': interval,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -12072,8 +12064,8 @@ class GoogleCloudRetailV2SearchResponseQueryExpansionInfo {
     final expandedQuery = this.expandedQuery;
     final pinnedResultCount = this.pinnedResultCount;
     return {
-      'expandedQuery': ?expandedQuery,
-      'pinnedResultCount': ?pinnedResultCount,
+      if (expandedQuery != null) 'expandedQuery': expandedQuery,
+      if (pinnedResultCount != null) 'pinnedResultCount': pinnedResultCount,
     };
   }
 }
@@ -12188,13 +12180,13 @@ class GoogleCloudRetailV2SearchResponseSearchResult {
     final product = this.product;
     final variantRollupValues = this.variantRollupValues;
     return {
-      'id': ?id,
-      'matchingVariantCount': ?matchingVariantCount,
-      'matchingVariantFields': ?matchingVariantFields,
-      'modelScores': ?modelScores,
-      'personalLabels': ?personalLabels,
-      'product': ?product,
-      'variantRollupValues': ?variantRollupValues,
+      if (id != null) 'id': id,
+      if (matchingVariantCount != null) 'matchingVariantCount': matchingVariantCount,
+      if (matchingVariantFields != null) 'matchingVariantFields': matchingVariantFields,
+      if (modelScores != null) 'modelScores': modelScores,
+      if (personalLabels != null) 'personalLabels': personalLabels,
+      if (product != null) 'product': product,
+      if (variantRollupValues != null) 'variantRollupValues': variantRollupValues,
     };
   }
 }
@@ -12220,7 +12212,7 @@ class GoogleCloudRetailV2SearchResponseTileNavigationResult {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tiles = this.tiles;
-    return {'tiles': ?tiles};
+    return {if (tiles != null) 'tiles': tiles};
   }
 }
 
@@ -12496,26 +12488,26 @@ class GoogleCloudRetailV2ServingConfig {
     final solutionTypes = this.solutionTypes;
     final twowaySynonymsControlIds = this.twowaySynonymsControlIds;
     return {
-      'boostControlIds': ?boostControlIds,
-      'displayName': ?displayName,
-      'diversityLevel': ?diversityLevel,
-      'diversityType': ?diversityType,
-      'doNotAssociateControlIds': ?doNotAssociateControlIds,
-      'dynamicFacetSpec': ?dynamicFacetSpec,
-      'enableCategoryFilterLevel': ?enableCategoryFilterLevel,
-      'facetControlIds': ?facetControlIds,
-      'filterControlIds': ?filterControlIds,
-      'ignoreControlIds': ?ignoreControlIds,
-      'ignoreRecsDenylist': ?ignoreRecsDenylist,
-      'modelId': ?modelId,
-      'name': ?name,
-      'onewaySynonymsControlIds': ?onewaySynonymsControlIds,
-      'personalizationSpec': ?personalizationSpec,
-      'priceRerankingLevel': ?priceRerankingLevel,
-      'redirectControlIds': ?redirectControlIds,
-      'replacementControlIds': ?replacementControlIds,
-      'solutionTypes': ?solutionTypes,
-      'twowaySynonymsControlIds': ?twowaySynonymsControlIds,
+      if (boostControlIds != null) 'boostControlIds': boostControlIds,
+      if (displayName != null) 'displayName': displayName,
+      if (diversityLevel != null) 'diversityLevel': diversityLevel,
+      if (diversityType != null) 'diversityType': diversityType,
+      if (doNotAssociateControlIds != null) 'doNotAssociateControlIds': doNotAssociateControlIds,
+      if (dynamicFacetSpec != null) 'dynamicFacetSpec': dynamicFacetSpec,
+      if (enableCategoryFilterLevel != null) 'enableCategoryFilterLevel': enableCategoryFilterLevel,
+      if (facetControlIds != null) 'facetControlIds': facetControlIds,
+      if (filterControlIds != null) 'filterControlIds': filterControlIds,
+      if (ignoreControlIds != null) 'ignoreControlIds': ignoreControlIds,
+      if (ignoreRecsDenylist != null) 'ignoreRecsDenylist': ignoreRecsDenylist,
+      if (modelId != null) 'modelId': modelId,
+      if (name != null) 'name': name,
+      if (onewaySynonymsControlIds != null) 'onewaySynonymsControlIds': onewaySynonymsControlIds,
+      if (personalizationSpec != null) 'personalizationSpec': personalizationSpec,
+      if (priceRerankingLevel != null) 'priceRerankingLevel': priceRerankingLevel,
+      if (redirectControlIds != null) 'redirectControlIds': redirectControlIds,
+      if (replacementControlIds != null) 'replacementControlIds': replacementControlIds,
+      if (solutionTypes != null) 'solutionTypes': solutionTypes,
+      if (twowaySynonymsControlIds != null) 'twowaySynonymsControlIds': twowaySynonymsControlIds,
     };
   }
 }
@@ -12559,7 +12551,7 @@ class GoogleCloudRetailV2SetDefaultBranchRequest {
     final branchId = this.branchId;
     final force = this.force;
     final note = this.note;
-    return {'branchId': ?branchId, 'force': ?force, 'note': ?note};
+    return {if (branchId != null) 'branchId': branchId, if (force != null) 'force': force, if (note != null) 'note': note};
   }
 }
 
@@ -12645,10 +12637,10 @@ class GoogleCloudRetailV2SetInventoryRequest {
     final setMask = this.setMask;
     final setTime = this.setTime;
     return {
-      'allowMissing': ?allowMissing,
-      'inventory': ?inventory,
-      'setMask': ?setMask,
-      'setTime': ?setTime,
+      if (allowMissing != null) 'allowMissing': allowMissing,
+      if (inventory != null) 'inventory': inventory,
+      if (setMask != null) 'setMask': setMask,
+      if (setTime != null) 'setTime': setTime,
     };
   }
 }
@@ -12669,7 +12661,7 @@ class GoogleCloudRetailV2StringList {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -12717,9 +12709,9 @@ class GoogleCloudRetailV2Tile {
     final productAttributeValue = this.productAttributeValue;
     final representativeProductId = this.representativeProductId;
     return {
-      'productAttributeInterval': ?productAttributeInterval,
-      'productAttributeValue': ?productAttributeValue,
-      'representativeProductId': ?representativeProductId,
+      if (productAttributeInterval != null) 'productAttributeInterval': productAttributeInterval,
+      if (productAttributeValue != null) 'productAttributeValue': productAttributeValue,
+      if (representativeProductId != null) 'representativeProductId': representativeProductId,
     };
   }
 }
@@ -12764,8 +12756,8 @@ class GoogleCloudRetailV2UpdateGenerativeQuestionConfigRequest {
     final generativeQuestionConfig = this.generativeQuestionConfig;
     final updateMask = this.updateMask;
     return {
-      'generativeQuestionConfig': ?generativeQuestionConfig,
-      'updateMask': ?updateMask,
+      if (generativeQuestionConfig != null) 'generativeQuestionConfig': generativeQuestionConfig,
+      if (updateMask != null) 'updateMask': updateMask,
     };
   }
 }
@@ -13095,28 +13087,28 @@ class GoogleCloudRetailV2UserEvent {
     final userInfo = this.userInfo;
     final visitorId = this.visitorId;
     return {
-      'attributes': ?attributes,
-      'attributionToken': ?attributionToken,
-      'cartId': ?cartId,
-      'completionDetail': ?completionDetail,
-      'entity': ?entity,
-      'eventTime': ?eventTime,
-      'eventType': ?eventType,
-      'experimentIds': ?experimentIds,
-      'filter': ?filter,
-      'offset': ?offset,
-      'orderBy': ?orderBy,
-      'pageCategories': ?pageCategories,
-      'pageViewId': ?pageViewId,
-      'panels': ?panels,
-      'productDetails': ?productDetails,
-      'purchaseTransaction': ?purchaseTransaction,
-      'referrerUri': ?referrerUri,
-      'searchQuery': ?searchQuery,
-      'sessionId': ?sessionId,
-      'uri': ?uri,
-      'userInfo': ?userInfo,
-      'visitorId': ?visitorId,
+      if (attributes != null) 'attributes': attributes,
+      if (attributionToken != null) 'attributionToken': attributionToken,
+      if (cartId != null) 'cartId': cartId,
+      if (completionDetail != null) 'completionDetail': completionDetail,
+      if (entity != null) 'entity': entity,
+      if (eventTime != null) 'eventTime': eventTime,
+      if (eventType != null) 'eventType': eventType,
+      if (experimentIds != null) 'experimentIds': experimentIds,
+      if (filter != null) 'filter': filter,
+      if (offset != null) 'offset': offset,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (pageCategories != null) 'pageCategories': pageCategories,
+      if (pageViewId != null) 'pageViewId': pageViewId,
+      if (panels != null) 'panels': panels,
+      if (productDetails != null) 'productDetails': productDetails,
+      if (purchaseTransaction != null) 'purchaseTransaction': purchaseTransaction,
+      if (referrerUri != null) 'referrerUri': referrerUri,
+      if (searchQuery != null) 'searchQuery': searchQuery,
+      if (sessionId != null) 'sessionId': sessionId,
+      if (uri != null) 'uri': uri,
+      if (userInfo != null) 'userInfo': userInfo,
+      if (visitorId != null) 'visitorId': visitorId,
     };
   }
 }
@@ -13145,7 +13137,7 @@ class GoogleCloudRetailV2UserEventInlineSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final userEvents = this.userEvents;
-    return {'userEvents': ?userEvents};
+    return {if (userEvents != null) 'userEvents': userEvents};
   }
 }
 
@@ -13197,9 +13189,9 @@ class GoogleCloudRetailV2UserEventInputConfig {
     final gcsSource = this.gcsSource;
     final userEventInlineSource = this.userEventInlineSource;
     return {
-      'bigQuerySource': ?bigQuerySource,
-      'gcsSource': ?gcsSource,
-      'userEventInlineSource': ?userEventInlineSource,
+      if (bigQuerySource != null) 'bigQuerySource': bigQuerySource,
+      if (gcsSource != null) 'gcsSource': gcsSource,
+      if (userEventInlineSource != null) 'userEventInlineSource': userEventInlineSource,
     };
   }
 }
@@ -13265,10 +13257,10 @@ class GoogleCloudRetailV2UserInfo {
     final userAgent = this.userAgent;
     final userId = this.userId;
     return {
-      'directUserRequest': ?directUserRequest,
-      'ipAddress': ?ipAddress,
-      'userAgent': ?userAgent,
-      'userId': ?userId,
+      if (directUserRequest != null) 'directUserRequest': directUserRequest,
+      if (ipAddress != null) 'ipAddress': ipAddress,
+      if (userAgent != null) 'userAgent': userAgent,
+      if (userId != null) 'userId': userId,
     };
   }
 }
@@ -13315,9 +13307,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -13397,11 +13389,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }

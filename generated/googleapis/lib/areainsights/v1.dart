@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Places Aggregate API.
@@ -103,7 +103,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1:computeInsights';
@@ -153,7 +153,7 @@ class Circle {
     final latLng = this.latLng;
     final place = this.place;
     final radius = this.radius;
-    return {'latLng': ?latLng, 'place': ?place, 'radius': ?radius};
+    return {if (latLng != null) 'latLng': latLng, if (place != null) 'place': place, if (radius != null) 'radius': radius};
   }
 }
 
@@ -188,7 +188,7 @@ class ComputeInsightsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
     final insights = this.insights;
-    return {'filter': ?filter, 'insights': ?insights};
+    return {if (filter != null) 'filter': filter, if (insights != null) 'insights': insights};
   }
 }
 
@@ -217,7 +217,7 @@ class ComputeInsightsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final placeInsights = this.placeInsights;
-    return {'count': ?count, 'placeInsights': ?placeInsights};
+    return {if (count != null) 'count': count, if (placeInsights != null) 'placeInsights': placeInsights};
   }
 }
 
@@ -241,7 +241,7 @@ class CustomArea {
 
   core.Map<core.String, core.dynamic> toJson() {
     final polygon = this.polygon;
-    return {'polygon': ?polygon};
+    return {if (polygon != null) 'polygon': polygon};
   }
 }
 
@@ -323,11 +323,11 @@ class Filter {
     final ratingFilter = this.ratingFilter;
     final typeFilter = this.typeFilter;
     return {
-      'locationFilter': ?locationFilter,
-      'operatingStatus': ?operatingStatus,
-      'priceLevels': ?priceLevels,
-      'ratingFilter': ?ratingFilter,
-      'typeFilter': ?typeFilter,
+      if (locationFilter != null) 'locationFilter': locationFilter,
+      if (operatingStatus != null) 'operatingStatus': operatingStatus,
+      if (priceLevels != null) 'priceLevels': priceLevels,
+      if (ratingFilter != null) 'ratingFilter': ratingFilter,
+      if (typeFilter != null) 'typeFilter': typeFilter,
     };
   }
 }
@@ -377,7 +377,7 @@ class LocationFilter {
     final circle = this.circle;
     final customArea = this.customArea;
     final region = this.region;
-    return {'circle': ?circle, 'customArea': ?customArea, 'region': ?region};
+    return {if (circle != null) 'circle': circle, if (customArea != null) 'customArea': customArea, if (region != null) 'region': region};
   }
 }
 
@@ -397,7 +397,7 @@ class PlaceInsight {
 
   core.Map<core.String, core.dynamic> toJson() {
     final place = this.place;
-    return {'place': ?place};
+    return {if (place != null) 'place': place};
   }
 }
 
@@ -428,7 +428,7 @@ class Polygon {
 
   core.Map<core.String, core.dynamic> toJson() {
     final coordinates = this.coordinates;
-    return {'coordinates': ?coordinates};
+    return {if (coordinates != null) 'coordinates': coordinates};
   }
 }
 
@@ -461,7 +461,7 @@ class RatingFilter {
   core.Map<core.String, core.dynamic> toJson() {
     final maxRating = this.maxRating;
     final minRating = this.minRating;
-    return {'maxRating': ?maxRating, 'minRating': ?minRating};
+    return {if (maxRating != null) 'maxRating': maxRating, if (minRating != null) 'minRating': minRating};
   }
 }
 
@@ -484,7 +484,7 @@ class Region {
 
   core.Map<core.String, core.dynamic> toJson() {
     final place = this.place;
-    return {'place': ?place};
+    return {if (place != null) 'place': place};
   }
 }
 
@@ -559,10 +559,10 @@ class TypeFilter {
     final includedPrimaryTypes = this.includedPrimaryTypes;
     final includedTypes = this.includedTypes;
     return {
-      'excludedPrimaryTypes': ?excludedPrimaryTypes,
-      'excludedTypes': ?excludedTypes,
-      'includedPrimaryTypes': ?includedPrimaryTypes,
-      'includedTypes': ?includedTypes,
+      if (excludedPrimaryTypes != null) 'excludedPrimaryTypes': excludedPrimaryTypes,
+      if (excludedTypes != null) 'excludedTypes': excludedTypes,
+      if (includedPrimaryTypes != null) 'includedPrimaryTypes': includedPrimaryTypes,
+      if (includedTypes != null) 'includedTypes': includedTypes,
     };
   }
 }

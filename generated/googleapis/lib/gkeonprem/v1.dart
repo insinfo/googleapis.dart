@@ -46,13 +46,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class GKEOnPremApi {
@@ -121,7 +121,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -184,11 +184,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -260,14 +260,10 @@ class ProjectsLocationsBareMetalAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowPreflightFailure': ?allowPreflightFailure == null
-          ? null
-          : ['${allowPreflightFailure}'],
-      'bareMetalAdminClusterId': ?bareMetalAdminClusterId == null
-          ? null
-          : [bareMetalAdminClusterId],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowPreflightFailure != null) 'allowPreflightFailure': ['${allowPreflightFailure}'],
+      if (bareMetalAdminClusterId != null) 'bareMetalAdminClusterId': [bareMetalAdminClusterId],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -315,7 +311,7 @@ class ProjectsLocationsBareMetalAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -374,9 +370,9 @@ class ProjectsLocationsBareMetalAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -433,10 +429,8 @@ class ProjectsLocationsBareMetalAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -499,11 +493,11 @@ class ProjectsLocationsBareMetalAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -558,9 +552,9 @@ class ProjectsLocationsBareMetalAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -602,10 +596,8 @@ class ProjectsLocationsBareMetalAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'upgradeConfig.clusterName': ?upgradeConfig_clusterName == null
-          ? null
-          : [upgradeConfig_clusterName],
-      'fields': ?$fields == null ? null : [$fields],
+      if (upgradeConfig_clusterName != null) 'upgradeConfig.clusterName': [upgradeConfig_clusterName],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -656,7 +648,7 @@ class ProjectsLocationsBareMetalAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -705,7 +697,7 @@ class ProjectsLocationsBareMetalAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -775,11 +767,11 @@ class ProjectsLocationsBareMetalAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'ignoreErrors': ?ignoreErrors == null ? null : ['${ignoreErrors}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (ignoreErrors != null) 'ignoreErrors': ['${ignoreErrors}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenroll';
@@ -823,7 +815,7 @@ class ProjectsLocationsBareMetalAdminClustersOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -879,13 +871,11 @@ class ProjectsLocationsBareMetalAdminClustersOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -956,14 +946,10 @@ class ProjectsLocationsBareMetalClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowPreflightFailure': ?allowPreflightFailure == null
-          ? null
-          : ['${allowPreflightFailure}'],
-      'bareMetalClusterId': ?bareMetalClusterId == null
-          ? null
-          : [bareMetalClusterId],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowPreflightFailure != null) 'allowPreflightFailure': ['${allowPreflightFailure}'],
+      if (bareMetalClusterId != null) 'bareMetalClusterId': [bareMetalClusterId],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/bareMetalClusters';
@@ -1028,12 +1014,12 @@ class ProjectsLocationsBareMetalClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'ignoreErrors': ?ignoreErrors == null ? null : ['${ignoreErrors}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if (ignoreErrors != null) 'ignoreErrors': ['${ignoreErrors}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1079,7 +1065,7 @@ class ProjectsLocationsBareMetalClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1135,9 +1121,9 @@ class ProjectsLocationsBareMetalClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1194,10 +1180,8 @@ class ProjectsLocationsBareMetalClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1265,12 +1249,12 @@ class ProjectsLocationsBareMetalClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/bareMetalClusters';
@@ -1330,10 +1314,10 @@ class ProjectsLocationsBareMetalClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1385,17 +1369,10 @@ class ProjectsLocationsBareMetalClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'createConfig.adminClusterMembership':
-          ?createConfig_adminClusterMembership == null
-          ? null
-          : [createConfig_adminClusterMembership],
-      'createConfig.adminClusterName': ?createConfig_adminClusterName == null
-          ? null
-          : [createConfig_adminClusterName],
-      'upgradeConfig.clusterName': ?upgradeConfig_clusterName == null
-          ? null
-          : [upgradeConfig_clusterName],
-      'fields': ?$fields == null ? null : [$fields],
+      if (createConfig_adminClusterMembership != null) 'createConfig.adminClusterMembership': [createConfig_adminClusterMembership],
+      if (createConfig_adminClusterName != null) 'createConfig.adminClusterName': [createConfig_adminClusterName],
+      if (upgradeConfig_clusterName != null) 'upgradeConfig.clusterName': [upgradeConfig_clusterName],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1446,7 +1423,7 @@ class ProjectsLocationsBareMetalClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1495,7 +1472,7 @@ class ProjectsLocationsBareMetalClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1560,11 +1537,11 @@ class ProjectsLocationsBareMetalClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenroll';
@@ -1632,11 +1609,9 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'bareMetalNodePoolId': ?bareMetalNodePoolId == null
-          ? null
-          : [bareMetalNodePoolId],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (bareMetalNodePoolId != null) 'bareMetalNodePoolId': [bareMetalNodePoolId],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/bareMetalNodePools';
@@ -1696,11 +1671,11 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'ignoreErrors': ?ignoreErrors == null ? null : ['${ignoreErrors}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (ignoreErrors != null) 'ignoreErrors': ['${ignoreErrors}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1746,7 +1721,7 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1799,8 +1774,8 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1857,10 +1832,8 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1925,10 +1898,10 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/bareMetalNodePools';
@@ -1988,10 +1961,10 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2038,7 +2011,7 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -2087,7 +2060,7 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2142,10 +2115,10 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenroll';
@@ -2189,7 +2162,7 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2245,13 +2218,11 @@ class ProjectsLocationsBareMetalClustersBareMetalNodePoolsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2297,7 +2268,7 @@ class ProjectsLocationsBareMetalClustersOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2353,13 +2324,11 @@ class ProjectsLocationsBareMetalClustersOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2417,7 +2386,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -2455,7 +2424,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2491,7 +2460,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2546,13 +2515,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -2625,15 +2592,11 @@ class ProjectsLocationsVmwareAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowPreflightFailure': ?allowPreflightFailure == null
-          ? null
-          : ['${allowPreflightFailure}'],
-      'skipValidations': ?skipValidations,
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'vmwareAdminClusterId': ?vmwareAdminClusterId == null
-          ? null
-          : [vmwareAdminClusterId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowPreflightFailure != null) 'allowPreflightFailure': ['${allowPreflightFailure}'],
+      if (skipValidations != null) 'skipValidations': skipValidations,
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if (vmwareAdminClusterId != null) 'vmwareAdminClusterId': [vmwareAdminClusterId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2681,7 +2644,7 @@ class ProjectsLocationsVmwareAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2739,9 +2702,9 @@ class ProjectsLocationsVmwareAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2798,10 +2761,8 @@ class ProjectsLocationsVmwareAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -2864,11 +2825,11 @@ class ProjectsLocationsVmwareAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2927,10 +2888,10 @@ class ProjectsLocationsVmwareAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'skipValidations': ?skipValidations,
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (skipValidations != null) 'skipValidations': skipValidations,
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2977,7 +2938,7 @@ class ProjectsLocationsVmwareAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -3026,7 +2987,7 @@ class ProjectsLocationsVmwareAdminClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3096,11 +3057,11 @@ class ProjectsLocationsVmwareAdminClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'ignoreErrors': ?ignoreErrors == null ? null : ['${ignoreErrors}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (ignoreErrors != null) 'ignoreErrors': ['${ignoreErrors}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenroll';
@@ -3144,7 +3105,7 @@ class ProjectsLocationsVmwareAdminClustersOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3200,13 +3161,11 @@ class ProjectsLocationsVmwareAdminClustersOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -3279,13 +3238,11 @@ class ProjectsLocationsVmwareClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowPreflightFailure': ?allowPreflightFailure == null
-          ? null
-          : ['${allowPreflightFailure}'],
-      'skipValidations': ?skipValidations,
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'vmwareClusterId': ?vmwareClusterId == null ? null : [vmwareClusterId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowPreflightFailure != null) 'allowPreflightFailure': ['${allowPreflightFailure}'],
+      if (skipValidations != null) 'skipValidations': skipValidations,
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if (vmwareClusterId != null) 'vmwareClusterId': [vmwareClusterId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/vmwareClusters';
@@ -3349,12 +3306,12 @@ class ProjectsLocationsVmwareClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'ignoreErrors': ?ignoreErrors == null ? null : ['${ignoreErrors}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if (ignoreErrors != null) 'ignoreErrors': ['${ignoreErrors}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3400,7 +3357,7 @@ class ProjectsLocationsVmwareClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3456,9 +3413,9 @@ class ProjectsLocationsVmwareClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3515,10 +3472,8 @@ class ProjectsLocationsVmwareClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -3585,12 +3540,12 @@ class ProjectsLocationsVmwareClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/vmwareClusters';
@@ -3647,10 +3602,10 @@ class ProjectsLocationsVmwareClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'skipValidations': ?skipValidations,
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (skipValidations != null) 'skipValidations': skipValidations,
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3702,17 +3657,10 @@ class ProjectsLocationsVmwareClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'createConfig.adminClusterMembership':
-          ?createConfig_adminClusterMembership == null
-          ? null
-          : [createConfig_adminClusterMembership],
-      'createConfig.adminClusterName': ?createConfig_adminClusterName == null
-          ? null
-          : [createConfig_adminClusterName],
-      'upgradeConfig.clusterName': ?upgradeConfig_clusterName == null
-          ? null
-          : [upgradeConfig_clusterName],
-      'fields': ?$fields == null ? null : [$fields],
+      if (createConfig_adminClusterMembership != null) 'createConfig.adminClusterMembership': [createConfig_adminClusterMembership],
+      if (createConfig_adminClusterName != null) 'createConfig.adminClusterName': [createConfig_adminClusterName],
+      if (upgradeConfig_clusterName != null) 'upgradeConfig.clusterName': [upgradeConfig_clusterName],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3763,7 +3711,7 @@ class ProjectsLocationsVmwareClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -3812,7 +3760,7 @@ class ProjectsLocationsVmwareClustersResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3877,11 +3825,11 @@ class ProjectsLocationsVmwareClustersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'force': ?force == null ? null : ['${force}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (force != null) 'force': ['${force}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenroll';
@@ -3924,7 +3872,7 @@ class ProjectsLocationsVmwareClustersOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3980,13 +3928,11 @@ class ProjectsLocationsVmwareClustersOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -4056,9 +4002,9 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'vmwareNodePoolId': ?vmwareNodePoolId == null ? null : [vmwareNodePoolId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if (vmwareNodePoolId != null) 'vmwareNodePoolId': [vmwareNodePoolId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/vmwareNodePools';
@@ -4118,11 +4064,11 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'ignoreErrors': ?ignoreErrors == null ? null : ['${ignoreErrors}'],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (ignoreErrors != null) 'ignoreErrors': ['${ignoreErrors}'],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4163,7 +4109,7 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4215,8 +4161,8 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4273,10 +4219,8 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -4339,10 +4283,10 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/vmwareNodePools';
@@ -4396,9 +4340,9 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4445,7 +4389,7 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -4494,7 +4438,7 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4549,10 +4493,10 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'etag': ?etag == null ? null : [etag],
-      'validateOnly': ?validateOnly == null ? null : ['${validateOnly}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if (etag != null) 'etag': [etag],
+      if (validateOnly != null) 'validateOnly': ['${validateOnly}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':unenroll';
@@ -4596,7 +4540,7 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4652,13 +4596,11 @@ class ProjectsLocationsVmwareClustersVmwareNodePoolsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -4700,7 +4642,7 @@ class Authorization {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adminUsers = this.adminUsers;
-    return {'adminUsers': ?adminUsers};
+    return {if (adminUsers != null) 'adminUsers': adminUsers};
   }
 }
 
@@ -4732,7 +4674,7 @@ class BareMetalAdminApiServerArgument {
   core.Map<core.String, core.dynamic> toJson() {
     final argument = this.argument;
     final value = this.value;
-    return {'argument': ?argument, 'value': ?value};
+    return {if (argument != null) 'argument': argument, if (value != null) 'value': value};
   }
 }
 
@@ -4810,10 +4752,10 @@ class BareMetalAdminBgpLbConfig {
     final bgpPeerConfigs = this.bgpPeerConfigs;
     final loadBalancerNodePoolConfig = this.loadBalancerNodePoolConfig;
     return {
-      'addressPools': ?addressPools,
-      'asn': ?asn,
-      'bgpPeerConfigs': ?bgpPeerConfigs,
-      'loadBalancerNodePoolConfig': ?loadBalancerNodePoolConfig,
+      if (addressPools != null) 'addressPools': addressPools,
+      if (asn != null) 'asn': asn,
+      if (bgpPeerConfigs != null) 'bgpPeerConfigs': bgpPeerConfigs,
+      if (loadBalancerNodePoolConfig != null) 'loadBalancerNodePoolConfig': loadBalancerNodePoolConfig,
     };
   }
 }
@@ -5144,35 +5086,35 @@ class BareMetalAdminCluster {
     final updateTime = this.updateTime;
     final validationCheck = this.validationCheck;
     return {
-      'annotations': ?annotations,
-      'bareMetalVersion': ?bareMetalVersion,
-      'binaryAuthorization': ?binaryAuthorization,
-      'clusterOperations': ?clusterOperations,
-      'controlPlane': ?controlPlane,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'description': ?description,
-      'endpoint': ?endpoint,
-      'etag': ?etag,
-      'fleet': ?fleet,
-      'loadBalancer': ?loadBalancer,
-      'localName': ?localName,
-      'maintenanceConfig': ?maintenanceConfig,
-      'maintenanceStatus': ?maintenanceStatus,
-      'name': ?name,
-      'networkConfig': ?networkConfig,
-      'nodeAccessConfig': ?nodeAccessConfig,
-      'nodeConfig': ?nodeConfig,
-      'osEnvironmentConfig': ?osEnvironmentConfig,
-      'proxy': ?proxy,
-      'reconciling': ?reconciling,
-      'securityConfig': ?securityConfig,
-      'state': ?state,
-      'status': ?status,
-      'storage': ?storage,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'validationCheck': ?validationCheck,
+      if (annotations != null) 'annotations': annotations,
+      if (bareMetalVersion != null) 'bareMetalVersion': bareMetalVersion,
+      if (binaryAuthorization != null) 'binaryAuthorization': binaryAuthorization,
+      if (clusterOperations != null) 'clusterOperations': clusterOperations,
+      if (controlPlane != null) 'controlPlane': controlPlane,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (description != null) 'description': description,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (etag != null) 'etag': etag,
+      if (fleet != null) 'fleet': fleet,
+      if (loadBalancer != null) 'loadBalancer': loadBalancer,
+      if (localName != null) 'localName': localName,
+      if (maintenanceConfig != null) 'maintenanceConfig': maintenanceConfig,
+      if (maintenanceStatus != null) 'maintenanceStatus': maintenanceStatus,
+      if (name != null) 'name': name,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (nodeAccessConfig != null) 'nodeAccessConfig': nodeAccessConfig,
+      if (nodeConfig != null) 'nodeConfig': nodeConfig,
+      if (osEnvironmentConfig != null) 'osEnvironmentConfig': osEnvironmentConfig,
+      if (proxy != null) 'proxy': proxy,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (securityConfig != null) 'securityConfig': securityConfig,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
+      if (storage != null) 'storage': storage,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (validationCheck != null) 'validationCheck': validationCheck,
     };
   }
 }
@@ -5226,8 +5168,8 @@ class BareMetalAdminControlPlaneConfig {
     final apiServerArgs = this.apiServerArgs;
     final controlPlaneNodePoolConfig = this.controlPlaneNodePoolConfig;
     return {
-      'apiServerArgs': ?apiServerArgs,
-      'controlPlaneNodePoolConfig': ?controlPlaneNodePoolConfig,
+      if (apiServerArgs != null) 'apiServerArgs': apiServerArgs,
+      if (controlPlaneNodePoolConfig != null) 'controlPlaneNodePoolConfig': controlPlaneNodePoolConfig,
     };
   }
 }
@@ -5256,7 +5198,7 @@ class BareMetalAdminControlPlaneNodePoolConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodePoolConfig = this.nodePoolConfig;
-    return {'nodePoolConfig': ?nodePoolConfig};
+    return {if (nodePoolConfig != null) 'nodePoolConfig': nodePoolConfig};
   }
 }
 
@@ -5306,8 +5248,8 @@ class BareMetalAdminIslandModeCidrConfig {
     final podAddressCidrBlocks = this.podAddressCidrBlocks;
     final serviceAddressCidrBlocks = this.serviceAddressCidrBlocks;
     return {
-      'podAddressCidrBlocks': ?podAddressCidrBlocks,
-      'serviceAddressCidrBlocks': ?serviceAddressCidrBlocks,
+      if (podAddressCidrBlocks != null) 'podAddressCidrBlocks': podAddressCidrBlocks,
+      if (serviceAddressCidrBlocks != null) 'serviceAddressCidrBlocks': serviceAddressCidrBlocks,
     };
   }
 }
@@ -5366,10 +5308,10 @@ class BareMetalAdminLoadBalancerConfig {
     final portConfig = this.portConfig;
     final vipConfig = this.vipConfig;
     return {
-      'bgpLbConfig': ?bgpLbConfig,
-      'manualLbConfig': ?manualLbConfig,
-      'portConfig': ?portConfig,
-      'vipConfig': ?vipConfig,
+      if (bgpLbConfig != null) 'bgpLbConfig': bgpLbConfig,
+      if (manualLbConfig != null) 'manualLbConfig': manualLbConfig,
+      if (portConfig != null) 'portConfig': portConfig,
+      if (vipConfig != null) 'vipConfig': vipConfig,
     };
   }
 }
@@ -5392,7 +5334,7 @@ class BareMetalAdminLoadBalancerNodePoolConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodePoolConfig = this.nodePoolConfig;
-    return {'nodePoolConfig': ?nodePoolConfig};
+    return {if (nodePoolConfig != null) 'nodePoolConfig': nodePoolConfig};
   }
 }
 
@@ -5432,8 +5374,8 @@ class BareMetalAdminMachineDrainStatus {
     final drainedMachines = this.drainedMachines;
     final drainingMachines = this.drainingMachines;
     return {
-      'drainedMachines': ?drainedMachines,
-      'drainingMachines': ?drainingMachines,
+      if (drainedMachines != null) 'drainedMachines': drainedMachines,
+      if (drainingMachines != null) 'drainingMachines': drainingMachines,
     };
   }
 }
@@ -5464,7 +5406,7 @@ class BareMetalAdminMaintenanceStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final machineDrainStatus = this.machineDrainStatus;
-    return {'machineDrainStatus': ?machineDrainStatus};
+    return {if (machineDrainStatus != null) 'machineDrainStatus': machineDrainStatus};
   }
 }
 
@@ -5521,9 +5463,9 @@ class BareMetalAdminNetworkConfig {
     final multipleNetworkInterfacesConfig =
         this.multipleNetworkInterfacesConfig;
     return {
-      'advancedNetworking': ?advancedNetworking,
-      'islandModeCidr': ?islandModeCidr,
-      'multipleNetworkInterfacesConfig': ?multipleNetworkInterfacesConfig,
+      if (advancedNetworking != null) 'advancedNetworking': advancedNetworking,
+      if (islandModeCidr != null) 'islandModeCidr': islandModeCidr,
+      if (multipleNetworkInterfacesConfig != null) 'multipleNetworkInterfacesConfig': multipleNetworkInterfacesConfig,
     };
   }
 }
@@ -5544,7 +5486,7 @@ class BareMetalAdminNodeAccessConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final loginUser = this.loginUser;
-    return {'loginUser': ?loginUser};
+    return {if (loginUser != null) 'loginUser': loginUser};
   }
 }
 
@@ -5561,7 +5503,7 @@ class BareMetalAdminOsEnvironmentConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageRepoExcluded = this.packageRepoExcluded;
-    return {'packageRepoExcluded': ?packageRepoExcluded};
+    return {if (packageRepoExcluded != null) 'packageRepoExcluded': packageRepoExcluded};
   }
 }
 
@@ -5597,7 +5539,7 @@ class BareMetalAdminProxyConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final noProxy = this.noProxy;
     final uri = this.uri;
-    return {'noProxy': ?noProxy, 'uri': ?uri};
+    return {if (noProxy != null) 'noProxy': noProxy, if (uri != null) 'uri': uri};
   }
 }
 
@@ -5619,7 +5561,7 @@ class BareMetalAdminSecurityConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final authorization = this.authorization;
-    return {'authorization': ?authorization};
+    return {if (authorization != null) 'authorization': authorization};
   }
 }
 
@@ -5663,8 +5605,8 @@ class BareMetalAdminStorageConfig {
     final lvpNodeMountsConfig = this.lvpNodeMountsConfig;
     final lvpShareConfig = this.lvpShareConfig;
     return {
-      'lvpNodeMountsConfig': ?lvpNodeMountsConfig,
-      'lvpShareConfig': ?lvpShareConfig,
+      if (lvpNodeMountsConfig != null) 'lvpNodeMountsConfig': lvpNodeMountsConfig,
+      if (lvpShareConfig != null) 'lvpShareConfig': lvpShareConfig,
     };
   }
 }
@@ -5682,7 +5624,7 @@ class BareMetalAdminVipConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneVip = this.controlPlaneVip;
-    return {'controlPlaneVip': ?controlPlaneVip};
+    return {if (controlPlaneVip != null) 'controlPlaneVip': controlPlaneVip};
   }
 }
 
@@ -5703,7 +5645,7 @@ class BareMetalAdminWorkloadNodeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxPodsPerNode = this.maxPodsPerNode;
-    return {'maxPodsPerNode': ?maxPodsPerNode};
+    return {if (maxPodsPerNode != null) 'maxPodsPerNode': maxPodsPerNode};
   }
 }
 
@@ -5735,7 +5677,7 @@ class BareMetalApiServerArgument {
   core.Map<core.String, core.dynamic> toJson() {
     final argument = this.argument;
     final value = this.value;
-    return {'argument': ?argument, 'value': ?value};
+    return {if (argument != null) 'argument': argument, if (value != null) 'value': value};
   }
 }
 
@@ -5813,10 +5755,10 @@ class BareMetalBgpLbConfig {
     final bgpPeerConfigs = this.bgpPeerConfigs;
     final loadBalancerNodePoolConfig = this.loadBalancerNodePoolConfig;
     return {
-      'addressPools': ?addressPools,
-      'asn': ?asn,
-      'bgpPeerConfigs': ?bgpPeerConfigs,
-      'loadBalancerNodePoolConfig': ?loadBalancerNodePoolConfig,
+      if (addressPools != null) 'addressPools': addressPools,
+      if (asn != null) 'asn': asn,
+      if (bgpPeerConfigs != null) 'bgpPeerConfigs': bgpPeerConfigs,
+      if (loadBalancerNodePoolConfig != null) 'loadBalancerNodePoolConfig': loadBalancerNodePoolConfig,
     };
   }
 }
@@ -6197,39 +6139,39 @@ class BareMetalCluster {
     final upgradePolicy = this.upgradePolicy;
     final validationCheck = this.validationCheck;
     return {
-      'adminClusterMembership': ?adminClusterMembership,
-      'adminClusterName': ?adminClusterName,
-      'annotations': ?annotations,
-      'bareMetalVersion': ?bareMetalVersion,
-      'binaryAuthorization': ?binaryAuthorization,
-      'clusterOperations': ?clusterOperations,
-      'controlPlane': ?controlPlane,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'description': ?description,
-      'endpoint': ?endpoint,
-      'etag': ?etag,
-      'fleet': ?fleet,
-      'loadBalancer': ?loadBalancer,
-      'localName': ?localName,
-      'localNamespace': ?localNamespace,
-      'maintenanceConfig': ?maintenanceConfig,
-      'maintenanceStatus': ?maintenanceStatus,
-      'name': ?name,
-      'networkConfig': ?networkConfig,
-      'nodeAccessConfig': ?nodeAccessConfig,
-      'nodeConfig': ?nodeConfig,
-      'osEnvironmentConfig': ?osEnvironmentConfig,
-      'proxy': ?proxy,
-      'reconciling': ?reconciling,
-      'securityConfig': ?securityConfig,
-      'state': ?state,
-      'status': ?status,
-      'storage': ?storage,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'upgradePolicy': ?upgradePolicy,
-      'validationCheck': ?validationCheck,
+      if (adminClusterMembership != null) 'adminClusterMembership': adminClusterMembership,
+      if (adminClusterName != null) 'adminClusterName': adminClusterName,
+      if (annotations != null) 'annotations': annotations,
+      if (bareMetalVersion != null) 'bareMetalVersion': bareMetalVersion,
+      if (binaryAuthorization != null) 'binaryAuthorization': binaryAuthorization,
+      if (clusterOperations != null) 'clusterOperations': clusterOperations,
+      if (controlPlane != null) 'controlPlane': controlPlane,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (description != null) 'description': description,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (etag != null) 'etag': etag,
+      if (fleet != null) 'fleet': fleet,
+      if (loadBalancer != null) 'loadBalancer': loadBalancer,
+      if (localName != null) 'localName': localName,
+      if (localNamespace != null) 'localNamespace': localNamespace,
+      if (maintenanceConfig != null) 'maintenanceConfig': maintenanceConfig,
+      if (maintenanceStatus != null) 'maintenanceStatus': maintenanceStatus,
+      if (name != null) 'name': name,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (nodeAccessConfig != null) 'nodeAccessConfig': nodeAccessConfig,
+      if (nodeConfig != null) 'nodeConfig': nodeConfig,
+      if (osEnvironmentConfig != null) 'osEnvironmentConfig': osEnvironmentConfig,
+      if (proxy != null) 'proxy': proxy,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (securityConfig != null) 'securityConfig': securityConfig,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
+      if (storage != null) 'storage': storage,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (upgradePolicy != null) 'upgradePolicy': upgradePolicy,
+      if (validationCheck != null) 'validationCheck': validationCheck,
     };
   }
 }
@@ -6264,7 +6206,7 @@ class BareMetalClusterUpgradePolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final pause = this.pause;
     final policy = this.policy;
-    return {'pause': ?pause, 'policy': ?policy};
+    return {if (pause != null) 'pause': pause, if (policy != null) 'policy': policy};
   }
 }
 
@@ -6309,8 +6251,8 @@ class BareMetalControlPlaneConfig {
     final apiServerArgs = this.apiServerArgs;
     final controlPlaneNodePoolConfig = this.controlPlaneNodePoolConfig;
     return {
-      'apiServerArgs': ?apiServerArgs,
-      'controlPlaneNodePoolConfig': ?controlPlaneNodePoolConfig,
+      if (apiServerArgs != null) 'apiServerArgs': apiServerArgs,
+      if (controlPlaneNodePoolConfig != null) 'controlPlaneNodePoolConfig': controlPlaneNodePoolConfig,
     };
   }
 }
@@ -6335,7 +6277,7 @@ class BareMetalControlPlaneNodePoolConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodePoolConfig = this.nodePoolConfig;
-    return {'nodePoolConfig': ?nodePoolConfig};
+    return {if (nodePoolConfig != null) 'nodePoolConfig': nodePoolConfig};
   }
 }
 
@@ -6383,8 +6325,8 @@ class BareMetalIslandModeCidrConfig {
     final podAddressCidrBlocks = this.podAddressCidrBlocks;
     final serviceAddressCidrBlocks = this.serviceAddressCidrBlocks;
     return {
-      'podAddressCidrBlocks': ?podAddressCidrBlocks,
-      'serviceAddressCidrBlocks': ?serviceAddressCidrBlocks,
+      if (podAddressCidrBlocks != null) 'podAddressCidrBlocks': podAddressCidrBlocks,
+      if (serviceAddressCidrBlocks != null) 'serviceAddressCidrBlocks': serviceAddressCidrBlocks,
     };
   }
 }
@@ -6437,9 +6379,9 @@ class BareMetalKubeletConfig {
     final registryPullQps = this.registryPullQps;
     final serializeImagePullsDisabled = this.serializeImagePullsDisabled;
     return {
-      'registryBurst': ?registryBurst,
-      'registryPullQps': ?registryPullQps,
-      'serializeImagePullsDisabled': ?serializeImagePullsDisabled,
+      if (registryBurst != null) 'registryBurst': registryBurst,
+      if (registryPullQps != null) 'registryPullQps': registryPullQps,
+      if (serializeImagePullsDisabled != null) 'serializeImagePullsDisabled': serializeImagePullsDisabled,
     };
   }
 }
@@ -6510,11 +6452,11 @@ class BareMetalLoadBalancerConfig {
     final portConfig = this.portConfig;
     final vipConfig = this.vipConfig;
     return {
-      'bgpLbConfig': ?bgpLbConfig,
-      'manualLbConfig': ?manualLbConfig,
-      'metalLbConfig': ?metalLbConfig,
-      'portConfig': ?portConfig,
-      'vipConfig': ?vipConfig,
+      if (bgpLbConfig != null) 'bgpLbConfig': bgpLbConfig,
+      if (manualLbConfig != null) 'manualLbConfig': manualLbConfig,
+      if (metalLbConfig != null) 'metalLbConfig': metalLbConfig,
+      if (portConfig != null) 'portConfig': portConfig,
+      if (vipConfig != null) 'vipConfig': vipConfig,
     };
   }
 }
@@ -6537,7 +6479,7 @@ class BareMetalLoadBalancerNodePoolConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final nodePoolConfig = this.nodePoolConfig;
-    return {'nodePoolConfig': ?nodePoolConfig};
+    return {if (nodePoolConfig != null) 'nodePoolConfig': nodePoolConfig};
   }
 }
 
@@ -6564,7 +6506,7 @@ class BareMetalLvpConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final path = this.path;
     final storageClass = this.storageClass;
-    return {'path': ?path, 'storageClass': ?storageClass};
+    return {if (path != null) 'path': path, if (storageClass != null) 'storageClass': storageClass};
   }
 }
 
@@ -6594,7 +6536,7 @@ class BareMetalLvpShareConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final lvpConfig = this.lvpConfig;
     final sharedPathPvCount = this.sharedPathPvCount;
-    return {'lvpConfig': ?lvpConfig, 'sharedPathPvCount': ?sharedPathPvCount};
+    return {if (lvpConfig != null) 'lvpConfig': lvpConfig, if (sharedPathPvCount != null) 'sharedPathPvCount': sharedPathPvCount};
   }
 }
 
@@ -6630,8 +6572,8 @@ class BareMetalMachineDrainStatus {
     final drainedMachines = this.drainedMachines;
     final drainingMachines = this.drainingMachines;
     return {
-      'drainedMachines': ?drainedMachines,
-      'drainingMachines': ?drainingMachines,
+      if (drainedMachines != null) 'drainedMachines': drainedMachines,
+      if (drainingMachines != null) 'drainingMachines': drainingMachines,
     };
   }
 }
@@ -6658,7 +6600,7 @@ class BareMetalMaintenanceStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final machineDrainStatus = this.machineDrainStatus;
-    return {'machineDrainStatus': ?machineDrainStatus};
+    return {if (machineDrainStatus != null) 'machineDrainStatus': machineDrainStatus};
   }
 }
 
@@ -6706,8 +6648,8 @@ class BareMetalMetalLbConfig {
     final addressPools = this.addressPools;
     final loadBalancerNodePoolConfig = this.loadBalancerNodePoolConfig;
     return {
-      'addressPools': ?addressPools,
-      'loadBalancerNodePoolConfig': ?loadBalancerNodePoolConfig,
+      if (addressPools != null) 'addressPools': addressPools,
+      if (loadBalancerNodePoolConfig != null) 'loadBalancerNodePoolConfig': loadBalancerNodePoolConfig,
     };
   }
 }
@@ -6776,10 +6718,10 @@ class BareMetalNetworkConfig {
         this.multipleNetworkInterfacesConfig;
     final srIovConfig = this.srIovConfig;
     return {
-      'advancedNetworking': ?advancedNetworking,
-      'islandModeCidr': ?islandModeCidr,
-      'multipleNetworkInterfacesConfig': ?multipleNetworkInterfacesConfig,
-      'srIovConfig': ?srIovConfig,
+      if (advancedNetworking != null) 'advancedNetworking': advancedNetworking,
+      if (islandModeCidr != null) 'islandModeCidr': islandModeCidr,
+      if (multipleNetworkInterfacesConfig != null) 'multipleNetworkInterfacesConfig': multipleNetworkInterfacesConfig,
+      if (srIovConfig != null) 'srIovConfig': srIovConfig,
     };
   }
 }
@@ -6798,7 +6740,7 @@ class BareMetalNodeAccessConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final loginUser = this.loginUser;
-    return {'loginUser': ?loginUser};
+    return {if (loginUser != null) 'loginUser': loginUser};
   }
 }
 
@@ -6831,7 +6773,7 @@ class BareMetalNodeConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final labels = this.labels;
     final nodeIp = this.nodeIp;
-    return {'labels': ?labels, 'nodeIp': ?nodeIp};
+    return {if (labels != null) 'labels': labels, if (nodeIp != null) 'nodeIp': nodeIp};
   }
 }
 
@@ -6986,19 +6928,19 @@ class BareMetalNodePool {
     final updateTime = this.updateTime;
     final upgradePolicy = this.upgradePolicy;
     return {
-      'annotations': ?annotations,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'name': ?name,
-      'nodePoolConfig': ?nodePoolConfig,
-      'reconciling': ?reconciling,
-      'state': ?state,
-      'status': ?status,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'upgradePolicy': ?upgradePolicy,
+      if (annotations != null) 'annotations': annotations,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (nodePoolConfig != null) 'nodePoolConfig': nodePoolConfig,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (upgradePolicy != null) 'upgradePolicy': upgradePolicy,
     };
   }
 }
@@ -7071,11 +7013,11 @@ class BareMetalNodePoolConfig {
     final operatingSystem = this.operatingSystem;
     final taints = this.taints;
     return {
-      'kubeletConfig': ?kubeletConfig,
-      'labels': ?labels,
-      'nodeConfigs': ?nodeConfigs,
-      'operatingSystem': ?operatingSystem,
-      'taints': ?taints,
+      if (kubeletConfig != null) 'kubeletConfig': kubeletConfig,
+      if (labels != null) 'labels': labels,
+      if (nodeConfigs != null) 'nodeConfigs': nodeConfigs,
+      if (operatingSystem != null) 'operatingSystem': operatingSystem,
+      if (taints != null) 'taints': taints,
     };
   }
 }
@@ -7099,7 +7041,7 @@ class BareMetalNodePoolUpgradePolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final parallelUpgradeConfig = this.parallelUpgradeConfig;
-    return {'parallelUpgradeConfig': ?parallelUpgradeConfig};
+    return {if (parallelUpgradeConfig != null) 'parallelUpgradeConfig': parallelUpgradeConfig};
   }
 }
 
@@ -7116,7 +7058,7 @@ class BareMetalOsEnvironmentConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final packageRepoExcluded = this.packageRepoExcluded;
-    return {'packageRepoExcluded': ?packageRepoExcluded};
+    return {if (packageRepoExcluded != null) 'packageRepoExcluded': packageRepoExcluded};
   }
 }
 
@@ -7148,8 +7090,8 @@ class BareMetalParallelUpgradeConfig {
     final concurrentNodes = this.concurrentNodes;
     final minimumAvailableNodes = this.minimumAvailableNodes;
     return {
-      'concurrentNodes': ?concurrentNodes,
-      'minimumAvailableNodes': ?minimumAvailableNodes,
+      if (concurrentNodes != null) 'concurrentNodes': concurrentNodes,
+      if (minimumAvailableNodes != null) 'minimumAvailableNodes': minimumAvailableNodes,
     };
   }
 }
@@ -7185,7 +7127,7 @@ class BareMetalProxyConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final noProxy = this.noProxy;
     final uri = this.uri;
-    return {'noProxy': ?noProxy, 'uri': ?uri};
+    return {if (noProxy != null) 'noProxy': noProxy, if (uri != null) 'uri': uri};
   }
 }
 
@@ -7207,7 +7149,7 @@ class BareMetalSecurityConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final authorization = this.authorization;
-    return {'authorization': ?authorization};
+    return {if (authorization != null) 'authorization': authorization};
   }
 }
 
@@ -7223,7 +7165,7 @@ class BareMetalSrIovConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -7267,8 +7209,8 @@ class BareMetalStorageConfig {
     final lvpNodeMountsConfig = this.lvpNodeMountsConfig;
     final lvpShareConfig = this.lvpShareConfig;
     return {
-      'lvpNodeMountsConfig': ?lvpNodeMountsConfig,
-      'lvpShareConfig': ?lvpShareConfig,
+      if (lvpNodeMountsConfig != null) 'lvpNodeMountsConfig': lvpNodeMountsConfig,
+      if (lvpShareConfig != null) 'lvpShareConfig': lvpShareConfig,
     };
   }
 }
@@ -7306,9 +7248,9 @@ class BareMetalVersionInfo {
     final hasDependencies = this.hasDependencies;
     final version = this.version;
     return {
-      'dependencies': ?dependencies,
-      'hasDependencies': ?hasDependencies,
-      'version': ?version,
+      if (dependencies != null) 'dependencies': dependencies,
+      if (hasDependencies != null) 'hasDependencies': hasDependencies,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -7334,7 +7276,7 @@ class BareMetalVipConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneVip = this.controlPlaneVip;
     final ingressVip = this.ingressVip;
-    return {'controlPlaneVip': ?controlPlaneVip, 'ingressVip': ?ingressVip};
+    return {if (controlPlaneVip != null) 'controlPlaneVip': controlPlaneVip, if (ingressVip != null) 'ingressVip': ingressVip};
   }
 }
 
@@ -7364,8 +7306,8 @@ class BareMetalWorkloadNodeConfig {
     final containerRuntime = this.containerRuntime;
     final maxPodsPerNode = this.maxPodsPerNode;
     return {
-      'containerRuntime': ?containerRuntime,
-      'maxPodsPerNode': ?maxPodsPerNode,
+      if (containerRuntime != null) 'containerRuntime': containerRuntime,
+      if (maxPodsPerNode != null) 'maxPodsPerNode': maxPodsPerNode,
     };
   }
 }
@@ -7389,7 +7331,7 @@ class BinaryAuthorization {
 
   core.Map<core.String, core.dynamic> toJson() {
     final evaluationMode = this.evaluationMode;
-    return {'evaluationMode': ?evaluationMode};
+    return {if (evaluationMode != null) 'evaluationMode': evaluationMode};
   }
 }
 
@@ -7492,7 +7434,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -7513,7 +7455,7 @@ class ClusterUser {
 
   core.Map<core.String, core.dynamic> toJson() {
     final username = this.username;
-    return {'username': ?username};
+    return {if (username != null) 'username': username};
   }
 }
 
@@ -7557,8 +7499,8 @@ class EnrollBareMetalAdminClusterRequest {
     final bareMetalAdminClusterId = this.bareMetalAdminClusterId;
     final membership = this.membership;
     return {
-      'bareMetalAdminClusterId': ?bareMetalAdminClusterId,
-      'membership': ?membership,
+      if (bareMetalAdminClusterId != null) 'bareMetalAdminClusterId': bareMetalAdminClusterId,
+      if (membership != null) 'membership': membership,
     };
   }
 }
@@ -7621,10 +7563,10 @@ class EnrollBareMetalClusterRequest {
     final localName = this.localName;
     final localNamespace = this.localNamespace;
     return {
-      'adminClusterMembership': ?adminClusterMembership,
-      'bareMetalClusterId': ?bareMetalClusterId,
-      'localName': ?localName,
-      'localNamespace': ?localNamespace,
+      if (adminClusterMembership != null) 'adminClusterMembership': adminClusterMembership,
+      if (bareMetalClusterId != null) 'bareMetalClusterId': bareMetalClusterId,
+      if (localName != null) 'localName': localName,
+      if (localNamespace != null) 'localNamespace': localNamespace,
     };
   }
 }
@@ -7654,8 +7596,8 @@ class EnrollBareMetalNodePoolRequest {
     final bareMetalNodePoolId = this.bareMetalNodePoolId;
     final validateOnly = this.validateOnly;
     return {
-      'bareMetalNodePoolId': ?bareMetalNodePoolId,
-      'validateOnly': ?validateOnly,
+      if (bareMetalNodePoolId != null) 'bareMetalNodePoolId': bareMetalNodePoolId,
+      if (validateOnly != null) 'validateOnly': validateOnly,
     };
   }
 }
@@ -7688,8 +7630,8 @@ class EnrollVmwareAdminClusterRequest {
     final membership = this.membership;
     final vmwareAdminClusterId = this.vmwareAdminClusterId;
     return {
-      'membership': ?membership,
-      'vmwareAdminClusterId': ?vmwareAdminClusterId,
+      if (membership != null) 'membership': membership,
+      if (vmwareAdminClusterId != null) 'vmwareAdminClusterId': vmwareAdminClusterId,
     };
   }
 }
@@ -7749,10 +7691,10 @@ class EnrollVmwareClusterRequest {
     final validateOnly = this.validateOnly;
     final vmwareClusterId = this.vmwareClusterId;
     return {
-      'adminClusterMembership': ?adminClusterMembership,
-      'localName': ?localName,
-      'validateOnly': ?validateOnly,
-      'vmwareClusterId': ?vmwareClusterId,
+      if (adminClusterMembership != null) 'adminClusterMembership': adminClusterMembership,
+      if (localName != null) 'localName': localName,
+      if (validateOnly != null) 'validateOnly': validateOnly,
+      if (vmwareClusterId != null) 'vmwareClusterId': vmwareClusterId,
     };
   }
 }
@@ -7769,7 +7711,7 @@ class EnrollVmwareNodePoolRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final vmwareNodePoolId = this.vmwareNodePoolId;
-    return {'vmwareNodePoolId': ?vmwareNodePoolId};
+    return {if (vmwareNodePoolId != null) 'vmwareNodePoolId': vmwareNodePoolId};
   }
 }
 
@@ -7816,7 +7758,7 @@ class Fleet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final membership = this.membership;
-    return {'membership': ?membership};
+    return {if (membership != null) 'membership': membership};
   }
 }
 
@@ -7860,9 +7802,9 @@ class ListBareMetalAdminClustersResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'bareMetalAdminClusters': ?bareMetalAdminClusters,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (bareMetalAdminClusters != null) 'bareMetalAdminClusters': bareMetalAdminClusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -7907,9 +7849,9 @@ class ListBareMetalClustersResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'bareMetalClusters': ?bareMetalClusters,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (bareMetalClusters != null) 'bareMetalClusters': bareMetalClusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -7953,9 +7895,9 @@ class ListBareMetalNodePoolsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'bareMetalNodePools': ?bareMetalNodePools,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (bareMetalNodePools != null) 'bareMetalNodePools': bareMetalNodePools,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -7985,7 +7927,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -8031,9 +7973,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -8078,9 +8020,9 @@ class ListVmwareAdminClustersResponse {
     final unreachable = this.unreachable;
     final vmwareAdminClusters = this.vmwareAdminClusters;
     return {
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
-      'vmwareAdminClusters': ?vmwareAdminClusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
+      if (vmwareAdminClusters != null) 'vmwareAdminClusters': vmwareAdminClusters,
     };
   }
 }
@@ -8125,9 +8067,9 @@ class ListVmwareClustersResponse {
     final unreachable = this.unreachable;
     final vmwareClusters = this.vmwareClusters;
     return {
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
-      'vmwareClusters': ?vmwareClusters,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
+      if (vmwareClusters != null) 'vmwareClusters': vmwareClusters,
     };
   }
 }
@@ -8171,9 +8113,9 @@ class ListVmwareNodePoolsResponse {
     final unreachable = this.unreachable;
     final vmwareNodePools = this.vmwareNodePools;
     return {
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
-      'vmwareNodePools': ?vmwareNodePools,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
+      if (vmwareNodePools != null) 'vmwareNodePools': vmwareNodePools,
     };
   }
 }
@@ -8219,7 +8161,7 @@ class NodeTaint {
     final effect = this.effect;
     final key = this.key;
     final value = this.value;
-    return {'effect': ?effect, 'key': ?key, 'value': ?value};
+    return {if (effect != null) 'effect': effect, if (key != null) 'key': key, if (value != null) 'value': value};
   }
 }
 
@@ -8292,11 +8234,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -8405,7 +8347,7 @@ class Policy {
     final bindings = this.bindings;
     final etag = this.etag;
     final version = this.version;
-    return {'bindings': ?bindings, 'etag': ?etag, 'version': ?version};
+    return {if (bindings != null) 'bindings': bindings, if (etag != null) 'etag': etag, if (version != null) 'version': version};
   }
 }
 
@@ -8429,7 +8371,7 @@ class QueryBareMetalAdminVersionConfigResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final versions = this.versions;
-    return {'versions': ?versions};
+    return {if (versions != null) 'versions': versions};
   }
 }
 
@@ -8453,7 +8395,7 @@ class QueryBareMetalVersionConfigResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final versions = this.versions;
-    return {'versions': ?versions};
+    return {if (versions != null) 'versions': versions};
   }
 }
 
@@ -8477,7 +8419,7 @@ class QueryVmwareVersionConfigResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final versions = this.versions;
-    return {'versions': ?versions};
+    return {if (versions != null) 'versions': versions};
   }
 }
 
@@ -8531,11 +8473,11 @@ class ResourceCondition {
     final state = this.state;
     final type = this.type;
     return {
-      'lastTransitionTime': ?lastTransitionTime,
-      'message': ?message,
-      'reason': ?reason,
-      'state': ?state,
-      'type': ?type,
+      if (lastTransitionTime != null) 'lastTransitionTime': lastTransitionTime,
+      if (message != null) 'message': message,
+      if (reason != null) 'reason': reason,
+      if (state != null) 'state': state,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -8594,10 +8536,10 @@ class ResourceStatus {
     final version = this.version;
     final versions = this.versions;
     return {
-      'conditions': ?conditions,
-      'errorMessage': ?errorMessage,
-      'version': ?version,
-      'versions': ?versions,
+      if (conditions != null) 'conditions': conditions,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (version != null) 'version': version,
+      if (versions != null) 'versions': versions,
     };
   }
 }
@@ -8624,7 +8566,7 @@ class SetIamPolicyRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
-    return {'policy': ?policy};
+    return {if (policy != null) 'policy': policy};
   }
 }
 
@@ -8681,10 +8623,10 @@ class UpgradeDependency {
     final resourceName = this.resourceName;
     final targetVersion = this.targetVersion;
     return {
-      'currentVersion': ?currentVersion,
-      'membership': ?membership,
-      'resourceName': ?resourceName,
-      'targetVersion': ?targetVersion,
+      if (currentVersion != null) 'currentVersion': currentVersion,
+      if (membership != null) 'membership': membership,
+      if (resourceName != null) 'resourceName': resourceName,
+      if (targetVersion != null) 'targetVersion': targetVersion,
     };
   }
 }
@@ -8731,7 +8673,7 @@ class ValidationCheck {
     final option = this.option;
     final scenario = this.scenario;
     final status = this.status;
-    return {'option': ?option, 'scenario': ?scenario, 'status': ?status};
+    return {if (option != null) 'option': option, if (scenario != null) 'scenario': scenario, if (status != null) 'status': status};
   }
 }
 
@@ -8782,11 +8724,11 @@ class ValidationCheckResult {
     final reason = this.reason;
     final state = this.state;
     return {
-      'category': ?category,
-      'description': ?description,
-      'details': ?details,
-      'reason': ?reason,
-      'state': ?state,
+      if (category != null) 'category': category,
+      if (description != null) 'description': description,
+      if (details != null) 'details': details,
+      if (reason != null) 'reason': reason,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -8811,7 +8753,7 @@ class ValidationCheckStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final result = this.result;
-    return {'result': ?result};
+    return {if (result != null) 'result': result};
   }
 }
 
@@ -8834,7 +8776,7 @@ class Version {
   core.Map<core.String, core.dynamic> toJson() {
     final count = this.count;
     final version = this.version;
-    return {'count': ?count, 'version': ?version};
+    return {if (count != null) 'count': count, if (version != null) 'version': version};
   }
 }
 
@@ -8860,7 +8802,7 @@ class Versions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final versions = this.versions;
-    return {'versions': ?versions};
+    return {if (versions != null) 'versions': versions};
   }
 }
 
@@ -8879,7 +8821,7 @@ class VmwareAAGConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final aagConfigDisabled = this.aagConfigDisabled;
-    return {'aagConfigDisabled': ?aagConfigDisabled};
+    return {if (aagConfigDisabled != null) 'aagConfigDisabled': aagConfigDisabled};
   }
 }
 
@@ -8906,7 +8848,7 @@ class VmwareAdminAddonNodeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final autoResizeConfig = this.autoResizeConfig;
-    return {'autoResizeConfig': ?autoResizeConfig};
+    return {if (autoResizeConfig != null) 'autoResizeConfig': autoResizeConfig};
   }
 }
 
@@ -8932,7 +8874,7 @@ class VmwareAdminAuthorizationConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final viewerUsers = this.viewerUsers;
-    return {'viewerUsers': ?viewerUsers};
+    return {if (viewerUsers != null) 'viewerUsers': viewerUsers};
   }
 }
 
@@ -9256,36 +9198,36 @@ class VmwareAdminCluster {
     final validationCheck = this.validationCheck;
     final vcenter = this.vcenter;
     return {
-      'addonNode': ?addonNode,
-      'annotations': ?annotations,
-      'antiAffinityGroups': ?antiAffinityGroups,
-      'authorization': ?authorization,
-      'autoRepairConfig': ?autoRepairConfig,
-      'bootstrapClusterMembership': ?bootstrapClusterMembership,
-      'controlPlaneNode': ?controlPlaneNode,
-      'createTime': ?createTime,
-      'description': ?description,
-      'enableAdvancedCluster': ?enableAdvancedCluster,
-      'endpoint': ?endpoint,
-      'etag': ?etag,
-      'fleet': ?fleet,
-      'imageType': ?imageType,
-      'loadBalancer': ?loadBalancer,
-      'localName': ?localName,
-      'name': ?name,
-      'networkConfig': ?networkConfig,
-      'onPremVersion': ?onPremVersion,
-      'platformConfig': ?platformConfig,
-      'preparedSecrets': ?preparedSecrets,
-      'privateRegistryConfig': ?privateRegistryConfig,
-      'proxy': ?proxy,
-      'reconciling': ?reconciling,
-      'state': ?state,
-      'status': ?status,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'validationCheck': ?validationCheck,
-      'vcenter': ?vcenter,
+      if (addonNode != null) 'addonNode': addonNode,
+      if (annotations != null) 'annotations': annotations,
+      if (antiAffinityGroups != null) 'antiAffinityGroups': antiAffinityGroups,
+      if (authorization != null) 'authorization': authorization,
+      if (autoRepairConfig != null) 'autoRepairConfig': autoRepairConfig,
+      if (bootstrapClusterMembership != null) 'bootstrapClusterMembership': bootstrapClusterMembership,
+      if (controlPlaneNode != null) 'controlPlaneNode': controlPlaneNode,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (enableAdvancedCluster != null) 'enableAdvancedCluster': enableAdvancedCluster,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (etag != null) 'etag': etag,
+      if (fleet != null) 'fleet': fleet,
+      if (imageType != null) 'imageType': imageType,
+      if (loadBalancer != null) 'loadBalancer': loadBalancer,
+      if (localName != null) 'localName': localName,
+      if (name != null) 'name': name,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (onPremVersion != null) 'onPremVersion': onPremVersion,
+      if (platformConfig != null) 'platformConfig': platformConfig,
+      if (preparedSecrets != null) 'preparedSecrets': preparedSecrets,
+      if (privateRegistryConfig != null) 'privateRegistryConfig': privateRegistryConfig,
+      if (proxy != null) 'proxy': proxy,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (validationCheck != null) 'validationCheck': validationCheck,
+      if (vcenter != null) 'vcenter': vcenter,
     };
   }
 }
@@ -9318,7 +9260,7 @@ class VmwareAdminControlPlaneNodeConfig {
     final cpus = this.cpus;
     final memory = this.memory;
     final replicas = this.replicas;
-    return {'cpus': ?cpus, 'memory': ?memory, 'replicas': ?replicas};
+    return {if (cpus != null) 'cpus': cpus, if (memory != null) 'memory': memory, if (replicas != null) 'replicas': replicas};
   }
 }
 
@@ -9345,7 +9287,7 @@ class VmwareAdminHAControlPlaneConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneIpBlock = this.controlPlaneIpBlock;
-    return {'controlPlaneIpBlock': ?controlPlaneIpBlock};
+    return {if (controlPlaneIpBlock != null) 'controlPlaneIpBlock': controlPlaneIpBlock};
   }
 }
 
@@ -9413,11 +9355,11 @@ class VmwareAdminLoadBalancerConfig {
     final seesawConfig = this.seesawConfig;
     final vipConfig = this.vipConfig;
     return {
-      'f5Config': ?f5Config,
-      'manualLbConfig': ?manualLbConfig,
-      'metalLbConfig': ?metalLbConfig,
-      'seesawConfig': ?seesawConfig,
-      'vipConfig': ?vipConfig,
+      if (f5Config != null) 'f5Config': f5Config,
+      if (manualLbConfig != null) 'manualLbConfig': manualLbConfig,
+      if (metalLbConfig != null) 'metalLbConfig': metalLbConfig,
+      if (seesawConfig != null) 'seesawConfig': seesawConfig,
+      if (vipConfig != null) 'vipConfig': vipConfig,
     };
   }
 }
@@ -9475,11 +9417,11 @@ class VmwareAdminManualLbConfig {
     final ingressHttpsNodePort = this.ingressHttpsNodePort;
     final konnectivityServerNodePort = this.konnectivityServerNodePort;
     return {
-      'addonsNodePort': ?addonsNodePort,
-      'controlPlaneNodePort': ?controlPlaneNodePort,
-      'ingressHttpNodePort': ?ingressHttpNodePort,
-      'ingressHttpsNodePort': ?ingressHttpsNodePort,
-      'konnectivityServerNodePort': ?konnectivityServerNodePort,
+      if (addonsNodePort != null) 'addonsNodePort': addonsNodePort,
+      if (controlPlaneNodePort != null) 'controlPlaneNodePort': controlPlaneNodePort,
+      if (ingressHttpNodePort != null) 'ingressHttpNodePort': ingressHttpNodePort,
+      if (ingressHttpsNodePort != null) 'ingressHttpsNodePort': ingressHttpsNodePort,
+      if (konnectivityServerNodePort != null) 'konnectivityServerNodePort': konnectivityServerNodePort,
     };
   }
 }
@@ -9499,7 +9441,7 @@ class VmwareAdminMetalLbConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9591,13 +9533,13 @@ class VmwareAdminNetworkConfig {
     final staticIpConfig = this.staticIpConfig;
     final vcenterNetwork = this.vcenterNetwork;
     return {
-      'dhcpIpConfig': ?dhcpIpConfig,
-      'haControlPlaneConfig': ?haControlPlaneConfig,
-      'hostConfig': ?hostConfig,
-      'podAddressCidrBlocks': ?podAddressCidrBlocks,
-      'serviceAddressCidrBlocks': ?serviceAddressCidrBlocks,
-      'staticIpConfig': ?staticIpConfig,
-      'vcenterNetwork': ?vcenterNetwork,
+      if (dhcpIpConfig != null) 'dhcpIpConfig': dhcpIpConfig,
+      if (haControlPlaneConfig != null) 'haControlPlaneConfig': haControlPlaneConfig,
+      if (hostConfig != null) 'hostConfig': hostConfig,
+      if (podAddressCidrBlocks != null) 'podAddressCidrBlocks': podAddressCidrBlocks,
+      if (serviceAddressCidrBlocks != null) 'serviceAddressCidrBlocks': serviceAddressCidrBlocks,
+      if (staticIpConfig != null) 'staticIpConfig': staticIpConfig,
+      if (vcenterNetwork != null) 'vcenterNetwork': vcenterNetwork,
     };
   }
 }
@@ -9615,7 +9557,7 @@ class VmwareAdminPreparedSecretsConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9644,7 +9586,7 @@ class VmwareAdminPrivateRegistryConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final address = this.address;
     final caCert = this.caCert;
-    return {'address': ?address, 'caCert': ?caCert};
+    return {if (address != null) 'address': address, if (caCert != null) 'caCert': caCert};
   }
 }
 
@@ -9671,7 +9613,7 @@ class VmwareAdminProxy {
   core.Map<core.String, core.dynamic> toJson() {
     final noProxy = this.noProxy;
     final url = this.url;
-    return {'noProxy': ?noProxy, 'url': ?url};
+    return {if (noProxy != null) 'noProxy': noProxy, if (url != null) 'url': url};
   }
 }
 
@@ -9750,12 +9692,12 @@ class VmwareAdminSeesawConfig {
     final stackdriverName = this.stackdriverName;
     final vms = this.vms;
     return {
-      'enableHa': ?enableHa,
-      'group': ?group,
-      'ipBlocks': ?ipBlocks,
-      'masterIp': ?masterIp,
-      'stackdriverName': ?stackdriverName,
-      'vms': ?vms,
+      if (enableHa != null) 'enableHa': enableHa,
+      if (group != null) 'group': group,
+      if (ipBlocks != null) 'ipBlocks': ipBlocks,
+      if (masterIp != null) 'masterIp': masterIp,
+      if (stackdriverName != null) 'stackdriverName': stackdriverName,
+      if (vms != null) 'vms': vms,
     };
   }
 }
@@ -9826,15 +9768,15 @@ class VmwareAdminVCenterConfig {
     final resourcePool = this.resourcePool;
     final storagePolicyName = this.storagePolicyName;
     return {
-      'address': ?address,
-      'caCertData': ?caCertData,
-      'cluster': ?cluster,
-      'dataDisk': ?dataDisk,
-      'datacenter': ?datacenter,
-      'datastore': ?datastore,
-      'folder': ?folder,
-      'resourcePool': ?resourcePool,
-      'storagePolicyName': ?storagePolicyName,
+      if (address != null) 'address': address,
+      if (caCertData != null) 'caCertData': caCertData,
+      if (cluster != null) 'cluster': cluster,
+      if (dataDisk != null) 'dataDisk': dataDisk,
+      if (datacenter != null) 'datacenter': datacenter,
+      if (datastore != null) 'datastore': datastore,
+      if (folder != null) 'folder': folder,
+      if (resourcePool != null) 'resourcePool': resourcePool,
+      if (storagePolicyName != null) 'storagePolicyName': storagePolicyName,
     };
   }
 }
@@ -9859,7 +9801,7 @@ class VmwareAdminVipConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final addonsVip = this.addonsVip;
     final controlPlaneVip = this.controlPlaneVip;
-    return {'addonsVip': ?addonsVip, 'controlPlaneVip': ?controlPlaneVip};
+    return {if (addonsVip != null) 'addonsVip': addonsVip, if (controlPlaneVip != null) 'controlPlaneVip': controlPlaneVip};
   }
 }
 
@@ -9877,7 +9819,7 @@ class VmwareAutoRepairConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9893,7 +9835,7 @@ class VmwareAutoResizeConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -9922,7 +9864,7 @@ class VmwareBundleConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final status = this.status;
     final version = this.version;
-    return {'status': ?status, 'version': ?version};
+    return {if (status != null) 'status': status, if (version != null) 'version': version};
   }
 }
 
@@ -10274,39 +10216,39 @@ class VmwareCluster {
     final vcenter = this.vcenter;
     final vmTrackingEnabled = this.vmTrackingEnabled;
     return {
-      'adminClusterMembership': ?adminClusterMembership,
-      'adminClusterName': ?adminClusterName,
-      'annotations': ?annotations,
-      'antiAffinityGroups': ?antiAffinityGroups,
-      'authorization': ?authorization,
-      'autoRepairConfig': ?autoRepairConfig,
-      'binaryAuthorization': ?binaryAuthorization,
-      'controlPlaneNode': ?controlPlaneNode,
-      'createTime': ?createTime,
-      'dataplaneV2': ?dataplaneV2,
-      'deleteTime': ?deleteTime,
-      'description': ?description,
-      'disableBundledIngress': ?disableBundledIngress,
-      'enableAdvancedCluster': ?enableAdvancedCluster,
-      'enableControlPlaneV2': ?enableControlPlaneV2,
-      'endpoint': ?endpoint,
-      'etag': ?etag,
-      'fleet': ?fleet,
-      'loadBalancer': ?loadBalancer,
-      'localName': ?localName,
-      'name': ?name,
-      'networkConfig': ?networkConfig,
-      'onPremVersion': ?onPremVersion,
-      'reconciling': ?reconciling,
-      'state': ?state,
-      'status': ?status,
-      'storage': ?storage,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'upgradePolicy': ?upgradePolicy,
-      'validationCheck': ?validationCheck,
-      'vcenter': ?vcenter,
-      'vmTrackingEnabled': ?vmTrackingEnabled,
+      if (adminClusterMembership != null) 'adminClusterMembership': adminClusterMembership,
+      if (adminClusterName != null) 'adminClusterName': adminClusterName,
+      if (annotations != null) 'annotations': annotations,
+      if (antiAffinityGroups != null) 'antiAffinityGroups': antiAffinityGroups,
+      if (authorization != null) 'authorization': authorization,
+      if (autoRepairConfig != null) 'autoRepairConfig': autoRepairConfig,
+      if (binaryAuthorization != null) 'binaryAuthorization': binaryAuthorization,
+      if (controlPlaneNode != null) 'controlPlaneNode': controlPlaneNode,
+      if (createTime != null) 'createTime': createTime,
+      if (dataplaneV2 != null) 'dataplaneV2': dataplaneV2,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (description != null) 'description': description,
+      if (disableBundledIngress != null) 'disableBundledIngress': disableBundledIngress,
+      if (enableAdvancedCluster != null) 'enableAdvancedCluster': enableAdvancedCluster,
+      if (enableControlPlaneV2 != null) 'enableControlPlaneV2': enableControlPlaneV2,
+      if (endpoint != null) 'endpoint': endpoint,
+      if (etag != null) 'etag': etag,
+      if (fleet != null) 'fleet': fleet,
+      if (loadBalancer != null) 'loadBalancer': loadBalancer,
+      if (localName != null) 'localName': localName,
+      if (name != null) 'name': name,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (onPremVersion != null) 'onPremVersion': onPremVersion,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
+      if (storage != null) 'storage': storage,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (upgradePolicy != null) 'upgradePolicy': upgradePolicy,
+      if (validationCheck != null) 'validationCheck': validationCheck,
+      if (vcenter != null) 'vcenter': vcenter,
+      if (vmTrackingEnabled != null) 'vmTrackingEnabled': vmTrackingEnabled,
     };
   }
 }
@@ -10323,7 +10265,7 @@ class VmwareClusterUpgradePolicy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneOnly = this.controlPlaneOnly;
-    return {'controlPlaneOnly': ?controlPlaneOnly};
+    return {if (controlPlaneOnly != null) 'controlPlaneOnly': controlPlaneOnly};
   }
 }
 
@@ -10383,11 +10325,11 @@ class VmwareControlPlaneNodeConfig {
     final replicas = this.replicas;
     final vsphereConfig = this.vsphereConfig;
     return {
-      'autoResizeConfig': ?autoResizeConfig,
-      'cpus': ?cpus,
-      'memory': ?memory,
-      'replicas': ?replicas,
-      'vsphereConfig': ?vsphereConfig,
+      if (autoResizeConfig != null) 'autoResizeConfig': autoResizeConfig,
+      if (cpus != null) 'cpus': cpus,
+      if (memory != null) 'memory': memory,
+      if (replicas != null) 'replicas': replicas,
+      if (vsphereConfig != null) 'vsphereConfig': vsphereConfig,
     };
   }
 }
@@ -10411,7 +10353,7 @@ class VmwareControlPlaneV2Config {
 
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneIpBlock = this.controlPlaneIpBlock;
-    return {'controlPlaneIpBlock': ?controlPlaneIpBlock};
+    return {if (controlPlaneIpBlock != null) 'controlPlaneIpBlock': controlPlaneIpBlock};
   }
 }
 
@@ -10434,7 +10376,7 @@ class VmwareControlPlaneVsphereConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final datastore = this.datastore;
     final storagePolicyName = this.storagePolicyName;
-    return {'datastore': ?datastore, 'storagePolicyName': ?storagePolicyName};
+    return {if (datastore != null) 'datastore': datastore, if (storagePolicyName != null) 'storagePolicyName': storagePolicyName};
   }
 }
 
@@ -10479,10 +10421,10 @@ class VmwareDataplaneV2Config {
     final forwardMode = this.forwardMode;
     final windowsDataplaneV2Enabled = this.windowsDataplaneV2Enabled;
     return {
-      'advancedNetworking': ?advancedNetworking,
-      'dataplaneV2Enabled': ?dataplaneV2Enabled,
-      'forwardMode': ?forwardMode,
-      'windowsDataplaneV2Enabled': ?windowsDataplaneV2Enabled,
+      if (advancedNetworking != null) 'advancedNetworking': advancedNetworking,
+      if (dataplaneV2Enabled != null) 'dataplaneV2Enabled': dataplaneV2Enabled,
+      if (forwardMode != null) 'forwardMode': forwardMode,
+      if (windowsDataplaneV2Enabled != null) 'windowsDataplaneV2Enabled': windowsDataplaneV2Enabled,
     };
   }
 }
@@ -10501,7 +10443,7 @@ class VmwareDhcpIpConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -10540,9 +10482,9 @@ class VmwareHostConfig {
     final dnsServers = this.dnsServers;
     final ntpServers = this.ntpServers;
     return {
-      'dnsSearchDomains': ?dnsSearchDomains,
-      'dnsServers': ?dnsServers,
-      'ntpServers': ?ntpServers,
+      if (dnsSearchDomains != null) 'dnsSearchDomains': dnsSearchDomains,
+      if (dnsServers != null) 'dnsServers': dnsServers,
+      if (ntpServers != null) 'ntpServers': ntpServers,
     };
   }
 }
@@ -10568,7 +10510,7 @@ class VmwareHostIp {
   core.Map<core.String, core.dynamic> toJson() {
     final hostname = this.hostname;
     final ip = this.ip;
-    return {'hostname': ?hostname, 'ip': ?ip};
+    return {if (hostname != null) 'hostname': hostname, if (ip != null) 'ip': ip};
   }
 }
 
@@ -10602,7 +10544,7 @@ class VmwareIpBlock {
     final gateway = this.gateway;
     final ips = this.ips;
     final netmask = this.netmask;
-    return {'gateway': ?gateway, 'ips': ?ips, 'netmask': ?netmask};
+    return {if (gateway != null) 'gateway': gateway, if (ips != null) 'ips': ips, if (netmask != null) 'netmask': netmask};
   }
 }
 
@@ -10669,11 +10611,11 @@ class VmwareLoadBalancerConfig {
     final seesawConfig = this.seesawConfig;
     final vipConfig = this.vipConfig;
     return {
-      'f5Config': ?f5Config,
-      'manualLbConfig': ?manualLbConfig,
-      'metalLbConfig': ?metalLbConfig,
-      'seesawConfig': ?seesawConfig,
-      'vipConfig': ?vipConfig,
+      if (f5Config != null) 'f5Config': f5Config,
+      if (manualLbConfig != null) 'manualLbConfig': manualLbConfig,
+      if (metalLbConfig != null) 'metalLbConfig': metalLbConfig,
+      if (seesawConfig != null) 'seesawConfig': seesawConfig,
+      if (vipConfig != null) 'vipConfig': vipConfig,
     };
   }
 }
@@ -10732,10 +10674,10 @@ class VmwareManualLbConfig {
     final ingressHttpsNodePort = this.ingressHttpsNodePort;
     final konnectivityServerNodePort = this.konnectivityServerNodePort;
     return {
-      'controlPlaneNodePort': ?controlPlaneNodePort,
-      'ingressHttpNodePort': ?ingressHttpNodePort,
-      'ingressHttpsNodePort': ?ingressHttpsNodePort,
-      'konnectivityServerNodePort': ?konnectivityServerNodePort,
+      if (controlPlaneNodePort != null) 'controlPlaneNodePort': controlPlaneNodePort,
+      if (ingressHttpNodePort != null) 'ingressHttpNodePort': ingressHttpNodePort,
+      if (ingressHttpsNodePort != null) 'ingressHttpsNodePort': ingressHttpsNodePort,
+      if (konnectivityServerNodePort != null) 'konnectivityServerNodePort': konnectivityServerNodePort,
     };
   }
 }
@@ -10766,7 +10708,7 @@ class VmwareMetalLbConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final addressPools = this.addressPools;
-    return {'addressPools': ?addressPools};
+    return {if (addressPools != null) 'addressPools': addressPools};
   }
 }
 
@@ -10859,13 +10801,13 @@ class VmwareNetworkConfig {
     final staticIpConfig = this.staticIpConfig;
     final vcenterNetwork = this.vcenterNetwork;
     return {
-      'controlPlaneV2Config': ?controlPlaneV2Config,
-      'dhcpIpConfig': ?dhcpIpConfig,
-      'hostConfig': ?hostConfig,
-      'podAddressCidrBlocks': ?podAddressCidrBlocks,
-      'serviceAddressCidrBlocks': ?serviceAddressCidrBlocks,
-      'staticIpConfig': ?staticIpConfig,
-      'vcenterNetwork': ?vcenterNetwork,
+      if (controlPlaneV2Config != null) 'controlPlaneV2Config': controlPlaneV2Config,
+      if (dhcpIpConfig != null) 'dhcpIpConfig': dhcpIpConfig,
+      if (hostConfig != null) 'hostConfig': hostConfig,
+      if (podAddressCidrBlocks != null) 'podAddressCidrBlocks': podAddressCidrBlocks,
+      if (serviceAddressCidrBlocks != null) 'serviceAddressCidrBlocks': serviceAddressCidrBlocks,
+      if (staticIpConfig != null) 'staticIpConfig': staticIpConfig,
+      if (vcenterNetwork != null) 'vcenterNetwork': vcenterNetwork,
     };
   }
 }
@@ -10968,16 +10910,16 @@ class VmwareNodeConfig {
     final taints = this.taints;
     final vsphereConfig = this.vsphereConfig;
     return {
-      'bootDiskSizeGb': ?bootDiskSizeGb,
-      'cpus': ?cpus,
-      'enableLoadBalancer': ?enableLoadBalancer,
-      'image': ?image,
-      'imageType': ?imageType,
-      'labels': ?labels,
-      'memoryMb': ?memoryMb,
-      'replicas': ?replicas,
-      'taints': ?taints,
-      'vsphereConfig': ?vsphereConfig,
+      if (bootDiskSizeGb != null) 'bootDiskSizeGb': bootDiskSizeGb,
+      if (cpus != null) 'cpus': cpus,
+      if (enableLoadBalancer != null) 'enableLoadBalancer': enableLoadBalancer,
+      if (image != null) 'image': image,
+      if (imageType != null) 'imageType': imageType,
+      if (labels != null) 'labels': labels,
+      if (memoryMb != null) 'memoryMb': memoryMb,
+      if (replicas != null) 'replicas': replicas,
+      if (taints != null) 'taints': taints,
+      if (vsphereConfig != null) 'vsphereConfig': vsphereConfig,
     };
   }
 }
@@ -11153,21 +11095,21 @@ class VmwareNodePool {
     final updateTime = this.updateTime;
     final validationCheck = this.validationCheck;
     return {
-      'annotations': ?annotations,
-      'config': ?config,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'name': ?name,
-      'nodePoolAutoscaling': ?nodePoolAutoscaling,
-      'onPremVersion': ?onPremVersion,
-      'reconciling': ?reconciling,
-      'state': ?state,
-      'status': ?status,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
-      'validationCheck': ?validationCheck,
+      if (annotations != null) 'annotations': annotations,
+      if (config != null) 'config': config,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (name != null) 'name': name,
+      if (nodePoolAutoscaling != null) 'nodePoolAutoscaling': nodePoolAutoscaling,
+      if (onPremVersion != null) 'onPremVersion': onPremVersion,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (state != null) 'state': state,
+      if (status != null) 'status': status,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (validationCheck != null) 'validationCheck': validationCheck,
     };
   }
 }
@@ -11192,7 +11134,7 @@ class VmwareNodePoolAutoscalingConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final maxReplicas = this.maxReplicas;
     final minReplicas = this.minReplicas;
-    return {'maxReplicas': ?maxReplicas, 'minReplicas': ?minReplicas};
+    return {if (maxReplicas != null) 'maxReplicas': maxReplicas, if (minReplicas != null) 'minReplicas': minReplicas};
   }
 }
 
@@ -11253,10 +11195,10 @@ class VmwarePlatformConfig {
     final requiredPlatformVersion = this.requiredPlatformVersion;
     final status = this.status;
     return {
-      'bundles': ?bundles,
-      'platformVersion': ?platformVersion,
-      'requiredPlatformVersion': ?requiredPlatformVersion,
-      'status': ?status,
+      if (bundles != null) 'bundles': bundles,
+      if (platformVersion != null) 'platformVersion': platformVersion,
+      if (requiredPlatformVersion != null) 'requiredPlatformVersion': requiredPlatformVersion,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -11342,12 +11284,12 @@ class VmwareSeesawConfig {
     final stackdriverName = this.stackdriverName;
     final vms = this.vms;
     return {
-      'enableHa': ?enableHa,
-      'group': ?group,
-      'ipBlocks': ?ipBlocks,
-      'masterIp': ?masterIp,
-      'stackdriverName': ?stackdriverName,
-      'vms': ?vms,
+      if (enableHa != null) 'enableHa': enableHa,
+      if (group != null) 'group': group,
+      if (ipBlocks != null) 'ipBlocks': ipBlocks,
+      if (masterIp != null) 'masterIp': masterIp,
+      if (stackdriverName != null) 'stackdriverName': stackdriverName,
+      if (vms != null) 'vms': vms,
     };
   }
 }
@@ -11373,7 +11315,7 @@ class VmwareStaticIpConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ipBlocks = this.ipBlocks;
-    return {'ipBlocks': ?ipBlocks};
+    return {if (ipBlocks != null) 'ipBlocks': ipBlocks};
   }
 }
 
@@ -11393,7 +11335,7 @@ class VmwareStorageConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final vsphereCsiDisabled = this.vsphereCsiDisabled;
-    return {'vsphereCsiDisabled': ?vsphereCsiDisabled};
+    return {if (vsphereCsiDisabled != null) 'vsphereCsiDisabled': vsphereCsiDisabled};
   }
 }
 
@@ -11458,14 +11400,14 @@ class VmwareVCenterConfig {
     final resourcePool = this.resourcePool;
     final storagePolicyName = this.storagePolicyName;
     return {
-      'address': ?address,
-      'caCertData': ?caCertData,
-      'cluster': ?cluster,
-      'datacenter': ?datacenter,
-      'datastore': ?datastore,
-      'folder': ?folder,
-      'resourcePool': ?resourcePool,
-      'storagePolicyName': ?storagePolicyName,
+      if (address != null) 'address': address,
+      if (caCertData != null) 'caCertData': caCertData,
+      if (cluster != null) 'cluster': cluster,
+      if (datacenter != null) 'datacenter': datacenter,
+      if (datastore != null) 'datastore': datastore,
+      if (folder != null) 'folder': folder,
+      if (resourcePool != null) 'resourcePool': resourcePool,
+      if (storagePolicyName != null) 'storagePolicyName': storagePolicyName,
     };
   }
 }
@@ -11516,10 +11458,10 @@ class VmwareVersionInfo {
     final isInstalled = this.isInstalled;
     final version = this.version;
     return {
-      'dependencies': ?dependencies,
-      'hasDependencies': ?hasDependencies,
-      'isInstalled': ?isInstalled,
-      'version': ?version,
+      if (dependencies != null) 'dependencies': dependencies,
+      if (hasDependencies != null) 'hasDependencies': hasDependencies,
+      if (isInstalled != null) 'isInstalled': isInstalled,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -11545,7 +11487,7 @@ class VmwareVipConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final controlPlaneVip = this.controlPlaneVip;
     final ingressVip = this.ingressVip;
-    return {'controlPlaneVip': ?controlPlaneVip, 'ingressVip': ?ingressVip};
+    return {if (controlPlaneVip != null) 'controlPlaneVip': controlPlaneVip, if (ingressVip != null) 'ingressVip': ingressVip};
   }
 }
 
@@ -11584,7 +11526,7 @@ class VmwareVsphereConfig {
     final datastore = this.datastore;
     final hostGroups = this.hostGroups;
     final tags = this.tags;
-    return {'datastore': ?datastore, 'hostGroups': ?hostGroups, 'tags': ?tags};
+    return {if (datastore != null) 'datastore': datastore, if (hostGroups != null) 'hostGroups': hostGroups, if (tags != null) 'tags': tags};
   }
 }
 
@@ -11611,6 +11553,6 @@ class VmwareVsphereTag {
   core.Map<core.String, core.dynamic> toJson() {
     final category = this.category;
     final tag = this.tag;
-    return {'category': ?category, 'tag': ?tag};
+    return {if (category != null) 'category': category, if (tag != null) 'tag': tag};
   }
 }

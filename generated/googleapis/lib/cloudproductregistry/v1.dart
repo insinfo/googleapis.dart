@@ -35,12 +35,12 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Cloud Product Registry API provides capabilities to access all first Google
@@ -95,7 +95,7 @@ class LogicalProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -144,10 +144,10 @@ class LogicalProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/logicalProducts';
@@ -187,7 +187,7 @@ class LogicalProductsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$lookupUri') + ':lookupEntity';
@@ -232,7 +232,7 @@ class LogicalProductsVariantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -283,9 +283,9 @@ class LogicalProductsVariantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/variants';
@@ -325,7 +325,7 @@ class LogicalProductsVariantsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$lookupUri') + ':lookupEntity';
@@ -369,7 +369,7 @@ class ProductSuitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -414,9 +414,9 @@ class ProductSuitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/productSuites';
@@ -456,7 +456,7 @@ class ProductSuitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$lookupUri') + ':lookupEntity';
@@ -503,8 +503,8 @@ class ListLogicalProductVariantsResponse {
     final logicalProductVariants = this.logicalProductVariants;
     final nextPageToken = this.nextPageToken;
     return {
-      'logicalProductVariants': ?logicalProductVariants,
-      'nextPageToken': ?nextPageToken,
+      if (logicalProductVariants != null) 'logicalProductVariants': logicalProductVariants,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -537,8 +537,8 @@ class ListLogicalProductsResponse {
     final logicalProducts = this.logicalProducts;
     final nextPageToken = this.nextPageToken;
     return {
-      'logicalProducts': ?logicalProducts,
-      'nextPageToken': ?nextPageToken,
+      if (logicalProducts != null) 'logicalProducts': logicalProducts,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -570,7 +570,7 @@ class ListProductSuitesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final productSuites = this.productSuites;
-    return {'nextPageToken': ?nextPageToken, 'productSuites': ?productSuites};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (productSuites != null) 'productSuites': productSuites};
   }
 }
 
@@ -668,13 +668,13 @@ class LogicalProduct {
     final title = this.title;
     final variants = this.variants;
     return {
-      'lifecycleState': ?lifecycleState,
-      'name': ?name,
-      'productSuite': ?productSuite,
-      'replaced': ?replaced,
-      'replacement': ?replacement,
-      'title': ?title,
-      'variants': ?variants,
+      if (lifecycleState != null) 'lifecycleState': lifecycleState,
+      if (name != null) 'name': name,
+      if (productSuite != null) 'productSuite': productSuite,
+      if (replaced != null) 'replaced': replaced,
+      if (replacement != null) 'replacement': replacement,
+      if (title != null) 'title': title,
+      if (variants != null) 'variants': variants,
     };
   }
 }
@@ -754,11 +754,11 @@ class LogicalProductVariant {
     final replacement = this.replacement;
     final title = this.title;
     return {
-      'lifecycleState': ?lifecycleState,
-      'name': ?name,
-      'replaced': ?replaced,
-      'replacement': ?replacement,
-      'title': ?title,
+      if (lifecycleState != null) 'lifecycleState': lifecycleState,
+      if (name != null) 'name': name,
+      if (replaced != null) 'replaced': replaced,
+      if (replacement != null) 'replacement': replacement,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -805,9 +805,9 @@ class LookupEntityResponse {
     final logicalProductVariant = this.logicalProductVariant;
     final productSuite = this.productSuite;
     return {
-      'logicalProduct': ?logicalProduct,
-      'logicalProductVariant': ?logicalProductVariant,
-      'productSuite': ?productSuite,
+      if (logicalProduct != null) 'logicalProduct': logicalProduct,
+      if (logicalProductVariant != null) 'logicalProductVariant': logicalProductVariant,
+      if (productSuite != null) 'productSuite': productSuite,
     };
   }
 }
@@ -876,11 +876,11 @@ class ProductSuite {
     final replacement = this.replacement;
     final title = this.title;
     return {
-      'logicalProducts': ?logicalProducts,
-      'name': ?name,
-      'replaced': ?replaced,
-      'replacement': ?replacement,
-      'title': ?title,
+      if (logicalProducts != null) 'logicalProducts': logicalProducts,
+      if (name != null) 'name': name,
+      if (replaced != null) 'replaced': replaced,
+      if (replacement != null) 'replacement': replacement,
+      if (title != null) 'title': title,
     };
   }
 }

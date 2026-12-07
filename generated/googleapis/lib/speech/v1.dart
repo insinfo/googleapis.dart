@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Converts audio to text by applying powerful neural network models.
@@ -100,7 +100,7 @@ class OperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/operations/' + core.Uri.encodeFull('$name');
@@ -154,14 +154,12 @@ class OperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'name': ?name == null ? null : [name],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (name != null) 'name': [name],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/operations';
@@ -236,7 +234,7 @@ class ProjectsLocationsCustomClassesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customClasses';
@@ -279,7 +277,7 @@ class ProjectsLocationsCustomClassesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -316,7 +314,7 @@ class ProjectsLocationsCustomClassesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -372,9 +370,9 @@ class ProjectsLocationsCustomClassesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/customClasses';
@@ -419,8 +417,8 @@ class ProjectsLocationsCustomClassesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -479,7 +477,7 @@ class ProjectsLocationsPhraseSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/phraseSets';
@@ -514,7 +512,7 @@ class ProjectsLocationsPhraseSetsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -554,7 +552,7 @@ class ProjectsLocationsPhraseSetsResource {
   /// this method will complete with the same error.
   async.Future<PhraseSet> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -607,9 +605,9 @@ class ProjectsLocationsPhraseSetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/phraseSets';
@@ -654,8 +652,8 @@ class ProjectsLocationsPhraseSetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -703,7 +701,7 @@ class SpeechResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/speech:longrunningrecognize';
@@ -740,7 +738,7 @@ class SpeechResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/speech:recognize';
@@ -773,7 +771,7 @@ class ABNFGrammar {
 
   core.Map<core.String, core.dynamic> toJson() {
     final abnfStrings = this.abnfStrings;
-    return {'abnfStrings': ?abnfStrings};
+    return {if (abnfStrings != null) 'abnfStrings': abnfStrings};
   }
 }
 
@@ -789,7 +787,7 @@ class ClassItem {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -825,7 +823,7 @@ class CreateCustomClassRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final customClass = this.customClass;
     final customClassId = this.customClassId;
-    return {'customClass': ?customClass, 'customClassId': ?customClassId};
+    return {if (customClass != null) 'customClass': customClass, if (customClassId != null) 'customClassId': customClassId};
   }
 }
 
@@ -861,7 +859,7 @@ class CreatePhraseSetRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final phraseSet = this.phraseSet;
     final phraseSetId = this.phraseSetId;
-    return {'phraseSet': ?phraseSet, 'phraseSetId': ?phraseSetId};
+    return {if (phraseSet != null) 'phraseSet': phraseSet, if (phraseSetId != null) 'phraseSetId': phraseSetId};
   }
 }
 
@@ -1024,19 +1022,19 @@ class CustomClass {
     final state = this.state;
     final uid = this.uid;
     return {
-      'annotations': ?annotations,
-      'customClassId': ?customClassId,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'expireTime': ?expireTime,
-      'items': ?items,
-      'kmsKeyName': ?kmsKeyName,
-      'kmsKeyVersionName': ?kmsKeyVersionName,
-      'name': ?name,
-      'reconciling': ?reconciling,
-      'state': ?state,
-      'uid': ?uid,
+      if (annotations != null) 'annotations': annotations,
+      if (customClassId != null) 'customClassId': customClassId,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (items != null) 'items': items,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (kmsKeyVersionName != null) 'kmsKeyVersionName': kmsKeyVersionName,
+      if (name != null) 'name': name,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (state != null) 'state': state,
+      if (uid != null) 'uid': uid,
     };
   }
 }
@@ -1078,9 +1076,9 @@ class Entry {
     final replace = this.replace;
     final search = this.search;
     return {
-      'caseSensitive': ?caseSensitive,
-      'replace': ?replace,
-      'search': ?search,
+      if (caseSensitive != null) 'caseSensitive': caseSensitive,
+      if (replace != null) 'replace': replace,
+      if (search != null) 'search': search,
     };
   }
 }
@@ -1112,7 +1110,7 @@ class ListCustomClassesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final customClasses = this.customClasses;
     final nextPageToken = this.nextPageToken;
-    return {'customClasses': ?customClasses, 'nextPageToken': ?nextPageToken};
+    return {if (customClasses != null) 'customClasses': customClasses, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1158,9 +1156,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1192,7 +1190,7 @@ class ListPhraseSetResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final phraseSets = this.phraseSets;
-    return {'nextPageToken': ?nextPageToken, 'phraseSets': ?phraseSets};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (phraseSets != null) 'phraseSets': phraseSets};
   }
 }
 
@@ -1240,7 +1238,7 @@ class LongRunningRecognizeRequest {
     final audio = this.audio;
     final config = this.config;
     final outputConfig = this.outputConfig;
-    return {'audio': ?audio, 'config': ?config, 'outputConfig': ?outputConfig};
+    return {if (audio != null) 'audio': audio, if (config != null) 'config': config, if (outputConfig != null) 'outputConfig': outputConfig};
   }
 }
 
@@ -1313,11 +1311,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -1374,7 +1372,7 @@ class Phrase {
   core.Map<core.String, core.dynamic> toJson() {
     final boost = this.boost;
     final value = this.value;
-    return {'boost': ?boost, 'value': ?value};
+    return {if (boost != null) 'boost': boost, if (value != null) 'value': value};
   }
 }
 
@@ -1540,19 +1538,19 @@ class PhraseSet {
     final state = this.state;
     final uid = this.uid;
     return {
-      'annotations': ?annotations,
-      'boost': ?boost,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'expireTime': ?expireTime,
-      'kmsKeyName': ?kmsKeyName,
-      'kmsKeyVersionName': ?kmsKeyVersionName,
-      'name': ?name,
-      'phrases': ?phrases,
-      'reconciling': ?reconciling,
-      'state': ?state,
-      'uid': ?uid,
+      if (annotations != null) 'annotations': annotations,
+      if (boost != null) 'boost': boost,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (kmsKeyVersionName != null) 'kmsKeyVersionName': kmsKeyVersionName,
+      if (name != null) 'name': name,
+      if (phrases != null) 'phrases': phrases,
+      if (reconciling != null) 'reconciling': reconciling,
+      if (state != null) 'state': state,
+      if (uid != null) 'uid': uid,
     };
   }
 }
@@ -1598,7 +1596,7 @@ class RecognitionAudio {
   core.Map<core.String, core.dynamic> toJson() {
     final content = this.content;
     final uri = this.uri;
-    return {'content': ?content, 'uri': ?uri};
+    return {if (content != null) 'content': content, if (uri != null) 'uri': uri};
   }
 }
 
@@ -1927,27 +1925,26 @@ class RecognitionConfig {
     final transcriptNormalization = this.transcriptNormalization;
     final useEnhanced = this.useEnhanced;
     return {
-      'adaptation': ?adaptation,
-      'alternativeLanguageCodes': ?alternativeLanguageCodes,
-      'audioChannelCount': ?audioChannelCount,
-      'diarizationConfig': ?diarizationConfig,
-      'enableAutomaticPunctuation': ?enableAutomaticPunctuation,
-      'enableSeparateRecognitionPerChannel':
-          ?enableSeparateRecognitionPerChannel,
-      'enableSpokenEmojis': ?enableSpokenEmojis,
-      'enableSpokenPunctuation': ?enableSpokenPunctuation,
-      'enableWordConfidence': ?enableWordConfidence,
-      'enableWordTimeOffsets': ?enableWordTimeOffsets,
-      'encoding': ?encoding,
-      'languageCode': ?languageCode,
-      'maxAlternatives': ?maxAlternatives,
-      'metadata': ?metadata,
-      'model': ?model,
-      'profanityFilter': ?profanityFilter,
-      'sampleRateHertz': ?sampleRateHertz,
-      'speechContexts': ?speechContexts,
-      'transcriptNormalization': ?transcriptNormalization,
-      'useEnhanced': ?useEnhanced,
+      if (adaptation != null) 'adaptation': adaptation,
+      if (alternativeLanguageCodes != null) 'alternativeLanguageCodes': alternativeLanguageCodes,
+      if (audioChannelCount != null) 'audioChannelCount': audioChannelCount,
+      if (diarizationConfig != null) 'diarizationConfig': diarizationConfig,
+      if (enableAutomaticPunctuation != null) 'enableAutomaticPunctuation': enableAutomaticPunctuation,
+      if (enableSeparateRecognitionPerChannel != null) 'enableSeparateRecognitionPerChannel': enableSeparateRecognitionPerChannel,
+      if (enableSpokenEmojis != null) 'enableSpokenEmojis': enableSpokenEmojis,
+      if (enableSpokenPunctuation != null) 'enableSpokenPunctuation': enableSpokenPunctuation,
+      if (enableWordConfidence != null) 'enableWordConfidence': enableWordConfidence,
+      if (enableWordTimeOffsets != null) 'enableWordTimeOffsets': enableWordTimeOffsets,
+      if (encoding != null) 'encoding': encoding,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (maxAlternatives != null) 'maxAlternatives': maxAlternatives,
+      if (metadata != null) 'metadata': metadata,
+      if (model != null) 'model': model,
+      if (profanityFilter != null) 'profanityFilter': profanityFilter,
+      if (sampleRateHertz != null) 'sampleRateHertz': sampleRateHertz,
+      if (speechContexts != null) 'speechContexts': speechContexts,
+      if (transcriptNormalization != null) 'transcriptNormalization': transcriptNormalization,
+      if (useEnhanced != null) 'useEnhanced': useEnhanced,
     };
   }
 }
@@ -2065,14 +2062,14 @@ class RecognitionMetadata {
     final recordingDeviceName = this.recordingDeviceName;
     final recordingDeviceType = this.recordingDeviceType;
     return {
-      'audioTopic': ?audioTopic,
-      'industryNaicsCodeOfAudio': ?industryNaicsCodeOfAudio,
-      'interactionType': ?interactionType,
-      'microphoneDistance': ?microphoneDistance,
-      'originalMediaType': ?originalMediaType,
-      'originalMimeType': ?originalMimeType,
-      'recordingDeviceName': ?recordingDeviceName,
-      'recordingDeviceType': ?recordingDeviceType,
+      if (audioTopic != null) 'audioTopic': audioTopic,
+      if (industryNaicsCodeOfAudio != null) 'industryNaicsCodeOfAudio': industryNaicsCodeOfAudio,
+      if (interactionType != null) 'interactionType': interactionType,
+      if (microphoneDistance != null) 'microphoneDistance': microphoneDistance,
+      if (originalMediaType != null) 'originalMediaType': originalMediaType,
+      if (originalMimeType != null) 'originalMimeType': originalMimeType,
+      if (recordingDeviceName != null) 'recordingDeviceName': recordingDeviceName,
+      if (recordingDeviceType != null) 'recordingDeviceType': recordingDeviceType,
     };
   }
 }
@@ -2109,7 +2106,7 @@ class RecognizeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final audio = this.audio;
     final config = this.config;
-    return {'audio': ?audio, 'config': ?config};
+    return {if (audio != null) 'audio': audio, if (config != null) 'config': config};
   }
 }
 
@@ -2172,11 +2169,11 @@ class RecognizeResponse {
     final totalBilledTime = this.totalBilledTime;
     final usingLegacyModels = this.usingLegacyModels;
     return {
-      'requestId': ?requestId,
-      'results': ?results,
-      'speechAdaptationInfo': ?speechAdaptationInfo,
-      'totalBilledTime': ?totalBilledTime,
-      'usingLegacyModels': ?usingLegacyModels,
+      if (requestId != null) 'requestId': requestId,
+      if (results != null) 'results': results,
+      if (speechAdaptationInfo != null) 'speechAdaptationInfo': speechAdaptationInfo,
+      if (totalBilledTime != null) 'totalBilledTime': totalBilledTime,
+      if (usingLegacyModels != null) 'usingLegacyModels': usingLegacyModels,
     };
   }
 }
@@ -2232,10 +2229,10 @@ class SpeakerDiarizationConfig {
     final minSpeakerCount = this.minSpeakerCount;
     final speakerTag = this.speakerTag;
     return {
-      'enableSpeakerDiarization': ?enableSpeakerDiarization,
-      'maxSpeakerCount': ?maxSpeakerCount,
-      'minSpeakerCount': ?minSpeakerCount,
-      'speakerTag': ?speakerTag,
+      if (enableSpeakerDiarization != null) 'enableSpeakerDiarization': enableSpeakerDiarization,
+      if (maxSpeakerCount != null) 'maxSpeakerCount': maxSpeakerCount,
+      if (minSpeakerCount != null) 'minSpeakerCount': minSpeakerCount,
+      if (speakerTag != null) 'speakerTag': speakerTag,
     };
   }
 }
@@ -2303,10 +2300,10 @@ class SpeechAdaptation {
     final phraseSetReferences = this.phraseSetReferences;
     final phraseSets = this.phraseSets;
     return {
-      'abnfGrammar': ?abnfGrammar,
-      'customClasses': ?customClasses,
-      'phraseSetReferences': ?phraseSetReferences,
-      'phraseSets': ?phraseSets,
+      if (abnfGrammar != null) 'abnfGrammar': abnfGrammar,
+      if (customClasses != null) 'customClasses': customClasses,
+      if (phraseSetReferences != null) 'phraseSetReferences': phraseSetReferences,
+      if (phraseSets != null) 'phraseSets': phraseSets,
     };
   }
 }
@@ -2334,8 +2331,8 @@ class SpeechAdaptationInfo {
     final adaptationTimeout = this.adaptationTimeout;
     final timeoutMessage = this.timeoutMessage;
     return {
-      'adaptationTimeout': ?adaptationTimeout,
-      'timeoutMessage': ?timeoutMessage,
+      if (adaptationTimeout != null) 'adaptationTimeout': adaptationTimeout,
+      if (timeoutMessage != null) 'timeoutMessage': timeoutMessage,
     };
   }
 }
@@ -2383,7 +2380,7 @@ class SpeechContext {
   core.Map<core.String, core.dynamic> toJson() {
     final boost = this.boost;
     final phrases = this.phrases;
-    return {'boost': ?boost, 'phrases': ?phrases};
+    return {if (boost != null) 'boost': boost, if (phrases != null) 'phrases': phrases};
   }
 }
 
@@ -2432,9 +2429,9 @@ class SpeechRecognitionAlternative {
     final transcript = this.transcript;
     final words = this.words;
     return {
-      'confidence': ?confidence,
-      'transcript': ?transcript,
-      'words': ?words,
+      if (confidence != null) 'confidence': confidence,
+      if (transcript != null) 'transcript': transcript,
+      if (words != null) 'words': words,
     };
   }
 }
@@ -2494,10 +2491,10 @@ class SpeechRecognitionResult {
     final languageCode = this.languageCode;
     final resultEndTime = this.resultEndTime;
     return {
-      'alternatives': ?alternatives,
-      'channelTag': ?channelTag,
-      'languageCode': ?languageCode,
-      'resultEndTime': ?resultEndTime,
+      if (alternatives != null) 'alternatives': alternatives,
+      if (channelTag != null) 'channelTag': channelTag,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (resultEndTime != null) 'resultEndTime': resultEndTime,
     };
   }
 }
@@ -2540,7 +2537,7 @@ class TranscriptNormalization {
 
   core.Map<core.String, core.dynamic> toJson() {
     final entries = this.entries;
-    return {'entries': ?entries};
+    return {if (entries != null) 'entries': entries};
   }
 }
 
@@ -2559,7 +2556,7 @@ class TranscriptOutputConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final gcsUri = this.gcsUri;
-    return {'gcsUri': ?gcsUri};
+    return {if (gcsUri != null) 'gcsUri': gcsUri};
   }
 }
 
@@ -2645,12 +2642,12 @@ class WordInfo {
     final startTime = this.startTime;
     final word = this.word;
     return {
-      'confidence': ?confidence,
-      'endTime': ?endTime,
-      'speakerLabel': ?speakerLabel,
-      'speakerTag': ?speakerTag,
-      'startTime': ?startTime,
-      'word': ?word,
+      if (confidence != null) 'confidence': confidence,
+      if (endTime != null) 'endTime': endTime,
+      if (speakerLabel != null) 'speakerLabel': speakerLabel,
+      if (speakerTag != null) 'speakerTag': speakerTag,
+      if (startTime != null) 'startTime': startTime,
+      if (word != null) 'word': word,
     };
   }
 }

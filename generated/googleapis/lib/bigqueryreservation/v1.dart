@@ -38,13 +38,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// A service to modify your BigQuery reservations.
@@ -119,7 +119,7 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -181,10 +181,10 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -252,10 +252,10 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':searchAssignments';
@@ -307,8 +307,8 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -364,7 +364,7 @@ class ProjectsLocationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + ':upgradeEdition';
@@ -426,14 +426,9 @@ class ProjectsLocationsCapacityCommitmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'capacityCommitmentId': ?capacityCommitmentId == null
-          ? null
-          : [capacityCommitmentId],
-      'enforceSingleAdminProjectPerOrg':
-          ?enforceSingleAdminProjectPerOrg == null
-          ? null
-          : ['${enforceSingleAdminProjectPerOrg}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (capacityCommitmentId != null) 'capacityCommitmentId': [capacityCommitmentId],
+      if (enforceSingleAdminProjectPerOrg != null) 'enforceSingleAdminProjectPerOrg': ['${enforceSingleAdminProjectPerOrg}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -482,8 +477,8 @@ class ProjectsLocationsCapacityCommitmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -520,7 +515,7 @@ class ProjectsLocationsCapacityCommitmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -565,9 +560,9 @@ class ProjectsLocationsCapacityCommitmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -615,7 +610,7 @@ class ProjectsLocationsCapacityCommitmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -671,8 +666,8 @@ class ProjectsLocationsCapacityCommitmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -722,7 +717,7 @@ class ProjectsLocationsCapacityCommitmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':split';
@@ -777,10 +772,8 @@ class ProjectsLocationsReservationGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'reservationGroupId': ?reservationGroupId == null
-          ? null
-          : [reservationGroupId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (reservationGroupId != null) 'reservationGroupId': [reservationGroupId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reservationGroups';
@@ -820,7 +813,7 @@ class ProjectsLocationsReservationGroupsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -857,7 +850,7 @@ class ProjectsLocationsReservationGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -903,9 +896,9 @@ class ProjectsLocationsReservationGroupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reservationGroups';
@@ -955,8 +948,8 @@ class ProjectsLocationsReservationGroupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1014,8 +1007,8 @@ class ProjectsLocationsReservationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'reservationId': ?reservationId == null ? null : [reservationId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (reservationId != null) 'reservationId': [reservationId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reservations';
@@ -1055,7 +1048,7 @@ class ProjectsLocationsReservationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1101,7 +1094,7 @@ class ProjectsLocationsReservationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':failoverReservation';
@@ -1141,7 +1134,7 @@ class ProjectsLocationsReservationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1203,10 +1196,8 @@ class ProjectsLocationsReservationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1249,9 +1240,9 @@ class ProjectsLocationsReservationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/reservations';
@@ -1299,8 +1290,8 @@ class ProjectsLocationsReservationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1351,7 +1342,7 @@ class ProjectsLocationsReservationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1399,7 +1390,7 @@ class ProjectsLocationsReservationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1478,8 +1469,8 @@ class ProjectsLocationsReservationsAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'assignmentId': ?assignmentId == null ? null : [assignmentId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (assignmentId != null) 'assignmentId': [assignmentId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/assignments';
@@ -1524,7 +1515,7 @@ class ProjectsLocationsReservationsAssignmentsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1584,10 +1575,8 @@ class ProjectsLocationsReservationsAssignmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1643,9 +1632,9 @@ class ProjectsLocationsReservationsAssignmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/assignments';
@@ -1692,7 +1681,7 @@ class ProjectsLocationsReservationsAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':move';
@@ -1743,8 +1732,8 @@ class ProjectsLocationsReservationsAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1795,7 +1784,7 @@ class ProjectsLocationsReservationsAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1843,7 +1832,7 @@ class ProjectsLocationsReservationsAssignmentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2032,15 +2021,15 @@ class Assignment {
     final schedulingPolicy = this.schedulingPolicy;
     final state = this.state;
     return {
-      'assignee': ?assignee,
-      'condition': ?condition,
-      'enableGeminiInBigquery': ?enableGeminiInBigquery,
-      'jobType': ?jobType,
-      'name': ?name,
-      'precedence': ?precedence,
-      'principal': ?principal,
-      'schedulingPolicy': ?schedulingPolicy,
-      'state': ?state,
+      if (assignee != null) 'assignee': assignee,
+      if (condition != null) 'condition': condition,
+      if (enableGeminiInBigquery != null) 'enableGeminiInBigquery': enableGeminiInBigquery,
+      if (jobType != null) 'jobType': jobType,
+      if (name != null) 'name': name,
+      if (precedence != null) 'precedence': precedence,
+      if (principal != null) 'principal': principal,
+      if (schedulingPolicy != null) 'schedulingPolicy': schedulingPolicy,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2089,7 +2078,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -2129,7 +2118,7 @@ class Autoscale {
   core.Map<core.String, core.dynamic> toJson() {
     final currentSlots = this.currentSlots;
     final maxSlots = this.maxSlots;
-    return {'currentSlots': ?currentSlots, 'maxSlots': ?maxSlots};
+    return {if (currentSlots != null) 'currentSlots': currentSlots, if (maxSlots != null) 'maxSlots': maxSlots};
   }
 }
 
@@ -2178,10 +2167,10 @@ class BiReservation {
     final size = this.size;
     final updateTime = this.updateTime;
     return {
-      'name': ?name,
-      'preferredTables': ?preferredTables,
-      'size': ?size,
-      'updateTime': ?updateTime,
+      if (name != null) 'name': name,
+      if (preferredTables != null) 'preferredTables': preferredTables,
+      if (size != null) 'size': size,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -2285,7 +2274,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -2502,17 +2491,17 @@ class CapacityCommitment {
     final slotCount = this.slotCount;
     final state = this.state;
     return {
-      'commitmentEndTime': ?commitmentEndTime,
-      'commitmentStartTime': ?commitmentStartTime,
-      'edition': ?edition,
-      'failureStatus': ?failureStatus,
-      'isFlatRate': ?isFlatRate,
-      'multiRegionAuxiliary': ?multiRegionAuxiliary,
-      'name': ?name,
-      'plan': ?plan,
-      'renewalPlan': ?renewalPlan,
-      'slotCount': ?slotCount,
-      'state': ?state,
+      if (commitmentEndTime != null) 'commitmentEndTime': commitmentEndTime,
+      if (commitmentStartTime != null) 'commitmentStartTime': commitmentStartTime,
+      if (edition != null) 'edition': edition,
+      if (failureStatus != null) 'failureStatus': failureStatus,
+      if (isFlatRate != null) 'isFlatRate': isFlatRate,
+      if (multiRegionAuxiliary != null) 'multiRegionAuxiliary': multiRegionAuxiliary,
+      if (name != null) 'name': name,
+      if (plan != null) 'plan': plan,
+      if (renewalPlan != null) 'renewalPlan': renewalPlan,
+      if (slotCount != null) 'slotCount': slotCount,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2571,7 +2560,7 @@ class FailoverReservationRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final failoverMode = this.failoverMode;
-    return {'failoverMode': ?failoverMode};
+    return {if (failoverMode != null) 'failoverMode': failoverMode};
   }
 }
 
@@ -2601,7 +2590,7 @@ class ListAssignmentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final assignments = this.assignments;
     final nextPageToken = this.nextPageToken;
-    return {'assignments': ?assignments, 'nextPageToken': ?nextPageToken};
+    return {if (assignments != null) 'assignments': assignments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2635,8 +2624,8 @@ class ListCapacityCommitmentsResponse {
     final capacityCommitments = this.capacityCommitments;
     final nextPageToken = this.nextPageToken;
     return {
-      'capacityCommitments': ?capacityCommitments,
-      'nextPageToken': ?nextPageToken,
+      if (capacityCommitments != null) 'capacityCommitments': capacityCommitments,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -2668,8 +2657,8 @@ class ListReservationGroupsResponse {
     final nextPageToken = this.nextPageToken;
     final reservationGroups = this.reservationGroups;
     return {
-      'nextPageToken': ?nextPageToken,
-      'reservationGroups': ?reservationGroups,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (reservationGroups != null) 'reservationGroups': reservationGroups,
     };
   }
 }
@@ -2700,7 +2689,7 @@ class ListReservationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final reservations = this.reservations;
-    return {'nextPageToken': ?nextPageToken, 'reservations': ?reservations};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (reservations != null) 'reservations': reservations};
   }
 }
 
@@ -2741,8 +2730,8 @@ class MergeCapacityCommitmentsRequest {
     final capacityCommitmentId = this.capacityCommitmentId;
     final capacityCommitmentIds = this.capacityCommitmentIds;
     return {
-      'capacityCommitmentId': ?capacityCommitmentId,
-      'capacityCommitmentIds': ?capacityCommitmentIds,
+      if (capacityCommitmentId != null) 'capacityCommitmentId': capacityCommitmentId,
+      if (capacityCommitmentIds != null) 'capacityCommitmentIds': capacityCommitmentIds,
     };
   }
 }
@@ -2776,7 +2765,7 @@ class MoveAssignmentRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final assignmentId = this.assignmentId;
     final destinationId = this.destinationId;
-    return {'assignmentId': ?assignmentId, 'destinationId': ?destinationId};
+    return {if (assignmentId != null) 'assignmentId': assignmentId, if (destinationId != null) 'destinationId': destinationId};
   }
 }
 
@@ -2896,10 +2885,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -2963,10 +2952,10 @@ class ReplicationStatus {
     final lastReplicationTime = this.lastReplicationTime;
     final softFailoverStartTime = this.softFailoverStartTime;
     return {
-      'error': ?error,
-      'lastErrorTime': ?lastErrorTime,
-      'lastReplicationTime': ?lastReplicationTime,
-      'softFailoverStartTime': ?softFailoverStartTime,
+      if (error != null) 'error': error,
+      if (lastErrorTime != null) 'lastErrorTime': lastErrorTime,
+      if (lastReplicationTime != null) 'lastReplicationTime': lastReplicationTime,
+      if (softFailoverStartTime != null) 'softFailoverStartTime': softFailoverStartTime,
     };
   }
 }
@@ -3307,25 +3296,25 @@ class Reservation {
     final slotCapacity = this.slotCapacity;
     final updateTime = this.updateTime;
     return {
-      'autoscale': ?autoscale,
-      'concurrency': ?concurrency,
-      'creationTime': ?creationTime,
-      'edition': ?edition,
-      'ignoreIdleSlots': ?ignoreIdleSlots,
-      'labels': ?labels,
-      'maxSlots': ?maxSlots,
-      'multiRegionAuxiliary': ?multiRegionAuxiliary,
-      'name': ?name,
-      'originalPrimaryLocation': ?originalPrimaryLocation,
-      'primaryLocation': ?primaryLocation,
-      'replicationStatus': ?replicationStatus,
-      'reservationGroup': ?reservationGroup,
-      'reservationGroupPath': ?reservationGroupPath,
-      'scalingMode': ?scalingMode,
-      'schedulingPolicy': ?schedulingPolicy,
-      'secondaryLocation': ?secondaryLocation,
-      'slotCapacity': ?slotCapacity,
-      'updateTime': ?updateTime,
+      if (autoscale != null) 'autoscale': autoscale,
+      if (concurrency != null) 'concurrency': concurrency,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (edition != null) 'edition': edition,
+      if (ignoreIdleSlots != null) 'ignoreIdleSlots': ignoreIdleSlots,
+      if (labels != null) 'labels': labels,
+      if (maxSlots != null) 'maxSlots': maxSlots,
+      if (multiRegionAuxiliary != null) 'multiRegionAuxiliary': multiRegionAuxiliary,
+      if (name != null) 'name': name,
+      if (originalPrimaryLocation != null) 'originalPrimaryLocation': originalPrimaryLocation,
+      if (primaryLocation != null) 'primaryLocation': primaryLocation,
+      if (replicationStatus != null) 'replicationStatus': replicationStatus,
+      if (reservationGroup != null) 'reservationGroup': reservationGroup,
+      if (reservationGroupPath != null) 'reservationGroupPath': reservationGroupPath,
+      if (scalingMode != null) 'scalingMode': scalingMode,
+      if (schedulingPolicy != null) 'schedulingPolicy': schedulingPolicy,
+      if (secondaryLocation != null) 'secondaryLocation': secondaryLocation,
+      if (slotCapacity != null) 'slotCapacity': slotCapacity,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -3384,10 +3373,10 @@ class ReservationGroup {
     final parentGroup = this.parentGroup;
     final updateTime = this.updateTime;
     return {
-      'creationTime': ?creationTime,
-      'name': ?name,
-      'parentGroup': ?parentGroup,
-      'updateTime': ?updateTime,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (name != null) 'name': name,
+      if (parentGroup != null) 'parentGroup': parentGroup,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -3423,7 +3412,7 @@ class SchedulingPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final concurrency = this.concurrency;
     final maxSlots = this.maxSlots;
-    return {'concurrency': ?concurrency, 'maxSlots': ?maxSlots};
+    return {if (concurrency != null) 'concurrency': concurrency, if (maxSlots != null) 'maxSlots': maxSlots};
   }
 }
 
@@ -3453,7 +3442,7 @@ class SearchAllAssignmentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final assignments = this.assignments;
     final nextPageToken = this.nextPageToken;
-    return {'assignments': ?assignments, 'nextPageToken': ?nextPageToken};
+    return {if (assignments != null) 'assignments': assignments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3483,7 +3472,7 @@ class SearchAssignmentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final assignments = this.assignments;
     final nextPageToken = this.nextPageToken;
-    return {'assignments': ?assignments, 'nextPageToken': ?nextPageToken};
+    return {if (assignments != null) 'assignments': assignments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3517,7 +3506,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -3533,7 +3522,7 @@ class SplitCapacityCommitmentRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final slotCount = this.slotCount;
-    return {'slotCount': ?slotCount};
+    return {if (slotCount != null) 'slotCount': slotCount};
   }
 }
 
@@ -3564,7 +3553,7 @@ class SplitCapacityCommitmentResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final first = this.first;
     final second = this.second;
-    return {'first': ?first, 'second': ?second};
+    return {if (first != null) 'first': first, if (second != null) 'second': second};
   }
 }
 
@@ -3610,9 +3599,9 @@ class TableReference {
     final projectId = this.projectId;
     final tableId = this.tableId;
     return {
-      'datasetId': ?datasetId,
-      'projectId': ?projectId,
-      'tableId': ?tableId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (projectId != null) 'projectId': projectId,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -3682,9 +3671,9 @@ class UpgradeEditionRequest {
     final reservations = this.reservations;
     final targetEdition = this.targetEdition;
     return {
-      'capacityCommitments': ?capacityCommitments,
-      'reservations': ?reservations,
-      'targetEdition': ?targetEdition,
+      if (capacityCommitments != null) 'capacityCommitments': capacityCommitments,
+      if (reservations != null) 'reservations': reservations,
+      if (targetEdition != null) 'targetEdition': targetEdition,
     };
   }
 }
@@ -3721,8 +3710,8 @@ class UpgradeEditionResponse {
     final capacityCommitments = this.capacityCommitments;
     final reservations = this.reservations;
     return {
-      'capacityCommitments': ?capacityCommitments,
-      'reservations': ?reservations,
+      if (capacityCommitments != null) 'capacityCommitments': capacityCommitments,
+      if (reservations != null) 'reservations': reservations,
     };
   }
 }

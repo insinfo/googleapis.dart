@@ -1,3 +1,30 @@
+> [!IMPORTANT]
+> **Branch `dart-3.6` of an unofficial fork. Not affiliated with Google.**
+>
+> This branch republishes `googleapis` 19.0.0, `googleapis_auth` 2.4.0 and
+> `_discoveryapis_commons` 1.0.8 as
+> [`googleapis_compat`](https://pub.dev/packages/googleapis_compat),
+> [`googleapis_auth_compat`](https://pub.dev/packages/googleapis_auth_compat) and
+> [`discoveryapis_commons_compat`](https://pub.dev/packages/discoveryapis_commons_compat),
+> with the minimum SDK lowered from Dart 3.9 to Dart 3.6. The only source
+> changes are:
+>
+> - Dart 3.8 null-aware map entries (`'key': ?value`) were rewritten into the
+>   equivalent collection-`if` form by
+>   [`tool/dart36/downgrade_null_aware_elements.dart`](tool/dart36/downgrade_null_aware_elements.dart)
+>   (108,502 entries in `generated/googleapis`, 18 in `googleapis_auth`).
+> - `googleapis_auth_compat` vendors the three `package:google_cloud` 0.5.0
+>   files it needs (Apache-2.0), because every compatible `google_cloud`
+>   release requires Dart 3.9.
+> - Package names, `package:` imports and dependencies were renamed;
+>   `build_runner`/`build_test`/`build_web_compilers` dev dependencies (only
+>   used to debug browser tests) were dropped.
+>
+> The Pub workspace of this branch only contains those three packages; the
+> generator and the other upstream packages still require Dart 3.9. CI:
+> `.github/workflows/dart36_compat.yml` (Dart 3.6.2 and stable).
+> The official project is <https://github.com/google/googleapis.dart>.
+
 Dart packages for accessing RESTful Google APIs described by the
 [API Discovery Service](https://developers.google.com/discovery), along with
 OAuth 2.0 authentication helpers.

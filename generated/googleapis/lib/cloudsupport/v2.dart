@@ -40,13 +40,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -137,10 +137,10 @@ class CaseClassificationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/caseClassifications:search';
@@ -202,7 +202,7 @@ class CasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':close';
@@ -266,7 +266,7 @@ class CasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/cases';
@@ -325,7 +325,7 @@ class CasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':escalate';
@@ -369,7 +369,7 @@ class CasesResource {
   /// this method will complete with the same error.
   async.Future<Case> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -437,10 +437,10 @@ class CasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/cases';
@@ -504,8 +504,8 @@ class CasesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -589,10 +589,10 @@ class CasesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'query': ?query == null ? null : [query],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (query != null) 'query': [query],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/cases:search';
@@ -645,7 +645,7 @@ class CasesAttachmentsResource {
   /// this method will complete with the same error.
   async.Future<Attachment> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -705,9 +705,9 @@ class CasesAttachmentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/attachments';
@@ -769,7 +769,7 @@ class CasesCommentsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/comments';
@@ -815,7 +815,7 @@ class CasesCommentsResource {
   /// this method will complete with the same error.
   async.Future<Comment> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -868,9 +868,9 @@ class CasesCommentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/comments';
@@ -938,7 +938,7 @@ class MediaResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':download';
@@ -1004,7 +1004,7 @@ class MediaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -1084,7 +1084,7 @@ class OrganizationsSupportEventSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1139,7 +1139,7 @@ class OrganizationsSupportEventSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1196,7 +1196,7 @@ class OrganizationsSupportEventSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':expunge';
@@ -1247,7 +1247,7 @@ class OrganizationsSupportEventSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1318,11 +1318,11 @@ class OrganizationsSupportEventSubscriptionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'showDeleted': ?showDeleted == null ? null : ['${showDeleted}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (showDeleted != null) 'showDeleted': ['${showDeleted}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1384,8 +1384,8 @@ class OrganizationsSupportEventSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1443,7 +1443,7 @@ class OrganizationsSupportEventSubscriptionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + ':undelete';
@@ -1515,10 +1515,10 @@ class Actor {
     final googleSupport = this.googleSupport;
     final username = this.username;
     return {
-      'displayName': ?displayName,
-      'email': ?email,
-      'googleSupport': ?googleSupport,
-      'username': ?username,
+      if (displayName != null) 'displayName': displayName,
+      if (email != null) 'email': email,
+      if (googleSupport != null) 'googleSupport': googleSupport,
+      if (username != null) 'username': username,
     };
   }
 }
@@ -1595,12 +1595,12 @@ class Attachment {
     final name = this.name;
     final sizeBytes = this.sizeBytes;
     return {
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'filename': ?filename,
-      'mimeType': ?mimeType,
-      'name': ?name,
-      'sizeBytes': ?sizeBytes,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (filename != null) 'filename': filename,
+      if (mimeType != null) 'mimeType': mimeType,
+      if (name != null) 'name': name,
+      if (sizeBytes != null) 'sizeBytes': sizeBytes,
     };
   }
 }
@@ -1697,13 +1697,13 @@ class Blobstore2Info {
     final uploadFragmentListCreationInfo = this.uploadFragmentListCreationInfo;
     final uploadMetadataContainer = this.uploadMetadataContainer;
     return {
-      'blobGeneration': ?blobGeneration,
-      'blobId': ?blobId,
-      'downloadExternalReadToken': ?downloadExternalReadToken,
-      'downloadReadHandle': ?downloadReadHandle,
-      'readToken': ?readToken,
-      'uploadFragmentListCreationInfo': ?uploadFragmentListCreationInfo,
-      'uploadMetadataContainer': ?uploadMetadataContainer,
+      if (blobGeneration != null) 'blobGeneration': blobGeneration,
+      if (blobId != null) 'blobId': blobId,
+      if (downloadExternalReadToken != null) 'downloadExternalReadToken': downloadExternalReadToken,
+      if (downloadReadHandle != null) 'downloadReadHandle': downloadReadHandle,
+      if (readToken != null) 'readToken': readToken,
+      if (uploadFragmentListCreationInfo != null) 'uploadFragmentListCreationInfo': uploadFragmentListCreationInfo,
+      if (uploadMetadataContainer != null) 'uploadMetadataContainer': uploadMetadataContainer,
     };
   }
 }
@@ -1881,21 +1881,21 @@ class Case {
     final timeZone = this.timeZone;
     final updateTime = this.updateTime;
     return {
-      'classification': ?classification,
-      'contactEmail': ?contactEmail,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'description': ?description,
-      'displayName': ?displayName,
-      'escalated': ?escalated,
-      'languageCode': ?languageCode,
-      'name': ?name,
-      'priority': ?priority,
-      'state': ?state,
-      'subscriberEmailAddresses': ?subscriberEmailAddresses,
-      'testCase': ?testCase,
-      'timeZone': ?timeZone,
-      'updateTime': ?updateTime,
+      if (classification != null) 'classification': classification,
+      if (contactEmail != null) 'contactEmail': contactEmail,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (description != null) 'description': description,
+      if (displayName != null) 'displayName': displayName,
+      if (escalated != null) 'escalated': escalated,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (name != null) 'name': name,
+      if (priority != null) 'priority': priority,
+      if (state != null) 'state': state,
+      if (subscriberEmailAddresses != null) 'subscriberEmailAddresses': subscriberEmailAddresses,
+      if (testCase != null) 'testCase': testCase,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -1935,7 +1935,7 @@ class CaseClassification {
   core.Map<core.String, core.dynamic> toJson() {
     final displayName = this.displayName;
     final id = this.id;
-    return {'displayName': ?displayName, 'id': ?id};
+    return {if (displayName != null) 'displayName': displayName, if (id != null) 'id': id};
   }
 }
 
@@ -2009,11 +2009,11 @@ class Comment {
     final name = this.name;
     final plainTextBody = this.plainTextBody;
     return {
-      'body': ?body,
-      'createTime': ?createTime,
-      'creator': ?creator,
-      'name': ?name,
-      'plainTextBody': ?plainTextBody,
+      if (body != null) 'body': body,
+      if (createTime != null) 'createTime': createTime,
+      if (creator != null) 'creator': creator,
+      if (name != null) 'name': name,
+      if (plainTextBody != null) 'plainTextBody': plainTextBody,
     };
   }
 }
@@ -2154,17 +2154,17 @@ class CompositeMedia {
     final referenceType = this.referenceType;
     final sha1Hash = this.sha1Hash;
     return {
-      'blobRef': ?blobRef,
-      'blobstore2Info': ?blobstore2Info,
-      'cosmoBinaryReference': ?cosmoBinaryReference,
-      'crc32cHash': ?crc32cHash,
-      'inline': ?inline,
-      'length': ?length,
-      'md5Hash': ?md5Hash,
-      'objectId': ?objectId,
-      'path': ?path,
-      'referenceType': ?referenceType,
-      'sha1Hash': ?sha1Hash,
+      if (blobRef != null) 'blobRef': blobRef,
+      if (blobstore2Info != null) 'blobstore2Info': blobstore2Info,
+      if (cosmoBinaryReference != null) 'cosmoBinaryReference': cosmoBinaryReference,
+      if (crc32cHash != null) 'crc32cHash': crc32cHash,
+      if (inline != null) 'inline': inline,
+      if (length != null) 'length': length,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (objectId != null) 'objectId': objectId,
+      if (path != null) 'path': path,
+      if (referenceType != null) 'referenceType': referenceType,
+      if (sha1Hash != null) 'sha1Hash': sha1Hash,
     };
   }
 }
@@ -2232,13 +2232,13 @@ class ContentTypeInfo {
     final fromUrlPath = this.fromUrlPath;
     final fusionIdDetectionMetadata = this.fusionIdDetectionMetadata;
     return {
-      'bestGuess': ?bestGuess,
-      'fromBytes': ?fromBytes,
-      'fromFileName': ?fromFileName,
-      'fromFusionId': ?fromFusionId,
-      'fromHeader': ?fromHeader,
-      'fromUrlPath': ?fromUrlPath,
-      'fusionIdDetectionMetadata': ?fusionIdDetectionMetadata,
+      if (bestGuess != null) 'bestGuess': bestGuess,
+      if (fromBytes != null) 'fromBytes': fromBytes,
+      if (fromFileName != null) 'fromFileName': fromFileName,
+      if (fromFusionId != null) 'fromFusionId': fromFusionId,
+      if (fromHeader != null) 'fromHeader': fromHeader,
+      if (fromUrlPath != null) 'fromUrlPath': fromUrlPath,
+      if (fusionIdDetectionMetadata != null) 'fusionIdDetectionMetadata': fusionIdDetectionMetadata,
     };
   }
 }
@@ -2263,7 +2263,7 @@ class CreateAttachmentRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final attachment = this.attachment;
-    return {'attachment': ?attachment};
+    return {if (attachment != null) 'attachment': attachment};
   }
 }
 
@@ -2317,11 +2317,11 @@ class DiffChecksumsResponse {
     final objectSizeBytes = this.objectSizeBytes;
     final objectVersion = this.objectVersion;
     return {
-      'checksumsLocation': ?checksumsLocation,
-      'chunkSizeBytes': ?chunkSizeBytes,
-      'objectLocation': ?objectLocation,
-      'objectSizeBytes': ?objectSizeBytes,
-      'objectVersion': ?objectVersion,
+      if (checksumsLocation != null) 'checksumsLocation': checksumsLocation,
+      if (chunkSizeBytes != null) 'chunkSizeBytes': chunkSizeBytes,
+      if (objectLocation != null) 'objectLocation': objectLocation,
+      if (objectSizeBytes != null) 'objectSizeBytes': objectSizeBytes,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -2344,7 +2344,7 @@ class DiffDownloadResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectLocation = this.objectLocation;
-    return {'objectLocation': ?objectLocation};
+    return {if (objectLocation != null) 'objectLocation': objectLocation};
   }
 }
 
@@ -2381,9 +2381,9 @@ class DiffUploadRequest {
     final objectInfo = this.objectInfo;
     final objectVersion = this.objectVersion;
     return {
-      'checksumsInfo': ?checksumsInfo,
-      'objectInfo': ?objectInfo,
-      'objectVersion': ?objectVersion,
+      if (checksumsInfo != null) 'checksumsInfo': checksumsInfo,
+      if (objectInfo != null) 'objectInfo': objectInfo,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -2411,7 +2411,7 @@ class DiffUploadResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final objectVersion = this.objectVersion;
     final originalObject = this.originalObject;
-    return {'objectVersion': ?objectVersion, 'originalObject': ?originalObject};
+    return {if (objectVersion != null) 'objectVersion': objectVersion, if (originalObject != null) 'originalObject': originalObject};
   }
 }
 
@@ -2435,8 +2435,8 @@ class DiffVersionResponse {
     final objectSizeBytes = this.objectSizeBytes;
     final objectVersion = this.objectVersion;
     return {
-      'objectSizeBytes': ?objectSizeBytes,
-      'objectVersion': ?objectVersion,
+      if (objectSizeBytes != null) 'objectSizeBytes': objectSizeBytes,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -2461,8 +2461,8 @@ class DownloadParameters {
     final allowGzipCompression = this.allowGzipCompression;
     final ignoreRange = this.ignoreRange;
     return {
-      'allowGzipCompression': ?allowGzipCompression,
-      'ignoreRange': ?ignoreRange,
+      if (allowGzipCompression != null) 'allowGzipCompression': allowGzipCompression,
+      if (ignoreRange != null) 'ignoreRange': ignoreRange,
     };
   }
 }
@@ -2493,7 +2493,7 @@ class EscalateCaseRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final escalation = this.escalation;
-    return {'escalation': ?escalation};
+    return {if (escalation != null) 'escalation': escalation};
   }
 }
 
@@ -2529,7 +2529,7 @@ class Escalation {
   core.Map<core.String, core.dynamic> toJson() {
     final justification = this.justification;
     final reason = this.reason;
-    return {'justification': ?justification, 'reason': ?reason};
+    return {if (justification != null) 'justification': justification, if (reason != null) 'reason': reason};
   }
 }
 
@@ -2564,7 +2564,7 @@ class ListAttachmentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final attachments = this.attachments;
     final nextPageToken = this.nextPageToken;
-    return {'attachments': ?attachments, 'nextPageToken': ?nextPageToken};
+    return {if (attachments != null) 'attachments': attachments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2596,7 +2596,7 @@ class ListCasesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cases = this.cases;
     final nextPageToken = this.nextPageToken;
-    return {'cases': ?cases, 'nextPageToken': ?nextPageToken};
+    return {if (cases != null) 'cases': cases, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2628,7 +2628,7 @@ class ListCommentsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final comments = this.comments;
     final nextPageToken = this.nextPageToken;
-    return {'comments': ?comments, 'nextPageToken': ?nextPageToken};
+    return {if (comments != null) 'comments': comments, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2664,8 +2664,8 @@ class ListSupportEventSubscriptionsResponse {
     final nextPageToken = this.nextPageToken;
     final supportEventSubscriptions = this.supportEventSubscriptions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'supportEventSubscriptions': ?supportEventSubscriptions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (supportEventSubscriptions != null) 'supportEventSubscriptions': supportEventSubscriptions,
     };
   }
 }
@@ -3025,37 +3025,37 @@ class Media {
     final timestamp = this.timestamp;
     final token = this.token;
     return {
-      'algorithm': ?algorithm,
-      'bigstoreObjectRef': ?bigstoreObjectRef,
-      'blobRef': ?blobRef,
-      'blobstore2Info': ?blobstore2Info,
-      'compositeMedia': ?compositeMedia,
-      'contentType': ?contentType,
-      'contentTypeInfo': ?contentTypeInfo,
-      'cosmoBinaryReference': ?cosmoBinaryReference,
-      'crc32cHash': ?crc32cHash,
-      'diffChecksumsResponse': ?diffChecksumsResponse,
-      'diffDownloadResponse': ?diffDownloadResponse,
-      'diffUploadRequest': ?diffUploadRequest,
-      'diffUploadResponse': ?diffUploadResponse,
-      'diffVersionResponse': ?diffVersionResponse,
-      'downloadParameters': ?downloadParameters,
-      'filename': ?filename,
-      'hash': ?hash,
-      'hashVerified': ?hashVerified,
-      'inline': ?inline,
-      'isPotentialRetry': ?isPotentialRetry,
-      'length': ?length,
-      'md5Hash': ?md5Hash,
-      'mediaId': ?mediaId,
-      'objectId': ?objectId,
-      'path': ?path,
-      'referenceType': ?referenceType,
-      'sha1Hash': ?sha1Hash,
-      'sha256Hash': ?sha256Hash,
-      'sha512Hash': ?sha512Hash,
-      'timestamp': ?timestamp,
-      'token': ?token,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (bigstoreObjectRef != null) 'bigstoreObjectRef': bigstoreObjectRef,
+      if (blobRef != null) 'blobRef': blobRef,
+      if (blobstore2Info != null) 'blobstore2Info': blobstore2Info,
+      if (compositeMedia != null) 'compositeMedia': compositeMedia,
+      if (contentType != null) 'contentType': contentType,
+      if (contentTypeInfo != null) 'contentTypeInfo': contentTypeInfo,
+      if (cosmoBinaryReference != null) 'cosmoBinaryReference': cosmoBinaryReference,
+      if (crc32cHash != null) 'crc32cHash': crc32cHash,
+      if (diffChecksumsResponse != null) 'diffChecksumsResponse': diffChecksumsResponse,
+      if (diffDownloadResponse != null) 'diffDownloadResponse': diffDownloadResponse,
+      if (diffUploadRequest != null) 'diffUploadRequest': diffUploadRequest,
+      if (diffUploadResponse != null) 'diffUploadResponse': diffUploadResponse,
+      if (diffVersionResponse != null) 'diffVersionResponse': diffVersionResponse,
+      if (downloadParameters != null) 'downloadParameters': downloadParameters,
+      if (filename != null) 'filename': filename,
+      if (hash != null) 'hash': hash,
+      if (hashVerified != null) 'hashVerified': hashVerified,
+      if (inline != null) 'inline': inline,
+      if (isPotentialRetry != null) 'isPotentialRetry': isPotentialRetry,
+      if (length != null) 'length': length,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (mediaId != null) 'mediaId': mediaId,
+      if (objectId != null) 'objectId': objectId,
+      if (path != null) 'path': path,
+      if (referenceType != null) 'referenceType': referenceType,
+      if (sha1Hash != null) 'sha1Hash': sha1Hash,
+      if (sha256Hash != null) 'sha256Hash': sha256Hash,
+      if (sha512Hash != null) 'sha512Hash': sha512Hash,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -3085,9 +3085,9 @@ class ObjectId {
     final generation = this.generation;
     final objectName = this.objectName;
     return {
-      'bucketName': ?bucketName,
-      'generation': ?generation,
-      'objectName': ?objectName,
+      if (bucketName != null) 'bucketName': bucketName,
+      if (generation != null) 'generation': generation,
+      if (objectName != null) 'objectName': objectName,
     };
   }
 }
@@ -3125,8 +3125,8 @@ class SearchCaseClassificationsResponse {
     final caseClassifications = this.caseClassifications;
     final nextPageToken = this.nextPageToken;
     return {
-      'caseClassifications': ?caseClassifications,
-      'nextPageToken': ?nextPageToken,
+      if (caseClassifications != null) 'caseClassifications': caseClassifications,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -3159,7 +3159,7 @@ class SearchCasesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final cases = this.cases;
     final nextPageToken = this.nextPageToken;
-    return {'cases': ?cases, 'nextPageToken': ?nextPageToken};
+    return {if (cases != null) 'cases': cases, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -3268,14 +3268,14 @@ class SupportEventSubscription {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'failureReason': ?failureReason,
-      'name': ?name,
-      'pubSubTopic': ?pubSubTopic,
-      'purgeTime': ?purgeTime,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (failureReason != null) 'failureReason': failureReason,
+      if (name != null) 'name': name,
+      if (pubSubTopic != null) 'pubSubTopic': pubSubTopic,
+      if (purgeTime != null) 'purgeTime': purgeTime,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }

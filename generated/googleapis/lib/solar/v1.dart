@@ -35,13 +35,13 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Solar API.
@@ -140,19 +140,13 @@ class BuildingInsightsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'additionalInsights': ?additionalInsights,
-      'exactQualityRequired': ?exactQualityRequired == null
-          ? null
-          : ['${exactQualityRequired}'],
-      'experiments': ?experiments,
-      'location.latitude': ?location_latitude == null
-          ? null
-          : ['${location_latitude}'],
-      'location.longitude': ?location_longitude == null
-          ? null
-          : ['${location_longitude}'],
-      'requiredQuality': ?requiredQuality == null ? null : [requiredQuality],
-      'fields': ?$fields == null ? null : [$fields],
+      if (additionalInsights != null) 'additionalInsights': additionalInsights,
+      if (exactQualityRequired != null) 'exactQualityRequired': ['${exactQualityRequired}'],
+      if (experiments != null) 'experiments': experiments,
+      if (location_latitude != null) 'location.latitude': ['${location_latitude}'],
+      if (location_longitude != null) 'location.longitude': ['${location_longitude}'],
+      if (requiredQuality != null) 'requiredQuality': [requiredQuality],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/buildingInsights:findClosest';
@@ -264,23 +258,15 @@ class DataLayersResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'exactQualityRequired': ?exactQualityRequired == null
-          ? null
-          : ['${exactQualityRequired}'],
-      'experiments': ?experiments,
-      'location.latitude': ?location_latitude == null
-          ? null
-          : ['${location_latitude}'],
-      'location.longitude': ?location_longitude == null
-          ? null
-          : ['${location_longitude}'],
-      'pixelSizeMeters': ?pixelSizeMeters == null
-          ? null
-          : ['${pixelSizeMeters}'],
-      'radiusMeters': ?radiusMeters == null ? null : ['${radiusMeters}'],
-      'requiredQuality': ?requiredQuality == null ? null : [requiredQuality],
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (exactQualityRequired != null) 'exactQualityRequired': ['${exactQualityRequired}'],
+      if (experiments != null) 'experiments': experiments,
+      if (location_latitude != null) 'location.latitude': ['${location_latitude}'],
+      if (location_longitude != null) 'location.longitude': ['${location_longitude}'],
+      if (pixelSizeMeters != null) 'pixelSizeMeters': ['${pixelSizeMeters}'],
+      if (radiusMeters != null) 'radiusMeters': ['${radiusMeters}'],
+      if (requiredQuality != null) 'requiredQuality': [requiredQuality],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/dataLayers:get';
@@ -319,8 +305,8 @@ class GeoTiffResource {
   /// this method will complete with the same error.
   async.Future<HttpBody> get({core.String? id, core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'id': ?id == null ? null : [id],
-      'fields': ?$fields == null ? null : [$fields],
+      if (id != null) 'id': [id],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/geoTiff:get';
@@ -463,18 +449,18 @@ class BuildingInsights {
     final solarPotential = this.solarPotential;
     final statisticalArea = this.statisticalArea;
     return {
-      'administrativeArea': ?administrativeArea,
-      'boundingBox': ?boundingBox,
-      'center': ?center,
-      'detectedArrays': ?detectedArrays,
-      'imageryDate': ?imageryDate,
-      'imageryProcessedDate': ?imageryProcessedDate,
-      'imageryQuality': ?imageryQuality,
-      'name': ?name,
-      'postalCode': ?postalCode,
-      'regionCode': ?regionCode,
-      'solarPotential': ?solarPotential,
-      'statisticalArea': ?statisticalArea,
+      if (administrativeArea != null) 'administrativeArea': administrativeArea,
+      if (boundingBox != null) 'boundingBox': boundingBox,
+      if (center != null) 'center': center,
+      if (detectedArrays != null) 'detectedArrays': detectedArrays,
+      if (imageryDate != null) 'imageryDate': imageryDate,
+      if (imageryProcessedDate != null) 'imageryProcessedDate': imageryProcessedDate,
+      if (imageryQuality != null) 'imageryQuality': imageryQuality,
+      if (name != null) 'name': name,
+      if (postalCode != null) 'postalCode': postalCode,
+      if (regionCode != null) 'regionCode': regionCode,
+      if (solarPotential != null) 'solarPotential': solarPotential,
+      if (statisticalArea != null) 'statisticalArea': statisticalArea,
     };
   }
 }
@@ -527,9 +513,9 @@ class BuildingInsightsDetectedArrays {
     final detectionStatus = this.detectionStatus;
     final latestCaptureDate = this.latestCaptureDate;
     return {
-      'arrays': ?arrays,
-      'detectionStatus': ?detectionStatus,
-      'latestCaptureDate': ?latestCaptureDate,
+      if (arrays != null) 'arrays': arrays,
+      if (detectionStatus != null) 'detectionStatus': detectionStatus,
+      if (latestCaptureDate != null) 'latestCaptureDate': latestCaptureDate,
     };
   }
 }
@@ -559,7 +545,7 @@ class BuildingInsightsDetectedArraysSolarArray {
 
   core.Map<core.String, core.dynamic> toJson() {
     final polygonGeojson = this.polygonGeojson;
-    return {'polygonGeojson': ?polygonGeojson};
+    return {if (polygonGeojson != null) 'polygonGeojson': polygonGeojson};
   }
 }
 
@@ -629,11 +615,11 @@ class CashPurchaseSavings {
     final savings = this.savings;
     final upfrontCost = this.upfrontCost;
     return {
-      'outOfPocketCost': ?outOfPocketCost,
-      'paybackYears': ?paybackYears,
-      'rebateValue': ?rebateValue,
-      'savings': ?savings,
-      'upfrontCost': ?upfrontCost,
+      if (outOfPocketCost != null) 'outOfPocketCost': outOfPocketCost,
+      if (paybackYears != null) 'paybackYears': paybackYears,
+      if (rebateValue != null) 'rebateValue': rebateValue,
+      if (savings != null) 'savings': savings,
+      if (upfrontCost != null) 'upfrontCost': upfrontCost,
     };
   }
 }
@@ -775,15 +761,15 @@ class DataLayers {
     final monthlyFluxUrl = this.monthlyFluxUrl;
     final rgbUrl = this.rgbUrl;
     return {
-      'annualFluxUrl': ?annualFluxUrl,
-      'dsmUrl': ?dsmUrl,
-      'hourlyShadeUrls': ?hourlyShadeUrls,
-      'imageryDate': ?imageryDate,
-      'imageryProcessedDate': ?imageryProcessedDate,
-      'imageryQuality': ?imageryQuality,
-      'maskUrl': ?maskUrl,
-      'monthlyFluxUrl': ?monthlyFluxUrl,
-      'rgbUrl': ?rgbUrl,
+      if (annualFluxUrl != null) 'annualFluxUrl': annualFluxUrl,
+      if (dsmUrl != null) 'dsmUrl': dsmUrl,
+      if (hourlyShadeUrls != null) 'hourlyShadeUrls': hourlyShadeUrls,
+      if (imageryDate != null) 'imageryDate': imageryDate,
+      if (imageryProcessedDate != null) 'imageryProcessedDate': imageryProcessedDate,
+      if (imageryQuality != null) 'imageryQuality': imageryQuality,
+      if (maskUrl != null) 'maskUrl': maskUrl,
+      if (monthlyFluxUrl != null) 'monthlyFluxUrl': monthlyFluxUrl,
+      if (rgbUrl != null) 'rgbUrl': rgbUrl,
     };
   }
 }
@@ -850,10 +836,10 @@ class FinancedPurchaseSavings {
     final rebateValue = this.rebateValue;
     final savings = this.savings;
     return {
-      'annualLoanPayment': ?annualLoanPayment,
-      'loanInterestRate': ?loanInterestRate,
-      'rebateValue': ?rebateValue,
-      'savings': ?savings,
+      if (annualLoanPayment != null) 'annualLoanPayment': annualLoanPayment,
+      if (loanInterestRate != null) 'loanInterestRate': loanInterestRate,
+      if (rebateValue != null) 'rebateValue': rebateValue,
+      if (savings != null) 'savings': savings,
     };
   }
 }
@@ -952,14 +938,14 @@ class FinancialAnalysis {
     final monthlyBill = this.monthlyBill;
     final panelConfigIndex = this.panelConfigIndex;
     return {
-      'averageKwhPerMonth': ?averageKwhPerMonth,
-      'cashPurchaseSavings': ?cashPurchaseSavings,
-      'defaultBill': ?defaultBill,
-      'financedPurchaseSavings': ?financedPurchaseSavings,
-      'financialDetails': ?financialDetails,
-      'leasingSavings': ?leasingSavings,
-      'monthlyBill': ?monthlyBill,
-      'panelConfigIndex': ?panelConfigIndex,
+      if (averageKwhPerMonth != null) 'averageKwhPerMonth': averageKwhPerMonth,
+      if (cashPurchaseSavings != null) 'cashPurchaseSavings': cashPurchaseSavings,
+      if (defaultBill != null) 'defaultBill': defaultBill,
+      if (financedPurchaseSavings != null) 'financedPurchaseSavings': financedPurchaseSavings,
+      if (financialDetails != null) 'financialDetails': financialDetails,
+      if (leasingSavings != null) 'leasingSavings': leasingSavings,
+      if (monthlyBill != null) 'monthlyBill': monthlyBill,
+      if (panelConfigIndex != null) 'panelConfigIndex': panelConfigIndex,
     };
   }
 }
@@ -1087,16 +1073,16 @@ class FinancialDetails {
     final stateIncentive = this.stateIncentive;
     final utilityIncentive = this.utilityIncentive;
     return {
-      'costOfElectricityWithoutSolar': ?costOfElectricityWithoutSolar,
-      'federalIncentive': ?federalIncentive,
-      'initialAcKwhPerYear': ?initialAcKwhPerYear,
-      'lifetimeSrecTotal': ?lifetimeSrecTotal,
-      'netMeteringAllowed': ?netMeteringAllowed,
-      'percentageExportedToGrid': ?percentageExportedToGrid,
-      'remainingLifetimeUtilityBill': ?remainingLifetimeUtilityBill,
-      'solarPercentage': ?solarPercentage,
-      'stateIncentive': ?stateIncentive,
-      'utilityIncentive': ?utilityIncentive,
+      if (costOfElectricityWithoutSolar != null) 'costOfElectricityWithoutSolar': costOfElectricityWithoutSolar,
+      if (federalIncentive != null) 'federalIncentive': federalIncentive,
+      if (initialAcKwhPerYear != null) 'initialAcKwhPerYear': initialAcKwhPerYear,
+      if (lifetimeSrecTotal != null) 'lifetimeSrecTotal': lifetimeSrecTotal,
+      if (netMeteringAllowed != null) 'netMeteringAllowed': netMeteringAllowed,
+      if (percentageExportedToGrid != null) 'percentageExportedToGrid': percentageExportedToGrid,
+      if (remainingLifetimeUtilityBill != null) 'remainingLifetimeUtilityBill': remainingLifetimeUtilityBill,
+      if (solarPercentage != null) 'solarPercentage': solarPercentage,
+      if (stateIncentive != null) 'stateIncentive': stateIncentive,
+      if (utilityIncentive != null) 'utilityIncentive': utilityIncentive,
     };
   }
 }
@@ -1155,7 +1141,7 @@ class LatLngBox {
   core.Map<core.String, core.dynamic> toJson() {
     final ne = this.ne;
     final sw = this.sw;
-    return {'ne': ?ne, 'sw': ?sw};
+    return {if (ne != null) 'ne': ne, if (sw != null) 'sw': sw};
   }
 }
 
@@ -1213,10 +1199,10 @@ class LeasingSavings {
     final leasesSupported = this.leasesSupported;
     final savings = this.savings;
     return {
-      'annualLeasingCost': ?annualLeasingCost,
-      'leasesAllowed': ?leasesAllowed,
-      'leasesSupported': ?leasesSupported,
-      'savings': ?savings,
+      if (annualLeasingCost != null) 'annualLeasingCost': annualLeasingCost,
+      if (leasesAllowed != null) 'leasesAllowed': leasesAllowed,
+      if (leasesSupported != null) 'leasesSupported': leasesSupported,
+      if (savings != null) 'savings': savings,
     };
   }
 }
@@ -1252,7 +1238,7 @@ class Obstacle {
 
   core.Map<core.String, core.dynamic> toJson() {
     final polygonGeojson = this.polygonGeojson;
-    return {'polygonGeojson': ?polygonGeojson};
+    return {if (polygonGeojson != null) 'polygonGeojson': polygonGeojson};
   }
 }
 
@@ -1349,13 +1335,13 @@ class RoofSegmentSizeAndSunshineStats {
     final polygonGeojson = this.polygonGeojson;
     final stats = this.stats;
     return {
-      'azimuthDegrees': ?azimuthDegrees,
-      'boundingBox': ?boundingBox,
-      'center': ?center,
-      'pitchDegrees': ?pitchDegrees,
-      'planeHeightAtCenterMeters': ?planeHeightAtCenterMeters,
-      'polygonGeojson': ?polygonGeojson,
-      'stats': ?stats,
+      if (azimuthDegrees != null) 'azimuthDegrees': azimuthDegrees,
+      if (boundingBox != null) 'boundingBox': boundingBox,
+      if (center != null) 'center': center,
+      if (pitchDegrees != null) 'pitchDegrees': pitchDegrees,
+      if (planeHeightAtCenterMeters != null) 'planeHeightAtCenterMeters': planeHeightAtCenterMeters,
+      if (polygonGeojson != null) 'polygonGeojson': polygonGeojson,
+      if (stats != null) 'stats': stats,
     };
   }
 }
@@ -1411,11 +1397,11 @@ class RoofSegmentSummary {
     final segmentIndex = this.segmentIndex;
     final yearlyEnergyDcKwh = this.yearlyEnergyDcKwh;
     return {
-      'azimuthDegrees': ?azimuthDegrees,
-      'panelsCount': ?panelsCount,
-      'pitchDegrees': ?pitchDegrees,
-      'segmentIndex': ?segmentIndex,
-      'yearlyEnergyDcKwh': ?yearlyEnergyDcKwh,
+      if (azimuthDegrees != null) 'azimuthDegrees': azimuthDegrees,
+      if (panelsCount != null) 'panelsCount': panelsCount,
+      if (pitchDegrees != null) 'pitchDegrees': pitchDegrees,
+      if (segmentIndex != null) 'segmentIndex': segmentIndex,
+      if (yearlyEnergyDcKwh != null) 'yearlyEnergyDcKwh': yearlyEnergyDcKwh,
     };
   }
 }
@@ -1496,12 +1482,12 @@ class SavingsOverTime {
     final savingsYear1 = this.savingsYear1;
     final savingsYear20 = this.savingsYear20;
     return {
-      'financiallyViable': ?financiallyViable,
-      'presentValueOfSavingsLifetime': ?presentValueOfSavingsLifetime,
-      'presentValueOfSavingsYear20': ?presentValueOfSavingsYear20,
-      'savingsLifetime': ?savingsLifetime,
-      'savingsYear1': ?savingsYear1,
-      'savingsYear20': ?savingsYear20,
+      if (financiallyViable != null) 'financiallyViable': financiallyViable,
+      if (presentValueOfSavingsLifetime != null) 'presentValueOfSavingsLifetime': presentValueOfSavingsLifetime,
+      if (presentValueOfSavingsYear20 != null) 'presentValueOfSavingsYear20': presentValueOfSavingsYear20,
+      if (savingsLifetime != null) 'savingsLifetime': savingsLifetime,
+      if (savingsYear1 != null) 'savingsYear1': savingsYear1,
+      if (savingsYear20 != null) 'savingsYear20': savingsYear20,
     };
   }
 }
@@ -1545,9 +1531,9 @@ class SizeAndSunshineStats {
     final groundAreaMeters2 = this.groundAreaMeters2;
     final sunshineQuantiles = this.sunshineQuantiles;
     return {
-      'areaMeters2': ?areaMeters2,
-      'groundAreaMeters2': ?groundAreaMeters2,
-      'sunshineQuantiles': ?sunshineQuantiles,
+      if (areaMeters2 != null) 'areaMeters2': areaMeters2,
+      if (groundAreaMeters2 != null) 'groundAreaMeters2': groundAreaMeters2,
+      if (sunshineQuantiles != null) 'sunshineQuantiles': sunshineQuantiles,
     };
   }
 }
@@ -1604,10 +1590,10 @@ class SolarPanel {
     final segmentIndex = this.segmentIndex;
     final yearlyEnergyDcKwh = this.yearlyEnergyDcKwh;
     return {
-      'center': ?center,
-      'orientation': ?orientation,
-      'segmentIndex': ?segmentIndex,
-      'yearlyEnergyDcKwh': ?yearlyEnergyDcKwh,
+      if (center != null) 'center': center,
+      if (orientation != null) 'orientation': orientation,
+      if (segmentIndex != null) 'segmentIndex': segmentIndex,
+      if (yearlyEnergyDcKwh != null) 'yearlyEnergyDcKwh': yearlyEnergyDcKwh,
     };
   }
 }
@@ -1657,9 +1643,9 @@ class SolarPanelConfig {
     final roofSegmentSummaries = this.roofSegmentSummaries;
     final yearlyEnergyDcKwh = this.yearlyEnergyDcKwh;
     return {
-      'panelsCount': ?panelsCount,
-      'roofSegmentSummaries': ?roofSegmentSummaries,
-      'yearlyEnergyDcKwh': ?yearlyEnergyDcKwh,
+      if (panelsCount != null) 'panelsCount': panelsCount,
+      if (roofSegmentSummaries != null) 'roofSegmentSummaries': roofSegmentSummaries,
+      if (yearlyEnergyDcKwh != null) 'yearlyEnergyDcKwh': yearlyEnergyDcKwh,
     };
   }
 }
@@ -1855,21 +1841,21 @@ class SolarPotential {
     final solarPanels = this.solarPanels;
     final wholeRoofStats = this.wholeRoofStats;
     return {
-      'buildingStats': ?buildingStats,
-      'carbonOffsetFactorKgPerMwh': ?carbonOffsetFactorKgPerMwh,
-      'financialAnalyses': ?financialAnalyses,
-      'maxArrayAreaMeters2': ?maxArrayAreaMeters2,
-      'maxArrayPanelsCount': ?maxArrayPanelsCount,
-      'maxSunshineHoursPerYear': ?maxSunshineHoursPerYear,
-      'obstacles': ?obstacles,
-      'panelCapacityWatts': ?panelCapacityWatts,
-      'panelHeightMeters': ?panelHeightMeters,
-      'panelLifetimeYears': ?panelLifetimeYears,
-      'panelWidthMeters': ?panelWidthMeters,
-      'roofSegmentStats': ?roofSegmentStats,
-      'solarPanelConfigs': ?solarPanelConfigs,
-      'solarPanels': ?solarPanels,
-      'wholeRoofStats': ?wholeRoofStats,
+      if (buildingStats != null) 'buildingStats': buildingStats,
+      if (carbonOffsetFactorKgPerMwh != null) 'carbonOffsetFactorKgPerMwh': carbonOffsetFactorKgPerMwh,
+      if (financialAnalyses != null) 'financialAnalyses': financialAnalyses,
+      if (maxArrayAreaMeters2 != null) 'maxArrayAreaMeters2': maxArrayAreaMeters2,
+      if (maxArrayPanelsCount != null) 'maxArrayPanelsCount': maxArrayPanelsCount,
+      if (maxSunshineHoursPerYear != null) 'maxSunshineHoursPerYear': maxSunshineHoursPerYear,
+      if (obstacles != null) 'obstacles': obstacles,
+      if (panelCapacityWatts != null) 'panelCapacityWatts': panelCapacityWatts,
+      if (panelHeightMeters != null) 'panelHeightMeters': panelHeightMeters,
+      if (panelLifetimeYears != null) 'panelLifetimeYears': panelLifetimeYears,
+      if (panelWidthMeters != null) 'panelWidthMeters': panelWidthMeters,
+      if (roofSegmentStats != null) 'roofSegmentStats': roofSegmentStats,
+      if (solarPanelConfigs != null) 'solarPanelConfigs': solarPanelConfigs,
+      if (solarPanels != null) 'solarPanels': solarPanels,
+      if (wholeRoofStats != null) 'wholeRoofStats': wholeRoofStats,
     };
   }
 }

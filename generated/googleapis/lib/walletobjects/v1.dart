@@ -54,13 +54,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -149,7 +149,7 @@ class EventticketclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -193,7 +193,7 @@ class EventticketclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -232,7 +232,7 @@ class EventticketclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/eventTicketClass';
@@ -281,10 +281,10 @@ class EventticketclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/eventTicketClass';
@@ -330,7 +330,7 @@ class EventticketclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -377,7 +377,7 @@ class EventticketclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -431,7 +431,7 @@ class EventticketobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -475,7 +475,7 @@ class EventticketobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -514,7 +514,7 @@ class EventticketobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/eventTicketObject';
@@ -563,10 +563,10 @@ class EventticketobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/eventTicketObject';
@@ -616,7 +616,7 @@ class EventticketobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -666,7 +666,7 @@ class EventticketobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -713,7 +713,7 @@ class EventticketobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -766,7 +766,7 @@ class FlightclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -810,7 +810,7 @@ class FlightclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -848,7 +848,7 @@ class FlightclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/flightClass';
@@ -897,10 +897,10 @@ class FlightclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/flightClass';
@@ -946,7 +946,7 @@ class FlightclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -992,7 +992,7 @@ class FlightclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1044,7 +1044,7 @@ class FlightobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1088,7 +1088,7 @@ class FlightobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1127,7 +1127,7 @@ class FlightobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/flightObject';
@@ -1176,10 +1176,10 @@ class FlightobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/flightObject';
@@ -1225,7 +1225,7 @@ class FlightobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1272,7 +1272,7 @@ class FlightobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1325,7 +1325,7 @@ class GenericclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1369,7 +1369,7 @@ class GenericclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1408,7 +1408,7 @@ class GenericclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/genericClass';
@@ -1457,10 +1457,10 @@ class GenericclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/genericClass';
@@ -1506,7 +1506,7 @@ class GenericclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1553,7 +1553,7 @@ class GenericclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1606,7 +1606,7 @@ class GenericobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1650,7 +1650,7 @@ class GenericobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1689,7 +1689,7 @@ class GenericobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/genericObject';
@@ -1738,10 +1738,10 @@ class GenericobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/genericObject';
@@ -1787,7 +1787,7 @@ class GenericobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1834,7 +1834,7 @@ class GenericobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1887,7 +1887,7 @@ class GiftcardclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1931,7 +1931,7 @@ class GiftcardclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1970,7 +1970,7 @@ class GiftcardclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/giftCardClass';
@@ -2019,10 +2019,10 @@ class GiftcardclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/giftCardClass';
@@ -2068,7 +2068,7 @@ class GiftcardclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2115,7 +2115,7 @@ class GiftcardclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2168,7 +2168,7 @@ class GiftcardobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2212,7 +2212,7 @@ class GiftcardobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2251,7 +2251,7 @@ class GiftcardobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/giftCardObject';
@@ -2300,10 +2300,10 @@ class GiftcardobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/giftCardObject';
@@ -2349,7 +2349,7 @@ class GiftcardobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2396,7 +2396,7 @@ class GiftcardobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2441,7 +2441,7 @@ class IssuerResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2474,7 +2474,7 @@ class IssuerResource {
   async.Future<Issuer> insert(Issuer request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/issuer';
@@ -2504,7 +2504,7 @@ class IssuerResource {
   /// this method will complete with the same error.
   async.Future<IssuerListResponse> list({core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/issuer';
@@ -2546,7 +2546,7 @@ class IssuerResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2586,7 +2586,7 @@ class IssuerResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2629,7 +2629,7 @@ class JwtResource_1 {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/jwt';
@@ -2668,7 +2668,7 @@ class JwtResource_1 {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/jwt/validate';
@@ -2719,7 +2719,7 @@ class LoyaltyclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2763,7 +2763,7 @@ class LoyaltyclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2802,7 +2802,7 @@ class LoyaltyclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/loyaltyClass';
@@ -2851,10 +2851,10 @@ class LoyaltyclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/loyaltyClass';
@@ -2900,7 +2900,7 @@ class LoyaltyclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -2947,7 +2947,7 @@ class LoyaltyclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3000,7 +3000,7 @@ class LoyaltyobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3044,7 +3044,7 @@ class LoyaltyobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3083,7 +3083,7 @@ class LoyaltyobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/loyaltyObject';
@@ -3132,10 +3132,10 @@ class LoyaltyobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/loyaltyObject';
@@ -3184,7 +3184,7 @@ class LoyaltyobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3234,7 +3234,7 @@ class LoyaltyobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3281,7 +3281,7 @@ class LoyaltyobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3340,7 +3340,7 @@ class MediaResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3398,7 +3398,7 @@ class MediaResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     core.String url_;
@@ -3462,7 +3462,7 @@ class OfferclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3506,7 +3506,7 @@ class OfferclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3544,7 +3544,7 @@ class OfferclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/offerClass';
@@ -3593,10 +3593,10 @@ class OfferclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/offerClass';
@@ -3642,7 +3642,7 @@ class OfferclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3688,7 +3688,7 @@ class OfferclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3740,7 +3740,7 @@ class OfferobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3784,7 +3784,7 @@ class OfferobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3822,7 +3822,7 @@ class OfferobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/offerObject';
@@ -3871,10 +3871,10 @@ class OfferobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/offerObject';
@@ -3920,7 +3920,7 @@ class OfferobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3966,7 +3966,7 @@ class OfferobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4011,7 +4011,7 @@ class PermissionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4053,7 +4053,7 @@ class PermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4098,7 +4098,7 @@ class SmarttapResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/smartTap';
@@ -4147,7 +4147,7 @@ class TransitclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4191,7 +4191,7 @@ class TransitclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4230,7 +4230,7 @@ class TransitclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/transitClass';
@@ -4279,10 +4279,10 @@ class TransitclassResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'issuerId': ?issuerId == null ? null : [issuerId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (issuerId != null) 'issuerId': [issuerId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/transitClass';
@@ -4328,7 +4328,7 @@ class TransitclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4375,7 +4375,7 @@ class TransitclassResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4428,7 +4428,7 @@ class TransitobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4472,7 +4472,7 @@ class TransitobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4511,7 +4511,7 @@ class TransitobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/transitObject';
@@ -4560,10 +4560,10 @@ class TransitobjectResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'classId': ?classId == null ? null : [classId],
-      'maxResults': ?maxResults == null ? null : ['${maxResults}'],
-      'token': ?token == null ? null : [token],
-      'fields': ?$fields == null ? null : [$fields],
+      if (classId != null) 'classId': [classId],
+      if (maxResults != null) 'maxResults': ['${maxResults}'],
+      if (token != null) 'token': [token],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/transitObject';
@@ -4609,7 +4609,7 @@ class TransitobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4656,7 +4656,7 @@ class TransitobjectResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4723,7 +4723,7 @@ class WalletobjectsV1PrivateContentResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'walletobjects/v1/privateContent/setPassUpdateNotice';
@@ -4767,8 +4767,8 @@ class ActivationOptions {
     final activationUrl = this.activationUrl;
     final allowReactivation = this.allowReactivation;
     return {
-      'activationUrl': ?activationUrl,
-      'allowReactivation': ?allowReactivation,
+      if (activationUrl != null) 'activationUrl': activationUrl,
+      if (allowReactivation != null) 'allowReactivation': allowReactivation,
     };
   }
 }
@@ -4793,7 +4793,7 @@ class ActivationStatus {
 
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
-    return {'state': ?state};
+    return {if (state != null) 'state': state};
   }
 }
 
@@ -4814,7 +4814,7 @@ class AddMessageRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
-    return {'message': ?message};
+    return {if (message != null) 'message': message};
   }
 }
 
@@ -4882,11 +4882,11 @@ class AirportInfo {
     final kind = this.kind;
     final terminal = this.terminal;
     return {
-      'airportIataCode': ?airportIataCode,
-      'airportNameOverride': ?airportNameOverride,
-      'gate': ?gate,
-      'kind': ?kind,
-      'terminal': ?terminal,
+      if (airportIataCode != null) 'airportIataCode': airportIataCode,
+      if (airportNameOverride != null) 'airportNameOverride': airportNameOverride,
+      if (gate != null) 'gate': gate,
+      if (kind != null) 'kind': kind,
+      if (terminal != null) 'terminal': terminal,
     };
   }
 }
@@ -4949,10 +4949,10 @@ class AppLinkData {
     final iosAppLinkInfo = this.iosAppLinkInfo;
     final webAppLinkInfo = this.webAppLinkInfo;
     return {
-      'androidAppLinkInfo': ?androidAppLinkInfo,
-      'displayText': ?displayText,
-      'iosAppLinkInfo': ?iosAppLinkInfo,
-      'webAppLinkInfo': ?webAppLinkInfo,
+      if (androidAppLinkInfo != null) 'androidAppLinkInfo': androidAppLinkInfo,
+      if (displayText != null) 'displayText': displayText,
+      if (iosAppLinkInfo != null) 'iosAppLinkInfo': iosAppLinkInfo,
+      if (webAppLinkInfo != null) 'webAppLinkInfo': webAppLinkInfo,
     };
   }
 }
@@ -5024,10 +5024,10 @@ class AppLinkDataAppLinkInfo {
     final description = this.description;
     final title = this.title;
     return {
-      'appLogoImage': ?appLogoImage,
-      'appTarget': ?appTarget,
-      'description': ?description,
-      'title': ?title,
+      if (appLogoImage != null) 'appLogoImage': appLogoImage,
+      if (appTarget != null) 'appTarget': appTarget,
+      if (description != null) 'description': description,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -5059,7 +5059,7 @@ class AppLinkDataAppLinkInfoAppTarget {
   core.Map<core.String, core.dynamic> toJson() {
     final packageName = this.packageName;
     final targetUri = this.targetUri;
-    return {'packageName': ?packageName, 'targetUri': ?targetUri};
+    return {if (packageName != null) 'packageName': packageName, if (targetUri != null) 'targetUri': targetUri};
   }
 }
 
@@ -5085,7 +5085,7 @@ class AuthenticationKey {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final publicKeyPem = this.publicKeyPem;
-    return {'id': ?id, 'publicKeyPem': ?publicKeyPem};
+    return {if (id != null) 'id': id, if (publicKeyPem != null) 'publicKeyPem': publicKeyPem};
   }
 }
 
@@ -5203,12 +5203,12 @@ class Barcode {
     final type = this.type;
     final value = this.value;
     return {
-      'alternateText': ?alternateText,
-      'kind': ?kind,
-      'renderEncoding': ?renderEncoding,
-      'showCodeText': ?showCodeText,
-      'type': ?type,
-      'value': ?value,
+      if (alternateText != null) 'alternateText': alternateText,
+      if (kind != null) 'kind': kind,
+      if (renderEncoding != null) 'renderEncoding': renderEncoding,
+      if (showCodeText != null) 'showCodeText': showCodeText,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -5230,7 +5230,7 @@ class BarcodeSectionDetail {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fieldSelector = this.fieldSelector;
-    return {'fieldSelector': ?fieldSelector};
+    return {if (fieldSelector != null) 'fieldSelector': fieldSelector};
   }
 }
 
@@ -5347,15 +5347,15 @@ class BoardingAndSeatingInfo {
     final seatNumber = this.seatNumber;
     final sequenceNumber = this.sequenceNumber;
     return {
-      'boardingDoor': ?boardingDoor,
-      'boardingGroup': ?boardingGroup,
-      'boardingPosition': ?boardingPosition,
-      'boardingPrivilegeImage': ?boardingPrivilegeImage,
-      'kind': ?kind,
-      'seatAssignment': ?seatAssignment,
-      'seatClass': ?seatClass,
-      'seatNumber': ?seatNumber,
-      'sequenceNumber': ?sequenceNumber,
+      if (boardingDoor != null) 'boardingDoor': boardingDoor,
+      if (boardingGroup != null) 'boardingGroup': boardingGroup,
+      if (boardingPosition != null) 'boardingPosition': boardingPosition,
+      if (boardingPrivilegeImage != null) 'boardingPrivilegeImage': boardingPrivilegeImage,
+      if (kind != null) 'kind': kind,
+      if (seatAssignment != null) 'seatAssignment': seatAssignment,
+      if (seatClass != null) 'seatClass': seatClass,
+      if (seatNumber != null) 'seatNumber': seatNumber,
+      if (sequenceNumber != null) 'sequenceNumber': sequenceNumber,
     };
   }
 }
@@ -5417,9 +5417,9 @@ class BoardingAndSeatingPolicy {
     final kind = this.kind;
     final seatClassPolicy = this.seatClassPolicy;
     return {
-      'boardingPolicy': ?boardingPolicy,
-      'kind': ?kind,
-      'seatClassPolicy': ?seatClassPolicy,
+      if (boardingPolicy != null) 'boardingPolicy': boardingPolicy,
+      if (kind != null) 'kind': kind,
+      if (seatClassPolicy != null) 'seatClassPolicy': seatClassPolicy,
     };
   }
 }
@@ -5451,7 +5451,7 @@ class CallbackOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final updateRequestUrl = this.updateRequestUrl;
     final url = this.url;
-    return {'updateRequestUrl': ?updateRequestUrl, 'url': ?url};
+    return {if (updateRequestUrl != null) 'updateRequestUrl': updateRequestUrl, if (url != null) 'url': url};
   }
 }
 
@@ -5502,9 +5502,9 @@ class CardBarcodeSectionDetails {
     final firstTopDetail = this.firstTopDetail;
     final secondTopDetail = this.secondTopDetail;
     return {
-      'firstBottomDetail': ?firstBottomDetail,
-      'firstTopDetail': ?firstTopDetail,
-      'secondTopDetail': ?secondTopDetail,
+      if (firstBottomDetail != null) 'firstBottomDetail': firstBottomDetail,
+      if (firstTopDetail != null) 'firstTopDetail': firstTopDetail,
+      if (secondTopDetail != null) 'secondTopDetail': secondTopDetail,
     };
   }
 }
@@ -5528,7 +5528,7 @@ class CardRowOneItem {
 
   core.Map<core.String, core.dynamic> toJson() {
     final item = this.item;
-    return {'item': ?item};
+    return {if (item != null) 'item': item};
   }
 }
 
@@ -5574,9 +5574,9 @@ class CardRowTemplateInfo {
     final threeItems = this.threeItems;
     final twoItems = this.twoItems;
     return {
-      'oneItem': ?oneItem,
-      'threeItems': ?threeItems,
-      'twoItems': ?twoItems,
+      if (oneItem != null) 'oneItem': oneItem,
+      if (threeItems != null) 'threeItems': threeItems,
+      if (twoItems != null) 'twoItems': twoItems,
     };
   }
 }
@@ -5623,9 +5623,9 @@ class CardRowThreeItems {
     final middleItem = this.middleItem;
     final startItem = this.startItem;
     return {
-      'endItem': ?endItem,
-      'middleItem': ?middleItem,
-      'startItem': ?startItem,
+      if (endItem != null) 'endItem': endItem,
+      if (middleItem != null) 'middleItem': middleItem,
+      if (startItem != null) 'startItem': startItem,
     };
   }
 }
@@ -5660,7 +5660,7 @@ class CardRowTwoItems {
   core.Map<core.String, core.dynamic> toJson() {
     final endItem = this.endItem;
     final startItem = this.startItem;
-    return {'endItem': ?endItem, 'startItem': ?startItem};
+    return {if (endItem != null) 'endItem': endItem, if (startItem != null) 'startItem': startItem};
   }
 }
 
@@ -5685,7 +5685,7 @@ class CardTemplateOverride {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cardRowTemplateInfos = this.cardRowTemplateInfos;
-    return {'cardRowTemplateInfos': ?cardRowTemplateInfos};
+    return {if (cardRowTemplateInfos != null) 'cardRowTemplateInfos': cardRowTemplateInfos};
   }
 }
 
@@ -5744,10 +5744,10 @@ class ClassTemplateInfo {
     final detailsTemplateOverride = this.detailsTemplateOverride;
     final listTemplateOverride = this.listTemplateOverride;
     return {
-      'cardBarcodeSectionDetails': ?cardBarcodeSectionDetails,
-      'cardTemplateOverride': ?cardTemplateOverride,
-      'detailsTemplateOverride': ?detailsTemplateOverride,
-      'listTemplateOverride': ?listTemplateOverride,
+      if (cardBarcodeSectionDetails != null) 'cardBarcodeSectionDetails': cardBarcodeSectionDetails,
+      if (cardTemplateOverride != null) 'cardTemplateOverride': cardTemplateOverride,
+      if (detailsTemplateOverride != null) 'detailsTemplateOverride': detailsTemplateOverride,
+      if (listTemplateOverride != null) 'listTemplateOverride': listTemplateOverride,
     };
   }
 }
@@ -5904,17 +5904,17 @@ class CompositeMedia {
     final referenceType = this.referenceType;
     final sha1Hash = this.sha1Hash;
     return {
-      'blobRef': ?blobRef,
-      'blobstore2Info': ?blobstore2Info,
-      'cosmoBinaryReference': ?cosmoBinaryReference,
-      'crc32cHash': ?crc32cHash,
-      'inline': ?inline,
-      'length': ?length,
-      'md5Hash': ?md5Hash,
-      'objectId': ?objectId,
-      'path': ?path,
-      'referenceType': ?referenceType,
-      'sha1Hash': ?sha1Hash,
+      if (blobRef != null) 'blobRef': blobRef,
+      if (blobstore2Info != null) 'blobstore2Info': blobstore2Info,
+      if (cosmoBinaryReference != null) 'cosmoBinaryReference': cosmoBinaryReference,
+      if (crc32cHash != null) 'crc32cHash': crc32cHash,
+      if (inline != null) 'inline': inline,
+      if (length != null) 'length': length,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (objectId != null) 'objectId': objectId,
+      if (path != null) 'path': path,
+      if (referenceType != null) 'referenceType': referenceType,
+      if (sha1Hash != null) 'sha1Hash': sha1Hash,
     };
   }
 }
@@ -5961,7 +5961,7 @@ class DateTime {
 
   core.Map<core.String, core.dynamic> toJson() {
     final date = this.date;
-    return {'date': ?date};
+    return {if (date != null) 'date': date};
   }
 }
 
@@ -5982,7 +5982,7 @@ class DetailsItemInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final item = this.item;
-    return {'item': ?item};
+    return {if (item != null) 'item': item};
   }
 }
 
@@ -6005,7 +6005,7 @@ class DetailsTemplateOverride {
 
   core.Map<core.String, core.dynamic> toJson() {
     final detailsItemInfos = this.detailsItemInfos;
-    return {'detailsItemInfos': ?detailsItemInfos};
+    return {if (detailsItemInfos != null) 'detailsItemInfos': detailsItemInfos};
   }
 }
 
@@ -6027,7 +6027,7 @@ class DeviceContext {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deviceToken = this.deviceToken;
-    return {'deviceToken': ?deviceToken};
+    return {if (deviceToken != null) 'deviceToken': deviceToken};
   }
 }
 
@@ -6093,11 +6093,11 @@ class DiffChecksumsResponse {
     final objectSizeBytes = this.objectSizeBytes;
     final objectVersion = this.objectVersion;
     return {
-      'checksumsLocation': ?checksumsLocation,
-      'chunkSizeBytes': ?chunkSizeBytes,
-      'objectLocation': ?objectLocation,
-      'objectSizeBytes': ?objectSizeBytes,
-      'objectVersion': ?objectVersion,
+      if (checksumsLocation != null) 'checksumsLocation': checksumsLocation,
+      if (chunkSizeBytes != null) 'chunkSizeBytes': chunkSizeBytes,
+      if (objectLocation != null) 'objectLocation': objectLocation,
+      if (objectSizeBytes != null) 'objectSizeBytes': objectSizeBytes,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -6123,7 +6123,7 @@ class DiffDownloadResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectLocation = this.objectLocation;
-    return {'objectLocation': ?objectLocation};
+    return {if (objectLocation != null) 'objectLocation': objectLocation};
   }
 }
 
@@ -6173,9 +6173,9 @@ class DiffUploadRequest {
     final objectInfo = this.objectInfo;
     final objectVersion = this.objectVersion;
     return {
-      'checksumsInfo': ?checksumsInfo,
-      'objectInfo': ?objectInfo,
-      'objectVersion': ?objectVersion,
+      if (checksumsInfo != null) 'checksumsInfo': checksumsInfo,
+      if (objectInfo != null) 'objectInfo': objectInfo,
+      if (objectVersion != null) 'objectVersion': objectVersion,
     };
   }
 }
@@ -6212,7 +6212,7 @@ class DiffUploadResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final objectVersion = this.objectVersion;
     final originalObject = this.originalObject;
-    return {'objectVersion': ?objectVersion, 'originalObject': ?originalObject};
+    return {if (objectVersion != null) 'objectVersion': objectVersion, if (originalObject != null) 'originalObject': originalObject};
   }
 }
 
@@ -6280,9 +6280,9 @@ class DiscoverableProgram {
     final merchantSignupInfo = this.merchantSignupInfo;
     final state = this.state;
     return {
-      'merchantSigninInfo': ?merchantSigninInfo,
-      'merchantSignupInfo': ?merchantSignupInfo,
-      'state': ?state,
+      if (merchantSigninInfo != null) 'merchantSigninInfo': merchantSigninInfo,
+      if (merchantSignupInfo != null) 'merchantSignupInfo': merchantSignupInfo,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -6305,7 +6305,7 @@ class DiscoverableProgramMerchantSigninInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final signinWebsite = this.signinWebsite;
-    return {'signinWebsite': ?signinWebsite};
+    return {if (signinWebsite != null) 'signinWebsite': signinWebsite};
   }
 }
 
@@ -6341,8 +6341,8 @@ class DiscoverableProgramMerchantSignupInfo {
     final signupSharedDatas = this.signupSharedDatas;
     final signupWebsite = this.signupWebsite;
     return {
-      'signupSharedDatas': ?signupSharedDatas,
-      'signupWebsite': ?signupWebsite,
+      if (signupSharedDatas != null) 'signupSharedDatas': signupSharedDatas,
+      if (signupWebsite != null) 'signupWebsite': signupWebsite,
     };
   }
 }
@@ -6488,12 +6488,12 @@ class EventDateTime {
     final kind = this.kind;
     final start = this.start;
     return {
-      'customDoorsOpenLabel': ?customDoorsOpenLabel,
-      'doorsOpen': ?doorsOpen,
-      'doorsOpenLabel': ?doorsOpenLabel,
-      'end': ?end,
-      'kind': ?kind,
-      'start': ?start,
+      if (customDoorsOpenLabel != null) 'customDoorsOpenLabel': customDoorsOpenLabel,
+      if (doorsOpen != null) 'doorsOpen': doorsOpen,
+      if (doorsOpenLabel != null) 'doorsOpenLabel': doorsOpenLabel,
+      if (end != null) 'end': end,
+      if (kind != null) 'kind': kind,
+      if (start != null) 'start': start,
     };
   }
 }
@@ -6524,7 +6524,7 @@ class EventReservationInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final confirmationCode = this.confirmationCode;
     final kind = this.kind;
-    return {'confirmationCode': ?confirmationCode, 'kind': ?kind};
+    return {if (confirmationCode != null) 'confirmationCode': confirmationCode, if (kind != null) 'kind': kind};
   }
 }
 
@@ -6596,11 +6596,11 @@ class EventSeat {
     final seat = this.seat;
     final section = this.section;
     return {
-      'gate': ?gate,
-      'kind': ?kind,
-      'row': ?row,
-      'seat': ?seat,
-      'section': ?section,
+      if (gate != null) 'gate': gate,
+      if (kind != null) 'kind': kind,
+      if (row != null) 'row': row,
+      if (seat != null) 'seat': seat,
+      if (section != null) 'section': section,
     };
   }
 }
@@ -7311,54 +7311,53 @@ class EventTicketClass {
     final wideLogo = this.wideLogo;
     final wordMark = this.wordMark;
     return {
-      'allowMultipleUsersPerObject': ?allowMultipleUsersPerObject,
-      'appLinkData': ?appLinkData,
-      'callbackOptions': ?callbackOptions,
-      'classTemplateInfo': ?classTemplateInfo,
-      'confirmationCodeLabel': ?confirmationCodeLabel,
-      'countryCode': ?countryCode,
-      'customConfirmationCodeLabel': ?customConfirmationCodeLabel,
-      'customGateLabel': ?customGateLabel,
-      'customRowLabel': ?customRowLabel,
-      'customSeatLabel': ?customSeatLabel,
-      'customSectionLabel': ?customSectionLabel,
-      'dateTime': ?dateTime,
-      'enableSmartTap': ?enableSmartTap,
-      'eventId': ?eventId,
-      'eventName': ?eventName,
-      'finePrint': ?finePrint,
-      'gateLabel': ?gateLabel,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'homepageUri': ?homepageUri,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'issuerName': ?issuerName,
-      'kind': ?kind,
-      'linksModuleData': ?linksModuleData,
-      'localizedIssuerName': ?localizedIssuerName,
-      'locations': ?locations,
-      'logo': ?logo,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'notifyPreference': ?notifyPreference,
-      'redemptionIssuers': ?redemptionIssuers,
-      'review': ?review,
-      'reviewStatus': ?reviewStatus,
-      'rowLabel': ?rowLabel,
-      'seatLabel': ?seatLabel,
-      'sectionLabel': ?sectionLabel,
-      'securityAnimation': ?securityAnimation,
-      'textModulesData': ?textModulesData,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'venue': ?venue,
-      'version': ?version,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
-      'wideLogo': ?wideLogo,
-      'wordMark': ?wordMark,
+      if (allowMultipleUsersPerObject != null) 'allowMultipleUsersPerObject': allowMultipleUsersPerObject,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (confirmationCodeLabel != null) 'confirmationCodeLabel': confirmationCodeLabel,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (customConfirmationCodeLabel != null) 'customConfirmationCodeLabel': customConfirmationCodeLabel,
+      if (customGateLabel != null) 'customGateLabel': customGateLabel,
+      if (customRowLabel != null) 'customRowLabel': customRowLabel,
+      if (customSeatLabel != null) 'customSeatLabel': customSeatLabel,
+      if (customSectionLabel != null) 'customSectionLabel': customSectionLabel,
+      if (dateTime != null) 'dateTime': dateTime,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (eventId != null) 'eventId': eventId,
+      if (eventName != null) 'eventName': eventName,
+      if (finePrint != null) 'finePrint': finePrint,
+      if (gateLabel != null) 'gateLabel': gateLabel,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (issuerName != null) 'issuerName': issuerName,
+      if (kind != null) 'kind': kind,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (localizedIssuerName != null) 'localizedIssuerName': localizedIssuerName,
+      if (locations != null) 'locations': locations,
+      if (logo != null) 'logo': logo,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (review != null) 'review': review,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
+      if (rowLabel != null) 'rowLabel': rowLabel,
+      if (seatLabel != null) 'seatLabel': seatLabel,
+      if (sectionLabel != null) 'sectionLabel': sectionLabel,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (venue != null) 'venue': venue,
+      if (version != null) 'version': version,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
+      if (wideLogo != null) 'wideLogo': wideLogo,
+      if (wordMark != null) 'wordMark': wordMark,
     };
   }
 }
@@ -7380,7 +7379,7 @@ class EventTicketClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -7412,7 +7411,7 @@ class EventTicketClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -7888,42 +7887,42 @@ class EventTicketObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final version = this.version;
     return {
-      'appLinkData': ?appLinkData,
-      'barcode': ?barcode,
-      'classId': ?classId,
-      'classReference': ?classReference,
-      'disableExpirationNotification': ?disableExpirationNotification,
-      'faceValue': ?faceValue,
-      'groupingInfo': ?groupingInfo,
-      'hasLinkedDevice': ?hasLinkedDevice,
-      'hasUsers': ?hasUsers,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'kind': ?kind,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linkedOfferIds': ?linkedOfferIds,
-      'linksModuleData': ?linksModuleData,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifyPreference': ?notifyPreference,
-      'passConstraints': ?passConstraints,
-      'reservationInfo': ?reservationInfo,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'seatInfo': ?seatInfo,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'textModulesData': ?textModulesData,
-      'ticketHolderName': ?ticketHolderName,
-      'ticketNumber': ?ticketNumber,
-      'ticketType': ?ticketType,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (barcode != null) 'barcode': barcode,
+      if (classId != null) 'classId': classId,
+      if (classReference != null) 'classReference': classReference,
+      if (disableExpirationNotification != null) 'disableExpirationNotification': disableExpirationNotification,
+      if (faceValue != null) 'faceValue': faceValue,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasLinkedDevice != null) 'hasLinkedDevice': hasLinkedDevice,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (kind != null) 'kind': kind,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linkedOfferIds != null) 'linkedOfferIds': linkedOfferIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (reservationInfo != null) 'reservationInfo': reservationInfo,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (seatInfo != null) 'seatInfo': seatInfo,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (ticketHolderName != null) 'ticketHolderName': ticketHolderName,
+      if (ticketNumber != null) 'ticketNumber': ticketNumber,
+      if (ticketType != null) 'ticketType': ticketType,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -7945,7 +7944,7 @@ class EventTicketObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -7977,7 +7976,7 @@ class EventTicketObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -8023,7 +8022,7 @@ class EventVenue {
     final address = this.address;
     final kind = this.kind;
     final name = this.name;
-    return {'address': ?address, 'kind': ?kind, 'name': ?name};
+    return {if (address != null) 'address': address, if (kind != null) 'kind': kind, if (name != null) 'name': name};
   }
 }
 
@@ -8040,7 +8039,7 @@ class ExpiryNotification {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableNotification = this.enableNotification;
-    return {'enableNotification': ?enableNotification};
+    return {if (enableNotification != null) 'enableNotification': enableNotification};
   }
 }
 
@@ -8086,7 +8085,7 @@ class FieldReference {
   core.Map<core.String, core.dynamic> toJson() {
     final dateFormat = this.dateFormat;
     final fieldPath = this.fieldPath;
-    return {'dateFormat': ?dateFormat, 'fieldPath': ?fieldPath};
+    return {if (dateFormat != null) 'dateFormat': dateFormat, if (fieldPath != null) 'fieldPath': fieldPath};
   }
 }
 
@@ -8111,7 +8110,7 @@ class FieldSelector {
 
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
-    return {'fields': ?fields};
+    return {if (fields != null) 'fields': fields};
   }
 }
 
@@ -8147,7 +8146,7 @@ class FirstRowOption {
   core.Map<core.String, core.dynamic> toJson() {
     final fieldOption = this.fieldOption;
     final transitOption = this.transitOption;
-    return {'fieldOption': ?fieldOption, 'transitOption': ?transitOption};
+    return {if (fieldOption != null) 'fieldOption': fieldOption, if (transitOption != null) 'transitOption': transitOption};
   }
 }
 
@@ -8243,13 +8242,13 @@ class FlightCarrier {
     final kind = this.kind;
     final wideAirlineLogo = this.wideAirlineLogo;
     return {
-      'airlineAllianceLogo': ?airlineAllianceLogo,
-      'airlineLogo': ?airlineLogo,
-      'airlineName': ?airlineName,
-      'carrierIataCode': ?carrierIataCode,
-      'carrierIcaoCode': ?carrierIcaoCode,
-      'kind': ?kind,
-      'wideAirlineLogo': ?wideAirlineLogo,
+      if (airlineAllianceLogo != null) 'airlineAllianceLogo': airlineAllianceLogo,
+      if (airlineLogo != null) 'airlineLogo': airlineLogo,
+      if (airlineName != null) 'airlineName': airlineName,
+      if (carrierIataCode != null) 'carrierIataCode': carrierIataCode,
+      if (carrierIcaoCode != null) 'carrierIcaoCode': carrierIcaoCode,
+      if (kind != null) 'kind': kind,
+      if (wideAirlineLogo != null) 'wideAirlineLogo': wideAirlineLogo,
     };
   }
 }
@@ -8877,51 +8876,48 @@ class FlightClass {
     final viewUnlockRequirement = this.viewUnlockRequirement;
     final wordMark = this.wordMark;
     return {
-      'allowMultipleUsersPerObject': ?allowMultipleUsersPerObject,
-      'appLinkData': ?appLinkData,
-      'boardingAndSeatingPolicy': ?boardingAndSeatingPolicy,
-      'callbackOptions': ?callbackOptions,
-      'classTemplateInfo': ?classTemplateInfo,
-      'countryCode': ?countryCode,
-      'destination': ?destination,
-      'enableSmartTap': ?enableSmartTap,
-      'flightHeader': ?flightHeader,
-      'flightStatus': ?flightStatus,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'homepageUri': ?homepageUri,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'issuerName': ?issuerName,
-      'kind': ?kind,
-      'languageOverride': ?languageOverride,
-      'linksModuleData': ?linksModuleData,
-      'localBoardingDateTime': ?localBoardingDateTime,
-      'localEstimatedOrActualArrivalDateTime':
-          ?localEstimatedOrActualArrivalDateTime,
-      'localEstimatedOrActualDepartureDateTime':
-          ?localEstimatedOrActualDepartureDateTime,
-      'localGateClosingDateTime': ?localGateClosingDateTime,
-      'localScheduledArrivalDateTime': ?localScheduledArrivalDateTime,
-      'localScheduledDepartureDateTime': ?localScheduledDepartureDateTime,
-      'localizedIssuerName': ?localizedIssuerName,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'notifyPreference': ?notifyPreference,
-      'origin': ?origin,
-      'redemptionIssuers': ?redemptionIssuers,
-      'review': ?review,
-      'reviewStatus': ?reviewStatus,
-      'securityAnimation': ?securityAnimation,
-      'textModulesData': ?textModulesData,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
-      'wordMark': ?wordMark,
+      if (allowMultipleUsersPerObject != null) 'allowMultipleUsersPerObject': allowMultipleUsersPerObject,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (boardingAndSeatingPolicy != null) 'boardingAndSeatingPolicy': boardingAndSeatingPolicy,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (destination != null) 'destination': destination,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (flightHeader != null) 'flightHeader': flightHeader,
+      if (flightStatus != null) 'flightStatus': flightStatus,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (issuerName != null) 'issuerName': issuerName,
+      if (kind != null) 'kind': kind,
+      if (languageOverride != null) 'languageOverride': languageOverride,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (localBoardingDateTime != null) 'localBoardingDateTime': localBoardingDateTime,
+      if (localEstimatedOrActualArrivalDateTime != null) 'localEstimatedOrActualArrivalDateTime': localEstimatedOrActualArrivalDateTime,
+      if (localEstimatedOrActualDepartureDateTime != null) 'localEstimatedOrActualDepartureDateTime': localEstimatedOrActualDepartureDateTime,
+      if (localGateClosingDateTime != null) 'localGateClosingDateTime': localGateClosingDateTime,
+      if (localScheduledArrivalDateTime != null) 'localScheduledArrivalDateTime': localScheduledArrivalDateTime,
+      if (localScheduledDepartureDateTime != null) 'localScheduledDepartureDateTime': localScheduledDepartureDateTime,
+      if (localizedIssuerName != null) 'localizedIssuerName': localizedIssuerName,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (origin != null) 'origin': origin,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (review != null) 'review': review,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
+      if (wordMark != null) 'wordMark': wordMark,
     };
   }
 }
@@ -8943,7 +8939,7 @@ class FlightClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -8975,7 +8971,7 @@ class FlightClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -9051,12 +9047,12 @@ class FlightHeader {
     final operatingCarrier = this.operatingCarrier;
     final operatingFlightNumber = this.operatingFlightNumber;
     return {
-      'carrier': ?carrier,
-      'flightNumber': ?flightNumber,
-      'flightNumberDisplayOverride': ?flightNumberDisplayOverride,
-      'kind': ?kind,
-      'operatingCarrier': ?operatingCarrier,
-      'operatingFlightNumber': ?operatingFlightNumber,
+      if (carrier != null) 'carrier': carrier,
+      if (flightNumber != null) 'flightNumber': flightNumber,
+      if (flightNumberDisplayOverride != null) 'flightNumberDisplayOverride': flightNumberDisplayOverride,
+      if (kind != null) 'kind': kind,
+      if (operatingCarrier != null) 'operatingCarrier': operatingCarrier,
+      if (operatingFlightNumber != null) 'operatingFlightNumber': operatingFlightNumber,
     };
   }
 }
@@ -9502,39 +9498,39 @@ class FlightObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final version = this.version;
     return {
-      'appLinkData': ?appLinkData,
-      'barcode': ?barcode,
-      'boardingAndSeatingInfo': ?boardingAndSeatingInfo,
-      'classId': ?classId,
-      'classReference': ?classReference,
-      'disableExpirationNotification': ?disableExpirationNotification,
-      'groupingInfo': ?groupingInfo,
-      'hasLinkedDevice': ?hasLinkedDevice,
-      'hasUsers': ?hasUsers,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'kind': ?kind,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linksModuleData': ?linksModuleData,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifyPreference': ?notifyPreference,
-      'passConstraints': ?passConstraints,
-      'passengerName': ?passengerName,
-      'reservationInfo': ?reservationInfo,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'securityProgramLogo': ?securityProgramLogo,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'textModulesData': ?textModulesData,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (barcode != null) 'barcode': barcode,
+      if (boardingAndSeatingInfo != null) 'boardingAndSeatingInfo': boardingAndSeatingInfo,
+      if (classId != null) 'classId': classId,
+      if (classReference != null) 'classReference': classReference,
+      if (disableExpirationNotification != null) 'disableExpirationNotification': disableExpirationNotification,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasLinkedDevice != null) 'hasLinkedDevice': hasLinkedDevice,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (kind != null) 'kind': kind,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (passengerName != null) 'passengerName': passengerName,
+      if (reservationInfo != null) 'reservationInfo': reservationInfo,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (securityProgramLogo != null) 'securityProgramLogo': securityProgramLogo,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -9556,7 +9552,7 @@ class FlightObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -9588,7 +9584,7 @@ class FlightObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -9634,9 +9630,9 @@ class FrequentFlyerInfo {
     final frequentFlyerProgramName = this.frequentFlyerProgramName;
     final kind = this.kind;
     return {
-      'frequentFlyerNumber': ?frequentFlyerNumber,
-      'frequentFlyerProgramName': ?frequentFlyerProgramName,
-      'kind': ?kind,
+      if (frequentFlyerNumber != null) 'frequentFlyerNumber': frequentFlyerNumber,
+      if (frequentFlyerProgramName != null) 'frequentFlyerProgramName': frequentFlyerProgramName,
+      if (kind != null) 'kind': kind,
     };
   }
 }
@@ -9874,22 +9870,21 @@ class GenericClass {
     final valueAddedModuleData = this.valueAddedModuleData;
     final viewUnlockRequirement = this.viewUnlockRequirement;
     return {
-      'appLinkData': ?appLinkData,
-      'callbackOptions': ?callbackOptions,
-      'classTemplateInfo': ?classTemplateInfo,
-      'enableSmartTap': ?enableSmartTap,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'linksModuleData': ?linksModuleData,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'redemptionIssuers': ?redemptionIssuers,
-      'securityAnimation': ?securityAnimation,
-      'textModulesData': ?textModulesData,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
     };
   }
 }
@@ -9914,7 +9909,7 @@ class GenericClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -9948,7 +9943,7 @@ class GenericClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -10363,34 +10358,34 @@ class GenericObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final wideLogo = this.wideLogo;
     return {
-      'appLinkData': ?appLinkData,
-      'barcode': ?barcode,
-      'cardTitle': ?cardTitle,
-      'classId': ?classId,
-      'genericType': ?genericType,
-      'groupingInfo': ?groupingInfo,
-      'hasUsers': ?hasUsers,
-      'header': ?header,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linksModuleData': ?linksModuleData,
-      'logo': ?logo,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifications': ?notifications,
-      'passConstraints': ?passConstraints,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'subheader': ?subheader,
-      'textModulesData': ?textModulesData,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'wideLogo': ?wideLogo,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (barcode != null) 'barcode': barcode,
+      if (cardTitle != null) 'cardTitle': cardTitle,
+      if (classId != null) 'classId': classId,
+      if (genericType != null) 'genericType': genericType,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (header != null) 'header': header,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (logo != null) 'logo': logo,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifications != null) 'notifications': notifications,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (subheader != null) 'subheader': subheader,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (wideLogo != null) 'wideLogo': wideLogo,
     };
   }
 }
@@ -10415,7 +10410,7 @@ class GenericObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -10449,7 +10444,7 @@ class GenericObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -10998,48 +10993,47 @@ class GiftCardClass {
     final wideProgramLogo = this.wideProgramLogo;
     final wordMark = this.wordMark;
     return {
-      'allowBarcodeRedemption': ?allowBarcodeRedemption,
-      'allowMultipleUsersPerObject': ?allowMultipleUsersPerObject,
-      'appLinkData': ?appLinkData,
-      'callbackOptions': ?callbackOptions,
-      'cardNumberLabel': ?cardNumberLabel,
-      'classTemplateInfo': ?classTemplateInfo,
-      'countryCode': ?countryCode,
-      'enableSmartTap': ?enableSmartTap,
-      'eventNumberLabel': ?eventNumberLabel,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'homepageUri': ?homepageUri,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'issuerName': ?issuerName,
-      'kind': ?kind,
-      'linksModuleData': ?linksModuleData,
-      'localizedCardNumberLabel': ?localizedCardNumberLabel,
-      'localizedEventNumberLabel': ?localizedEventNumberLabel,
-      'localizedIssuerName': ?localizedIssuerName,
-      'localizedMerchantName': ?localizedMerchantName,
-      'localizedPinLabel': ?localizedPinLabel,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'merchantName': ?merchantName,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'notifyPreference': ?notifyPreference,
-      'pinLabel': ?pinLabel,
-      'programLogo': ?programLogo,
-      'redemptionIssuers': ?redemptionIssuers,
-      'review': ?review,
-      'reviewStatus': ?reviewStatus,
-      'securityAnimation': ?securityAnimation,
-      'textModulesData': ?textModulesData,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
-      'wideProgramLogo': ?wideProgramLogo,
-      'wordMark': ?wordMark,
+      if (allowBarcodeRedemption != null) 'allowBarcodeRedemption': allowBarcodeRedemption,
+      if (allowMultipleUsersPerObject != null) 'allowMultipleUsersPerObject': allowMultipleUsersPerObject,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (cardNumberLabel != null) 'cardNumberLabel': cardNumberLabel,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (eventNumberLabel != null) 'eventNumberLabel': eventNumberLabel,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (issuerName != null) 'issuerName': issuerName,
+      if (kind != null) 'kind': kind,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (localizedCardNumberLabel != null) 'localizedCardNumberLabel': localizedCardNumberLabel,
+      if (localizedEventNumberLabel != null) 'localizedEventNumberLabel': localizedEventNumberLabel,
+      if (localizedIssuerName != null) 'localizedIssuerName': localizedIssuerName,
+      if (localizedMerchantName != null) 'localizedMerchantName': localizedMerchantName,
+      if (localizedPinLabel != null) 'localizedPinLabel': localizedPinLabel,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (merchantName != null) 'merchantName': merchantName,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (pinLabel != null) 'pinLabel': pinLabel,
+      if (programLogo != null) 'programLogo': programLogo,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (review != null) 'review': review,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
+      if (wideProgramLogo != null) 'wideProgramLogo': wideProgramLogo,
+      if (wordMark != null) 'wordMark': wordMark,
     };
   }
 }
@@ -11061,7 +11055,7 @@ class GiftCardClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -11093,7 +11087,7 @@ class GiftCardClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -11526,39 +11520,39 @@ class GiftCardObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final version = this.version;
     return {
-      'appLinkData': ?appLinkData,
-      'balance': ?balance,
-      'balanceUpdateTime': ?balanceUpdateTime,
-      'barcode': ?barcode,
-      'cardNumber': ?cardNumber,
-      'classId': ?classId,
-      'classReference': ?classReference,
-      'disableExpirationNotification': ?disableExpirationNotification,
-      'eventNumber': ?eventNumber,
-      'groupingInfo': ?groupingInfo,
-      'hasLinkedDevice': ?hasLinkedDevice,
-      'hasUsers': ?hasUsers,
-      'heroImage': ?heroImage,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'kind': ?kind,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linksModuleData': ?linksModuleData,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifyPreference': ?notifyPreference,
-      'passConstraints': ?passConstraints,
-      'pin': ?pin,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'textModulesData': ?textModulesData,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (balance != null) 'balance': balance,
+      if (balanceUpdateTime != null) 'balanceUpdateTime': balanceUpdateTime,
+      if (barcode != null) 'barcode': barcode,
+      if (cardNumber != null) 'cardNumber': cardNumber,
+      if (classId != null) 'classId': classId,
+      if (classReference != null) 'classReference': classReference,
+      if (disableExpirationNotification != null) 'disableExpirationNotification': disableExpirationNotification,
+      if (eventNumber != null) 'eventNumber': eventNumber,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasLinkedDevice != null) 'hasLinkedDevice': hasLinkedDevice,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (kind != null) 'kind': kind,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (pin != null) 'pin': pin,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -11580,7 +11574,7 @@ class GiftCardObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -11612,7 +11606,7 @@ class GiftCardObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -11642,7 +11636,7 @@ class GroupingInfo {
   core.Map<core.String, core.dynamic> toJson() {
     final groupingId = this.groupingId;
     final sortIndex = this.sortIndex;
-    return {'groupingId': ?groupingId, 'sortIndex': ?sortIndex};
+    return {if (groupingId != null) 'groupingId': groupingId, if (sortIndex != null) 'sortIndex': sortIndex};
   }
 }
 
@@ -11701,10 +11695,10 @@ class Image {
     final privateImageId = this.privateImageId;
     final sourceUri = this.sourceUri;
     return {
-      'contentDescription': ?contentDescription,
-      'kind': ?kind,
-      'privateImageId': ?privateImageId,
-      'sourceUri': ?sourceUri,
+      if (contentDescription != null) 'contentDescription': contentDescription,
+      if (kind != null) 'kind': kind,
+      if (privateImageId != null) 'privateImageId': privateImageId,
+      if (sourceUri != null) 'sourceUri': sourceUri,
     };
   }
 }
@@ -11733,7 +11727,7 @@ class ImageModuleData {
   core.Map<core.String, core.dynamic> toJson() {
     final id = this.id;
     final mainImage = this.mainImage;
-    return {'id': ?id, 'mainImage': ?mainImage};
+    return {if (id != null) 'id': id, if (mainImage != null) 'mainImage': mainImage};
   }
 }
 
@@ -11776,9 +11770,9 @@ class ImageUri {
     final localizedDescription = this.localizedDescription;
     final uri = this.uri;
     return {
-      'description': ?description,
-      'localizedDescription': ?localizedDescription,
-      'uri': ?uri,
+      if (description != null) 'description': description,
+      if (localizedDescription != null) 'localizedDescription': localizedDescription,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -11811,8 +11805,8 @@ class InfoModuleData {
     final labelValueRows = this.labelValueRows;
     final showLastUpdateTime = this.showLastUpdateTime;
     return {
-      'labelValueRows': ?labelValueRows,
-      'showLastUpdateTime': ?showLastUpdateTime,
+      if (labelValueRows != null) 'labelValueRows': labelValueRows,
+      if (showLastUpdateTime != null) 'showLastUpdateTime': showLastUpdateTime,
     };
   }
 }
@@ -11880,12 +11874,12 @@ class Issuer {
     final name = this.name;
     final smartTapMerchantData = this.smartTapMerchantData;
     return {
-      'callbackOptions': ?callbackOptions,
-      'contactInfo': ?contactInfo,
-      'homepageUrl': ?homepageUrl,
-      'issuerId': ?issuerId,
-      'name': ?name,
-      'smartTapMerchantData': ?smartTapMerchantData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (contactInfo != null) 'contactInfo': contactInfo,
+      if (homepageUrl != null) 'homepageUrl': homepageUrl,
+      if (issuerId != null) 'issuerId': issuerId,
+      if (name != null) 'name': name,
+      if (smartTapMerchantData != null) 'smartTapMerchantData': smartTapMerchantData,
     };
   }
 }
@@ -11921,10 +11915,10 @@ class IssuerContactInfo {
     final name = this.name;
     final phone = this.phone;
     return {
-      'alertsEmails': ?alertsEmails,
-      'email': ?email,
-      'name': ?name,
-      'phone': ?phone,
+      if (alertsEmails != null) 'alertsEmails': alertsEmails,
+      if (email != null) 'email': email,
+      if (name != null) 'name': name,
+      if (phone != null) 'phone': phone,
     };
   }
 }
@@ -11947,7 +11941,7 @@ class IssuerListResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resources = this.resources;
-    return {'resources': ?resources};
+    return {if (resources != null) 'resources': resources};
   }
 }
 
@@ -11988,10 +11982,10 @@ class IssuerToUserInfo {
     final url = this.url;
     final value = this.value;
     return {
-      'action': ?action,
-      'signUpInfo': ?signUpInfo,
-      'url': ?url,
-      'value': ?value,
+      if (action != null) 'action': action,
+      if (signUpInfo != null) 'signUpInfo': signUpInfo,
+      if (url != null) 'url': url,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -12016,7 +12010,7 @@ class JsonResource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final json = this.json;
-    return {'json': ?json};
+    return {if (json != null) 'json': json};
   }
 }
 
@@ -12048,7 +12042,7 @@ class JwtInsertResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final resources = this.resources;
     final saveUri = this.saveUri;
-    return {'resources': ?resources, 'saveUri': ?saveUri};
+    return {if (resources != null) 'resources': resources, if (saveUri != null) 'saveUri': saveUri};
   }
 }
 
@@ -12067,7 +12061,7 @@ class JwtResource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final jwt = this.jwt;
-    return {'jwt': ?jwt};
+    return {if (jwt != null) 'jwt': jwt};
   }
 }
 
@@ -12108,7 +12102,7 @@ class JwtValidateRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final jsonResource = this.jsonResource;
     final jwtResource = this.jwtResource;
-    return {'jsonResource': ?jsonResource, 'jwtResource': ?jwtResource};
+    return {if (jsonResource != null) 'jsonResource': jsonResource, if (jwtResource != null) 'jwtResource': jwtResource};
   }
 }
 
@@ -12175,10 +12169,10 @@ class LabelValue {
     final localizedValue = this.localizedValue;
     final value = this.value;
     return {
-      'label': ?label,
-      'localizedLabel': ?localizedLabel,
-      'localizedValue': ?localizedValue,
-      'value': ?value,
+      if (label != null) 'label': label,
+      if (localizedLabel != null) 'localizedLabel': localizedLabel,
+      if (localizedValue != null) 'localizedValue': localizedValue,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -12205,7 +12199,7 @@ class LabelValueRow {
 
   core.Map<core.String, core.dynamic> toJson() {
     final columns = this.columns;
-    return {'columns': ?columns};
+    return {if (columns != null) 'columns': columns};
   }
 }
 
@@ -12243,7 +12237,7 @@ class LatLongPoint {
     final kind = this.kind;
     final latitude = this.latitude;
     final longitude = this.longitude;
-    return {'kind': ?kind, 'latitude': ?latitude, 'longitude': ?longitude};
+    return {if (kind != null) 'kind': kind, if (latitude != null) 'latitude': latitude, if (longitude != null) 'longitude': longitude};
   }
 }
 
@@ -12265,7 +12259,7 @@ class LinksModuleData {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uris = this.uris;
-    return {'uris': ?uris};
+    return {if (uris != null) 'uris': uris};
   }
 }
 
@@ -12323,9 +12317,9 @@ class ListTemplateOverride {
     final secondRowOption = this.secondRowOption;
     final thirdRowOption = this.thirdRowOption;
     return {
-      'firstRowOption': ?firstRowOption,
-      'secondRowOption': ?secondRowOption,
-      'thirdRowOption': ?thirdRowOption,
+      if (firstRowOption != null) 'firstRowOption': firstRowOption,
+      if (secondRowOption != null) 'secondRowOption': secondRowOption,
+      if (thirdRowOption != null) 'thirdRowOption': thirdRowOption,
     };
   }
 }
@@ -12370,9 +12364,9 @@ class LocalizedString {
     final kind = this.kind;
     final translatedValues = this.translatedValues;
     return {
-      'defaultValue': ?defaultValue,
-      'kind': ?kind,
-      'translatedValues': ?translatedValues,
+      if (defaultValue != null) 'defaultValue': defaultValue,
+      if (kind != null) 'kind': kind,
+      if (translatedValues != null) 'translatedValues': translatedValues,
     };
   }
 }
@@ -13002,54 +12996,53 @@ class LoyaltyClass {
     final wideProgramLogo = this.wideProgramLogo;
     final wordMark = this.wordMark;
     return {
-      'accountIdLabel': ?accountIdLabel,
-      'accountNameLabel': ?accountNameLabel,
-      'allowMultipleUsersPerObject': ?allowMultipleUsersPerObject,
-      'appLinkData': ?appLinkData,
-      'callbackOptions': ?callbackOptions,
-      'classTemplateInfo': ?classTemplateInfo,
-      'countryCode': ?countryCode,
-      'discoverableProgram': ?discoverableProgram,
-      'enableSmartTap': ?enableSmartTap,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'homepageUri': ?homepageUri,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'issuerName': ?issuerName,
-      'kind': ?kind,
-      'linksModuleData': ?linksModuleData,
-      'localizedAccountIdLabel': ?localizedAccountIdLabel,
-      'localizedAccountNameLabel': ?localizedAccountNameLabel,
-      'localizedIssuerName': ?localizedIssuerName,
-      'localizedProgramName': ?localizedProgramName,
-      'localizedRewardsTier': ?localizedRewardsTier,
-      'localizedRewardsTierLabel': ?localizedRewardsTierLabel,
-      'localizedSecondaryRewardsTier': ?localizedSecondaryRewardsTier,
-      'localizedSecondaryRewardsTierLabel': ?localizedSecondaryRewardsTierLabel,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'notifyPreference': ?notifyPreference,
-      'programLogo': ?programLogo,
-      'programName': ?programName,
-      'redemptionIssuers': ?redemptionIssuers,
-      'review': ?review,
-      'reviewStatus': ?reviewStatus,
-      'rewardsTier': ?rewardsTier,
-      'rewardsTierLabel': ?rewardsTierLabel,
-      'secondaryRewardsTier': ?secondaryRewardsTier,
-      'secondaryRewardsTierLabel': ?secondaryRewardsTierLabel,
-      'securityAnimation': ?securityAnimation,
-      'textModulesData': ?textModulesData,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
-      'wideProgramLogo': ?wideProgramLogo,
-      'wordMark': ?wordMark,
+      if (accountIdLabel != null) 'accountIdLabel': accountIdLabel,
+      if (accountNameLabel != null) 'accountNameLabel': accountNameLabel,
+      if (allowMultipleUsersPerObject != null) 'allowMultipleUsersPerObject': allowMultipleUsersPerObject,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (discoverableProgram != null) 'discoverableProgram': discoverableProgram,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (issuerName != null) 'issuerName': issuerName,
+      if (kind != null) 'kind': kind,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (localizedAccountIdLabel != null) 'localizedAccountIdLabel': localizedAccountIdLabel,
+      if (localizedAccountNameLabel != null) 'localizedAccountNameLabel': localizedAccountNameLabel,
+      if (localizedIssuerName != null) 'localizedIssuerName': localizedIssuerName,
+      if (localizedProgramName != null) 'localizedProgramName': localizedProgramName,
+      if (localizedRewardsTier != null) 'localizedRewardsTier': localizedRewardsTier,
+      if (localizedRewardsTierLabel != null) 'localizedRewardsTierLabel': localizedRewardsTierLabel,
+      if (localizedSecondaryRewardsTier != null) 'localizedSecondaryRewardsTier': localizedSecondaryRewardsTier,
+      if (localizedSecondaryRewardsTierLabel != null) 'localizedSecondaryRewardsTierLabel': localizedSecondaryRewardsTierLabel,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (programLogo != null) 'programLogo': programLogo,
+      if (programName != null) 'programName': programName,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (review != null) 'review': review,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
+      if (rewardsTier != null) 'rewardsTier': rewardsTier,
+      if (rewardsTierLabel != null) 'rewardsTierLabel': rewardsTierLabel,
+      if (secondaryRewardsTier != null) 'secondaryRewardsTier': secondaryRewardsTier,
+      if (secondaryRewardsTierLabel != null) 'secondaryRewardsTierLabel': secondaryRewardsTierLabel,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
+      if (wideProgramLogo != null) 'wideProgramLogo': wideProgramLogo,
+      if (wordMark != null) 'wordMark': wordMark,
     };
   }
 }
@@ -13071,7 +13064,7 @@ class LoyaltyClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -13103,7 +13096,7 @@ class LoyaltyClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -13545,39 +13538,39 @@ class LoyaltyObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final version = this.version;
     return {
-      'accountId': ?accountId,
-      'accountName': ?accountName,
-      'appLinkData': ?appLinkData,
-      'barcode': ?barcode,
-      'classId': ?classId,
-      'classReference': ?classReference,
-      'disableExpirationNotification': ?disableExpirationNotification,
-      'groupingInfo': ?groupingInfo,
-      'hasLinkedDevice': ?hasLinkedDevice,
-      'hasUsers': ?hasUsers,
-      'heroImage': ?heroImage,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'kind': ?kind,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linkedOfferIds': ?linkedOfferIds,
-      'linksModuleData': ?linksModuleData,
-      'locations': ?locations,
-      'loyaltyPoints': ?loyaltyPoints,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifyPreference': ?notifyPreference,
-      'passConstraints': ?passConstraints,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'secondaryLoyaltyPoints': ?secondaryLoyaltyPoints,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'textModulesData': ?textModulesData,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
+      if (accountId != null) 'accountId': accountId,
+      if (accountName != null) 'accountName': accountName,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (barcode != null) 'barcode': barcode,
+      if (classId != null) 'classId': classId,
+      if (classReference != null) 'classReference': classReference,
+      if (disableExpirationNotification != null) 'disableExpirationNotification': disableExpirationNotification,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasLinkedDevice != null) 'hasLinkedDevice': hasLinkedDevice,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (kind != null) 'kind': kind,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linkedOfferIds != null) 'linkedOfferIds': linkedOfferIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (locations != null) 'locations': locations,
+      if (loyaltyPoints != null) 'loyaltyPoints': loyaltyPoints,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (secondaryLoyaltyPoints != null) 'secondaryLoyaltyPoints': secondaryLoyaltyPoints,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -13599,7 +13592,7 @@ class LoyaltyObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -13631,7 +13624,7 @@ class LoyaltyObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -13674,9 +13667,9 @@ class LoyaltyPoints {
     final label = this.label;
     final localizedLabel = this.localizedLabel;
     return {
-      'balance': ?balance,
-      'label': ?label,
-      'localizedLabel': ?localizedLabel,
+      if (balance != null) 'balance': balance,
+      if (label != null) 'label': label,
+      if (localizedLabel != null) 'localizedLabel': localizedLabel,
     };
   }
 }
@@ -13725,7 +13718,7 @@ class LoyaltyPointsBalance {
     final int = this.int;
     final money = this.money;
     final string = this.string;
-    return {'double': ?double, 'int': ?int, 'money': ?money, 'string': ?string};
+    return {if (double != null) 'double': double, if (int != null) 'int': int, if (money != null) 'money': money, if (string != null) 'string': string};
   }
 }
 
@@ -14134,37 +14127,37 @@ class Media {
     final timestamp = this.timestamp;
     final token = this.token;
     return {
-      'algorithm': ?algorithm,
-      'bigstoreObjectRef': ?bigstoreObjectRef,
-      'blobRef': ?blobRef,
-      'blobstore2Info': ?blobstore2Info,
-      'compositeMedia': ?compositeMedia,
-      'contentType': ?contentType,
-      'contentTypeInfo': ?contentTypeInfo,
-      'cosmoBinaryReference': ?cosmoBinaryReference,
-      'crc32cHash': ?crc32cHash,
-      'diffChecksumsResponse': ?diffChecksumsResponse,
-      'diffDownloadResponse': ?diffDownloadResponse,
-      'diffUploadRequest': ?diffUploadRequest,
-      'diffUploadResponse': ?diffUploadResponse,
-      'diffVersionResponse': ?diffVersionResponse,
-      'downloadParameters': ?downloadParameters,
-      'filename': ?filename,
-      'hash': ?hash,
-      'hashVerified': ?hashVerified,
-      'inline': ?inline,
-      'isPotentialRetry': ?isPotentialRetry,
-      'length': ?length,
-      'md5Hash': ?md5Hash,
-      'mediaId': ?mediaId,
-      'objectId': ?objectId,
-      'path': ?path,
-      'referenceType': ?referenceType,
-      'sha1Hash': ?sha1Hash,
-      'sha256Hash': ?sha256Hash,
-      'sha512Hash': ?sha512Hash,
-      'timestamp': ?timestamp,
-      'token': ?token,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (bigstoreObjectRef != null) 'bigstoreObjectRef': bigstoreObjectRef,
+      if (blobRef != null) 'blobRef': blobRef,
+      if (blobstore2Info != null) 'blobstore2Info': blobstore2Info,
+      if (compositeMedia != null) 'compositeMedia': compositeMedia,
+      if (contentType != null) 'contentType': contentType,
+      if (contentTypeInfo != null) 'contentTypeInfo': contentTypeInfo,
+      if (cosmoBinaryReference != null) 'cosmoBinaryReference': cosmoBinaryReference,
+      if (crc32cHash != null) 'crc32cHash': crc32cHash,
+      if (diffChecksumsResponse != null) 'diffChecksumsResponse': diffChecksumsResponse,
+      if (diffDownloadResponse != null) 'diffDownloadResponse': diffDownloadResponse,
+      if (diffUploadRequest != null) 'diffUploadRequest': diffUploadRequest,
+      if (diffUploadResponse != null) 'diffUploadResponse': diffUploadResponse,
+      if (diffVersionResponse != null) 'diffVersionResponse': diffVersionResponse,
+      if (downloadParameters != null) 'downloadParameters': downloadParameters,
+      if (filename != null) 'filename': filename,
+      if (hash != null) 'hash': hash,
+      if (hashVerified != null) 'hashVerified': hashVerified,
+      if (inline != null) 'inline': inline,
+      if (isPotentialRetry != null) 'isPotentialRetry': isPotentialRetry,
+      if (length != null) 'length': length,
+      if (md5Hash != null) 'md5Hash': md5Hash,
+      if (mediaId != null) 'mediaId': mediaId,
+      if (objectId != null) 'objectId': objectId,
+      if (path != null) 'path': path,
+      if (referenceType != null) 'referenceType': referenceType,
+      if (sha1Hash != null) 'sha1Hash': sha1Hash,
+      if (sha256Hash != null) 'sha256Hash': sha256Hash,
+      if (sha512Hash != null) 'sha512Hash': sha512Hash,
+      if (timestamp != null) 'timestamp': timestamp,
+      if (token != null) 'token': token,
     };
   }
 }
@@ -14304,16 +14297,16 @@ class MediaRequestInfo {
     final totalBytes = this.totalBytes;
     final totalBytesIsEstimated = this.totalBytesIsEstimated;
     return {
-      'currentBytes': ?currentBytes,
-      'customData': ?customData,
-      'diffObjectVersion': ?diffObjectVersion,
-      'finalStatus': ?finalStatus,
-      'notificationType': ?notificationType,
-      'physicalHeaders': ?physicalHeaders,
-      'requestId': ?requestId,
-      'requestReceivedParamsServingInfo': ?requestReceivedParamsServingInfo,
-      'totalBytes': ?totalBytes,
-      'totalBytesIsEstimated': ?totalBytesIsEstimated,
+      if (currentBytes != null) 'currentBytes': currentBytes,
+      if (customData != null) 'customData': customData,
+      if (diffObjectVersion != null) 'diffObjectVersion': diffObjectVersion,
+      if (finalStatus != null) 'finalStatus': finalStatus,
+      if (notificationType != null) 'notificationType': notificationType,
+      if (physicalHeaders != null) 'physicalHeaders': physicalHeaders,
+      if (requestId != null) 'requestId': requestId,
+      if (requestReceivedParamsServingInfo != null) 'requestReceivedParamsServingInfo': requestReceivedParamsServingInfo,
+      if (totalBytes != null) 'totalBytes': totalBytes,
+      if (totalBytesIsEstimated != null) 'totalBytesIsEstimated': totalBytesIsEstimated,
     };
   }
 }
@@ -14348,7 +14341,7 @@ class MerchantLocation {
   core.Map<core.String, core.dynamic> toJson() {
     final latitude = this.latitude;
     final longitude = this.longitude;
-    return {'latitude': ?latitude, 'longitude': ?longitude};
+    return {if (latitude != null) 'latitude': latitude, if (longitude != null) 'longitude': longitude};
   }
 }
 
@@ -14448,14 +14441,14 @@ class Message {
     final localizedHeader = this.localizedHeader;
     final messageType = this.messageType;
     return {
-      'body': ?body,
-      'displayInterval': ?displayInterval,
-      'header': ?header,
-      'id': ?id,
-      'kind': ?kind,
-      'localizedBody': ?localizedBody,
-      'localizedHeader': ?localizedHeader,
-      'messageType': ?messageType,
+      if (body != null) 'body': body,
+      if (displayInterval != null) 'displayInterval': displayInterval,
+      if (header != null) 'header': header,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (localizedBody != null) 'localizedBody': localizedBody,
+      if (localizedHeader != null) 'localizedHeader': localizedHeader,
+      if (messageType != null) 'messageType': messageType,
     };
   }
 }
@@ -14488,8 +14481,8 @@ class ModifyLinkedOfferObjects {
     final addLinkedOfferObjectIds = this.addLinkedOfferObjectIds;
     final removeLinkedOfferObjectIds = this.removeLinkedOfferObjectIds;
     return {
-      'addLinkedOfferObjectIds': ?addLinkedOfferObjectIds,
-      'removeLinkedOfferObjectIds': ?removeLinkedOfferObjectIds,
+      if (addLinkedOfferObjectIds != null) 'addLinkedOfferObjectIds': addLinkedOfferObjectIds,
+      if (removeLinkedOfferObjectIds != null) 'removeLinkedOfferObjectIds': removeLinkedOfferObjectIds,
     };
   }
 }
@@ -14512,7 +14505,7 @@ class ModifyLinkedOfferObjectsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final linkedOfferObjectIds = this.linkedOfferObjectIds;
-    return {'linkedOfferObjectIds': ?linkedOfferObjectIds};
+    return {if (linkedOfferObjectIds != null) 'linkedOfferObjectIds': linkedOfferObjectIds};
   }
 }
 
@@ -14538,7 +14531,7 @@ class ModuleViewConstraints {
 
   core.Map<core.String, core.dynamic> toJson() {
     final displayInterval = this.displayInterval;
-    return {'displayInterval': ?displayInterval};
+    return {if (displayInterval != null) 'displayInterval': displayInterval};
   }
 }
 
@@ -14572,7 +14565,7 @@ class Money {
     final currencyCode = this.currencyCode;
     final kind = this.kind;
     final micros = this.micros;
-    return {'currencyCode': ?currencyCode, 'kind': ?kind, 'micros': ?micros};
+    return {if (currencyCode != null) 'currencyCode': currencyCode, if (kind != null) 'kind': kind, if (micros != null) 'micros': micros};
   }
 }
 
@@ -14613,8 +14606,8 @@ class Notifications {
     final expiryNotification = this.expiryNotification;
     final upcomingNotification = this.upcomingNotification;
     return {
-      'expiryNotification': ?expiryNotification,
-      'upcomingNotification': ?upcomingNotification,
+      if (expiryNotification != null) 'expiryNotification': expiryNotification,
+      if (upcomingNotification != null) 'upcomingNotification': upcomingNotification,
     };
   }
 }
@@ -15219,51 +15212,50 @@ class OfferClass {
     final wideTitleImage = this.wideTitleImage;
     final wordMark = this.wordMark;
     return {
-      'allowMultipleUsersPerObject': ?allowMultipleUsersPerObject,
-      'appLinkData': ?appLinkData,
-      'callbackOptions': ?callbackOptions,
-      'classTemplateInfo': ?classTemplateInfo,
-      'countryCode': ?countryCode,
-      'details': ?details,
-      'enableSmartTap': ?enableSmartTap,
-      'finePrint': ?finePrint,
-      'helpUri': ?helpUri,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'homepageUri': ?homepageUri,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'issuerName': ?issuerName,
-      'kind': ?kind,
-      'linksModuleData': ?linksModuleData,
-      'localizedDetails': ?localizedDetails,
-      'localizedFinePrint': ?localizedFinePrint,
-      'localizedIssuerName': ?localizedIssuerName,
-      'localizedProvider': ?localizedProvider,
-      'localizedShortTitle': ?localizedShortTitle,
-      'localizedTitle': ?localizedTitle,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'notifyPreference': ?notifyPreference,
-      'provider': ?provider,
-      'redemptionChannel': ?redemptionChannel,
-      'redemptionIssuers': ?redemptionIssuers,
-      'review': ?review,
-      'reviewStatus': ?reviewStatus,
-      'securityAnimation': ?securityAnimation,
-      'shortTitle': ?shortTitle,
-      'textModulesData': ?textModulesData,
-      'title': ?title,
-      'titleImage': ?titleImage,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
-      'wideTitleImage': ?wideTitleImage,
-      'wordMark': ?wordMark,
+      if (allowMultipleUsersPerObject != null) 'allowMultipleUsersPerObject': allowMultipleUsersPerObject,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (details != null) 'details': details,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (finePrint != null) 'finePrint': finePrint,
+      if (helpUri != null) 'helpUri': helpUri,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (issuerName != null) 'issuerName': issuerName,
+      if (kind != null) 'kind': kind,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (localizedDetails != null) 'localizedDetails': localizedDetails,
+      if (localizedFinePrint != null) 'localizedFinePrint': localizedFinePrint,
+      if (localizedIssuerName != null) 'localizedIssuerName': localizedIssuerName,
+      if (localizedProvider != null) 'localizedProvider': localizedProvider,
+      if (localizedShortTitle != null) 'localizedShortTitle': localizedShortTitle,
+      if (localizedTitle != null) 'localizedTitle': localizedTitle,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (provider != null) 'provider': provider,
+      if (redemptionChannel != null) 'redemptionChannel': redemptionChannel,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (review != null) 'review': review,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (shortTitle != null) 'shortTitle': shortTitle,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (title != null) 'title': title,
+      if (titleImage != null) 'titleImage': titleImage,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
+      if (wideTitleImage != null) 'wideTitleImage': wideTitleImage,
+      if (wordMark != null) 'wordMark': wordMark,
     };
   }
 }
@@ -15285,7 +15277,7 @@ class OfferClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -15317,7 +15309,7 @@ class OfferClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -15703,34 +15695,34 @@ class OfferObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final version = this.version;
     return {
-      'appLinkData': ?appLinkData,
-      'barcode': ?barcode,
-      'classId': ?classId,
-      'classReference': ?classReference,
-      'disableExpirationNotification': ?disableExpirationNotification,
-      'groupingInfo': ?groupingInfo,
-      'hasLinkedDevice': ?hasLinkedDevice,
-      'hasUsers': ?hasUsers,
-      'heroImage': ?heroImage,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'kind': ?kind,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linksModuleData': ?linksModuleData,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifyPreference': ?notifyPreference,
-      'passConstraints': ?passConstraints,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'textModulesData': ?textModulesData,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (barcode != null) 'barcode': barcode,
+      if (classId != null) 'classId': classId,
+      if (classReference != null) 'classReference': classReference,
+      if (disableExpirationNotification != null) 'disableExpirationNotification': disableExpirationNotification,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasLinkedDevice != null) 'hasLinkedDevice': hasLinkedDevice,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (kind != null) 'kind': kind,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -15752,7 +15744,7 @@ class OfferObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -15784,7 +15776,7 @@ class OfferObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -15817,9 +15809,9 @@ class Pagination {
     final nextPageToken = this.nextPageToken;
     final resultsPerPage = this.resultsPerPage;
     return {
-      'kind': ?kind,
-      'nextPageToken': ?nextPageToken,
-      'resultsPerPage': ?resultsPerPage,
+      if (kind != null) 'kind': kind,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (resultsPerPage != null) 'resultsPerPage': resultsPerPage,
     };
   }
 }
@@ -15854,8 +15846,8 @@ class PassConstraints {
     final nfcConstraint = this.nfcConstraint;
     final screenshotEligibility = this.screenshotEligibility;
     return {
-      'nfcConstraint': ?nfcConstraint,
-      'screenshotEligibility': ?screenshotEligibility,
+      if (nfcConstraint != null) 'nfcConstraint': nfcConstraint,
+      if (screenshotEligibility != null) 'screenshotEligibility': screenshotEligibility,
     };
   }
 }
@@ -15887,7 +15879,7 @@ class Permission {
   core.Map<core.String, core.dynamic> toJson() {
     final emailAddress = this.emailAddress;
     final role = this.role;
-    return {'emailAddress': ?emailAddress, 'role': ?role};
+    return {if (emailAddress != null) 'emailAddress': emailAddress, if (role != null) 'role': role};
   }
 }
 
@@ -15915,7 +15907,7 @@ class Permissions {
   core.Map<core.String, core.dynamic> toJson() {
     final issuerId = this.issuerId;
     final permissions = this.permissions;
-    return {'issuerId': ?issuerId, 'permissions': ?permissions};
+    return {if (issuerId != null) 'issuerId': issuerId, if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -15982,11 +15974,11 @@ class PurchaseDetails {
     final purchaseReceiptNumber = this.purchaseReceiptNumber;
     final ticketCost = this.ticketCost;
     return {
-      'accountId': ?accountId,
-      'confirmationCode': ?confirmationCode,
-      'purchaseDateTime': ?purchaseDateTime,
-      'purchaseReceiptNumber': ?purchaseReceiptNumber,
-      'ticketCost': ?ticketCost,
+      if (accountId != null) 'accountId': accountId,
+      if (confirmationCode != null) 'confirmationCode': confirmationCode,
+      if (purchaseDateTime != null) 'purchaseDateTime': purchaseDateTime,
+      if (purchaseReceiptNumber != null) 'purchaseReceiptNumber': purchaseReceiptNumber,
+      if (ticketCost != null) 'ticketCost': ticketCost,
     };
   }
 }
@@ -16038,10 +16030,10 @@ class ReservationInfo {
     final frequentFlyerInfo = this.frequentFlyerInfo;
     final kind = this.kind;
     return {
-      'confirmationCode': ?confirmationCode,
-      'eticketNumber': ?eticketNumber,
-      'frequentFlyerInfo': ?frequentFlyerInfo,
-      'kind': ?kind,
+      if (confirmationCode != null) 'confirmationCode': confirmationCode,
+      if (eticketNumber != null) 'eticketNumber': eticketNumber,
+      if (frequentFlyerInfo != null) 'frequentFlyerInfo': frequentFlyerInfo,
+      if (kind != null) 'kind': kind,
     };
   }
 }
@@ -16224,20 +16216,20 @@ class Resources {
     final transitClasses = this.transitClasses;
     final transitObjects = this.transitObjects;
     return {
-      'eventTicketClasses': ?eventTicketClasses,
-      'eventTicketObjects': ?eventTicketObjects,
-      'flightClasses': ?flightClasses,
-      'flightObjects': ?flightObjects,
-      'genericClasses': ?genericClasses,
-      'genericObjects': ?genericObjects,
-      'giftCardClasses': ?giftCardClasses,
-      'giftCardObjects': ?giftCardObjects,
-      'loyaltyClasses': ?loyaltyClasses,
-      'loyaltyObjects': ?loyaltyObjects,
-      'offerClasses': ?offerClasses,
-      'offerObjects': ?offerObjects,
-      'transitClasses': ?transitClasses,
-      'transitObjects': ?transitObjects,
+      if (eventTicketClasses != null) 'eventTicketClasses': eventTicketClasses,
+      if (eventTicketObjects != null) 'eventTicketObjects': eventTicketObjects,
+      if (flightClasses != null) 'flightClasses': flightClasses,
+      if (flightObjects != null) 'flightObjects': flightObjects,
+      if (genericClasses != null) 'genericClasses': genericClasses,
+      if (genericObjects != null) 'genericObjects': genericObjects,
+      if (giftCardClasses != null) 'giftCardClasses': giftCardClasses,
+      if (giftCardObjects != null) 'giftCardObjects': giftCardObjects,
+      if (loyaltyClasses != null) 'loyaltyClasses': loyaltyClasses,
+      if (loyaltyObjects != null) 'loyaltyObjects': loyaltyObjects,
+      if (offerClasses != null) 'offerClasses': offerClasses,
+      if (offerObjects != null) 'offerObjects': offerObjects,
+      if (transitClasses != null) 'transitClasses': transitClasses,
+      if (transitObjects != null) 'transitObjects': transitObjects,
     };
   }
 }
@@ -16252,7 +16244,7 @@ class Review {
 
   core.Map<core.String, core.dynamic> toJson() {
     final comments = this.comments;
-    return {'comments': ?comments};
+    return {if (comments != null) 'comments': comments};
   }
 }
 
@@ -16393,13 +16385,13 @@ class RotatingBarcode {
     final type = this.type;
     final valuePattern = this.valuePattern;
     return {
-      'alternateText': ?alternateText,
-      'initialRotatingBarcodeValues': ?initialRotatingBarcodeValues,
-      'renderEncoding': ?renderEncoding,
-      'showCodeText': ?showCodeText,
-      'totpDetails': ?totpDetails,
-      'type': ?type,
-      'valuePattern': ?valuePattern,
+      if (alternateText != null) 'alternateText': alternateText,
+      if (initialRotatingBarcodeValues != null) 'initialRotatingBarcodeValues': initialRotatingBarcodeValues,
+      if (renderEncoding != null) 'renderEncoding': renderEncoding,
+      if (showCodeText != null) 'showCodeText': showCodeText,
+      if (totpDetails != null) 'totpDetails': totpDetails,
+      if (type != null) 'type': type,
+      if (valuePattern != null) 'valuePattern': valuePattern,
     };
   }
 }
@@ -16446,9 +16438,9 @@ class RotatingBarcodeTotpDetails {
     final parameters = this.parameters;
     final periodMillis = this.periodMillis;
     return {
-      'algorithm': ?algorithm,
-      'parameters': ?parameters,
-      'periodMillis': ?periodMillis,
+      if (algorithm != null) 'algorithm': algorithm,
+      if (parameters != null) 'parameters': parameters,
+      if (periodMillis != null) 'periodMillis': periodMillis,
     };
   }
 }
@@ -16475,7 +16467,7 @@ class RotatingBarcodeTotpDetailsTotpParameters {
   core.Map<core.String, core.dynamic> toJson() {
     final key = this.key;
     final valueLength = this.valueLength;
-    return {'key': ?key, 'valueLength': ?valueLength};
+    return {if (key != null) 'key': key, if (valueLength != null) 'valueLength': valueLength};
   }
 }
 
@@ -16527,9 +16519,9 @@ class RotatingBarcodeValues {
     final startDateTime = this.startDateTime;
     final values = this.values;
     return {
-      'periodMillis': ?periodMillis,
-      'startDateTime': ?startDateTime,
-      'values': ?values,
+      if (periodMillis != null) 'periodMillis': periodMillis,
+      if (startDateTime != null) 'startDateTime': startDateTime,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -16566,7 +16558,7 @@ class SaveRestrictions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final restrictToEmailSha256 = this.restrictToEmailSha256;
-    return {'restrictToEmailSha256': ?restrictToEmailSha256};
+    return {if (restrictToEmailSha256 != null) 'restrictToEmailSha256': restrictToEmailSha256};
   }
 }
 
@@ -16585,7 +16577,7 @@ class SecurityAnimation {
 
   core.Map<core.String, core.dynamic> toJson() {
     final animationType = this.animationType;
-    return {'animationType': ?animationType};
+    return {if (animationType != null) 'animationType': animationType};
   }
 }
 
@@ -16638,9 +16630,9 @@ class SetPassUpdateNoticeRequest {
     final updateUri = this.updateUri;
     final updatedPassJwtSignature = this.updatedPassJwtSignature;
     return {
-      'externalPassId': ?externalPassId,
-      'updateUri': ?updateUri,
-      'updatedPassJwtSignature': ?updatedPassJwtSignature,
+      if (externalPassId != null) 'externalPassId': externalPassId,
+      if (updateUri != null) 'updateUri': updateUri,
+      if (updatedPassJwtSignature != null) 'updatedPassJwtSignature': updatedPassJwtSignature,
     };
   }
 }
@@ -16660,7 +16652,7 @@ class SignUpInfo {
 
   core.Map<core.String, core.dynamic> toJson() {
     final classId = this.classId;
-    return {'classId': ?classId};
+    return {if (classId != null) 'classId': classId};
   }
 }
 
@@ -16709,10 +16701,10 @@ class SmartTap {
     final kind = this.kind;
     final merchantId = this.merchantId;
     return {
-      'id': ?id,
-      'infos': ?infos,
-      'kind': ?kind,
-      'merchantId': ?merchantId,
+      if (id != null) 'id': id,
+      if (infos != null) 'infos': infos,
+      if (kind != null) 'kind': kind,
+      if (merchantId != null) 'merchantId': merchantId,
     };
   }
 }
@@ -16746,8 +16738,8 @@ class SmartTapMerchantData {
     final authenticationKeys = this.authenticationKeys;
     final smartTapMerchantId = this.smartTapMerchantId;
     return {
-      'authenticationKeys': ?authenticationKeys,
-      'smartTapMerchantId': ?smartTapMerchantId,
+      if (authenticationKeys != null) 'authenticationKeys': authenticationKeys,
+      if (smartTapMerchantId != null) 'smartTapMerchantId': smartTapMerchantId,
     };
   }
 }
@@ -16800,9 +16792,9 @@ class TemplateItem {
     final predefinedItem = this.predefinedItem;
     final secondValue = this.secondValue;
     return {
-      'firstValue': ?firstValue,
-      'predefinedItem': ?predefinedItem,
-      'secondValue': ?secondValue,
+      if (firstValue != null) 'firstValue': firstValue,
+      if (predefinedItem != null) 'predefinedItem': predefinedItem,
+      if (secondValue != null) 'secondValue': secondValue,
     };
   }
 }
@@ -16877,11 +16869,11 @@ class TextModuleData {
     final localizedBody = this.localizedBody;
     final localizedHeader = this.localizedHeader;
     return {
-      'body': ?body,
-      'header': ?header,
-      'id': ?id,
-      'localizedBody': ?localizedBody,
-      'localizedHeader': ?localizedHeader,
+      if (body != null) 'body': body,
+      if (header != null) 'header': header,
+      if (id != null) 'id': id,
+      if (localizedBody != null) 'localizedBody': localizedBody,
+      if (localizedHeader != null) 'localizedHeader': localizedHeader,
     };
   }
 }
@@ -16922,9 +16914,9 @@ class TicketCost {
     final faceValue = this.faceValue;
     final purchasePrice = this.purchasePrice;
     return {
-      'discountMessage': ?discountMessage,
-      'faceValue': ?faceValue,
-      'purchasePrice': ?purchasePrice,
+      if (discountMessage != null) 'discountMessage': discountMessage,
+      if (faceValue != null) 'faceValue': faceValue,
+      if (purchasePrice != null) 'purchasePrice': purchasePrice,
     };
   }
 }
@@ -17110,20 +17102,20 @@ class TicketLeg {
     final transitTerminusName = this.transitTerminusName;
     final zone = this.zone;
     return {
-      'arrivalDateTime': ?arrivalDateTime,
-      'carriage': ?carriage,
-      'departureDateTime': ?departureDateTime,
-      'destinationName': ?destinationName,
-      'destinationStationCode': ?destinationStationCode,
-      'fareName': ?fareName,
-      'originName': ?originName,
-      'originStationCode': ?originStationCode,
-      'platform': ?platform,
-      'ticketSeat': ?ticketSeat,
-      'ticketSeats': ?ticketSeats,
-      'transitOperatorName': ?transitOperatorName,
-      'transitTerminusName': ?transitTerminusName,
-      'zone': ?zone,
+      if (arrivalDateTime != null) 'arrivalDateTime': arrivalDateTime,
+      if (carriage != null) 'carriage': carriage,
+      if (departureDateTime != null) 'departureDateTime': departureDateTime,
+      if (destinationName != null) 'destinationName': destinationName,
+      if (destinationStationCode != null) 'destinationStationCode': destinationStationCode,
+      if (fareName != null) 'fareName': fareName,
+      if (originName != null) 'originName': originName,
+      if (originStationCode != null) 'originStationCode': originStationCode,
+      if (platform != null) 'platform': platform,
+      if (ticketSeat != null) 'ticketSeat': ticketSeat,
+      if (ticketSeats != null) 'ticketSeats': ticketSeats,
+      if (transitOperatorName != null) 'transitOperatorName': transitOperatorName,
+      if (transitTerminusName != null) 'transitTerminusName': transitTerminusName,
+      if (zone != null) 'zone': zone,
     };
   }
 }
@@ -17184,10 +17176,10 @@ class TicketRestrictions {
     final routeRestrictionsDetails = this.routeRestrictionsDetails;
     final timeRestrictions = this.timeRestrictions;
     return {
-      'otherRestrictions': ?otherRestrictions,
-      'routeRestrictions': ?routeRestrictions,
-      'routeRestrictionsDetails': ?routeRestrictionsDetails,
-      'timeRestrictions': ?timeRestrictions,
+      if (otherRestrictions != null) 'otherRestrictions': otherRestrictions,
+      if (routeRestrictions != null) 'routeRestrictions': routeRestrictions,
+      if (routeRestrictionsDetails != null) 'routeRestrictionsDetails': routeRestrictionsDetails,
+      if (timeRestrictions != null) 'timeRestrictions': timeRestrictions,
     };
   }
 }
@@ -17258,11 +17250,11 @@ class TicketSeat {
     final seat = this.seat;
     final seatAssignment = this.seatAssignment;
     return {
-      'coach': ?coach,
-      'customFareClass': ?customFareClass,
-      'fareClass': ?fareClass,
-      'seat': ?seat,
-      'seatAssignment': ?seatAssignment,
+      if (coach != null) 'coach': coach,
+      if (customFareClass != null) 'customFareClass': customFareClass,
+      if (fareClass != null) 'fareClass': fareClass,
+      if (seat != null) 'seat': seat,
+      if (seatAssignment != null) 'seatAssignment': seatAssignment,
     };
   }
 }
@@ -17309,7 +17301,7 @@ class TimeInterval {
     final end = this.end;
     final kind = this.kind;
     final start = this.start;
-    return {'end': ?end, 'kind': ?kind, 'start': ?start};
+    return {if (end != null) 'end': end, if (kind != null) 'kind': kind, if (start != null) 'start': start};
   }
 }
 
@@ -18074,64 +18066,62 @@ class TransitClass {
     final wideLogo = this.wideLogo;
     final wordMark = this.wordMark;
     return {
-      'activationOptions': ?activationOptions,
-      'allowMultipleUsersPerObject': ?allowMultipleUsersPerObject,
-      'appLinkData': ?appLinkData,
-      'callbackOptions': ?callbackOptions,
-      'classTemplateInfo': ?classTemplateInfo,
-      'countryCode': ?countryCode,
-      'customCarriageLabel': ?customCarriageLabel,
-      'customCoachLabel': ?customCoachLabel,
-      'customConcessionCategoryLabel': ?customConcessionCategoryLabel,
-      'customConfirmationCodeLabel': ?customConfirmationCodeLabel,
-      'customDiscountMessageLabel': ?customDiscountMessageLabel,
-      'customFareClassLabel': ?customFareClassLabel,
-      'customFareNameLabel': ?customFareNameLabel,
-      'customOtherRestrictionsLabel': ?customOtherRestrictionsLabel,
-      'customPlatformLabel': ?customPlatformLabel,
-      'customPurchaseFaceValueLabel': ?customPurchaseFaceValueLabel,
-      'customPurchasePriceLabel': ?customPurchasePriceLabel,
-      'customPurchaseReceiptNumberLabel': ?customPurchaseReceiptNumberLabel,
-      'customRouteRestrictionsDetailsLabel':
-          ?customRouteRestrictionsDetailsLabel,
-      'customRouteRestrictionsLabel': ?customRouteRestrictionsLabel,
-      'customSeatLabel': ?customSeatLabel,
-      'customTicketNumberLabel': ?customTicketNumberLabel,
-      'customTimeRestrictionsLabel': ?customTimeRestrictionsLabel,
-      'customTransitTerminusNameLabel': ?customTransitTerminusNameLabel,
-      'customZoneLabel': ?customZoneLabel,
-      'enableSingleLegItinerary': ?enableSingleLegItinerary,
-      'enableSmartTap': ?enableSmartTap,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'homepageUri': ?homepageUri,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'issuerName': ?issuerName,
-      'languageOverride': ?languageOverride,
-      'linksModuleData': ?linksModuleData,
-      'localizedIssuerName': ?localizedIssuerName,
-      'locations': ?locations,
-      'logo': ?logo,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'multipleDevicesAndHoldersAllowedStatus':
-          ?multipleDevicesAndHoldersAllowedStatus,
-      'notifyPreference': ?notifyPreference,
-      'redemptionIssuers': ?redemptionIssuers,
-      'review': ?review,
-      'reviewStatus': ?reviewStatus,
-      'securityAnimation': ?securityAnimation,
-      'textModulesData': ?textModulesData,
-      'transitOperatorName': ?transitOperatorName,
-      'transitType': ?transitType,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
-      'viewUnlockRequirement': ?viewUnlockRequirement,
-      'watermark': ?watermark,
-      'wideLogo': ?wideLogo,
-      'wordMark': ?wordMark,
+      if (activationOptions != null) 'activationOptions': activationOptions,
+      if (allowMultipleUsersPerObject != null) 'allowMultipleUsersPerObject': allowMultipleUsersPerObject,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (callbackOptions != null) 'callbackOptions': callbackOptions,
+      if (classTemplateInfo != null) 'classTemplateInfo': classTemplateInfo,
+      if (countryCode != null) 'countryCode': countryCode,
+      if (customCarriageLabel != null) 'customCarriageLabel': customCarriageLabel,
+      if (customCoachLabel != null) 'customCoachLabel': customCoachLabel,
+      if (customConcessionCategoryLabel != null) 'customConcessionCategoryLabel': customConcessionCategoryLabel,
+      if (customConfirmationCodeLabel != null) 'customConfirmationCodeLabel': customConfirmationCodeLabel,
+      if (customDiscountMessageLabel != null) 'customDiscountMessageLabel': customDiscountMessageLabel,
+      if (customFareClassLabel != null) 'customFareClassLabel': customFareClassLabel,
+      if (customFareNameLabel != null) 'customFareNameLabel': customFareNameLabel,
+      if (customOtherRestrictionsLabel != null) 'customOtherRestrictionsLabel': customOtherRestrictionsLabel,
+      if (customPlatformLabel != null) 'customPlatformLabel': customPlatformLabel,
+      if (customPurchaseFaceValueLabel != null) 'customPurchaseFaceValueLabel': customPurchaseFaceValueLabel,
+      if (customPurchasePriceLabel != null) 'customPurchasePriceLabel': customPurchasePriceLabel,
+      if (customPurchaseReceiptNumberLabel != null) 'customPurchaseReceiptNumberLabel': customPurchaseReceiptNumberLabel,
+      if (customRouteRestrictionsDetailsLabel != null) 'customRouteRestrictionsDetailsLabel': customRouteRestrictionsDetailsLabel,
+      if (customRouteRestrictionsLabel != null) 'customRouteRestrictionsLabel': customRouteRestrictionsLabel,
+      if (customSeatLabel != null) 'customSeatLabel': customSeatLabel,
+      if (customTicketNumberLabel != null) 'customTicketNumberLabel': customTicketNumberLabel,
+      if (customTimeRestrictionsLabel != null) 'customTimeRestrictionsLabel': customTimeRestrictionsLabel,
+      if (customTransitTerminusNameLabel != null) 'customTransitTerminusNameLabel': customTransitTerminusNameLabel,
+      if (customZoneLabel != null) 'customZoneLabel': customZoneLabel,
+      if (enableSingleLegItinerary != null) 'enableSingleLegItinerary': enableSingleLegItinerary,
+      if (enableSmartTap != null) 'enableSmartTap': enableSmartTap,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (homepageUri != null) 'homepageUri': homepageUri,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (issuerName != null) 'issuerName': issuerName,
+      if (languageOverride != null) 'languageOverride': languageOverride,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (localizedIssuerName != null) 'localizedIssuerName': localizedIssuerName,
+      if (locations != null) 'locations': locations,
+      if (logo != null) 'logo': logo,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (multipleDevicesAndHoldersAllowedStatus != null) 'multipleDevicesAndHoldersAllowedStatus': multipleDevicesAndHoldersAllowedStatus,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (redemptionIssuers != null) 'redemptionIssuers': redemptionIssuers,
+      if (review != null) 'review': review,
+      if (reviewStatus != null) 'reviewStatus': reviewStatus,
+      if (securityAnimation != null) 'securityAnimation': securityAnimation,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (transitOperatorName != null) 'transitOperatorName': transitOperatorName,
+      if (transitType != null) 'transitType': transitType,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
+      if (viewUnlockRequirement != null) 'viewUnlockRequirement': viewUnlockRequirement,
+      if (watermark != null) 'watermark': watermark,
+      if (wideLogo != null) 'wideLogo': wideLogo,
+      if (wordMark != null) 'wordMark': wordMark,
     };
   }
 }
@@ -18153,7 +18143,7 @@ class TransitClassAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -18185,7 +18175,7 @@ class TransitClassListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -18767,49 +18757,49 @@ class TransitObject {
     final valueAddedModuleData = this.valueAddedModuleData;
     final version = this.version;
     return {
-      'activationStatus': ?activationStatus,
-      'appLinkData': ?appLinkData,
-      'barcode': ?barcode,
-      'classId': ?classId,
-      'classReference': ?classReference,
-      'concessionCategory': ?concessionCategory,
-      'customConcessionCategory': ?customConcessionCategory,
-      'customTicketStatus': ?customTicketStatus,
-      'deviceContext': ?deviceContext,
-      'disableExpirationNotification': ?disableExpirationNotification,
-      'groupingInfo': ?groupingInfo,
-      'hasLinkedDevice': ?hasLinkedDevice,
-      'hasUsers': ?hasUsers,
-      'heroImage': ?heroImage,
-      'hexBackgroundColor': ?hexBackgroundColor,
-      'id': ?id,
-      'imageModulesData': ?imageModulesData,
-      'infoModuleData': ?infoModuleData,
-      'linkedObjectIds': ?linkedObjectIds,
-      'linksModuleData': ?linksModuleData,
-      'locations': ?locations,
-      'merchantLocations': ?merchantLocations,
-      'messages': ?messages,
-      'notifyPreference': ?notifyPreference,
-      'passConstraints': ?passConstraints,
-      'passengerNames': ?passengerNames,
-      'passengerType': ?passengerType,
-      'purchaseDetails': ?purchaseDetails,
-      'rotatingBarcode': ?rotatingBarcode,
-      'saveRestrictions': ?saveRestrictions,
-      'smartTapRedemptionValue': ?smartTapRedemptionValue,
-      'state': ?state,
-      'textModulesData': ?textModulesData,
-      'ticketLeg': ?ticketLeg,
-      'ticketLegs': ?ticketLegs,
-      'ticketNumber': ?ticketNumber,
-      'ticketRestrictions': ?ticketRestrictions,
-      'ticketStatus': ?ticketStatus,
-      'tripId': ?tripId,
-      'tripType': ?tripType,
-      'validTimeInterval': ?validTimeInterval,
-      'valueAddedModuleData': ?valueAddedModuleData,
-      'version': ?version,
+      if (activationStatus != null) 'activationStatus': activationStatus,
+      if (appLinkData != null) 'appLinkData': appLinkData,
+      if (barcode != null) 'barcode': barcode,
+      if (classId != null) 'classId': classId,
+      if (classReference != null) 'classReference': classReference,
+      if (concessionCategory != null) 'concessionCategory': concessionCategory,
+      if (customConcessionCategory != null) 'customConcessionCategory': customConcessionCategory,
+      if (customTicketStatus != null) 'customTicketStatus': customTicketStatus,
+      if (deviceContext != null) 'deviceContext': deviceContext,
+      if (disableExpirationNotification != null) 'disableExpirationNotification': disableExpirationNotification,
+      if (groupingInfo != null) 'groupingInfo': groupingInfo,
+      if (hasLinkedDevice != null) 'hasLinkedDevice': hasLinkedDevice,
+      if (hasUsers != null) 'hasUsers': hasUsers,
+      if (heroImage != null) 'heroImage': heroImage,
+      if (hexBackgroundColor != null) 'hexBackgroundColor': hexBackgroundColor,
+      if (id != null) 'id': id,
+      if (imageModulesData != null) 'imageModulesData': imageModulesData,
+      if (infoModuleData != null) 'infoModuleData': infoModuleData,
+      if (linkedObjectIds != null) 'linkedObjectIds': linkedObjectIds,
+      if (linksModuleData != null) 'linksModuleData': linksModuleData,
+      if (locations != null) 'locations': locations,
+      if (merchantLocations != null) 'merchantLocations': merchantLocations,
+      if (messages != null) 'messages': messages,
+      if (notifyPreference != null) 'notifyPreference': notifyPreference,
+      if (passConstraints != null) 'passConstraints': passConstraints,
+      if (passengerNames != null) 'passengerNames': passengerNames,
+      if (passengerType != null) 'passengerType': passengerType,
+      if (purchaseDetails != null) 'purchaseDetails': purchaseDetails,
+      if (rotatingBarcode != null) 'rotatingBarcode': rotatingBarcode,
+      if (saveRestrictions != null) 'saveRestrictions': saveRestrictions,
+      if (smartTapRedemptionValue != null) 'smartTapRedemptionValue': smartTapRedemptionValue,
+      if (state != null) 'state': state,
+      if (textModulesData != null) 'textModulesData': textModulesData,
+      if (ticketLeg != null) 'ticketLeg': ticketLeg,
+      if (ticketLegs != null) 'ticketLegs': ticketLegs,
+      if (ticketNumber != null) 'ticketNumber': ticketNumber,
+      if (ticketRestrictions != null) 'ticketRestrictions': ticketRestrictions,
+      if (ticketStatus != null) 'ticketStatus': ticketStatus,
+      if (tripId != null) 'tripId': tripId,
+      if (tripType != null) 'tripType': tripType,
+      if (validTimeInterval != null) 'validTimeInterval': validTimeInterval,
+      if (valueAddedModuleData != null) 'valueAddedModuleData': valueAddedModuleData,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -18831,7 +18821,7 @@ class TransitObjectAddMessageResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final resource = this.resource;
-    return {'resource': ?resource};
+    return {if (resource != null) 'resource': resource};
   }
 }
 
@@ -18863,7 +18853,7 @@ class TransitObjectListResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final pagination = this.pagination;
     final resources = this.resources;
-    return {'pagination': ?pagination, 'resources': ?resources};
+    return {if (pagination != null) 'pagination': pagination, if (resources != null) 'resources': resources};
   }
 }
 
@@ -18898,7 +18888,7 @@ class TransitObjectUploadRotatingBarcodeValuesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final blob = this.blob;
     final mediaRequestInfo = this.mediaRequestInfo;
-    return {'blob': ?blob, 'mediaRequestInfo': ?mediaRequestInfo};
+    return {if (blob != null) 'blob': blob, if (mediaRequestInfo != null) 'mediaRequestInfo': mediaRequestInfo};
   }
 }
 
@@ -18935,7 +18925,7 @@ class TranslatedString {
     final kind = this.kind;
     final language = this.language;
     final value = this.value;
-    return {'kind': ?kind, 'language': ?language, 'value': ?value};
+    return {if (kind != null) 'kind': kind, if (language != null) 'language': language, if (value != null) 'value': value};
   }
 }
 
@@ -18952,7 +18942,7 @@ class UpcomingNotification {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enableNotification = this.enableNotification;
-    return {'enableNotification': ?enableNotification};
+    return {if (enableNotification != null) 'enableNotification': enableNotification};
   }
 }
 
@@ -19019,11 +19009,11 @@ class Uri {
     final localizedDescription = this.localizedDescription;
     final uri = this.uri;
     return {
-      'description': ?description,
-      'id': ?id,
-      'kind': ?kind,
-      'localizedDescription': ?localizedDescription,
-      'uri': ?uri,
+      if (description != null) 'description': description,
+      if (id != null) 'id': id,
+      if (kind != null) 'kind': kind,
+      if (localizedDescription != null) 'localizedDescription': localizedDescription,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -19106,12 +19096,12 @@ class ValueAddedModuleData {
     final uri = this.uri;
     final viewConstraints = this.viewConstraints;
     return {
-      'body': ?body,
-      'header': ?header,
-      'image': ?image,
-      'sortIndex': ?sortIndex,
-      'uri': ?uri,
-      'viewConstraints': ?viewConstraints,
+      if (body != null) 'body': body,
+      if (header != null) 'header': header,
+      if (image != null) 'image': image,
+      if (sortIndex != null) 'sortIndex': sortIndex,
+      if (uri != null) 'uri': uri,
+      if (viewConstraints != null) 'viewConstraints': viewConstraints,
     };
   }
 }

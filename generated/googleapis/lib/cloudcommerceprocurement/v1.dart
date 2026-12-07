@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Partner API for the Cloud Commerce Procurement Service.
@@ -112,7 +112,7 @@ class ProvidersAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -161,8 +161,8 @@ class ProvidersAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -204,9 +204,9 @@ class ProvidersAccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/accounts';
@@ -247,7 +247,7 @@ class ProvidersAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':reject';
@@ -289,7 +289,7 @@ class ProvidersAccountsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':reset';
@@ -341,7 +341,7 @@ class ProvidersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approve';
@@ -385,7 +385,7 @@ class ProvidersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':approvePlanChange';
@@ -421,7 +421,7 @@ class ProvidersEntitlementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -495,10 +495,10 @@ class ProvidersEntitlementsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/entitlements';
@@ -544,8 +544,8 @@ class ProvidersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -591,7 +591,7 @@ class ProvidersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':reject';
@@ -635,7 +635,7 @@ class ProvidersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':rejectPlanChange';
@@ -677,7 +677,7 @@ class ProvidersEntitlementsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':suspend';
@@ -815,14 +815,14 @@ class Account {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'approvals': ?approvals,
-      'createTime': ?createTime,
-      'inputProperties': ?inputProperties,
-      'name': ?name,
-      'provider': ?provider,
-      'resellerParentBillingAccount': ?resellerParentBillingAccount,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (approvals != null) 'approvals': approvals,
+      if (createTime != null) 'createTime': createTime,
+      if (inputProperties != null) 'inputProperties': inputProperties,
+      if (name != null) 'name': name,
+      if (provider != null) 'provider': provider,
+      if (resellerParentBillingAccount != null) 'resellerParentBillingAccount': resellerParentBillingAccount,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -874,10 +874,10 @@ class Approval {
     final state = this.state;
     final updateTime = this.updateTime;
     return {
-      'name': ?name,
-      'reason': ?reason,
-      'state': ?state,
-      'updateTime': ?updateTime,
+      if (name != null) 'name': name,
+      if (reason != null) 'reason': reason,
+      if (state != null) 'state': state,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -918,9 +918,9 @@ class ApproveAccountRequest {
     final properties = this.properties;
     final reason = this.reason;
     return {
-      'approvalName': ?approvalName,
-      'properties': ?properties,
-      'reason': ?reason,
+      if (approvalName != null) 'approvalName': approvalName,
+      if (properties != null) 'properties': properties,
+      if (reason != null) 'reason': reason,
     };
   }
 }
@@ -940,7 +940,7 @@ class ApproveEntitlementPlanChangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final pendingPlanName = this.pendingPlanName;
-    return {'pendingPlanName': ?pendingPlanName};
+    return {if (pendingPlanName != null) 'pendingPlanName': pendingPlanName};
   }
 }
 
@@ -978,8 +978,8 @@ class ApproveEntitlementRequest {
     final entitlementMigrated = this.entitlementMigrated;
     final properties = this.properties;
     return {
-      'entitlementMigrated': ?entitlementMigrated,
-      'properties': ?properties,
+      if (entitlementMigrated != null) 'entitlementMigrated': entitlementMigrated,
+      if (properties != null) 'properties': properties,
     };
   }
 }
@@ -996,7 +996,7 @@ class Consumer {
 
   core.Map<core.String, core.dynamic> toJson() {
     final project = this.project;
-    return {'project': ?project};
+    return {if (project != null) 'project': project};
   }
 }
 
@@ -1460,32 +1460,32 @@ class Entitlement {
     final updateTime = this.updateTime;
     final usageReportingId = this.usageReportingId;
     return {
-      'account': ?account,
-      'cancellationReason': ?cancellationReason,
-      'consumers': ?consumers,
-      'createTime': ?createTime,
-      'entitlementBenefitIds': ?entitlementBenefitIds,
-      'inputProperties': ?inputProperties,
-      'messageToUser': ?messageToUser,
-      'name': ?name,
-      'newOfferEndTime': ?newOfferEndTime,
-      'newOfferStartTime': ?newOfferStartTime,
-      'newPendingOffer': ?newPendingOffer,
-      'newPendingOfferDuration': ?newPendingOfferDuration,
-      'newPendingPlan': ?newPendingPlan,
-      'offer': ?offer,
-      'offerDuration': ?offerDuration,
-      'offerEndTime': ?offerEndTime,
-      'orderId': ?orderId,
-      'plan': ?plan,
-      'product': ?product,
-      'productExternalName': ?productExternalName,
-      'provider': ?provider,
-      'quoteExternalName': ?quoteExternalName,
-      'state': ?state,
-      'subscriptionEndTime': ?subscriptionEndTime,
-      'updateTime': ?updateTime,
-      'usageReportingId': ?usageReportingId,
+      if (account != null) 'account': account,
+      if (cancellationReason != null) 'cancellationReason': cancellationReason,
+      if (consumers != null) 'consumers': consumers,
+      if (createTime != null) 'createTime': createTime,
+      if (entitlementBenefitIds != null) 'entitlementBenefitIds': entitlementBenefitIds,
+      if (inputProperties != null) 'inputProperties': inputProperties,
+      if (messageToUser != null) 'messageToUser': messageToUser,
+      if (name != null) 'name': name,
+      if (newOfferEndTime != null) 'newOfferEndTime': newOfferEndTime,
+      if (newOfferStartTime != null) 'newOfferStartTime': newOfferStartTime,
+      if (newPendingOffer != null) 'newPendingOffer': newPendingOffer,
+      if (newPendingOfferDuration != null) 'newPendingOfferDuration': newPendingOfferDuration,
+      if (newPendingPlan != null) 'newPendingPlan': newPendingPlan,
+      if (offer != null) 'offer': offer,
+      if (offerDuration != null) 'offerDuration': offerDuration,
+      if (offerEndTime != null) 'offerEndTime': offerEndTime,
+      if (orderId != null) 'orderId': orderId,
+      if (plan != null) 'plan': plan,
+      if (product != null) 'product': product,
+      if (productExternalName != null) 'productExternalName': productExternalName,
+      if (provider != null) 'provider': provider,
+      if (quoteExternalName != null) 'quoteExternalName': quoteExternalName,
+      if (state != null) 'state': state,
+      if (subscriptionEndTime != null) 'subscriptionEndTime': subscriptionEndTime,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (usageReportingId != null) 'usageReportingId': usageReportingId,
     };
   }
 }
@@ -1515,7 +1515,7 @@ class ListAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
     final nextPageToken = this.nextPageToken;
-    return {'accounts': ?accounts, 'nextPageToken': ?nextPageToken};
+    return {if (accounts != null) 'accounts': accounts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1544,7 +1544,7 @@ class ListEntitlementsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final entitlements = this.entitlements;
     final nextPageToken = this.nextPageToken;
-    return {'entitlements': ?entitlements, 'nextPageToken': ?nextPageToken};
+    return {if (entitlements != null) 'entitlements': entitlements, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -1573,7 +1573,7 @@ class RejectAccountRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final approvalName = this.approvalName;
     final reason = this.reason;
-    return {'approvalName': ?approvalName, 'reason': ?reason};
+    return {if (approvalName != null) 'approvalName': approvalName, if (reason != null) 'reason': reason};
   }
 }
 
@@ -1600,7 +1600,7 @@ class RejectEntitlementPlanChangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final pendingPlanName = this.pendingPlanName;
     final reason = this.reason;
-    return {'pendingPlanName': ?pendingPlanName, 'reason': ?reason};
+    return {if (pendingPlanName != null) 'pendingPlanName': pendingPlanName, if (reason != null) 'reason': reason};
   }
 }
 
@@ -1618,7 +1618,7 @@ class RejectEntitlementRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
-    return {'reason': ?reason};
+    return {if (reason != null) 'reason': reason};
   }
 }
 
@@ -1639,6 +1639,6 @@ class SuspendEntitlementRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final reason = this.reason;
-    return {'reason': ?reason};
+    return {if (reason != null) 'reason': reason};
   }
 }

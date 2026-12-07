@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show
         ApiRequestError,
         ByteRange,
@@ -125,8 +125,8 @@ class MediaResource {
     commons.DownloadOptions downloadOptions = commons.DownloadOptions.metadata,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'mimeType': ?mimeType == null ? null : [mimeType],
-      'fields': ?$fields == null ? null : [$fields],
+      if (mimeType != null) 'mimeType': [mimeType],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -174,7 +174,7 @@ class NotesResource {
   async.Future<Note> create(Note request, {core.String? $fields}) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/notes';
@@ -211,7 +211,7 @@ class NotesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -243,7 +243,7 @@ class NotesResource {
   /// this method will complete with the same error.
   async.Future<Note> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -296,10 +296,10 @@ class NotesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/notes';
@@ -351,7 +351,7 @@ class NotesPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -402,7 +402,7 @@ class NotesPermissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -439,7 +439,7 @@ class Attachment {
   core.Map<core.String, core.dynamic> toJson() {
     final mimeType = this.mimeType;
     final name = this.name;
-    return {'mimeType': ?mimeType, 'name': ?name};
+    return {if (mimeType != null) 'mimeType': mimeType, if (name != null) 'name': name};
   }
 }
 
@@ -466,7 +466,7 @@ class BatchCreatePermissionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final requests = this.requests;
-    return {'requests': ?requests};
+    return {if (requests != null) 'requests': requests};
   }
 }
 
@@ -490,7 +490,7 @@ class BatchCreatePermissionsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final permissions = this.permissions;
-    return {'permissions': ?permissions};
+    return {if (permissions != null) 'permissions': permissions};
   }
 }
 
@@ -519,7 +519,7 @@ class BatchDeletePermissionsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final names = this.names;
-    return {'names': ?names};
+    return {if (names != null) 'names': names};
   }
 }
 
@@ -554,7 +554,7 @@ class CreatePermissionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final parent = this.parent;
     final permission = this.permission;
-    return {'parent': ?parent, 'permission': ?permission};
+    return {if (parent != null) 'parent': parent, if (permission != null) 'permission': permission};
   }
 }
 
@@ -580,7 +580,7 @@ class Group {
 
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
-    return {'email': ?email};
+    return {if (email != null) 'email': email};
   }
 }
 
@@ -606,7 +606,7 @@ class ListContent {
 
   core.Map<core.String, core.dynamic> toJson() {
     final listItems = this.listItems;
-    return {'listItems': ?listItems};
+    return {if (listItems != null) 'listItems': listItems};
   }
 }
 
@@ -649,9 +649,9 @@ class ListItem {
     final childListItems = this.childListItems;
     final text = this.text;
     return {
-      'checked': ?checked,
-      'childListItems': ?childListItems,
-      'text': ?text,
+      if (checked != null) 'checked': checked,
+      if (childListItems != null) 'childListItems': childListItems,
+      if (text != null) 'text': text,
     };
   }
 }
@@ -680,7 +680,7 @@ class ListNotesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final notes = this.notes;
-    return {'nextPageToken': ?nextPageToken, 'notes': ?notes};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (notes != null) 'notes': notes};
   }
 }
 
@@ -790,15 +790,15 @@ class Note {
     final trashed = this.trashed;
     final updateTime = this.updateTime;
     return {
-      'attachments': ?attachments,
-      'body': ?body,
-      'createTime': ?createTime,
-      'name': ?name,
-      'permissions': ?permissions,
-      'title': ?title,
-      'trashTime': ?trashTime,
-      'trashed': ?trashed,
-      'updateTime': ?updateTime,
+      if (attachments != null) 'attachments': attachments,
+      if (body != null) 'body': body,
+      if (createTime != null) 'createTime': createTime,
+      if (name != null) 'name': name,
+      if (permissions != null) 'permissions': permissions,
+      if (title != null) 'title': title,
+      if (trashTime != null) 'trashTime': trashTime,
+      if (trashed != null) 'trashed': trashed,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -895,13 +895,13 @@ class Permission {
     final role = this.role;
     final user = this.user;
     return {
-      'deleted': ?deleted,
-      'email': ?email,
-      'family': ?family,
-      'group': ?group,
-      'name': ?name,
-      'role': ?role,
-      'user': ?user,
+      if (deleted != null) 'deleted': deleted,
+      if (email != null) 'email': email,
+      if (family != null) 'family': family,
+      if (group != null) 'group': group,
+      if (name != null) 'name': name,
+      if (role != null) 'role': role,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -935,7 +935,7 @@ class Section {
   core.Map<core.String, core.dynamic> toJson() {
     final list = this.list;
     final text = this.text;
-    return {'list': ?list, 'text': ?text};
+    return {if (list != null) 'list': list, if (text != null) 'text': text};
   }
 }
 
@@ -953,7 +953,7 @@ class TextContent {
 
   core.Map<core.String, core.dynamic> toJson() {
     final text = this.text;
-    return {'text': ?text};
+    return {if (text != null) 'text': text};
   }
 }
 
@@ -968,6 +968,6 @@ class User {
 
   core.Map<core.String, core.dynamic> toJson() {
     final email = this.email;
-    return {'email': ?email};
+    return {if (email != null) 'email': email};
   }
 }

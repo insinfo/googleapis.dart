@@ -35,13 +35,13 @@ library;
 import 'dart:async' as async;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Pollen API.
@@ -126,20 +126,14 @@ class ForecastResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'days': ?days == null ? null : ['${days}'],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'location.latitude': ?location_latitude == null
-          ? null
-          : ['${location_latitude}'],
-      'location.longitude': ?location_longitude == null
-          ? null
-          : ['${location_longitude}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'plantsDescription': ?plantsDescription == null
-          ? null
-          : ['${plantsDescription}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (days != null) 'days': ['${days}'],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (location_latitude != null) 'location.latitude': ['${location_latitude}'],
+      if (location_longitude != null) 'location.longitude': ['${location_longitude}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (plantsDescription != null) 'plantsDescription': ['${plantsDescription}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/forecast:lookup';
@@ -212,7 +206,7 @@ class MapTypesHeatmapTilesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -340,9 +334,9 @@ class DayInfo {
     final plantInfo = this.plantInfo;
     final pollenTypeInfo = this.pollenTypeInfo;
     return {
-      'date': ?date,
-      'plantInfo': ?plantInfo,
-      'pollenTypeInfo': ?pollenTypeInfo,
+      if (date != null) 'date': date,
+      if (plantInfo != null) 'plantInfo': plantInfo,
+      if (pollenTypeInfo != null) 'pollenTypeInfo': pollenTypeInfo,
     };
   }
 }
@@ -432,12 +426,12 @@ class IndexInfo {
     final indexDescription = this.indexDescription;
     final value = this.value;
     return {
-      'category': ?category,
-      'code': ?code,
-      'color': ?color,
-      'displayName': ?displayName,
-      'indexDescription': ?indexDescription,
-      'value': ?value,
+      if (category != null) 'category': category,
+      if (code != null) 'code': code,
+      if (color != null) 'color': color,
+      if (displayName != null) 'displayName': displayName,
+      if (indexDescription != null) 'indexDescription': indexDescription,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -481,9 +475,9 @@ class LookupForecastResponse {
     final nextPageToken = this.nextPageToken;
     final regionCode = this.regionCode;
     return {
-      'dailyInfo': ?dailyInfo,
-      'nextPageToken': ?nextPageToken,
-      'regionCode': ?regionCode,
+      if (dailyInfo != null) 'dailyInfo': dailyInfo,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -564,14 +558,14 @@ class PlantDescription {
     final specialShapes = this.specialShapes;
     final type = this.type;
     return {
-      'crossReaction': ?crossReaction,
-      'family': ?family,
-      'picture': ?picture,
-      'pictureCloseup': ?pictureCloseup,
-      'season': ?season,
-      'specialColors': ?specialColors,
-      'specialShapes': ?specialShapes,
-      'type': ?type,
+      if (crossReaction != null) 'crossReaction': crossReaction,
+      if (family != null) 'family': family,
+      if (picture != null) 'picture': picture,
+      if (pictureCloseup != null) 'pictureCloseup': pictureCloseup,
+      if (season != null) 'season': season,
+      if (specialColors != null) 'specialColors': specialColors,
+      if (specialShapes != null) 'specialShapes': specialShapes,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -654,11 +648,11 @@ class PlantInfo {
     final indexInfo = this.indexInfo;
     final plantDescription = this.plantDescription;
     return {
-      'code': ?code,
-      'displayName': ?displayName,
-      'inSeason': ?inSeason,
-      'indexInfo': ?indexInfo,
-      'plantDescription': ?plantDescription,
+      if (code != null) 'code': code,
+      if (displayName != null) 'displayName': displayName,
+      if (inSeason != null) 'inSeason': inSeason,
+      if (indexInfo != null) 'indexInfo': indexInfo,
+      if (plantDescription != null) 'plantDescription': plantDescription,
     };
   }
 }
@@ -721,11 +715,11 @@ class PollenTypeInfo {
     final inSeason = this.inSeason;
     final indexInfo = this.indexInfo;
     return {
-      'code': ?code,
-      'displayName': ?displayName,
-      'healthRecommendations': ?healthRecommendations,
-      'inSeason': ?inSeason,
-      'indexInfo': ?indexInfo,
+      if (code != null) 'code': code,
+      if (displayName != null) 'displayName': displayName,
+      if (healthRecommendations != null) 'healthRecommendations': healthRecommendations,
+      if (inSeason != null) 'inSeason': inSeason,
+      if (indexInfo != null) 'indexInfo': indexInfo,
     };
   }
 }

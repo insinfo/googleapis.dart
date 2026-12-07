@@ -329,7 +329,7 @@ extension ClientExtensions on Client {
 
     if (response.statusCode != 200) {
       final error = _errorStringFromJsonResponse(jsonMap);
-      final message = [errorHeader, ?error].join(' ');
+      final message = [errorHeader, if (error != null) error].join(' ');
       throw ServerRequestFailedException(
         message,
         statusCode: response.statusCode,

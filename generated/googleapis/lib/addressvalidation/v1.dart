@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Address Validation API allows developers to verify the accuracy of
@@ -113,7 +113,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1:provideValidationFeedback';
@@ -152,7 +152,7 @@ class V1Resource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1:validateAddress';
@@ -217,7 +217,7 @@ class GoogleGeoTypeViewport {
   core.Map<core.String, core.dynamic> toJson() {
     final high = this.high;
     final low = this.low;
-    return {'high': ?high, 'low': ?low};
+    return {if (high != null) 'high': high, if (low != null) 'low': low};
   }
 }
 
@@ -326,12 +326,12 @@ class GoogleMapsAddressvalidationV1Address {
     final unconfirmedComponentTypes = this.unconfirmedComponentTypes;
     final unresolvedTokens = this.unresolvedTokens;
     return {
-      'addressComponents': ?addressComponents,
-      'formattedAddress': ?formattedAddress,
-      'missingComponentTypes': ?missingComponentTypes,
-      'postalAddress': ?postalAddress,
-      'unconfirmedComponentTypes': ?unconfirmedComponentTypes,
-      'unresolvedTokens': ?unresolvedTokens,
+      if (addressComponents != null) 'addressComponents': addressComponents,
+      if (formattedAddress != null) 'formattedAddress': formattedAddress,
+      if (missingComponentTypes != null) 'missingComponentTypes': missingComponentTypes,
+      if (postalAddress != null) 'postalAddress': postalAddress,
+      if (unconfirmedComponentTypes != null) 'unconfirmedComponentTypes': unconfirmedComponentTypes,
+      if (unresolvedTokens != null) 'unresolvedTokens': unresolvedTokens,
     };
   }
 }
@@ -424,13 +424,13 @@ class GoogleMapsAddressvalidationV1AddressComponent {
     final spellCorrected = this.spellCorrected;
     final unexpected = this.unexpected;
     return {
-      'componentName': ?componentName,
-      'componentType': ?componentType,
-      'confirmationLevel': ?confirmationLevel,
-      'inferred': ?inferred,
-      'replaced': ?replaced,
-      'spellCorrected': ?spellCorrected,
-      'unexpected': ?unexpected,
+      if (componentName != null) 'componentName': componentName,
+      if (componentType != null) 'componentType': componentType,
+      if (confirmationLevel != null) 'confirmationLevel': confirmationLevel,
+      if (inferred != null) 'inferred': inferred,
+      if (replaced != null) 'replaced': replaced,
+      if (spellCorrected != null) 'spellCorrected': spellCorrected,
+      if (unexpected != null) 'unexpected': unexpected,
     };
   }
 }
@@ -473,9 +473,9 @@ class GoogleMapsAddressvalidationV1AddressMetadata {
     final poBox = this.poBox;
     final residential = this.residential;
     return {
-      'business': ?business,
-      'poBox': ?poBox,
-      'residential': ?residential,
+      if (business != null) 'business': business,
+      if (poBox != null) 'poBox': poBox,
+      if (residential != null) 'residential': residential,
     };
   }
 }
@@ -504,7 +504,7 @@ class GoogleMapsAddressvalidationV1ComponentName {
   core.Map<core.String, core.dynamic> toJson() {
     final languageCode = this.languageCode;
     final text = this.text;
-    return {'languageCode': ?languageCode, 'text': ?text};
+    return {if (languageCode != null) 'languageCode': languageCode, if (text != null) 'text': text};
   }
 }
 
@@ -588,12 +588,12 @@ class GoogleMapsAddressvalidationV1Geocode {
     final placeTypes = this.placeTypes;
     final plusCode = this.plusCode;
     return {
-      'bounds': ?bounds,
-      'featureSizeMeters': ?featureSizeMeters,
-      'location': ?location,
-      'placeId': ?placeId,
-      'placeTypes': ?placeTypes,
-      'plusCode': ?plusCode,
+      if (bounds != null) 'bounds': bounds,
+      if (featureSizeMeters != null) 'featureSizeMeters': featureSizeMeters,
+      if (location != null) 'location': location,
+      if (placeId != null) 'placeId': placeId,
+      if (placeTypes != null) 'placeTypes': placeTypes,
+      if (plusCode != null) 'plusCode': plusCode,
     };
   }
 }
@@ -628,7 +628,7 @@ class GoogleMapsAddressvalidationV1LanguageOptions {
 
   core.Map<core.String, core.dynamic> toJson() {
     final returnEnglishLatinAddress = this.returnEnglishLatinAddress;
-    return {'returnEnglishLatinAddress': ?returnEnglishLatinAddress};
+    return {if (returnEnglishLatinAddress != null) 'returnEnglishLatinAddress': returnEnglishLatinAddress};
   }
 }
 
@@ -683,7 +683,7 @@ class GoogleMapsAddressvalidationV1ProvideValidationFeedbackRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final conclusion = this.conclusion;
     final responseId = this.responseId;
-    return {'conclusion': ?conclusion, 'responseId': ?responseId};
+    return {if (conclusion != null) 'conclusion': conclusion, if (responseId != null) 'responseId': responseId};
   }
 }
 
@@ -758,15 +758,15 @@ class GoogleMapsAddressvalidationV1UspsAddress {
     final zipCode = this.zipCode;
     final zipCodeExtension = this.zipCodeExtension;
     return {
-      'city': ?city,
-      'cityStateZipAddressLine': ?cityStateZipAddressLine,
-      'firm': ?firm,
-      'firstAddressLine': ?firstAddressLine,
-      'secondAddressLine': ?secondAddressLine,
-      'state': ?state,
-      'urbanization': ?urbanization,
-      'zipCode': ?zipCode,
-      'zipCodeExtension': ?zipCodeExtension,
+      if (city != null) 'city': city,
+      if (cityStateZipAddressLine != null) 'cityStateZipAddressLine': cityStateZipAddressLine,
+      if (firm != null) 'firm': firm,
+      if (firstAddressLine != null) 'firstAddressLine': firstAddressLine,
+      if (secondAddressLine != null) 'secondAddressLine': secondAddressLine,
+      if (state != null) 'state': state,
+      if (urbanization != null) 'urbanization': urbanization,
+      if (zipCode != null) 'zipCode': zipCode,
+      if (zipCodeExtension != null) 'zipCodeExtension': zipCodeExtension,
     };
   }
 }
@@ -1132,43 +1132,43 @@ class GoogleMapsAddressvalidationV1UspsData {
     final standardizedAddress = this.standardizedAddress;
     final suitelinkFootnote = this.suitelinkFootnote;
     return {
-      'abbreviatedCity': ?abbreviatedCity,
-      'addressRecordType': ?addressRecordType,
-      'carrierRoute': ?carrierRoute,
-      'carrierRouteIndicator': ?carrierRouteIndicator,
-      'cassProcessed': ?cassProcessed,
-      'county': ?county,
-      'defaultAddress': ?defaultAddress,
-      'deliveryPointCheckDigit': ?deliveryPointCheckDigit,
-      'deliveryPointCode': ?deliveryPointCode,
-      'dpvCmra': ?dpvCmra,
-      'dpvConfirmation': ?dpvConfirmation,
-      'dpvDoorNotAccessible': ?dpvDoorNotAccessible,
-      'dpvDrop': ?dpvDrop,
-      'dpvEnhancedDeliveryCode': ?dpvEnhancedDeliveryCode,
-      'dpvFootnote': ?dpvFootnote,
-      'dpvNoSecureLocation': ?dpvNoSecureLocation,
-      'dpvNoStat': ?dpvNoStat,
-      'dpvNoStatReasonCode': ?dpvNoStatReasonCode,
-      'dpvNonDeliveryDays': ?dpvNonDeliveryDays,
-      'dpvNonDeliveryDaysValues': ?dpvNonDeliveryDaysValues,
-      'dpvPbsa': ?dpvPbsa,
-      'dpvThrowback': ?dpvThrowback,
-      'dpvVacant': ?dpvVacant,
-      'elotFlag': ?elotFlag,
-      'elotNumber': ?elotNumber,
-      'errorMessage': ?errorMessage,
-      'ewsNoMatch': ?ewsNoMatch,
-      'fipsCountyCode': ?fipsCountyCode,
-      'lacsLinkIndicator': ?lacsLinkIndicator,
-      'lacsLinkReturnCode': ?lacsLinkReturnCode,
-      'pmbDesignator': ?pmbDesignator,
-      'pmbNumber': ?pmbNumber,
-      'poBoxOnlyPostalCode': ?poBoxOnlyPostalCode,
-      'postOfficeCity': ?postOfficeCity,
-      'postOfficeState': ?postOfficeState,
-      'standardizedAddress': ?standardizedAddress,
-      'suitelinkFootnote': ?suitelinkFootnote,
+      if (abbreviatedCity != null) 'abbreviatedCity': abbreviatedCity,
+      if (addressRecordType != null) 'addressRecordType': addressRecordType,
+      if (carrierRoute != null) 'carrierRoute': carrierRoute,
+      if (carrierRouteIndicator != null) 'carrierRouteIndicator': carrierRouteIndicator,
+      if (cassProcessed != null) 'cassProcessed': cassProcessed,
+      if (county != null) 'county': county,
+      if (defaultAddress != null) 'defaultAddress': defaultAddress,
+      if (deliveryPointCheckDigit != null) 'deliveryPointCheckDigit': deliveryPointCheckDigit,
+      if (deliveryPointCode != null) 'deliveryPointCode': deliveryPointCode,
+      if (dpvCmra != null) 'dpvCmra': dpvCmra,
+      if (dpvConfirmation != null) 'dpvConfirmation': dpvConfirmation,
+      if (dpvDoorNotAccessible != null) 'dpvDoorNotAccessible': dpvDoorNotAccessible,
+      if (dpvDrop != null) 'dpvDrop': dpvDrop,
+      if (dpvEnhancedDeliveryCode != null) 'dpvEnhancedDeliveryCode': dpvEnhancedDeliveryCode,
+      if (dpvFootnote != null) 'dpvFootnote': dpvFootnote,
+      if (dpvNoSecureLocation != null) 'dpvNoSecureLocation': dpvNoSecureLocation,
+      if (dpvNoStat != null) 'dpvNoStat': dpvNoStat,
+      if (dpvNoStatReasonCode != null) 'dpvNoStatReasonCode': dpvNoStatReasonCode,
+      if (dpvNonDeliveryDays != null) 'dpvNonDeliveryDays': dpvNonDeliveryDays,
+      if (dpvNonDeliveryDaysValues != null) 'dpvNonDeliveryDaysValues': dpvNonDeliveryDaysValues,
+      if (dpvPbsa != null) 'dpvPbsa': dpvPbsa,
+      if (dpvThrowback != null) 'dpvThrowback': dpvThrowback,
+      if (dpvVacant != null) 'dpvVacant': dpvVacant,
+      if (elotFlag != null) 'elotFlag': elotFlag,
+      if (elotNumber != null) 'elotNumber': elotNumber,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (ewsNoMatch != null) 'ewsNoMatch': ewsNoMatch,
+      if (fipsCountyCode != null) 'fipsCountyCode': fipsCountyCode,
+      if (lacsLinkIndicator != null) 'lacsLinkIndicator': lacsLinkIndicator,
+      if (lacsLinkReturnCode != null) 'lacsLinkReturnCode': lacsLinkReturnCode,
+      if (pmbDesignator != null) 'pmbDesignator': pmbDesignator,
+      if (pmbNumber != null) 'pmbNumber': pmbNumber,
+      if (poBoxOnlyPostalCode != null) 'poBoxOnlyPostalCode': poBoxOnlyPostalCode,
+      if (postOfficeCity != null) 'postOfficeCity': postOfficeCity,
+      if (postOfficeState != null) 'postOfficeState': postOfficeState,
+      if (standardizedAddress != null) 'standardizedAddress': standardizedAddress,
+      if (suitelinkFootnote != null) 'suitelinkFootnote': suitelinkFootnote,
     };
   }
 }
@@ -1281,11 +1281,11 @@ class GoogleMapsAddressvalidationV1ValidateAddressRequest {
     final previousResponseId = this.previousResponseId;
     final sessionToken = this.sessionToken;
     return {
-      'address': ?address,
-      'enableUspsCass': ?enableUspsCass,
-      'languageOptions': ?languageOptions,
-      'previousResponseId': ?previousResponseId,
-      'sessionToken': ?sessionToken,
+      if (address != null) 'address': address,
+      if (enableUspsCass != null) 'enableUspsCass': enableUspsCass,
+      if (languageOptions != null) 'languageOptions': languageOptions,
+      if (previousResponseId != null) 'previousResponseId': previousResponseId,
+      if (sessionToken != null) 'sessionToken': sessionToken,
     };
   }
 }
@@ -1319,7 +1319,7 @@ class GoogleMapsAddressvalidationV1ValidateAddressResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final responseId = this.responseId;
     final result = this.result;
-    return {'responseId': ?responseId, 'result': ?result};
+    return {if (responseId != null) 'responseId': responseId, if (result != null) 'result': result};
   }
 }
 
@@ -1425,12 +1425,12 @@ class GoogleMapsAddressvalidationV1ValidationResult {
     final uspsData = this.uspsData;
     final verdict = this.verdict;
     return {
-      'address': ?address,
-      'englishLatinAddress': ?englishLatinAddress,
-      'geocode': ?geocode,
-      'metadata': ?metadata,
-      'uspsData': ?uspsData,
-      'verdict': ?verdict,
+      if (address != null) 'address': address,
+      if (englishLatinAddress != null) 'englishLatinAddress': englishLatinAddress,
+      if (geocode != null) 'geocode': geocode,
+      if (metadata != null) 'metadata': metadata,
+      if (uspsData != null) 'uspsData': uspsData,
+      if (verdict != null) 'verdict': verdict,
     };
   }
 }
@@ -1609,15 +1609,15 @@ class GoogleMapsAddressvalidationV1Verdict {
     final possibleNextAction = this.possibleNextAction;
     final validationGranularity = this.validationGranularity;
     return {
-      'addressComplete': ?addressComplete,
-      'geocodeGranularity': ?geocodeGranularity,
-      'hasInferredComponents': ?hasInferredComponents,
-      'hasReplacedComponents': ?hasReplacedComponents,
-      'hasSpellCorrectedComponents': ?hasSpellCorrectedComponents,
-      'hasUnconfirmedComponents': ?hasUnconfirmedComponents,
-      'inputGranularity': ?inputGranularity,
-      'possibleNextAction': ?possibleNextAction,
-      'validationGranularity': ?validationGranularity,
+      if (addressComplete != null) 'addressComplete': addressComplete,
+      if (geocodeGranularity != null) 'geocodeGranularity': geocodeGranularity,
+      if (hasInferredComponents != null) 'hasInferredComponents': hasInferredComponents,
+      if (hasReplacedComponents != null) 'hasReplacedComponents': hasReplacedComponents,
+      if (hasSpellCorrectedComponents != null) 'hasSpellCorrectedComponents': hasSpellCorrectedComponents,
+      if (hasUnconfirmedComponents != null) 'hasUnconfirmedComponents': hasUnconfirmedComponents,
+      if (inputGranularity != null) 'inputGranularity': inputGranularity,
+      if (possibleNextAction != null) 'possibleNextAction': possibleNextAction,
+      if (validationGranularity != null) 'validationGranularity': validationGranularity,
     };
   }
 }

@@ -45,13 +45,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The AdSense Management API allows publishers to access their inventory and
@@ -114,7 +114,7 @@ class AccountsResource {
   /// this method will complete with the same error.
   async.Future<Account> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -150,7 +150,7 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -195,9 +195,9 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v2/accounts';
@@ -246,9 +246,9 @@ class AccountsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':listChildAccounts';
@@ -296,7 +296,7 @@ class AccountsAdclientsResource {
   /// this method will complete with the same error.
   async.Future<AdClient> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -337,7 +337,7 @@ class AccountsAdclientsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/adcode';
@@ -387,9 +387,9 @@ class AccountsAdclientsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/adclients';
@@ -448,7 +448,7 @@ class AccountsAdclientsAdunitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/adunits';
@@ -483,7 +483,7 @@ class AccountsAdclientsAdunitsResource {
   /// this method will complete with the same error.
   async.Future<AdUnit> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -525,7 +525,7 @@ class AccountsAdclientsAdunitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/adcode';
@@ -574,9 +574,9 @@ class AccountsAdclientsAdunitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/adunits';
@@ -628,9 +628,9 @@ class AccountsAdclientsAdunitsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -685,8 +685,8 @@ class AccountsAdclientsAdunitsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -739,7 +739,7 @@ class AccountsAdclientsCustomchannelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/customchannels';
@@ -781,7 +781,7 @@ class AccountsAdclientsCustomchannelsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -818,7 +818,7 @@ class AccountsAdclientsCustomchannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -868,9 +868,9 @@ class AccountsAdclientsCustomchannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/customchannels';
@@ -921,9 +921,9 @@ class AccountsAdclientsCustomchannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + ':listLinkedAdUnits';
@@ -975,8 +975,8 @@ class AccountsAdclientsCustomchannelsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1020,7 +1020,7 @@ class AccountsAdclientsUrlchannelsResource {
   /// this method will complete with the same error.
   async.Future<UrlChannel> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1070,9 +1070,9 @@ class AccountsAdclientsUrlchannelsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/urlchannels';
@@ -1123,8 +1123,8 @@ class AccountsAlertsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'fields': ?$fields == null ? null : [$fields],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/alerts';
@@ -1168,7 +1168,7 @@ class AccountsPaymentsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/payments';
@@ -1213,7 +1213,7 @@ class AccountsPolicyIssuesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1264,9 +1264,9 @@ class AccountsPolicyIssuesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/policyIssues';
@@ -1406,26 +1406,22 @@ class AccountsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'currencyCode': ?currencyCode == null ? null : [currencyCode],
-      'dateRange': ?dateRange == null ? null : [dateRange],
-      'dimensions': ?dimensions,
-      'endDate.day': ?endDate_day == null ? null : ['${endDate_day}'],
-      'endDate.month': ?endDate_month == null ? null : ['${endDate_month}'],
-      'endDate.year': ?endDate_year == null ? null : ['${endDate_year}'],
-      'filters': ?filters,
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'limit': ?limit == null ? null : ['${limit}'],
-      'metrics': ?metrics,
-      'orderBy': ?orderBy,
-      'reportingTimeZone': ?reportingTimeZone == null
-          ? null
-          : [reportingTimeZone],
-      'startDate.day': ?startDate_day == null ? null : ['${startDate_day}'],
-      'startDate.month': ?startDate_month == null
-          ? null
-          : ['${startDate_month}'],
-      'startDate.year': ?startDate_year == null ? null : ['${startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (currencyCode != null) 'currencyCode': [currencyCode],
+      if (dateRange != null) 'dateRange': [dateRange],
+      if (dimensions != null) 'dimensions': dimensions,
+      if (endDate_day != null) 'endDate.day': ['${endDate_day}'],
+      if (endDate_month != null) 'endDate.month': ['${endDate_month}'],
+      if (endDate_year != null) 'endDate.year': ['${endDate_year}'],
+      if (filters != null) 'filters': filters,
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (limit != null) 'limit': ['${limit}'],
+      if (metrics != null) 'metrics': metrics,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (reportingTimeZone != null) 'reportingTimeZone': [reportingTimeZone],
+      if (startDate_day != null) 'startDate.day': ['${startDate_day}'],
+      if (startDate_month != null) 'startDate.month': ['${startDate_month}'],
+      if (startDate_year != null) 'startDate.year': ['${startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$account') + '/reports:generate';
@@ -1556,26 +1552,22 @@ class AccountsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'currencyCode': ?currencyCode == null ? null : [currencyCode],
-      'dateRange': ?dateRange == null ? null : [dateRange],
-      'dimensions': ?dimensions,
-      'endDate.day': ?endDate_day == null ? null : ['${endDate_day}'],
-      'endDate.month': ?endDate_month == null ? null : ['${endDate_month}'],
-      'endDate.year': ?endDate_year == null ? null : ['${endDate_year}'],
-      'filters': ?filters,
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'limit': ?limit == null ? null : ['${limit}'],
-      'metrics': ?metrics,
-      'orderBy': ?orderBy,
-      'reportingTimeZone': ?reportingTimeZone == null
-          ? null
-          : [reportingTimeZone],
-      'startDate.day': ?startDate_day == null ? null : ['${startDate_day}'],
-      'startDate.month': ?startDate_month == null
-          ? null
-          : ['${startDate_month}'],
-      'startDate.year': ?startDate_year == null ? null : ['${startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (currencyCode != null) 'currencyCode': [currencyCode],
+      if (dateRange != null) 'dateRange': [dateRange],
+      if (dimensions != null) 'dimensions': dimensions,
+      if (endDate_day != null) 'endDate.day': ['${endDate_day}'],
+      if (endDate_month != null) 'endDate.month': ['${endDate_month}'],
+      if (endDate_year != null) 'endDate.year': ['${endDate_year}'],
+      if (filters != null) 'filters': filters,
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (limit != null) 'limit': ['${limit}'],
+      if (metrics != null) 'metrics': metrics,
+      if (orderBy != null) 'orderBy': orderBy,
+      if (reportingTimeZone != null) 'reportingTimeZone': [reportingTimeZone],
+      if (startDate_day != null) 'startDate.day': ['${startDate_day}'],
+      if (startDate_month != null) 'startDate.month': ['${startDate_month}'],
+      if (startDate_year != null) 'startDate.year': ['${startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1612,7 +1604,7 @@ class AccountsReportsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/saved';
@@ -1725,21 +1717,17 @@ class AccountsReportsSavedResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'currencyCode': ?currencyCode == null ? null : [currencyCode],
-      'dateRange': ?dateRange == null ? null : [dateRange],
-      'endDate.day': ?endDate_day == null ? null : ['${endDate_day}'],
-      'endDate.month': ?endDate_month == null ? null : ['${endDate_month}'],
-      'endDate.year': ?endDate_year == null ? null : ['${endDate_year}'],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'reportingTimeZone': ?reportingTimeZone == null
-          ? null
-          : [reportingTimeZone],
-      'startDate.day': ?startDate_day == null ? null : ['${startDate_day}'],
-      'startDate.month': ?startDate_month == null
-          ? null
-          : ['${startDate_month}'],
-      'startDate.year': ?startDate_year == null ? null : ['${startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (currencyCode != null) 'currencyCode': [currencyCode],
+      if (dateRange != null) 'dateRange': [dateRange],
+      if (endDate_day != null) 'endDate.day': ['${endDate_day}'],
+      if (endDate_month != null) 'endDate.month': ['${endDate_month}'],
+      if (endDate_year != null) 'endDate.year': ['${endDate_year}'],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (reportingTimeZone != null) 'reportingTimeZone': [reportingTimeZone],
+      if (startDate_day != null) 'startDate.day': ['${startDate_day}'],
+      if (startDate_month != null) 'startDate.month': ['${startDate_month}'],
+      if (startDate_year != null) 'startDate.year': ['${startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/saved:generate';
@@ -1845,21 +1833,17 @@ class AccountsReportsSavedResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'currencyCode': ?currencyCode == null ? null : [currencyCode],
-      'dateRange': ?dateRange == null ? null : [dateRange],
-      'endDate.day': ?endDate_day == null ? null : ['${endDate_day}'],
-      'endDate.month': ?endDate_month == null ? null : ['${endDate_month}'],
-      'endDate.year': ?endDate_year == null ? null : ['${endDate_year}'],
-      'languageCode': ?languageCode == null ? null : [languageCode],
-      'reportingTimeZone': ?reportingTimeZone == null
-          ? null
-          : [reportingTimeZone],
-      'startDate.day': ?startDate_day == null ? null : ['${startDate_day}'],
-      'startDate.month': ?startDate_month == null
-          ? null
-          : ['${startDate_month}'],
-      'startDate.year': ?startDate_year == null ? null : ['${startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (currencyCode != null) 'currencyCode': [currencyCode],
+      if (dateRange != null) 'dateRange': [dateRange],
+      if (endDate_day != null) 'endDate.day': ['${endDate_day}'],
+      if (endDate_month != null) 'endDate.month': ['${endDate_month}'],
+      if (endDate_year != null) 'endDate.year': ['${endDate_year}'],
+      if (languageCode != null) 'languageCode': [languageCode],
+      if (reportingTimeZone != null) 'reportingTimeZone': [reportingTimeZone],
+      if (startDate_day != null) 'startDate.day': ['${startDate_day}'],
+      if (startDate_month != null) 'startDate.month': ['${startDate_month}'],
+      if (startDate_year != null) 'startDate.year': ['${startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/saved:generateCsv';
@@ -1906,9 +1890,9 @@ class AccountsReportsSavedResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/reports/saved';
@@ -1949,7 +1933,7 @@ class AccountsSitesResource {
   /// this method will complete with the same error.
   async.Future<Site> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -1996,9 +1980,9 @@ class AccountsSitesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$parent') + '/sites';
@@ -2101,13 +2085,13 @@ class Account {
     final state = this.state;
     final timeZone = this.timeZone;
     return {
-      'createTime': ?createTime,
-      'displayName': ?displayName,
-      'name': ?name,
-      'pendingTasks': ?pendingTasks,
-      'premium': ?premium,
-      'state': ?state,
-      'timeZone': ?timeZone,
+      if (createTime != null) 'createTime': createTime,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (pendingTasks != null) 'pendingTasks': pendingTasks,
+      if (premium != null) 'premium': premium,
+      if (state != null) 'state': state,
+      if (timeZone != null) 'timeZone': timeZone,
     };
   }
 }
@@ -2140,7 +2124,7 @@ class AdBlockingRecoveryTag {
   core.Map<core.String, core.dynamic> toJson() {
     final errorProtectionCode = this.errorProtectionCode;
     final tag = this.tag;
-    return {'errorProtectionCode': ?errorProtectionCode, 'tag': ?tag};
+    return {if (errorProtectionCode != null) 'errorProtectionCode': errorProtectionCode, if (tag != null) 'tag': tag};
   }
 }
 
@@ -2206,10 +2190,10 @@ class AdClient {
     final reportingDimensionId = this.reportingDimensionId;
     final state = this.state;
     return {
-      'name': ?name,
-      'productCode': ?productCode,
-      'reportingDimensionId': ?reportingDimensionId,
-      'state': ?state,
+      if (name != null) 'name': name,
+      if (productCode != null) 'productCode': productCode,
+      if (reportingDimensionId != null) 'reportingDimensionId': reportingDimensionId,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2247,7 +2231,7 @@ class AdClientAdCode {
     final adCode = this.adCode;
     final ampBody = this.ampBody;
     final ampHead = this.ampHead;
-    return {'adCode': ?adCode, 'ampBody': ?ampBody, 'ampHead': ?ampHead};
+    return {if (adCode != null) 'adCode': adCode, if (ampBody != null) 'ampBody': ampBody, if (ampHead != null) 'ampHead': ampHead};
   }
 }
 
@@ -2318,11 +2302,11 @@ class AdUnit {
     final reportingDimensionId = this.reportingDimensionId;
     final state = this.state;
     return {
-      'contentAdsSettings': ?contentAdsSettings,
-      'displayName': ?displayName,
-      'name': ?name,
-      'reportingDimensionId': ?reportingDimensionId,
-      'state': ?state,
+      if (contentAdsSettings != null) 'contentAdsSettings': contentAdsSettings,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (reportingDimensionId != null) 'reportingDimensionId': reportingDimensionId,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -2346,7 +2330,7 @@ class AdUnitAdCode {
 
   core.Map<core.String, core.dynamic> toJson() {
     final adCode = this.adCode;
-    return {'adCode': ?adCode};
+    return {if (adCode != null) 'adCode': adCode};
   }
 }
 
@@ -2401,10 +2385,10 @@ class Alert {
     final severity = this.severity;
     final type = this.type;
     return {
-      'message': ?message,
-      'name': ?name,
-      'severity': ?severity,
-      'type': ?type,
+      if (message != null) 'message': message,
+      if (name != null) 'name': name,
+      if (severity != null) 'severity': severity,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -2422,7 +2406,7 @@ class Cell {
 
   core.Map<core.String, core.dynamic> toJson() {
     final value = this.value;
-    return {'value': ?value};
+    return {if (value != null) 'value': value};
   }
 }
 
@@ -2459,7 +2443,7 @@ class ContentAdsSettings {
   core.Map<core.String, core.dynamic> toJson() {
     final size = this.size;
     final type = this.type;
-    return {'size': ?size, 'type': ?type};
+    return {if (size != null) 'size': size, if (type != null) 'type': type};
   }
 }
 
@@ -2510,10 +2494,10 @@ class CustomChannel {
     final name = this.name;
     final reportingDimensionId = this.reportingDimensionId;
     return {
-      'active': ?active,
-      'displayName': ?displayName,
-      'name': ?name,
-      'reportingDimensionId': ?reportingDimensionId,
+      if (active != null) 'active': active,
+      if (displayName != null) 'displayName': displayName,
+      if (name != null) 'name': name,
+      if (reportingDimensionId != null) 'reportingDimensionId': reportingDimensionId,
     };
   }
 }
@@ -2577,7 +2561,7 @@ class Header {
     final currencyCode = this.currencyCode;
     final name = this.name;
     final type = this.type;
-    return {'currencyCode': ?currencyCode, 'name': ?name, 'type': ?type};
+    return {if (currencyCode != null) 'currencyCode': currencyCode, if (name != null) 'name': name, if (type != null) 'type': type};
   }
 }
 
@@ -2629,7 +2613,7 @@ class ListAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
     final nextPageToken = this.nextPageToken;
-    return {'accounts': ?accounts, 'nextPageToken': ?nextPageToken};
+    return {if (accounts != null) 'accounts': accounts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2661,7 +2645,7 @@ class ListAdClientsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final adClients = this.adClients;
     final nextPageToken = this.nextPageToken;
-    return {'adClients': ?adClients, 'nextPageToken': ?nextPageToken};
+    return {if (adClients != null) 'adClients': adClients, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2692,7 +2676,7 @@ class ListAdUnitsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final adUnits = this.adUnits;
     final nextPageToken = this.nextPageToken;
-    return {'adUnits': ?adUnits, 'nextPageToken': ?nextPageToken};
+    return {if (adUnits != null) 'adUnits': adUnits, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2715,7 +2699,7 @@ class ListAlertsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final alerts = this.alerts;
-    return {'alerts': ?alerts};
+    return {if (alerts != null) 'alerts': alerts};
   }
 }
 
@@ -2747,7 +2731,7 @@ class ListChildAccountsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final accounts = this.accounts;
     final nextPageToken = this.nextPageToken;
-    return {'accounts': ?accounts, 'nextPageToken': ?nextPageToken};
+    return {if (accounts != null) 'accounts': accounts, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2779,7 +2763,7 @@ class ListCustomChannelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final customChannels = this.customChannels;
     final nextPageToken = this.nextPageToken;
-    return {'customChannels': ?customChannels, 'nextPageToken': ?nextPageToken};
+    return {if (customChannels != null) 'customChannels': customChannels, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2810,7 +2794,7 @@ class ListLinkedAdUnitsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final adUnits = this.adUnits;
     final nextPageToken = this.nextPageToken;
-    return {'adUnits': ?adUnits, 'nextPageToken': ?nextPageToken};
+    return {if (adUnits != null) 'adUnits': adUnits, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2842,7 +2826,7 @@ class ListLinkedCustomChannelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final customChannels = this.customChannels;
     final nextPageToken = this.nextPageToken;
-    return {'customChannels': ?customChannels, 'nextPageToken': ?nextPageToken};
+    return {if (customChannels != null) 'customChannels': customChannels, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2866,7 +2850,7 @@ class ListPaymentsResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final payments = this.payments;
-    return {'payments': ?payments};
+    return {if (payments != null) 'payments': payments};
   }
 }
 
@@ -2902,7 +2886,7 @@ class ListPolicyIssuesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final policyIssues = this.policyIssues;
-    return {'nextPageToken': ?nextPageToken, 'policyIssues': ?policyIssues};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (policyIssues != null) 'policyIssues': policyIssues};
   }
 }
 
@@ -2934,7 +2918,7 @@ class ListSavedReportsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final savedReports = this.savedReports;
-    return {'nextPageToken': ?nextPageToken, 'savedReports': ?savedReports};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (savedReports != null) 'savedReports': savedReports};
   }
 }
 
@@ -2965,7 +2949,7 @@ class ListSitesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final sites = this.sites;
-    return {'nextPageToken': ?nextPageToken, 'sites': ?sites};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (sites != null) 'sites': sites};
   }
 }
 
@@ -2997,7 +2981,7 @@ class ListUrlChannelsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final urlChannels = this.urlChannels;
-    return {'nextPageToken': ?nextPageToken, 'urlChannels': ?urlChannels};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (urlChannels != null) 'urlChannels': urlChannels};
   }
 }
 
@@ -3053,7 +3037,7 @@ class Payment {
     final amount = this.amount;
     final date = this.date;
     final name = this.name;
-    return {'amount': ?amount, 'date': ?date, 'name': ?name};
+    return {if (amount != null) 'amount': amount, if (date != null) 'date': date, if (name != null) 'name': name};
   }
 }
 
@@ -3243,18 +3227,18 @@ class PolicyIssue {
     final uri = this.uri;
     final warningEscalationDate = this.warningEscalationDate;
     return {
-      'action': ?action,
-      'adClients': ?adClients,
-      'adRequestCount': ?adRequestCount,
-      'entityType': ?entityType,
-      'firstDetectedDate': ?firstDetectedDate,
-      'lastDetectedDate': ?lastDetectedDate,
-      'name': ?name,
-      'policyTopics': ?policyTopics,
-      'site': ?site,
-      'siteSection': ?siteSection,
-      'uri': ?uri,
-      'warningEscalationDate': ?warningEscalationDate,
+      if (action != null) 'action': action,
+      if (adClients != null) 'adClients': adClients,
+      if (adRequestCount != null) 'adRequestCount': adRequestCount,
+      if (entityType != null) 'entityType': entityType,
+      if (firstDetectedDate != null) 'firstDetectedDate': firstDetectedDate,
+      if (lastDetectedDate != null) 'lastDetectedDate': lastDetectedDate,
+      if (name != null) 'name': name,
+      if (policyTopics != null) 'policyTopics': policyTopics,
+      if (site != null) 'site': site,
+      if (siteSection != null) 'siteSection': siteSection,
+      if (uri != null) 'uri': uri,
+      if (warningEscalationDate != null) 'warningEscalationDate': warningEscalationDate,
     };
   }
 }
@@ -3315,7 +3299,7 @@ class PolicyTopic {
     final mustFix = this.mustFix;
     final topic = this.topic;
     final type = this.type;
-    return {'mustFix': ?mustFix, 'topic': ?topic, 'type': ?type};
+    return {if (mustFix != null) 'mustFix': mustFix, if (topic != null) 'topic': topic, if (type != null) 'type': type};
   }
 }
 
@@ -3422,14 +3406,14 @@ class ReportResult {
     final totals = this.totals;
     final warnings = this.warnings;
     return {
-      'averages': ?averages,
-      'endDate': ?endDate,
-      'headers': ?headers,
-      'rows': ?rows,
-      'startDate': ?startDate,
-      'totalMatchedRows': ?totalMatchedRows,
-      'totals': ?totals,
-      'warnings': ?warnings,
+      if (averages != null) 'averages': averages,
+      if (endDate != null) 'endDate': endDate,
+      if (headers != null) 'headers': headers,
+      if (rows != null) 'rows': rows,
+      if (startDate != null) 'startDate': startDate,
+      if (totalMatchedRows != null) 'totalMatchedRows': totalMatchedRows,
+      if (totals != null) 'totals': totals,
+      if (warnings != null) 'warnings': warnings,
     };
   }
 }
@@ -3453,7 +3437,7 @@ class Row {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cells = this.cells;
-    return {'cells': ?cells};
+    return {if (cells != null) 'cells': cells};
   }
 }
 
@@ -3480,7 +3464,7 @@ class SavedReport {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final title = this.title;
-    return {'name': ?name, 'title': ?title};
+    return {if (name != null) 'name': name, if (title != null) 'title': title};
   }
 }
 
@@ -3549,11 +3533,11 @@ class Site {
     final reportingDimensionId = this.reportingDimensionId;
     final state = this.state;
     return {
-      'autoAdsEnabled': ?autoAdsEnabled,
-      'domain': ?domain,
-      'name': ?name,
-      'reportingDimensionId': ?reportingDimensionId,
-      'state': ?state,
+      if (autoAdsEnabled != null) 'autoAdsEnabled': autoAdsEnabled,
+      if (domain != null) 'domain': domain,
+      if (name != null) 'name': name,
+      if (reportingDimensionId != null) 'reportingDimensionId': reportingDimensionId,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -3600,9 +3584,9 @@ class UrlChannel {
     final reportingDimensionId = this.reportingDimensionId;
     final uriPattern = this.uriPattern;
     return {
-      'name': ?name,
-      'reportingDimensionId': ?reportingDimensionId,
-      'uriPattern': ?uriPattern,
+      if (name != null) 'name': name,
+      if (reportingDimensionId != null) 'reportingDimensionId': reportingDimensionId,
+      if (uriPattern != null) 'uriPattern': uriPattern,
     };
   }
 }

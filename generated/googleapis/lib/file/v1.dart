@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Cloud Filestore API is used for creating and managing cloud file
@@ -112,7 +112,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -175,11 +175,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -236,8 +236,8 @@ class ProjectsLocationsBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'backupId': ?backupId == null ? null : [backupId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (backupId != null) 'backupId': [backupId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backups';
@@ -275,7 +275,7 @@ class ProjectsLocationsBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -309,7 +309,7 @@ class ProjectsLocationsBackupsResource {
   /// this method will complete with the same error.
   async.Future<Backup> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -364,11 +364,11 @@ class ProjectsLocationsBackupsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/backups';
@@ -415,8 +415,8 @@ class ProjectsLocationsBackupsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -476,8 +476,8 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'instanceId': ?instanceId == null ? null : [instanceId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (instanceId != null) 'instanceId': [instanceId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/instances';
@@ -520,8 +520,8 @@ class ProjectsLocationsInstancesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'force': ?force == null ? null : ['${force}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (force != null) 'force': ['${force}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -555,7 +555,7 @@ class ProjectsLocationsInstancesResource {
   /// this method will complete with the same error.
   async.Future<Instance> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -610,11 +610,11 @@ class ProjectsLocationsInstancesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/instances';
@@ -664,8 +664,8 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -711,7 +711,7 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':pauseReplica';
@@ -753,7 +753,7 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':promoteReplica';
@@ -799,7 +799,7 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':restore';
@@ -844,7 +844,7 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':resumeReplica';
@@ -886,7 +886,7 @@ class ProjectsLocationsInstancesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':revert';
@@ -942,8 +942,8 @@ class ProjectsLocationsInstancesSnapshotsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'snapshotId': ?snapshotId == null ? null : [snapshotId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (snapshotId != null) 'snapshotId': [snapshotId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/snapshots';
@@ -981,7 +981,7 @@ class ProjectsLocationsInstancesSnapshotsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1015,7 +1015,7 @@ class ProjectsLocationsInstancesSnapshotsResource {
   /// this method will complete with the same error.
   async.Future<Snapshot> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1072,14 +1072,12 @@ class ProjectsLocationsInstancesSnapshotsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/snapshots';
@@ -1126,8 +1124,8 @@ class ProjectsLocationsInstancesSnapshotsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1184,7 +1182,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -1222,7 +1220,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1258,7 +1256,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1313,13 +1311,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -1526,22 +1522,22 @@ class Backup {
     final storageBytes = this.storageBytes;
     final tags = this.tags;
     return {
-      'capacityGb': ?capacityGb,
-      'createTime': ?createTime,
-      'description': ?description,
-      'downloadBytes': ?downloadBytes,
-      'fileSystemProtocol': ?fileSystemProtocol,
-      'kmsKey': ?kmsKey,
-      'labels': ?labels,
-      'name': ?name,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'sourceFileShare': ?sourceFileShare,
-      'sourceInstance': ?sourceInstance,
-      'sourceInstanceTier': ?sourceInstanceTier,
-      'state': ?state,
-      'storageBytes': ?storageBytes,
-      'tags': ?tags,
+      if (capacityGb != null) 'capacityGb': capacityGb,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (downloadBytes != null) 'downloadBytes': downloadBytes,
+      if (fileSystemProtocol != null) 'fileSystemProtocol': fileSystemProtocol,
+      if (kmsKey != null) 'kmsKey': kmsKey,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (sourceFileShare != null) 'sourceFileShare': sourceFileShare,
+      if (sourceInstance != null) 'sourceInstance': sourceInstance,
+      if (sourceInstanceTier != null) 'sourceInstanceTier': sourceInstanceTier,
+      if (state != null) 'state': state,
+      if (storageBytes != null) 'storageBytes': storageBytes,
+      if (tags != null) 'tags': tags,
     };
   }
 }
@@ -1567,7 +1563,7 @@ class DirectoryServicesConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ldap = this.ldap;
-    return {'ldap': ?ldap};
+    return {if (ldap != null) 'ldap': ldap};
   }
 }
 
@@ -1639,11 +1635,11 @@ class FileShareConfig {
     final sourceBackup = this.sourceBackup;
     final sourceBackupdrBackup = this.sourceBackupdrBackup;
     return {
-      'capacityGb': ?capacityGb,
-      'name': ?name,
-      'nfsExportOptions': ?nfsExportOptions,
-      'sourceBackup': ?sourceBackup,
-      'sourceBackupdrBackup': ?sourceBackupdrBackup,
+      if (capacityGb != null) 'capacityGb': capacityGb,
+      if (name != null) 'name': name,
+      if (nfsExportOptions != null) 'nfsExportOptions': nfsExportOptions,
+      if (sourceBackup != null) 'sourceBackup': sourceBackup,
+      if (sourceBackupdrBackup != null) 'sourceBackupdrBackup': sourceBackupdrBackup,
     };
   }
 }
@@ -1662,7 +1658,7 @@ class FixedIOPS {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxIops = this.maxIops;
-    return {'maxIops': ?maxIops};
+    return {if (maxIops != null) 'maxIops': maxIops};
   }
 }
 
@@ -1682,7 +1678,7 @@ class IOPSPerTB {
 
   core.Map<core.String, core.dynamic> toJson() {
     final maxIopsPerTb = this.maxIopsPerTb;
-    return {'maxIopsPerTb': ?maxIopsPerTb};
+    return {if (maxIopsPerTb != null) 'maxIopsPerTb': maxIopsPerTb};
   }
 }
 
@@ -1996,32 +1992,32 @@ class Instance {
     final tags = this.tags;
     final tier = this.tier;
     return {
-      'capacityStepSizeGb': ?capacityStepSizeGb,
-      'createTime': ?createTime,
-      'customPerformanceSupported': ?customPerformanceSupported,
-      'deletionProtectionEnabled': ?deletionProtectionEnabled,
-      'deletionProtectionReason': ?deletionProtectionReason,
-      'description': ?description,
-      'directoryServices': ?directoryServices,
-      'etag': ?etag,
-      'fileShares': ?fileShares,
-      'kmsKeyName': ?kmsKeyName,
-      'labels': ?labels,
-      'maxCapacityGb': ?maxCapacityGb,
-      'minCapacityGb': ?minCapacityGb,
-      'name': ?name,
-      'networks': ?networks,
-      'performanceConfig': ?performanceConfig,
-      'performanceLimits': ?performanceLimits,
-      'protocol': ?protocol,
-      'replication': ?replication,
-      'satisfiesPzi': ?satisfiesPzi,
-      'satisfiesPzs': ?satisfiesPzs,
-      'state': ?state,
-      'statusMessage': ?statusMessage,
-      'suspensionReasons': ?suspensionReasons,
-      'tags': ?tags,
-      'tier': ?tier,
+      if (capacityStepSizeGb != null) 'capacityStepSizeGb': capacityStepSizeGb,
+      if (createTime != null) 'createTime': createTime,
+      if (customPerformanceSupported != null) 'customPerformanceSupported': customPerformanceSupported,
+      if (deletionProtectionEnabled != null) 'deletionProtectionEnabled': deletionProtectionEnabled,
+      if (deletionProtectionReason != null) 'deletionProtectionReason': deletionProtectionReason,
+      if (description != null) 'description': description,
+      if (directoryServices != null) 'directoryServices': directoryServices,
+      if (etag != null) 'etag': etag,
+      if (fileShares != null) 'fileShares': fileShares,
+      if (kmsKeyName != null) 'kmsKeyName': kmsKeyName,
+      if (labels != null) 'labels': labels,
+      if (maxCapacityGb != null) 'maxCapacityGb': maxCapacityGb,
+      if (minCapacityGb != null) 'minCapacityGb': minCapacityGb,
+      if (name != null) 'name': name,
+      if (networks != null) 'networks': networks,
+      if (performanceConfig != null) 'performanceConfig': performanceConfig,
+      if (performanceLimits != null) 'performanceLimits': performanceLimits,
+      if (protocol != null) 'protocol': protocol,
+      if (replication != null) 'replication': replication,
+      if (satisfiesPzi != null) 'satisfiesPzi': satisfiesPzi,
+      if (satisfiesPzs != null) 'satisfiesPzs': satisfiesPzs,
+      if (state != null) 'state': state,
+      if (statusMessage != null) 'statusMessage': statusMessage,
+      if (suspensionReasons != null) 'suspensionReasons': suspensionReasons,
+      if (tags != null) 'tags': tags,
+      if (tier != null) 'tier': tier,
     };
   }
 }
@@ -2079,10 +2075,10 @@ class LdapConfig {
     final servers = this.servers;
     final usersOu = this.usersOu;
     return {
-      'domain': ?domain,
-      'groupsOu': ?groupsOu,
-      'servers': ?servers,
-      'usersOu': ?usersOu,
+      if (domain != null) 'domain': domain,
+      if (groupsOu != null) 'groupsOu': groupsOu,
+      if (servers != null) 'servers': servers,
+      if (usersOu != null) 'usersOu': usersOu,
     };
   }
 }
@@ -2129,9 +2125,9 @@ class ListBackupsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'backups': ?backups,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (backups != null) 'backups': backups,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2179,9 +2175,9 @@ class ListInstancesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'instances': ?instances,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (instances != null) 'instances': instances,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2211,7 +2207,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -2257,9 +2253,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2301,9 +2297,9 @@ class ListSnapshotsResponse {
     final snapshots = this.snapshots;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'snapshots': ?snapshots,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (snapshots != null) 'snapshots': snapshots,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2404,12 +2400,12 @@ class NetworkConfig {
     final pscConfig = this.pscConfig;
     final reservedIpRange = this.reservedIpRange;
     return {
-      'connectMode': ?connectMode,
-      'ipAddresses': ?ipAddresses,
-      'modes': ?modes,
-      'network': ?network,
-      'pscConfig': ?pscConfig,
-      'reservedIpRange': ?reservedIpRange,
+      if (connectMode != null) 'connectMode': connectMode,
+      if (ipAddresses != null) 'ipAddresses': ipAddresses,
+      if (modes != null) 'modes': modes,
+      if (network != null) 'network': network,
+      if (pscConfig != null) 'pscConfig': pscConfig,
+      if (reservedIpRange != null) 'reservedIpRange': reservedIpRange,
     };
   }
 }
@@ -2500,12 +2496,12 @@ class NfsExportOptions {
     final network = this.network;
     final squashMode = this.squashMode;
     return {
-      'accessMode': ?accessMode,
-      'anonGid': ?anonGid,
-      'anonUid': ?anonUid,
-      'ipRanges': ?ipRanges,
-      'network': ?network,
-      'squashMode': ?squashMode,
+      if (accessMode != null) 'accessMode': accessMode,
+      if (anonGid != null) 'anonGid': anonGid,
+      if (anonUid != null) 'anonUid': anonUid,
+      if (ipRanges != null) 'ipRanges': ipRanges,
+      if (network != null) 'network': network,
+      if (squashMode != null) 'squashMode': squashMode,
     };
   }
 }
@@ -2579,11 +2575,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -2641,7 +2637,7 @@ class PerformanceConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final fixedIops = this.fixedIops;
     final iopsPerTb = this.iopsPerTb;
-    return {'fixedIops': ?fixedIops, 'iopsPerTb': ?iopsPerTb};
+    return {if (fixedIops != null) 'fixedIops': fixedIops, if (iopsPerTb != null) 'iopsPerTb': iopsPerTb};
   }
 }
 
@@ -2697,11 +2693,11 @@ class PerformanceLimits {
     final maxWriteIops = this.maxWriteIops;
     final maxWriteThroughputBps = this.maxWriteThroughputBps;
     return {
-      'maxIops': ?maxIops,
-      'maxReadIops': ?maxReadIops,
-      'maxReadThroughputBps': ?maxReadThroughputBps,
-      'maxWriteIops': ?maxWriteIops,
-      'maxWriteThroughputBps': ?maxWriteThroughputBps,
+      if (maxIops != null) 'maxIops': maxIops,
+      if (maxReadIops != null) 'maxReadIops': maxReadIops,
+      if (maxReadThroughputBps != null) 'maxReadThroughputBps': maxReadThroughputBps,
+      if (maxWriteIops != null) 'maxWriteIops': maxWriteIops,
+      if (maxWriteThroughputBps != null) 'maxWriteThroughputBps': maxWriteThroughputBps,
     };
   }
 }
@@ -2724,7 +2720,7 @@ class PromoteReplicaRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final peerInstance = this.peerInstance;
-    return {'peerInstance': ?peerInstance};
+    return {if (peerInstance != null) 'peerInstance': peerInstance};
   }
 }
 
@@ -2762,8 +2758,8 @@ class PscConfig {
     final endpointProject = this.endpointProject;
     final requestedIpAddress = this.requestedIpAddress;
     return {
-      'endpointProject': ?endpointProject,
-      'requestedIpAddress': ?requestedIpAddress,
+      if (endpointProject != null) 'endpointProject': endpointProject,
+      if (requestedIpAddress != null) 'requestedIpAddress': requestedIpAddress,
     };
   }
 }
@@ -2837,11 +2833,11 @@ class ReplicaConfig {
     final stateReasons = this.stateReasons;
     final stateUpdateTime = this.stateUpdateTime;
     return {
-      'lastActiveSyncTime': ?lastActiveSyncTime,
-      'peerInstance': ?peerInstance,
-      'state': ?state,
-      'stateReasons': ?stateReasons,
-      'stateUpdateTime': ?stateUpdateTime,
+      if (lastActiveSyncTime != null) 'lastActiveSyncTime': lastActiveSyncTime,
+      if (peerInstance != null) 'peerInstance': peerInstance,
+      if (state != null) 'state': state,
+      if (stateReasons != null) 'stateReasons': stateReasons,
+      if (stateUpdateTime != null) 'stateUpdateTime': stateUpdateTime,
     };
   }
 }
@@ -2888,7 +2884,7 @@ class Replication {
   core.Map<core.String, core.dynamic> toJson() {
     final replicas = this.replicas;
     final role = this.role;
-    return {'replicas': ?replicas, 'role': ?role};
+    return {if (replicas != null) 'replicas': replicas, if (role != null) 'role': role};
   }
 }
 
@@ -2916,7 +2912,7 @@ class RestoreInstanceRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fileShare = this.fileShare;
     final sourceBackup = this.sourceBackup;
-    return {'fileShare': ?fileShare, 'sourceBackup': ?sourceBackup};
+    return {if (fileShare != null) 'fileShare': fileShare, if (sourceBackup != null) 'sourceBackup': sourceBackup};
   }
 }
 
@@ -2940,7 +2936,7 @@ class RevertInstanceRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final targetSnapshotId = this.targetSnapshotId;
-    return {'targetSnapshotId': ?targetSnapshotId};
+    return {if (targetSnapshotId != null) 'targetSnapshotId': targetSnapshotId};
   }
 }
 
@@ -3027,13 +3023,13 @@ class Snapshot {
     final state = this.state;
     final tags = this.tags;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'filesystemUsedBytes': ?filesystemUsedBytes,
-      'labels': ?labels,
-      'name': ?name,
-      'state': ?state,
-      'tags': ?tags,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (filesystemUsedBytes != null) 'filesystemUsedBytes': filesystemUsedBytes,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (state != null) 'state': state,
+      if (tags != null) 'tags': tags,
     };
   }
 }

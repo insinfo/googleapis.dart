@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class WebRiskApi {
@@ -108,9 +108,9 @@ class HashesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'hashPrefix': ?hashPrefix == null ? null : [hashPrefix],
-      'threatTypes': ?threatTypes,
-      'fields': ?$fields == null ? null : [$fields],
+      if (hashPrefix != null) 'hashPrefix': [hashPrefix],
+      if (threatTypes != null) 'threatTypes': threatTypes,
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/hashes:search';
@@ -177,7 +177,7 @@ class ProjectsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -219,7 +219,7 @@ class ProjectsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -259,7 +259,7 @@ class ProjectsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -316,13 +316,11 @@ class ProjectsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -378,7 +376,7 @@ class ProjectsSubmissionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/submissions';
@@ -459,16 +457,12 @@ class ThreatListsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'constraints.maxDatabaseEntries': ?constraints_maxDatabaseEntries == null
-          ? null
-          : ['${constraints_maxDatabaseEntries}'],
-      'constraints.maxDiffEntries': ?constraints_maxDiffEntries == null
-          ? null
-          : ['${constraints_maxDiffEntries}'],
-      'constraints.supportedCompressions': ?constraints_supportedCompressions,
-      'threatType': ?threatType == null ? null : [threatType],
-      'versionToken': ?versionToken == null ? null : [versionToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (constraints_maxDatabaseEntries != null) 'constraints.maxDatabaseEntries': ['${constraints_maxDatabaseEntries}'],
+      if (constraints_maxDiffEntries != null) 'constraints.maxDiffEntries': ['${constraints_maxDiffEntries}'],
+      if (constraints_supportedCompressions != null) 'constraints.supportedCompressions': constraints_supportedCompressions,
+      if (threatType != null) 'threatType': [threatType],
+      if (versionToken != null) 'versionToken': [versionToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/threatLists:computeDiff';
@@ -519,9 +513,9 @@ class UrisResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'threatTypes': ?threatTypes,
-      'uri': ?uri == null ? null : [uri],
-      'fields': ?$fields == null ? null : [$fields],
+      if (threatTypes != null) 'threatTypes': threatTypes,
+      if (uri != null) 'uri': [uri],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v1/uris:search';
@@ -628,12 +622,12 @@ class GoogleCloudWebriskV1ComputeThreatListDiffResponse {
     final removals = this.removals;
     final responseType = this.responseType;
     return {
-      'additions': ?additions,
-      'checksum': ?checksum,
-      'newVersionToken': ?newVersionToken,
-      'recommendedNextDiff': ?recommendedNextDiff,
-      'removals': ?removals,
-      'responseType': ?responseType,
+      if (additions != null) 'additions': additions,
+      if (checksum != null) 'checksum': checksum,
+      if (newVersionToken != null) 'newVersionToken': newVersionToken,
+      if (recommendedNextDiff != null) 'recommendedNextDiff': recommendedNextDiff,
+      if (removals != null) 'removals': removals,
+      if (responseType != null) 'responseType': responseType,
     };
   }
 }
@@ -660,7 +654,7 @@ class GoogleCloudWebriskV1ComputeThreatListDiffResponseChecksum {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sha256 = this.sha256;
-    return {'sha256': ?sha256};
+    return {if (sha256 != null) 'sha256': sha256};
   }
 }
 
@@ -704,7 +698,7 @@ class GoogleCloudWebriskV1RawHashes {
   core.Map<core.String, core.dynamic> toJson() {
     final prefixSize = this.prefixSize;
     final rawHashes = this.rawHashes;
-    return {'prefixSize': ?prefixSize, 'rawHashes': ?rawHashes};
+    return {if (prefixSize != null) 'prefixSize': prefixSize, if (rawHashes != null) 'rawHashes': rawHashes};
   }
 }
 
@@ -724,7 +718,7 @@ class GoogleCloudWebriskV1RawIndices {
 
   core.Map<core.String, core.dynamic> toJson() {
     final indices = this.indices;
-    return {'indices': ?indices};
+    return {if (indices != null) 'indices': indices};
   }
 }
 
@@ -782,10 +776,10 @@ class GoogleCloudWebriskV1RiceDeltaEncoding {
     final firstValue = this.firstValue;
     final riceParameter = this.riceParameter;
     return {
-      'encodedData': ?encodedData,
-      'entryCount': ?entryCount,
-      'firstValue': ?firstValue,
-      'riceParameter': ?riceParameter,
+      if (encodedData != null) 'encodedData': encodedData,
+      if (entryCount != null) 'entryCount': entryCount,
+      if (firstValue != null) 'firstValue': firstValue,
+      if (riceParameter != null) 'riceParameter': riceParameter,
     };
   }
 }
@@ -821,7 +815,7 @@ class GoogleCloudWebriskV1SearchHashesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final negativeExpireTime = this.negativeExpireTime;
     final threats = this.threats;
-    return {'negativeExpireTime': ?negativeExpireTime, 'threats': ?threats};
+    return {if (negativeExpireTime != null) 'negativeExpireTime': negativeExpireTime, if (threats != null) 'threats': threats};
   }
 }
 
@@ -872,9 +866,9 @@ class GoogleCloudWebriskV1SearchHashesResponseThreatHash {
     final hash = this.hash;
     final threatTypes = this.threatTypes;
     return {
-      'expireTime': ?expireTime,
-      'hash': ?hash,
-      'threatTypes': ?threatTypes,
+      if (expireTime != null) 'expireTime': expireTime,
+      if (hash != null) 'hash': hash,
+      if (threatTypes != null) 'threatTypes': threatTypes,
     };
   }
 }
@@ -898,7 +892,7 @@ class GoogleCloudWebriskV1SearchUrisResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final threat = this.threat;
-    return {'threat': ?threat};
+    return {if (threat != null) 'threat': threat};
   }
 }
 
@@ -929,7 +923,7 @@ class GoogleCloudWebriskV1SearchUrisResponseThreatUri {
   core.Map<core.String, core.dynamic> toJson() {
     final expireTime = this.expireTime;
     final threatTypes = this.threatTypes;
-    return {'expireTime': ?expireTime, 'threatTypes': ?threatTypes};
+    return {if (expireTime != null) 'expireTime': expireTime, if (threatTypes != null) 'threatTypes': threatTypes};
   }
 }
 
@@ -947,7 +941,7 @@ class GoogleCloudWebriskV1Submission {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uri = this.uri;
-    return {'uri': ?uri};
+    return {if (uri != null) 'uri': uri};
   }
 }
 
@@ -988,7 +982,7 @@ class GoogleCloudWebriskV1ThreatEntryAdditions {
   core.Map<core.String, core.dynamic> toJson() {
     final rawHashes = this.rawHashes;
     final riceHashes = this.riceHashes;
-    return {'rawHashes': ?rawHashes, 'riceHashes': ?riceHashes};
+    return {if (rawHashes != null) 'rawHashes': rawHashes, if (riceHashes != null) 'riceHashes': riceHashes};
   }
 }
 
@@ -1024,7 +1018,7 @@ class GoogleCloudWebriskV1ThreatEntryRemovals {
   core.Map<core.String, core.dynamic> toJson() {
     final rawIndices = this.rawIndices;
     final riceIndices = this.riceIndices;
-    return {'rawIndices': ?rawIndices, 'riceIndices': ?riceIndices};
+    return {if (rawIndices != null) 'rawIndices': rawIndices, if (riceIndices != null) 'riceIndices': riceIndices};
   }
 }
 
@@ -1073,9 +1067,9 @@ class GoogleLongrunningListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -1146,11 +1140,11 @@ class GoogleLongrunningOperation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }

@@ -39,13 +39,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Sends application trace data to Cloud Trace for viewing.
@@ -127,7 +127,7 @@ class ProjectsTracesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name') + '/traces:batchWrite';
@@ -183,7 +183,7 @@ class ProjectsTracesSpansResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v2/' + core.Uri.encodeFull('$name');
@@ -233,7 +233,7 @@ class Annotation {
   core.Map<core.String, core.dynamic> toJson() {
     final attributes = this.attributes;
     final description = this.description;
-    return {'attributes': ?attributes, 'description': ?description};
+    return {if (attributes != null) 'attributes': attributes, if (description != null) 'description': description};
   }
 }
 
@@ -272,9 +272,9 @@ class AttributeValue {
     final intValue = this.intValue;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'intValue': ?intValue,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (intValue != null) 'intValue': intValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -322,8 +322,8 @@ class Attributes {
     final attributeMap = this.attributeMap;
     final droppedAttributesCount = this.droppedAttributesCount;
     return {
-      'attributeMap': ?attributeMap,
-      'droppedAttributesCount': ?droppedAttributesCount,
+      if (attributeMap != null) 'attributeMap': attributeMap,
+      if (droppedAttributesCount != null) 'droppedAttributesCount': droppedAttributesCount,
     };
   }
 }
@@ -352,7 +352,7 @@ class BatchWriteSpansRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final spans = this.spans;
-    return {'spans': ?spans};
+    return {if (spans != null) 'spans': spans};
   }
 }
 
@@ -417,10 +417,10 @@ class Link {
     final traceId = this.traceId;
     final type = this.type;
     return {
-      'attributes': ?attributes,
-      'spanId': ?spanId,
-      'traceId': ?traceId,
-      'type': ?type,
+      if (attributes != null) 'attributes': attributes,
+      if (spanId != null) 'spanId': spanId,
+      if (traceId != null) 'traceId': traceId,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -456,7 +456,7 @@ class Links {
   core.Map<core.String, core.dynamic> toJson() {
     final droppedLinksCount = this.droppedLinksCount;
     final link = this.link;
-    return {'droppedLinksCount': ?droppedLinksCount, 'link': ?link};
+    return {if (droppedLinksCount != null) 'droppedLinksCount': droppedLinksCount, if (link != null) 'link': link};
   }
 }
 
@@ -513,10 +513,10 @@ class MessageEvent {
     final type = this.type;
     final uncompressedSizeBytes = this.uncompressedSizeBytes;
     return {
-      'compressedSizeBytes': ?compressedSizeBytes,
-      'id': ?id,
-      'type': ?type,
-      'uncompressedSizeBytes': ?uncompressedSizeBytes,
+      if (compressedSizeBytes != null) 'compressedSizeBytes': compressedSizeBytes,
+      if (id != null) 'id': id,
+      if (type != null) 'type': type,
+      if (uncompressedSizeBytes != null) 'uncompressedSizeBytes': uncompressedSizeBytes,
     };
   }
 }
@@ -554,7 +554,7 @@ class Module {
   core.Map<core.String, core.dynamic> toJson() {
     final buildId = this.buildId;
     final module = this.module;
-    return {'buildId': ?buildId, 'module': ?module};
+    return {if (buildId != null) 'buildId': buildId, if (module != null) 'module': module};
   }
 }
 
@@ -764,20 +764,20 @@ class Span {
     final status = this.status;
     final timeEvents = this.timeEvents;
     return {
-      'attributes': ?attributes,
-      'childSpanCount': ?childSpanCount,
-      'displayName': ?displayName,
-      'endTime': ?endTime,
-      'links': ?links,
-      'name': ?name,
-      'parentSpanId': ?parentSpanId,
-      'sameProcessAsParentSpan': ?sameProcessAsParentSpan,
-      'spanId': ?spanId,
-      'spanKind': ?spanKind,
-      'stackTrace': ?stackTrace,
-      'startTime': ?startTime,
-      'status': ?status,
-      'timeEvents': ?timeEvents,
+      if (attributes != null) 'attributes': attributes,
+      if (childSpanCount != null) 'childSpanCount': childSpanCount,
+      if (displayName != null) 'displayName': displayName,
+      if (endTime != null) 'endTime': endTime,
+      if (links != null) 'links': links,
+      if (name != null) 'name': name,
+      if (parentSpanId != null) 'parentSpanId': parentSpanId,
+      if (sameProcessAsParentSpan != null) 'sameProcessAsParentSpan': sameProcessAsParentSpan,
+      if (spanId != null) 'spanId': spanId,
+      if (spanKind != null) 'spanKind': spanKind,
+      if (stackTrace != null) 'stackTrace': stackTrace,
+      if (startTime != null) 'startTime': startTime,
+      if (status != null) 'status': status,
+      if (timeEvents != null) 'timeEvents': timeEvents,
     };
   }
 }
@@ -878,13 +878,13 @@ class StackFrame {
     final originalFunctionName = this.originalFunctionName;
     final sourceVersion = this.sourceVersion;
     return {
-      'columnNumber': ?columnNumber,
-      'fileName': ?fileName,
-      'functionName': ?functionName,
-      'lineNumber': ?lineNumber,
-      'loadModule': ?loadModule,
-      'originalFunctionName': ?originalFunctionName,
-      'sourceVersion': ?sourceVersion,
+      if (columnNumber != null) 'columnNumber': columnNumber,
+      if (fileName != null) 'fileName': fileName,
+      if (functionName != null) 'functionName': functionName,
+      if (lineNumber != null) 'lineNumber': lineNumber,
+      if (loadModule != null) 'loadModule': loadModule,
+      if (originalFunctionName != null) 'originalFunctionName': originalFunctionName,
+      if (sourceVersion != null) 'sourceVersion': sourceVersion,
     };
   }
 }
@@ -921,7 +921,7 @@ class StackFrames {
   core.Map<core.String, core.dynamic> toJson() {
     final droppedFramesCount = this.droppedFramesCount;
     final frame = this.frame;
-    return {'droppedFramesCount': ?droppedFramesCount, 'frame': ?frame};
+    return {if (droppedFramesCount != null) 'droppedFramesCount': droppedFramesCount, if (frame != null) 'frame': frame};
   }
 }
 
@@ -960,7 +960,7 @@ class StackTrace {
   core.Map<core.String, core.dynamic> toJson() {
     final stackFrames = this.stackFrames;
     final stackTraceHashId = this.stackTraceHashId;
-    return {'stackFrames': ?stackFrames, 'stackTraceHashId': ?stackTraceHashId};
+    return {if (stackFrames != null) 'stackFrames': stackFrames, if (stackTraceHashId != null) 'stackTraceHashId': stackTraceHashId};
   }
 }
 
@@ -1008,9 +1008,9 @@ class TimeEvent {
     final messageEvent = this.messageEvent;
     final time = this.time;
     return {
-      'annotation': ?annotation,
-      'messageEvent': ?messageEvent,
-      'time': ?time,
+      if (annotation != null) 'annotation': annotation,
+      if (messageEvent != null) 'messageEvent': messageEvent,
+      if (time != null) 'time': time,
     };
   }
 }
@@ -1065,9 +1065,9 @@ class TimeEvents {
     final droppedMessageEventsCount = this.droppedMessageEventsCount;
     final timeEvent = this.timeEvent;
     return {
-      'droppedAnnotationsCount': ?droppedAnnotationsCount,
-      'droppedMessageEventsCount': ?droppedMessageEventsCount,
-      'timeEvent': ?timeEvent,
+      if (droppedAnnotationsCount != null) 'droppedAnnotationsCount': droppedAnnotationsCount,
+      if (droppedMessageEventsCount != null) 'droppedMessageEventsCount': droppedMessageEventsCount,
+      if (timeEvent != null) 'timeEvent': timeEvent,
     };
   }
 }
@@ -1103,6 +1103,6 @@ class TruncatableString {
   core.Map<core.String, core.dynamic> toJson() {
     final truncatedByteCount = this.truncatedByteCount;
     final value = this.value;
-    return {'truncatedByteCount': ?truncatedByteCount, 'value': ?value};
+    return {if (truncatedByteCount != null) 'truncatedByteCount': truncatedByteCount, if (value != null) 'value': value};
   }
 }

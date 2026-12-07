@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Provides admission control and telemetry reporting for services integrated
@@ -119,7 +119,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -176,7 +176,7 @@ class ServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -238,10 +238,10 @@ class Api {
     final service = this.service;
     final version = this.version;
     return {
-      'operation': ?operation,
-      'protocol': ?protocol,
-      'service': ?service,
-      'version': ?version,
+      if (operation != null) 'operation': operation,
+      if (protocol != null) 'protocol': protocol,
+      if (service != null) 'service': service,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -361,14 +361,14 @@ class AttributeContext {
     final response = this.response;
     final source = this.source;
     return {
-      'api': ?api,
-      'destination': ?destination,
-      'extensions': ?extensions,
-      'origin': ?origin,
-      'request': ?request,
-      'resource': ?resource,
-      'response': ?response,
-      'source': ?source,
+      if (api != null) 'api': api,
+      if (destination != null) 'destination': destination,
+      if (extensions != null) 'extensions': extensions,
+      if (origin != null) 'origin': origin,
+      if (request != null) 'request': request,
+      if (resource != null) 'resource': resource,
+      if (response != null) 'response': response,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -481,13 +481,13 @@ class Auth {
     final presenter = this.presenter;
     final principal = this.principal;
     return {
-      'accessLevels': ?accessLevels,
-      'audiences': ?audiences,
-      'claims': ?claims,
-      'credentialId': ?credentialId,
-      'oauth': ?oauth,
-      'presenter': ?presenter,
-      'principal': ?principal,
+      if (accessLevels != null) 'accessLevels': accessLevels,
+      if (audiences != null) 'audiences': audiences,
+      if (claims != null) 'claims': claims,
+      if (credentialId != null) 'credentialId': credentialId,
+      if (oauth != null) 'oauth': oauth,
+      if (presenter != null) 'presenter': presenter,
+      if (principal != null) 'principal': principal,
     };
   }
 }
@@ -543,10 +543,10 @@ class CheckRequest {
     final resources = this.resources;
     final serviceConfigId = this.serviceConfigId;
     return {
-      'attributes': ?attributes,
-      'flags': ?flags,
-      'resources': ?resources,
-      'serviceConfigId': ?serviceConfigId,
+      if (attributes != null) 'attributes': attributes,
+      if (flags != null) 'flags': flags,
+      if (resources != null) 'resources': resources,
+      if (serviceConfigId != null) 'serviceConfigId': serviceConfigId,
     };
   }
 }
@@ -592,9 +592,9 @@ class CheckResponse {
     final headers = this.headers;
     final status = this.status;
     return {
-      'dynamicMetadata': ?dynamicMetadata,
-      'headers': ?headers,
-      'status': ?status,
+      if (dynamicMetadata != null) 'dynamicMetadata': dynamicMetadata,
+      if (headers != null) 'headers': headers,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -616,7 +616,7 @@ class Oauth {
 
   core.Map<core.String, core.dynamic> toJson() {
     final clientId = this.clientId;
-    return {'clientId': ?clientId};
+    return {if (clientId != null) 'clientId': clientId};
   }
 }
 
@@ -668,11 +668,11 @@ class Peer {
     final principal = this.principal;
     final regionCode = this.regionCode;
     return {
-      'ip': ?ip,
-      'labels': ?labels,
-      'port': ?port,
-      'principal': ?principal,
-      'regionCode': ?regionCode,
+      if (ip != null) 'ip': ip,
+      if (labels != null) 'labels': labels,
+      if (port != null) 'port': port,
+      if (principal != null) 'principal': principal,
+      if (regionCode != null) 'regionCode': regionCode,
     };
   }
 }
@@ -709,7 +709,7 @@ class ReportRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final operations = this.operations;
     final serviceConfigId = this.serviceConfigId;
-    return {'operations': ?operations, 'serviceConfigId': ?serviceConfigId};
+    return {if (operations != null) 'operations': operations, if (serviceConfigId != null) 'serviceConfigId': serviceConfigId};
   }
 }
 
@@ -734,7 +734,7 @@ class ReportResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final extensions = this.extensions;
-    return {'extensions': ?extensions};
+    return {if (extensions != null) 'extensions': extensions};
   }
 }
 
@@ -864,19 +864,19 @@ class Request {
     final size = this.size;
     final time = this.time;
     return {
-      'auth': ?auth,
-      'headers': ?headers,
-      'host': ?host,
-      'id': ?id,
-      'method': ?method,
-      'origin': ?origin,
-      'path': ?path,
-      'protocol': ?protocol,
-      'query': ?query,
-      'reason': ?reason,
-      'scheme': ?scheme,
-      'size': ?size,
-      'time': ?time,
+      if (auth != null) 'auth': auth,
+      if (headers != null) 'headers': headers,
+      if (host != null) 'host': host,
+      if (id != null) 'id': id,
+      if (method != null) 'method': method,
+      if (origin != null) 'origin': origin,
+      if (path != null) 'path': path,
+      if (protocol != null) 'protocol': protocol,
+      if (query != null) 'query': query,
+      if (reason != null) 'reason': reason,
+      if (scheme != null) 'scheme': scheme,
+      if (size != null) 'size': size,
+      if (time != null) 'time': time,
     };
   }
 }
@@ -1032,18 +1032,18 @@ class Resource {
     final uid = this.uid;
     final updateTime = this.updateTime;
     return {
-      'annotations': ?annotations,
-      'createTime': ?createTime,
-      'deleteTime': ?deleteTime,
-      'displayName': ?displayName,
-      'etag': ?etag,
-      'labels': ?labels,
-      'location': ?location,
-      'name': ?name,
-      'service': ?service,
-      'type': ?type,
-      'uid': ?uid,
-      'updateTime': ?updateTime,
+      if (annotations != null) 'annotations': annotations,
+      if (createTime != null) 'createTime': createTime,
+      if (deleteTime != null) 'deleteTime': deleteTime,
+      if (displayName != null) 'displayName': displayName,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (location != null) 'location': location,
+      if (name != null) 'name': name,
+      if (service != null) 'service': service,
+      if (type != null) 'type': type,
+      if (uid != null) 'uid': uid,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -1103,11 +1103,11 @@ class ResourceInfo {
     final permission = this.permission;
     final type = this.type;
     return {
-      'container': ?container,
-      'location': ?location,
-      'name': ?name,
-      'permission': ?permission,
-      'type': ?type,
+      if (container != null) 'container': container,
+      if (location != null) 'location': location,
+      if (name != null) 'name': name,
+      if (permission != null) 'permission': permission,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -1168,11 +1168,11 @@ class Response {
     final size = this.size;
     final time = this.time;
     return {
-      'backendLatency': ?backendLatency,
-      'code': ?code,
-      'headers': ?headers,
-      'size': ?size,
-      'time': ?time,
+      if (backendLatency != null) 'backendLatency': backendLatency,
+      if (code != null) 'code': code,
+      if (headers != null) 'headers': headers,
+      if (size != null) 'size': size,
+      if (time != null) 'time': time,
     };
   }
 }

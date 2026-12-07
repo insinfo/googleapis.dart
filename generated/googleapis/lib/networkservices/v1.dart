@@ -59,13 +59,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 class NetworkServicesApi {
@@ -175,7 +175,7 @@ class ProjectsLocationsResource {
   /// this method will complete with the same error.
   async.Future<Location> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -238,11 +238,11 @@ class ProjectsLocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extraLocationTypes': ?extraLocationTypes,
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extraLocationTypes != null) 'extraLocationTypes': extraLocationTypes,
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/locations';
@@ -296,10 +296,8 @@ class ProjectsLocationsAgentConnectivityTemplatesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'agentConnectivityTemplateId': ?agentConnectivityTemplateId == null
-          ? null
-          : [agentConnectivityTemplateId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (agentConnectivityTemplateId != null) 'agentConnectivityTemplateId': [agentConnectivityTemplateId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -342,8 +340,8 @@ class ProjectsLocationsAgentConnectivityTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -381,7 +379,7 @@ class ProjectsLocationsAgentConnectivityTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -435,12 +433,10 @@ class ProjectsLocationsAgentConnectivityTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -492,8 +488,8 @@ class ProjectsLocationsAgentConnectivityTemplatesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -545,8 +541,8 @@ class ProjectsLocationsAgentGatewaysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'agentGatewayId': ?agentGatewayId == null ? null : [agentGatewayId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (agentGatewayId != null) 'agentGatewayId': [agentGatewayId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/agentGateways';
@@ -587,8 +583,8 @@ class ProjectsLocationsAgentGatewaysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -625,7 +621,7 @@ class ProjectsLocationsAgentGatewaysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -682,13 +678,11 @@ class ProjectsLocationsAgentGatewaysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/agentGateways';
@@ -738,8 +732,8 @@ class ProjectsLocationsAgentGatewaysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -803,9 +797,9 @@ class ProjectsLocationsAuthzExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'authzExtensionId': ?authzExtensionId == null ? null : [authzExtensionId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (authzExtensionId != null) 'authzExtensionId': [authzExtensionId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/authzExtensions';
@@ -856,8 +850,8 @@ class ProjectsLocationsAuthzExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -895,7 +889,7 @@ class ProjectsLocationsAuthzExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -949,11 +943,11 @@ class ProjectsLocationsAuthzExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/authzExtensions';
@@ -1016,9 +1010,9 @@ class ProjectsLocationsAuthzExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1081,10 +1075,8 @@ class ProjectsLocationsEdgeCacheKeysetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1130,7 +1122,7 @@ class ProjectsLocationsEdgeCacheKeysetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1179,7 +1171,7 @@ class ProjectsLocationsEdgeCacheKeysetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1245,10 +1237,8 @@ class ProjectsLocationsEdgeCacheOriginsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1294,7 +1284,7 @@ class ProjectsLocationsEdgeCacheOriginsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1343,7 +1333,7 @@ class ProjectsLocationsEdgeCacheOriginsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1409,10 +1399,8 @@ class ProjectsLocationsEdgeCacheServicesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'options.requestedPolicyVersion': ?options_requestedPolicyVersion == null
-          ? null
-          : ['${options_requestedPolicyVersion}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (options_requestedPolicyVersion != null) 'options.requestedPolicyVersion': ['${options_requestedPolicyVersion}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':getIamPolicy';
@@ -1458,7 +1446,7 @@ class ProjectsLocationsEdgeCacheServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$resource') + ':setIamPolicy';
@@ -1507,7 +1495,7 @@ class ProjectsLocationsEdgeCacheServicesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1562,8 +1550,8 @@ class ProjectsLocationsEndpointPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'endpointPolicyId': ?endpointPolicyId == null ? null : [endpointPolicyId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (endpointPolicyId != null) 'endpointPolicyId': [endpointPolicyId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/endpointPolicies';
@@ -1601,7 +1589,7 @@ class ProjectsLocationsEndpointPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1638,7 +1626,7 @@ class ProjectsLocationsEndpointPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1691,12 +1679,10 @@ class ProjectsLocationsEndpointPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/endpointPolicies';
@@ -1747,8 +1733,8 @@ class ProjectsLocationsEndpointPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1800,10 +1786,8 @@ class ProjectsLocationsExtensionBindingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'extensionBindingId': ?extensionBindingId == null
-          ? null
-          : [extensionBindingId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (extensionBindingId != null) 'extensionBindingId': [extensionBindingId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/extensionBindings';
@@ -1845,8 +1829,8 @@ class ProjectsLocationsExtensionBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1884,7 +1868,7 @@ class ProjectsLocationsExtensionBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -1933,9 +1917,9 @@ class ProjectsLocationsExtensionBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/extensionBindings';
@@ -1986,8 +1970,8 @@ class ProjectsLocationsExtensionBindingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2041,8 +2025,8 @@ class ProjectsLocationsGatewaysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'gatewayId': ?gatewayId == null ? null : [gatewayId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (gatewayId != null) 'gatewayId': [gatewayId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/gateways';
@@ -2080,7 +2064,7 @@ class ProjectsLocationsGatewaysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2114,7 +2098,7 @@ class ProjectsLocationsGatewaysResource {
   /// this method will complete with the same error.
   async.Future<Gateway> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2158,9 +2142,9 @@ class ProjectsLocationsGatewaysResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/gateways';
@@ -2210,8 +2194,8 @@ class ProjectsLocationsGatewaysResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2256,7 +2240,7 @@ class ProjectsLocationsGatewaysRouteViewsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2304,9 +2288,9 @@ class ProjectsLocationsGatewaysRouteViewsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/routeViews';
@@ -2359,8 +2343,8 @@ class ProjectsLocationsGrpcRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'grpcRouteId': ?grpcRouteId == null ? null : [grpcRouteId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (grpcRouteId != null) 'grpcRouteId': [grpcRouteId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/grpcRoutes';
@@ -2398,7 +2382,7 @@ class ProjectsLocationsGrpcRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2432,7 +2416,7 @@ class ProjectsLocationsGrpcRoutesResource {
   /// this method will complete with the same error.
   async.Future<GrpcRoute> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2481,12 +2465,10 @@ class ProjectsLocationsGrpcRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/grpcRoutes';
@@ -2536,8 +2518,8 @@ class ProjectsLocationsGrpcRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2592,9 +2574,9 @@ class ProjectsLocationsHttpRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'httpRouteId': ?httpRouteId == null ? null : [httpRouteId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (httpRouteId != null) 'httpRouteId': [httpRouteId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/httpRoutes';
@@ -2632,7 +2614,7 @@ class ProjectsLocationsHttpRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2666,7 +2648,7 @@ class ProjectsLocationsHttpRoutesResource {
   /// this method will complete with the same error.
   async.Future<HttpRoute> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2718,13 +2700,11 @@ class ProjectsLocationsHttpRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/httpRoutes';
@@ -2774,8 +2754,8 @@ class ProjectsLocationsHttpRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2839,11 +2819,9 @@ class ProjectsLocationsLbEdgeExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'lbEdgeExtensionId': ?lbEdgeExtensionId == null
-          ? null
-          : [lbEdgeExtensionId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (lbEdgeExtensionId != null) 'lbEdgeExtensionId': [lbEdgeExtensionId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/lbEdgeExtensions';
@@ -2894,8 +2872,8 @@ class ProjectsLocationsLbEdgeExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2933,7 +2911,7 @@ class ProjectsLocationsLbEdgeExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -2987,11 +2965,11 @@ class ProjectsLocationsLbEdgeExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/lbEdgeExtensions';
@@ -3054,9 +3032,9 @@ class ProjectsLocationsLbEdgeExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3120,11 +3098,9 @@ class ProjectsLocationsLbRouteExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'lbRouteExtensionId': ?lbRouteExtensionId == null
-          ? null
-          : [lbRouteExtensionId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (lbRouteExtensionId != null) 'lbRouteExtensionId': [lbRouteExtensionId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/lbRouteExtensions';
@@ -3175,8 +3151,8 @@ class ProjectsLocationsLbRouteExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3214,7 +3190,7 @@ class ProjectsLocationsLbRouteExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3268,11 +3244,11 @@ class ProjectsLocationsLbRouteExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/lbRouteExtensions';
@@ -3335,9 +3311,9 @@ class ProjectsLocationsLbRouteExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3402,11 +3378,9 @@ class ProjectsLocationsLbTrafficExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'lbTrafficExtensionId': ?lbTrafficExtensionId == null
-          ? null
-          : [lbTrafficExtensionId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (lbTrafficExtensionId != null) 'lbTrafficExtensionId': [lbTrafficExtensionId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3458,8 +3432,8 @@ class ProjectsLocationsLbTrafficExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3497,7 +3471,7 @@ class ProjectsLocationsLbTrafficExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3551,11 +3525,11 @@ class ProjectsLocationsLbTrafficExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -3619,9 +3593,9 @@ class ProjectsLocationsLbTrafficExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3675,8 +3649,8 @@ class ProjectsLocationsMeshesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'meshId': ?meshId == null ? null : [meshId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (meshId != null) 'meshId': [meshId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/meshes';
@@ -3714,7 +3688,7 @@ class ProjectsLocationsMeshesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3748,7 +3722,7 @@ class ProjectsLocationsMeshesResource {
   /// this method will complete with the same error.
   async.Future<Mesh> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3797,12 +3771,10 @@ class ProjectsLocationsMeshesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/meshes';
@@ -3852,8 +3824,8 @@ class ProjectsLocationsMeshesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3898,7 +3870,7 @@ class ProjectsLocationsMeshesRouteViewsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -3945,9 +3917,9 @@ class ProjectsLocationsMeshesRouteViewsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/routeViews';
@@ -4018,11 +3990,9 @@ class ProjectsLocationsMulticastConsumerAssociationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'multicastConsumerAssociationId': ?multicastConsumerAssociationId == null
-          ? null
-          : [multicastConsumerAssociationId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (multicastConsumerAssociationId != null) 'multicastConsumerAssociationId': [multicastConsumerAssociationId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4077,8 +4047,8 @@ class ProjectsLocationsMulticastConsumerAssociationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4116,7 +4086,7 @@ class ProjectsLocationsMulticastConsumerAssociationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4176,11 +4146,11 @@ class ProjectsLocationsMulticastConsumerAssociationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4248,9 +4218,9 @@ class ProjectsLocationsMulticastConsumerAssociationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4320,12 +4290,9 @@ class ProjectsLocationsMulticastGroupConsumerActivationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'multicastGroupConsumerActivationId':
-          ?multicastGroupConsumerActivationId == null
-          ? null
-          : [multicastGroupConsumerActivationId],
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (multicastGroupConsumerActivationId != null) 'multicastGroupConsumerActivationId': [multicastGroupConsumerActivationId],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4380,8 +4347,8 @@ class ProjectsLocationsMulticastGroupConsumerActivationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4419,7 +4386,7 @@ class ProjectsLocationsMulticastGroupConsumerActivationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4480,11 +4447,11 @@ class ProjectsLocationsMulticastGroupConsumerActivationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -4552,9 +4519,9 @@ class ProjectsLocationsMulticastGroupConsumerActivationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4611,7 +4578,7 @@ class ProjectsLocationsOperationsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + ':cancel';
@@ -4649,7 +4616,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4685,7 +4652,7 @@ class ProjectsLocationsOperationsResource {
   /// this method will complete with the same error.
   async.Future<Operation> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4740,13 +4707,11 @@ class ProjectsLocationsOperationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name') + '/operations';
@@ -4800,10 +4765,8 @@ class ProjectsLocationsProducerExtensionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'producerExtensionId': ?producerExtensionId == null
-          ? null
-          : [producerExtensionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (producerExtensionId != null) 'producerExtensionId': [producerExtensionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/producerExtensions';
@@ -4845,8 +4808,8 @@ class ProjectsLocationsProducerExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'etag': ?etag == null ? null : [etag],
-      'fields': ?$fields == null ? null : [$fields],
+      if (etag != null) 'etag': [etag],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4884,7 +4847,7 @@ class ProjectsLocationsProducerExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -4933,9 +4896,9 @@ class ProjectsLocationsProducerExtensionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/producerExtensions';
@@ -5000,9 +4963,9 @@ class ProjectsLocationsServiceBindingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'serviceBindingId': ?serviceBindingId == null ? null : [serviceBindingId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (serviceBindingId != null) 'serviceBindingId': [serviceBindingId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/serviceBindings';
@@ -5052,8 +5015,8 @@ class ProjectsLocationsServiceBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5090,7 +5053,7 @@ class ProjectsLocationsServiceBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5137,9 +5100,9 @@ class ProjectsLocationsServiceBindingsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/serviceBindings';
@@ -5201,9 +5164,9 @@ class ProjectsLocationsServiceBindingsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'requestId': ?requestId == null ? null : [requestId],
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (requestId != null) 'requestId': [requestId],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5257,10 +5220,8 @@ class ProjectsLocationsServiceLbPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'serviceLbPolicyId': ?serviceLbPolicyId == null
-          ? null
-          : [serviceLbPolicyId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (serviceLbPolicyId != null) 'serviceLbPolicyId': [serviceLbPolicyId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/serviceLbPolicies';
@@ -5298,7 +5259,7 @@ class ProjectsLocationsServiceLbPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5335,7 +5296,7 @@ class ProjectsLocationsServiceLbPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5383,9 +5344,9 @@ class ProjectsLocationsServiceLbPoliciesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/serviceLbPolicies';
@@ -5436,8 +5397,8 @@ class ProjectsLocationsServiceLbPoliciesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5489,8 +5450,8 @@ class ProjectsLocationsTcpRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'tcpRouteId': ?tcpRouteId == null ? null : [tcpRouteId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (tcpRouteId != null) 'tcpRouteId': [tcpRouteId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/tcpRoutes';
@@ -5528,7 +5489,7 @@ class ProjectsLocationsTcpRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5562,7 +5523,7 @@ class ProjectsLocationsTcpRoutesResource {
   /// this method will complete with the same error.
   async.Future<TcpRoute> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5611,12 +5572,10 @@ class ProjectsLocationsTcpRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/tcpRoutes';
@@ -5666,8 +5625,8 @@ class ProjectsLocationsTcpRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5719,8 +5678,8 @@ class ProjectsLocationsTlsRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'tlsRouteId': ?tlsRouteId == null ? null : [tlsRouteId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (tlsRouteId != null) 'tlsRouteId': [tlsRouteId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/tlsRoutes';
@@ -5758,7 +5717,7 @@ class ProjectsLocationsTlsRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5792,7 +5751,7 @@ class ProjectsLocationsTlsRoutesResource {
   /// this method will complete with the same error.
   async.Future<TlsRoute> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5841,12 +5800,10 @@ class ProjectsLocationsTlsRoutesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'returnPartialSuccess': ?returnPartialSuccess == null
-          ? null
-          : ['${returnPartialSuccess}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if (returnPartialSuccess != null) 'returnPartialSuccess': ['${returnPartialSuccess}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/tlsRoutes';
@@ -5896,8 +5853,8 @@ class ProjectsLocationsTlsRoutesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -5952,8 +5909,8 @@ class ProjectsLocationsWasmPluginsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'wasmPluginId': ?wasmPluginId == null ? null : [wasmPluginId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (wasmPluginId != null) 'wasmPluginId': [wasmPluginId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/wasmPlugins';
@@ -5992,7 +5949,7 @@ class ProjectsLocationsWasmPluginsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -6042,8 +5999,8 @@ class ProjectsLocationsWasmPluginsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'view': ?view == null ? null : [view],
-      'fields': ?$fields == null ? null : [$fields],
+      if (view != null) 'view': [view],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -6092,9 +6049,9 @@ class ProjectsLocationsWasmPluginsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/wasmPlugins';
@@ -6148,8 +6105,8 @@ class ProjectsLocationsWasmPluginsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'updateMask': ?updateMask == null ? null : [updateMask],
-      'fields': ?$fields == null ? null : [$fields],
+      if (updateMask != null) 'updateMask': [updateMask],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -6204,10 +6161,8 @@ class ProjectsLocationsWasmPluginsVersionsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'wasmPluginVersionId': ?wasmPluginVersionId == null
-          ? null
-          : [wasmPluginVersionId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (wasmPluginVersionId != null) 'wasmPluginVersionId': [wasmPluginVersionId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -6246,7 +6201,7 @@ class ProjectsLocationsWasmPluginsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -6284,7 +6239,7 @@ class ProjectsLocationsWasmPluginsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -6336,9 +6291,9 @@ class ProjectsLocationsWasmPluginsVersionsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/versions';
@@ -6491,17 +6446,17 @@ class AgentConnectivityTemplate {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'accessPath': ?accessPath,
-      'accessTypes': ?accessTypes,
-      'agentCompute': ?agentCompute,
-      'createTime': ?createTime,
-      'deploymentModel': ?deploymentModel,
-      'description': ?description,
-      'egressNetworkConfig': ?egressNetworkConfig,
-      'etag': ?etag,
-      'labels': ?labels,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (accessPath != null) 'accessPath': accessPath,
+      if (accessTypes != null) 'accessTypes': accessTypes,
+      if (agentCompute != null) 'agentCompute': agentCompute,
+      if (createTime != null) 'createTime': createTime,
+      if (deploymentModel != null) 'deploymentModel': deploymentModel,
+      if (description != null) 'description': description,
+      if (egressNetworkConfig != null) 'egressNetworkConfig': egressNetworkConfig,
+      if (etag != null) 'etag': etag,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -6662,19 +6617,19 @@ class AgentGateway {
     final selfManaged = this.selfManaged;
     final updateTime = this.updateTime;
     return {
-      'agentConnectivityTemplate': ?agentConnectivityTemplate,
-      'agentGatewayCard': ?agentGatewayCard,
-      'createTime': ?createTime,
-      'description': ?description,
-      'etag': ?etag,
-      'googleManaged': ?googleManaged,
-      'labels': ?labels,
-      'name': ?name,
-      'networkConfig': ?networkConfig,
-      'protocols': ?protocols,
-      'registries': ?registries,
-      'selfManaged': ?selfManaged,
-      'updateTime': ?updateTime,
+      if (agentConnectivityTemplate != null) 'agentConnectivityTemplate': agentConnectivityTemplate,
+      if (agentGatewayCard != null) 'agentGatewayCard': agentGatewayCard,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (googleManaged != null) 'googleManaged': googleManaged,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (networkConfig != null) 'networkConfig': networkConfig,
+      if (protocols != null) 'protocols': protocols,
+      if (registries != null) 'registries': registries,
+      if (selfManaged != null) 'selfManaged': selfManaged,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -6718,9 +6673,9 @@ class AgentGatewayAgentGatewayOutputCard {
     final serviceExtensionsServiceAccount =
         this.serviceExtensionsServiceAccount;
     return {
-      'mtlsEndpoint': ?mtlsEndpoint,
-      'rootCertificates': ?rootCertificates,
-      'serviceExtensionsServiceAccount': ?serviceExtensionsServiceAccount,
+      if (mtlsEndpoint != null) 'mtlsEndpoint': mtlsEndpoint,
+      if (rootCertificates != null) 'rootCertificates': rootCertificates,
+      if (serviceExtensionsServiceAccount != null) 'serviceExtensionsServiceAccount': serviceExtensionsServiceAccount,
     };
   }
 }
@@ -6746,7 +6701,7 @@ class AgentGatewayGoogleManaged {
 
   core.Map<core.String, core.dynamic> toJson() {
     final governedAccessPath = this.governedAccessPath;
-    return {'governedAccessPath': ?governedAccessPath};
+    return {if (governedAccessPath != null) 'governedAccessPath': governedAccessPath};
   }
 }
 
@@ -6784,7 +6739,7 @@ class AgentGatewayNetworkConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final dnsPeeringConfig = this.dnsPeeringConfig;
     final egress = this.egress;
-    return {'dnsPeeringConfig': ?dnsPeeringConfig, 'egress': ?egress};
+    return {if (dnsPeeringConfig != null) 'dnsPeeringConfig': dnsPeeringConfig, if (egress != null) 'egress': egress};
   }
 }
 
@@ -6832,9 +6787,9 @@ class AgentGatewayNetworkConfigDnsPeeringConfig {
     final targetNetwork = this.targetNetwork;
     final targetProject = this.targetProject;
     return {
-      'domains': ?domains,
-      'targetNetwork': ?targetNetwork,
-      'targetProject': ?targetProject,
+      if (domains != null) 'domains': domains,
+      if (targetNetwork != null) 'targetNetwork': targetNetwork,
+      if (targetProject != null) 'targetProject': targetProject,
     };
   }
 }
@@ -6853,7 +6808,7 @@ class AgentGatewayNetworkConfigEgress {
 
   core.Map<core.String, core.dynamic> toJson() {
     final networkAttachment = this.networkAttachment;
-    return {'networkAttachment': ?networkAttachment};
+    return {if (networkAttachment != null) 'networkAttachment': networkAttachment};
   }
 }
 
@@ -6887,7 +6842,7 @@ class AgentGatewaySelfManaged {
   core.Map<core.String, core.dynamic> toJson() {
     final resourceUri = this.resourceUri;
     final resourceUris = this.resourceUris;
-    return {'resourceUri': ?resourceUri, 'resourceUris': ?resourceUris};
+    return {if (resourceUri != null) 'resourceUri': resourceUri, if (resourceUris != null) 'resourceUris': resourceUris};
   }
 }
 
@@ -6935,7 +6890,7 @@ class AuditConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final auditLogConfigs = this.auditLogConfigs;
     final service = this.service;
-    return {'auditLogConfigs': ?auditLogConfigs, 'service': ?service};
+    return {if (auditLogConfigs != null) 'auditLogConfigs': auditLogConfigs, if (service != null) 'service': service};
   }
 }
 
@@ -7165,20 +7120,20 @@ class AuthzExtension {
     final updateTime = this.updateTime;
     final wireFormat = this.wireFormat;
     return {
-      'authority': ?authority,
-      'createTime': ?createTime,
-      'description': ?description,
-      'failOpen': ?failOpen,
-      'forwardAttributes': ?forwardAttributes,
-      'forwardHeaders': ?forwardHeaders,
-      'labels': ?labels,
-      'loadBalancingScheme': ?loadBalancingScheme,
-      'metadata': ?metadata,
-      'name': ?name,
-      'service': ?service,
-      'timeout': ?timeout,
-      'updateTime': ?updateTime,
-      'wireFormat': ?wireFormat,
+      if (authority != null) 'authority': authority,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (failOpen != null) 'failOpen': failOpen,
+      if (forwardAttributes != null) 'forwardAttributes': forwardAttributes,
+      if (forwardHeaders != null) 'forwardHeaders': forwardHeaders,
+      if (labels != null) 'labels': labels,
+      if (loadBalancingScheme != null) 'loadBalancingScheme': loadBalancingScheme,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (service != null) 'service': service,
+      if (timeout != null) 'timeout': timeout,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (wireFormat != null) 'wireFormat': wireFormat,
     };
   }
 }
@@ -7282,7 +7237,7 @@ class Binding {
     final condition = this.condition;
     final members = this.members;
     final role = this.role;
-    return {'condition': ?condition, 'members': ?members, 'role': ?role};
+    return {if (condition != null) 'condition': condition, if (members != null) 'members': members, if (role != null) 'role': role};
   }
 }
 
@@ -7329,9 +7284,9 @@ class DnsPeeringConfig {
     final domains = this.domains;
     final targetNetwork = this.targetNetwork;
     return {
-      'domain': ?domain,
-      'domains': ?domains,
-      'targetNetwork': ?targetNetwork,
+      if (domain != null) 'domain': domain,
+      if (domains != null) 'domains': domains,
+      if (targetNetwork != null) 'targetNetwork': targetNetwork,
     };
   }
 }
@@ -7411,11 +7366,11 @@ class EgressNetworkConfig {
     final trustConfig = this.trustConfig;
     final vpcEgress = this.vpcEgress;
     return {
-      'dnsPeeringConfig': ?dnsPeeringConfig,
-      'networkAttachment': ?networkAttachment,
-      'tlsConfig': ?tlsConfig,
-      'trustConfig': ?trustConfig,
-      'vpcEgress': ?vpcEgress,
+      if (dnsPeeringConfig != null) 'dnsPeeringConfig': dnsPeeringConfig,
+      if (networkAttachment != null) 'networkAttachment': networkAttachment,
+      if (tlsConfig != null) 'tlsConfig': tlsConfig,
+      if (trustConfig != null) 'trustConfig': trustConfig,
+      if (vpcEgress != null) 'vpcEgress': vpcEgress,
     };
   }
 }
@@ -7452,7 +7407,7 @@ class EgressNetworkConfigTlsConfig {
   core.Map<core.String, core.dynamic> toJson() {
     final additionalRoots = this.additionalRoots;
     final trustConfig = this.trustConfig;
-    return {'additionalRoots': ?additionalRoots, 'trustConfig': ?trustConfig};
+    return {if (additionalRoots != null) 'additionalRoots': additionalRoots, if (trustConfig != null) 'trustConfig': trustConfig};
   }
 }
 
@@ -7484,7 +7439,7 @@ class EndpointMatcher {
 
   core.Map<core.String, core.dynamic> toJson() {
     final metadataLabelMatcher = this.metadataLabelMatcher;
-    return {'metadataLabelMatcher': ?metadataLabelMatcher};
+    return {if (metadataLabelMatcher != null) 'metadataLabelMatcher': metadataLabelMatcher};
   }
 }
 
@@ -7544,8 +7499,8 @@ class EndpointMatcherMetadataLabelMatcher {
     final metadataLabelMatchCriteria = this.metadataLabelMatchCriteria;
     final metadataLabels = this.metadataLabels;
     return {
-      'metadataLabelMatchCriteria': ?metadataLabelMatchCriteria,
-      'metadataLabels': ?metadataLabels,
+      if (metadataLabelMatchCriteria != null) 'metadataLabelMatchCriteria': metadataLabelMatchCriteria,
+      if (metadataLabels != null) 'metadataLabels': metadataLabels,
     };
   }
 }
@@ -7577,7 +7532,7 @@ class EndpointMatcherMetadataLabelMatcherMetadataLabels {
   core.Map<core.String, core.dynamic> toJson() {
     final labelName = this.labelName;
     final labelValue = this.labelValue;
-    return {'labelName': ?labelName, 'labelValue': ?labelValue};
+    return {if (labelName != null) 'labelName': labelName, if (labelValue != null) 'labelValue': labelValue};
   }
 }
 
@@ -7727,17 +7682,17 @@ class EndpointPolicy {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'authorizationPolicy': ?authorizationPolicy,
-      'clientTlsPolicy': ?clientTlsPolicy,
-      'createTime': ?createTime,
-      'description': ?description,
-      'endpointMatcher': ?endpointMatcher,
-      'labels': ?labels,
-      'name': ?name,
-      'serverTlsPolicy': ?serverTlsPolicy,
-      'trafficPortSelector': ?trafficPortSelector,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (authorizationPolicy != null) 'authorizationPolicy': authorizationPolicy,
+      if (clientTlsPolicy != null) 'clientTlsPolicy': clientTlsPolicy,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (endpointMatcher != null) 'endpointMatcher': endpointMatcher,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (serverTlsPolicy != null) 'serverTlsPolicy': serverTlsPolicy,
+      if (trafficPortSelector != null) 'trafficPortSelector': trafficPortSelector,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7911,18 +7866,18 @@ class ExtensionBinding {
     final target = this.target;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'etag': ?etag,
-      'failOpen': ?failOpen,
-      'labels': ?labels,
-      'matchConditions': ?matchConditions,
-      'name': ?name,
-      'priority': ?priority,
-      'producerExtension': ?producerExtension,
-      'producerMetadata': ?producerMetadata,
-      'target': ?target,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (failOpen != null) 'failOpen': failOpen,
+      if (labels != null) 'labels': labels,
+      if (matchConditions != null) 'matchConditions': matchConditions,
+      if (name != null) 'name': name,
+      if (priority != null) 'priority': priority,
+      if (producerExtension != null) 'producerExtension': producerExtension,
+      if (producerMetadata != null) 'producerMetadata': producerMetadata,
+      if (target != null) 'target': target,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -7950,7 +7905,7 @@ class ExtensionBindingMatchCondition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final to = this.to;
-    return {'to': ?to};
+    return {if (to != null) 'to': to};
   }
 }
 
@@ -7981,7 +7936,7 @@ class ExtensionBindingMatchConditionHeaderMatch {
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
     final value = this.value;
-    return {'name': ?name, 'value': ?value};
+    return {if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -8051,11 +8006,11 @@ class ExtensionBindingMatchConditionStringMatch {
     final prefix = this.prefix;
     final suffix = this.suffix;
     return {
-      'contains': ?contains,
-      'exact': ?exact,
-      'ignoreCase': ?ignoreCase,
-      'prefix': ?prefix,
-      'suffix': ?suffix,
+      if (contains != null) 'contains': contains,
+      if (exact != null) 'exact': exact,
+      if (ignoreCase != null) 'ignoreCase': ignoreCase,
+      if (prefix != null) 'prefix': prefix,
+      if (suffix != null) 'suffix': suffix,
     };
   }
 }
@@ -8101,7 +8056,7 @@ class ExtensionBindingMatchConditionTo {
   core.Map<core.String, core.dynamic> toJson() {
     final destination = this.destination;
     final notDestination = this.notDestination;
-    return {'destination': ?destination, 'notDestination': ?notDestination};
+    return {if (destination != null) 'destination': destination, if (notDestination != null) 'notDestination': notDestination};
   }
 }
 
@@ -8185,10 +8140,10 @@ class ExtensionBindingMatchConditionToDestination {
     final paths = this.paths;
     final resources = this.resources;
     return {
-      'headerSet': ?headerSet,
-      'hosts': ?hosts,
-      'paths': ?paths,
-      'resources': ?resources,
+      if (headerSet != null) 'headerSet': headerSet,
+      if (hosts != null) 'hosts': hosts,
+      if (paths != null) 'paths': paths,
+      if (resources != null) 'resources': resources,
     };
   }
 }
@@ -8219,7 +8174,7 @@ class ExtensionBindingMatchConditionToDestinationHeaderSet {
 
   core.Map<core.String, core.dynamic> toJson() {
     final headers = this.headers;
-    return {'headers': ?headers};
+    return {if (headers != null) 'headers': headers};
   }
 }
 
@@ -8260,7 +8215,7 @@ class ExtensionBindingTarget {
   core.Map<core.String, core.dynamic> toJson() {
     final resources = this.resources;
     final scope = this.scope;
-    return {'resources': ?resources, 'scope': ?scope};
+    return {if (resources != null) 'resources': resources, if (scope != null) 'scope': scope};
   }
 }
 
@@ -8297,7 +8252,7 @@ class ExtensionBindingTargetScope {
   core.Map<core.String, core.dynamic> toJson() {
     final parent = this.parent;
     final resourceTypes = this.resourceTypes;
-    return {'parent': ?parent, 'resourceTypes': ?resourceTypes};
+    return {if (parent != null) 'parent': parent, if (resourceTypes != null) 'resourceTypes': resourceTypes};
   }
 }
 
@@ -8353,9 +8308,9 @@ class ExtensionChain {
     final matchCondition = this.matchCondition;
     final name = this.name;
     return {
-      'extensions': ?extensions,
-      'matchCondition': ?matchCondition,
-      'name': ?name,
+      if (extensions != null) 'extensions': extensions,
+      if (matchCondition != null) 'matchCondition': matchCondition,
+      if (name != null) 'name': name,
     };
   }
 }
@@ -8612,18 +8567,18 @@ class ExtensionChainExtension {
     final supportedEvents = this.supportedEvents;
     final timeout = this.timeout;
     return {
-      'authority': ?authority,
-      'failOpen': ?failOpen,
-      'forwardAttributes': ?forwardAttributes,
-      'forwardHeaders': ?forwardHeaders,
-      'metadata': ?metadata,
-      'name': ?name,
-      'observabilityMode': ?observabilityMode,
-      'requestBodySendMode': ?requestBodySendMode,
-      'responseBodySendMode': ?responseBodySendMode,
-      'service': ?service,
-      'supportedEvents': ?supportedEvents,
-      'timeout': ?timeout,
+      if (authority != null) 'authority': authority,
+      if (failOpen != null) 'failOpen': failOpen,
+      if (forwardAttributes != null) 'forwardAttributes': forwardAttributes,
+      if (forwardHeaders != null) 'forwardHeaders': forwardHeaders,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (observabilityMode != null) 'observabilityMode': observabilityMode,
+      if (requestBodySendMode != null) 'requestBodySendMode': requestBodySendMode,
+      if (responseBodySendMode != null) 'responseBodySendMode': responseBodySendMode,
+      if (service != null) 'service': service,
+      if (supportedEvents != null) 'supportedEvents': supportedEvents,
+      if (timeout != null) 'timeout': timeout,
     };
   }
 }
@@ -8646,7 +8601,7 @@ class ExtensionChainMatchCondition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final celExpression = this.celExpression;
-    return {'celExpression': ?celExpression};
+    return {if (celExpression != null) 'celExpression': celExpression};
   }
 }
 
@@ -8917,26 +8872,26 @@ class Gateway {
     final type = this.type;
     final updateTime = this.updateTime;
     return {
-      'addresses': ?addresses,
-      'allPorts': ?allPorts,
-      'allowGlobalAccess': ?allowGlobalAccess,
-      'certificateUrls': ?certificateUrls,
-      'createTime': ?createTime,
-      'description': ?description,
-      'envoyHeaders': ?envoyHeaders,
-      'gatewaySecurityPolicy': ?gatewaySecurityPolicy,
-      'ipVersion': ?ipVersion,
-      'labels': ?labels,
-      'name': ?name,
-      'network': ?network,
-      'ports': ?ports,
-      'routingMode': ?routingMode,
-      'scope': ?scope,
-      'selfLink': ?selfLink,
-      'serverTlsPolicy': ?serverTlsPolicy,
-      'subnetwork': ?subnetwork,
-      'type': ?type,
-      'updateTime': ?updateTime,
+      if (addresses != null) 'addresses': addresses,
+      if (allPorts != null) 'allPorts': allPorts,
+      if (allowGlobalAccess != null) 'allowGlobalAccess': allowGlobalAccess,
+      if (certificateUrls != null) 'certificateUrls': certificateUrls,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (envoyHeaders != null) 'envoyHeaders': envoyHeaders,
+      if (gatewaySecurityPolicy != null) 'gatewaySecurityPolicy': gatewaySecurityPolicy,
+      if (ipVersion != null) 'ipVersion': ipVersion,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (network != null) 'network': network,
+      if (ports != null) 'ports': ports,
+      if (routingMode != null) 'routingMode': routingMode,
+      if (scope != null) 'scope': scope,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (serverTlsPolicy != null) 'serverTlsPolicy': serverTlsPolicy,
+      if (subnetwork != null) 'subnetwork': subnetwork,
+      if (type != null) 'type': type,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -8995,11 +8950,11 @@ class GatewayRouteView {
     final routeProjectNumber = this.routeProjectNumber;
     final routeType = this.routeType;
     return {
-      'name': ?name,
-      'routeId': ?routeId,
-      'routeLocation': ?routeLocation,
-      'routeProjectNumber': ?routeProjectNumber,
-      'routeType': ?routeType,
+      if (name != null) 'name': name,
+      if (routeId != null) 'routeId': routeId,
+      if (routeLocation != null) 'routeLocation': routeLocation,
+      if (routeProjectNumber != null) 'routeProjectNumber': routeProjectNumber,
+      if (routeType != null) 'routeType': routeType,
     };
   }
 }
@@ -9146,16 +9101,16 @@ class GrpcRoute {
     final selfLink = this.selfLink;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'gateways': ?gateways,
-      'hostnames': ?hostnames,
-      'labels': ?labels,
-      'meshes': ?meshes,
-      'name': ?name,
-      'rules': ?rules,
-      'selfLink': ?selfLink,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (gateways != null) 'gateways': gateways,
+      if (hostnames != null) 'hostnames': hostnames,
+      if (labels != null) 'labels': labels,
+      if (meshes != null) 'meshes': meshes,
+      if (name != null) 'name': name,
+      if (rules != null) 'rules': rules,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -9195,7 +9150,7 @@ class GrpcRouteDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final serviceName = this.serviceName;
     final weight = this.weight;
-    return {'serviceName': ?serviceName, 'weight': ?weight};
+    return {if (serviceName != null) 'serviceName': serviceName, if (weight != null) 'weight': weight};
   }
 }
 
@@ -9232,7 +9187,7 @@ class GrpcRouteFaultInjectionPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final abort = this.abort;
     final delay = this.delay;
-    return {'abort': ?abort, 'delay': ?delay};
+    return {if (abort != null) 'abort': abort, if (delay != null) 'delay': delay};
   }
 }
 
@@ -9281,7 +9236,7 @@ class GrpcRouteHeaderMatch {
     final key = this.key;
     final type = this.type;
     final value = this.value;
-    return {'key': ?key, 'type': ?type, 'value': ?value};
+    return {if (key != null) 'key': key, if (type != null) 'type': type, if (value != null) 'value': value};
   }
 }
 
@@ -9342,10 +9297,10 @@ class GrpcRouteMethodMatch {
     final grpcService = this.grpcService;
     final type = this.type;
     return {
-      'caseSensitive': ?caseSensitive,
-      'grpcMethod': ?grpcMethod,
-      'grpcService': ?grpcService,
-      'type': ?type,
+      if (caseSensitive != null) 'caseSensitive': caseSensitive,
+      if (grpcMethod != null) 'grpcMethod': grpcMethod,
+      if (grpcService != null) 'grpcService': grpcService,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -9387,7 +9342,7 @@ class GrpcRouteRetryPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final numRetries = this.numRetries;
     final retryConditions = this.retryConditions;
-    return {'numRetries': ?numRetries, 'retryConditions': ?retryConditions};
+    return {if (numRetries != null) 'numRetries': numRetries, if (retryConditions != null) 'retryConditions': retryConditions};
   }
 }
 
@@ -9489,12 +9444,12 @@ class GrpcRouteRouteAction {
     final statefulSessionAffinity = this.statefulSessionAffinity;
     final timeout = this.timeout;
     return {
-      'destinations': ?destinations,
-      'faultInjectionPolicy': ?faultInjectionPolicy,
-      'idleTimeout': ?idleTimeout,
-      'retryPolicy': ?retryPolicy,
-      'statefulSessionAffinity': ?statefulSessionAffinity,
-      'timeout': ?timeout,
+      if (destinations != null) 'destinations': destinations,
+      if (faultInjectionPolicy != null) 'faultInjectionPolicy': faultInjectionPolicy,
+      if (idleTimeout != null) 'idleTimeout': idleTimeout,
+      if (retryPolicy != null) 'retryPolicy': retryPolicy,
+      if (statefulSessionAffinity != null) 'statefulSessionAffinity': statefulSessionAffinity,
+      if (timeout != null) 'timeout': timeout,
     };
   }
 }
@@ -9536,7 +9491,7 @@ class GrpcRouteRouteMatch {
   core.Map<core.String, core.dynamic> toJson() {
     final headers = this.headers;
     final method = this.method;
-    return {'headers': ?headers, 'method': ?method};
+    return {if (headers != null) 'headers': headers, if (method != null) 'method': method};
   }
 }
 
@@ -9580,7 +9535,7 @@ class GrpcRouteRouteRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final matches = this.matches;
-    return {'action': ?action, 'matches': ?matches};
+    return {if (action != null) 'action': action, if (matches != null) 'matches': matches};
   }
 }
 
@@ -9734,16 +9689,16 @@ class HttpRoute {
     final selfLink = this.selfLink;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'gateways': ?gateways,
-      'hostnames': ?hostnames,
-      'labels': ?labels,
-      'meshes': ?meshes,
-      'name': ?name,
-      'rules': ?rules,
-      'selfLink': ?selfLink,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (gateways != null) 'gateways': gateways,
+      if (hostnames != null) 'hostnames': hostnames,
+      if (labels != null) 'labels': labels,
+      if (meshes != null) 'meshes': meshes,
+      if (name != null) 'name': name,
+      if (rules != null) 'rules': rules,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -9832,14 +9787,14 @@ class HttpRouteCorsPolicy {
     final exposeHeaders = this.exposeHeaders;
     final maxAge = this.maxAge;
     return {
-      'allowCredentials': ?allowCredentials,
-      'allowHeaders': ?allowHeaders,
-      'allowMethods': ?allowMethods,
-      'allowOriginRegexes': ?allowOriginRegexes,
-      'allowOrigins': ?allowOrigins,
-      'disabled': ?disabled,
-      'exposeHeaders': ?exposeHeaders,
-      'maxAge': ?maxAge,
+      if (allowCredentials != null) 'allowCredentials': allowCredentials,
+      if (allowHeaders != null) 'allowHeaders': allowHeaders,
+      if (allowMethods != null) 'allowMethods': allowMethods,
+      if (allowOriginRegexes != null) 'allowOriginRegexes': allowOriginRegexes,
+      if (allowOrigins != null) 'allowOrigins': allowOrigins,
+      if (disabled != null) 'disabled': disabled,
+      if (exposeHeaders != null) 'exposeHeaders': exposeHeaders,
+      if (maxAge != null) 'maxAge': maxAge,
     };
   }
 }
@@ -9913,10 +9868,10 @@ class HttpRouteDestination {
     final serviceName = this.serviceName;
     final weight = this.weight;
     return {
-      'requestHeaderModifier': ?requestHeaderModifier,
-      'responseHeaderModifier': ?responseHeaderModifier,
-      'serviceName': ?serviceName,
-      'weight': ?weight,
+      if (requestHeaderModifier != null) 'requestHeaderModifier': requestHeaderModifier,
+      if (responseHeaderModifier != null) 'responseHeaderModifier': responseHeaderModifier,
+      if (serviceName != null) 'serviceName': serviceName,
+      if (weight != null) 'weight': weight,
     };
   }
 }
@@ -9954,7 +9909,7 @@ class HttpRouteFaultInjectionPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final abort = this.abort;
     final delay = this.delay;
-    return {'abort': ?abort, 'delay': ?delay};
+    return {if (abort != null) 'abort': abort, if (delay != null) 'delay': delay};
   }
 }
 
@@ -10038,14 +9993,14 @@ class HttpRouteHeaderMatch {
     final regexMatch = this.regexMatch;
     final suffixMatch = this.suffixMatch;
     return {
-      'exactMatch': ?exactMatch,
-      'header': ?header,
-      'invertMatch': ?invertMatch,
-      'prefixMatch': ?prefixMatch,
-      'presentMatch': ?presentMatch,
-      'rangeMatch': ?rangeMatch,
-      'regexMatch': ?regexMatch,
-      'suffixMatch': ?suffixMatch,
+      if (exactMatch != null) 'exactMatch': exactMatch,
+      if (header != null) 'header': header,
+      if (invertMatch != null) 'invertMatch': invertMatch,
+      if (prefixMatch != null) 'prefixMatch': prefixMatch,
+      if (presentMatch != null) 'presentMatch': presentMatch,
+      if (rangeMatch != null) 'rangeMatch': rangeMatch,
+      if (regexMatch != null) 'regexMatch': regexMatch,
+      if (suffixMatch != null) 'suffixMatch': suffixMatch,
     };
   }
 }
@@ -10066,7 +10021,7 @@ class HttpRouteHeaderMatchIntegerRange {
   core.Map<core.String, core.dynamic> toJson() {
     final end = this.end;
     final start = this.start;
-    return {'end': ?end, 'start': ?start};
+    return {if (end != null) 'end': end, if (start != null) 'start': start};
   }
 }
 
@@ -10103,7 +10058,7 @@ class HttpRouteHeaderModifier {
     final add = this.add;
     final remove = this.remove;
     final set = this.set;
-    return {'add': ?add, 'remove': ?remove, 'set': ?set};
+    return {if (add != null) 'add': add, if (remove != null) 'remove': remove, if (set != null) 'set': set};
   }
 }
 
@@ -10152,9 +10107,9 @@ class HttpRouteHttpDirectResponse {
     final status = this.status;
     final stringBody = this.stringBody;
     return {
-      'bytesBody': ?bytesBody,
-      'status': ?status,
-      'stringBody': ?stringBody,
+      if (bytesBody != null) 'bytesBody': bytesBody,
+      if (status != null) 'status': status,
+      if (stringBody != null) 'stringBody': stringBody,
     };
   }
 }
@@ -10205,10 +10160,10 @@ class HttpRouteQueryParameterMatch {
     final queryParameter = this.queryParameter;
     final regexMatch = this.regexMatch;
     return {
-      'exactMatch': ?exactMatch,
-      'presentMatch': ?presentMatch,
-      'queryParameter': ?queryParameter,
-      'regexMatch': ?regexMatch,
+      if (exactMatch != null) 'exactMatch': exactMatch,
+      if (presentMatch != null) 'presentMatch': presentMatch,
+      if (queryParameter != null) 'queryParameter': queryParameter,
+      if (regexMatch != null) 'regexMatch': regexMatch,
     };
   }
 }
@@ -10292,13 +10247,13 @@ class HttpRouteRedirect {
     final responseCode = this.responseCode;
     final stripQuery = this.stripQuery;
     return {
-      'hostRedirect': ?hostRedirect,
-      'httpsRedirect': ?httpsRedirect,
-      'pathRedirect': ?pathRedirect,
-      'portRedirect': ?portRedirect,
-      'prefixRewrite': ?prefixRewrite,
-      'responseCode': ?responseCode,
-      'stripQuery': ?stripQuery,
+      if (hostRedirect != null) 'hostRedirect': hostRedirect,
+      if (httpsRedirect != null) 'httpsRedirect': httpsRedirect,
+      if (pathRedirect != null) 'pathRedirect': pathRedirect,
+      if (portRedirect != null) 'portRedirect': portRedirect,
+      if (prefixRewrite != null) 'prefixRewrite': prefixRewrite,
+      if (responseCode != null) 'responseCode': responseCode,
+      if (stripQuery != null) 'stripQuery': stripQuery,
     };
   }
 }
@@ -10336,7 +10291,7 @@ class HttpRouteRequestMirrorPolicy {
   core.Map<core.String, core.dynamic> toJson() {
     final destination = this.destination;
     final mirrorPercent = this.mirrorPercent;
-    return {'destination': ?destination, 'mirrorPercent': ?mirrorPercent};
+    return {if (destination != null) 'destination': destination, if (mirrorPercent != null) 'mirrorPercent': mirrorPercent};
   }
 }
 
@@ -10386,9 +10341,9 @@ class HttpRouteRetryPolicy {
     final perTryTimeout = this.perTryTimeout;
     final retryConditions = this.retryConditions;
     return {
-      'numRetries': ?numRetries,
-      'perTryTimeout': ?perTryTimeout,
-      'retryConditions': ?retryConditions,
+      if (numRetries != null) 'numRetries': numRetries,
+      if (perTryTimeout != null) 'perTryTimeout': perTryTimeout,
+      if (retryConditions != null) 'retryConditions': retryConditions,
     };
   }
 }
@@ -10572,19 +10527,19 @@ class HttpRouteRouteAction {
     final timeout = this.timeout;
     final urlRewrite = this.urlRewrite;
     return {
-      'corsPolicy': ?corsPolicy,
-      'destinations': ?destinations,
-      'directResponse': ?directResponse,
-      'faultInjectionPolicy': ?faultInjectionPolicy,
-      'idleTimeout': ?idleTimeout,
-      'redirect': ?redirect,
-      'requestHeaderModifier': ?requestHeaderModifier,
-      'requestMirrorPolicy': ?requestMirrorPolicy,
-      'responseHeaderModifier': ?responseHeaderModifier,
-      'retryPolicy': ?retryPolicy,
-      'statefulSessionAffinity': ?statefulSessionAffinity,
-      'timeout': ?timeout,
-      'urlRewrite': ?urlRewrite,
+      if (corsPolicy != null) 'corsPolicy': corsPolicy,
+      if (destinations != null) 'destinations': destinations,
+      if (directResponse != null) 'directResponse': directResponse,
+      if (faultInjectionPolicy != null) 'faultInjectionPolicy': faultInjectionPolicy,
+      if (idleTimeout != null) 'idleTimeout': idleTimeout,
+      if (redirect != null) 'redirect': redirect,
+      if (requestHeaderModifier != null) 'requestHeaderModifier': requestHeaderModifier,
+      if (requestMirrorPolicy != null) 'requestMirrorPolicy': requestMirrorPolicy,
+      if (responseHeaderModifier != null) 'responseHeaderModifier': responseHeaderModifier,
+      if (retryPolicy != null) 'retryPolicy': retryPolicy,
+      if (statefulSessionAffinity != null) 'statefulSessionAffinity': statefulSessionAffinity,
+      if (timeout != null) 'timeout': timeout,
+      if (urlRewrite != null) 'urlRewrite': urlRewrite,
     };
   }
 }
@@ -10668,12 +10623,12 @@ class HttpRouteRouteMatch {
     final queryParameters = this.queryParameters;
     final regexMatch = this.regexMatch;
     return {
-      'fullPathMatch': ?fullPathMatch,
-      'headers': ?headers,
-      'ignoreCase': ?ignoreCase,
-      'prefixMatch': ?prefixMatch,
-      'queryParameters': ?queryParameters,
-      'regexMatch': ?regexMatch,
+      if (fullPathMatch != null) 'fullPathMatch': fullPathMatch,
+      if (headers != null) 'headers': headers,
+      if (ignoreCase != null) 'ignoreCase': ignoreCase,
+      if (prefixMatch != null) 'prefixMatch': prefixMatch,
+      if (queryParameters != null) 'queryParameters': queryParameters,
+      if (regexMatch != null) 'regexMatch': regexMatch,
     };
   }
 }
@@ -10715,7 +10670,7 @@ class HttpRouteRouteRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final matches = this.matches;
-    return {'action': ?action, 'matches': ?matches};
+    return {if (action != null) 'action': action, if (matches != null) 'matches': matches};
   }
 }
 
@@ -10754,8 +10709,8 @@ class HttpRouteURLRewrite {
     final hostRewrite = this.hostRewrite;
     final pathPrefixRewrite = this.pathPrefixRewrite;
     return {
-      'hostRewrite': ?hostRewrite,
-      'pathPrefixRewrite': ?pathPrefixRewrite,
+      if (hostRewrite != null) 'hostRewrite': hostRewrite,
+      if (pathPrefixRewrite != null) 'pathPrefixRewrite': pathPrefixRewrite,
     };
   }
 }
@@ -10873,14 +10828,14 @@ class LbEdgeExtension {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'extensionChains': ?extensionChains,
-      'forwardingRules': ?forwardingRules,
-      'labels': ?labels,
-      'loadBalancingScheme': ?loadBalancingScheme,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (extensionChains != null) 'extensionChains': extensionChains,
+      if (forwardingRules != null) 'forwardingRules': forwardingRules,
+      if (labels != null) 'labels': labels,
+      if (loadBalancingScheme != null) 'loadBalancingScheme': loadBalancingScheme,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -11025,15 +10980,15 @@ class LbRouteExtension {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'extensionChains': ?extensionChains,
-      'forwardingRules': ?forwardingRules,
-      'labels': ?labels,
-      'loadBalancingScheme': ?loadBalancingScheme,
-      'metadata': ?metadata,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (extensionChains != null) 'extensionChains': extensionChains,
+      if (forwardingRules != null) 'forwardingRules': forwardingRules,
+      if (labels != null) 'labels': labels,
+      if (loadBalancingScheme != null) 'loadBalancingScheme': loadBalancingScheme,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -11180,15 +11135,15 @@ class LbTrafficExtension {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'extensionChains': ?extensionChains,
-      'forwardingRules': ?forwardingRules,
-      'labels': ?labels,
-      'loadBalancingScheme': ?loadBalancingScheme,
-      'metadata': ?metadata,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (extensionChains != null) 'extensionChains': extensionChains,
+      if (forwardingRules != null) 'forwardingRules': forwardingRules,
+      if (labels != null) 'labels': labels,
+      if (loadBalancingScheme != null) 'loadBalancingScheme': loadBalancingScheme,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -11239,9 +11194,9 @@ class ListAgentConnectivityTemplatesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'agentConnectivityTemplates': ?agentConnectivityTemplates,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (agentConnectivityTemplates != null) 'agentConnectivityTemplates': agentConnectivityTemplates,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11290,9 +11245,9 @@ class ListAgentGatewaysResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'agentGateways': ?agentGateways,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (agentGateways != null) 'agentGateways': agentGateways,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11334,9 +11289,9 @@ class ListAuthzExtensionsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'authzExtensions': ?authzExtensions,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (authzExtensions != null) 'authzExtensions': authzExtensions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11386,9 +11341,9 @@ class ListEndpointPoliciesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'endpointPolicies': ?endpointPolicies,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (endpointPolicies != null) 'endpointPolicies': endpointPolicies,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11439,9 +11394,9 @@ class ListExtensionBindingsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'extensionBindings': ?extensionBindings,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (extensionBindings != null) 'extensionBindings': extensionBindings,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11488,9 +11443,9 @@ class ListGatewayRouteViewsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'gatewayRouteViews': ?gatewayRouteViews,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (gatewayRouteViews != null) 'gatewayRouteViews': gatewayRouteViews,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11532,9 +11487,9 @@ class ListGatewaysResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'gateways': ?gateways,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (gateways != null) 'gateways': gateways,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11584,9 +11539,9 @@ class ListGrpcRoutesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'grpcRoutes': ?grpcRoutes,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (grpcRoutes != null) 'grpcRoutes': grpcRoutes,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11636,9 +11591,9 @@ class ListHttpRoutesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'httpRoutes': ?httpRoutes,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (httpRoutes != null) 'httpRoutes': httpRoutes,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11680,9 +11635,9 @@ class ListLbEdgeExtensionsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'lbEdgeExtensions': ?lbEdgeExtensions,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (lbEdgeExtensions != null) 'lbEdgeExtensions': lbEdgeExtensions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11724,9 +11679,9 @@ class ListLbRouteExtensionsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'lbRouteExtensions': ?lbRouteExtensions,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (lbRouteExtensions != null) 'lbRouteExtensions': lbRouteExtensions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11768,9 +11723,9 @@ class ListLbTrafficExtensionsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'lbTrafficExtensions': ?lbTrafficExtensions,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (lbTrafficExtensions != null) 'lbTrafficExtensions': lbTrafficExtensions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11800,7 +11755,7 @@ class ListLocationsResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final locations = this.locations;
     final nextPageToken = this.nextPageToken;
-    return {'locations': ?locations, 'nextPageToken': ?nextPageToken};
+    return {if (locations != null) 'locations': locations, if (nextPageToken != null) 'nextPageToken': nextPageToken};
   }
 }
 
@@ -11846,9 +11801,9 @@ class ListMeshRouteViewsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'meshRouteViews': ?meshRouteViews,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (meshRouteViews != null) 'meshRouteViews': meshRouteViews,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11893,9 +11848,9 @@ class ListMeshesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'meshes': ?meshes,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (meshes != null) 'meshes': meshes,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11938,9 +11893,9 @@ class ListMulticastConsumerAssociationsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'multicastConsumerAssociations': ?multicastConsumerAssociations,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (multicastConsumerAssociations != null) 'multicastConsumerAssociations': multicastConsumerAssociations,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -11985,9 +11940,9 @@ class ListMulticastGroupConsumerActivationsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'multicastGroupConsumerActivations': ?multicastGroupConsumerActivations,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (multicastGroupConsumerActivations != null) 'multicastGroupConsumerActivations': multicastGroupConsumerActivations,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12034,9 +11989,9 @@ class ListOperationsResponse {
     final operations = this.operations;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'operations': ?operations,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (operations != null) 'operations': operations,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12087,9 +12042,9 @@ class ListProducerExtensionsResponse {
     final producerExtensions = this.producerExtensions;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'producerExtensions': ?producerExtensions,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (producerExtensions != null) 'producerExtensions': producerExtensions,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12138,9 +12093,9 @@ class ListServiceBindingsResponse {
     final serviceBindings = this.serviceBindings;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'serviceBindings': ?serviceBindings,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (serviceBindings != null) 'serviceBindings': serviceBindings,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12189,9 +12144,9 @@ class ListServiceLbPoliciesResponse {
     final serviceLbPolicies = this.serviceLbPolicies;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'serviceLbPolicies': ?serviceLbPolicies,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (serviceLbPolicies != null) 'serviceLbPolicies': serviceLbPolicies,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12237,9 +12192,9 @@ class ListTcpRoutesResponse {
     final tcpRoutes = this.tcpRoutes;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'tcpRoutes': ?tcpRoutes,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (tcpRoutes != null) 'tcpRoutes': tcpRoutes,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12285,9 +12240,9 @@ class ListTlsRoutesResponse {
     final tlsRoutes = this.tlsRoutes;
     final unreachable = this.unreachable;
     return {
-      'nextPageToken': ?nextPageToken,
-      'tlsRoutes': ?tlsRoutes,
-      'unreachable': ?unreachable,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (tlsRoutes != null) 'tlsRoutes': tlsRoutes,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -12336,9 +12291,9 @@ class ListWasmPluginVersionsResponse {
     final unreachable = this.unreachable;
     final wasmPluginVersions = this.wasmPluginVersions;
     return {
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
-      'wasmPluginVersions': ?wasmPluginVersions,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
+      if (wasmPluginVersions != null) 'wasmPluginVersions': wasmPluginVersions,
     };
   }
 }
@@ -12387,9 +12342,9 @@ class ListWasmPluginsResponse {
     final unreachable = this.unreachable;
     final wasmPlugins = this.wasmPlugins;
     return {
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
-      'wasmPlugins': ?wasmPlugins,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
+      if (wasmPlugins != null) 'wasmPlugins': wasmPlugins,
     };
   }
 }
@@ -12498,14 +12453,14 @@ class Mesh {
     final selfLink = this.selfLink;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'envoyHeaders': ?envoyHeaders,
-      'interceptionPort': ?interceptionPort,
-      'labels': ?labels,
-      'name': ?name,
-      'selfLink': ?selfLink,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (envoyHeaders != null) 'envoyHeaders': envoyHeaders,
+      if (interceptionPort != null) 'interceptionPort': interceptionPort,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -12564,11 +12519,11 @@ class MeshRouteView {
     final routeProjectNumber = this.routeProjectNumber;
     final routeType = this.routeType;
     return {
-      'name': ?name,
-      'routeId': ?routeId,
-      'routeLocation': ?routeLocation,
-      'routeProjectNumber': ?routeProjectNumber,
-      'routeType': ?routeType,
+      if (name != null) 'name': name,
+      if (routeId != null) 'routeId': routeId,
+      if (routeLocation != null) 'routeLocation': routeLocation,
+      if (routeProjectNumber != null) 'routeProjectNumber': routeProjectNumber,
+      if (routeType != null) 'routeType': routeType,
     };
   }
 }
@@ -12708,17 +12663,17 @@ class MulticastConsumerAssociation {
     final uniqueId = this.uniqueId;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'labels': ?labels,
-      'multicastDomainActivation': ?multicastDomainActivation,
-      'name': ?name,
-      'network': ?network,
-      'placementPolicy': ?placementPolicy,
-      'resourceState': ?resourceState,
-      'state': ?state,
-      'uniqueId': ?uniqueId,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (labels != null) 'labels': labels,
+      if (multicastDomainActivation != null) 'multicastDomainActivation': multicastDomainActivation,
+      if (name != null) 'name': name,
+      if (network != null) 'network': network,
+      if (placementPolicy != null) 'placementPolicy': placementPolicy,
+      if (resourceState != null) 'resourceState': resourceState,
+      if (state != null) 'state': state,
+      if (uniqueId != null) 'uniqueId': uniqueId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -12881,18 +12836,18 @@ class MulticastGroupConsumerActivation {
     final uniqueId = this.uniqueId;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'labels': ?labels,
-      'logConfig': ?logConfig,
-      'multicastConsumerAssociation': ?multicastConsumerAssociation,
-      'multicastGroup': ?multicastGroup,
-      'multicastGroupRangeActivation': ?multicastGroupRangeActivation,
-      'name': ?name,
-      'resourceState': ?resourceState,
-      'state': ?state,
-      'uniqueId': ?uniqueId,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (labels != null) 'labels': labels,
+      if (logConfig != null) 'logConfig': logConfig,
+      if (multicastConsumerAssociation != null) 'multicastConsumerAssociation': multicastConsumerAssociation,
+      if (multicastGroup != null) 'multicastGroup': multicastGroup,
+      if (multicastGroupRangeActivation != null) 'multicastGroupRangeActivation': multicastGroupRangeActivation,
+      if (name != null) 'name': name,
+      if (resourceState != null) 'resourceState': resourceState,
+      if (state != null) 'state': state,
+      if (uniqueId != null) 'uniqueId': uniqueId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -12911,7 +12866,7 @@ class MulticastLogConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
-    return {'enabled': ?enabled};
+    return {if (enabled != null) 'enabled': enabled};
   }
 }
 
@@ -12941,7 +12896,7 @@ class MulticastResourceState {
 
   core.Map<core.String, core.dynamic> toJson() {
     final state = this.state;
-    return {'state': ?state};
+    return {if (state != null) 'state': state};
   }
 }
 
@@ -13014,11 +12969,11 @@ class Operation {
     final name = this.name;
     final response = this.response;
     return {
-      'done': ?done,
-      'error': ?error,
-      'metadata': ?metadata,
-      'name': ?name,
-      'response': ?response,
+      if (done != null) 'done': done,
+      if (error != null) 'error': error,
+      if (metadata != null) 'metadata': metadata,
+      if (name != null) 'name': name,
+      if (response != null) 'response': response,
     };
   }
 }
@@ -13139,10 +13094,10 @@ class Policy {
     final etag = this.etag;
     final version = this.version;
     return {
-      'auditConfigs': ?auditConfigs,
-      'bindings': ?bindings,
-      'etag': ?etag,
-      'version': ?version,
+      if (auditConfigs != null) 'auditConfigs': auditConfigs,
+      if (bindings != null) 'bindings': bindings,
+      if (etag != null) 'etag': etag,
+      if (version != null) 'version': version,
     };
   }
 }
@@ -13244,14 +13199,14 @@ class ProducerExtension {
     final phase = this.phase;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'etag': ?etag,
-      'extensionSettings': ?extensionSettings,
-      'labels': ?labels,
-      'name': ?name,
-      'phase': ?phase,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (etag != null) 'etag': etag,
+      if (extensionSettings != null) 'extensionSettings': extensionSettings,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (phase != null) 'phase': phase,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -13301,10 +13256,10 @@ class ProducerExtensionExtensionSettings {
     final service = this.service;
     final supportedEvents = this.supportedEvents;
     return {
-      'authority': ?authority,
-      'observabilityMode': ?observabilityMode,
-      'service': ?service,
-      'supportedEvents': ?supportedEvents,
+      if (authority != null) 'authority': authority,
+      if (observabilityMode != null) 'observabilityMode': observabilityMode,
+      if (service != null) 'service': service,
+      if (supportedEvents != null) 'supportedEvents': supportedEvents,
     };
   }
 }
@@ -13402,13 +13357,13 @@ class ServiceBinding {
     final serviceId = this.serviceId;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'labels': ?labels,
-      'name': ?name,
-      'service': ?service,
-      'serviceId': ?serviceId,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (service != null) 'service': service,
+      if (serviceId != null) 'serviceId': serviceId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -13541,15 +13496,15 @@ class ServiceLbPolicy {
     final name = this.name;
     final updateTime = this.updateTime;
     return {
-      'autoCapacityDrain': ?autoCapacityDrain,
-      'createTime': ?createTime,
-      'description': ?description,
-      'failoverConfig': ?failoverConfig,
-      'isolationConfig': ?isolationConfig,
-      'labels': ?labels,
-      'loadBalancingAlgorithm': ?loadBalancingAlgorithm,
-      'name': ?name,
-      'updateTime': ?updateTime,
+      if (autoCapacityDrain != null) 'autoCapacityDrain': autoCapacityDrain,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (failoverConfig != null) 'failoverConfig': failoverConfig,
+      if (isolationConfig != null) 'isolationConfig': isolationConfig,
+      if (labels != null) 'labels': labels,
+      if (loadBalancingAlgorithm != null) 'loadBalancingAlgorithm': loadBalancingAlgorithm,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -13574,7 +13529,7 @@ class ServiceLbPolicyAutoCapacityDrain {
 
   core.Map<core.String, core.dynamic> toJson() {
     final enable = this.enable;
-    return {'enable': ?enable};
+    return {if (enable != null) 'enable': enable};
   }
 }
 
@@ -13603,7 +13558,7 @@ class ServiceLbPolicyFailoverConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final failoverHealthThreshold = this.failoverHealthThreshold;
-    return {'failoverHealthThreshold': ?failoverHealthThreshold};
+    return {if (failoverHealthThreshold != null) 'failoverHealthThreshold': failoverHealthThreshold};
   }
 }
 
@@ -13647,8 +13602,8 @@ class ServiceLbPolicyIsolationConfig {
     final isolationGranularity = this.isolationGranularity;
     final isolationMode = this.isolationMode;
     return {
-      'isolationGranularity': ?isolationGranularity,
-      'isolationMode': ?isolationMode,
+      if (isolationGranularity != null) 'isolationGranularity': isolationGranularity,
+      if (isolationMode != null) 'isolationMode': isolationMode,
     };
   }
 }
@@ -13683,7 +13638,7 @@ class SetIamPolicyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final policy = this.policy;
     final updateMask = this.updateMask;
-    return {'policy': ?policy, 'updateMask': ?updateMask};
+    return {if (policy != null) 'policy': policy, if (updateMask != null) 'updateMask': updateMask};
   }
 }
 
@@ -13806,15 +13761,15 @@ class TcpRoute {
     final selfLink = this.selfLink;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'gateways': ?gateways,
-      'labels': ?labels,
-      'meshes': ?meshes,
-      'name': ?name,
-      'rules': ?rules,
-      'selfLink': ?selfLink,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (gateways != null) 'gateways': gateways,
+      if (labels != null) 'labels': labels,
+      if (meshes != null) 'meshes': meshes,
+      if (name != null) 'name': name,
+      if (rules != null) 'rules': rules,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -13872,9 +13827,9 @@ class TcpRouteRouteAction {
     final idleTimeout = this.idleTimeout;
     final originalDestination = this.originalDestination;
     return {
-      'destinations': ?destinations,
-      'idleTimeout': ?idleTimeout,
-      'originalDestination': ?originalDestination,
+      if (destinations != null) 'destinations': destinations,
+      if (idleTimeout != null) 'idleTimeout': idleTimeout,
+      if (originalDestination != null) 'originalDestination': originalDestination,
     };
   }
 }
@@ -13912,7 +13867,7 @@ class TcpRouteRouteDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final serviceName = this.serviceName;
     final weight = this.weight;
-    return {'serviceName': ?serviceName, 'weight': ?weight};
+    return {if (serviceName != null) 'serviceName': serviceName, if (weight != null) 'weight': weight};
   }
 }
 
@@ -13949,7 +13904,7 @@ class TcpRouteRouteMatch {
   core.Map<core.String, core.dynamic> toJson() {
     final address = this.address;
     final port = this.port;
-    return {'address': ?address, 'port': ?port};
+    return {if (address != null) 'address': address, if (port != null) 'port': port};
   }
 }
 
@@ -13990,7 +13945,7 @@ class TcpRouteRouteRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final matches = this.matches;
-    return {'action': ?action, 'matches': ?matches};
+    return {if (action != null) 'action': action, if (matches != null) 'matches': matches};
   }
 }
 
@@ -14125,16 +14080,16 @@ class TlsRoute {
     final targetProxies = this.targetProxies;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'gateways': ?gateways,
-      'labels': ?labels,
-      'meshes': ?meshes,
-      'name': ?name,
-      'rules': ?rules,
-      'selfLink': ?selfLink,
-      'targetProxies': ?targetProxies,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (gateways != null) 'gateways': gateways,
+      if (labels != null) 'labels': labels,
+      if (meshes != null) 'meshes': meshes,
+      if (name != null) 'name': name,
+      if (rules != null) 'rules': rules,
+      if (selfLink != null) 'selfLink': selfLink,
+      if (targetProxies != null) 'targetProxies': targetProxies,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -14175,7 +14130,7 @@ class TlsRouteRouteAction {
   core.Map<core.String, core.dynamic> toJson() {
     final destinations = this.destinations;
     final idleTimeout = this.idleTimeout;
-    return {'destinations': ?destinations, 'idleTimeout': ?idleTimeout};
+    return {if (destinations != null) 'destinations': destinations, if (idleTimeout != null) 'idleTimeout': idleTimeout};
   }
 }
 
@@ -14206,7 +14161,7 @@ class TlsRouteRouteDestination {
   core.Map<core.String, core.dynamic> toJson() {
     final serviceName = this.serviceName;
     final weight = this.weight;
-    return {'serviceName': ?serviceName, 'weight': ?weight};
+    return {if (serviceName != null) 'serviceName': serviceName, if (weight != null) 'weight': weight};
   }
 }
 
@@ -14248,7 +14203,7 @@ class TlsRouteRouteMatch {
   core.Map<core.String, core.dynamic> toJson() {
     final alpn = this.alpn;
     final sniHost = this.sniHost;
-    return {'alpn': ?alpn, 'sniHost': ?sniHost};
+    return {if (alpn != null) 'alpn': alpn, if (sniHost != null) 'sniHost': sniHost};
   }
 }
 
@@ -14289,7 +14244,7 @@ class TlsRouteRouteRule {
   core.Map<core.String, core.dynamic> toJson() {
     final action = this.action;
     final matches = this.matches;
-    return {'action': ?action, 'matches': ?matches};
+    return {if (action != null) 'action': action, if (matches != null) 'matches': matches};
   }
 }
 
@@ -14315,7 +14270,7 @@ class TrafficPortSelector {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ports = this.ports;
-    return {'ports': ?ports};
+    return {if (ports != null) 'ports': ports};
   }
 }
 
@@ -14447,15 +14402,15 @@ class WasmPlugin {
     final usedBy = this.usedBy;
     final versions = this.versions;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'labels': ?labels,
-      'logConfig': ?logConfig,
-      'mainVersionId': ?mainVersionId,
-      'name': ?name,
-      'updateTime': ?updateTime,
-      'usedBy': ?usedBy,
-      'versions': ?versions,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (labels != null) 'labels': labels,
+      if (logConfig != null) 'logConfig': logConfig,
+      if (mainVersionId != null) 'mainVersionId': mainVersionId,
+      if (name != null) 'name': name,
+      if (updateTime != null) 'updateTime': updateTime,
+      if (usedBy != null) 'usedBy': usedBy,
+      if (versions != null) 'versions': versions,
     };
   }
 }
@@ -14517,9 +14472,9 @@ class WasmPluginLogConfig {
     final minLogLevel = this.minLogLevel;
     final sampleRate = this.sampleRate;
     return {
-      'enable': ?enable,
-      'minLogLevel': ?minLogLevel,
-      'sampleRate': ?sampleRate,
+      if (enable != null) 'enable': enable,
+      if (minLogLevel != null) 'minLogLevel': minLogLevel,
+      if (sampleRate != null) 'sampleRate': sampleRate,
     };
   }
 }
@@ -14540,7 +14495,7 @@ class WasmPluginUsedBy {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -14688,16 +14643,16 @@ class WasmPluginVersion {
     final pluginConfigUri = this.pluginConfigUri;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'imageDigest': ?imageDigest,
-      'imageUri': ?imageUri,
-      'labels': ?labels,
-      'name': ?name,
-      'pluginConfigData': ?pluginConfigData,
-      'pluginConfigDigest': ?pluginConfigDigest,
-      'pluginConfigUri': ?pluginConfigUri,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (imageDigest != null) 'imageDigest': imageDigest,
+      if (imageUri != null) 'imageUri': imageUri,
+      if (labels != null) 'labels': labels,
+      if (name != null) 'name': name,
+      if (pluginConfigData != null) 'pluginConfigData': pluginConfigData,
+      if (pluginConfigDigest != null) 'pluginConfigDigest': pluginConfigDigest,
+      if (pluginConfigUri != null) 'pluginConfigUri': pluginConfigUri,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -14835,15 +14790,15 @@ class WasmPluginVersionDetails {
     final pluginConfigUri = this.pluginConfigUri;
     final updateTime = this.updateTime;
     return {
-      'createTime': ?createTime,
-      'description': ?description,
-      'imageDigest': ?imageDigest,
-      'imageUri': ?imageUri,
-      'labels': ?labels,
-      'pluginConfigData': ?pluginConfigData,
-      'pluginConfigDigest': ?pluginConfigDigest,
-      'pluginConfigUri': ?pluginConfigUri,
-      'updateTime': ?updateTime,
+      if (createTime != null) 'createTime': createTime,
+      if (description != null) 'description': description,
+      if (imageDigest != null) 'imageDigest': imageDigest,
+      if (imageUri != null) 'imageUri': imageUri,
+      if (labels != null) 'labels': labels,
+      if (pluginConfigData != null) 'pluginConfigData': pluginConfigData,
+      if (pluginConfigDigest != null) 'pluginConfigDigest': pluginConfigDigest,
+      if (pluginConfigUri != null) 'pluginConfigUri': pluginConfigUri,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }

@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Reads and writes Google Sheets.
@@ -132,7 +132,7 @@ class SpreadsheetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -173,7 +173,7 @@ class SpreadsheetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     const url_ = 'v4/spreadsheets';
@@ -255,15 +255,11 @@ class SpreadsheetsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'commentsViewMode': ?commentsViewMode == null ? null : [commentsViewMode],
-      'excludeTablesInBandedRanges': ?excludeTablesInBandedRanges == null
-          ? null
-          : ['${excludeTablesInBandedRanges}'],
-      'includeGridData': ?includeGridData == null
-          ? null
-          : ['${includeGridData}'],
-      'ranges': ?ranges,
-      'fields': ?$fields == null ? null : [$fields],
+      if (commentsViewMode != null) 'commentsViewMode': [commentsViewMode],
+      if (excludeTablesInBandedRanges != null) 'excludeTablesInBandedRanges': ['${excludeTablesInBandedRanges}'],
+      if (includeGridData != null) 'includeGridData': ['${includeGridData}'],
+      if (ranges != null) 'ranges': ranges,
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v4/spreadsheets/' + commons.escapeVariable('$spreadsheetId');
@@ -317,7 +313,7 @@ class SpreadsheetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -371,7 +367,7 @@ class SpreadsheetsDeveloperMetadataResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -422,7 +418,7 @@ class SpreadsheetsDeveloperMetadataResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -477,7 +473,7 @@ class SpreadsheetsSheetsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -610,18 +606,12 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeValuesInResponse': ?includeValuesInResponse == null
-          ? null
-          : ['${includeValuesInResponse}'],
-      'insertDataOption': ?insertDataOption == null ? null : [insertDataOption],
-      'responseDateTimeRenderOption': ?responseDateTimeRenderOption == null
-          ? null
-          : [responseDateTimeRenderOption],
-      'responseValueRenderOption': ?responseValueRenderOption == null
-          ? null
-          : [responseValueRenderOption],
-      'valueInputOption': ?valueInputOption == null ? null : [valueInputOption],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeValuesInResponse != null) 'includeValuesInResponse': ['${includeValuesInResponse}'],
+      if (insertDataOption != null) 'insertDataOption': [insertDataOption],
+      if (responseDateTimeRenderOption != null) 'responseDateTimeRenderOption': [responseDateTimeRenderOption],
+      if (responseValueRenderOption != null) 'responseValueRenderOption': [responseValueRenderOption],
+      if (valueInputOption != null) 'valueInputOption': [valueInputOption],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -671,7 +661,7 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -722,7 +712,7 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -817,15 +807,11 @@ class SpreadsheetsValuesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dateTimeRenderOption': ?dateTimeRenderOption == null
-          ? null
-          : [dateTimeRenderOption],
-      'majorDimension': ?majorDimension == null ? null : [majorDimension],
-      'ranges': ?ranges,
-      'valueRenderOption': ?valueRenderOption == null
-          ? null
-          : [valueRenderOption],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dateTimeRenderOption != null) 'dateTimeRenderOption': [dateTimeRenderOption],
+      if (majorDimension != null) 'majorDimension': [majorDimension],
+      if (ranges != null) 'ranges': ranges,
+      if (valueRenderOption != null) 'valueRenderOption': [valueRenderOption],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -874,7 +860,7 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -921,7 +907,7 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -970,7 +956,7 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1023,7 +1009,7 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1120,14 +1106,10 @@ class SpreadsheetsValuesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dateTimeRenderOption': ?dateTimeRenderOption == null
-          ? null
-          : [dateTimeRenderOption],
-      'majorDimension': ?majorDimension == null ? null : [majorDimension],
-      'valueRenderOption': ?valueRenderOption == null
-          ? null
-          : [valueRenderOption],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dateTimeRenderOption != null) 'dateTimeRenderOption': [dateTimeRenderOption],
+      if (majorDimension != null) 'majorDimension': [majorDimension],
+      if (valueRenderOption != null) 'valueRenderOption': [valueRenderOption],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1235,17 +1217,11 @@ class SpreadsheetsValuesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'includeValuesInResponse': ?includeValuesInResponse == null
-          ? null
-          : ['${includeValuesInResponse}'],
-      'responseDateTimeRenderOption': ?responseDateTimeRenderOption == null
-          ? null
-          : [responseDateTimeRenderOption],
-      'responseValueRenderOption': ?responseValueRenderOption == null
-          ? null
-          : [responseValueRenderOption],
-      'valueInputOption': ?valueInputOption == null ? null : [valueInputOption],
-      'fields': ?$fields == null ? null : [$fields],
+      if (includeValuesInResponse != null) 'includeValuesInResponse': ['${includeValuesInResponse}'],
+      if (responseDateTimeRenderOption != null) 'responseDateTimeRenderOption': [responseDateTimeRenderOption],
+      if (responseValueRenderOption != null) 'responseValueRenderOption': [responseValueRenderOption],
+      if (valueInputOption != null) 'valueInputOption': [valueInputOption],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -1288,7 +1264,7 @@ class AddBandingRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bandedRange = this.bandedRange;
-    return {'bandedRange': ?bandedRange};
+    return {if (bandedRange != null) 'bandedRange': bandedRange};
   }
 }
 
@@ -1310,7 +1286,7 @@ class AddBandingResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bandedRange = this.bandedRange;
-    return {'bandedRange': ?bandedRange};
+    return {if (bandedRange != null) 'bandedRange': bandedRange};
   }
 }
 
@@ -1337,7 +1313,7 @@ class AddChartRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final chart = this.chart;
-    return {'chart': ?chart};
+    return {if (chart != null) 'chart': chart};
   }
 }
 
@@ -1359,7 +1335,7 @@ class AddChartResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final chart = this.chart;
-    return {'chart': ?chart};
+    return {if (chart != null) 'chart': chart};
   }
 }
 
@@ -1386,7 +1362,7 @@ class AddCommentReplyRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final commentId = this.commentId;
     final post = this.post;
-    return {'commentId': ?commentId, 'post': ?post};
+    return {if (commentId != null) 'commentId': commentId, if (post != null) 'post': post};
   }
 }
 
@@ -1408,7 +1384,7 @@ class AddCommentReplyResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final post = this.post;
-    return {'post': ?post};
+    return {if (post != null) 'post': post};
   }
 }
 
@@ -1437,7 +1413,7 @@ class AddConditionalFormatRuleRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final index = this.index;
     final rule = this.rule;
-    return {'index': ?index, 'rule': ?rule};
+    return {if (index != null) 'index': index, if (rule != null) 'rule': rule};
   }
 }
 
@@ -1464,7 +1440,7 @@ class AddDataSourceRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataSource = this.dataSource;
-    return {'dataSource': ?dataSource};
+    return {if (dataSource != null) 'dataSource': dataSource};
   }
 }
 
@@ -1497,8 +1473,8 @@ class AddDataSourceResponse {
     final dataExecutionStatus = this.dataExecutionStatus;
     final dataSource = this.dataSource;
     return {
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSource': ?dataSource,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSource != null) 'dataSource': dataSource,
     };
   }
 }
@@ -1535,7 +1511,7 @@ class AddDimensionGroupRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -1559,7 +1535,7 @@ class AddDimensionGroupResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dimensionGroups = this.dimensionGroups;
-    return {'dimensionGroups': ?dimensionGroups};
+    return {if (dimensionGroups != null) 'dimensionGroups': dimensionGroups};
   }
 }
 
@@ -1585,7 +1561,7 @@ class AddFilterViewRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
-    return {'filter': ?filter};
+    return {if (filter != null) 'filter': filter};
   }
 }
 
@@ -1607,7 +1583,7 @@ class AddFilterViewResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
-    return {'filter': ?filter};
+    return {if (filter != null) 'filter': filter};
   }
 }
 
@@ -1633,7 +1609,7 @@ class AddNamedRangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final namedRange = this.namedRange;
-    return {'namedRange': ?namedRange};
+    return {if (namedRange != null) 'namedRange': namedRange};
   }
 }
 
@@ -1655,7 +1631,7 @@ class AddNamedRangeResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final namedRange = this.namedRange;
-    return {'namedRange': ?namedRange};
+    return {if (namedRange != null) 'namedRange': namedRange};
   }
 }
 
@@ -1681,7 +1657,7 @@ class AddProtectedRangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final protectedRange = this.protectedRange;
-    return {'protectedRange': ?protectedRange};
+    return {if (protectedRange != null) 'protectedRange': protectedRange};
   }
 }
 
@@ -1703,7 +1679,7 @@ class AddProtectedRangeResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final protectedRange = this.protectedRange;
-    return {'protectedRange': ?protectedRange};
+    return {if (protectedRange != null) 'protectedRange': protectedRange};
   }
 }
 
@@ -1733,7 +1709,7 @@ class AddSheetRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final properties = this.properties;
-    return {'properties': ?properties};
+    return {if (properties != null) 'properties': properties};
   }
 }
 
@@ -1755,7 +1731,7 @@ class AddSheetResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final properties = this.properties;
-    return {'properties': ?properties};
+    return {if (properties != null) 'properties': properties};
   }
 }
 
@@ -1782,7 +1758,7 @@ class AddSlicerRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final slicer = this.slicer;
-    return {'slicer': ?slicer};
+    return {if (slicer != null) 'slicer': slicer};
   }
 }
 
@@ -1804,7 +1780,7 @@ class AddSlicerResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final slicer = this.slicer;
-    return {'slicer': ?slicer};
+    return {if (slicer != null) 'slicer': slicer};
   }
 }
 
@@ -1828,7 +1804,7 @@ class AddTableRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final table = this.table;
-    return {'table': ?table};
+    return {if (table != null) 'table': table};
   }
 }
 
@@ -1852,7 +1828,7 @@ class AddTableResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final table = this.table;
-    return {'table': ?table};
+    return {if (table != null) 'table': table};
   }
 }
 
@@ -1900,10 +1876,10 @@ class AppendCellsRequest {
     final sheetId = this.sheetId;
     final tableId = this.tableId;
     return {
-      'fields': ?fields,
-      'rows': ?rows,
-      'sheetId': ?sheetId,
-      'tableId': ?tableId,
+      if (fields != null) 'fields': fields,
+      if (rows != null) 'rows': rows,
+      if (sheetId != null) 'sheetId': sheetId,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -1936,7 +1912,7 @@ class AppendDimensionRequest {
     final dimension = this.dimension;
     final length = this.length;
     final sheetId = this.sheetId;
-    return {'dimension': ?dimension, 'length': ?length, 'sheetId': ?sheetId};
+    return {if (dimension != null) 'dimension': dimension, if (length != null) 'length': length, if (sheetId != null) 'sheetId': sheetId};
   }
 }
 
@@ -1972,9 +1948,9 @@ class AppendValuesResponse {
     final tableRange = this.tableRange;
     final updates = this.updates;
     return {
-      'spreadsheetId': ?spreadsheetId,
-      'tableRange': ?tableRange,
-      'updates': ?updates,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
+      if (tableRange != null) 'tableRange': tableRange,
+      if (updates != null) 'updates': updates,
     };
   }
 }
@@ -2025,9 +2001,9 @@ class AutoFillRequest {
     final sourceAndDestination = this.sourceAndDestination;
     final useAlternateSeries = this.useAlternateSeries;
     return {
-      'range': ?range,
-      'sourceAndDestination': ?sourceAndDestination,
-      'useAlternateSeries': ?useAlternateSeries,
+      if (range != null) 'range': range,
+      if (sourceAndDestination != null) 'sourceAndDestination': sourceAndDestination,
+      if (useAlternateSeries != null) 'useAlternateSeries': useAlternateSeries,
     };
   }
 }
@@ -2066,8 +2042,8 @@ class AutoResizeDimensionsRequest {
     final dataSourceSheetDimensions = this.dataSourceSheetDimensions;
     final dimensions = this.dimensions;
     return {
-      'dataSourceSheetDimensions': ?dataSourceSheetDimensions,
-      'dimensions': ?dimensions,
+      if (dataSourceSheetDimensions != null) 'dataSourceSheetDimensions': dataSourceSheetDimensions,
+      if (dimensions != null) 'dimensions': dimensions,
     };
   }
 }
@@ -2139,11 +2115,11 @@ class BandedRange {
     final range = this.range;
     final rowProperties = this.rowProperties;
     return {
-      'bandedRangeId': ?bandedRangeId,
-      'bandedRangeReference': ?bandedRangeReference,
-      'columnProperties': ?columnProperties,
-      'range': ?range,
-      'rowProperties': ?rowProperties,
+      if (bandedRangeId != null) 'bandedRangeId': bandedRangeId,
+      if (bandedRangeReference != null) 'bandedRangeReference': bandedRangeReference,
+      if (columnProperties != null) 'columnProperties': columnProperties,
+      if (range != null) 'range': range,
+      if (rowProperties != null) 'rowProperties': rowProperties,
     };
   }
 }
@@ -2295,14 +2271,14 @@ class BandingProperties {
     final secondBandColor = this.secondBandColor;
     final secondBandColorStyle = this.secondBandColorStyle;
     return {
-      'firstBandColor': ?firstBandColor,
-      'firstBandColorStyle': ?firstBandColorStyle,
-      'footerColor': ?footerColor,
-      'footerColorStyle': ?footerColorStyle,
-      'headerColor': ?headerColor,
-      'headerColorStyle': ?headerColorStyle,
-      'secondBandColor': ?secondBandColor,
-      'secondBandColorStyle': ?secondBandColorStyle,
+      if (firstBandColor != null) 'firstBandColor': firstBandColor,
+      if (firstBandColorStyle != null) 'firstBandColorStyle': firstBandColorStyle,
+      if (footerColor != null) 'footerColor': footerColor,
+      if (footerColorStyle != null) 'footerColorStyle': footerColorStyle,
+      if (headerColor != null) 'headerColor': headerColor,
+      if (headerColorStyle != null) 'headerColorStyle': headerColorStyle,
+      if (secondBandColor != null) 'secondBandColor': secondBandColor,
+      if (secondBandColorStyle != null) 'secondBandColorStyle': secondBandColorStyle,
     };
   }
 }
@@ -2424,14 +2400,14 @@ class BaselineValueFormat {
     final positiveColorStyle = this.positiveColorStyle;
     final textFormat = this.textFormat;
     return {
-      'comparisonType': ?comparisonType,
-      'description': ?description,
-      'negativeColor': ?negativeColor,
-      'negativeColorStyle': ?negativeColorStyle,
-      'position': ?position,
-      'positiveColor': ?positiveColor,
-      'positiveColorStyle': ?positiveColorStyle,
-      'textFormat': ?textFormat,
+      if (comparisonType != null) 'comparisonType': comparisonType,
+      if (description != null) 'description': description,
+      if (negativeColor != null) 'negativeColor': negativeColor,
+      if (negativeColorStyle != null) 'negativeColorStyle': negativeColorStyle,
+      if (position != null) 'position': position,
+      if (positiveColor != null) 'positiveColor': positiveColor,
+      if (positiveColorStyle != null) 'positiveColorStyle': positiveColorStyle,
+      if (textFormat != null) 'textFormat': textFormat,
     };
   }
 }
@@ -2508,11 +2484,11 @@ class BasicChartAxis {
     final titleTextPosition = this.titleTextPosition;
     final viewWindowOptions = this.viewWindowOptions;
     return {
-      'format': ?format,
-      'position': ?position,
-      'title': ?title,
-      'titleTextPosition': ?titleTextPosition,
-      'viewWindowOptions': ?viewWindowOptions,
+      if (format != null) 'format': format,
+      if (position != null) 'position': position,
+      if (title != null) 'title': title,
+      if (titleTextPosition != null) 'titleTextPosition': titleTextPosition,
+      if (viewWindowOptions != null) 'viewWindowOptions': viewWindowOptions,
     };
   }
 }
@@ -2545,7 +2521,7 @@ class BasicChartDomain {
   core.Map<core.String, core.dynamic> toJson() {
     final domain = this.domain;
     final reversed = this.reversed;
-    return {'domain': ?domain, 'reversed': ?reversed};
+    return {if (domain != null) 'domain': domain, if (reversed != null) 'reversed': reversed};
   }
 }
 
@@ -2692,15 +2668,15 @@ class BasicChartSeries {
     final targetAxis = this.targetAxis;
     final type = this.type;
     return {
-      'color': ?color,
-      'colorStyle': ?colorStyle,
-      'dataLabel': ?dataLabel,
-      'lineStyle': ?lineStyle,
-      'pointStyle': ?pointStyle,
-      'series': ?series,
-      'styleOverrides': ?styleOverrides,
-      'targetAxis': ?targetAxis,
-      'type': ?type,
+      if (color != null) 'color': color,
+      if (colorStyle != null) 'colorStyle': colorStyle,
+      if (dataLabel != null) 'dataLabel': dataLabel,
+      if (lineStyle != null) 'lineStyle': lineStyle,
+      if (pointStyle != null) 'pointStyle': pointStyle,
+      if (series != null) 'series': series,
+      if (styleOverrides != null) 'styleOverrides': styleOverrides,
+      if (targetAxis != null) 'targetAxis': targetAxis,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -2871,18 +2847,18 @@ class BasicChartSpec {
     final threeDimensional = this.threeDimensional;
     final totalDataLabel = this.totalDataLabel;
     return {
-      'axis': ?axis,
-      'chartType': ?chartType,
-      'compareMode': ?compareMode,
-      'domains': ?domains,
-      'headerCount': ?headerCount,
-      'interpolateNulls': ?interpolateNulls,
-      'legendPosition': ?legendPosition,
-      'lineSmoothing': ?lineSmoothing,
-      'series': ?series,
-      'stackedType': ?stackedType,
-      'threeDimensional': ?threeDimensional,
-      'totalDataLabel': ?totalDataLabel,
+      if (axis != null) 'axis': axis,
+      if (chartType != null) 'chartType': chartType,
+      if (compareMode != null) 'compareMode': compareMode,
+      if (domains != null) 'domains': domains,
+      if (headerCount != null) 'headerCount': headerCount,
+      if (interpolateNulls != null) 'interpolateNulls': interpolateNulls,
+      if (legendPosition != null) 'legendPosition': legendPosition,
+      if (lineSmoothing != null) 'lineSmoothing': lineSmoothing,
+      if (series != null) 'series': series,
+      if (stackedType != null) 'stackedType': stackedType,
+      if (threeDimensional != null) 'threeDimensional': threeDimensional,
+      if (totalDataLabel != null) 'totalDataLabel': totalDataLabel,
     };
   }
 }
@@ -2969,11 +2945,11 @@ class BasicFilter {
     final sortSpecs = this.sortSpecs;
     final tableId = this.tableId;
     return {
-      'criteria': ?criteria,
-      'filterSpecs': ?filterSpecs,
-      'range': ?range,
-      'sortSpecs': ?sortSpecs,
-      'tableId': ?tableId,
+      if (criteria != null) 'criteria': criteria,
+      if (filterSpecs != null) 'filterSpecs': filterSpecs,
+      if (range != null) 'range': range,
+      if (sortSpecs != null) 'sortSpecs': sortSpecs,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -3037,10 +3013,10 @@ class BasicSeriesDataPointStyleOverride {
     final index = this.index;
     final pointStyle = this.pointStyle;
     return {
-      'color': ?color,
-      'colorStyle': ?colorStyle,
-      'index': ?index,
-      'pointStyle': ?pointStyle,
+      if (color != null) 'color': color,
+      if (colorStyle != null) 'colorStyle': colorStyle,
+      if (index != null) 'index': index,
+      if (pointStyle != null) 'pointStyle': pointStyle,
     };
   }
 }
@@ -3066,7 +3042,7 @@ class BatchClearValuesByDataFilterRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataFilters = this.dataFilters;
-    return {'dataFilters': ?dataFilters};
+    return {if (dataFilters != null) 'dataFilters': dataFilters};
   }
 }
 
@@ -3100,7 +3076,7 @@ class BatchClearValuesByDataFilterResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final clearedRanges = this.clearedRanges;
     final spreadsheetId = this.spreadsheetId;
-    return {'clearedRanges': ?clearedRanges, 'spreadsheetId': ?spreadsheetId};
+    return {if (clearedRanges != null) 'clearedRanges': clearedRanges, if (spreadsheetId != null) 'spreadsheetId': spreadsheetId};
   }
 }
 
@@ -3121,7 +3097,7 @@ class BatchClearValuesRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final ranges = this.ranges;
-    return {'ranges': ?ranges};
+    return {if (ranges != null) 'ranges': ranges};
   }
 }
 
@@ -3150,7 +3126,7 @@ class BatchClearValuesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final clearedRanges = this.clearedRanges;
     final spreadsheetId = this.spreadsheetId;
-    return {'clearedRanges': ?clearedRanges, 'spreadsheetId': ?spreadsheetId};
+    return {if (clearedRanges != null) 'clearedRanges': clearedRanges, if (spreadsheetId != null) 'spreadsheetId': spreadsheetId};
   }
 }
 
@@ -3241,10 +3217,10 @@ class BatchGetValuesByDataFilterRequest {
     final majorDimension = this.majorDimension;
     final valueRenderOption = this.valueRenderOption;
     return {
-      'dataFilters': ?dataFilters,
-      'dateTimeRenderOption': ?dateTimeRenderOption,
-      'majorDimension': ?majorDimension,
-      'valueRenderOption': ?valueRenderOption,
+      if (dataFilters != null) 'dataFilters': dataFilters,
+      if (dateTimeRenderOption != null) 'dateTimeRenderOption': dateTimeRenderOption,
+      if (majorDimension != null) 'majorDimension': majorDimension,
+      if (valueRenderOption != null) 'valueRenderOption': valueRenderOption,
     };
   }
 }
@@ -3275,7 +3251,7 @@ class BatchGetValuesByDataFilterResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final spreadsheetId = this.spreadsheetId;
     final valueRanges = this.valueRanges;
-    return {'spreadsheetId': ?spreadsheetId, 'valueRanges': ?valueRanges};
+    return {if (spreadsheetId != null) 'spreadsheetId': spreadsheetId, if (valueRanges != null) 'valueRanges': valueRanges};
   }
 }
 
@@ -3307,7 +3283,7 @@ class BatchGetValuesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final spreadsheetId = this.spreadsheetId;
     final valueRanges = this.valueRanges;
-    return {'spreadsheetId': ?spreadsheetId, 'valueRanges': ?valueRanges};
+    return {if (spreadsheetId != null) 'spreadsheetId': spreadsheetId, if (valueRanges != null) 'valueRanges': valueRanges};
   }
 }
 
@@ -3385,11 +3361,11 @@ class BatchUpdateSpreadsheetRequest {
     final responseIncludeGridData = this.responseIncludeGridData;
     final responseRanges = this.responseRanges;
     return {
-      'commentsViewMode': ?commentsViewMode,
-      'includeSpreadsheetInResponse': ?includeSpreadsheetInResponse,
-      'requests': ?requests,
-      'responseIncludeGridData': ?responseIncludeGridData,
-      'responseRanges': ?responseRanges,
+      if (commentsViewMode != null) 'commentsViewMode': commentsViewMode,
+      if (includeSpreadsheetInResponse != null) 'includeSpreadsheetInResponse': includeSpreadsheetInResponse,
+      if (requests != null) 'requests': requests,
+      if (responseIncludeGridData != null) 'responseIncludeGridData': responseIncludeGridData,
+      if (responseRanges != null) 'responseRanges': responseRanges,
     };
   }
 }
@@ -3454,10 +3430,10 @@ class BatchUpdateSpreadsheetResponse {
     final spreadsheetId = this.spreadsheetId;
     final updatedSpreadsheet = this.updatedSpreadsheet;
     return {
-      'commentUpdateState': ?commentUpdateState,
-      'replies': ?replies,
-      'spreadsheetId': ?spreadsheetId,
-      'updatedSpreadsheet': ?updatedSpreadsheet,
+      if (commentUpdateState != null) 'commentUpdateState': commentUpdateState,
+      if (replies != null) 'replies': replies,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
+      if (updatedSpreadsheet != null) 'updatedSpreadsheet': updatedSpreadsheet,
     };
   }
 }
@@ -3564,11 +3540,11 @@ class BatchUpdateValuesByDataFilterRequest {
     final responseValueRenderOption = this.responseValueRenderOption;
     final valueInputOption = this.valueInputOption;
     return {
-      'data': ?data,
-      'includeValuesInResponse': ?includeValuesInResponse,
-      'responseDateTimeRenderOption': ?responseDateTimeRenderOption,
-      'responseValueRenderOption': ?responseValueRenderOption,
-      'valueInputOption': ?valueInputOption,
+      if (data != null) 'data': data,
+      if (includeValuesInResponse != null) 'includeValuesInResponse': includeValuesInResponse,
+      if (responseDateTimeRenderOption != null) 'responseDateTimeRenderOption': responseDateTimeRenderOption,
+      if (responseValueRenderOption != null) 'responseValueRenderOption': responseValueRenderOption,
+      if (valueInputOption != null) 'valueInputOption': valueInputOption,
     };
   }
 }
@@ -3628,12 +3604,12 @@ class BatchUpdateValuesByDataFilterResponse {
     final totalUpdatedRows = this.totalUpdatedRows;
     final totalUpdatedSheets = this.totalUpdatedSheets;
     return {
-      'responses': ?responses,
-      'spreadsheetId': ?spreadsheetId,
-      'totalUpdatedCells': ?totalUpdatedCells,
-      'totalUpdatedColumns': ?totalUpdatedColumns,
-      'totalUpdatedRows': ?totalUpdatedRows,
-      'totalUpdatedSheets': ?totalUpdatedSheets,
+      if (responses != null) 'responses': responses,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
+      if (totalUpdatedCells != null) 'totalUpdatedCells': totalUpdatedCells,
+      if (totalUpdatedColumns != null) 'totalUpdatedColumns': totalUpdatedColumns,
+      if (totalUpdatedRows != null) 'totalUpdatedRows': totalUpdatedRows,
+      if (totalUpdatedSheets != null) 'totalUpdatedSheets': totalUpdatedSheets,
     };
   }
 }
@@ -3737,11 +3713,11 @@ class BatchUpdateValuesRequest {
     final responseValueRenderOption = this.responseValueRenderOption;
     final valueInputOption = this.valueInputOption;
     return {
-      'data': ?data,
-      'includeValuesInResponse': ?includeValuesInResponse,
-      'responseDateTimeRenderOption': ?responseDateTimeRenderOption,
-      'responseValueRenderOption': ?responseValueRenderOption,
-      'valueInputOption': ?valueInputOption,
+      if (data != null) 'data': data,
+      if (includeValuesInResponse != null) 'includeValuesInResponse': includeValuesInResponse,
+      if (responseDateTimeRenderOption != null) 'responseDateTimeRenderOption': responseDateTimeRenderOption,
+      if (responseValueRenderOption != null) 'responseValueRenderOption': responseValueRenderOption,
+      if (valueInputOption != null) 'valueInputOption': valueInputOption,
     };
   }
 }
@@ -3802,12 +3778,12 @@ class BatchUpdateValuesResponse {
     final totalUpdatedRows = this.totalUpdatedRows;
     final totalUpdatedSheets = this.totalUpdatedSheets;
     return {
-      'responses': ?responses,
-      'spreadsheetId': ?spreadsheetId,
-      'totalUpdatedCells': ?totalUpdatedCells,
-      'totalUpdatedColumns': ?totalUpdatedColumns,
-      'totalUpdatedRows': ?totalUpdatedRows,
-      'totalUpdatedSheets': ?totalUpdatedSheets,
+      if (responses != null) 'responses': responses,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
+      if (totalUpdatedCells != null) 'totalUpdatedCells': totalUpdatedCells,
+      if (totalUpdatedColumns != null) 'totalUpdatedColumns': totalUpdatedColumns,
+      if (totalUpdatedRows != null) 'totalUpdatedRows': totalUpdatedRows,
+      if (totalUpdatedSheets != null) 'totalUpdatedSheets': totalUpdatedSheets,
     };
   }
 }
@@ -3848,9 +3824,9 @@ class BigQueryDataSourceSpec {
     final querySpec = this.querySpec;
     final tableSpec = this.tableSpec;
     return {
-      'projectId': ?projectId,
-      'querySpec': ?querySpec,
-      'tableSpec': ?tableSpec,
+      if (projectId != null) 'projectId': projectId,
+      if (querySpec != null) 'querySpec': querySpec,
+      if (tableSpec != null) 'tableSpec': tableSpec,
     };
   }
 }
@@ -3867,7 +3843,7 @@ class BigQueryQuerySpec {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rawQuery = this.rawQuery;
-    return {'rawQuery': ?rawQuery};
+    return {if (rawQuery != null) 'rawQuery': rawQuery};
   }
 }
 
@@ -3901,9 +3877,9 @@ class BigQueryTableSpec {
     final tableId = this.tableId;
     final tableProjectId = this.tableProjectId;
     return {
-      'datasetId': ?datasetId,
-      'tableId': ?tableId,
-      'tableProjectId': ?tableProjectId,
+      if (datasetId != null) 'datasetId': datasetId,
+      if (tableId != null) 'tableId': tableId,
+      if (tableProjectId != null) 'tableProjectId': tableProjectId,
     };
   }
 }
@@ -4048,7 +4024,7 @@ class BooleanCondition {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final values = this.values;
-    return {'type': ?type, 'values': ?values};
+    return {if (type != null) 'type': type, if (values != null) 'values': values};
   }
 }
 
@@ -4084,7 +4060,7 @@ class BooleanRule {
   core.Map<core.String, core.dynamic> toJson() {
     final condition = this.condition;
     final format = this.format;
-    return {'condition': ?condition, 'format': ?format};
+    return {if (condition != null) 'condition': condition, if (format != null) 'format': format};
   }
 }
 
@@ -4148,10 +4124,10 @@ class Border {
     final style = this.style;
     final width = this.width;
     return {
-      'color': ?color,
-      'colorStyle': ?colorStyle,
-      'style': ?style,
-      'width': ?width,
+      if (color != null) 'color': color,
+      if (colorStyle != null) 'colorStyle': colorStyle,
+      if (style != null) 'style': style,
+      if (width != null) 'width': width,
     };
   }
 }
@@ -4201,7 +4177,7 @@ class Borders {
     final left = this.left;
     final right = this.right;
     final top = this.top;
-    return {'bottom': ?bottom, 'left': ?left, 'right': ?right, 'top': ?top};
+    return {if (bottom != null) 'bottom': bottom, if (left != null) 'left': left, if (right != null) 'right': right, if (top != null) 'top': top};
   }
 }
 
@@ -4359,18 +4335,18 @@ class BubbleChartSpec {
     final legendPosition = this.legendPosition;
     final series = this.series;
     return {
-      'bubbleBorderColor': ?bubbleBorderColor,
-      'bubbleBorderColorStyle': ?bubbleBorderColorStyle,
-      'bubbleLabels': ?bubbleLabels,
-      'bubbleMaxRadiusSize': ?bubbleMaxRadiusSize,
-      'bubbleMinRadiusSize': ?bubbleMinRadiusSize,
-      'bubbleOpacity': ?bubbleOpacity,
-      'bubbleSizes': ?bubbleSizes,
-      'bubbleTextStyle': ?bubbleTextStyle,
-      'domain': ?domain,
-      'groupIds': ?groupIds,
-      'legendPosition': ?legendPosition,
-      'series': ?series,
+      if (bubbleBorderColor != null) 'bubbleBorderColor': bubbleBorderColor,
+      if (bubbleBorderColorStyle != null) 'bubbleBorderColorStyle': bubbleBorderColorStyle,
+      if (bubbleLabels != null) 'bubbleLabels': bubbleLabels,
+      if (bubbleMaxRadiusSize != null) 'bubbleMaxRadiusSize': bubbleMaxRadiusSize,
+      if (bubbleMinRadiusSize != null) 'bubbleMinRadiusSize': bubbleMinRadiusSize,
+      if (bubbleOpacity != null) 'bubbleOpacity': bubbleOpacity,
+      if (bubbleSizes != null) 'bubbleSizes': bubbleSizes,
+      if (bubbleTextStyle != null) 'bubbleTextStyle': bubbleTextStyle,
+      if (domain != null) 'domain': domain,
+      if (groupIds != null) 'groupIds': groupIds,
+      if (legendPosition != null) 'legendPosition': legendPosition,
+      if (series != null) 'series': series,
     };
   }
 }
@@ -4416,9 +4392,9 @@ class CancelDataSourceRefreshRequest {
     final isAll = this.isAll;
     final references = this.references;
     return {
-      'dataSourceId': ?dataSourceId,
-      'isAll': ?isAll,
-      'references': ?references,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (isAll != null) 'isAll': isAll,
+      if (references != null) 'references': references,
     };
   }
 }
@@ -4448,7 +4424,7 @@ class CancelDataSourceRefreshResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final statuses = this.statuses;
-    return {'statuses': ?statuses};
+    return {if (statuses != null) 'statuses': statuses};
   }
 }
 
@@ -4485,8 +4461,8 @@ class CancelDataSourceRefreshStatus {
     final reference = this.reference;
     final refreshCancellationStatus = this.refreshCancellationStatus;
     return {
-      'reference': ?reference,
-      'refreshCancellationStatus': ?refreshCancellationStatus,
+      if (reference != null) 'reference': reference,
+      if (refreshCancellationStatus != null) 'refreshCancellationStatus': refreshCancellationStatus,
     };
   }
 }
@@ -4525,7 +4501,7 @@ class CandlestickChartSpec {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final domain = this.domain;
-    return {'data': ?data, 'domain': ?domain};
+    return {if (data != null) 'data': data, if (domain != null) 'domain': domain};
   }
 }
 
@@ -4591,10 +4567,10 @@ class CandlestickData {
     final lowSeries = this.lowSeries;
     final openSeries = this.openSeries;
     return {
-      'closeSeries': ?closeSeries,
-      'highSeries': ?highSeries,
-      'lowSeries': ?lowSeries,
-      'openSeries': ?openSeries,
+      if (closeSeries != null) 'closeSeries': closeSeries,
+      if (highSeries != null) 'highSeries': highSeries,
+      if (lowSeries != null) 'lowSeries': lowSeries,
+      if (openSeries != null) 'openSeries': openSeries,
     };
   }
 }
@@ -4622,7 +4598,7 @@ class CandlestickDomain {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final reversed = this.reversed;
-    return {'data': ?data, 'reversed': ?reversed};
+    return {if (data != null) 'data': data, if (reversed != null) 'reversed': reversed};
   }
 }
 
@@ -4644,7 +4620,7 @@ class CandlestickSeries {
 
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
-    return {'data': ?data};
+    return {if (data != null) 'data': data};
   }
 }
 
@@ -4842,19 +4818,19 @@ class CellData {
     final userEnteredFormat = this.userEnteredFormat;
     final userEnteredValue = this.userEnteredValue;
     return {
-      'chipRuns': ?chipRuns,
-      'dataSourceFormula': ?dataSourceFormula,
-      'dataSourceTable': ?dataSourceTable,
-      'dataValidation': ?dataValidation,
-      'effectiveFormat': ?effectiveFormat,
-      'effectiveValue': ?effectiveValue,
-      'formattedValue': ?formattedValue,
-      'hyperlink': ?hyperlink,
-      'note': ?note,
-      'pivotTable': ?pivotTable,
-      'textFormatRuns': ?textFormatRuns,
-      'userEnteredFormat': ?userEnteredFormat,
-      'userEnteredValue': ?userEnteredValue,
+      if (chipRuns != null) 'chipRuns': chipRuns,
+      if (dataSourceFormula != null) 'dataSourceFormula': dataSourceFormula,
+      if (dataSourceTable != null) 'dataSourceTable': dataSourceTable,
+      if (dataValidation != null) 'dataValidation': dataValidation,
+      if (effectiveFormat != null) 'effectiveFormat': effectiveFormat,
+      if (effectiveValue != null) 'effectiveValue': effectiveValue,
+      if (formattedValue != null) 'formattedValue': formattedValue,
+      if (hyperlink != null) 'hyperlink': hyperlink,
+      if (note != null) 'note': note,
+      if (pivotTable != null) 'pivotTable': pivotTable,
+      if (textFormatRuns != null) 'textFormatRuns': textFormatRuns,
+      if (userEnteredFormat != null) 'userEnteredFormat': userEnteredFormat,
+      if (userEnteredValue != null) 'userEnteredValue': userEnteredValue,
     };
   }
 }
@@ -5026,18 +5002,18 @@ class CellFormat {
     final verticalAlignment = this.verticalAlignment;
     final wrapStrategy = this.wrapStrategy;
     return {
-      'backgroundColor': ?backgroundColor,
-      'backgroundColorStyle': ?backgroundColorStyle,
-      'borders': ?borders,
-      'horizontalAlignment': ?horizontalAlignment,
-      'hyperlinkDisplayType': ?hyperlinkDisplayType,
-      'numberFormat': ?numberFormat,
-      'padding': ?padding,
-      'textDirection': ?textDirection,
-      'textFormat': ?textFormat,
-      'textRotation': ?textRotation,
-      'verticalAlignment': ?verticalAlignment,
-      'wrapStrategy': ?wrapStrategy,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (backgroundColorStyle != null) 'backgroundColorStyle': backgroundColorStyle,
+      if (borders != null) 'borders': borders,
+      if (horizontalAlignment != null) 'horizontalAlignment': horizontalAlignment,
+      if (hyperlinkDisplayType != null) 'hyperlinkDisplayType': hyperlinkDisplayType,
+      if (numberFormat != null) 'numberFormat': numberFormat,
+      if (padding != null) 'padding': padding,
+      if (textDirection != null) 'textDirection': textDirection,
+      if (textFormat != null) 'textFormat': textFormat,
+      if (textRotation != null) 'textRotation': textRotation,
+      if (verticalAlignment != null) 'verticalAlignment': verticalAlignment,
+      if (wrapStrategy != null) 'wrapStrategy': wrapStrategy,
     };
   }
 }
@@ -5088,9 +5064,9 @@ class ChartAxisViewWindowOptions {
     final viewWindowMin = this.viewWindowMin;
     final viewWindowMode = this.viewWindowMode;
     return {
-      'viewWindowMax': ?viewWindowMax,
-      'viewWindowMin': ?viewWindowMin,
-      'viewWindowMode': ?viewWindowMode,
+      if (viewWindowMax != null) 'viewWindowMax': viewWindowMax,
+      if (viewWindowMin != null) 'viewWindowMin': viewWindowMin,
+      if (viewWindowMode != null) 'viewWindowMode': viewWindowMode,
     };
   }
 }
@@ -5118,7 +5094,7 @@ class ChartCustomNumberFormatOptions {
   core.Map<core.String, core.dynamic> toJson() {
     final prefix = this.prefix;
     final suffix = this.suffix;
-    return {'prefix': ?prefix, 'suffix': ?suffix};
+    return {if (prefix != null) 'prefix': prefix, if (suffix != null) 'suffix': suffix};
   }
 }
 
@@ -5182,10 +5158,10 @@ class ChartData {
     final groupRule = this.groupRule;
     final sourceRange = this.sourceRange;
     return {
-      'aggregateType': ?aggregateType,
-      'columnReference': ?columnReference,
-      'groupRule': ?groupRule,
-      'sourceRange': ?sourceRange,
+      if (aggregateType != null) 'aggregateType': aggregateType,
+      if (columnReference != null) 'columnReference': columnReference,
+      if (groupRule != null) 'groupRule': groupRule,
+      if (sourceRange != null) 'sourceRange': sourceRange,
     };
   }
 }
@@ -5231,7 +5207,7 @@ class ChartDateTimeRule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -5269,7 +5245,7 @@ class ChartGroupRule {
   core.Map<core.String, core.dynamic> toJson() {
     final dateTimeRule = this.dateTimeRule;
     final histogramRule = this.histogramRule;
-    return {'dateTimeRule': ?dateTimeRule, 'histogramRule': ?histogramRule};
+    return {if (dateTimeRule != null) 'dateTimeRule': dateTimeRule, if (histogramRule != null) 'histogramRule': histogramRule};
   }
 }
 
@@ -5307,9 +5283,9 @@ class ChartHistogramRule {
     final maxValue = this.maxValue;
     final minValue = this.minValue;
     return {
-      'intervalSize': ?intervalSize,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
+      if (intervalSize != null) 'intervalSize': intervalSize,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
     };
   }
 }
@@ -5343,7 +5319,7 @@ class ChartSourceRange {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sources = this.sources;
-    return {'sources': ?sources};
+    return {if (sources != null) 'sources': sources};
   }
 }
 
@@ -5626,30 +5602,30 @@ class ChartSpec {
     final treemapChart = this.treemapChart;
     final waterfallChart = this.waterfallChart;
     return {
-      'altText': ?altText,
-      'backgroundColor': ?backgroundColor,
-      'backgroundColorStyle': ?backgroundColorStyle,
-      'basicChart': ?basicChart,
-      'bubbleChart': ?bubbleChart,
-      'candlestickChart': ?candlestickChart,
-      'dataSourceChartProperties': ?dataSourceChartProperties,
-      'filterSpecs': ?filterSpecs,
-      'fontName': ?fontName,
-      'hiddenDimensionStrategy': ?hiddenDimensionStrategy,
-      'histogramChart': ?histogramChart,
-      'maximized': ?maximized,
-      'orgChart': ?orgChart,
-      'pieChart': ?pieChart,
-      'scorecardChart': ?scorecardChart,
-      'sortSpecs': ?sortSpecs,
-      'subtitle': ?subtitle,
-      'subtitleTextFormat': ?subtitleTextFormat,
-      'subtitleTextPosition': ?subtitleTextPosition,
-      'title': ?title,
-      'titleTextFormat': ?titleTextFormat,
-      'titleTextPosition': ?titleTextPosition,
-      'treemapChart': ?treemapChart,
-      'waterfallChart': ?waterfallChart,
+      if (altText != null) 'altText': altText,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (backgroundColorStyle != null) 'backgroundColorStyle': backgroundColorStyle,
+      if (basicChart != null) 'basicChart': basicChart,
+      if (bubbleChart != null) 'bubbleChart': bubbleChart,
+      if (candlestickChart != null) 'candlestickChart': candlestickChart,
+      if (dataSourceChartProperties != null) 'dataSourceChartProperties': dataSourceChartProperties,
+      if (filterSpecs != null) 'filterSpecs': filterSpecs,
+      if (fontName != null) 'fontName': fontName,
+      if (hiddenDimensionStrategy != null) 'hiddenDimensionStrategy': hiddenDimensionStrategy,
+      if (histogramChart != null) 'histogramChart': histogramChart,
+      if (maximized != null) 'maximized': maximized,
+      if (orgChart != null) 'orgChart': orgChart,
+      if (pieChart != null) 'pieChart': pieChart,
+      if (scorecardChart != null) 'scorecardChart': scorecardChart,
+      if (sortSpecs != null) 'sortSpecs': sortSpecs,
+      if (subtitle != null) 'subtitle': subtitle,
+      if (subtitleTextFormat != null) 'subtitleTextFormat': subtitleTextFormat,
+      if (subtitleTextPosition != null) 'subtitleTextPosition': subtitleTextPosition,
+      if (title != null) 'title': title,
+      if (titleTextFormat != null) 'titleTextFormat': titleTextFormat,
+      if (titleTextPosition != null) 'titleTextPosition': titleTextPosition,
+      if (treemapChart != null) 'treemapChart': treemapChart,
+      if (waterfallChart != null) 'waterfallChart': waterfallChart,
     };
   }
 }
@@ -5684,8 +5660,8 @@ class Chip {
     final personProperties = this.personProperties;
     final richLinkProperties = this.richLinkProperties;
     return {
-      'personProperties': ?personProperties,
-      'richLinkProperties': ?richLinkProperties,
+      if (personProperties != null) 'personProperties': personProperties,
+      if (richLinkProperties != null) 'richLinkProperties': richLinkProperties,
     };
   }
 }
@@ -5720,7 +5696,7 @@ class ChipRun {
   core.Map<core.String, core.dynamic> toJson() {
     final chip = this.chip;
     final startIndex = this.startIndex;
-    return {'chip': ?chip, 'startIndex': ?startIndex};
+    return {if (chip != null) 'chip': chip, if (startIndex != null) 'startIndex': startIndex};
   }
 }
 
@@ -5736,7 +5712,7 @@ class ClearBasicFilterRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sheetId = this.sheetId;
-    return {'sheetId': ?sheetId};
+    return {if (sheetId != null) 'sheetId': sheetId};
   }
 }
 
@@ -5766,7 +5742,7 @@ class ClearValuesResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final clearedRange = this.clearedRange;
     final spreadsheetId = this.spreadsheetId;
-    return {'clearedRange': ?clearedRange, 'spreadsheetId': ?spreadsheetId};
+    return {if (clearedRange != null) 'clearedRange': clearedRange, if (spreadsheetId != null) 'spreadsheetId': spreadsheetId};
   }
 }
 
@@ -5861,7 +5837,7 @@ class ColorStyle {
   core.Map<core.String, core.dynamic> toJson() {
     final rgbColor = this.rgbColor;
     final themeColor = this.themeColor;
-    return {'rgbColor': ?rgbColor, 'themeColor': ?themeColor};
+    return {if (rgbColor != null) 'rgbColor': rgbColor, if (themeColor != null) 'themeColor': themeColor};
   }
 }
 
@@ -5893,7 +5869,7 @@ class CommentAnchor {
   core.Map<core.String, core.dynamic> toJson() {
     final anchorId = this.anchorId;
     final range = this.range;
-    return {'anchorId': ?anchorId, 'range': ?range};
+    return {if (anchorId != null) 'anchorId': anchorId, if (range != null) 'range': range};
   }
 }
 
@@ -5958,12 +5934,12 @@ class CommentThread {
     final replies = this.replies;
     final status = this.status;
     return {
-      'anchorId': ?anchorId,
-      'commentId': ?commentId,
-      'headPost': ?headPost,
-      'plainTextQuote': ?plainTextQuote,
-      'replies': ?replies,
-      'status': ?status,
+      if (anchorId != null) 'anchorId': anchorId,
+      if (commentId != null) 'commentId': commentId,
+      if (headPost != null) 'headPost': headPost,
+      if (plainTextQuote != null) 'plainTextQuote': plainTextQuote,
+      if (replies != null) 'replies': replies,
+      if (status != null) 'status': status,
     };
   }
 }
@@ -6003,8 +5979,8 @@ class ConditionValue {
     final relativeDate = this.relativeDate;
     final userEnteredValue = this.userEnteredValue;
     return {
-      'relativeDate': ?relativeDate,
-      'userEnteredValue': ?userEnteredValue,
+      if (relativeDate != null) 'relativeDate': relativeDate,
+      if (userEnteredValue != null) 'userEnteredValue': userEnteredValue,
     };
   }
 }
@@ -6050,9 +6026,9 @@ class ConditionalFormatRule {
     final gradientRule = this.gradientRule;
     final ranges = this.ranges;
     return {
-      'booleanRule': ?booleanRule,
-      'gradientRule': ?gradientRule,
-      'ranges': ?ranges,
+      if (booleanRule != null) 'booleanRule': booleanRule,
+      if (gradientRule != null) 'gradientRule': gradientRule,
+      if (ranges != null) 'ranges': ranges,
     };
   }
 }
@@ -6119,10 +6095,10 @@ class CopyPasteRequest {
     final pasteType = this.pasteType;
     final source = this.source;
     return {
-      'destination': ?destination,
-      'pasteOrientation': ?pasteOrientation,
-      'pasteType': ?pasteType,
-      'source': ?source,
+      if (destination != null) 'destination': destination,
+      if (pasteOrientation != null) 'pasteOrientation': pasteOrientation,
+      if (pasteType != null) 'pasteType': pasteType,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -6142,7 +6118,7 @@ class CopySheetToAnotherSpreadsheetRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final destinationSpreadsheetId = this.destinationSpreadsheetId;
-    return {'destinationSpreadsheetId': ?destinationSpreadsheetId};
+    return {if (destinationSpreadsheetId != null) 'destinationSpreadsheetId': destinationSpreadsheetId};
   }
 }
 
@@ -6165,7 +6141,7 @@ class CreateDeveloperMetadataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final developerMetadata = this.developerMetadata;
-    return {'developerMetadata': ?developerMetadata};
+    return {if (developerMetadata != null) 'developerMetadata': developerMetadata};
   }
 }
 
@@ -6188,7 +6164,7 @@ class CreateDeveloperMetadataResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final developerMetadata = this.developerMetadata;
-    return {'developerMetadata': ?developerMetadata};
+    return {if (developerMetadata != null) 'developerMetadata': developerMetadata};
   }
 }
 
@@ -6237,9 +6213,9 @@ class CutPasteRequest {
     final pasteType = this.pasteType;
     final source = this.source;
     return {
-      'destination': ?destination,
-      'pasteType': ?pasteType,
-      'source': ?source,
+      if (destination != null) 'destination': destination,
+      if (pasteType != null) 'pasteType': pasteType,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -6328,10 +6304,10 @@ class DataExecutionStatus {
     final lastRefreshTime = this.lastRefreshTime;
     final state = this.state;
     return {
-      'errorCode': ?errorCode,
-      'errorMessage': ?errorMessage,
-      'lastRefreshTime': ?lastRefreshTime,
-      'state': ?state,
+      if (errorCode != null) 'errorCode': errorCode,
+      if (errorMessage != null) 'errorMessage': errorMessage,
+      if (lastRefreshTime != null) 'lastRefreshTime': lastRefreshTime,
+      if (state != null) 'state': state,
     };
   }
 }
@@ -6375,9 +6351,9 @@ class DataFilter {
     final developerMetadataLookup = this.developerMetadataLookup;
     final gridRange = this.gridRange;
     return {
-      'a1Range': ?a1Range,
-      'developerMetadataLookup': ?developerMetadataLookup,
-      'gridRange': ?gridRange,
+      if (a1Range != null) 'a1Range': a1Range,
+      if (developerMetadataLookup != null) 'developerMetadataLookup': developerMetadataLookup,
+      if (gridRange != null) 'gridRange': gridRange,
     };
   }
 }
@@ -6425,9 +6401,9 @@ class DataFilterValueRange {
     final majorDimension = this.majorDimension;
     final values = this.values;
     return {
-      'dataFilter': ?dataFilter,
-      'majorDimension': ?majorDimension,
-      'values': ?values,
+      if (dataFilter != null) 'dataFilter': dataFilter,
+      if (majorDimension != null) 'majorDimension': majorDimension,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -6504,10 +6480,10 @@ class DataLabel {
     final textFormat = this.textFormat;
     final type = this.type;
     return {
-      'customLabelData': ?customLabelData,
-      'placement': ?placement,
-      'textFormat': ?textFormat,
-      'type': ?type,
+      if (customLabelData != null) 'customLabelData': customLabelData,
+      if (placement != null) 'placement': placement,
+      if (textFormat != null) 'textFormat': textFormat,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -6563,10 +6539,10 @@ class DataSource {
     final sheetId = this.sheetId;
     final spec = this.spec;
     return {
-      'calculatedColumns': ?calculatedColumns,
-      'dataSourceId': ?dataSourceId,
-      'sheetId': ?sheetId,
-      'spec': ?spec,
+      if (calculatedColumns != null) 'calculatedColumns': calculatedColumns,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (sheetId != null) 'sheetId': sheetId,
+      if (spec != null) 'spec': spec,
     };
   }
 }
@@ -6598,8 +6574,8 @@ class DataSourceChartProperties {
     final dataExecutionStatus = this.dataExecutionStatus;
     final dataSourceId = this.dataSourceId;
     return {
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSourceId': ?dataSourceId,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
     };
   }
 }
@@ -6627,7 +6603,7 @@ class DataSourceColumn {
   core.Map<core.String, core.dynamic> toJson() {
     final formula = this.formula;
     final reference = this.reference;
-    return {'formula': ?formula, 'reference': ?reference};
+    return {if (formula != null) 'formula': formula, if (reference != null) 'reference': reference};
   }
 }
 
@@ -6645,7 +6621,7 @@ class DataSourceColumnReference {
 
   core.Map<core.String, core.dynamic> toJson() {
     final name = this.name;
-    return {'name': ?name};
+    return {if (name != null) 'name': name};
   }
 }
 
@@ -6676,8 +6652,8 @@ class DataSourceFormula {
     final dataExecutionStatus = this.dataExecutionStatus;
     final dataSourceId = this.dataSourceId;
     return {
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSourceId': ?dataSourceId,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
     };
   }
 }
@@ -6740,11 +6716,11 @@ class DataSourceObjectReference {
     final dataSourceTableAnchorCell = this.dataSourceTableAnchorCell;
     final sheetId = this.sheetId;
     return {
-      'chartId': ?chartId,
-      'dataSourceFormulaCell': ?dataSourceFormulaCell,
-      'dataSourcePivotTableAnchorCell': ?dataSourcePivotTableAnchorCell,
-      'dataSourceTableAnchorCell': ?dataSourceTableAnchorCell,
-      'sheetId': ?sheetId,
+      if (chartId != null) 'chartId': chartId,
+      if (dataSourceFormulaCell != null) 'dataSourceFormulaCell': dataSourceFormulaCell,
+      if (dataSourcePivotTableAnchorCell != null) 'dataSourcePivotTableAnchorCell': dataSourcePivotTableAnchorCell,
+      if (dataSourceTableAnchorCell != null) 'dataSourceTableAnchorCell': dataSourceTableAnchorCell,
+      if (sheetId != null) 'sheetId': sheetId,
     };
   }
 }
@@ -6769,7 +6745,7 @@ class DataSourceObjectReferences {
 
   core.Map<core.String, core.dynamic> toJson() {
     final references = this.references;
-    return {'references': ?references};
+    return {if (references != null) 'references': references};
   }
 }
 
@@ -6812,7 +6788,7 @@ class DataSourceParameter {
     final name = this.name;
     final namedRangeId = this.namedRangeId;
     final range = this.range;
-    return {'name': ?name, 'namedRangeId': ?namedRangeId, 'range': ?range};
+    return {if (name != null) 'name': name, if (namedRangeId != null) 'namedRangeId': namedRangeId, if (range != null) 'range': range};
   }
 }
 
@@ -6838,7 +6814,7 @@ class DataSourceRefreshDailySchedule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final startTime = this.startTime;
-    return {'startTime': ?startTime};
+    return {if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -6875,7 +6851,7 @@ class DataSourceRefreshMonthlySchedule {
   core.Map<core.String, core.dynamic> toJson() {
     final daysOfMonth = this.daysOfMonth;
     final startTime = this.startTime;
-    return {'daysOfMonth': ?daysOfMonth, 'startTime': ?startTime};
+    return {if (daysOfMonth != null) 'daysOfMonth': daysOfMonth, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -6956,12 +6932,12 @@ class DataSourceRefreshSchedule {
     final refreshScope = this.refreshScope;
     final weeklySchedule = this.weeklySchedule;
     return {
-      'dailySchedule': ?dailySchedule,
-      'enabled': ?enabled,
-      'monthlySchedule': ?monthlySchedule,
-      'nextRun': ?nextRun,
-      'refreshScope': ?refreshScope,
-      'weeklySchedule': ?weeklySchedule,
+      if (dailySchedule != null) 'dailySchedule': dailySchedule,
+      if (enabled != null) 'enabled': enabled,
+      if (monthlySchedule != null) 'monthlySchedule': monthlySchedule,
+      if (nextRun != null) 'nextRun': nextRun,
+      if (refreshScope != null) 'refreshScope': refreshScope,
+      if (weeklySchedule != null) 'weeklySchedule': weeklySchedule,
     };
   }
 }
@@ -6998,7 +6974,7 @@ class DataSourceRefreshWeeklySchedule {
   core.Map<core.String, core.dynamic> toJson() {
     final daysOfWeek = this.daysOfWeek;
     final startTime = this.startTime;
-    return {'daysOfWeek': ?daysOfWeek, 'startTime': ?startTime};
+    return {if (daysOfWeek != null) 'daysOfWeek': daysOfWeek, if (startTime != null) 'startTime': startTime};
   }
 }
 
@@ -7027,7 +7003,7 @@ class DataSourceSheetDimensionRange {
   core.Map<core.String, core.dynamic> toJson() {
     final columnReferences = this.columnReferences;
     final sheetId = this.sheetId;
-    return {'columnReferences': ?columnReferences, 'sheetId': ?sheetId};
+    return {if (columnReferences != null) 'columnReferences': columnReferences, if (sheetId != null) 'sheetId': sheetId};
   }
 }
 
@@ -7072,9 +7048,9 @@ class DataSourceSheetProperties {
     final dataExecutionStatus = this.dataExecutionStatus;
     final dataSourceId = this.dataSourceId;
     return {
-      'columns': ?columns,
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSourceId': ?dataSourceId,
+      if (columns != null) 'columns': columns,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
     };
   }
 }
@@ -7121,9 +7097,9 @@ class DataSourceSpec {
     final looker = this.looker;
     final parameters = this.parameters;
     return {
-      'bigQuery': ?bigQuery,
-      'looker': ?looker,
-      'parameters': ?parameters,
+      if (bigQuery != null) 'bigQuery': bigQuery,
+      if (looker != null) 'looker': looker,
+      if (parameters != null) 'parameters': parameters,
     };
   }
 }
@@ -7226,13 +7202,13 @@ class DataSourceTable {
     final rowLimit = this.rowLimit;
     final sortSpecs = this.sortSpecs;
     return {
-      'columnSelectionType': ?columnSelectionType,
-      'columns': ?columns,
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSourceId': ?dataSourceId,
-      'filterSpecs': ?filterSpecs,
-      'rowLimit': ?rowLimit,
-      'sortSpecs': ?sortSpecs,
+      if (columnSelectionType != null) 'columnSelectionType': columnSelectionType,
+      if (columns != null) 'columns': columns,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (filterSpecs != null) 'filterSpecs': filterSpecs,
+      if (rowLimit != null) 'rowLimit': rowLimit,
+      if (sortSpecs != null) 'sortSpecs': sortSpecs,
     };
   }
 }
@@ -7278,10 +7254,10 @@ class DataValidationRule {
     final showCustomUi = this.showCustomUi;
     final strict = this.strict;
     return {
-      'condition': ?condition,
-      'inputMessage': ?inputMessage,
-      'showCustomUi': ?showCustomUi,
-      'strict': ?strict,
+      if (condition != null) 'condition': condition,
+      if (inputMessage != null) 'inputMessage': inputMessage,
+      if (showCustomUi != null) 'showCustomUi': showCustomUi,
+      if (strict != null) 'strict': strict,
     };
   }
 }
@@ -7336,7 +7312,7 @@ class DateTimeRule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
-    return {'type': ?type};
+    return {if (type != null) 'type': type};
   }
 }
 
@@ -7352,7 +7328,7 @@ class DeleteBandingRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final bandedRangeId = this.bandedRangeId;
-    return {'bandedRangeId': ?bandedRangeId};
+    return {if (bandedRangeId != null) 'bandedRangeId': bandedRangeId};
   }
 }
 
@@ -7390,7 +7366,7 @@ class DeleteConditionalFormatRuleRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final index = this.index;
     final sheetId = this.sheetId;
-    return {'index': ?index, 'sheetId': ?sheetId};
+    return {if (index != null) 'index': index, if (sheetId != null) 'sheetId': sheetId};
   }
 }
 
@@ -7412,7 +7388,7 @@ class DeleteConditionalFormatRuleResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final rule = this.rule;
-    return {'rule': ?rule};
+    return {if (rule != null) 'rule': rule};
   }
 }
 
@@ -7431,7 +7407,7 @@ class DeleteDataSourceRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataSourceId = this.dataSourceId;
-    return {'dataSourceId': ?dataSourceId};
+    return {if (dataSourceId != null) 'dataSourceId': dataSourceId};
   }
 }
 
@@ -7454,7 +7430,7 @@ class DeleteDeveloperMetadataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataFilter = this.dataFilter;
-    return {'dataFilter': ?dataFilter};
+    return {if (dataFilter != null) 'dataFilter': dataFilter};
   }
 }
 
@@ -7479,7 +7455,7 @@ class DeleteDeveloperMetadataResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final deletedDeveloperMetadata = this.deletedDeveloperMetadata;
-    return {'deletedDeveloperMetadata': ?deletedDeveloperMetadata};
+    return {if (deletedDeveloperMetadata != null) 'deletedDeveloperMetadata': deletedDeveloperMetadata};
   }
 }
 
@@ -7506,7 +7482,7 @@ class DeleteDimensionGroupRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -7530,7 +7506,7 @@ class DeleteDimensionGroupResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dimensionGroups = this.dimensionGroups;
-    return {'dimensionGroups': ?dimensionGroups};
+    return {if (dimensionGroups != null) 'dimensionGroups': dimensionGroups};
   }
 }
 
@@ -7552,7 +7528,7 @@ class DeleteDimensionRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -7596,7 +7572,7 @@ class DeleteDuplicatesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final comparisonColumns = this.comparisonColumns;
     final range = this.range;
-    return {'comparisonColumns': ?comparisonColumns, 'range': ?range};
+    return {if (comparisonColumns != null) 'comparisonColumns': comparisonColumns, if (range != null) 'range': range};
   }
 }
 
@@ -7614,7 +7590,7 @@ class DeleteDuplicatesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final duplicatesRemovedCount = this.duplicatesRemovedCount;
-    return {'duplicatesRemovedCount': ?duplicatesRemovedCount};
+    return {if (duplicatesRemovedCount != null) 'duplicatesRemovedCount': duplicatesRemovedCount};
   }
 }
 
@@ -7630,7 +7606,7 @@ class DeleteEmbeddedObjectRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final objectId = this.objectId;
-    return {'objectId': ?objectId};
+    return {if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -7646,7 +7622,7 @@ class DeleteFilterViewRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filterId = this.filterId;
-    return {'filterId': ?filterId};
+    return {if (filterId != null) 'filterId': filterId};
   }
 }
 
@@ -7662,7 +7638,7 @@ class DeleteNamedRangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final namedRangeId = this.namedRangeId;
-    return {'namedRangeId': ?namedRangeId};
+    return {if (namedRangeId != null) 'namedRangeId': namedRangeId};
   }
 }
 
@@ -7678,7 +7654,7 @@ class DeleteProtectedRangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final protectedRangeId = this.protectedRangeId;
-    return {'protectedRangeId': ?protectedRangeId};
+    return {if (protectedRangeId != null) 'protectedRangeId': protectedRangeId};
   }
 }
 
@@ -7713,7 +7689,7 @@ class DeleteRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
     final shiftDimension = this.shiftDimension;
-    return {'range': ?range, 'shiftDimension': ?shiftDimension};
+    return {if (range != null) 'range': range, if (shiftDimension != null) 'shiftDimension': shiftDimension};
   }
 }
 
@@ -7732,7 +7708,7 @@ class DeleteSheetRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final sheetId = this.sheetId;
-    return {'sheetId': ?sheetId};
+    return {if (sheetId != null) 'sheetId': sheetId};
   }
 }
 
@@ -7748,7 +7724,7 @@ class DeleteTableRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final tableId = this.tableId;
-    return {'tableId': ?tableId};
+    return {if (tableId != null) 'tableId': tableId};
   }
 }
 
@@ -7821,11 +7797,11 @@ class DeveloperMetadata {
     final metadataValue = this.metadataValue;
     final visibility = this.visibility;
     return {
-      'location': ?location,
-      'metadataId': ?metadataId,
-      'metadataKey': ?metadataKey,
-      'metadataValue': ?metadataValue,
-      'visibility': ?visibility,
+      if (location != null) 'location': location,
+      if (metadataId != null) 'metadataId': metadataId,
+      if (metadataKey != null) 'metadataKey': metadataKey,
+      if (metadataValue != null) 'metadataValue': metadataValue,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -7880,10 +7856,10 @@ class DeveloperMetadataLocation {
     final sheetId = this.sheetId;
     final spreadsheet = this.spreadsheet;
     return {
-      'dimensionRange': ?dimensionRange,
-      'locationType': ?locationType,
-      'sheetId': ?sheetId,
-      'spreadsheet': ?spreadsheet,
+      if (dimensionRange != null) 'dimensionRange': dimensionRange,
+      if (locationType != null) 'locationType': locationType,
+      if (sheetId != null) 'sheetId': sheetId,
+      if (spreadsheet != null) 'spreadsheet': spreadsheet,
     };
   }
 }
@@ -8010,13 +7986,13 @@ class DeveloperMetadataLookup {
     final metadataValue = this.metadataValue;
     final visibility = this.visibility;
     return {
-      'locationMatchingStrategy': ?locationMatchingStrategy,
-      'locationType': ?locationType,
-      'metadataId': ?metadataId,
-      'metadataKey': ?metadataKey,
-      'metadataLocation': ?metadataLocation,
-      'metadataValue': ?metadataValue,
-      'visibility': ?visibility,
+      if (locationMatchingStrategy != null) 'locationMatchingStrategy': locationMatchingStrategy,
+      if (locationType != null) 'locationType': locationType,
+      if (metadataId != null) 'metadataId': metadataId,
+      if (metadataKey != null) 'metadataKey': metadataKey,
+      if (metadataLocation != null) 'metadataLocation': metadataLocation,
+      if (metadataValue != null) 'metadataValue': metadataValue,
+      if (visibility != null) 'visibility': visibility,
     };
   }
 }
@@ -8060,7 +8036,7 @@ class DimensionGroup {
     final collapsed = this.collapsed;
     final depth = this.depth;
     final range = this.range;
-    return {'collapsed': ?collapsed, 'depth': ?depth, 'range': ?range};
+    return {if (collapsed != null) 'collapsed': collapsed, if (depth != null) 'depth': depth, if (range != null) 'range': range};
   }
 }
 
@@ -8121,11 +8097,11 @@ class DimensionProperties {
     final hiddenByUser = this.hiddenByUser;
     final pixelSize = this.pixelSize;
     return {
-      'dataSourceColumnReference': ?dataSourceColumnReference,
-      'developerMetadata': ?developerMetadata,
-      'hiddenByFilter': ?hiddenByFilter,
-      'hiddenByUser': ?hiddenByUser,
-      'pixelSize': ?pixelSize,
+      if (dataSourceColumnReference != null) 'dataSourceColumnReference': dataSourceColumnReference,
+      if (developerMetadata != null) 'developerMetadata': developerMetadata,
+      if (hiddenByFilter != null) 'hiddenByFilter': hiddenByFilter,
+      if (hiddenByUser != null) 'hiddenByUser': hiddenByUser,
+      if (pixelSize != null) 'pixelSize': pixelSize,
     };
   }
 }
@@ -8173,10 +8149,10 @@ class DimensionRange {
     final sheetId = this.sheetId;
     final startIndex = this.startIndex;
     return {
-      'dimension': ?dimension,
-      'endIndex': ?endIndex,
-      'sheetId': ?sheetId,
-      'startIndex': ?startIndex,
+      if (dimension != null) 'dimension': dimension,
+      if (endIndex != null) 'endIndex': endIndex,
+      if (sheetId != null) 'sheetId': sheetId,
+      if (startIndex != null) 'startIndex': startIndex,
     };
   }
 }
@@ -8193,7 +8169,7 @@ class DuplicateFilterViewRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filterId = this.filterId;
-    return {'filterId': ?filterId};
+    return {if (filterId != null) 'filterId': filterId};
   }
 }
 
@@ -8215,7 +8191,7 @@ class DuplicateFilterViewResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
-    return {'filter': ?filter};
+    return {if (filter != null) 'filter': filter};
   }
 }
 
@@ -8266,10 +8242,10 @@ class DuplicateSheetRequest {
     final newSheetName = this.newSheetName;
     final sourceSheetId = this.sourceSheetId;
     return {
-      'insertSheetIndex': ?insertSheetIndex,
-      'newSheetId': ?newSheetId,
-      'newSheetName': ?newSheetName,
-      'sourceSheetId': ?sourceSheetId,
+      if (insertSheetIndex != null) 'insertSheetIndex': insertSheetIndex,
+      if (newSheetId != null) 'newSheetId': newSheetId,
+      if (newSheetName != null) 'newSheetName': newSheetName,
+      if (sourceSheetId != null) 'sourceSheetId': sourceSheetId,
     };
   }
 }
@@ -8292,7 +8268,7 @@ class DuplicateSheetResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final properties = this.properties;
-    return {'properties': ?properties};
+    return {if (properties != null) 'properties': properties};
   }
 }
 
@@ -8328,9 +8304,9 @@ class Editors {
     final groups = this.groups;
     final users = this.users;
     return {
-      'domainUsersCanEdit': ?domainUsersCanEdit,
-      'groups': ?groups,
-      'users': ?users,
+      if (domainUsersCanEdit != null) 'domainUsersCanEdit': domainUsersCanEdit,
+      if (groups != null) 'groups': groups,
+      if (users != null) 'users': users,
     };
   }
 }
@@ -8377,10 +8353,10 @@ class EmbeddedChart {
     final position = this.position;
     final spec = this.spec;
     return {
-      'border': ?border,
-      'chartId': ?chartId,
-      'position': ?position,
-      'spec': ?spec,
+      if (border != null) 'border': border,
+      if (chartId != null) 'chartId': chartId,
+      if (position != null) 'position': position,
+      if (spec != null) 'spec': spec,
     };
   }
 }
@@ -8419,7 +8395,7 @@ class EmbeddedObjectBorder {
   core.Map<core.String, core.dynamic> toJson() {
     final color = this.color;
     final colorStyle = this.colorStyle;
-    return {'color': ?color, 'colorStyle': ?colorStyle};
+    return {if (color != null) 'color': color, if (colorStyle != null) 'colorStyle': colorStyle};
   }
 }
 
@@ -8457,9 +8433,9 @@ class EmbeddedObjectPosition {
     final overlayPosition = this.overlayPosition;
     final sheetId = this.sheetId;
     return {
-      'newSheet': ?newSheet,
-      'overlayPosition': ?overlayPosition,
-      'sheetId': ?sheetId,
+      if (newSheet != null) 'newSheet': newSheet,
+      if (overlayPosition != null) 'overlayPosition': overlayPosition,
+      if (sheetId != null) 'sheetId': sheetId,
     };
   }
 }
@@ -8495,7 +8471,7 @@ class ErrorValue {
   core.Map<core.String, core.dynamic> toJson() {
     final message = this.message;
     final type = this.type;
-    return {'message': ?message, 'type': ?type};
+    return {if (message != null) 'message': message, if (type != null) 'type': type};
   }
 }
 
@@ -8553,11 +8529,11 @@ class ExtendedValue {
     final numberValue = this.numberValue;
     final stringValue = this.stringValue;
     return {
-      'boolValue': ?boolValue,
-      'errorValue': ?errorValue,
-      'formulaValue': ?formulaValue,
-      'numberValue': ?numberValue,
-      'stringValue': ?stringValue,
+      if (boolValue != null) 'boolValue': boolValue,
+      if (errorValue != null) 'errorValue': errorValue,
+      if (formulaValue != null) 'formulaValue': formulaValue,
+      if (numberValue != null) 'numberValue': numberValue,
+      if (stringValue != null) 'stringValue': stringValue,
     };
   }
 }
@@ -8664,12 +8640,12 @@ class FilterCriteria {
     final visibleForegroundColor = this.visibleForegroundColor;
     final visibleForegroundColorStyle = this.visibleForegroundColorStyle;
     return {
-      'condition': ?condition,
-      'hiddenValues': ?hiddenValues,
-      'visibleBackgroundColor': ?visibleBackgroundColor,
-      'visibleBackgroundColorStyle': ?visibleBackgroundColorStyle,
-      'visibleForegroundColor': ?visibleForegroundColor,
-      'visibleForegroundColorStyle': ?visibleForegroundColorStyle,
+      if (condition != null) 'condition': condition,
+      if (hiddenValues != null) 'hiddenValues': hiddenValues,
+      if (visibleBackgroundColor != null) 'visibleBackgroundColor': visibleBackgroundColor,
+      if (visibleBackgroundColorStyle != null) 'visibleBackgroundColorStyle': visibleBackgroundColorStyle,
+      if (visibleForegroundColor != null) 'visibleForegroundColor': visibleForegroundColor,
+      if (visibleForegroundColorStyle != null) 'visibleForegroundColorStyle': visibleForegroundColorStyle,
     };
   }
 }
@@ -8713,9 +8689,9 @@ class FilterSpec {
     final dataSourceColumnReference = this.dataSourceColumnReference;
     final filterCriteria = this.filterCriteria;
     return {
-      'columnIndex': ?columnIndex,
-      'dataSourceColumnReference': ?dataSourceColumnReference,
-      'filterCriteria': ?filterCriteria,
+      if (columnIndex != null) 'columnIndex': columnIndex,
+      if (dataSourceColumnReference != null) 'dataSourceColumnReference': dataSourceColumnReference,
+      if (filterCriteria != null) 'filterCriteria': filterCriteria,
     };
   }
 }
@@ -8824,14 +8800,14 @@ class FilterView {
     final tableId = this.tableId;
     final title = this.title;
     return {
-      'criteria': ?criteria,
-      'filterSpecs': ?filterSpecs,
-      'filterViewId': ?filterViewId,
-      'namedRangeId': ?namedRangeId,
-      'range': ?range,
-      'sortSpecs': ?sortSpecs,
-      'tableId': ?tableId,
-      'title': ?title,
+      if (criteria != null) 'criteria': criteria,
+      if (filterSpecs != null) 'filterSpecs': filterSpecs,
+      if (filterViewId != null) 'filterViewId': filterViewId,
+      if (namedRangeId != null) 'namedRangeId': namedRangeId,
+      if (range != null) 'range': range,
+      if (sortSpecs != null) 'sortSpecs': sortSpecs,
+      if (tableId != null) 'tableId': tableId,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -8915,15 +8891,15 @@ class FindReplaceRequest {
     final searchByRegex = this.searchByRegex;
     final sheetId = this.sheetId;
     return {
-      'allSheets': ?allSheets,
-      'find': ?find,
-      'includeFormulas': ?includeFormulas,
-      'matchCase': ?matchCase,
-      'matchEntireCell': ?matchEntireCell,
-      'range': ?range,
-      'replacement': ?replacement,
-      'searchByRegex': ?searchByRegex,
-      'sheetId': ?sheetId,
+      if (allSheets != null) 'allSheets': allSheets,
+      if (find != null) 'find': find,
+      if (includeFormulas != null) 'includeFormulas': includeFormulas,
+      if (matchCase != null) 'matchCase': matchCase,
+      if (matchEntireCell != null) 'matchEntireCell': matchEntireCell,
+      if (range != null) 'range': range,
+      if (replacement != null) 'replacement': replacement,
+      if (searchByRegex != null) 'searchByRegex': searchByRegex,
+      if (sheetId != null) 'sheetId': sheetId,
     };
   }
 }
@@ -8972,11 +8948,11 @@ class FindReplaceResponse {
     final sheetsChanged = this.sheetsChanged;
     final valuesChanged = this.valuesChanged;
     return {
-      'formulasChanged': ?formulasChanged,
-      'occurrencesChanged': ?occurrencesChanged,
-      'rowsChanged': ?rowsChanged,
-      'sheetsChanged': ?sheetsChanged,
-      'valuesChanged': ?valuesChanged,
+      if (formulasChanged != null) 'formulasChanged': formulasChanged,
+      if (occurrencesChanged != null) 'occurrencesChanged': occurrencesChanged,
+      if (rowsChanged != null) 'rowsChanged': rowsChanged,
+      if (sheetsChanged != null) 'sheetsChanged': sheetsChanged,
+      if (valuesChanged != null) 'valuesChanged': valuesChanged,
     };
   }
 }
@@ -9043,10 +9019,10 @@ class GetSpreadsheetByDataFilterRequest {
     final excludeTablesInBandedRanges = this.excludeTablesInBandedRanges;
     final includeGridData = this.includeGridData;
     return {
-      'commentsViewMode': ?commentsViewMode,
-      'dataFilters': ?dataFilters,
-      'excludeTablesInBandedRanges': ?excludeTablesInBandedRanges,
-      'includeGridData': ?includeGridData,
+      if (commentsViewMode != null) 'commentsViewMode': commentsViewMode,
+      if (dataFilters != null) 'dataFilters': dataFilters,
+      if (excludeTablesInBandedRanges != null) 'excludeTablesInBandedRanges': excludeTablesInBandedRanges,
+      if (includeGridData != null) 'includeGridData': includeGridData,
     };
   }
 }
@@ -9092,9 +9068,9 @@ class GradientRule {
     final midpoint = this.midpoint;
     final minpoint = this.minpoint;
     return {
-      'maxpoint': ?maxpoint,
-      'midpoint': ?midpoint,
-      'minpoint': ?minpoint,
+      if (maxpoint != null) 'maxpoint': maxpoint,
+      if (midpoint != null) 'midpoint': midpoint,
+      if (minpoint != null) 'minpoint': minpoint,
     };
   }
 }
@@ -9126,9 +9102,9 @@ class GridCoordinate {
     final rowIndex = this.rowIndex;
     final sheetId = this.sheetId;
     return {
-      'columnIndex': ?columnIndex,
-      'rowIndex': ?rowIndex,
-      'sheetId': ?sheetId,
+      if (columnIndex != null) 'columnIndex': columnIndex,
+      if (rowIndex != null) 'rowIndex': rowIndex,
+      if (sheetId != null) 'sheetId': sheetId,
     };
   }
 }
@@ -9197,11 +9173,11 @@ class GridData {
     final startColumn = this.startColumn;
     final startRow = this.startRow;
     return {
-      'columnMetadata': ?columnMetadata,
-      'rowData': ?rowData,
-      'rowMetadata': ?rowMetadata,
-      'startColumn': ?startColumn,
-      'startRow': ?startRow,
+      if (columnMetadata != null) 'columnMetadata': columnMetadata,
+      if (rowData != null) 'rowData': rowData,
+      if (rowMetadata != null) 'rowMetadata': rowMetadata,
+      if (startColumn != null) 'startColumn': startColumn,
+      if (startRow != null) 'startRow': startRow,
     };
   }
 }
@@ -9259,13 +9235,13 @@ class GridProperties {
     final rowCount = this.rowCount;
     final rowGroupControlAfter = this.rowGroupControlAfter;
     return {
-      'columnCount': ?columnCount,
-      'columnGroupControlAfter': ?columnGroupControlAfter,
-      'frozenColumnCount': ?frozenColumnCount,
-      'frozenRowCount': ?frozenRowCount,
-      'hideGridlines': ?hideGridlines,
-      'rowCount': ?rowCount,
-      'rowGroupControlAfter': ?rowGroupControlAfter,
+      if (columnCount != null) 'columnCount': columnCount,
+      if (columnGroupControlAfter != null) 'columnGroupControlAfter': columnGroupControlAfter,
+      if (frozenColumnCount != null) 'frozenColumnCount': frozenColumnCount,
+      if (frozenRowCount != null) 'frozenRowCount': frozenRowCount,
+      if (hideGridlines != null) 'hideGridlines': hideGridlines,
+      if (rowCount != null) 'rowCount': rowCount,
+      if (rowGroupControlAfter != null) 'rowGroupControlAfter': rowGroupControlAfter,
     };
   }
 }
@@ -9325,11 +9301,11 @@ class GridRange {
     final startColumnIndex = this.startColumnIndex;
     final startRowIndex = this.startRowIndex;
     return {
-      'endColumnIndex': ?endColumnIndex,
-      'endRowIndex': ?endRowIndex,
-      'sheetId': ?sheetId,
-      'startColumnIndex': ?startColumnIndex,
-      'startRowIndex': ?startRowIndex,
+      if (endColumnIndex != null) 'endColumnIndex': endColumnIndex,
+      if (endRowIndex != null) 'endRowIndex': endRowIndex,
+      if (sheetId != null) 'sheetId': sheetId,
+      if (startColumnIndex != null) 'startColumnIndex': startColumnIndex,
+      if (startRowIndex != null) 'startRowIndex': startRowIndex,
     };
   }
 }
@@ -9410,11 +9386,11 @@ class HistogramChartSpec {
     final series = this.series;
     final showItemDividers = this.showItemDividers;
     return {
-      'bucketSize': ?bucketSize,
-      'legendPosition': ?legendPosition,
-      'outlierPercentile': ?outlierPercentile,
-      'series': ?series,
-      'showItemDividers': ?showItemDividers,
+      if (bucketSize != null) 'bucketSize': bucketSize,
+      if (legendPosition != null) 'legendPosition': legendPosition,
+      if (outlierPercentile != null) 'outlierPercentile': outlierPercentile,
+      if (series != null) 'series': series,
+      if (showItemDividers != null) 'showItemDividers': showItemDividers,
     };
   }
 }
@@ -9469,7 +9445,7 @@ class HistogramRule {
     final end = this.end;
     final interval = this.interval;
     final start = this.start;
-    return {'end': ?end, 'interval': ?interval, 'start': ?start};
+    return {if (end != null) 'end': end, if (interval != null) 'interval': interval, if (start != null) 'start': start};
   }
 }
 
@@ -9518,9 +9494,9 @@ class HistogramSeries {
     final barColorStyle = this.barColorStyle;
     final data = this.data;
     return {
-      'barColor': ?barColor,
-      'barColorStyle': ?barColorStyle,
-      'data': ?data,
+      if (barColor != null) 'barColor': barColor,
+      if (barColorStyle != null) 'barColorStyle': barColorStyle,
+      if (data != null) 'data': data,
     };
   }
 }
@@ -9568,9 +9544,9 @@ class InsertCommentRequest {
     final content = this.content;
     final coordinate = this.coordinate;
     return {
-      'assigneeEmailAddress': ?assigneeEmailAddress,
-      'content': ?content,
-      'coordinate': ?coordinate,
+      if (assigneeEmailAddress != null) 'assigneeEmailAddress': assigneeEmailAddress,
+      if (content != null) 'content': content,
+      if (coordinate != null) 'coordinate': coordinate,
     };
   }
 }
@@ -9593,7 +9569,7 @@ class InsertCommentResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final commentThread = this.commentThread;
-    return {'commentThread': ?commentThread};
+    return {if (commentThread != null) 'commentThread': commentThread};
   }
 }
 
@@ -9632,7 +9608,7 @@ class InsertDimensionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final inheritFromBefore = this.inheritFromBefore;
     final range = this.range;
-    return {'inheritFromBefore': ?inheritFromBefore, 'range': ?range};
+    return {if (inheritFromBefore != null) 'inheritFromBefore': inheritFromBefore, if (range != null) 'range': range};
   }
 }
 
@@ -9668,7 +9644,7 @@ class InsertRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
     final shiftDimension = this.shiftDimension;
-    return {'range': ?range, 'shiftDimension': ?shiftDimension};
+    return {if (range != null) 'range': range, if (shiftDimension != null) 'shiftDimension': shiftDimension};
   }
 }
 
@@ -9739,10 +9715,10 @@ class InterpolationPoint {
     final type = this.type;
     final value = this.value;
     return {
-      'color': ?color,
-      'colorStyle': ?colorStyle,
-      'type': ?type,
-      'value': ?value,
+      if (color != null) 'color': color,
+      if (colorStyle != null) 'colorStyle': colorStyle,
+      if (type != null) 'type': type,
+      if (value != null) 'value': value,
     };
   }
 }
@@ -9779,8 +9755,8 @@ class IterativeCalculationSettings {
     final convergenceThreshold = this.convergenceThreshold;
     final maxIterations = this.maxIterations;
     return {
-      'convergenceThreshold': ?convergenceThreshold,
-      'maxIterations': ?maxIterations,
+      if (convergenceThreshold != null) 'convergenceThreshold': convergenceThreshold,
+      if (maxIterations != null) 'maxIterations': maxIterations,
     };
   }
 }
@@ -9816,7 +9792,7 @@ class KeyValueFormat {
   core.Map<core.String, core.dynamic> toJson() {
     final position = this.position;
     final textFormat = this.textFormat;
-    return {'position': ?position, 'textFormat': ?textFormat};
+    return {if (position != null) 'position': position, if (textFormat != null) 'textFormat': textFormat};
   }
 }
 
@@ -9852,7 +9828,7 @@ class LineStyle {
   core.Map<core.String, core.dynamic> toJson() {
     final type = this.type;
     final width = this.width;
-    return {'type': ?type, 'width': ?width};
+    return {if (type != null) 'type': type, if (width != null) 'width': width};
   }
 }
 
@@ -9867,7 +9843,7 @@ class Link {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uri = this.uri;
-    return {'uri': ?uri};
+    return {if (uri != null) 'uri': uri};
   }
 }
 
@@ -9895,7 +9871,7 @@ class LookerDataSourceSpec {
     final explore = this.explore;
     final instanceUri = this.instanceUri;
     final model = this.model;
-    return {'explore': ?explore, 'instanceUri': ?instanceUri, 'model': ?model};
+    return {if (explore != null) 'explore': explore, if (instanceUri != null) 'instanceUri': instanceUri, if (model != null) 'model': model};
   }
 }
 
@@ -9933,7 +9909,7 @@ class ManualRule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final groups = this.groups;
-    return {'groups': ?groups};
+    return {if (groups != null) 'groups': groups};
   }
 }
 
@@ -9973,7 +9949,7 @@ class ManualRuleGroup {
   core.Map<core.String, core.dynamic> toJson() {
     final groupName = this.groupName;
     final items = this.items;
-    return {'groupName': ?groupName, 'items': ?items};
+    return {if (groupName != null) 'groupName': groupName, if (items != null) 'items': items};
   }
 }
 
@@ -10009,8 +9985,8 @@ class MatchedDeveloperMetadata {
     final dataFilters = this.dataFilters;
     final developerMetadata = this.developerMetadata;
     return {
-      'dataFilters': ?dataFilters,
-      'developerMetadata': ?developerMetadata,
+      if (dataFilters != null) 'dataFilters': dataFilters,
+      if (developerMetadata != null) 'developerMetadata': developerMetadata,
     };
   }
 }
@@ -10044,7 +10020,7 @@ class MatchedValueRange {
   core.Map<core.String, core.dynamic> toJson() {
     final dataFilters = this.dataFilters;
     final valueRange = this.valueRange;
-    return {'dataFilters': ?dataFilters, 'valueRange': ?valueRange};
+    return {if (dataFilters != null) 'dataFilters': dataFilters, if (valueRange != null) 'valueRange': valueRange};
   }
 }
 
@@ -10075,7 +10051,7 @@ class MergeCellsRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final mergeType = this.mergeType;
     final range = this.range;
-    return {'mergeType': ?mergeType, 'range': ?range};
+    return {if (mergeType != null) 'mergeType': mergeType, if (range != null) 'range': range};
   }
 }
 
@@ -10111,7 +10087,7 @@ class MoveDimensionRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final destinationIndex = this.destinationIndex;
     final source = this.source;
-    return {'destinationIndex': ?destinationIndex, 'source': ?source};
+    return {if (destinationIndex != null) 'destinationIndex': destinationIndex, if (source != null) 'source': source};
   }
 }
 
@@ -10143,7 +10119,7 @@ class NamedRange {
     final name = this.name;
     final namedRangeId = this.namedRangeId;
     final range = this.range;
-    return {'name': ?name, 'namedRangeId': ?namedRangeId, 'range': ?range};
+    return {if (name != null) 'name': name, if (namedRangeId != null) 'namedRangeId': namedRangeId, if (range != null) 'range': range};
   }
 }
 
@@ -10184,7 +10160,7 @@ class NumberFormat {
   core.Map<core.String, core.dynamic> toJson() {
     final pattern = this.pattern;
     final type = this.type;
-    return {'pattern': ?pattern, 'type': ?type};
+    return {if (pattern != null) 'pattern': pattern, if (type != null) 'type': type};
   }
 }
 
@@ -10313,14 +10289,14 @@ class OrgChartSpec {
     final selectedNodeColorStyle = this.selectedNodeColorStyle;
     final tooltips = this.tooltips;
     return {
-      'labels': ?labels,
-      'nodeColor': ?nodeColor,
-      'nodeColorStyle': ?nodeColorStyle,
-      'nodeSize': ?nodeSize,
-      'parentLabels': ?parentLabels,
-      'selectedNodeColor': ?selectedNodeColor,
-      'selectedNodeColorStyle': ?selectedNodeColorStyle,
-      'tooltips': ?tooltips,
+      if (labels != null) 'labels': labels,
+      if (nodeColor != null) 'nodeColor': nodeColor,
+      if (nodeColorStyle != null) 'nodeColorStyle': nodeColorStyle,
+      if (nodeSize != null) 'nodeSize': nodeSize,
+      if (parentLabels != null) 'parentLabels': parentLabels,
+      if (selectedNodeColor != null) 'selectedNodeColor': selectedNodeColor,
+      if (selectedNodeColorStyle != null) 'selectedNodeColorStyle': selectedNodeColorStyle,
+      if (tooltips != null) 'tooltips': tooltips,
     };
   }
 }
@@ -10376,11 +10352,11 @@ class OverlayPosition {
     final offsetYPixels = this.offsetYPixels;
     final widthPixels = this.widthPixels;
     return {
-      'anchorCell': ?anchorCell,
-      'heightPixels': ?heightPixels,
-      'offsetXPixels': ?offsetXPixels,
-      'offsetYPixels': ?offsetYPixels,
-      'widthPixels': ?widthPixels,
+      if (anchorCell != null) 'anchorCell': anchorCell,
+      if (heightPixels != null) 'heightPixels': heightPixels,
+      if (offsetXPixels != null) 'offsetXPixels': offsetXPixels,
+      if (offsetYPixels != null) 'offsetYPixels': offsetYPixels,
+      if (widthPixels != null) 'widthPixels': widthPixels,
     };
   }
 }
@@ -10416,7 +10392,7 @@ class Padding {
     final left = this.left;
     final right = this.right;
     final top = this.top;
-    return {'bottom': ?bottom, 'left': ?left, 'right': ?right, 'top': ?top};
+    return {if (bottom != null) 'bottom': bottom, if (left != null) 'left': left, if (right != null) 'right': right, if (top != null) 'top': top};
   }
 }
 
@@ -10475,11 +10451,11 @@ class PasteDataRequest {
     final html = this.html;
     final type = this.type;
     return {
-      'coordinate': ?coordinate,
-      'data': ?data,
-      'delimiter': ?delimiter,
-      'html': ?html,
-      'type': ?type,
+      if (coordinate != null) 'coordinate': coordinate,
+      if (data != null) 'data': data,
+      if (delimiter != null) 'delimiter': delimiter,
+      if (html != null) 'html': html,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -10516,7 +10492,7 @@ class PersonProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final displayFormat = this.displayFormat;
     final email = this.email;
-    return {'displayFormat': ?displayFormat, 'email': ?email};
+    return {if (displayFormat != null) 'displayFormat': displayFormat, if (email != null) 'email': email};
   }
 }
 
@@ -10577,11 +10553,11 @@ class PieChartSpec {
     final series = this.series;
     final threeDimensional = this.threeDimensional;
     return {
-      'domain': ?domain,
-      'legendPosition': ?legendPosition,
-      'pieHole': ?pieHole,
-      'series': ?series,
-      'threeDimensional': ?threeDimensional,
+      if (domain != null) 'domain': domain,
+      if (legendPosition != null) 'legendPosition': legendPosition,
+      if (pieHole != null) 'pieHole': pieHole,
+      if (series != null) 'series': series,
+      if (threeDimensional != null) 'threeDimensional': threeDimensional,
     };
   }
 }
@@ -10638,9 +10614,9 @@ class PivotFilterCriteria {
     final visibleByDefault = this.visibleByDefault;
     final visibleValues = this.visibleValues;
     return {
-      'condition': ?condition,
-      'visibleByDefault': ?visibleByDefault,
-      'visibleValues': ?visibleValues,
+      if (condition != null) 'condition': condition,
+      if (visibleByDefault != null) 'visibleByDefault': visibleByDefault,
+      if (visibleValues != null) 'visibleValues': visibleValues,
     };
   }
 }
@@ -10685,9 +10661,9 @@ class PivotFilterSpec {
     final dataSourceColumnReference = this.dataSourceColumnReference;
     final filterCriteria = this.filterCriteria;
     return {
-      'columnOffsetIndex': ?columnOffsetIndex,
-      'dataSourceColumnReference': ?dataSourceColumnReference,
-      'filterCriteria': ?filterCriteria,
+      if (columnOffsetIndex != null) 'columnOffsetIndex': columnOffsetIndex,
+      if (dataSourceColumnReference != null) 'dataSourceColumnReference': dataSourceColumnReference,
+      if (filterCriteria != null) 'filterCriteria': filterCriteria,
     };
   }
 }
@@ -10817,16 +10793,16 @@ class PivotGroup {
     final valueBucket = this.valueBucket;
     final valueMetadata = this.valueMetadata;
     return {
-      'dataSourceColumnReference': ?dataSourceColumnReference,
-      'groupLimit': ?groupLimit,
-      'groupRule': ?groupRule,
-      'label': ?label,
-      'repeatHeadings': ?repeatHeadings,
-      'showTotals': ?showTotals,
-      'sortOrder': ?sortOrder,
-      'sourceColumnOffset': ?sourceColumnOffset,
-      'valueBucket': ?valueBucket,
-      'valueMetadata': ?valueMetadata,
+      if (dataSourceColumnReference != null) 'dataSourceColumnReference': dataSourceColumnReference,
+      if (groupLimit != null) 'groupLimit': groupLimit,
+      if (groupRule != null) 'groupRule': groupRule,
+      if (label != null) 'label': label,
+      if (repeatHeadings != null) 'repeatHeadings': repeatHeadings,
+      if (showTotals != null) 'showTotals': showTotals,
+      if (sortOrder != null) 'sortOrder': sortOrder,
+      if (sourceColumnOffset != null) 'sourceColumnOffset': sourceColumnOffset,
+      if (valueBucket != null) 'valueBucket': valueBucket,
+      if (valueMetadata != null) 'valueMetadata': valueMetadata,
     };
   }
 }
@@ -10857,7 +10833,7 @@ class PivotGroupLimit {
   core.Map<core.String, core.dynamic> toJson() {
     final applyOrder = this.applyOrder;
     final countLimit = this.countLimit;
-    return {'applyOrder': ?applyOrder, 'countLimit': ?countLimit};
+    return {if (applyOrder != null) 'applyOrder': applyOrder, if (countLimit != null) 'countLimit': countLimit};
   }
 }
 
@@ -10903,9 +10879,9 @@ class PivotGroupRule {
     final histogramRule = this.histogramRule;
     final manualRule = this.manualRule;
     return {
-      'dateTimeRule': ?dateTimeRule,
-      'histogramRule': ?histogramRule,
-      'manualRule': ?manualRule,
+      if (dateTimeRule != null) 'dateTimeRule': dateTimeRule,
+      if (histogramRule != null) 'histogramRule': histogramRule,
+      if (manualRule != null) 'manualRule': manualRule,
     };
   }
 }
@@ -10944,7 +10920,7 @@ class PivotGroupSortValueBucket {
   core.Map<core.String, core.dynamic> toJson() {
     final buckets = this.buckets;
     final valuesIndex = this.valuesIndex;
-    return {'buckets': ?buckets, 'valuesIndex': ?valuesIndex};
+    return {if (buckets != null) 'buckets': buckets, if (valuesIndex != null) 'valuesIndex': valuesIndex};
   }
 }
 
@@ -10974,7 +10950,7 @@ class PivotGroupValueMetadata {
   core.Map<core.String, core.dynamic> toJson() {
     final collapsed = this.collapsed;
     final value = this.value;
-    return {'collapsed': ?collapsed, 'value': ?value};
+    return {if (collapsed != null) 'collapsed': collapsed, if (value != null) 'value': value};
   }
 }
 
@@ -11104,15 +11080,15 @@ class PivotTable {
     final valueLayout = this.valueLayout;
     final values = this.values;
     return {
-      'columns': ?columns,
-      'criteria': ?criteria,
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSourceId': ?dataSourceId,
-      'filterSpecs': ?filterSpecs,
-      'rows': ?rows,
-      'source': ?source,
-      'valueLayout': ?valueLayout,
-      'values': ?values,
+      if (columns != null) 'columns': columns,
+      if (criteria != null) 'criteria': criteria,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (filterSpecs != null) 'filterSpecs': filterSpecs,
+      if (rows != null) 'rows': rows,
+      if (source != null) 'source': source,
+      if (valueLayout != null) 'valueLayout': valueLayout,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -11214,12 +11190,12 @@ class PivotValue {
     final sourceColumnOffset = this.sourceColumnOffset;
     final summarizeFunction = this.summarizeFunction;
     return {
-      'calculatedDisplayType': ?calculatedDisplayType,
-      'dataSourceColumnReference': ?dataSourceColumnReference,
-      'formula': ?formula,
-      'name': ?name,
-      'sourceColumnOffset': ?sourceColumnOffset,
-      'summarizeFunction': ?summarizeFunction,
+      if (calculatedDisplayType != null) 'calculatedDisplayType': calculatedDisplayType,
+      if (dataSourceColumnReference != null) 'dataSourceColumnReference': dataSourceColumnReference,
+      if (formula != null) 'formula': formula,
+      if (name != null) 'name': name,
+      if (sourceColumnOffset != null) 'sourceColumnOffset': sourceColumnOffset,
+      if (summarizeFunction != null) 'summarizeFunction': summarizeFunction,
     };
   }
 }
@@ -11257,7 +11233,7 @@ class PointStyle {
   core.Map<core.String, core.dynamic> toJson() {
     final shape = this.shape;
     final size = this.size;
-    return {'shape': ?shape, 'size': ?size};
+    return {if (shape != null) 'shape': shape, if (size != null) 'size': size};
   }
 }
 
@@ -11381,17 +11357,17 @@ class Post {
     final postId = this.postId;
     final updateTime = this.updateTime;
     return {
-      'assigneeEmail': ?assigneeEmail,
-      'author': ?author,
-      'commentAction': ?commentAction,
-      'content': ?content,
-      'contentHtml': ?contentHtml,
-      'createTime': ?createTime,
-      'deleted': ?deleted,
-      'fromCopiedSpreadsheet': ?fromCopiedSpreadsheet,
-      'fromImportedSpreadsheet': ?fromImportedSpreadsheet,
-      'postId': ?postId,
-      'updateTime': ?updateTime,
+      if (assigneeEmail != null) 'assigneeEmail': assigneeEmail,
+      if (author != null) 'author': author,
+      if (commentAction != null) 'commentAction': commentAction,
+      if (content != null) 'content': content,
+      if (contentHtml != null) 'contentHtml': contentHtml,
+      if (createTime != null) 'createTime': createTime,
+      if (deleted != null) 'deleted': deleted,
+      if (fromCopiedSpreadsheet != null) 'fromCopiedSpreadsheet': fromCopiedSpreadsheet,
+      if (fromImportedSpreadsheet != null) 'fromImportedSpreadsheet': fromImportedSpreadsheet,
+      if (postId != null) 'postId': postId,
+      if (updateTime != null) 'updateTime': updateTime,
     };
   }
 }
@@ -11433,10 +11409,10 @@ class PostAuthor {
     final me = this.me;
     final user = this.user;
     return {
-      'anonymous': ?anonymous,
-      'displayName': ?displayName,
-      'me': ?me,
-      'user': ?user,
+      if (anonymous != null) 'anonymous': anonymous,
+      if (displayName != null) 'displayName': displayName,
+      if (me != null) 'me': me,
+      if (user != null) 'user': user,
     };
   }
 }
@@ -11546,15 +11522,15 @@ class ProtectedRange {
     final unprotectedRanges = this.unprotectedRanges;
     final warningOnly = this.warningOnly;
     return {
-      'description': ?description,
-      'editors': ?editors,
-      'namedRangeId': ?namedRangeId,
-      'protectedRangeId': ?protectedRangeId,
-      'range': ?range,
-      'requestingUserCanEdit': ?requestingUserCanEdit,
-      'tableId': ?tableId,
-      'unprotectedRanges': ?unprotectedRanges,
-      'warningOnly': ?warningOnly,
+      if (description != null) 'description': description,
+      if (editors != null) 'editors': editors,
+      if (namedRangeId != null) 'namedRangeId': namedRangeId,
+      if (protectedRangeId != null) 'protectedRangeId': protectedRangeId,
+      if (range != null) 'range': range,
+      if (requestingUserCanEdit != null) 'requestingUserCanEdit': requestingUserCanEdit,
+      if (tableId != null) 'tableId': tableId,
+      if (unprotectedRanges != null) 'unprotectedRanges': unprotectedRanges,
+      if (warningOnly != null) 'warningOnly': warningOnly,
     };
   }
 }
@@ -11577,7 +11553,7 @@ class RandomizeRangeRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -11621,7 +11597,7 @@ class RefreshCancellationStatus {
   core.Map<core.String, core.dynamic> toJson() {
     final errorCode = this.errorCode;
     final state = this.state;
-    return {'errorCode': ?errorCode, 'state': ?state};
+    return {if (errorCode != null) 'errorCode': errorCode, if (state != null) 'state': state};
   }
 }
 
@@ -11657,8 +11633,8 @@ class RefreshDataSourceObjectExecutionStatus {
     final dataExecutionStatus = this.dataExecutionStatus;
     final reference = this.reference;
     return {
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'reference': ?reference,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (reference != null) 'reference': reference,
     };
   }
 }
@@ -11715,10 +11691,10 @@ class RefreshDataSourceRequest {
     final isAll = this.isAll;
     final references = this.references;
     return {
-      'dataSourceId': ?dataSourceId,
-      'force': ?force,
-      'isAll': ?isAll,
-      'references': ?references,
+      if (dataSourceId != null) 'dataSourceId': dataSourceId,
+      if (force != null) 'force': force,
+      if (isAll != null) 'isAll': isAll,
+      if (references != null) 'references': references,
     };
   }
 }
@@ -11746,7 +11722,7 @@ class RefreshDataSourceResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final statuses = this.statuses;
-    return {'statuses': ?statuses};
+    return {if (statuses != null) 'statuses': statuses};
   }
 }
 
@@ -11795,7 +11771,7 @@ class RepeatCellRequest {
     final cell = this.cell;
     final fields = this.fields;
     final range = this.range;
-    return {'cell': ?cell, 'fields': ?fields, 'range': ?range};
+    return {if (cell != null) 'cell': cell, if (fields != null) 'fields': fields, if (range != null) 'range': range};
   }
 }
 
@@ -12593,80 +12569,80 @@ class Request {
     final updateSpreadsheetProperties = this.updateSpreadsheetProperties;
     final updateTable = this.updateTable;
     return {
-      'addBanding': ?addBanding,
-      'addChart': ?addChart,
-      'addCommentReply': ?addCommentReply,
-      'addConditionalFormatRule': ?addConditionalFormatRule,
-      'addDataSource': ?addDataSource,
-      'addDimensionGroup': ?addDimensionGroup,
-      'addFilterView': ?addFilterView,
-      'addNamedRange': ?addNamedRange,
-      'addProtectedRange': ?addProtectedRange,
-      'addSheet': ?addSheet,
-      'addSlicer': ?addSlicer,
-      'addTable': ?addTable,
-      'appendCells': ?appendCells,
-      'appendDimension': ?appendDimension,
-      'autoFill': ?autoFill,
-      'autoResizeDimensions': ?autoResizeDimensions,
-      'cancelDataSourceRefresh': ?cancelDataSourceRefresh,
-      'clearBasicFilter': ?clearBasicFilter,
-      'copyPaste': ?copyPaste,
-      'createDeveloperMetadata': ?createDeveloperMetadata,
-      'cutPaste': ?cutPaste,
-      'deleteBanding': ?deleteBanding,
-      'deleteComment': ?deleteComment,
-      'deleteCommentReply': ?deleteCommentReply,
-      'deleteConditionalFormatRule': ?deleteConditionalFormatRule,
-      'deleteDataSource': ?deleteDataSource,
-      'deleteDeveloperMetadata': ?deleteDeveloperMetadata,
-      'deleteDimension': ?deleteDimension,
-      'deleteDimensionGroup': ?deleteDimensionGroup,
-      'deleteDuplicates': ?deleteDuplicates,
-      'deleteEmbeddedObject': ?deleteEmbeddedObject,
-      'deleteFilterView': ?deleteFilterView,
-      'deleteNamedRange': ?deleteNamedRange,
-      'deleteProtectedRange': ?deleteProtectedRange,
-      'deleteRange': ?deleteRange,
-      'deleteSheet': ?deleteSheet,
-      'deleteTable': ?deleteTable,
-      'duplicateFilterView': ?duplicateFilterView,
-      'duplicateSheet': ?duplicateSheet,
-      'findReplace': ?findReplace,
-      'insertComment': ?insertComment,
-      'insertDimension': ?insertDimension,
-      'insertRange': ?insertRange,
-      'mergeCells': ?mergeCells,
-      'moveDimension': ?moveDimension,
-      'pasteData': ?pasteData,
-      'randomizeRange': ?randomizeRange,
-      'refreshDataSource': ?refreshDataSource,
-      'repeatCell': ?repeatCell,
-      'setBasicFilter': ?setBasicFilter,
-      'setDataValidation': ?setDataValidation,
-      'sortRange': ?sortRange,
-      'textToColumns': ?textToColumns,
-      'trimWhitespace': ?trimWhitespace,
-      'unmergeCells': ?unmergeCells,
-      'updateBanding': ?updateBanding,
-      'updateBorders': ?updateBorders,
-      'updateCells': ?updateCells,
-      'updateChartSpec': ?updateChartSpec,
-      'updateCommentPost': ?updateCommentPost,
-      'updateConditionalFormatRule': ?updateConditionalFormatRule,
-      'updateDataSource': ?updateDataSource,
-      'updateDeveloperMetadata': ?updateDeveloperMetadata,
-      'updateDimensionGroup': ?updateDimensionGroup,
-      'updateDimensionProperties': ?updateDimensionProperties,
-      'updateEmbeddedObjectBorder': ?updateEmbeddedObjectBorder,
-      'updateEmbeddedObjectPosition': ?updateEmbeddedObjectPosition,
-      'updateFilterView': ?updateFilterView,
-      'updateNamedRange': ?updateNamedRange,
-      'updateProtectedRange': ?updateProtectedRange,
-      'updateSheetProperties': ?updateSheetProperties,
-      'updateSlicerSpec': ?updateSlicerSpec,
-      'updateSpreadsheetProperties': ?updateSpreadsheetProperties,
-      'updateTable': ?updateTable,
+      if (addBanding != null) 'addBanding': addBanding,
+      if (addChart != null) 'addChart': addChart,
+      if (addCommentReply != null) 'addCommentReply': addCommentReply,
+      if (addConditionalFormatRule != null) 'addConditionalFormatRule': addConditionalFormatRule,
+      if (addDataSource != null) 'addDataSource': addDataSource,
+      if (addDimensionGroup != null) 'addDimensionGroup': addDimensionGroup,
+      if (addFilterView != null) 'addFilterView': addFilterView,
+      if (addNamedRange != null) 'addNamedRange': addNamedRange,
+      if (addProtectedRange != null) 'addProtectedRange': addProtectedRange,
+      if (addSheet != null) 'addSheet': addSheet,
+      if (addSlicer != null) 'addSlicer': addSlicer,
+      if (addTable != null) 'addTable': addTable,
+      if (appendCells != null) 'appendCells': appendCells,
+      if (appendDimension != null) 'appendDimension': appendDimension,
+      if (autoFill != null) 'autoFill': autoFill,
+      if (autoResizeDimensions != null) 'autoResizeDimensions': autoResizeDimensions,
+      if (cancelDataSourceRefresh != null) 'cancelDataSourceRefresh': cancelDataSourceRefresh,
+      if (clearBasicFilter != null) 'clearBasicFilter': clearBasicFilter,
+      if (copyPaste != null) 'copyPaste': copyPaste,
+      if (createDeveloperMetadata != null) 'createDeveloperMetadata': createDeveloperMetadata,
+      if (cutPaste != null) 'cutPaste': cutPaste,
+      if (deleteBanding != null) 'deleteBanding': deleteBanding,
+      if (deleteComment != null) 'deleteComment': deleteComment,
+      if (deleteCommentReply != null) 'deleteCommentReply': deleteCommentReply,
+      if (deleteConditionalFormatRule != null) 'deleteConditionalFormatRule': deleteConditionalFormatRule,
+      if (deleteDataSource != null) 'deleteDataSource': deleteDataSource,
+      if (deleteDeveloperMetadata != null) 'deleteDeveloperMetadata': deleteDeveloperMetadata,
+      if (deleteDimension != null) 'deleteDimension': deleteDimension,
+      if (deleteDimensionGroup != null) 'deleteDimensionGroup': deleteDimensionGroup,
+      if (deleteDuplicates != null) 'deleteDuplicates': deleteDuplicates,
+      if (deleteEmbeddedObject != null) 'deleteEmbeddedObject': deleteEmbeddedObject,
+      if (deleteFilterView != null) 'deleteFilterView': deleteFilterView,
+      if (deleteNamedRange != null) 'deleteNamedRange': deleteNamedRange,
+      if (deleteProtectedRange != null) 'deleteProtectedRange': deleteProtectedRange,
+      if (deleteRange != null) 'deleteRange': deleteRange,
+      if (deleteSheet != null) 'deleteSheet': deleteSheet,
+      if (deleteTable != null) 'deleteTable': deleteTable,
+      if (duplicateFilterView != null) 'duplicateFilterView': duplicateFilterView,
+      if (duplicateSheet != null) 'duplicateSheet': duplicateSheet,
+      if (findReplace != null) 'findReplace': findReplace,
+      if (insertComment != null) 'insertComment': insertComment,
+      if (insertDimension != null) 'insertDimension': insertDimension,
+      if (insertRange != null) 'insertRange': insertRange,
+      if (mergeCells != null) 'mergeCells': mergeCells,
+      if (moveDimension != null) 'moveDimension': moveDimension,
+      if (pasteData != null) 'pasteData': pasteData,
+      if (randomizeRange != null) 'randomizeRange': randomizeRange,
+      if (refreshDataSource != null) 'refreshDataSource': refreshDataSource,
+      if (repeatCell != null) 'repeatCell': repeatCell,
+      if (setBasicFilter != null) 'setBasicFilter': setBasicFilter,
+      if (setDataValidation != null) 'setDataValidation': setDataValidation,
+      if (sortRange != null) 'sortRange': sortRange,
+      if (textToColumns != null) 'textToColumns': textToColumns,
+      if (trimWhitespace != null) 'trimWhitespace': trimWhitespace,
+      if (unmergeCells != null) 'unmergeCells': unmergeCells,
+      if (updateBanding != null) 'updateBanding': updateBanding,
+      if (updateBorders != null) 'updateBorders': updateBorders,
+      if (updateCells != null) 'updateCells': updateCells,
+      if (updateChartSpec != null) 'updateChartSpec': updateChartSpec,
+      if (updateCommentPost != null) 'updateCommentPost': updateCommentPost,
+      if (updateConditionalFormatRule != null) 'updateConditionalFormatRule': updateConditionalFormatRule,
+      if (updateDataSource != null) 'updateDataSource': updateDataSource,
+      if (updateDeveloperMetadata != null) 'updateDeveloperMetadata': updateDeveloperMetadata,
+      if (updateDimensionGroup != null) 'updateDimensionGroup': updateDimensionGroup,
+      if (updateDimensionProperties != null) 'updateDimensionProperties': updateDimensionProperties,
+      if (updateEmbeddedObjectBorder != null) 'updateEmbeddedObjectBorder': updateEmbeddedObjectBorder,
+      if (updateEmbeddedObjectPosition != null) 'updateEmbeddedObjectPosition': updateEmbeddedObjectPosition,
+      if (updateFilterView != null) 'updateFilterView': updateFilterView,
+      if (updateNamedRange != null) 'updateNamedRange': updateNamedRange,
+      if (updateProtectedRange != null) 'updateProtectedRange': updateProtectedRange,
+      if (updateSheetProperties != null) 'updateSheetProperties': updateSheetProperties,
+      if (updateSlicerSpec != null) 'updateSlicerSpec': updateSlicerSpec,
+      if (updateSpreadsheetProperties != null) 'updateSpreadsheetProperties': updateSpreadsheetProperties,
+      if (updateTable != null) 'updateTable': updateTable,
     };
   }
 }
@@ -12969,33 +12945,33 @@ class Response {
     final updateDeveloperMetadata = this.updateDeveloperMetadata;
     final updateEmbeddedObjectPosition = this.updateEmbeddedObjectPosition;
     return {
-      'addBanding': ?addBanding,
-      'addChart': ?addChart,
-      'addCommentReply': ?addCommentReply,
-      'addDataSource': ?addDataSource,
-      'addDimensionGroup': ?addDimensionGroup,
-      'addFilterView': ?addFilterView,
-      'addNamedRange': ?addNamedRange,
-      'addProtectedRange': ?addProtectedRange,
-      'addSheet': ?addSheet,
-      'addSlicer': ?addSlicer,
-      'addTable': ?addTable,
-      'cancelDataSourceRefresh': ?cancelDataSourceRefresh,
-      'createDeveloperMetadata': ?createDeveloperMetadata,
-      'deleteConditionalFormatRule': ?deleteConditionalFormatRule,
-      'deleteDeveloperMetadata': ?deleteDeveloperMetadata,
-      'deleteDimensionGroup': ?deleteDimensionGroup,
-      'deleteDuplicates': ?deleteDuplicates,
-      'duplicateFilterView': ?duplicateFilterView,
-      'duplicateSheet': ?duplicateSheet,
-      'findReplace': ?findReplace,
-      'insertComment': ?insertComment,
-      'refreshDataSource': ?refreshDataSource,
-      'trimWhitespace': ?trimWhitespace,
-      'updateConditionalFormatRule': ?updateConditionalFormatRule,
-      'updateDataSource': ?updateDataSource,
-      'updateDeveloperMetadata': ?updateDeveloperMetadata,
-      'updateEmbeddedObjectPosition': ?updateEmbeddedObjectPosition,
+      if (addBanding != null) 'addBanding': addBanding,
+      if (addChart != null) 'addChart': addChart,
+      if (addCommentReply != null) 'addCommentReply': addCommentReply,
+      if (addDataSource != null) 'addDataSource': addDataSource,
+      if (addDimensionGroup != null) 'addDimensionGroup': addDimensionGroup,
+      if (addFilterView != null) 'addFilterView': addFilterView,
+      if (addNamedRange != null) 'addNamedRange': addNamedRange,
+      if (addProtectedRange != null) 'addProtectedRange': addProtectedRange,
+      if (addSheet != null) 'addSheet': addSheet,
+      if (addSlicer != null) 'addSlicer': addSlicer,
+      if (addTable != null) 'addTable': addTable,
+      if (cancelDataSourceRefresh != null) 'cancelDataSourceRefresh': cancelDataSourceRefresh,
+      if (createDeveloperMetadata != null) 'createDeveloperMetadata': createDeveloperMetadata,
+      if (deleteConditionalFormatRule != null) 'deleteConditionalFormatRule': deleteConditionalFormatRule,
+      if (deleteDeveloperMetadata != null) 'deleteDeveloperMetadata': deleteDeveloperMetadata,
+      if (deleteDimensionGroup != null) 'deleteDimensionGroup': deleteDimensionGroup,
+      if (deleteDuplicates != null) 'deleteDuplicates': deleteDuplicates,
+      if (duplicateFilterView != null) 'duplicateFilterView': duplicateFilterView,
+      if (duplicateSheet != null) 'duplicateSheet': duplicateSheet,
+      if (findReplace != null) 'findReplace': findReplace,
+      if (insertComment != null) 'insertComment': insertComment,
+      if (refreshDataSource != null) 'refreshDataSource': refreshDataSource,
+      if (trimWhitespace != null) 'trimWhitespace': trimWhitespace,
+      if (updateConditionalFormatRule != null) 'updateConditionalFormatRule': updateConditionalFormatRule,
+      if (updateDataSource != null) 'updateDataSource': updateDataSource,
+      if (updateDeveloperMetadata != null) 'updateDeveloperMetadata': updateDeveloperMetadata,
+      if (updateEmbeddedObjectPosition != null) 'updateEmbeddedObjectPosition': updateEmbeddedObjectPosition,
     };
   }
 }
@@ -13032,7 +13008,7 @@ class RichLinkProperties {
   core.Map<core.String, core.dynamic> toJson() {
     final mimeType = this.mimeType;
     final uri = this.uri;
-    return {'mimeType': ?mimeType, 'uri': ?uri};
+    return {if (mimeType != null) 'mimeType': mimeType, if (uri != null) 'uri': uri};
   }
 }
 
@@ -13056,7 +13032,7 @@ class RowData {
 
   core.Map<core.String, core.dynamic> toJson() {
     final values = this.values;
-    return {'values': ?values};
+    return {if (values != null) 'values': values};
   }
 }
 
@@ -13178,14 +13154,14 @@ class ScorecardChartSpec {
     final numberFormatSource = this.numberFormatSource;
     final scaleFactor = this.scaleFactor;
     return {
-      'aggregateType': ?aggregateType,
-      'baselineValueData': ?baselineValueData,
-      'baselineValueFormat': ?baselineValueFormat,
-      'customFormatOptions': ?customFormatOptions,
-      'keyValueData': ?keyValueData,
-      'keyValueFormat': ?keyValueFormat,
-      'numberFormatSource': ?numberFormatSource,
-      'scaleFactor': ?scaleFactor,
+      if (aggregateType != null) 'aggregateType': aggregateType,
+      if (baselineValueData != null) 'baselineValueData': baselineValueData,
+      if (baselineValueFormat != null) 'baselineValueFormat': baselineValueFormat,
+      if (customFormatOptions != null) 'customFormatOptions': customFormatOptions,
+      if (keyValueData != null) 'keyValueData': keyValueData,
+      if (keyValueFormat != null) 'keyValueFormat': keyValueFormat,
+      if (numberFormatSource != null) 'numberFormatSource': numberFormatSource,
+      if (scaleFactor != null) 'scaleFactor': scaleFactor,
     };
   }
 }
@@ -13215,7 +13191,7 @@ class SearchDeveloperMetadataRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dataFilters = this.dataFilters;
-    return {'dataFilters': ?dataFilters};
+    return {if (dataFilters != null) 'dataFilters': dataFilters};
   }
 }
 
@@ -13240,7 +13216,7 @@ class SearchDeveloperMetadataResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final matchedDeveloperMetadata = this.matchedDeveloperMetadata;
-    return {'matchedDeveloperMetadata': ?matchedDeveloperMetadata};
+    return {if (matchedDeveloperMetadata != null) 'matchedDeveloperMetadata': matchedDeveloperMetadata};
   }
 }
 
@@ -13262,7 +13238,7 @@ class SetBasicFilterRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final filter = this.filter;
-    return {'filter': ?filter};
+    return {if (filter != null) 'filter': filter};
   }
 }
 
@@ -13305,9 +13281,9 @@ class SetDataValidationRequest {
     final range = this.range;
     final rule = this.rule;
     return {
-      'filteredRowsIncluded': ?filteredRowsIncluded,
-      'range': ?range,
-      'rule': ?rule,
+      if (filteredRowsIncluded != null) 'filteredRowsIncluded': filteredRowsIncluded,
+      if (range != null) 'range': range,
+      if (rule != null) 'rule': rule,
     };
   }
 }
@@ -13508,21 +13484,21 @@ class Sheet {
     final slicers = this.slicers;
     final tables = this.tables;
     return {
-      'bandedRanges': ?bandedRanges,
-      'basicFilter': ?basicFilter,
-      'charts': ?charts,
-      'columnGroups': ?columnGroups,
-      'commentAnchors': ?commentAnchors,
-      'conditionalFormats': ?conditionalFormats,
-      'data': ?data,
-      'developerMetadata': ?developerMetadata,
-      'filterViews': ?filterViews,
-      'merges': ?merges,
-      'properties': ?properties,
-      'protectedRanges': ?protectedRanges,
-      'rowGroups': ?rowGroups,
-      'slicers': ?slicers,
-      'tables': ?tables,
+      if (bandedRanges != null) 'bandedRanges': bandedRanges,
+      if (basicFilter != null) 'basicFilter': basicFilter,
+      if (charts != null) 'charts': charts,
+      if (columnGroups != null) 'columnGroups': columnGroups,
+      if (commentAnchors != null) 'commentAnchors': commentAnchors,
+      if (conditionalFormats != null) 'conditionalFormats': conditionalFormats,
+      if (data != null) 'data': data,
+      if (developerMetadata != null) 'developerMetadata': developerMetadata,
+      if (filterViews != null) 'filterViews': filterViews,
+      if (merges != null) 'merges': merges,
+      if (properties != null) 'properties': properties,
+      if (protectedRanges != null) 'protectedRanges': protectedRanges,
+      if (rowGroups != null) 'rowGroups': rowGroups,
+      if (slicers != null) 'slicers': slicers,
+      if (tables != null) 'tables': tables,
     };
   }
 }
@@ -13651,16 +13627,16 @@ class SheetProperties {
     final tabColorStyle = this.tabColorStyle;
     final title = this.title;
     return {
-      'dataSourceSheetProperties': ?dataSourceSheetProperties,
-      'gridProperties': ?gridProperties,
-      'hidden': ?hidden,
-      'index': ?index,
-      'rightToLeft': ?rightToLeft,
-      'sheetId': ?sheetId,
-      'sheetType': ?sheetType,
-      'tabColor': ?tabColor,
-      'tabColorStyle': ?tabColorStyle,
-      'title': ?title,
+      if (dataSourceSheetProperties != null) 'dataSourceSheetProperties': dataSourceSheetProperties,
+      if (gridProperties != null) 'gridProperties': gridProperties,
+      if (hidden != null) 'hidden': hidden,
+      if (index != null) 'index': index,
+      if (rightToLeft != null) 'rightToLeft': rightToLeft,
+      if (sheetId != null) 'sheetId': sheetId,
+      if (sheetType != null) 'sheetType': sheetType,
+      if (tabColor != null) 'tabColor': tabColor,
+      if (tabColorStyle != null) 'tabColorStyle': tabColorStyle,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -13701,7 +13677,7 @@ class Slicer {
     final position = this.position;
     final slicerId = this.slicerId;
     final spec = this.spec;
-    return {'position': ?position, 'slicerId': ?slicerId, 'spec': ?spec};
+    return {if (position != null) 'position': position, if (slicerId != null) 'slicerId': slicerId, if (spec != null) 'spec': spec};
   }
 }
 
@@ -13811,15 +13787,15 @@ class SlicerSpec {
     final textFormat = this.textFormat;
     final title = this.title;
     return {
-      'applyToPivotTables': ?applyToPivotTables,
-      'backgroundColor': ?backgroundColor,
-      'backgroundColorStyle': ?backgroundColorStyle,
-      'columnIndex': ?columnIndex,
-      'dataRange': ?dataRange,
-      'filterCriteria': ?filterCriteria,
-      'horizontalAlignment': ?horizontalAlignment,
-      'textFormat': ?textFormat,
-      'title': ?title,
+      if (applyToPivotTables != null) 'applyToPivotTables': applyToPivotTables,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (backgroundColorStyle != null) 'backgroundColorStyle': backgroundColorStyle,
+      if (columnIndex != null) 'columnIndex': columnIndex,
+      if (dataRange != null) 'dataRange': dataRange,
+      if (filterCriteria != null) 'filterCriteria': filterCriteria,
+      if (horizontalAlignment != null) 'horizontalAlignment': horizontalAlignment,
+      if (textFormat != null) 'textFormat': textFormat,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -13856,7 +13832,7 @@ class SortRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
     final sortSpecs = this.sortSpecs;
-    return {'range': ?range, 'sortSpecs': ?sortSpecs};
+    return {if (range != null) 'range': range, if (sortSpecs != null) 'sortSpecs': sortSpecs};
   }
 }
 
@@ -13963,13 +13939,13 @@ class SortSpec {
     final foregroundColorStyle = this.foregroundColorStyle;
     final sortOrder = this.sortOrder;
     return {
-      'backgroundColor': ?backgroundColor,
-      'backgroundColorStyle': ?backgroundColorStyle,
-      'dataSourceColumnReference': ?dataSourceColumnReference,
-      'dimensionIndex': ?dimensionIndex,
-      'foregroundColor': ?foregroundColor,
-      'foregroundColorStyle': ?foregroundColorStyle,
-      'sortOrder': ?sortOrder,
+      if (backgroundColor != null) 'backgroundColor': backgroundColor,
+      if (backgroundColorStyle != null) 'backgroundColorStyle': backgroundColorStyle,
+      if (dataSourceColumnReference != null) 'dataSourceColumnReference': dataSourceColumnReference,
+      if (dimensionIndex != null) 'dimensionIndex': dimensionIndex,
+      if (foregroundColor != null) 'foregroundColor': foregroundColor,
+      if (foregroundColorStyle != null) 'foregroundColorStyle': foregroundColorStyle,
+      if (sortOrder != null) 'sortOrder': sortOrder,
     };
   }
 }
@@ -14011,9 +13987,9 @@ class SourceAndDestination {
     final fillLength = this.fillLength;
     final source = this.source;
     return {
-      'dimension': ?dimension,
-      'fillLength': ?fillLength,
-      'source': ?source,
+      if (dimension != null) 'dimension': dimension,
+      if (fillLength != null) 'fillLength': fillLength,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -14148,16 +14124,16 @@ class Spreadsheet {
     final spreadsheetId = this.spreadsheetId;
     final spreadsheetUrl = this.spreadsheetUrl;
     return {
-      'comments': ?comments,
-      'commentsViewMode': ?commentsViewMode,
-      'dataSourceSchedules': ?dataSourceSchedules,
-      'dataSources': ?dataSources,
-      'developerMetadata': ?developerMetadata,
-      'namedRanges': ?namedRanges,
-      'properties': ?properties,
-      'sheets': ?sheets,
-      'spreadsheetId': ?spreadsheetId,
-      'spreadsheetUrl': ?spreadsheetUrl,
+      if (comments != null) 'comments': comments,
+      if (commentsViewMode != null) 'commentsViewMode': commentsViewMode,
+      if (dataSourceSchedules != null) 'dataSourceSchedules': dataSourceSchedules,
+      if (dataSources != null) 'dataSources': dataSources,
+      if (developerMetadata != null) 'developerMetadata': developerMetadata,
+      if (namedRanges != null) 'namedRanges': namedRanges,
+      if (properties != null) 'properties': properties,
+      if (sheets != null) 'sheets': sheets,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
+      if (spreadsheetUrl != null) 'spreadsheetUrl': spreadsheetUrl,
     };
   }
 }
@@ -14264,15 +14240,14 @@ class SpreadsheetProperties {
     final timeZone = this.timeZone;
     final title = this.title;
     return {
-      'autoRecalc': ?autoRecalc,
-      'defaultFormat': ?defaultFormat,
-      'importFunctionsExternalUrlAccessAllowed':
-          ?importFunctionsExternalUrlAccessAllowed,
-      'iterativeCalculationSettings': ?iterativeCalculationSettings,
-      'locale': ?locale,
-      'spreadsheetTheme': ?spreadsheetTheme,
-      'timeZone': ?timeZone,
-      'title': ?title,
+      if (autoRecalc != null) 'autoRecalc': autoRecalc,
+      if (defaultFormat != null) 'defaultFormat': defaultFormat,
+      if (importFunctionsExternalUrlAccessAllowed != null) 'importFunctionsExternalUrlAccessAllowed': importFunctionsExternalUrlAccessAllowed,
+      if (iterativeCalculationSettings != null) 'iterativeCalculationSettings': iterativeCalculationSettings,
+      if (locale != null) 'locale': locale,
+      if (spreadsheetTheme != null) 'spreadsheetTheme': spreadsheetTheme,
+      if (timeZone != null) 'timeZone': timeZone,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -14305,8 +14280,8 @@ class SpreadsheetTheme {
     final primaryFontFamily = this.primaryFontFamily;
     final themeColors = this.themeColors;
     return {
-      'primaryFontFamily': ?primaryFontFamily,
-      'themeColors': ?themeColors,
+      if (primaryFontFamily != null) 'primaryFontFamily': primaryFontFamily,
+      if (themeColors != null) 'themeColors': themeColors,
     };
   }
 }
@@ -14368,11 +14343,11 @@ class Table {
     final rowsProperties = this.rowsProperties;
     final tableId = this.tableId;
     return {
-      'columnProperties': ?columnProperties,
-      'name': ?name,
-      'range': ?range,
-      'rowsProperties': ?rowsProperties,
-      'tableId': ?tableId,
+      if (columnProperties != null) 'columnProperties': columnProperties,
+      if (name != null) 'name': name,
+      if (range != null) 'range': range,
+      if (rowsProperties != null) 'rowsProperties': rowsProperties,
+      if (tableId != null) 'tableId': tableId,
     };
   }
 }
@@ -14397,7 +14372,7 @@ class TableColumnDataValidationRule {
 
   core.Map<core.String, core.dynamic> toJson() {
     final condition = this.condition;
-    return {'condition': ?condition};
+    return {if (condition != null) 'condition': condition};
   }
 }
 
@@ -14462,10 +14437,10 @@ class TableColumnProperties {
     final columnType = this.columnType;
     final dataValidationRule = this.dataValidationRule;
     return {
-      'columnIndex': ?columnIndex,
-      'columnName': ?columnName,
-      'columnType': ?columnType,
-      'dataValidationRule': ?dataValidationRule,
+      if (columnIndex != null) 'columnIndex': columnIndex,
+      if (columnName != null) 'columnName': columnName,
+      if (columnType != null) 'columnType': columnType,
+      if (dataValidationRule != null) 'dataValidationRule': dataValidationRule,
     };
   }
 }
@@ -14541,10 +14516,10 @@ class TableRowsProperties {
     final headerColorStyle = this.headerColorStyle;
     final secondBandColorStyle = this.secondBandColorStyle;
     return {
-      'firstBandColorStyle': ?firstBandColorStyle,
-      'footerColorStyle': ?footerColorStyle,
-      'headerColorStyle': ?headerColorStyle,
-      'secondBandColorStyle': ?secondBandColorStyle,
+      if (firstBandColorStyle != null) 'firstBandColorStyle': firstBandColorStyle,
+      if (footerColorStyle != null) 'footerColorStyle': footerColorStyle,
+      if (headerColorStyle != null) 'headerColorStyle': headerColorStyle,
+      if (secondBandColorStyle != null) 'secondBandColorStyle': secondBandColorStyle,
     };
   }
 }
@@ -14642,15 +14617,15 @@ class TextFormat {
     final strikethrough = this.strikethrough;
     final underline = this.underline;
     return {
-      'bold': ?bold,
-      'fontFamily': ?fontFamily,
-      'fontSize': ?fontSize,
-      'foregroundColor': ?foregroundColor,
-      'foregroundColorStyle': ?foregroundColorStyle,
-      'italic': ?italic,
-      'link': ?link,
-      'strikethrough': ?strikethrough,
-      'underline': ?underline,
+      if (bold != null) 'bold': bold,
+      if (fontFamily != null) 'fontFamily': fontFamily,
+      if (fontSize != null) 'fontSize': fontSize,
+      if (foregroundColor != null) 'foregroundColor': foregroundColor,
+      if (foregroundColorStyle != null) 'foregroundColorStyle': foregroundColorStyle,
+      if (italic != null) 'italic': italic,
+      if (link != null) 'link': link,
+      if (strikethrough != null) 'strikethrough': strikethrough,
+      if (underline != null) 'underline': underline,
     };
   }
 }
@@ -14684,7 +14659,7 @@ class TextFormatRun {
   core.Map<core.String, core.dynamic> toJson() {
     final format = this.format;
     final startIndex = this.startIndex;
-    return {'format': ?format, 'startIndex': ?startIndex};
+    return {if (format != null) 'format': format, if (startIndex != null) 'startIndex': startIndex};
   }
 }
 
@@ -14706,7 +14681,7 @@ class TextPosition {
 
   core.Map<core.String, core.dynamic> toJson() {
     final horizontalAlignment = this.horizontalAlignment;
-    return {'horizontalAlignment': ?horizontalAlignment};
+    return {if (horizontalAlignment != null) 'horizontalAlignment': horizontalAlignment};
   }
 }
 
@@ -14737,7 +14712,7 @@ class TextRotation {
   core.Map<core.String, core.dynamic> toJson() {
     final angle = this.angle;
     final vertical = this.vertical;
-    return {'angle': ?angle, 'vertical': ?vertical};
+    return {if (angle != null) 'angle': angle, if (vertical != null) 'vertical': vertical};
   }
 }
 
@@ -14784,9 +14759,9 @@ class TextToColumnsRequest {
     final delimiterType = this.delimiterType;
     final source = this.source;
     return {
-      'delimiter': ?delimiter,
-      'delimiterType': ?delimiterType,
-      'source': ?source,
+      if (delimiter != null) 'delimiter': delimiter,
+      if (delimiterType != null) 'delimiterType': delimiterType,
+      if (source != null) 'source': source,
     };
   }
 }
@@ -14826,7 +14801,7 @@ class ThemeColorPair {
   core.Map<core.String, core.dynamic> toJson() {
     final color = this.color;
     final colorType = this.colorType;
-    return {'color': ?color, 'colorType': ?colorType};
+    return {if (color != null) 'color': color, if (colorType != null) 'colorType': colorType};
   }
 }
 
@@ -14975,14 +14950,14 @@ class TreemapChartColorScale {
     final noDataColor = this.noDataColor;
     final noDataColorStyle = this.noDataColorStyle;
     return {
-      'maxValueColor': ?maxValueColor,
-      'maxValueColorStyle': ?maxValueColorStyle,
-      'midValueColor': ?midValueColor,
-      'midValueColorStyle': ?midValueColorStyle,
-      'minValueColor': ?minValueColor,
-      'minValueColorStyle': ?minValueColorStyle,
-      'noDataColor': ?noDataColor,
-      'noDataColorStyle': ?noDataColorStyle,
+      if (maxValueColor != null) 'maxValueColor': maxValueColor,
+      if (maxValueColorStyle != null) 'maxValueColorStyle': maxValueColorStyle,
+      if (midValueColor != null) 'midValueColor': midValueColor,
+      if (midValueColorStyle != null) 'midValueColorStyle': midValueColorStyle,
+      if (minValueColor != null) 'minValueColor': minValueColor,
+      if (minValueColorStyle != null) 'minValueColorStyle': minValueColorStyle,
+      if (noDataColor != null) 'noDataColor': noDataColor,
+      if (noDataColorStyle != null) 'noDataColorStyle': noDataColorStyle,
     };
   }
 }
@@ -15156,19 +15131,19 @@ class TreemapChartSpec {
     final sizeData = this.sizeData;
     final textFormat = this.textFormat;
     return {
-      'colorData': ?colorData,
-      'colorScale': ?colorScale,
-      'headerColor': ?headerColor,
-      'headerColorStyle': ?headerColorStyle,
-      'hideTooltips': ?hideTooltips,
-      'hintedLevels': ?hintedLevels,
-      'labels': ?labels,
-      'levels': ?levels,
-      'maxValue': ?maxValue,
-      'minValue': ?minValue,
-      'parentLabels': ?parentLabels,
-      'sizeData': ?sizeData,
-      'textFormat': ?textFormat,
+      if (colorData != null) 'colorData': colorData,
+      if (colorScale != null) 'colorScale': colorScale,
+      if (headerColor != null) 'headerColor': headerColor,
+      if (headerColorStyle != null) 'headerColorStyle': headerColorStyle,
+      if (hideTooltips != null) 'hideTooltips': hideTooltips,
+      if (hintedLevels != null) 'hintedLevels': hintedLevels,
+      if (labels != null) 'labels': labels,
+      if (levels != null) 'levels': levels,
+      if (maxValue != null) 'maxValue': maxValue,
+      if (minValue != null) 'minValue': minValue,
+      if (parentLabels != null) 'parentLabels': parentLabels,
+      if (sizeData != null) 'sizeData': sizeData,
+      if (textFormat != null) 'textFormat': textFormat,
     };
   }
 }
@@ -15198,7 +15173,7 @@ class TrimWhitespaceRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -15214,7 +15189,7 @@ class TrimWhitespaceResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final cellsChangedCount = this.cellsChangedCount;
-    return {'cellsChangedCount': ?cellsChangedCount};
+    return {if (cellsChangedCount != null) 'cellsChangedCount': cellsChangedCount};
   }
 }
 
@@ -15239,7 +15214,7 @@ class UnmergeCellsRequest {
 
   core.Map<core.String, core.dynamic> toJson() {
     final range = this.range;
-    return {'range': ?range};
+    return {if (range != null) 'range': range};
   }
 }
 
@@ -15270,7 +15245,7 @@ class UpdateBandingRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final bandedRange = this.bandedRange;
     final fields = this.fields;
-    return {'bandedRange': ?bandedRange, 'fields': ?fields};
+    return {if (bandedRange != null) 'bandedRange': bandedRange, if (fields != null) 'fields': fields};
   }
 }
 
@@ -15361,13 +15336,13 @@ class UpdateBordersRequest {
     final right = this.right;
     final top = this.top;
     return {
-      'bottom': ?bottom,
-      'innerHorizontal': ?innerHorizontal,
-      'innerVertical': ?innerVertical,
-      'left': ?left,
-      'range': ?range,
-      'right': ?right,
-      'top': ?top,
+      if (bottom != null) 'bottom': bottom,
+      if (innerHorizontal != null) 'innerHorizontal': innerHorizontal,
+      if (innerVertical != null) 'innerVertical': innerVertical,
+      if (left != null) 'left': left,
+      if (range != null) 'range': range,
+      if (right != null) 'right': right,
+      if (top != null) 'top': top,
     };
   }
 }
@@ -15425,7 +15400,7 @@ class UpdateCellsRequest {
     final range = this.range;
     final rows = this.rows;
     final start = this.start;
-    return {'fields': ?fields, 'range': ?range, 'rows': ?rows, 'start': ?start};
+    return {if (fields != null) 'fields': fields, if (range != null) 'range': range, if (rows != null) 'rows': rows, if (start != null) 'start': start};
   }
 }
 
@@ -15455,7 +15430,7 @@ class UpdateChartSpecRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final chartId = this.chartId;
     final spec = this.spec;
-    return {'chartId': ?chartId, 'spec': ?spec};
+    return {if (chartId != null) 'chartId': chartId, if (spec != null) 'spec': spec};
   }
 }
 
@@ -15491,7 +15466,7 @@ class UpdateCommentPostRequest {
     final commentId = this.commentId;
     final content = this.content;
     final postId = this.postId;
-    return {'commentId': ?commentId, 'content': ?content, 'postId': ?postId};
+    return {if (commentId != null) 'commentId': commentId, if (content != null) 'content': content, if (postId != null) 'postId': postId};
   }
 }
 
@@ -15537,10 +15512,10 @@ class UpdateConditionalFormatRuleRequest {
     final rule = this.rule;
     final sheetId = this.sheetId;
     return {
-      'index': ?index,
-      'newIndex': ?newIndex,
-      'rule': ?rule,
-      'sheetId': ?sheetId,
+      if (index != null) 'index': index,
+      if (newIndex != null) 'newIndex': newIndex,
+      if (rule != null) 'rule': rule,
+      if (sheetId != null) 'sheetId': sheetId,
     };
   }
 }
@@ -15593,10 +15568,10 @@ class UpdateConditionalFormatRuleResponse {
     final oldIndex = this.oldIndex;
     final oldRule = this.oldRule;
     return {
-      'newIndex': ?newIndex,
-      'newRule': ?newRule,
-      'oldIndex': ?oldIndex,
-      'oldRule': ?oldRule,
+      if (newIndex != null) 'newIndex': newIndex,
+      if (newRule != null) 'newRule': newRule,
+      if (oldIndex != null) 'oldIndex': oldIndex,
+      if (oldRule != null) 'oldRule': oldRule,
     };
   }
 }
@@ -15633,7 +15608,7 @@ class UpdateDataSourceRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dataSource = this.dataSource;
     final fields = this.fields;
-    return {'dataSource': ?dataSource, 'fields': ?fields};
+    return {if (dataSource != null) 'dataSource': dataSource, if (fields != null) 'fields': fields};
   }
 }
 
@@ -15666,8 +15641,8 @@ class UpdateDataSourceResponse {
     final dataExecutionStatus = this.dataExecutionStatus;
     final dataSource = this.dataSource;
     return {
-      'dataExecutionStatus': ?dataExecutionStatus,
-      'dataSource': ?dataSource,
+      if (dataExecutionStatus != null) 'dataExecutionStatus': dataExecutionStatus,
+      if (dataSource != null) 'dataSource': dataSource,
     };
   }
 }
@@ -15722,9 +15697,9 @@ class UpdateDeveloperMetadataRequest {
     final developerMetadata = this.developerMetadata;
     final fields = this.fields;
     return {
-      'dataFilters': ?dataFilters,
-      'developerMetadata': ?developerMetadata,
-      'fields': ?fields,
+      if (dataFilters != null) 'dataFilters': dataFilters,
+      if (developerMetadata != null) 'developerMetadata': developerMetadata,
+      if (fields != null) 'fields': fields,
     };
   }
 }
@@ -15749,7 +15724,7 @@ class UpdateDeveloperMetadataResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final developerMetadata = this.developerMetadata;
-    return {'developerMetadata': ?developerMetadata};
+    return {if (developerMetadata != null) 'developerMetadata': developerMetadata};
   }
 }
 
@@ -15783,7 +15758,7 @@ class UpdateDimensionGroupRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final dimensionGroup = this.dimensionGroup;
     final fields = this.fields;
-    return {'dimensionGroup': ?dimensionGroup, 'fields': ?fields};
+    return {if (dimensionGroup != null) 'dimensionGroup': dimensionGroup, if (fields != null) 'fields': fields};
   }
 }
 
@@ -15839,10 +15814,10 @@ class UpdateDimensionPropertiesRequest {
     final properties = this.properties;
     final range = this.range;
     return {
-      'dataSourceSheetRange': ?dataSourceSheetRange,
-      'fields': ?fields,
-      'properties': ?properties,
-      'range': ?range,
+      if (dataSourceSheetRange != null) 'dataSourceSheetRange': dataSourceSheetRange,
+      if (fields != null) 'fields': fields,
+      if (properties != null) 'properties': properties,
+      if (range != null) 'range': range,
     };
   }
 }
@@ -15879,7 +15854,7 @@ class UpdateEmbeddedObjectBorderRequest {
     final border = this.border;
     final fields = this.fields;
     final objectId = this.objectId;
-    return {'border': ?border, 'fields': ?fields, 'objectId': ?objectId};
+    return {if (border != null) 'border': border, if (fields != null) 'fields': fields, if (objectId != null) 'objectId': objectId};
   }
 }
 
@@ -15927,9 +15902,9 @@ class UpdateEmbeddedObjectPositionRequest {
     final newPosition = this.newPosition;
     final objectId = this.objectId;
     return {
-      'fields': ?fields,
-      'newPosition': ?newPosition,
-      'objectId': ?objectId,
+      if (fields != null) 'fields': fields,
+      if (newPosition != null) 'newPosition': newPosition,
+      if (objectId != null) 'objectId': objectId,
     };
   }
 }
@@ -15952,7 +15927,7 @@ class UpdateEmbeddedObjectPositionResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final position = this.position;
-    return {'position': ?position};
+    return {if (position != null) 'position': position};
   }
 }
 
@@ -15983,7 +15958,7 @@ class UpdateFilterViewRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final filter = this.filter;
-    return {'fields': ?fields, 'filter': ?filter};
+    return {if (fields != null) 'fields': fields, if (filter != null) 'filter': filter};
   }
 }
 
@@ -16014,7 +15989,7 @@ class UpdateNamedRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final namedRange = this.namedRange;
-    return {'fields': ?fields, 'namedRange': ?namedRange};
+    return {if (fields != null) 'fields': fields, if (namedRange != null) 'namedRange': namedRange};
   }
 }
 
@@ -16045,7 +16020,7 @@ class UpdateProtectedRangeRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final protectedRange = this.protectedRange;
-    return {'fields': ?fields, 'protectedRange': ?protectedRange};
+    return {if (fields != null) 'fields': fields, if (protectedRange != null) 'protectedRange': protectedRange};
   }
 }
 
@@ -16076,7 +16051,7 @@ class UpdateSheetPropertiesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final properties = this.properties;
-    return {'fields': ?fields, 'properties': ?properties};
+    return {if (fields != null) 'fields': fields, if (properties != null) 'properties': properties};
   }
 }
 
@@ -16115,7 +16090,7 @@ class UpdateSlicerSpecRequest {
     final fields = this.fields;
     final slicerId = this.slicerId;
     final spec = this.spec;
-    return {'fields': ?fields, 'slicerId': ?slicerId, 'spec': ?spec};
+    return {if (fields != null) 'fields': fields, if (slicerId != null) 'slicerId': slicerId, if (spec != null) 'spec': spec};
   }
 }
 
@@ -16146,7 +16121,7 @@ class UpdateSpreadsheetPropertiesRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final properties = this.properties;
-    return {'fields': ?fields, 'properties': ?properties};
+    return {if (fields != null) 'fields': fields, if (properties != null) 'properties': properties};
   }
 }
 
@@ -16181,7 +16156,7 @@ class UpdateTableRequest {
   core.Map<core.String, core.dynamic> toJson() {
     final fields = this.fields;
     final table = this.table;
-    return {'fields': ?fields, 'table': ?table};
+    return {if (fields != null) 'fields': fields, if (table != null) 'table': table};
   }
 }
 
@@ -16247,12 +16222,12 @@ class UpdateValuesByDataFilterResponse {
     final updatedRange = this.updatedRange;
     final updatedRows = this.updatedRows;
     return {
-      'dataFilter': ?dataFilter,
-      'updatedCells': ?updatedCells,
-      'updatedColumns': ?updatedColumns,
-      'updatedData': ?updatedData,
-      'updatedRange': ?updatedRange,
-      'updatedRows': ?updatedRows,
+      if (dataFilter != null) 'dataFilter': dataFilter,
+      if (updatedCells != null) 'updatedCells': updatedCells,
+      if (updatedColumns != null) 'updatedColumns': updatedColumns,
+      if (updatedData != null) 'updatedData': updatedData,
+      if (updatedRange != null) 'updatedRange': updatedRange,
+      if (updatedRows != null) 'updatedRows': updatedRows,
     };
   }
 }
@@ -16311,12 +16286,12 @@ class UpdateValuesResponse {
     final updatedRange = this.updatedRange;
     final updatedRows = this.updatedRows;
     return {
-      'spreadsheetId': ?spreadsheetId,
-      'updatedCells': ?updatedCells,
-      'updatedColumns': ?updatedColumns,
-      'updatedData': ?updatedData,
-      'updatedRange': ?updatedRange,
-      'updatedRows': ?updatedRows,
+      if (spreadsheetId != null) 'spreadsheetId': spreadsheetId,
+      if (updatedCells != null) 'updatedCells': updatedCells,
+      if (updatedColumns != null) 'updatedColumns': updatedColumns,
+      if (updatedData != null) 'updatedData': updatedData,
+      if (updatedRange != null) 'updatedRange': updatedRange,
+      if (updatedRows != null) 'updatedRows': updatedRows,
     };
   }
 }
@@ -16377,9 +16352,9 @@ class ValueRange {
     final range = this.range;
     final values = this.values;
     return {
-      'majorDimension': ?majorDimension,
-      'range': ?range,
-      'values': ?values,
+      if (majorDimension != null) 'majorDimension': majorDimension,
+      if (range != null) 'range': range,
+      if (values != null) 'values': values,
     };
   }
 }
@@ -16423,7 +16398,7 @@ class WaterfallChartColumnStyle {
     final color = this.color;
     final colorStyle = this.colorStyle;
     final label = this.label;
-    return {'color': ?color, 'colorStyle': ?colorStyle, 'label': ?label};
+    return {if (color != null) 'color': color, if (colorStyle != null) 'colorStyle': colorStyle, if (label != null) 'label': label};
   }
 }
 
@@ -16466,9 +16441,9 @@ class WaterfallChartCustomSubtotal {
     final label = this.label;
     final subtotalIndex = this.subtotalIndex;
     return {
-      'dataIsSubtotal': ?dataIsSubtotal,
-      'label': ?label,
-      'subtotalIndex': ?subtotalIndex,
+      if (dataIsSubtotal != null) 'dataIsSubtotal': dataIsSubtotal,
+      if (label != null) 'label': label,
+      if (subtotalIndex != null) 'subtotalIndex': subtotalIndex,
     };
   }
 }
@@ -16496,7 +16471,7 @@ class WaterfallChartDomain {
   core.Map<core.String, core.dynamic> toJson() {
     final data = this.data;
     final reversed = this.reversed;
-    return {'data': ?data, 'reversed': ?reversed};
+    return {if (data != null) 'data': data, if (reversed != null) 'reversed': reversed};
   }
 }
 
@@ -16588,13 +16563,13 @@ class WaterfallChartSeries {
     final positiveColumnsStyle = this.positiveColumnsStyle;
     final subtotalColumnsStyle = this.subtotalColumnsStyle;
     return {
-      'customSubtotals': ?customSubtotals,
-      'data': ?data,
-      'dataLabel': ?dataLabel,
-      'hideTrailingSubtotal': ?hideTrailingSubtotal,
-      'negativeColumnsStyle': ?negativeColumnsStyle,
-      'positiveColumnsStyle': ?positiveColumnsStyle,
-      'subtotalColumnsStyle': ?subtotalColumnsStyle,
+      if (customSubtotals != null) 'customSubtotals': customSubtotals,
+      if (data != null) 'data': data,
+      if (dataLabel != null) 'dataLabel': dataLabel,
+      if (hideTrailingSubtotal != null) 'hideTrailingSubtotal': hideTrailingSubtotal,
+      if (negativeColumnsStyle != null) 'negativeColumnsStyle': negativeColumnsStyle,
+      if (positiveColumnsStyle != null) 'positiveColumnsStyle': positiveColumnsStyle,
+      if (subtotalColumnsStyle != null) 'subtotalColumnsStyle': subtotalColumnsStyle,
     };
   }
 }
@@ -16681,13 +16656,13 @@ class WaterfallChartSpec {
     final stackedType = this.stackedType;
     final totalDataLabel = this.totalDataLabel;
     return {
-      'connectorLineStyle': ?connectorLineStyle,
-      'domain': ?domain,
-      'firstValueIsTotal': ?firstValueIsTotal,
-      'hideConnectorLines': ?hideConnectorLines,
-      'series': ?series,
-      'stackedType': ?stackedType,
-      'totalDataLabel': ?totalDataLabel,
+      if (connectorLineStyle != null) 'connectorLineStyle': connectorLineStyle,
+      if (domain != null) 'domain': domain,
+      if (firstValueIsTotal != null) 'firstValueIsTotal': firstValueIsTotal,
+      if (hideConnectorLines != null) 'hideConnectorLines': hideConnectorLines,
+      if (series != null) 'series': series,
+      if (stackedType != null) 'stackedType': stackedType,
+      if (totalDataLabel != null) 'totalDataLabel': totalDataLabel,
     };
   }
 }

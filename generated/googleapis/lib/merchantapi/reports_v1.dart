@@ -34,13 +34,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -108,7 +108,7 @@ class AccountsReportsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -261,16 +261,16 @@ class BestSellersBrandView {
     final reportDate = this.reportDate;
     final reportGranularity = this.reportGranularity;
     return {
-      'brand': ?brand,
-      'previousRank': ?previousRank,
-      'previousRelativeDemand': ?previousRelativeDemand,
-      'rank': ?rank,
-      'relativeDemand': ?relativeDemand,
-      'relativeDemandChange': ?relativeDemandChange,
-      'reportCategoryId': ?reportCategoryId,
-      'reportCountryCode': ?reportCountryCode,
-      'reportDate': ?reportDate,
-      'reportGranularity': ?reportGranularity,
+      if (brand != null) 'brand': brand,
+      if (previousRank != null) 'previousRank': previousRank,
+      if (previousRelativeDemand != null) 'previousRelativeDemand': previousRelativeDemand,
+      if (rank != null) 'rank': rank,
+      if (relativeDemand != null) 'relativeDemand': relativeDemand,
+      if (relativeDemandChange != null) 'relativeDemandChange': relativeDemandChange,
+      if (reportCategoryId != null) 'reportCategoryId': reportCategoryId,
+      if (reportCountryCode != null) 'reportCountryCode': reportCountryCode,
+      if (reportDate != null) 'reportDate': reportDate,
+      if (reportGranularity != null) 'reportGranularity': reportGranularity,
     };
   }
 }
@@ -502,25 +502,25 @@ class BestSellersProductClusterView {
     final title = this.title;
     final variantGtins = this.variantGtins;
     return {
-      'brand': ?brand,
-      'brandInventoryStatus': ?brandInventoryStatus,
-      'categoryL1': ?categoryL1,
-      'categoryL2': ?categoryL2,
-      'categoryL3': ?categoryL3,
-      'categoryL4': ?categoryL4,
-      'categoryL5': ?categoryL5,
-      'inventoryStatus': ?inventoryStatus,
-      'previousRank': ?previousRank,
-      'previousRelativeDemand': ?previousRelativeDemand,
-      'rank': ?rank,
-      'relativeDemand': ?relativeDemand,
-      'relativeDemandChange': ?relativeDemandChange,
-      'reportCategoryId': ?reportCategoryId,
-      'reportCountryCode': ?reportCountryCode,
-      'reportDate': ?reportDate,
-      'reportGranularity': ?reportGranularity,
-      'title': ?title,
-      'variantGtins': ?variantGtins,
+      if (brand != null) 'brand': brand,
+      if (brandInventoryStatus != null) 'brandInventoryStatus': brandInventoryStatus,
+      if (categoryL1 != null) 'categoryL1': categoryL1,
+      if (categoryL2 != null) 'categoryL2': categoryL2,
+      if (categoryL3 != null) 'categoryL3': categoryL3,
+      if (categoryL4 != null) 'categoryL4': categoryL4,
+      if (categoryL5 != null) 'categoryL5': categoryL5,
+      if (inventoryStatus != null) 'inventoryStatus': inventoryStatus,
+      if (previousRank != null) 'previousRank': previousRank,
+      if (previousRelativeDemand != null) 'previousRelativeDemand': previousRelativeDemand,
+      if (rank != null) 'rank': rank,
+      if (relativeDemand != null) 'relativeDemand': relativeDemand,
+      if (relativeDemandChange != null) 'relativeDemandChange': relativeDemandChange,
+      if (reportCategoryId != null) 'reportCategoryId': reportCategoryId,
+      if (reportCountryCode != null) 'reportCountryCode': reportCountryCode,
+      if (reportDate != null) 'reportDate': reportDate,
+      if (reportGranularity != null) 'reportGranularity': reportGranularity,
+      if (title != null) 'title': title,
+      if (variantGtins != null) 'variantGtins': variantGtins,
     };
   }
 }
@@ -610,12 +610,12 @@ class CompetitiveVisibilityBenchmarkView {
     final trafficSource = this.trafficSource;
     final yourDomainVisibilityTrend = this.yourDomainVisibilityTrend;
     return {
-      'categoryBenchmarkVisibilityTrend': ?categoryBenchmarkVisibilityTrend,
-      'date': ?date,
-      'reportCategoryId': ?reportCategoryId,
-      'reportCountryCode': ?reportCountryCode,
-      'trafficSource': ?trafficSource,
-      'yourDomainVisibilityTrend': ?yourDomainVisibilityTrend,
+      if (categoryBenchmarkVisibilityTrend != null) 'categoryBenchmarkVisibilityTrend': categoryBenchmarkVisibilityTrend,
+      if (date != null) 'date': date,
+      if (reportCategoryId != null) 'reportCategoryId': reportCategoryId,
+      if (reportCountryCode != null) 'reportCountryCode': reportCountryCode,
+      if (trafficSource != null) 'trafficSource': trafficSource,
+      if (yourDomainVisibilityTrend != null) 'yourDomainVisibilityTrend': yourDomainVisibilityTrend,
     };
   }
 }
@@ -753,17 +753,17 @@ class CompetitiveVisibilityCompetitorView {
     final reportCountryCode = this.reportCountryCode;
     final trafficSource = this.trafficSource;
     return {
-      'adsOrganicRatio': ?adsOrganicRatio,
-      'date': ?date,
-      'domain': ?domain,
-      'higherPositionRate': ?higherPositionRate,
-      'isYourDomain': ?isYourDomain,
-      'pageOverlapRate': ?pageOverlapRate,
-      'rank': ?rank,
-      'relativeVisibility': ?relativeVisibility,
-      'reportCategoryId': ?reportCategoryId,
-      'reportCountryCode': ?reportCountryCode,
-      'trafficSource': ?trafficSource,
+      if (adsOrganicRatio != null) 'adsOrganicRatio': adsOrganicRatio,
+      if (date != null) 'date': date,
+      if (domain != null) 'domain': domain,
+      if (higherPositionRate != null) 'higherPositionRate': higherPositionRate,
+      if (isYourDomain != null) 'isYourDomain': isYourDomain,
+      if (pageOverlapRate != null) 'pageOverlapRate': pageOverlapRate,
+      if (rank != null) 'rank': rank,
+      if (relativeVisibility != null) 'relativeVisibility': relativeVisibility,
+      if (reportCategoryId != null) 'reportCategoryId': reportCategoryId,
+      if (reportCountryCode != null) 'reportCountryCode': reportCountryCode,
+      if (trafficSource != null) 'trafficSource': trafficSource,
     };
   }
 }
@@ -888,16 +888,16 @@ class CompetitiveVisibilityTopMerchantView {
     final reportCountryCode = this.reportCountryCode;
     final trafficSource = this.trafficSource;
     return {
-      'adsOrganicRatio': ?adsOrganicRatio,
-      'date': ?date,
-      'domain': ?domain,
-      'higherPositionRate': ?higherPositionRate,
-      'isYourDomain': ?isYourDomain,
-      'pageOverlapRate': ?pageOverlapRate,
-      'rank': ?rank,
-      'reportCategoryId': ?reportCategoryId,
-      'reportCountryCode': ?reportCountryCode,
-      'trafficSource': ?trafficSource,
+      if (adsOrganicRatio != null) 'adsOrganicRatio': adsOrganicRatio,
+      if (date != null) 'date': date,
+      if (domain != null) 'domain': domain,
+      if (higherPositionRate != null) 'higherPositionRate': higherPositionRate,
+      if (isYourDomain != null) 'isYourDomain': isYourDomain,
+      if (pageOverlapRate != null) 'pageOverlapRate': pageOverlapRate,
+      if (rank != null) 'rank': rank,
+      if (reportCategoryId != null) 'reportCategoryId': reportCategoryId,
+      if (reportCountryCode != null) 'reportCountryCode': reportCountryCode,
+      if (trafficSource != null) 'trafficSource': trafficSource,
     };
   }
 }
@@ -989,9 +989,9 @@ class IssueSeverityPerReportingContext {
     final disapprovedCountries = this.disapprovedCountries;
     final reportingContext = this.reportingContext;
     return {
-      'demotedCountries': ?demotedCountries,
-      'disapprovedCountries': ?disapprovedCountries,
-      'reportingContext': ?reportingContext,
+      if (demotedCountries != null) 'demotedCountries': demotedCountries,
+      if (disapprovedCountries != null) 'disapprovedCountries': disapprovedCountries,
+      if (reportingContext != null) 'reportingContext': reportingContext,
     };
   }
 }
@@ -1035,7 +1035,7 @@ class ItemIssue {
     final resolution = this.resolution;
     final severity = this.severity;
     final type = this.type;
-    return {'resolution': ?resolution, 'severity': ?severity, 'type': ?type};
+    return {if (resolution != null) 'resolution': resolution, if (severity != null) 'severity': severity, if (type != null) 'type': type};
   }
 }
 
@@ -1083,8 +1083,8 @@ class ItemIssueSeverity {
     final aggregatedSeverity = this.aggregatedSeverity;
     final severityPerReportingContext = this.severityPerReportingContext;
     return {
-      'aggregatedSeverity': ?aggregatedSeverity,
-      'severityPerReportingContext': ?severityPerReportingContext,
+      if (aggregatedSeverity != null) 'aggregatedSeverity': aggregatedSeverity,
+      if (severityPerReportingContext != null) 'severityPerReportingContext': severityPerReportingContext,
     };
   }
 }
@@ -1109,7 +1109,7 @@ class ItemIssueType {
   core.Map<core.String, core.dynamic> toJson() {
     final canonicalAttribute = this.canonicalAttribute;
     final code = this.code;
-    return {'canonicalAttribute': ?canonicalAttribute, 'code': ?code};
+    return {if (canonicalAttribute != null) 'canonicalAttribute': canonicalAttribute, if (code != null) 'code': code};
   }
 }
 
@@ -1184,11 +1184,11 @@ class NonProductPerformanceView {
     final impressions = this.impressions;
     final week = this.week;
     return {
-      'clickThroughRate': ?clickThroughRate,
-      'clicks': ?clicks,
-      'date': ?date,
-      'impressions': ?impressions,
-      'week': ?week,
+      if (clickThroughRate != null) 'clickThroughRate': clickThroughRate,
+      if (clicks != null) 'clicks': clicks,
+      if (date != null) 'date': date,
+      if (impressions != null) 'impressions': impressions,
+      if (week != null) 'week': week,
     };
   }
 }
@@ -1338,23 +1338,23 @@ class PriceCompetitivenessProductView {
     final reportCountryCode = this.reportCountryCode;
     final title = this.title;
     return {
-      'benchmarkPrice': ?benchmarkPrice,
-      'brand': ?brand,
-      'categoryL1': ?categoryL1,
-      'categoryL2': ?categoryL2,
-      'categoryL3': ?categoryL3,
-      'categoryL4': ?categoryL4,
-      'categoryL5': ?categoryL5,
-      'id': ?id,
-      'offerId': ?offerId,
-      'price': ?price,
-      'productTypeL1': ?productTypeL1,
-      'productTypeL2': ?productTypeL2,
-      'productTypeL3': ?productTypeL3,
-      'productTypeL4': ?productTypeL4,
-      'productTypeL5': ?productTypeL5,
-      'reportCountryCode': ?reportCountryCode,
-      'title': ?title,
+      if (benchmarkPrice != null) 'benchmarkPrice': benchmarkPrice,
+      if (brand != null) 'brand': brand,
+      if (categoryL1 != null) 'categoryL1': categoryL1,
+      if (categoryL2 != null) 'categoryL2': categoryL2,
+      if (categoryL3 != null) 'categoryL3': categoryL3,
+      if (categoryL4 != null) 'categoryL4': categoryL4,
+      if (categoryL5 != null) 'categoryL5': categoryL5,
+      if (id != null) 'id': id,
+      if (offerId != null) 'offerId': offerId,
+      if (price != null) 'price': price,
+      if (productTypeL1 != null) 'productTypeL1': productTypeL1,
+      if (productTypeL2 != null) 'productTypeL2': productTypeL2,
+      if (productTypeL3 != null) 'productTypeL3': productTypeL3,
+      if (productTypeL4 != null) 'productTypeL4': productTypeL4,
+      if (productTypeL5 != null) 'productTypeL5': productTypeL5,
+      if (reportCountryCode != null) 'reportCountryCode': reportCountryCode,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1537,26 +1537,26 @@ class PriceInsightsProductView {
     final suggestedPrice = this.suggestedPrice;
     final title = this.title;
     return {
-      'brand': ?brand,
-      'categoryL1': ?categoryL1,
-      'categoryL2': ?categoryL2,
-      'categoryL3': ?categoryL3,
-      'categoryL4': ?categoryL4,
-      'categoryL5': ?categoryL5,
-      'effectiveness': ?effectiveness,
-      'id': ?id,
-      'offerId': ?offerId,
-      'predictedClicksChangeFraction': ?predictedClicksChangeFraction,
-      'predictedConversionsChangeFraction': ?predictedConversionsChangeFraction,
-      'predictedImpressionsChangeFraction': ?predictedImpressionsChangeFraction,
-      'price': ?price,
-      'productTypeL1': ?productTypeL1,
-      'productTypeL2': ?productTypeL2,
-      'productTypeL3': ?productTypeL3,
-      'productTypeL4': ?productTypeL4,
-      'productTypeL5': ?productTypeL5,
-      'suggestedPrice': ?suggestedPrice,
-      'title': ?title,
+      if (brand != null) 'brand': brand,
+      if (categoryL1 != null) 'categoryL1': categoryL1,
+      if (categoryL2 != null) 'categoryL2': categoryL2,
+      if (categoryL3 != null) 'categoryL3': categoryL3,
+      if (categoryL4 != null) 'categoryL4': categoryL4,
+      if (categoryL5 != null) 'categoryL5': categoryL5,
+      if (effectiveness != null) 'effectiveness': effectiveness,
+      if (id != null) 'id': id,
+      if (offerId != null) 'offerId': offerId,
+      if (predictedClicksChangeFraction != null) 'predictedClicksChangeFraction': predictedClicksChangeFraction,
+      if (predictedConversionsChangeFraction != null) 'predictedConversionsChangeFraction': predictedConversionsChangeFraction,
+      if (predictedImpressionsChangeFraction != null) 'predictedImpressionsChangeFraction': predictedImpressionsChangeFraction,
+      if (price != null) 'price': price,
+      if (productTypeL1 != null) 'productTypeL1': productTypeL1,
+      if (productTypeL2 != null) 'productTypeL2': productTypeL2,
+      if (productTypeL3 != null) 'productTypeL3': productTypeL3,
+      if (productTypeL4 != null) 'productTypeL4': productTypeL4,
+      if (productTypeL5 != null) 'productTypeL5': productTypeL5,
+      if (suggestedPrice != null) 'suggestedPrice': suggestedPrice,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -1890,36 +1890,36 @@ class ProductPerformanceView {
     final title = this.title;
     final week = this.week;
     return {
-      'brand': ?brand,
-      'categoryL1': ?categoryL1,
-      'categoryL2': ?categoryL2,
-      'categoryL3': ?categoryL3,
-      'categoryL4': ?categoryL4,
-      'categoryL5': ?categoryL5,
-      'clickThroughRate': ?clickThroughRate,
-      'clicks': ?clicks,
-      'conversionRate': ?conversionRate,
-      'conversionValue': ?conversionValue,
-      'conversions': ?conversions,
-      'customLabel0': ?customLabel0,
-      'customLabel1': ?customLabel1,
-      'customLabel2': ?customLabel2,
-      'customLabel3': ?customLabel3,
-      'customLabel4': ?customLabel4,
-      'customerCountryCode': ?customerCountryCode,
-      'date': ?date,
-      'impressions': ?impressions,
-      'marketingMethod': ?marketingMethod,
-      'network': ?network,
-      'offerId': ?offerId,
-      'productTypeL1': ?productTypeL1,
-      'productTypeL2': ?productTypeL2,
-      'productTypeL3': ?productTypeL3,
-      'productTypeL4': ?productTypeL4,
-      'productTypeL5': ?productTypeL5,
-      'storeType': ?storeType,
-      'title': ?title,
-      'week': ?week,
+      if (brand != null) 'brand': brand,
+      if (categoryL1 != null) 'categoryL1': categoryL1,
+      if (categoryL2 != null) 'categoryL2': categoryL2,
+      if (categoryL3 != null) 'categoryL3': categoryL3,
+      if (categoryL4 != null) 'categoryL4': categoryL4,
+      if (categoryL5 != null) 'categoryL5': categoryL5,
+      if (clickThroughRate != null) 'clickThroughRate': clickThroughRate,
+      if (clicks != null) 'clicks': clicks,
+      if (conversionRate != null) 'conversionRate': conversionRate,
+      if (conversionValue != null) 'conversionValue': conversionValue,
+      if (conversions != null) 'conversions': conversions,
+      if (customLabel0 != null) 'customLabel0': customLabel0,
+      if (customLabel1 != null) 'customLabel1': customLabel1,
+      if (customLabel2 != null) 'customLabel2': customLabel2,
+      if (customLabel3 != null) 'customLabel3': customLabel3,
+      if (customLabel4 != null) 'customLabel4': customLabel4,
+      if (customerCountryCode != null) 'customerCountryCode': customerCountryCode,
+      if (date != null) 'date': date,
+      if (impressions != null) 'impressions': impressions,
+      if (marketingMethod != null) 'marketingMethod': marketingMethod,
+      if (network != null) 'network': network,
+      if (offerId != null) 'offerId': offerId,
+      if (productTypeL1 != null) 'productTypeL1': productTypeL1,
+      if (productTypeL2 != null) 'productTypeL2': productTypeL2,
+      if (productTypeL3 != null) 'productTypeL3': productTypeL3,
+      if (productTypeL4 != null) 'productTypeL4': productTypeL4,
+      if (productTypeL5 != null) 'productTypeL5': productTypeL5,
+      if (storeType != null) 'storeType': storeType,
+      if (title != null) 'title': title,
+      if (week != null) 'week': week,
     };
   }
 }
@@ -2269,38 +2269,38 @@ class ProductView {
     final thumbnailLink = this.thumbnailLink;
     final title = this.title;
     return {
-      'aggregatedReportingContextStatus': ?aggregatedReportingContextStatus,
-      'availability': ?availability,
-      'brand': ?brand,
-      'categoryL1': ?categoryL1,
-      'categoryL2': ?categoryL2,
-      'categoryL3': ?categoryL3,
-      'categoryL4': ?categoryL4,
-      'categoryL5': ?categoryL5,
-      'channel': ?channel,
-      'clickPotential': ?clickPotential,
-      'clickPotentialRank': ?clickPotentialRank,
-      'condition': ?condition,
-      'creationTime': ?creationTime,
-      'expirationDate': ?expirationDate,
-      'feedLabel': ?feedLabel,
-      'gtin': ?gtin,
-      'id': ?id,
-      'itemGroupId': ?itemGroupId,
-      'itemIssues': ?itemIssues,
-      'languageCode': ?languageCode,
-      'offerId': ?offerId,
-      'price': ?price,
-      'productTypeL1': ?productTypeL1,
-      'productTypeL2': ?productTypeL2,
-      'productTypeL3': ?productTypeL3,
-      'productTypeL4': ?productTypeL4,
-      'productTypeL5': ?productTypeL5,
-      'reportingContext': ?reportingContext,
-      'shippingLabel': ?shippingLabel,
-      'statusPerReportingContext': ?statusPerReportingContext,
-      'thumbnailLink': ?thumbnailLink,
-      'title': ?title,
+      if (aggregatedReportingContextStatus != null) 'aggregatedReportingContextStatus': aggregatedReportingContextStatus,
+      if (availability != null) 'availability': availability,
+      if (brand != null) 'brand': brand,
+      if (categoryL1 != null) 'categoryL1': categoryL1,
+      if (categoryL2 != null) 'categoryL2': categoryL2,
+      if (categoryL3 != null) 'categoryL3': categoryL3,
+      if (categoryL4 != null) 'categoryL4': categoryL4,
+      if (categoryL5 != null) 'categoryL5': categoryL5,
+      if (channel != null) 'channel': channel,
+      if (clickPotential != null) 'clickPotential': clickPotential,
+      if (clickPotentialRank != null) 'clickPotentialRank': clickPotentialRank,
+      if (condition != null) 'condition': condition,
+      if (creationTime != null) 'creationTime': creationTime,
+      if (expirationDate != null) 'expirationDate': expirationDate,
+      if (feedLabel != null) 'feedLabel': feedLabel,
+      if (gtin != null) 'gtin': gtin,
+      if (id != null) 'id': id,
+      if (itemGroupId != null) 'itemGroupId': itemGroupId,
+      if (itemIssues != null) 'itemIssues': itemIssues,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (offerId != null) 'offerId': offerId,
+      if (price != null) 'price': price,
+      if (productTypeL1 != null) 'productTypeL1': productTypeL1,
+      if (productTypeL2 != null) 'productTypeL2': productTypeL2,
+      if (productTypeL3 != null) 'productTypeL3': productTypeL3,
+      if (productTypeL4 != null) 'productTypeL4': productTypeL4,
+      if (productTypeL5 != null) 'productTypeL5': productTypeL5,
+      if (reportingContext != null) 'reportingContext': reportingContext,
+      if (shippingLabel != null) 'shippingLabel': shippingLabel,
+      if (statusPerReportingContext != null) 'statusPerReportingContext': statusPerReportingContext,
+      if (thumbnailLink != null) 'thumbnailLink': thumbnailLink,
+      if (title != null) 'title': title,
     };
   }
 }
@@ -2442,18 +2442,16 @@ class ReportRow {
     final productPerformanceView = this.productPerformanceView;
     final productView = this.productView;
     return {
-      'bestSellersBrandView': ?bestSellersBrandView,
-      'bestSellersProductClusterView': ?bestSellersProductClusterView,
-      'competitiveVisibilityBenchmarkView': ?competitiveVisibilityBenchmarkView,
-      'competitiveVisibilityCompetitorView':
-          ?competitiveVisibilityCompetitorView,
-      'competitiveVisibilityTopMerchantView':
-          ?competitiveVisibilityTopMerchantView,
-      'nonProductPerformanceView': ?nonProductPerformanceView,
-      'priceCompetitivenessProductView': ?priceCompetitivenessProductView,
-      'priceInsightsProductView': ?priceInsightsProductView,
-      'productPerformanceView': ?productPerformanceView,
-      'productView': ?productView,
+      if (bestSellersBrandView != null) 'bestSellersBrandView': bestSellersBrandView,
+      if (bestSellersProductClusterView != null) 'bestSellersProductClusterView': bestSellersProductClusterView,
+      if (competitiveVisibilityBenchmarkView != null) 'competitiveVisibilityBenchmarkView': competitiveVisibilityBenchmarkView,
+      if (competitiveVisibilityCompetitorView != null) 'competitiveVisibilityCompetitorView': competitiveVisibilityCompetitorView,
+      if (competitiveVisibilityTopMerchantView != null) 'competitiveVisibilityTopMerchantView': competitiveVisibilityTopMerchantView,
+      if (nonProductPerformanceView != null) 'nonProductPerformanceView': nonProductPerformanceView,
+      if (priceCompetitivenessProductView != null) 'priceCompetitivenessProductView': priceCompetitivenessProductView,
+      if (priceInsightsProductView != null) 'priceInsightsProductView': priceInsightsProductView,
+      if (productPerformanceView != null) 'productPerformanceView': productPerformanceView,
+      if (productView != null) 'productView': productView,
     };
   }
 }
@@ -2498,7 +2496,7 @@ class SearchRequest {
     final pageSize = this.pageSize;
     final pageToken = this.pageToken;
     final query = this.query;
-    return {'pageSize': ?pageSize, 'pageToken': ?pageToken, 'query': ?query};
+    return {if (pageSize != null) 'pageSize': pageSize, if (pageToken != null) 'pageToken': pageToken, if (query != null) 'query': query};
   }
 }
 
@@ -2529,7 +2527,7 @@ class SearchResponse {
   core.Map<core.String, core.dynamic> toJson() {
     final nextPageToken = this.nextPageToken;
     final results = this.results;
-    return {'nextPageToken': ?nextPageToken, 'results': ?results};
+    return {if (nextPageToken != null) 'nextPageToken': nextPageToken, if (results != null) 'results': results};
   }
 }
 
@@ -2622,10 +2620,10 @@ class StatusPerReportingContext {
     final pendingCountries = this.pendingCountries;
     final reportingContext = this.reportingContext;
     return {
-      'approvedCountries': ?approvedCountries,
-      'disapprovedCountries': ?disapprovedCountries,
-      'pendingCountries': ?pendingCountries,
-      'reportingContext': ?reportingContext,
+      if (approvedCountries != null) 'approvedCountries': approvedCountries,
+      if (disapprovedCountries != null) 'disapprovedCountries': disapprovedCountries,
+      if (pendingCountries != null) 'pendingCountries': pendingCountries,
+      if (reportingContext != null) 'reportingContext': reportingContext,
     };
   }
 }

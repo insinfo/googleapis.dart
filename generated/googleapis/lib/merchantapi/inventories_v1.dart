@@ -36,13 +36,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// Programmatically manage your Merchant Center Accounts.
@@ -142,7 +142,7 @@ class AccountsProductsLocalInventoriesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'inventories/v1/' + core.Uri.encodeFull('$name');
@@ -209,7 +209,7 @@ class AccountsProductsLocalInventoriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -296,9 +296,9 @@ class AccountsProductsLocalInventoriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -375,7 +375,7 @@ class AccountsProductsRegionalInventoriesResource {
   /// this method will complete with the same error.
   async.Future<Empty> delete(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'inventories/v1/' + core.Uri.encodeFull('$name');
@@ -442,7 +442,7 @@ class AccountsProductsRegionalInventoriesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -530,9 +530,9 @@ class AccountsProductsRegionalInventoriesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -587,7 +587,7 @@ class CustomAttribute {
     final groupValues = this.groupValues;
     final name = this.name;
     final value = this.value;
-    return {'groupValues': ?groupValues, 'name': ?name, 'value': ?value};
+    return {if (groupValues != null) 'groupValues': groupValues, if (name != null) 'name': name, if (value != null) 'value': value};
   }
 }
 
@@ -695,13 +695,13 @@ class InventoryLoyaltyProgram {
     final shippingLabel = this.shippingLabel;
     final tierLabel = this.tierLabel;
     return {
-      'cashbackForFutureUse': ?cashbackForFutureUse,
-      'loyaltyPoints': ?loyaltyPoints,
-      'memberPriceEffectiveInterval': ?memberPriceEffectiveInterval,
-      'price': ?price,
-      'programLabel': ?programLabel,
-      'shippingLabel': ?shippingLabel,
-      'tierLabel': ?tierLabel,
+      if (cashbackForFutureUse != null) 'cashbackForFutureUse': cashbackForFutureUse,
+      if (loyaltyPoints != null) 'loyaltyPoints': loyaltyPoints,
+      if (memberPriceEffectiveInterval != null) 'memberPriceEffectiveInterval': memberPriceEffectiveInterval,
+      if (price != null) 'price': price,
+      if (programLabel != null) 'programLabel': programLabel,
+      if (shippingLabel != null) 'shippingLabel': shippingLabel,
+      if (tierLabel != null) 'tierLabel': tierLabel,
     };
   }
 }
@@ -735,8 +735,8 @@ class ListLocalInventoriesResponse {
     final localInventories = this.localInventories;
     final nextPageToken = this.nextPageToken;
     return {
-      'localInventories': ?localInventories,
-      'nextPageToken': ?nextPageToken,
+      if (localInventories != null) 'localInventories': localInventories,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
     };
   }
 }
@@ -773,8 +773,8 @@ class ListRegionalInventoriesResponse {
     final nextPageToken = this.nextPageToken;
     final regionalInventories = this.regionalInventories;
     return {
-      'nextPageToken': ?nextPageToken,
-      'regionalInventories': ?regionalInventories,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (regionalInventories != null) 'regionalInventories': regionalInventories,
     };
   }
 }
@@ -886,11 +886,11 @@ class LocalInventory {
     final name = this.name;
     final storeCode = this.storeCode;
     return {
-      'account': ?account,
-      'base64EncodedName': ?base64EncodedName,
-      'localInventoryAttributes': ?localInventoryAttributes,
-      'name': ?name,
-      'storeCode': ?storeCode,
+      if (account != null) 'account': account,
+      if (base64EncodedName != null) 'base64EncodedName': base64EncodedName,
+      if (localInventoryAttributes != null) 'localInventoryAttributes': localInventoryAttributes,
+      if (name != null) 'name': name,
+      if (storeCode != null) 'storeCode': storeCode,
     };
   }
 }
@@ -1084,17 +1084,17 @@ class LocalInventoryAttributes {
     final salePrice = this.salePrice;
     final salePriceEffectiveDate = this.salePriceEffectiveDate;
     return {
-      'availability': ?availability,
-      'customAttributes': ?customAttributes,
-      'instoreProductLocation': ?instoreProductLocation,
-      'localShippingLabel': ?localShippingLabel,
-      'loyaltyPrograms': ?loyaltyPrograms,
-      'pickupMethod': ?pickupMethod,
-      'pickupSla': ?pickupSla,
-      'price': ?price,
-      'quantity': ?quantity,
-      'salePrice': ?salePrice,
-      'salePriceEffectiveDate': ?salePriceEffectiveDate,
+      if (availability != null) 'availability': availability,
+      if (customAttributes != null) 'customAttributes': customAttributes,
+      if (instoreProductLocation != null) 'instoreProductLocation': instoreProductLocation,
+      if (localShippingLabel != null) 'localShippingLabel': localShippingLabel,
+      if (loyaltyPrograms != null) 'loyaltyPrograms': loyaltyPrograms,
+      if (pickupMethod != null) 'pickupMethod': pickupMethod,
+      if (pickupSla != null) 'pickupSla': pickupSla,
+      if (price != null) 'price': price,
+      if (quantity != null) 'quantity': quantity,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (salePriceEffectiveDate != null) 'salePriceEffectiveDate': salePriceEffectiveDate,
     };
   }
 }
@@ -1209,11 +1209,11 @@ class RegionalInventory {
     final region = this.region;
     final regionalInventoryAttributes = this.regionalInventoryAttributes;
     return {
-      'account': ?account,
-      'base64EncodedName': ?base64EncodedName,
-      'name': ?name,
-      'region': ?region,
-      'regionalInventoryAttributes': ?regionalInventoryAttributes,
+      if (account != null) 'account': account,
+      if (base64EncodedName != null) 'base64EncodedName': base64EncodedName,
+      if (name != null) 'name': name,
+      if (region != null) 'region': region,
+      if (regionalInventoryAttributes != null) 'regionalInventoryAttributes': regionalInventoryAttributes,
     };
   }
 }
@@ -1311,11 +1311,11 @@ class RegionalInventoryAttributes {
     final salePrice = this.salePrice;
     final salePriceEffectiveDate = this.salePriceEffectiveDate;
     return {
-      'availability': ?availability,
-      'loyaltyPrograms': ?loyaltyPrograms,
-      'price': ?price,
-      'salePrice': ?salePrice,
-      'salePriceEffectiveDate': ?salePriceEffectiveDate,
+      if (availability != null) 'availability': availability,
+      if (loyaltyPrograms != null) 'loyaltyPrograms': loyaltyPrograms,
+      if (price != null) 'price': price,
+      if (salePrice != null) 'salePrice': salePrice,
+      if (salePriceEffectiveDate != null) 'salePriceEffectiveDate': salePriceEffectiveDate,
     };
   }
 }

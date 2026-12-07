@@ -40,13 +40,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// The Business Profile Performance API allows merchants to fetch performance
@@ -139,26 +139,14 @@ class LocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dailyMetrics': ?dailyMetrics,
-      'dailyRange.endDate.day': ?dailyRange_endDate_day == null
-          ? null
-          : ['${dailyRange_endDate_day}'],
-      'dailyRange.endDate.month': ?dailyRange_endDate_month == null
-          ? null
-          : ['${dailyRange_endDate_month}'],
-      'dailyRange.endDate.year': ?dailyRange_endDate_year == null
-          ? null
-          : ['${dailyRange_endDate_year}'],
-      'dailyRange.startDate.day': ?dailyRange_startDate_day == null
-          ? null
-          : ['${dailyRange_startDate_day}'],
-      'dailyRange.startDate.month': ?dailyRange_startDate_month == null
-          ? null
-          : ['${dailyRange_startDate_month}'],
-      'dailyRange.startDate.year': ?dailyRange_startDate_year == null
-          ? null
-          : ['${dailyRange_startDate_year}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dailyMetrics != null) 'dailyMetrics': dailyMetrics,
+      if (dailyRange_endDate_day != null) 'dailyRange.endDate.day': ['${dailyRange_endDate_day}'],
+      if (dailyRange_endDate_month != null) 'dailyRange.endDate.month': ['${dailyRange_endDate_month}'],
+      if (dailyRange_endDate_year != null) 'dailyRange.endDate.year': ['${dailyRange_endDate_year}'],
+      if (dailyRange_startDate_day != null) 'dailyRange.startDate.day': ['${dailyRange_startDate_day}'],
+      if (dailyRange_startDate_month != null) 'dailyRange.startDate.month': ['${dailyRange_startDate_month}'],
+      if (dailyRange_startDate_year != null) 'dailyRange.startDate.year': ['${dailyRange_startDate_year}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -298,45 +286,19 @@ class LocationsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'dailyMetric': ?dailyMetric == null ? null : [dailyMetric],
-      'dailyRange.endDate.day': ?dailyRange_endDate_day == null
-          ? null
-          : ['${dailyRange_endDate_day}'],
-      'dailyRange.endDate.month': ?dailyRange_endDate_month == null
-          ? null
-          : ['${dailyRange_endDate_month}'],
-      'dailyRange.endDate.year': ?dailyRange_endDate_year == null
-          ? null
-          : ['${dailyRange_endDate_year}'],
-      'dailyRange.startDate.day': ?dailyRange_startDate_day == null
-          ? null
-          : ['${dailyRange_startDate_day}'],
-      'dailyRange.startDate.month': ?dailyRange_startDate_month == null
-          ? null
-          : ['${dailyRange_startDate_month}'],
-      'dailyRange.startDate.year': ?dailyRange_startDate_year == null
-          ? null
-          : ['${dailyRange_startDate_year}'],
-      'dailySubEntityType.dayOfWeek': ?dailySubEntityType_dayOfWeek == null
-          ? null
-          : [dailySubEntityType_dayOfWeek],
-      'dailySubEntityType.timeOfDay.hours':
-          ?dailySubEntityType_timeOfDay_hours == null
-          ? null
-          : ['${dailySubEntityType_timeOfDay_hours}'],
-      'dailySubEntityType.timeOfDay.minutes':
-          ?dailySubEntityType_timeOfDay_minutes == null
-          ? null
-          : ['${dailySubEntityType_timeOfDay_minutes}'],
-      'dailySubEntityType.timeOfDay.nanos':
-          ?dailySubEntityType_timeOfDay_nanos == null
-          ? null
-          : ['${dailySubEntityType_timeOfDay_nanos}'],
-      'dailySubEntityType.timeOfDay.seconds':
-          ?dailySubEntityType_timeOfDay_seconds == null
-          ? null
-          : ['${dailySubEntityType_timeOfDay_seconds}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (dailyMetric != null) 'dailyMetric': [dailyMetric],
+      if (dailyRange_endDate_day != null) 'dailyRange.endDate.day': ['${dailyRange_endDate_day}'],
+      if (dailyRange_endDate_month != null) 'dailyRange.endDate.month': ['${dailyRange_endDate_month}'],
+      if (dailyRange_endDate_year != null) 'dailyRange.endDate.year': ['${dailyRange_endDate_year}'],
+      if (dailyRange_startDate_day != null) 'dailyRange.startDate.day': ['${dailyRange_startDate_day}'],
+      if (dailyRange_startDate_month != null) 'dailyRange.startDate.month': ['${dailyRange_startDate_month}'],
+      if (dailyRange_startDate_year != null) 'dailyRange.startDate.year': ['${dailyRange_startDate_year}'],
+      if (dailySubEntityType_dayOfWeek != null) 'dailySubEntityType.dayOfWeek': [dailySubEntityType_dayOfWeek],
+      if (dailySubEntityType_timeOfDay_hours != null) 'dailySubEntityType.timeOfDay.hours': ['${dailySubEntityType_timeOfDay_hours}'],
+      if (dailySubEntityType_timeOfDay_minutes != null) 'dailySubEntityType.timeOfDay.minutes': ['${dailySubEntityType_timeOfDay_minutes}'],
+      if (dailySubEntityType_timeOfDay_nanos != null) 'dailySubEntityType.timeOfDay.nanos': ['${dailySubEntityType_timeOfDay_nanos}'],
+      if (dailySubEntityType_timeOfDay_seconds != null) 'dailySubEntityType.timeOfDay.seconds': ['${dailySubEntityType_timeOfDay_seconds}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -441,27 +403,15 @@ class LocationsSearchkeywordsImpressionsMonthlyResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'monthlyRange.endMonth.day': ?monthlyRange_endMonth_day == null
-          ? null
-          : ['${monthlyRange_endMonth_day}'],
-      'monthlyRange.endMonth.month': ?monthlyRange_endMonth_month == null
-          ? null
-          : ['${monthlyRange_endMonth_month}'],
-      'monthlyRange.endMonth.year': ?monthlyRange_endMonth_year == null
-          ? null
-          : ['${monthlyRange_endMonth_year}'],
-      'monthlyRange.startMonth.day': ?monthlyRange_startMonth_day == null
-          ? null
-          : ['${monthlyRange_startMonth_day}'],
-      'monthlyRange.startMonth.month': ?monthlyRange_startMonth_month == null
-          ? null
-          : ['${monthlyRange_startMonth_month}'],
-      'monthlyRange.startMonth.year': ?monthlyRange_startMonth_year == null
-          ? null
-          : ['${monthlyRange_startMonth_year}'],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (monthlyRange_endMonth_day != null) 'monthlyRange.endMonth.day': ['${monthlyRange_endMonth_day}'],
+      if (monthlyRange_endMonth_month != null) 'monthlyRange.endMonth.month': ['${monthlyRange_endMonth_month}'],
+      if (monthlyRange_endMonth_year != null) 'monthlyRange.endMonth.year': ['${monthlyRange_endMonth_year}'],
+      if (monthlyRange_startMonth_day != null) 'monthlyRange.startMonth.day': ['${monthlyRange_startMonth_day}'],
+      if (monthlyRange_startMonth_month != null) 'monthlyRange.startMonth.month': ['${monthlyRange_startMonth_month}'],
+      if (monthlyRange_startMonth_year != null) 'monthlyRange.startMonth.year': ['${monthlyRange_startMonth_year}'],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ =
@@ -552,9 +502,9 @@ class DailyMetricTimeSeries {
     final dailySubEntityType = this.dailySubEntityType;
     final timeSeries = this.timeSeries;
     return {
-      'dailyMetric': ?dailyMetric,
-      'dailySubEntityType': ?dailySubEntityType,
-      'timeSeries': ?timeSeries,
+      if (dailyMetric != null) 'dailyMetric': dailyMetric,
+      if (dailySubEntityType != null) 'dailySubEntityType': dailySubEntityType,
+      if (timeSeries != null) 'timeSeries': timeSeries,
     };
   }
 }
@@ -599,7 +549,7 @@ class DailySubEntityType {
   core.Map<core.String, core.dynamic> toJson() {
     final dayOfWeek = this.dayOfWeek;
     final timeOfDay = this.timeOfDay;
-    return {'dayOfWeek': ?dayOfWeek, 'timeOfDay': ?timeOfDay};
+    return {if (dayOfWeek != null) 'dayOfWeek': dayOfWeek, if (timeOfDay != null) 'timeOfDay': timeOfDay};
   }
 }
 
@@ -643,7 +593,7 @@ class DatedValue {
   core.Map<core.String, core.dynamic> toJson() {
     final date = this.date;
     final value = this.value;
-    return {'date': ?date, 'value': ?value};
+    return {if (date != null) 'date': date, if (value != null) 'value': value};
   }
 }
 
@@ -668,7 +618,7 @@ class FetchMultiDailyMetricsTimeSeriesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final multiDailyMetricTimeSeries = this.multiDailyMetricTimeSeries;
-    return {'multiDailyMetricTimeSeries': ?multiDailyMetricTimeSeries};
+    return {if (multiDailyMetricTimeSeries != null) 'multiDailyMetricTimeSeries': multiDailyMetricTimeSeries};
   }
 }
 
@@ -690,7 +640,7 @@ class GetDailyMetricsTimeSeriesResponse {
 
   core.Map<core.String, core.dynamic> toJson() {
     final timeSeries = this.timeSeries;
-    return {'timeSeries': ?timeSeries};
+    return {if (timeSeries != null) 'timeSeries': timeSeries};
   }
 }
 
@@ -713,7 +663,7 @@ class InsightsValue {
   core.Map<core.String, core.dynamic> toJson() {
     final threshold = this.threshold;
     final value = this.value;
-    return {'threshold': ?threshold, 'value': ?value};
+    return {if (threshold != null) 'threshold': threshold, if (value != null) 'value': value};
   }
 }
 
@@ -759,8 +709,8 @@ class ListSearchKeywordImpressionsMonthlyResponse {
     final nextPageToken = this.nextPageToken;
     final searchKeywordsCounts = this.searchKeywordsCounts;
     return {
-      'nextPageToken': ?nextPageToken,
-      'searchKeywordsCounts': ?searchKeywordsCounts,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (searchKeywordsCounts != null) 'searchKeywordsCounts': searchKeywordsCounts,
     };
   }
 }
@@ -785,7 +735,7 @@ class MultiDailyMetricTimeSeries {
 
   core.Map<core.String, core.dynamic> toJson() {
     final dailyMetricTimeSeries = this.dailyMetricTimeSeries;
-    return {'dailyMetricTimeSeries': ?dailyMetricTimeSeries};
+    return {if (dailyMetricTimeSeries != null) 'dailyMetricTimeSeries': dailyMetricTimeSeries};
   }
 }
 
@@ -816,7 +766,7 @@ class SearchKeywordCount {
   core.Map<core.String, core.dynamic> toJson() {
     final insightsValue = this.insightsValue;
     final searchKeyword = this.searchKeyword;
-    return {'insightsValue': ?insightsValue, 'searchKeyword': ?searchKeyword};
+    return {if (insightsValue != null) 'insightsValue': insightsValue, if (searchKeyword != null) 'searchKeyword': searchKeyword};
   }
 }
 
@@ -848,6 +798,6 @@ class TimeSeries {
 
   core.Map<core.String, core.dynamic> toJson() {
     final datedValues = this.datedValues;
-    return {'datedValues': ?datedValues};
+    return {if (datedValues != null) 'datedValues': datedValues};
   }
 }

@@ -37,13 +37,13 @@ import 'dart:async' as async;
 import 'dart:convert' as convert;
 import 'dart:core' as core;
 
-import 'package:_discoveryapis_commons/_discoveryapis_commons.dart' as commons;
+import 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart' as commons;
 import 'package:http/http.dart' as http;
 
 import '../shared.dart';
 import '../src/user_agent.dart';
 
-export 'package:_discoveryapis_commons/_discoveryapis_commons.dart'
+export 'package:discoveryapis_commons_compat/_discoveryapis_commons.dart'
     show ApiRequestError, DetailedApiRequestError;
 
 /// This API converts video files into formats suitable for consumer
@@ -129,8 +129,8 @@ class ProjectsLocationsJobTemplatesResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'jobTemplateId': ?jobTemplateId == null ? null : [jobTemplateId],
-      'fields': ?$fields == null ? null : [$fields],
+      if (jobTemplateId != null) 'jobTemplateId': [jobTemplateId],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/jobTemplates';
@@ -174,8 +174,8 @@ class ProjectsLocationsJobTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -212,7 +212,7 @@ class ProjectsLocationsJobTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -266,11 +266,11 @@ class ProjectsLocationsJobTemplatesResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/jobTemplates';
@@ -319,7 +319,7 @@ class ProjectsLocationsJobsResource {
   }) async {
     final body_ = convert.json.encode(request);
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/jobs';
@@ -361,8 +361,8 @@ class ProjectsLocationsJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'allowMissing': ?allowMissing == null ? null : ['${allowMissing}'],
-      'fields': ?$fields == null ? null : [$fields],
+      if (allowMissing != null) 'allowMissing': ['${allowMissing}'],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -396,7 +396,7 @@ class ProjectsLocationsJobsResource {
   /// this method will complete with the same error.
   async.Future<Job> get(core.String name, {core.String? $fields}) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'fields': ?$fields == null ? null : [$fields],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$name');
@@ -446,11 +446,11 @@ class ProjectsLocationsJobsResource {
     core.String? $fields,
   }) async {
     final queryParams_ = <core.String, core.List<core.String>>{
-      'filter': ?filter == null ? null : [filter],
-      'orderBy': ?orderBy == null ? null : [orderBy],
-      'pageSize': ?pageSize == null ? null : ['${pageSize}'],
-      'pageToken': ?pageToken == null ? null : [pageToken],
-      'fields': ?$fields == null ? null : [$fields],
+      if (filter != null) 'filter': [filter],
+      if (orderBy != null) 'orderBy': [orderBy],
+      if (pageSize != null) 'pageSize': ['${pageSize}'],
+      if (pageToken != null) 'pageToken': [pageToken],
+      if ($fields != null) 'fields': [$fields],
     };
 
     final url_ = 'v1/' + core.Uri.encodeFull('$parent') + '/jobs';
@@ -481,7 +481,7 @@ class AdBreak {
 
   core.Map<core.String, core.dynamic> toJson() {
     final startTimeOffset = this.startTimeOffset;
-    return {'startTimeOffset': ?startTimeOffset};
+    return {if (startTimeOffset != null) 'startTimeOffset': startTimeOffset};
   }
 }
 
@@ -525,9 +525,9 @@ class Animation {
     final animationFade = this.animationFade;
     final animationStatic = this.animationStatic;
     return {
-      'animationEnd': ?animationEnd,
-      'animationFade': ?animationFade,
-      'animationStatic': ?animationStatic,
+      if (animationEnd != null) 'animationEnd': animationEnd,
+      if (animationFade != null) 'animationFade': animationFade,
+      if (animationStatic != null) 'animationStatic': animationStatic,
     };
   }
 }
@@ -549,7 +549,7 @@ class AnimationEnd {
 
   core.Map<core.String, core.dynamic> toJson() {
     final startTimeOffset = this.startTimeOffset;
-    return {'startTimeOffset': ?startTimeOffset};
+    return {if (startTimeOffset != null) 'startTimeOffset': startTimeOffset};
   }
 }
 
@@ -607,10 +607,10 @@ class AnimationFade {
     final startTimeOffset = this.startTimeOffset;
     final xy = this.xy;
     return {
-      'endTimeOffset': ?endTimeOffset,
-      'fadeType': ?fadeType,
-      'startTimeOffset': ?startTimeOffset,
-      'xy': ?xy,
+      if (endTimeOffset != null) 'endTimeOffset': endTimeOffset,
+      if (fadeType != null) 'fadeType': fadeType,
+      if (startTimeOffset != null) 'startTimeOffset': startTimeOffset,
+      if (xy != null) 'xy': xy,
     };
   }
 }
@@ -645,7 +645,7 @@ class AnimationStatic {
   core.Map<core.String, core.dynamic> toJson() {
     final startTimeOffset = this.startTimeOffset;
     final xy = this.xy;
-    return {'startTimeOffset': ?startTimeOffset, 'xy': ?xy};
+    return {if (startTimeOffset != null) 'startTimeOffset': startTimeOffset, if (xy != null) 'xy': xy};
   }
 }
 
@@ -685,7 +685,7 @@ class Audio {
     final highBoost = this.highBoost;
     final lowBoost = this.lowBoost;
     final lufs = this.lufs;
-    return {'highBoost': ?highBoost, 'lowBoost': ?lowBoost, 'lufs': ?lufs};
+    return {if (highBoost != null) 'highBoost': highBoost, if (lowBoost != null) 'lowBoost': lowBoost, if (lufs != null) 'lufs': lufs};
   }
 }
 
@@ -750,12 +750,12 @@ class AudioMapping {
     final inputTrack = this.inputTrack;
     final outputChannel = this.outputChannel;
     return {
-      'atomKey': ?atomKey,
-      'gainDb': ?gainDb,
-      'inputChannel': ?inputChannel,
-      'inputKey': ?inputKey,
-      'inputTrack': ?inputTrack,
-      'outputChannel': ?outputChannel,
+      if (atomKey != null) 'atomKey': atomKey,
+      if (gainDb != null) 'gainDb': gainDb,
+      if (inputChannel != null) 'inputChannel': inputChannel,
+      if (inputKey != null) 'inputKey': inputKey,
+      if (inputTrack != null) 'inputTrack': inputTrack,
+      if (outputChannel != null) 'outputChannel': outputChannel,
     };
   }
 }
@@ -851,14 +851,14 @@ class AudioStream {
     final mapping = this.mapping;
     final sampleRateHertz = this.sampleRateHertz;
     return {
-      'bitrateBps': ?bitrateBps,
-      'channelCount': ?channelCount,
-      'channelLayout': ?channelLayout,
-      'codec': ?codec,
-      'displayName': ?displayName,
-      'languageCode': ?languageCode,
-      'mapping': ?mapping,
-      'sampleRateHertz': ?sampleRateHertz,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (channelCount != null) 'channelCount': channelCount,
+      if (channelLayout != null) 'channelLayout': channelLayout,
+      if (codec != null) 'codec': codec,
+      if (displayName != null) 'displayName': displayName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (mapping != null) 'mapping': mapping,
+      if (sampleRateHertz != null) 'sampleRateHertz': sampleRateHertz,
     };
   }
 }
@@ -898,9 +898,9 @@ class BwdifConfig {
     final mode = this.mode;
     final parity = this.parity;
     return {
-      'deinterlaceAllFrames': ?deinterlaceAllFrames,
-      'mode': ?mode,
-      'parity': ?parity,
+      if (deinterlaceAllFrames != null) 'deinterlaceAllFrames': deinterlaceAllFrames,
+      if (mode != null) 'mode': mode,
+      if (parity != null) 'parity': parity,
     };
   }
 }
@@ -944,9 +944,9 @@ class Color {
     final contrast = this.contrast;
     final saturation = this.saturation;
     return {
-      'brightness': ?brightness,
-      'contrast': ?contrast,
-      'saturation': ?saturation,
+      if (brightness != null) 'brightness': brightness,
+      if (contrast != null) 'contrast': contrast,
+      if (saturation != null) 'saturation': saturation,
     };
   }
 }
@@ -991,10 +991,10 @@ class Crop {
     final rightPixels = this.rightPixels;
     final topPixels = this.topPixels;
     return {
-      'bottomPixels': ?bottomPixels,
-      'leftPixels': ?leftPixels,
-      'rightPixels': ?rightPixels,
-      'topPixels': ?topPixels,
+      if (bottomPixels != null) 'bottomPixels': bottomPixels,
+      if (leftPixels != null) 'leftPixels': leftPixels,
+      if (rightPixels != null) 'rightPixels': rightPixels,
+      if (topPixels != null) 'topPixels': topPixels,
     };
   }
 }
@@ -1025,7 +1025,7 @@ class DashConfig {
 
   core.Map<core.String, core.dynamic> toJson() {
     final segmentReferenceScheme = this.segmentReferenceScheme;
-    return {'segmentReferenceScheme': ?segmentReferenceScheme};
+    return {if (segmentReferenceScheme != null) 'segmentReferenceScheme': segmentReferenceScheme};
   }
 }
 
@@ -1055,7 +1055,7 @@ class Deblock {
   core.Map<core.String, core.dynamic> toJson() {
     final enabled = this.enabled;
     final strength = this.strength;
-    return {'enabled': ?enabled, 'strength': ?strength};
+    return {if (enabled != null) 'enabled': enabled, if (strength != null) 'strength': strength};
   }
 }
 
@@ -1086,7 +1086,7 @@ class Deinterlace {
   core.Map<core.String, core.dynamic> toJson() {
     final bwdif = this.bwdif;
     final yadif = this.yadif;
-    return {'bwdif': ?bwdif, 'yadif': ?yadif};
+    return {if (bwdif != null) 'bwdif': bwdif, if (yadif != null) 'yadif': yadif};
   }
 }
 
@@ -1117,7 +1117,7 @@ class Denoise {
   core.Map<core.String, core.dynamic> toJson() {
     final strength = this.strength;
     final tune = this.tune;
-    return {'strength': ?strength, 'tune': ?tune};
+    return {if (strength != null) 'strength': strength, if (tune != null) 'tune': tune};
   }
 }
 
@@ -1167,10 +1167,10 @@ class DrmSystems {
     final playready = this.playready;
     final widevine = this.widevine;
     return {
-      'clearkey': ?clearkey,
-      'fairplay': ?fairplay,
-      'playready': ?playready,
-      'widevine': ?widevine,
+      if (clearkey != null) 'clearkey': clearkey,
+      if (fairplay != null) 'fairplay': fairplay,
+      if (playready != null) 'playready': playready,
+      if (widevine != null) 'widevine': widevine,
     };
   }
 }
@@ -1217,10 +1217,10 @@ class EditAtom {
     final key = this.key;
     final startTimeOffset = this.startTimeOffset;
     return {
-      'endTimeOffset': ?endTimeOffset,
-      'inputs': ?inputs,
-      'key': ?key,
-      'startTimeOffset': ?startTimeOffset,
+      if (endTimeOffset != null) 'endTimeOffset': endTimeOffset,
+      if (inputs != null) 'inputs': inputs,
+      if (key != null) 'key': key,
+      if (startTimeOffset != null) 'startTimeOffset': startTimeOffset,
     };
   }
 }
@@ -1277,10 +1277,10 @@ class ElementaryStream {
     final textStream = this.textStream;
     final videoStream = this.videoStream;
     return {
-      'audioStream': ?audioStream,
-      'key': ?key,
-      'textStream': ?textStream,
-      'videoStream': ?videoStream,
+      if (audioStream != null) 'audioStream': audioStream,
+      if (key != null) 'key': key,
+      if (textStream != null) 'textStream': textStream,
+      if (videoStream != null) 'videoStream': videoStream,
     };
   }
 }
@@ -1367,12 +1367,12 @@ class Encryption {
     final sampleAes = this.sampleAes;
     final secretManagerKeySource = this.secretManagerKeySource;
     return {
-      'aes128': ?aes128,
-      'drmSystems': ?drmSystems,
-      'id': ?id,
-      'mpegCenc': ?mpegCenc,
-      'sampleAes': ?sampleAes,
-      'secretManagerKeySource': ?secretManagerKeySource,
+      if (aes128 != null) 'aes128': aes128,
+      if (drmSystems != null) 'drmSystems': drmSystems,
+      if (id != null) 'id': id,
+      if (mpegCenc != null) 'mpegCenc': mpegCenc,
+      if (sampleAes != null) 'sampleAes': sampleAes,
+      if (secretManagerKeySource != null) 'secretManagerKeySource': secretManagerKeySource,
     };
   }
 }
@@ -1397,7 +1397,7 @@ class Fmp4Config {
 
   core.Map<core.String, core.dynamic> toJson() {
     final codecTag = this.codecTag;
-    return {'codecTag': ?codecTag};
+    return {if (codecTag != null) 'codecTag': codecTag};
   }
 }
 
@@ -1660,29 +1660,29 @@ class H264CodecSettings {
     final vbvSizeBits = this.vbvSizeBits;
     final widthPixels = this.widthPixels;
     return {
-      'allowOpenGop': ?allowOpenGop,
-      'aqStrength': ?aqStrength,
-      'bFrameCount': ?bFrameCount,
-      'bPyramid': ?bPyramid,
-      'bitrateBps': ?bitrateBps,
-      'crfLevel': ?crfLevel,
-      'enableTwoPass': ?enableTwoPass,
-      'entropyCoder': ?entropyCoder,
-      'frameRate': ?frameRate,
-      'frameRateConversionStrategy': ?frameRateConversionStrategy,
-      'gopDuration': ?gopDuration,
-      'gopFrameCount': ?gopFrameCount,
-      'heightPixels': ?heightPixels,
-      'hlg': ?hlg,
-      'pixelFormat': ?pixelFormat,
-      'preset': ?preset,
-      'profile': ?profile,
-      'rateControlMode': ?rateControlMode,
-      'sdr': ?sdr,
-      'tune': ?tune,
-      'vbvFullnessBits': ?vbvFullnessBits,
-      'vbvSizeBits': ?vbvSizeBits,
-      'widthPixels': ?widthPixels,
+      if (allowOpenGop != null) 'allowOpenGop': allowOpenGop,
+      if (aqStrength != null) 'aqStrength': aqStrength,
+      if (bFrameCount != null) 'bFrameCount': bFrameCount,
+      if (bPyramid != null) 'bPyramid': bPyramid,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (crfLevel != null) 'crfLevel': crfLevel,
+      if (enableTwoPass != null) 'enableTwoPass': enableTwoPass,
+      if (entropyCoder != null) 'entropyCoder': entropyCoder,
+      if (frameRate != null) 'frameRate': frameRate,
+      if (frameRateConversionStrategy != null) 'frameRateConversionStrategy': frameRateConversionStrategy,
+      if (gopDuration != null) 'gopDuration': gopDuration,
+      if (gopFrameCount != null) 'gopFrameCount': gopFrameCount,
+      if (heightPixels != null) 'heightPixels': heightPixels,
+      if (hlg != null) 'hlg': hlg,
+      if (pixelFormat != null) 'pixelFormat': pixelFormat,
+      if (preset != null) 'preset': preset,
+      if (profile != null) 'profile': profile,
+      if (rateControlMode != null) 'rateControlMode': rateControlMode,
+      if (sdr != null) 'sdr': sdr,
+      if (tune != null) 'tune': tune,
+      if (vbvFullnessBits != null) 'vbvFullnessBits': vbvFullnessBits,
+      if (vbvSizeBits != null) 'vbvSizeBits': vbvSizeBits,
+      if (widthPixels != null) 'widthPixels': widthPixels,
     };
   }
 }
@@ -1960,29 +1960,29 @@ class H265CodecSettings {
     final vbvSizeBits = this.vbvSizeBits;
     final widthPixels = this.widthPixels;
     return {
-      'allowOpenGop': ?allowOpenGop,
-      'aqStrength': ?aqStrength,
-      'bFrameCount': ?bFrameCount,
-      'bPyramid': ?bPyramid,
-      'bitrateBps': ?bitrateBps,
-      'crfLevel': ?crfLevel,
-      'enableTwoPass': ?enableTwoPass,
-      'frameRate': ?frameRate,
-      'frameRateConversionStrategy': ?frameRateConversionStrategy,
-      'gopDuration': ?gopDuration,
-      'gopFrameCount': ?gopFrameCount,
-      'hdr10': ?hdr10,
-      'heightPixels': ?heightPixels,
-      'hlg': ?hlg,
-      'pixelFormat': ?pixelFormat,
-      'preset': ?preset,
-      'profile': ?profile,
-      'rateControlMode': ?rateControlMode,
-      'sdr': ?sdr,
-      'tune': ?tune,
-      'vbvFullnessBits': ?vbvFullnessBits,
-      'vbvSizeBits': ?vbvSizeBits,
-      'widthPixels': ?widthPixels,
+      if (allowOpenGop != null) 'allowOpenGop': allowOpenGop,
+      if (aqStrength != null) 'aqStrength': aqStrength,
+      if (bFrameCount != null) 'bFrameCount': bFrameCount,
+      if (bPyramid != null) 'bPyramid': bPyramid,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (crfLevel != null) 'crfLevel': crfLevel,
+      if (enableTwoPass != null) 'enableTwoPass': enableTwoPass,
+      if (frameRate != null) 'frameRate': frameRate,
+      if (frameRateConversionStrategy != null) 'frameRateConversionStrategy': frameRateConversionStrategy,
+      if (gopDuration != null) 'gopDuration': gopDuration,
+      if (gopFrameCount != null) 'gopFrameCount': gopFrameCount,
+      if (hdr10 != null) 'hdr10': hdr10,
+      if (heightPixels != null) 'heightPixels': heightPixels,
+      if (hlg != null) 'hlg': hlg,
+      if (pixelFormat != null) 'pixelFormat': pixelFormat,
+      if (preset != null) 'preset': preset,
+      if (profile != null) 'profile': profile,
+      if (rateControlMode != null) 'rateControlMode': rateControlMode,
+      if (sdr != null) 'sdr': sdr,
+      if (tune != null) 'tune': tune,
+      if (vbvFullnessBits != null) 'vbvFullnessBits': vbvFullnessBits,
+      if (vbvSizeBits != null) 'vbvSizeBits': vbvSizeBits,
+      if (widthPixels != null) 'widthPixels': widthPixels,
     };
   }
 }
@@ -2036,7 +2036,7 @@ class Image {
     final alpha = this.alpha;
     final resolution = this.resolution;
     final uri = this.uri;
-    return {'alpha': ?alpha, 'resolution': ?resolution, 'uri': ?uri};
+    return {if (alpha != null) 'alpha': alpha, if (resolution != null) 'resolution': resolution, if (uri != null) 'uri': uri};
   }
 }
 
@@ -2088,10 +2088,10 @@ class Input {
     final preprocessingConfig = this.preprocessingConfig;
     final uri = this.uri;
     return {
-      'attributes': ?attributes,
-      'key': ?key,
-      'preprocessingConfig': ?preprocessingConfig,
-      'uri': ?uri,
+      if (attributes != null) 'attributes': attributes,
+      if (key != null) 'key': key,
+      if (preprocessingConfig != null) 'preprocessingConfig': preprocessingConfig,
+      if (uri != null) 'uri': uri,
     };
   }
 }
@@ -2118,7 +2118,7 @@ class InputAttributes {
 
   core.Map<core.String, core.dynamic> toJson() {
     final trackDefinitions = this.trackDefinitions;
-    return {'trackDefinitions': ?trackDefinitions};
+    return {if (trackDefinitions != null) 'trackDefinitions': trackDefinitions};
   }
 }
 
@@ -2308,22 +2308,22 @@ class Job {
     final templateId = this.templateId;
     final ttlAfterCompletionDays = this.ttlAfterCompletionDays;
     return {
-      'batchModePriority': ?batchModePriority,
-      'config': ?config,
-      'createTime': ?createTime,
-      'endTime': ?endTime,
-      'error': ?error,
-      'fillContentGaps': ?fillContentGaps,
-      'inputUri': ?inputUri,
-      'labels': ?labels,
-      'mode': ?mode,
-      'name': ?name,
-      'optimization': ?optimization,
-      'outputUri': ?outputUri,
-      'startTime': ?startTime,
-      'state': ?state,
-      'templateId': ?templateId,
-      'ttlAfterCompletionDays': ?ttlAfterCompletionDays,
+      if (batchModePriority != null) 'batchModePriority': batchModePriority,
+      if (config != null) 'config': config,
+      if (createTime != null) 'createTime': createTime,
+      if (endTime != null) 'endTime': endTime,
+      if (error != null) 'error': error,
+      if (fillContentGaps != null) 'fillContentGaps': fillContentGaps,
+      if (inputUri != null) 'inputUri': inputUri,
+      if (labels != null) 'labels': labels,
+      if (mode != null) 'mode': mode,
+      if (name != null) 'name': name,
+      if (optimization != null) 'optimization': optimization,
+      if (outputUri != null) 'outputUri': outputUri,
+      if (startTime != null) 'startTime': startTime,
+      if (state != null) 'state': state,
+      if (templateId != null) 'templateId': templateId,
+      if (ttlAfterCompletionDays != null) 'ttlAfterCompletionDays': ttlAfterCompletionDays,
     };
   }
 }
@@ -2477,17 +2477,17 @@ class JobConfig {
     final pubsubDestination = this.pubsubDestination;
     final spriteSheets = this.spriteSheets;
     return {
-      'adBreaks': ?adBreaks,
-      'editList': ?editList,
-      'elementaryStreams': ?elementaryStreams,
-      'encryptions': ?encryptions,
-      'inputs': ?inputs,
-      'manifests': ?manifests,
-      'muxStreams': ?muxStreams,
-      'output': ?output,
-      'overlays': ?overlays,
-      'pubsubDestination': ?pubsubDestination,
-      'spriteSheets': ?spriteSheets,
+      if (adBreaks != null) 'adBreaks': adBreaks,
+      if (editList != null) 'editList': editList,
+      if (elementaryStreams != null) 'elementaryStreams': elementaryStreams,
+      if (encryptions != null) 'encryptions': encryptions,
+      if (inputs != null) 'inputs': inputs,
+      if (manifests != null) 'manifests': manifests,
+      if (muxStreams != null) 'muxStreams': muxStreams,
+      if (output != null) 'output': output,
+      if (overlays != null) 'overlays': overlays,
+      if (pubsubDestination != null) 'pubsubDestination': pubsubDestination,
+      if (spriteSheets != null) 'spriteSheets': spriteSheets,
     };
   }
 }
@@ -2527,7 +2527,7 @@ class JobTemplate {
     final config = this.config;
     final labels = this.labels;
     final name = this.name;
-    return {'config': ?config, 'labels': ?labels, 'name': ?name};
+    return {if (config != null) 'config': config, if (labels != null) 'labels': labels, if (name != null) 'name': name};
   }
 }
 
@@ -2568,9 +2568,9 @@ class ListJobTemplatesResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'jobTemplates': ?jobTemplates,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (jobTemplates != null) 'jobTemplates': jobTemplates,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2607,9 +2607,9 @@ class ListJobsResponse {
     final nextPageToken = this.nextPageToken;
     final unreachable = this.unreachable;
     return {
-      'jobs': ?jobs,
-      'nextPageToken': ?nextPageToken,
-      'unreachable': ?unreachable,
+      if (jobs != null) 'jobs': jobs,
+      if (nextPageToken != null) 'nextPageToken': nextPageToken,
+      if (unreachable != null) 'unreachable': unreachable,
     };
   }
 }
@@ -2667,10 +2667,10 @@ class Manifest {
     final muxStreams = this.muxStreams;
     final type = this.type;
     return {
-      'dash': ?dash,
-      'fileName': ?fileName,
-      'muxStreams': ?muxStreams,
-      'type': ?type,
+      if (dash != null) 'dash': dash,
+      if (fileName != null) 'fileName': fileName,
+      if (muxStreams != null) 'muxStreams': muxStreams,
+      if (type != null) 'type': type,
     };
   }
 }
@@ -2691,7 +2691,7 @@ class MpegCommonEncryption {
 
   core.Map<core.String, core.dynamic> toJson() {
     final scheme = this.scheme;
-    return {'scheme': ?scheme};
+    return {if (scheme != null) 'scheme': scheme};
   }
 }
 
@@ -2772,13 +2772,13 @@ class MuxStream {
     final key = this.key;
     final segmentSettings = this.segmentSettings;
     return {
-      'container': ?container,
-      'elementaryStreams': ?elementaryStreams,
-      'encryptionId': ?encryptionId,
-      'fileName': ?fileName,
-      'fmp4': ?fmp4,
-      'key': ?key,
-      'segmentSettings': ?segmentSettings,
+      if (container != null) 'container': container,
+      if (elementaryStreams != null) 'elementaryStreams': elementaryStreams,
+      if (encryptionId != null) 'encryptionId': encryptionId,
+      if (fileName != null) 'fileName': fileName,
+      if (fmp4 != null) 'fmp4': fmp4,
+      if (key != null) 'key': key,
+      if (segmentSettings != null) 'segmentSettings': segmentSettings,
     };
   }
 }
@@ -2804,7 +2804,7 @@ class NormalizedCoordinate {
   core.Map<core.String, core.dynamic> toJson() {
     final x = this.x;
     final y = this.y;
-    return {'x': ?x, 'y': ?y};
+    return {if (x != null) 'x': x, if (y != null) 'y': y};
   }
 }
 
@@ -2824,7 +2824,7 @@ class Output {
 
   core.Map<core.String, core.dynamic> toJson() {
     final uri = this.uri;
-    return {'uri': ?uri};
+    return {if (uri != null) 'uri': uri};
   }
 }
 
@@ -2859,7 +2859,7 @@ class Overlay {
   core.Map<core.String, core.dynamic> toJson() {
     final animations = this.animations;
     final image = this.image;
-    return {'animations': ?animations, 'image': ?image};
+    return {if (animations != null) 'animations': animations, if (image != null) 'image': image};
   }
 }
 
@@ -2904,10 +2904,10 @@ class Pad {
     final rightPixels = this.rightPixels;
     final topPixels = this.topPixels;
     return {
-      'bottomPixels': ?bottomPixels,
-      'leftPixels': ?leftPixels,
-      'rightPixels': ?rightPixels,
-      'topPixels': ?topPixels,
+      if (bottomPixels != null) 'bottomPixels': bottomPixels,
+      if (leftPixels != null) 'leftPixels': leftPixels,
+      if (rightPixels != null) 'rightPixels': rightPixels,
+      if (topPixels != null) 'topPixels': topPixels,
     };
   }
 }
@@ -2994,13 +2994,13 @@ class PreprocessingConfig {
     final denoise = this.denoise;
     final pad = this.pad;
     return {
-      'audio': ?audio,
-      'color': ?color,
-      'crop': ?crop,
-      'deblock': ?deblock,
-      'deinterlace': ?deinterlace,
-      'denoise': ?denoise,
-      'pad': ?pad,
+      if (audio != null) 'audio': audio,
+      if (color != null) 'color': color,
+      if (crop != null) 'crop': crop,
+      if (deblock != null) 'deblock': deblock,
+      if (deinterlace != null) 'deinterlace': deinterlace,
+      if (denoise != null) 'denoise': denoise,
+      if (pad != null) 'pad': pad,
     };
   }
 }
@@ -3019,7 +3019,7 @@ class PubsubDestination {
 
   core.Map<core.String, core.dynamic> toJson() {
     final topic = this.topic;
-    return {'topic': ?topic};
+    return {if (topic != null) 'topic': topic};
   }
 }
 
@@ -3045,7 +3045,7 @@ class SecretManagerSource {
 
   core.Map<core.String, core.dynamic> toJson() {
     final secretVersion = this.secretVersion;
-    return {'secretVersion': ?secretVersion};
+    return {if (secretVersion != null) 'secretVersion': secretVersion};
   }
 }
 
@@ -3077,8 +3077,8 @@ class SegmentSettings {
     final individualSegments = this.individualSegments;
     final segmentDuration = this.segmentDuration;
     return {
-      'individualSegments': ?individualSegments,
-      'segmentDuration': ?segmentDuration,
+      if (individualSegments != null) 'individualSegments': individualSegments,
+      if (segmentDuration != null) 'segmentDuration': segmentDuration,
     };
   }
 }
@@ -3208,17 +3208,17 @@ class SpriteSheet {
     final startTimeOffset = this.startTimeOffset;
     final totalCount = this.totalCount;
     return {
-      'columnCount': ?columnCount,
-      'endTimeOffset': ?endTimeOffset,
-      'filePrefix': ?filePrefix,
-      'format': ?format,
-      'interval': ?interval,
-      'quality': ?quality,
-      'rowCount': ?rowCount,
-      'spriteHeightPixels': ?spriteHeightPixels,
-      'spriteWidthPixels': ?spriteWidthPixels,
-      'startTimeOffset': ?startTimeOffset,
-      'totalCount': ?totalCount,
+      if (columnCount != null) 'columnCount': columnCount,
+      if (endTimeOffset != null) 'endTimeOffset': endTimeOffset,
+      if (filePrefix != null) 'filePrefix': filePrefix,
+      if (format != null) 'format': format,
+      if (interval != null) 'interval': interval,
+      if (quality != null) 'quality': quality,
+      if (rowCount != null) 'rowCount': rowCount,
+      if (spriteHeightPixels != null) 'spriteHeightPixels': spriteHeightPixels,
+      if (spriteWidthPixels != null) 'spriteWidthPixels': spriteWidthPixels,
+      if (startTimeOffset != null) 'startTimeOffset': startTimeOffset,
+      if (totalCount != null) 'totalCount': totalCount,
     };
   }
 }
@@ -3264,9 +3264,9 @@ class TextMapping {
     final inputKey = this.inputKey;
     final inputTrack = this.inputTrack;
     return {
-      'atomKey': ?atomKey,
-      'inputKey': ?inputKey,
-      'inputTrack': ?inputTrack,
+      if (atomKey != null) 'atomKey': atomKey,
+      if (inputKey != null) 'inputKey': inputKey,
+      if (inputTrack != null) 'inputTrack': inputTrack,
     };
   }
 }
@@ -3319,10 +3319,10 @@ class TextStream {
     final languageCode = this.languageCode;
     final mapping = this.mapping;
     return {
-      'codec': ?codec,
-      'displayName': ?displayName,
-      'languageCode': ?languageCode,
-      'mapping': ?mapping,
+      if (codec != null) 'codec': codec,
+      if (displayName != null) 'displayName': displayName,
+      if (languageCode != null) 'languageCode': languageCode,
+      if (mapping != null) 'mapping': mapping,
     };
   }
 }
@@ -3384,10 +3384,10 @@ class TrackDefinition {
     final inputTrack = this.inputTrack;
     final languages = this.languages;
     return {
-      'detectLanguages': ?detectLanguages,
-      'detectedLanguages': ?detectedLanguages,
-      'inputTrack': ?inputTrack,
-      'languages': ?languages,
+      if (detectLanguages != null) 'detectLanguages': detectLanguages,
+      if (detectedLanguages != null) 'detectedLanguages': detectedLanguages,
+      if (inputTrack != null) 'inputTrack': inputTrack,
+      if (languages != null) 'languages': languages,
     };
   }
 }
@@ -3428,7 +3428,7 @@ class VideoStream {
     final h264 = this.h264;
     final h265 = this.h265;
     final vp9 = this.vp9;
-    return {'h264': ?h264, 'h265': ?h265, 'vp9': ?vp9};
+    return {if (h264 != null) 'h264': h264, if (h265 != null) 'h265': h265, if (vp9 != null) 'vp9': vp9};
   }
 }
 
@@ -3600,19 +3600,19 @@ class Vp9CodecSettings {
     final sdr = this.sdr;
     final widthPixels = this.widthPixels;
     return {
-      'bitrateBps': ?bitrateBps,
-      'crfLevel': ?crfLevel,
-      'frameRate': ?frameRate,
-      'frameRateConversionStrategy': ?frameRateConversionStrategy,
-      'gopDuration': ?gopDuration,
-      'gopFrameCount': ?gopFrameCount,
-      'heightPixels': ?heightPixels,
-      'hlg': ?hlg,
-      'pixelFormat': ?pixelFormat,
-      'profile': ?profile,
-      'rateControlMode': ?rateControlMode,
-      'sdr': ?sdr,
-      'widthPixels': ?widthPixels,
+      if (bitrateBps != null) 'bitrateBps': bitrateBps,
+      if (crfLevel != null) 'crfLevel': crfLevel,
+      if (frameRate != null) 'frameRate': frameRate,
+      if (frameRateConversionStrategy != null) 'frameRateConversionStrategy': frameRateConversionStrategy,
+      if (gopDuration != null) 'gopDuration': gopDuration,
+      if (gopFrameCount != null) 'gopFrameCount': gopFrameCount,
+      if (heightPixels != null) 'heightPixels': heightPixels,
+      if (hlg != null) 'hlg': hlg,
+      if (pixelFormat != null) 'pixelFormat': pixelFormat,
+      if (profile != null) 'profile': profile,
+      if (rateControlMode != null) 'rateControlMode': rateControlMode,
+      if (sdr != null) 'sdr': sdr,
+      if (widthPixels != null) 'widthPixels': widthPixels,
     };
   }
 }
@@ -3674,10 +3674,10 @@ class YadifConfig {
     final mode = this.mode;
     final parity = this.parity;
     return {
-      'deinterlaceAllFrames': ?deinterlaceAllFrames,
-      'disableSpatialInterlacing': ?disableSpatialInterlacing,
-      'mode': ?mode,
-      'parity': ?parity,
+      if (deinterlaceAllFrames != null) 'deinterlaceAllFrames': deinterlaceAllFrames,
+      if (disableSpatialInterlacing != null) 'disableSpatialInterlacing': disableSpatialInterlacing,
+      if (mode != null) 'mode': mode,
+      if (parity != null) 'parity': parity,
     };
   }
 }
